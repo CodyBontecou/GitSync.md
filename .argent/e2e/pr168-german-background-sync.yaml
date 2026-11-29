@@ -1,0 +1,198 @@
+# PR #168 German localization: the Background Sync screens render the merged German
+# strings ("Hintergrund-Sync" everywhere, German quotes) without truncation on an iPhone.
+# Walks: home -> App-Einstellungen -> Hintergrund-Sync row (off) -> turn-on sheet ->
+# on-state screen (two-line "Hintergrund-/Sync" header, toggle, fine print, status, data).
+# Prerequisites: a DEBUG build of GitSync.md (main at or after e6c0d67b) installed on an
+# iOS simulator; the app's notification permission prompt already answered once (turning
+# Background Sync on can ask for it the first time). The launch arguments set the app
+# language to German, seed the local-only `behind` fixture (file:// remote under
+# /tmp/syncmd-uitest-fixtures) and start with Background Sync off.
+# Side effects: resets the fixture area and repo list; turns Background Sync on in the
+# app's UserDefaults (no network, accounts or personal data; the next launch with these
+# arguments turns it off again).
+# The waits stay raw `tool: await-ui-element` steps: the runner's view-hierarchy tree
+# does not carry these SwiftUI sheet elements, while the accessibility tree does (same
+# as issue111-automatic-sync-crash-pause.yaml).
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch in German (de_DE) with the local behind fixture and Background Sync
+      off. Expect the German home screen with the fixture vault
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -AppleLanguages
+          - (de)
+          - -AppleLocale
+          - de_DE
+          - -UITestGitToolsFixture
+          - behind
+          - -premium.automatic-sync.v1
+          - NO
+          - -premium.automatic-sync.pass-in-flight.v1
+          - NO
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.git-tools-fixture
+      timeoutMs: 15000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.syncAll
+      timeoutMs: 5000
+  - await: { idle: true }
+  - echo: German home screen with the fixture vault. Open App-Einstellungen; expect
+      the settings screen
+  # Coordinate exception: the App Settings gear has no id and the runner tree resolves
+  # its role to another button; the next wait proves Settings opened.
+  - tap:
+      x: 0.896
+      y: 0.0965
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.shortcuts
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        text: Hintergrund-Sync
+        role: button
+      expectedText: aus
+      timeoutMs: 5000
+  - await: { idle: true }
+  - echo: Settings lists the German "Hintergrund-Sync" row set to "aus". Open it;
+      expect the off-state Background Sync screen with its turn-on button
+  # Coordinate exception: the Hintergrund-Sync row (proven above) is not in the runner
+  # tree; the next wait proves the Background Sync screen opened.
+  - tap:
+      x: 0.5
+      y: 0.389
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: backgroundSync.turnOn
+      expectedText: Hintergrund-Sync einschalten
+      textMatch: equals
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Off-state screen shows "Hintergrund-Sync einschalten". Tap it; expect a
+      confirmation or the on-state screen
+  # Coordinate exception: backgroundSync.turnOn (proven above) is not in the runner
+  # tree; the next wait proves the opt-in sheet opened.
+  - tap:
+      x: 0.5
+      y: 0.636
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector:
+        identifier: backgroundSyncUpgrade.turnOn
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Opt-in sheet is open with its German confirm button at the bottom edge.
+      Scroll the sheet up to reveal it fully
+  # Raw swipe: scroll-to reads the runner tree, which lacks the sheet button; the
+  # text wait below proves the button is on screen.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.7
+      toX: 0.5
+      toY: 0.4
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: backgroundSyncUpgrade.turnOn
+      expectedText: Hintergrund-Sync einschalten
+      textMatch: equals
+      timeoutMs: 5000
+  - echo: Opt-in sheet confirm reads "Hintergrund-Sync einschalten". Tap it; expect
+      the on-state Background Sync screen
+  # Coordinate exception: backgroundSyncUpgrade.turnOn (proven above) is not in the
+  # runner tree; the next waits prove the on-state screen opened.
+  - tap:
+      x: 0.5
+      y: 0.843
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Hintergrund-\nSync"
+        role: heading
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Hintergrund-Sync aktivieren
+        role: button
+      timeoutMs: 5000
+  - echo: On-state screen shows the two-line "Hintergrund-/Sync" header and the
+      "Hintergrund-Sync aktivieren" toggle. Scroll down to the fine print, runs
+      and data sections
+  # Raw swipes below: scroll-to reads the runner tree, which lacks these texts; each
+  # swipe is followed by a wait on the section it reveals.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.25
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Das Deaktivieren von „Hintergrund-Sync aktivieren“
+      timeoutMs: 5000
+  - echo: Fine print quotes the toggle as „Hintergrund-Sync aktivieren“. Scroll
+      further to the runs and data sections
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.85
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: STATUS VON HINTERGRUND-SYNC
+        role: heading
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: In Hintergrund-Sync einbezogen, 1
+      timeoutMs: 5000
+  - echo: Status section reads "Status von Hintergrund-Sync" with the fixture vault
+      "In Hintergrund-Sync einbezogen". Scroll to the bottom data section
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.85
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: DATEN & DATENSCHUTZ
+        role: heading
+      timeoutMs: 5000
