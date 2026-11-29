@@ -41127,7 +41127,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync versucht, sichere Pulls für aktuelle und künftige verwaltete Repositories auszuführen. Eine separate, standardmäßig deaktivierte Option kann lokale Änderungen direkt bei deinem konfigurierten Git-Anbieter veröffentlichen. GitHub-Ereignisse und die iOS-Hintergrundverarbeitung wecken die App nach Möglichkeit auf. Da iOS den Zeitpunkt steuert, ist die Ausführung weder garantiert noch in Echtzeit."
+            "value": "Hintergrund-Sync versucht, sichere Pulls für aktuelle und künftige verwaltete Repositorys auszuführen. Eine separate, standardmäßig deaktivierte Option kann lokale Änderungen direkt bei deinem konfigurierten Git-Anbieter veröffentlichen. GitHub-Ereignisse und die iOS-Hintergrundverarbeitung wecken die App nach Möglichkeit auf. Da iOS den Zeitpunkt steuert, ist die Ausführung weder garantiert noch in Echtzeit."
           }
         }
       }
@@ -41138,7 +41138,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync versucht, sichere Pulls auszuführen, wenn iOS Hintergrundzeit gewährt. Eine appweite Aktivierung gilt für alle aktuellen und künftigen geklonten oder verwalteten Repositories, sofern du sie nicht in den Repository-Einstellungen ausschließt. Über die GitHub App verknüpfte Repositories erhalten nach Möglichkeit Ereignishinweise. Andere Repositories erhalten keine Ereignishinweise, können aber abgeglichen werden, während die App geöffnet ist oder während der von iOS gesteuerten Hintergrundverarbeitung, sofern das automatische Veröffentlichen separat aktiviert ist. Pulls bleiben saubere Fast-Forwards, und bei einem unsicheren Zustand stoppt der Vorgang zur Prüfung."
+            "value": "Hintergrund-Sync versucht, sichere Pulls auszuführen, wenn iOS Hintergrundzeit gewährt. Eine appweite Aktivierung gilt für alle aktuellen und künftigen geklonten oder verwalteten Repositorys, sofern du sie nicht in den Repository-Einstellungen ausschließt. Über die GitHub App verknüpfte Repositorys erhalten nach Möglichkeit Ereignishinweise. Andere Repositorys erhalten keine Ereignishinweise, können aber abgeglichen werden, während die App geöffnet ist oder während der von iOS gesteuerten Hintergrundverarbeitung, sofern das automatische Veröffentlichen separat aktiviert ist. Pulls bleiben saubere Fast-Forwards, und bei einem unsicheren Zustand stoppt der Vorgang zur Prüfung."
           }
         }
       }
@@ -41780,7 +41780,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync aktiviert nach Möglichkeit das Aufwecken der App für aktuelle und künftige geklonte oder verwaltete Repositories, sofern du einzelne nicht in den Repository-Einstellungen ausschließt. Du kannst automatische Fast-Forward-Pulls, automatisches Committen und Pushen oder beides unabhängig voneinander aktivieren. Der Modus „Nur pushen“ prüft weiterhin den Remote-Zustand und stoppt, statt zu pullen oder Änderungen auf dem Remote zu überschreiben. iOS kann jeden Versuch verzögern oder unterdrücken."
+            "value": "Hintergrund-Sync aktiviert nach Möglichkeit das Aufwecken der App für aktuelle und künftige geklonte oder verwaltete Repositorys, sofern du einzelne nicht in den Repository-Einstellungen ausschließt. Du kannst automatische Fast-Forward-Pulls, automatisches Committen und Pushen oder beides unabhängig voneinander aktivieren. Der Modus „Nur pushen“ prüft weiterhin den Remote-Zustand und stoppt, statt zu pullen oder Änderungen auf dem Remote zu überschreiben. iOS kann jeden Versuch verzögern oder unterdrücken."
           }
         }
       }
@@ -44756,7 +44756,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync läuft direkt in der App und nutzt deine vorhandenen Git-Zugangsdaten auf diesem Gerät. Repository-URLs, Inhalte, lokale Pfade und Zugangsdaten werden wie bei einem normalen Fetch oder Push nur an deinen Git-Host gesendet. Geplanter Hintergrund-Sync nutzt keinen eigenen Server oder separaten Datenspeicher. Wenn du separat Push Sync aktivierst und die GitSync.md GitHub-App verbindest, speichert deren Relay Repository-Namen, verifizierte GitHub-Installations- bzw. Konto-IDs sowie APNs-Registrierungsdaten und leitet Branch- und Commit-Hinweise nur flüchtig weiter; es erhält niemals lokale Dateiinhalte, Zugangsdaten oder Pfade."
+            "value": "Hintergrund-Sync läuft direkt in der App und nutzt deine vorhandenen Git-Zugangsdaten auf diesem Gerät. Repository-URLs, Inhalte, lokale Pfade und Zugangsdaten werden wie bei einem normalen Fetch oder Push nur an deinen Git-Host gesendet. Geplanter Hintergrund-Sync nutzt keinen eigenen Server oder separaten Datenspeicher. Wenn du separat Push-Sync aktivierst und die GitSync.md GitHub-App verbindest, speichert deren Relay Repository-Namen, verifizierte GitHub-Installations- bzw. Konto-IDs sowie APNs-Registrierungsdaten und leitet Branch- und Commit-Hinweise nur flüchtig weiter; es erhält niemals lokale Dateiinhalte, Zugangsdaten oder Pfade."
           }
         },
         "es": {
@@ -73639,7 +73639,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub einmalig für Push Sync verbinden"
+            "value": "GitHub einmalig für Push-Sync verbinden"
           }
         },
         "es": {
@@ -73947,7 +73947,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbinde die GitHub-App von GitSync.md einmalig pro persönlichem Konto oder pro Organisation; ein Konto- oder Organisationsinhaber muss die Verbindung genehmigen. Wähle alle Repositorys aus, um zukünftige Repositorys automatisch einzubeziehen, oder wähle bestimmte Repositorys aus. GitHub gewährt Lesezugriff auf „Contents“, damit Push-Ereignisse gesendet werden können; das Relay nutzt diese Berechtigung nicht zum Lesen von Dateien. Bei Organisationen wird zusätzlich Lesezugriff auf „Members“ gewährt, damit das Relay prüfen kann, ob die verbindende Person Inhaber ist. Wenn jemand nach %@ pusht, zeigt GitSync.md eine Mitteilung an und bittet iOS, den konfigurierten Branch abzugleichen, sofern Hintergrund-Sync und automatischer Pull aktiviert sind. iOS kann den Hintergrundversuch unterdrücken; ein Tippen auf die Mitteilung führt einen expliziten Pull aus. Das Relay speichert Repository-Namen, GitHub-Installations- und Konto-IDs sowie APNs-Registrierungsdaten für bis zu 90 Tage nach der letzten Registrierung; beim Deaktivieren wird die sofortige Löschung angefordert. Während des Verbindens wird ein kurzlebiges GitHub-Token ausschließlich zur Inhaberprüfung verwendet, anschließend sofort widerrufen und niemals gespeichert. Das signierte GitHub-Ereignis durchläuft das Relay nur flüchtig; Commit-Nachrichten, Details zu geänderten Dateien und Absenderdaten werden weder protokolliert noch gespeichert oder an APNs gesendet. Das Relay erhält niemals lokale Pfade oder Git-Zugangsdaten und speichert niemals Dateiinhalte. Durch das Entfernen einer Verbindung oder das Deaktivieren von Push Sync wird die Weiterleitung für dieses Gerät aufgehoben, die GitHub-App bleibt jedoch installiert, bis du sie über „Auf GitHub verwalten“ deinstallierst."
+            "value": "Verbinde die GitHub-App von GitSync.md einmalig pro persönlichem Konto oder pro Organisation; ein Konto- oder Organisationsinhaber muss die Verbindung genehmigen. Wähle alle Repositorys aus, um zukünftige Repositorys automatisch einzubeziehen, oder wähle bestimmte Repositorys aus. GitHub gewährt Lesezugriff auf „Contents“, damit Push-Ereignisse gesendet werden können; das Relay nutzt diese Berechtigung nicht zum Lesen von Dateien. Bei Organisationen wird zusätzlich Lesezugriff auf „Members“ gewährt, damit das Relay prüfen kann, ob die verbindende Person Inhaber ist. Wenn jemand nach %@ pusht, zeigt GitSync.md eine Mitteilung an und bittet iOS, den konfigurierten Branch abzugleichen, sofern Hintergrund-Sync und automatischer Pull aktiviert sind. iOS kann den Hintergrundversuch unterdrücken; ein Tippen auf die Mitteilung führt einen expliziten Pull aus. Das Relay speichert Repository-Namen, GitHub-Installations- und Konto-IDs sowie APNs-Registrierungsdaten für bis zu 90 Tage nach der letzten Registrierung; beim Deaktivieren wird die sofortige Löschung angefordert. Während des Verbindens wird ein kurzlebiges GitHub-Token ausschließlich zur Inhaberprüfung verwendet, anschließend sofort widerrufen und niemals gespeichert. Das signierte GitHub-Ereignis durchläuft das Relay nur flüchtig; Commit-Nachrichten, Details zu geänderten Dateien und Absenderdaten werden weder protokolliert noch gespeichert oder an APNs gesendet. Das Relay erhält niemals lokale Pfade oder Git-Zugangsdaten und speichert niemals Dateiinhalte. Durch das Entfernen einer Verbindung oder das Deaktivieren von Push-Sync wird die Weiterleitung für dieses Gerät aufgehoben, die GitHub-App bleibt jedoch installiert, bis du sie über „Auf GitHub verwalten“ deinstallierst."
           }
         },
         "es": {
@@ -124316,7 +124316,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub hat Push Sync nicht autorisiert. Bitte versuche es erneut."
+            "value": "GitHub hat Push-Sync nicht autorisiert. Bitte versuche es erneut."
           }
         },
         "es": {
@@ -202398,7 +202398,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Push Sync"
+            "value": "Push-Sync"
           }
         },
         "es": {
@@ -210910,7 +210910,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repositories werden abgeglichen …"
+            "value": "Repositorys werden abgeglichen …"
           }
         },
         "es": {
@@ -229672,7 +229672,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Führe „Alle Repositories pullen“ oder „Repository pullen“ in der Kurzbefehle-App aus, um deine Vaults abzurufen und per Fast-Forward zu aktualisieren, ohne die Git-Steuerung zu öffnen."
+            "value": "Führe „Alle Repositorys pullen“ oder „Repository pullen“ in der Kurzbefehle-App aus, um deine Vaults abzurufen und per Fast-Forward zu aktualisieren, ohne die Git-Steuerung zu öffnen."
           }
         },
         "es": {
@@ -230134,7 +230134,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Synchronisiert alle ausgewählten Repositories nach Möglichkeit, sobald iOS Hintergrundzeit gewährt; wähle Pull und Push unten separat aus. Der geplante Abgleich läuft direkt auf dem Gerät; die optionale Push-Synchronisierung kann zusätzlich einen per APNs ausgelösten Abgleich anfordern."
+            "value": "Synchronisiert alle ausgewählten Repositorys nach Möglichkeit, sobald iOS Hintergrundzeit gewährt; wähle Pull und Push unten separat aus. Der geplante Abgleich läuft direkt auf dem Gerät; der optionale Push-Sync kann zusätzlich einen per APNs ausgelösten Abgleich anfordern."
           }
         },
         "es": {
@@ -255281,7 +255281,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Synchronisierung läuft vollständig auf diesem Gerät mit deinen vorhandenen Zugangsdaten. Repository-Inhalte gehen ausschließlich an deinen Git-Host. Der optionale Push Sync leitet nur Repository-Namen und Commit-Hinweise über sein Relay weiter, niemals Dateiinhalte, Pfade oder Zugangsdaten."
+            "value": "Die Synchronisierung läuft vollständig auf diesem Gerät mit deinen vorhandenen Zugangsdaten. Repository-Inhalte gehen ausschließlich an deinen Git-Host. Der optionale Push-Sync leitet nur Repository-Namen und Commit-Hinweise über sein Relay weiter, niemals Dateiinhalte, Pfade oder Zugangsdaten."
           }
         },
         "es": {
@@ -280522,7 +280522,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwende „Pull All Repositories“ in Apple Kurzbefehle. Erstelle eine persönliche Automation → App → „GitSync.md“ ist geöffnet, um beim Start automatisch zu pullen."
+            "value": "Verwende „Alle Repositorys pullen“ in Apple Kurzbefehle. Erstelle eine persönliche Automation → App → „GitSync.md“ ist geöffnet, um beim Start automatisch zu pullen."
           }
         },
         "es": {
@@ -283150,7 +283150,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwendet den konfigurierten Branch dieses Repositorys. GitHub-Repositories, die über eine verknüpfte GitHub-App-Installation abgedeckt sind, können ereignisbasierte Aufweckimpulse (Best Effort) erhalten; andere oder nicht aufgelöste Repositories werden nur im Vordergrund aktualisiert. Pulls erfolgen ausschließlich als saubere Fast-Forwards. Lokale Änderungen, Abweichungen, erforderliche Authentifizierung bzw. Vertrauensbestätigung oder ein falscher Branch stoppen die Automation."
+            "value": "Verwendet den konfigurierten Branch dieses Repositorys. GitHub-Repositorys, die über eine verknüpfte GitHub-App-Installation abgedeckt sind, können ereignisbasierte Aufweckimpulse (Best Effort) erhalten; andere oder nicht aufgelöste Repositorys werden nur im Vordergrund aktualisiert. Pulls erfolgen ausschließlich als saubere Fast-Forwards. Lokale Änderungen, Abweichungen, erforderliche Authentifizierung bzw. Vertrauensbestätigung oder ein falscher Branch stoppen die Automation."
           }
         },
         "es": {
@@ -304989,7 +304989,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS gewährt GitSync.md kurze Zeitfenster im Hintergrund, meist mehrmals täglich bei Apps, die du oft nutzt. Außerdem bringt sich GitSync.md bei jedem Öffnen auf den neuesten Stand. Wenn du Push Sync verbindest, kann ein GitHub-Push iOS bitten, die App innerhalb von Sekunden zu wecken. iOS kann dies verzögern oder auslassen, daher erfolgt die Synchronisierung ohne Garantie und nie in Echtzeit."
+            "value": "iOS gewährt GitSync.md kurze Zeitfenster im Hintergrund, meist mehrmals täglich bei Apps, die du oft nutzt. Außerdem bringt sich GitSync.md bei jedem Öffnen auf den neuesten Stand. Wenn du Push-Sync verbindest, kann ein GitHub-Push iOS bitten, die App innerhalb von Sekunden zu wecken. iOS kann dies verzögern oder auslassen, daher erfolgt die Synchronisierung ohne Garantie und nie in Echtzeit."
           }
         },
         "es": {
