@@ -14602,7 +14602,8 @@ final class Issue180RefLockTests: XCTestCase {
                            "The message reports the lock file's real creation time")
             let message = LocalGitError.lockFileUnavailable(path: path, existedSince: existedSince, reason: "")
                 .localizedDescription
-            XCTAssertTrue(message.contains(headLock), message)
+            XCTAssertTrue(message.contains("Could not lock .git/HEAD.lock:"), message)
+            XCTAssertFalse(message.contains(headLock), "The message shows the path from .git on: \(message)")
             XCTAssertTrue(message.contains("already exists"), message)
             let relative = since.formatted(.relative(presentation: .named))
             XCTAssertTrue(message.contains("(created \(relative))"), message)
@@ -14622,7 +14623,7 @@ final class Issue180RefLockTests: XCTestCase {
         guard case .failed(let message) = result else {
             return XCTFail("Expected a failed pull, got \(result)")
         }
-        XCTAssertTrue(message.contains(headLock), message)
+        XCTAssertTrue(message.contains(".git/HEAD.lock"), message)
     }
 
     func testFastForwardReportsForeignIndexLockWithPath() async throws {
@@ -14640,7 +14641,7 @@ final class Issue180RefLockTests: XCTestCase {
             XCTAssertNotNil(existedSince)
             let message = LocalGitError.lockFileUnavailable(path: path, existedSince: existedSince, reason: "")
                 .localizedDescription
-            XCTAssertTrue(message.contains(indexLock), message)
+            XCTAssertTrue(message.contains("Could not lock .git/index.lock:"), message)
         }
         XCTAssertTrue(fm.fileExists(atPath: indexLock), "A foreign index.lock is never removed automatically")
         XCTAssertFalse(fm.fileExists(atPath: fixture.gitDir.appendingPathComponent("HEAD.lock").path))
@@ -14675,7 +14676,7 @@ final class Issue180RefLockTests: XCTestCase {
             XCTAssertEqual(reason, String(cString: strerror(EACCES)))
             let message = LocalGitError.lockFileUnavailable(path: path, existedSince: nil, reason: reason)
                 .localizedDescription
-            XCTAssertTrue(message.contains(path) && message.contains(reason), message)
+            XCTAssertTrue(message.contains("Could not lock .git/index.lock: \(reason)"), message)
         }
     }
 
@@ -14689,6 +14690,17 @@ final class Issue180RefLockTests: XCTestCase {
         XCTAssertEqual(path, missing)
         XCTAssertNil(existedSince, "No creation time is claimed for a lock that is gone")
         XCTAssertEqual(error.localizedDescription, "Could not lock \(missing): lock released")
+    }
+
+    func testLockPathIsShownFromTheGitFolder() {
+        let container = "/private/var/mobile/Containers/Data/Application/0000/Documents/vault"
+        XCTAssertEqual(LocalGitError.displayLockPath(container + "/.git/HEAD.lock"), ".git/HEAD.lock")
+        XCTAssertEqual(LocalGitError.displayLockPath(container + "/.git/refs/heads/feature/x.lock"),
+                       ".git/refs/heads/feature/x.lock")
+        XCTAssertEqual(LocalGitError.displayLockPath(container + "/.git/worktrees/wt/HEAD.lock"),
+                       ".git/worktrees/wt/HEAD.lock")
+        // A Git directory that isn't a .git folder keeps the full path.
+        XCTAssertEqual(LocalGitError.displayLockPath("/srv/repo.git/HEAD.lock"), "/srv/repo.git/HEAD.lock")
     }
 
     func testFastForwardWaitsForBrieflyHeldBranchLock() async throws {

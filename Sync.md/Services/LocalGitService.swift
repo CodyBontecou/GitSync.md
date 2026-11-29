@@ -43,10 +43,20 @@ enum LocalGitError: LocalizedError {
     case repositoryCorrupted(String)
     case indexLocked
     /// A Git lock file (`HEAD.lock`, `refs/heads/<branch>.lock`, …) could not
-    /// be created. `path` is the full lock path; `existedSince` is set when
+    /// be created. `path` is the full lock path (the message shows it from the
+    /// `.git` folder on, see `displayLockPath`); `existedSince` is set when
     /// the file already existed, otherwise `reason` carries the OS error
     /// (issue #180).
     case lockFileUnavailable(path: String, existedSince: Date?, reason: String)
+
+    /// A lock path as shown to the user: from the repository's `.git` folder
+    /// on (`.git/refs/heads/main.lock`), since the full app-container path
+    /// fills most of an alert. A Git directory not named `.git` keeps the
+    /// full path.
+    static func displayLockPath(_ path: String) -> String {
+        guard let range = path.range(of: "/.git/") else { return path }
+        return String(path[path.index(after: range.lowerBound)...])
+    }
     case lfsFailed(String)
     case lfsHydrationBlockedByLocalChanges(String)
     case invalidAuthorIdentity(String)
@@ -120,7 +130,8 @@ enum LocalGitError: LocalizedError {
             return String(localized: "Repository corrupted: \(msg). Try removing and re-cloning.")
         case .indexLocked:
             return String(localized: "The Git index is locked. Wait for other Git operations to finish, then try again. If nothing else is using this repository, tap Remove Lock in the vault's Git tab.")
-        case .lockFileUnavailable(let path, let existedSince, let reason):
+        case .lockFileUnavailable(let fullPath, let existedSince, let reason):
+            let path = Self.displayLockPath(fullPath)
             if let existedSince {
                 let created = existedSince.formatted(.relative(presentation: .named))
                 return String(localized: "Could not lock \(path): the lock file already exists (created \(created)). Another Git operation may still be running, or an earlier one was interrupted. If nothing else is using this repository, tap Remove Lock in the vault's Git tab.")
@@ -624,14 +635,19 @@ nonisolated private final class GitIndexFileLock {
 /// commit, so a lock left behind by this app can be told apart from one held
 /// by another Git client.
 ///
-/// Before the ref and index locks are taken, an entry per lock is written to
+/// Right after each ref or index lock is taken, an entry for it is written to
 /// `<gitdir>/gitsync-locks.json` with the lock file's device, inode and birth
-/// time. The entries are removed when the locked section ends. If the app is
-/// killed in between (iOS terminating a suspended pull, a crash), the next
-/// operation finds entries from a process that is gone and removes exactly
-/// those lock files, and only while they are still the same files. A lock file
-/// with no matching entry is never removed automatically: another Git app may
-/// own it, so it is reported to the user instead (`IndexLockRecoveryCard`).
+/// time. It can only be written after the lock exists, because the entry
+/// identifies that file. The entries are removed when the locked section ends.
+/// If the app is killed in between (iOS terminating a suspended pull, a crash),
+/// the next operation finds entries from a process that is gone and removes
+/// exactly those lock files, and only while they are still the same files.
+///
+/// A lock file with no matching entry is never removed automatically: another
+/// Git app may own it, so it is reported to the user instead
+/// (`IndexLockRecoveryCard`). That includes a lock this app created but was
+/// killed before recording, in the short window between taking it and writing
+/// its entry.
 nonisolated enum GitOwnLockJournal {
     static let fileName = "gitsync-locks.json"
 

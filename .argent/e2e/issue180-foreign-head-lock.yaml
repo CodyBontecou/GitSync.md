@@ -1,7 +1,7 @@
 # Issue #180: a HEAD.lock that GitSync.md did not create (another Git client,
 # or a lock synced in from another device) blocks a fast-forward pull. Expects:
-# the pull fails after the 3 s retry with an error that names the full
-# .git/HEAD.lock path and says the file already exists; the lock is NOT removed
+# the pull fails after the 3 s retry with "Could not lock .git/HEAD.lock: the
+# lock file already exists"; the lock is NOT removed
 # automatically; the Git tab offers Remove Lock; after the user removes it the
 # pull fast-forwards and leaves no lock file or gitsync-locks.json behind.
 # Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (recorded on an
@@ -59,9 +59,9 @@ steps:
         identifier: vault.title
       timeoutMs: 10000
   - await: { idle: true }
-  - echo: Vault is 1 to pull with a foreign HEAD.lock. Tap Pull. Expect it to fail
-      (after the 3 s retry) with an error naming .git/HEAD.lock and saying the
-      lock file already exists
+  - echo: 'Vault is 1 to pull with a foreign HEAD.lock. Tap Pull. Expect it to fail
+      (after the 3 s retry) with "Could not lock .git/HEAD.lock: the lock file
+      already exists"'
   # Coordinate exception: the hero's Pull button (vault.hero.primary, frame
   # 0.090,0.434,0.821,0.057); the error wait below proves the tap.
   - tool: gesture-tap
@@ -72,7 +72,7 @@ steps:
     args:
       condition: visible
       selector:
-        text: "git-tools-fixture/.git/HEAD.lock: the lock file already exists"
+        text: "Could not lock .git/HEAD.lock: the lock file already exists"
       timeoutMs: 15000
   - echo: "The foreign HEAD.lock (no journal entry) must still be on disk: never
       removed automatically"
@@ -90,12 +90,12 @@ steps:
   - await: { idle: true }
   - echo: Open the Git tab, as the message says; expect the GIT BRANCH LOCKED card
       for HEAD.lock
-  # Coordinate exception: the Git tab button (frame 0.733,0.814,0.217,0.039 with
+  # Coordinate exception: the Git tab button (frame 0.733,0.724,0.217,0.039 with
   # the Pull failed card shown); the GIT BRANCH LOCKED wait proves the tap.
   - tool: gesture-tap
     args:
       x: 0.841
-      y: 0.833
+      y: 0.744
   - tool: await-ui-element
     args:
       condition: visible
@@ -123,11 +123,11 @@ steps:
   - await: { idle: true }
   - echo: Tap Remove Lock; expect a Remove HEAD.lock? confirmation
   # Coordinate exception: Remove Lock (gitIndexLock.remove, frame
-  # 0.080,0.708,0.841,0.050 after the swipe); the confirmation wait proves it.
+  # 0.080,0.619,0.841,0.050 after the swipe); the confirmation wait proves it.
   - tool: gesture-tap
     args:
       x: 0.5
-      y: 0.733
+      y: 0.644
   - tool: await-ui-element
     args:
       condition: visible
@@ -139,13 +139,13 @@ steps:
   - echo: Confirm with the popover's Remove Lock; expect the popover and the GIT
       BRANCH LOCKED card to go, and HEAD.lock to be gone from disk
   # Coordinate exception: the popover's Remove Lock button (frame
-  # 0.241,0.443,0.517,0.055). Never `tap: { text: Remove Lock }` here: in the
+  # 0.241,0.354,0.517,0.055). Never `tap: { text: Remove Lock }` here: in the
   # runner's tree that matches the card's button behind the popover, which only
   # dismisses the popover and leaves the lock in place.
   - tool: gesture-tap
     args:
       x: 0.5
-      y: 0.47
+      y: 0.381
   - tool: await-ui-element
     args:
       condition: hidden
