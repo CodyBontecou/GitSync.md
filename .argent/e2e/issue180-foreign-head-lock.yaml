@@ -1,0 +1,202 @@
+# Issue #180: a HEAD.lock that GitSync.md did not create (another Git client,
+# or a lock synced in from another device) blocks a fast-forward pull. Expects:
+# the pull fails after the 3 s retry with an error that names the full
+# .git/HEAD.lock path and says the file already exists; the lock is NOT removed
+# automatically; the Git tab offers Remove Lock; after the user removes it the
+# pull fast-forwards and leaves no lock file or gitsync-locks.json behind.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (recorded on an
+# iPhone 18 Pro, English locale). Never run it on a real phone: the
+# `-UITestGitToolsFixture behind` launch argument replaces the app's vault list.
+# Local-only fixture (file:// remote under /tmp/syncmd-uitest-fixtures); no
+# network, accounts or personal data. The script steps plant and check lock
+# files in the fixture vault through the path the app writes to
+# /tmp/syncmd-uitest-fixtures/git-tools-worktree-path, and refuse any path
+# outside a simulator container.
+# Side effects: resets the fixture area and the app's Documents/git-tools-fixture
+# folder and repo list on the simulator.
+#
+# Coordinate exceptions: SwiftUI ids and labels are in the accessibility tree
+# but not in the simulator runner's native tree (same constraint as
+# issue137-pull-after-remote-stops-tracking.yaml); the recorder's role-only
+# AXScrollArea fallback is not the intended control. Each point is the
+# element's frame centre from `describe` on the iPhone 18 Pro; the wait after
+# each tap proves it. Waits stay raw `tool: await-ui-element` for the same reason.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch with the behind fixture (vault one commit behind its file://
+      remote, a plain fast-forward). Expect Home with the fixture vault
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestGitToolsFixture
+          - behind
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.git-tools-fixture
+      timeoutMs: 15000
+  - await: { idle: true }
+  - echo: Plant .git/HEAD.lock with no GitSync.md journal entry, as another Git
+      client or a synced folder would leave it
+  - script:
+      path: scripts/issue180-plant-foreign-head-lock.mjs
+  - echo: Open the fixture vault; expect the vault screen
+  # Coordinate exception: the fixture vault row (home.vault.git-tools-fixture,
+  # frame 0.040,0.376,0.920,0.128), the only row on Home.
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.44
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.title
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Vault is 1 to pull with a foreign HEAD.lock. Tap Pull. Expect it to fail
+      (after the 3 s retry) with an error naming .git/HEAD.lock and saying the
+      lock file already exists
+  # Coordinate exception: the hero's Pull button (vault.hero.primary, frame
+  # 0.090,0.434,0.821,0.057); the error wait below proves the tap.
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.462
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "git-tools-fixture/.git/HEAD.lock: the lock file already exists"
+      timeoutMs: 15000
+  - echo: "The foreign HEAD.lock (no journal entry) must still be on disk: never
+      removed automatically"
+  - script:
+      path: scripts/issue180-assert-head-lock-kept.mjs
+  - echo: Dismiss the error alert with OK; expect the Pull failed card
+  - tap:
+      text: OK
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Pull failed
+      timeoutMs: 5000
+  - await: { idle: true }
+  - echo: Open the Git tab, as the message says; expect the GIT BRANCH LOCKED card
+      for HEAD.lock
+  # Coordinate exception: the Git tab button (frame 0.733,0.814,0.217,0.039 with
+  # the Pull failed card shown); the GIT BRANCH LOCKED wait proves the tap.
+  - tool: gesture-tap
+    args:
+      x: 0.841
+      y: 0.833
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Git can't pull or commit while HEAD.lock exists
+      timeoutMs: 8000
+  - await: { idle: true }
+  - echo: Scroll the Git tab up to bring the Remove Lock button on screen
+  # Raw swipe: the runner cannot see gitIndexLock.remove, so scroll-to has no
+  # target it can resolve. The visible wait below proves the button is on screen.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.35
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: gitIndexLock.remove
+      timeoutMs: 5000
+  # Readiness: a tap while the list is still settling after the swipe is lost.
+  - await: { idle: true }
+  - echo: Tap Remove Lock; expect a Remove HEAD.lock? confirmation
+  # Coordinate exception: Remove Lock (gitIndexLock.remove, frame
+  # 0.080,0.708,0.841,0.050 after the swipe); the confirmation wait proves it.
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.733
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Remove HEAD.lock?
+      timeoutMs: 5000
+  # Readiness: a tap while the popover is still presenting is swallowed.
+  - await: { idle: true }
+  - echo: Confirm with the popover's Remove Lock; expect the popover and the GIT
+      BRANCH LOCKED card to go, and HEAD.lock to be gone from disk
+  # Coordinate exception: the popover's Remove Lock button (frame
+  # 0.241,0.443,0.517,0.055). Never `tap: { text: Remove Lock }` here: in the
+  # runner's tree that matches the card's button behind the popover, which only
+  # dismisses the popover and leaves the lock in place.
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.47
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Remove HEAD.lock?
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: gitIndexLock.remove
+      timeoutMs: 8000
+  - script:
+      path: scripts/issue180-assert-no-locks.mjs
+  - echo: Lock removed by the user. Scroll back to the top; expect the vault title
+      and the hero Pull button
+  # Raw swipe: scrolls the vault back to the top so the hero Pull button is at
+  # its normal position; the vault.title wait proves it.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.3
+      toX: 0.5
+      toY: 0.9
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.title
+      timeoutMs: 5000
+  - await: { idle: true }
+  - echo: Tap Pull again; expect a fast-forward, 0 ahead 0 behind, and no lock files
+      or journal left behind
+  # Coordinate exception: the hero's Pull button again (vault.hero.primary,
+  # frame 0.090,0.434,0.821,0.057); the Pulled wait proves the tap.
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.462
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Pulled latest changes (fast-forward)
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: 0 ahead · 0 behind
+      timeoutMs: 10000
+  - script:
+      path: scripts/issue180-assert-no-locks.mjs
