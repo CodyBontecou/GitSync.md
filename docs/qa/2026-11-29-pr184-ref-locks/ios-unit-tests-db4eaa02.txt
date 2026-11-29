@@ -1,0 +1,19 @@
+xcodebuild test -project Sync.md.xcodeproj -scheme Sync.md -destination id=<isobot iPhone 17 simulator> -only-testing:SyncMDTests -parallel-testing-enabled NO
+Build: PR #184 at db4eaa02bbbf25ab35f530864bd3860fd40ba596
+
+	 Executed 630 tests, with 0 failures (0 unexpected) in 60.843 (61.883) seconds
+	 Executed 630 tests, with 0 failures (0 unexpected) in 60.843 (61.884) seconds
+** TEST SUCCEEDED **
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardRemovesOwnLocksLeftByCrashedRun]' passed (0.050 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardReportsForeignHEADLockWithPathAndReason]' passed (6.061 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardReportsForeignIndexLockWithPath]' passed (3.063 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardWaitsForBrieflyHeldBranchLock]' passed (0.589 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testIndexLockPermissionFailureNamesPathAndReason]' passed (0.009 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockJournalSectionRemovesOnlyItsOwnLeakedLock]' passed (0.002 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockPathIsShownFromTheGitFolder]' passed (0.000 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockStatusClearsOwnStaleLockButKeepsReplacedFile]' passed (0.039 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testMovedRepositoryStillClearsRecordedLocks]' passed (0.042 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testOtherDevicesJournalEntriesAreLeftUntouched]' passed (0.002 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testOverlappingPullsAreSerializedAndLeaveNoLocks]' passed (0.043 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testVanishedLockIsNotReportedAsJustCreated]' passed (0.000 seconds).
+Test Suite 'Issue180RefLockTests' passed at 2026-11-29 18:17:13.131.

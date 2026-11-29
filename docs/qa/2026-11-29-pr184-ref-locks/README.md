@@ -1,7 +1,7 @@
 ---
 status: active
 covers: [pr#184, issue#180]
-tested: 7705d29900aa862f90ce27b7bfe4880eb9defdce
+tested: db4eaa02bbbf25ab35f530864bd3860fd40ba596
 updated: 2026-11-29
 ---
 
@@ -9,7 +9,19 @@ updated: 2026-11-29
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
 
-## Results
+## Rerun on `db4eaa02` (journal: relative paths, per-install ID)
+
+`db4eaa02` stores journal paths relative to `.git` and tags each entry with a per-install ID, so a journal synced between devices only loses this device's entries.
+
+| Check | Result |
+| --- | --- |
+| Full `SyncMDTests` | 630/630, including the new `testMovedRepositoryStillClearsRecordedLocks` and `testOtherDevicesJournalEntriesAreLeftUntouched` (`ios-unit-tests-db4eaa02.txt`) |
+| `issue180-own-stale-locks` | PASS 12/12; the fixture now plants relative paths (`e2e-own-stale-locks-run-db4eaa02.txt`) |
+| `issue180-foreign-head-lock` | FAIL at step 21 of 33; steps 1 to 20 passed (`e2e-foreign-head-lock-run-db4eaa02.txt`) |
+
+These ran on the isobot job's iPhone 17 simulator (iOS 27.2), not the iPhone 18 Pro pool simulator: the builder may only use its own job devices. In `issue180-foreign-head-lock`, the steps this change touches passed: Pull fails with "Could not lock .git/HEAD.lock: the lock file already exists (created 5 seconds ago)…", the foreign `HEAD.lock` stays on disk, and the GIT BRANCH LOCKED card shows. After that comes the coordinate tap on Remove Lock, recorded on the iPhone 18 Pro. On the iPhone 17 its confirmation never showed up in the runner's tree, including in a retry with this device's coordinates. Argent warned that native modals can be missing on a simulator it did not boot. **This test still needs a rerun on the iPhone 18 Pro pool simulator.**
+
+## Results (`7705d299`)
 
 | Check | Command | Result |
 | --- | --- | --- |
