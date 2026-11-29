@@ -14589,18 +14589,24 @@ final class Issue180RefLockTests: XCTestCase {
         let gitDir = try gitDirPath(fixture)
         let headLock = gitDir + "HEAD.lock"
         try Data().write(to: URL(fileURLWithPath: headLock))
-        try fm.setAttributes([.modificationDate: Date().addingTimeInterval(-600)], ofItemAtPath: headLock)
+        let created = Date().addingTimeInterval(-600)
+        try fm.setAttributes([.creationDate: created, .modificationDate: created], ofItemAtPath: headLock)
 
         do {
             _ = try await LocalGitService(localURL: fixture.repoURL).executePullOnly(pat: "", expectedBranch: "main")
             XCTFail("A HEAD.lock held by another Git client must stop the fast-forward")
         } catch LocalGitError.lockFileUnavailable(let path, let existedSince, _) {
             XCTAssertEqual(path, headLock)
-            XCTAssertNotNil(existedSince, "The reason says the lock file already exists")
+            let since = try XCTUnwrap(existedSince, "The reason says the lock file already exists")
+            XCTAssertEqual(since.timeIntervalSince1970, created.timeIntervalSince1970, accuracy: 2,
+                           "The message reports the lock file's real creation time")
             let message = LocalGitError.lockFileUnavailable(path: path, existedSince: existedSince, reason: "")
                 .localizedDescription
             XCTAssertTrue(message.contains(headLock), message)
             XCTAssertTrue(message.contains("already exists"), message)
+            let relative = since.formatted(.relative(presentation: .named))
+            XCTAssertTrue(message.contains("(created \(relative))"), message)
+            XCTAssertFalse(relative.contains("now"), "A 10-minute-old lock must not read as just created: \(relative)")
         }
         XCTAssertTrue(fm.fileExists(atPath: headLock), "A lock without a journal entry is never removed automatically")
         XCTAssertFalse(fm.fileExists(atPath: gitDir + "refs/heads/main.lock"))
@@ -14617,6 +14623,42 @@ final class Issue180RefLockTests: XCTestCase {
             return XCTFail("Expected a failed pull, got \(result)")
         }
         XCTAssertTrue(message.contains(headLock), message)
+    }
+
+    func testFastForwardReportsForeignIndexLockWithPath() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180ForeignIndexLock")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let indexLock = try gitDirPath(fixture) + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+
+        do {
+            _ = try await LocalGitService(localURL: fixture.repoURL).executePullOnly(pat: "", expectedBranch: "main")
+            XCTFail("An index.lock held by another Git client must stop the fast-forward")
+        } catch LocalGitError.lockFileUnavailable(let path, let existedSince, _) {
+            XCTAssertEqual(path, indexLock)
+            XCTAssertNotNil(existedSince)
+            let message = LocalGitError.lockFileUnavailable(path: path, existedSince: existedSince, reason: "")
+                .localizedDescription
+            XCTAssertTrue(message.contains(indexLock), message)
+        }
+        XCTAssertTrue(fm.fileExists(atPath: indexLock), "A foreign index.lock is never removed automatically")
+        XCTAssertFalse(fm.fileExists(atPath: fixture.gitDir.appendingPathComponent("HEAD.lock").path))
+        XCTAssertFalse(fm.fileExists(atPath: fixture.gitDir.appendingPathComponent("refs/heads/main.lock").path))
+        let head = try referenceTargetSHA(repositoryURL: fixture.repoURL, name: "refs/heads/main")
+        XCTAssertEqual(head, fixture.baseSHA)
+    }
+
+    func testVanishedLockIsNotReportedAsJustCreated() {
+        let missing = FileManager.default.temporaryDirectory
+            .appendingPathComponent("SyncMD-Issue180-\(UUID().uuidString)/HEAD.lock").path
+        let error = gitHeldLockError(path: missing, reason: "lock released")
+        guard case .lockFileUnavailable(let path, let existedSince, _) = error else {
+            return XCTFail("Unexpected error \(error)")
+        }
+        XCTAssertEqual(path, missing)
+        XCTAssertNil(existedSince, "No creation time is claimed for a lock that is gone")
+        XCTAssertEqual(error.localizedDescription, "Could not lock \(missing): lock released")
     }
 
     func testFastForwardWaitsForBrieflyHeldBranchLock() async throws {

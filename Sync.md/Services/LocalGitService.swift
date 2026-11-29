@@ -806,6 +806,15 @@ nonisolated private func gitRepositoryDirectory(_ repo: OpaquePointer?) -> Strin
     return path.hasSuffix("/") ? path : path + "/"
 }
 
+/// The error for a lock file another writer holds. Reports when the file was
+/// created; if it can no longer be read (it was just released), no date is
+/// claimed and `reason` is shown instead.
+nonisolated func gitHeldLockError(path: String, reason: String) -> LocalGitError {
+    let attributes = try? FileManager.default.attributesOfItem(atPath: path)
+    let created = (attributes?[.creationDate] ?? attributes?[.modificationDate]) as? Date
+    return LocalGitError.lockFileUnavailable(path: path, existedSince: created, reason: reason)
+}
+
 /// Locks `refName` in `transaction`. A lock held by another operation is
 /// retried for `waitTimeout`; a lock this app left behind in an earlier run
 /// is removed (`GitOwnLockJournal`). Anything else fails with the full lock
@@ -839,13 +848,7 @@ nonisolated private func lockRefForTransaction(
         }
         let remaining = deadline - ProcessInfo.processInfo.systemUptime
         guard remaining > 0 else {
-            let attributes = try? FileManager.default.attributesOfItem(atPath: lockPath)
-            let created = (attributes?[.creationDate] ?? attributes?[.modificationDate]) as? Date
-            throw LocalGitError.lockFileUnavailable(
-                path: lockPath,
-                existedSince: created ?? Date(),
-                reason: message
-            )
+            throw gitHeldLockError(path: lockPath, reason: message)
         }
         Thread.sleep(forTimeInterval: min(0.1, remaining))
     }
@@ -1963,12 +1966,21 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             var guardedIndex: OpaquePointer?
             defer { if let guardedIndex { git_index_free(guardedIndex) } }
             try git2Check(git_repository_index(&guardedIndex, repo), context: "Open guarded fast-forward index")
-            let indexLock = try GitIndexFileLock(
-                index: guardedIndex,
-                waitTimeout: gitRefLockWaitTimeout,
-                cancellationSignal: cancellationSignal,
-                journal: lockJournal
-            )
+            let indexLock: GitIndexFileLock
+            do {
+                indexLock = try GitIndexFileLock(
+                    index: guardedIndex,
+                    waitTimeout: gitRefLockWaitTimeout,
+                    cancellationSignal: cancellationSignal,
+                    journal: lockJournal
+                )
+            } catch LocalGitError.indexLocked {
+                let indexPath = git_index_path(guardedIndex).map { String(cString: $0) } ?? gitRepositoryDirectory(repo) + "index"
+                throw gitHeldLockError(
+                    path: indexPath + ".lock",
+                    reason: String(localized: "The Git index is locked. Wait for other Git operations to finish, then try again. If nothing else is using this repository, tap Remove Lock in the vault's Git tab.")
+                )
+            }
             defer { indexLock.release() }
             try git2Check(git_index_read(guardedIndex, 1), context: "Refresh guarded fast-forward index")
             try Self.ensureNoActiveConflict(repo: repo, index: guardedIndex)
