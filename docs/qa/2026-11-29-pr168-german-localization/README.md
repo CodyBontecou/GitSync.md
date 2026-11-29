@@ -21,6 +21,7 @@ This QA checks that the merged German strings show correctly on an iPhone. It wa
 | Check | Command | Result |
 | --- | --- | --- |
 | E2E, German Background Sync screens | `argent e2e run pr168-german-background-sync --platform ios --device <udid>` | PASS 27/27, twice in a row, no warnings (`e2e-run.txt`) |
+| Same test on the #185 build | same command | PASS 27/27, twice in a row, after moving one check (below) |
 
 The test (`.argent/e2e/pr168-german-background-sync.yaml`) goes from home to App-Einstellungen, opens the Hintergrund-Sync row (off), turns it on through the opt-in sheet and scrolls the on-state screen. It checks these texts:
 
@@ -30,14 +31,15 @@ The test (`.argent/e2e/pr168-german-background-sync.yaml`) goes from home to App
 
 Coordinate exceptions: the settings gear, the settings row and the two turn-on buttons are tapped by position, and the sheet and screen are scrolled with raw swipes. The runner's view tree doesn't contain these SwiftUI elements, so the checks stay raw `await-ui-element` steps, as in `issue111-automatic-sync-crash-pause.yaml`. Each tap or swipe is followed by a check that proves where it landed.
 
+Test repair: one later replay failed because the "In Hintergrund-Sync einbezogen" row sat just below the screen after a scroll stopped short. That check now runs after the last scroll, where the row is always on screen.
+
 ## Findings
 
 No German text is truncated or overlaps on these screens, and no "Background Sync" is left in German. Both lines of the `Hintergrund-` / `Sync` header fit at 34 pt.
 
 Smaller points, none blocking:
 
-- The toggle subtitle says "Repositories" while the rest of the app says "Repositorys" (`Runs best-effort sync for every included repository…`).
-- The Push Sync card title stays "Push Sync", while the data section says "Push-Sync optional".
+- Fixed in #185: the toggle subtitle said "Repositories" while the rest of the app says "Repositorys" (8 strings in all), and the Push Sync card title said "Push Sync" while the data section says "Push-Sync optional" (now "Push-Sync" everywhere). #185 also uses the shortcut's real German name „Alle Repositorys pullen“ in two strings that misnamed it.
 - "Wo synchronisiert wird" wraps onto two lines in the data section. It's readable, just not on one line like the other rows.
 - On the iPhone 18 Pro, the opt-in sheet's "Hintergrund-Sync einschalten" button starts half below the bottom edge and needs a short scroll. The English layout wasn't compared.
 
