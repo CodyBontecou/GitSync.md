@@ -1,0 +1,39 @@
+E2E test "pr168-german-background-sync"
+  › Launch in German (de_DE) with the local behind fixture and Background Sync off. Expect the German home screen with the fixture vault
+  ✓  1 launch (4.3s)
+  ✓  2 tool await-ui-element (0.1s)
+  ✓  3 tool await-ui-element (0.0s)
+  ✓  4 idle (0.5s)
+  › German home screen with the fixture vault. Open App-Einstellungen; expect the settings screen
+  ✓  5 tap (0.896, 0.0965) (0.3s)
+  ✓  6 tool await-ui-element (0.3s)
+  ✓  7 tool await-ui-element (0.1s)
+  ✓  8 idle (1.0s)
+  › Settings lists the German "Hintergrund-Sync" row set to "aus". Open it; expect the off-state Background Sync screen with its turn-on button
+  ✓  9 tap (0.5, 0.389) (0.3s)
+  ✓ 10 tool await-ui-element (0.2s)
+  ✓ 11 idle (1.0s)
+  › Off-state screen shows "Hintergrund-Sync einschalten". Tap it; expect a confirmation or the on-state screen
+  ✓ 12 tap (0.5, 0.636) (0.3s)
+  ✓ 13 tool await-ui-element (0.2s)
+  ✓ 14 idle (1.0s)
+  › Opt-in sheet is open with its German confirm button at the bottom edge. Scroll the sheet up to reveal it fully
+  ✓ 15 tool gesture-swipe (0.3s)
+  ✓ 16 tool await-ui-element (0.1s)
+  › Opt-in sheet confirm reads "Hintergrund-Sync einschalten". Tap it; expect the on-state Background Sync screen
+  ✓ 17 tap (0.5, 0.843) (0.9s)
+  ✓ 18 tool await-ui-element (0.8s)
+  ✓ 19 idle (0.5s)
+  ✓ 20 tool await-ui-element (0.1s)
+  › On-state screen shows the two-line "Hintergrund-/Sync" header and the "Hintergrund-Sync aktivieren" toggle. Scroll down to the fine print, runs and data sections
+  ✓ 21 tool gesture-swipe (0.3s)
+  ✓ 22 tool await-ui-element (0.1s)
+  › Fine print quotes the toggle as „Hintergrund-Sync aktivieren“. Scroll further to the runs and data sections
+  ✓ 23 tool gesture-swipe (0.3s)
+  ✓ 24 tool await-ui-element (0.1s)
+  ✓ 25 tool await-ui-element (0.1s)
+  › Status section reads "Status von Hintergrund-Sync" with the fixture vault "In Hintergrund-Sync einbezogen". Scroll to the bottom data section
+  ✓ 26 tool gesture-swipe (0.3s)
+  ✓ 27 tool await-ui-element (0.1s)
+
+PASS (started on 1408975E-7744-4144-B15E-6D6C8280970E) — 27 passed, 0 failed, 0 errored, 0 skipped (14.0s)
