@@ -7,7 +7,12 @@
   },
   "devDependencies": {
     "@types/node": "^25.2.2",
-    "@vercel/node": "^5.5.33",
+    "@vercel/node": "^5.10.2",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "ajv": "^8.18.0",
+    "path-to-regexp": "^6.3.0",
+    "undici": "^6.29.1"
   }
 }
