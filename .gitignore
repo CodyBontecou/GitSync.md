@@ -81,3 +81,7 @@ docs/qa/**/scratch/
 docs/qa/**/*.log
 docs/qa/**/*.log.gz
 *.incomplete.*
+
+# Python
+__pycache__/
+*.pyc
