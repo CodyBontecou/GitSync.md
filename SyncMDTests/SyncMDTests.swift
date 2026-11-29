@@ -14649,6 +14649,36 @@ final class Issue180RefLockTests: XCTestCase {
         XCTAssertEqual(head, fixture.baseSHA)
     }
 
+    /// A lock that can't be created for another reason (read-only or
+    /// permission-restricted folder) names the lock path and the OS error.
+    func testIndexLockPermissionFailureNamesPathAndReason() async throws {
+        let fm = FileManager.default
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-Issue180IndexPermission")
+        let gitDir = repoURL.appendingPathComponent(".git", isDirectory: true)
+        defer {
+            try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: gitDir.path)
+            try? fm.removeItem(at: repoURL)
+        }
+        try "note\n".write(to: repoURL.appendingPathComponent("Note.md"), atomically: true, encoding: .utf8)
+        let gitDirPath = gitDir.path
+        let service = LocalGitService(localURL: repoURL, stageAllBeforeWrite: {
+            try? FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: gitDirPath)
+        })
+
+        do {
+            try await service.stageAll()
+            XCTFail("Creating index.lock in a read-only Git directory must fail")
+        } catch LocalGitError.lockFileUnavailable(let path, let existedSince, let reason) {
+            XCTAssertEqual(URL(fileURLWithPath: path).resolvingSymlinksInPath(),
+                           gitDir.appendingPathComponent("index.lock").resolvingSymlinksInPath())
+            XCTAssertNil(existedSince, "The lock did not exist; the reason is the OS error")
+            XCTAssertEqual(reason, String(cString: strerror(EACCES)))
+            let message = LocalGitError.lockFileUnavailable(path: path, existedSince: nil, reason: reason)
+                .localizedDescription
+            XCTAssertTrue(message.contains(path) && message.contains(reason), message)
+        }
+    }
+
     func testVanishedLockIsNotReportedAsJustCreated() {
         let missing = FileManager.default.temporaryDirectory
             .appendingPathComponent("SyncMD-Issue180-\(UUID().uuidString)/HEAD.lock").path

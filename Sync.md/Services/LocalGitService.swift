@@ -474,9 +474,10 @@ nonisolated private final class GitIndexFileLock {
             // lock: it may belong to another app, even if it looks abandoned.
             if errno == EEXIST, waitTimeout <= 0 { throw LocalGitError.indexLocked }
             guard errno == EEXIST else {
-                throw LocalGitError.commitFailed(
-                    String(localized: "Could not stage all local file changes before push.")
-                )
+                // Permission denied, read-only or provider-backed folder:
+                // name the lock and the OS reason (issue #180).
+                let reason = String(cString: strerror(errno))
+                throw LocalGitError.lockFileUnavailable(path: lockPath, existedSince: nil, reason: reason)
             }
             let remaining = deadline - ProcessInfo.processInfo.systemUptime
             guard remaining > 0 else { throw LocalGitError.indexLocked }
