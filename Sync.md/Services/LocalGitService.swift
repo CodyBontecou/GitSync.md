@@ -637,8 +637,11 @@ nonisolated private final class GitIndexFileLock {
 ///
 /// Right after each ref or index lock is taken, an entry for it is written to
 /// `<gitdir>/gitsync-locks.json` with the lock file's device, inode and birth
-/// time. It can only be written after the lock exists, because the entry
-/// identifies that file. The entries are removed when the locked section ends.
+/// time, its path relative to the Git directory (so it survives iOS moving the
+/// app's data container) and this install's ID (so a journal synced between
+/// devices only ever loses entries from the device that wrote them). It can
+/// only be written after the lock exists, because the entry identifies that
+/// file. The entries are removed when the locked section ends.
 /// If the app is killed in between (iOS terminating a suspended pull, a crash),
 /// the next operation finds entries from a process that is gone and removes
 /// exactly those lock files, and only while they are still the same files.
@@ -655,15 +658,40 @@ nonisolated enum GitOwnLockJournal {
     /// the OS reuses the old pid.
     static let sessionID = UUID().uuidString
 
+    /// Identifies this install of the app, kept in UserDefaults (outside the
+    /// vault). A vault in iCloud Drive or another synced folder shares its
+    /// journal between devices; entries from another install are never
+    /// removed or rewritten here, because that device may still hold the lock.
+    static let installID: String = {
+        let key = "GitOwnLockJournal.installID"
+        if let existing = UserDefaults.standard.string(forKey: key), !existing.isEmpty { return existing }
+        let created = UUID().uuidString
+        UserDefaults.standard.set(created, forKey: key)
+        return created
+    }()
+
     struct Entry: Codable, Equatable {
         let session: String
         /// Diagnostic only.
         let pid: Int32
+        /// Relative to the Git directory (`HEAD.lock`, `refs/heads/main.lock`),
+        /// so an entry still matches after iOS moves the app's data container.
+        /// A lock outside the Git directory (a worktree's common directory),
+        /// or an entry from an earlier build, holds an absolute path.
         let path: String
         let device: Int64
         let inode: UInt64
         let birthSeconds: Int
         let birthNanoseconds: Int
+        /// The install that wrote the entry. Missing in entries from earlier
+        /// builds, which are treated as this install's own.
+        var installID: String? = nil
+
+        var isThisInstall: Bool { installID == nil || installID == GitOwnLockJournal.installID }
+
+        func absolutePath(gitDir: String) -> String {
+            path.hasPrefix("/") ? path : gitDir + path
+        }
     }
 
     private static let mutex = NSLock()
@@ -692,13 +720,13 @@ nonisolated enum GitOwnLockJournal {
         deinit { end() }
 
         func record(lockPath: String) {
-            guard let entry = GitOwnLockJournal.entry(forLockAt: lockPath) else { return }
+            guard let entry = GitOwnLockJournal.entry(forLockAt: lockPath, gitDir: gitDir) else { return }
             GitOwnLockJournal.mutex.lock()
             defer { GitOwnLockJournal.mutex.unlock() }
-            recorded.removeAll { $0.path == lockPath }
+            recorded.removeAll { $0.path == entry.path }
             recorded.append(entry)
             var entries = GitOwnLockJournal.readEntries(gitDir: gitDir)
-            entries.removeAll { $0.path == lockPath }
+            entries.removeAll { $0.isThisInstall && $0.absolutePath(gitDir: gitDir) == lockPath }
             entries.append(entry)
             GitOwnLockJournal.writeEntries(entries, gitDir: gitDir)
         }
@@ -711,12 +739,16 @@ nonisolated enum GitOwnLockJournal {
             let remaining = (GitOwnLockJournal.openSections[gitDir] ?? 1) - 1
             GitOwnLockJournal.openSections[gitDir] = remaining > 0 ? remaining : nil
             guard !recorded.isEmpty else { return }
-            for entry in recorded where GitOwnLockJournal.isSameFile(entry) {
-                entry.path.withCString { _ = Darwin.unlink($0) }
+            for entry in recorded where GitOwnLockJournal.isSameFile(entry, gitDir: gitDir) {
+                entry.absolutePath(gitDir: gitDir).withCString { _ = Darwin.unlink($0) }
             }
             let mine = Set(recorded.map(\.path))
             var entries = GitOwnLockJournal.readEntries(gitDir: gitDir)
-            entries.removeAll { $0.session == GitOwnLockJournal.sessionID && mine.contains($0.path) }
+            entries.removeAll {
+                $0.installID == GitOwnLockJournal.installID
+                    && $0.session == GitOwnLockJournal.sessionID
+                    && mine.contains($0.path)
+            }
             GitOwnLockJournal.writeEntries(entries, gitDir: gitDir)
         }
 
@@ -725,10 +757,11 @@ nonisolated enum GitOwnLockJournal {
         }
     }
 
-    /// Removes lock files this app left behind in `gitDir`: entries from an
-    /// earlier run of the app, or from this run when it has no
-    /// locked section open there (a leaked lock). A lock is removed only when
-    /// it is still the very file that was recorded. Returns the removed paths.
+    /// Removes lock files this install left behind in `gitDir`: entries from
+    /// an earlier run of the app, or from this run when it has no locked
+    /// section open there (a leaked lock). A lock is removed only when it is
+    /// still the very file that was recorded. Entries written by another
+    /// device are left in the journal as they are. Returns the removed paths.
     @discardableResult
     static func recoverStaleLocks(gitDir rawGitDir: String) -> [String] {
         let gitDir = Section.normalized(rawGitDir)
@@ -741,16 +774,18 @@ nonisolated enum GitOwnLockJournal {
         var removed: [String] = []
         for entry in entries {
             // Only GitSync.md writes this journal and iOS runs one instance of
-            // it, so an entry from another session belongs to a run that ended.
-            let ownerGone = entry.session != sessionID || !hasOpenSection
+            // it, so an entry from another session of this install belongs to
+            // a run that ended.
+            let ownerGone = entry.isThisInstall && (entry.session != sessionID || !hasOpenSection)
             guard ownerGone else {
                 kept.append(entry)
                 continue
             }
             // Gone already, or a different file now that is not ours to remove.
-            guard isSameFile(entry) else { continue }
-            if entry.path.withCString({ Darwin.unlink($0) == 0 || errno == ENOENT }) {
-                removed.append(entry.path)
+            guard isSameFile(entry, gitDir: gitDir) else { continue }
+            let path = entry.absolutePath(gitDir: gitDir)
+            if path.withCString({ Darwin.unlink($0) == 0 || errno == ENOENT }) {
+                removed.append(path)
             } else {
                 kept.append(entry)
             }
@@ -759,27 +794,30 @@ nonisolated enum GitOwnLockJournal {
         return removed
     }
 
-    /// True while `entry.path` is still the exact file that was recorded.
-    fileprivate static func isSameFile(_ entry: Entry) -> Bool {
-        guard let current = self.entry(forLockAt: entry.path) else { return false }
+    /// True while the entry's lock is still the exact file that was recorded.
+    fileprivate static func isSameFile(_ entry: Entry, gitDir: String) -> Bool {
+        guard let current = self.entry(forLockAt: entry.absolutePath(gitDir: gitDir), gitDir: gitDir) else {
+            return false
+        }
         return current.device == entry.device
             && current.inode == entry.inode
             && current.birthSeconds == entry.birthSeconds
             && current.birthNanoseconds == entry.birthNanoseconds
     }
 
-    fileprivate static func entry(forLockAt path: String) -> Entry? {
+    fileprivate static func entry(forLockAt path: String, gitDir: String) -> Entry? {
         var info = stat()
         guard path.withCString({ Darwin.lstat($0, &info) }) == 0,
               (info.st_mode & S_IFMT) == S_IFREG else { return nil }
         return Entry(
             session: sessionID,
             pid: getpid(),
-            path: path,
+            path: path.hasPrefix(gitDir) ? String(path.dropFirst(gitDir.count)) : path,
             device: Int64(info.st_dev),
             inode: UInt64(info.st_ino),
             birthSeconds: Int(info.st_birthtimespec.tv_sec),
-            birthNanoseconds: Int(info.st_birthtimespec.tv_nsec)
+            birthNanoseconds: Int(info.st_birthtimespec.tv_nsec),
+            installID: installID
         )
     }
 

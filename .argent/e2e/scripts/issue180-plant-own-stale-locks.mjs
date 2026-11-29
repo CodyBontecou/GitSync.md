@@ -9,7 +9,7 @@ const gitDir = fixtureGitDir();
 const entries = LOCKS.map((name) => {
   const lock = path.join(gitDir, name);
   fs.writeFileSync(lock, 'interrupted\n', { flag: 'wx' });
-  return journalEntry(lock, 'e2e-earlier-run');
+  return journalEntry(gitDir, name, 'e2e-earlier-run');
 });
 fs.writeFileSync(path.join(gitDir, JOURNAL), JSON.stringify(entries));
 console.log(`planted ${LOCKS.join(', ')} + ${JOURNAL} in ${gitDir}`);

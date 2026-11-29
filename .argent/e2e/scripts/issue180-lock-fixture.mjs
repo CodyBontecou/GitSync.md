@@ -20,13 +20,15 @@ export function fixtureGitDir() {
 export const LOCKS = ['HEAD.lock', 'refs/heads/main.lock', 'index.lock'];
 export const JOURNAL = 'gitsync-locks.json';
 
-/// Journal entry in the shape GitOwnLockJournal.Entry decodes.
-export function journalEntry(lockPath, session) {
-  const s = fs.lstatSync(lockPath, { bigint: true });
+/// Journal entry in the shape GitOwnLockJournal.Entry decodes. The path is
+/// relative to the Git directory, as the app writes it. No installID: like an
+/// entry from an earlier build, it counts as the simulator app's own.
+export function journalEntry(gitDir, name, session) {
+  const s = fs.lstatSync(path.join(gitDir, name), { bigint: true });
   return {
     session,
     pid: 1,
-    path: lockPath,
+    path: name,
     device: Number(s.dev),
     inode: Number(s.ino),
     birthSeconds: Number(s.birthtimeNs / 1_000_000_000n),

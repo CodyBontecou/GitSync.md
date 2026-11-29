@@ -14506,18 +14506,31 @@ final class Issue180RefLockTests: XCTestCase {
         return path.hasSuffix("/") ? path : path + "/"
     }
 
-    private func journalEntry(forFileAt path: String, session: String) throws -> GitOwnLockJournal.Entry {
+    /// Without `recordedPath` the entry holds the absolute path and no install
+    /// ID, as earlier builds wrote it.
+    private func journalEntry(
+        forFileAt path: String,
+        session: String,
+        recordedPath: String? = nil,
+        installID: String? = nil
+    ) throws -> GitOwnLockJournal.Entry {
         var info = stat()
         XCTAssertEqual(lstat(path, &info), 0, path)
         return GitOwnLockJournal.Entry(
             session: session,
             pid: 1,
-            path: path,
+            path: recordedPath ?? path,
             device: Int64(info.st_dev),
             inode: UInt64(info.st_ino),
             birthSeconds: Int(info.st_birthtimespec.tv_sec),
-            birthNanoseconds: Int(info.st_birthtimespec.tv_nsec)
+            birthNanoseconds: Int(info.st_birthtimespec.tv_nsec),
+            installID: installID
         )
+    }
+
+    private func readJournal(gitDir: String) throws -> [GitOwnLockJournal.Entry] {
+        let data = try Data(contentsOf: URL(fileURLWithPath: gitDir + GitOwnLockJournal.fileName))
+        return try JSONDecoder().decode([GitOwnLockJournal.Entry].self, from: data)
     }
 
     private func writeJournal(_ entries: [GitOwnLockJournal.Entry], gitDir: String) throws {
@@ -14743,6 +14756,77 @@ final class Issue180RefLockTests: XCTestCase {
         }
         XCTAssertEqual(results.filter { if case .updated = $0 { true } else { false } }.count, 1)
         assertNoLockFiles(fixture)
+    }
+
+    /// iOS can move the app's data container after an update. Entries hold
+    /// paths relative to the Git directory, so locks a killed pull left
+    /// behind are still cleared at the repository's new path.
+    func testMovedRepositoryStillClearsRecordedLocks() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180MovedRepo")
+        let fm = FileManager.default
+        let movedURL = fm.temporaryDirectory.appendingPathComponent(
+            "SyncMD-Issue180MovedRepo-New-\(UUID().uuidString)", isDirectory: true
+        )
+        defer {
+            fixture.cleanup()
+            try? fm.removeItem(at: movedURL)
+        }
+        let oldGitDir = try gitDirPath(fixture)
+        var entries: [GitOwnLockJournal.Entry] = []
+        for relative in ["HEAD.lock", "refs/heads/main.lock", "index.lock"] {
+            let path = oldGitDir + relative
+            try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: path))
+            entries.append(try journalEntry(forFileAt: path, session: "earlier-run",
+                                            recordedPath: relative, installID: GitOwnLockJournal.installID))
+        }
+        try writeJournal(entries, gitDir: oldGitDir)
+
+        try fm.moveItem(at: fixture.repoURL, to: movedURL)
+        let moved = Fixture(repoURL: movedURL, originURL: fixture.originURL,
+                            baseSHA: fixture.baseSHA, remoteSHA: fixture.remoteSHA)
+        XCTAssertTrue(fm.fileExists(atPath: moved.gitDir.appendingPathComponent("HEAD.lock").path))
+
+        let execution = try await LocalGitService(localURL: movedURL).executePullOnly(pat: "", expectedBranch: "main")
+
+        XCTAssertEqual(execution.pullResult?.updated, true)
+        XCTAssertEqual(execution.pullResult?.newCommitSHA, fixture.remoteSHA)
+        assertNoLockFiles(moved)
+    }
+
+    /// A vault in a synced folder shares its journal between devices. Another
+    /// device's entry is neither acted on nor dropped, even when its file
+    /// matches, because that device may still hold the lock.
+    func testOtherDevicesJournalEntriesAreLeftUntouched() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180OtherDevice-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let headLock = gitDir + "HEAD.lock"
+        try Data().write(to: URL(fileURLWithPath: headLock))
+        let other = try journalEntry(forFileAt: headLock, session: "other-device-session",
+                                     recordedPath: "HEAD.lock", installID: "other-device")
+        try writeJournal([other], gitDir: gitDir)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: headLock), "Another device's lock is not removed")
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [other], "Another device's entry stays in the journal")
+
+        // This device's own locked section records and releases its locks
+        // without rewriting the other device's entry.
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        let indexLock = gitDir + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        section.record(lockPath: indexLock)
+        let during = try readJournal(gitDir: gitDir)
+        XCTAssertEqual(during.first, other)
+        XCTAssertEqual(during.last?.path, "index.lock", "This install records paths relative to the Git directory")
+        XCTAssertEqual(during.last?.installID, GitOwnLockJournal.installID)
+        section.end()
+
+        XCTAssertFalse(fm.fileExists(atPath: indexLock))
+        XCTAssertTrue(fm.fileExists(atPath: headLock))
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [other])
     }
 
     func testLockJournalSectionRemovesOnlyItsOwnLeakedLock() throws {
