@@ -147,7 +147,7 @@
           <tr><th scope="row">iCloud Drive</th><td>Yes, in iCloud.</td><td>Not as a backup. Obsidian lists iCloud among the services that sync notes between devices, and says syncing is not a backup.</td><td>Not documented by Obsidian as a history source.</td><td>Yes.</td></tr>
           <tr><th scope="row">Git with a remote</th><td>Yes, once you push.</td><td>Yes, for anything that was committed.</td><td>Every pushed commit, until you delete the history.</td><td>Yes, with a Git client such as GitSync.md.</td></tr>
           </tbody></table></div>
-        <p>Two limits apply to Git. It records only what you commit, so an edit you never committed is not in history. And it protects only what reached the remote. For the full comparison of sync methods, see <a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives by device</a> and <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git for Obsidian</a>. If you are weighing a subscription, the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync cost calculator</a> compares the cost with Git.</p>
+        <p>Two limits apply to Git. It records only what you commit, so an edit you never committed is not in history. And it protects only what reached the remote. For the full comparison of sync methods, see <a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives by device</a> and <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git for Obsidian</a>. If you are weighing a subscription, the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync cost calculator</a> compares the cost with Git. For the limits side by side, including Sync’s 1 month and 12 months of history, see <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>.</p>
 
         <h2 id="setup">Set up Git as the backup layer</h2>
         <p>This is the short version. <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a> has the full setup, and <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a> covers the phone side.</p>
@@ -174,7 +174,7 @@
         <ol>
           <li><strong>Find the commit.</strong> List the commits that changed the file. See <a href="https://git-scm.com/docs/git-log" target="_blank" rel="noopener">git log</a>.
 <pre tabindex="0" role="region" aria-label="List commits that changed a note"><code>git log --oneline -- "Projects/Plan.md"</code></pre></li>
-          <li><strong>Check it.</strong> Compare the old version with the current one: <code>git diff &lt;commit&gt; -- "Projects/Plan.md"</code>.</li>
+          <li><strong>Check it.</strong> Compare the old version with the current one: <code>git diff &lt;commit&gt; -- "Projects/Plan.md"</code>. Without a terminal, paste both versions into the <a href="/tools/markdown-diff">free Markdown diff tool</a>, which compares them word by word in your browser.</li>
           <li><strong>Restore it.</strong> This overwrites the file in your working folder with the old version, so make sure the current content is committed or copied first. See <a href="https://git-scm.com/docs/git-restore" target="_blank" rel="noopener">git restore</a>.
 <pre tabindex="0" role="region" aria-label="Restore an earlier version of a note"><code>git restore --source=&lt;commit&gt; -- "Projects/Plan.md"
 git add "Projects/Plan.md"

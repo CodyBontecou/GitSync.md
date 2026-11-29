@@ -177,7 +177,7 @@ Bring the agenda.</code></pre>
         <pre tabindex="0" role="region" aria-label="Resolved example note"><code>## Planning call
 Start: 11:00
 Bring the budget draft and the agenda.</code></pre>
-        <p>Review the entire note, including lines outside the edited paragraph. If you manually edited conflict markers, confirm that marker lines are gone and that the intended text remains.</p>
+        <p>Review the entire note, including lines outside the edited paragraph. If you manually edited conflict markers, confirm that marker lines are gone and that the intended text remains. If a file still has <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> lines, paste the file into the <a href="/tools/markdown-diff">free Markdown diff tool</a> to resolve it in your browser.</p>
 
         <h3 id="special-files">Attachments, renamed files, and deletions</h3>
         <p>Binary attachments cannot be merged as text in GitSync.md’s editor. Conflict Center lets you select Ours or Theirs at the file level. If you need both versions, preserve independent copies before picking one.</p>
@@ -199,6 +199,7 @@ Bring the budget draft and the agenda.</code></pre>
           <li>Use one Git automation path for a working copy while you establish a reliable routine.</li>
           <li>Keep device-specific settings out of shared commits when they create repeated noise.</li>
         </ol>
+        <p>Sharing a vault with other people raises the odds of overlap; <a href="/blog/share-obsidian-vault-github#rules">the shared-vault house rules</a> help.</p>
         <p>Automatic syncing cannot infer the meaning of conflicting sentences. Read <a href="/blog/obsidian-git-background-sync-iphone">the background-sync guide</a> for the states that stop automatic work. If you prefer integrated syncing instead of managing Git history, compare <a href="/compare/obsidian-sync-vs-git">Obsidian Sync and Git</a>.</p>
         <div class="related-card"><h2>Continue your workflow</h2><ul>
           <li><a href="/blog/obsidian-git-iphone-ipad">Obsidian Git setup for iPhone and iPad</a></li>

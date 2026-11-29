@@ -20,9 +20,10 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 ## iPhone and iPad workflows
 
 - [Guide index](https://gitsync.md/blog/): All setup and troubleshooting articles.
-- [Obsidian setup](https://gitsync.md/blog/obsidian-git-iphone-ipad): Choose the appropriate Git vault workflow.
+- [Obsidian Git on iOS](https://gitsync.md/blog/obsidian-git-iphone-ipad): Compare Git options for Obsidian on iPhone and iPad, then clone, edit, pull and push a vault.
 - [Obsidian Connect](https://gitsync.md/blog/gitsync-connect-obsidian-git): Companion plugin and credential handoff.
 - [Publish a local folder](https://gitsync.md/blog/create-git-repository-iphone): Review local files and create a private GitHub repository.
+- [Share a vault with others on GitHub](https://gitsync.md/blog/share-obsidian-vault-github): Invite collaborators to a private repo, clone it on every device, and avoid token and conflict problems. Git is not live co-editing.
 - [Clone a GitHub repository](https://gitsync.md/blog/clone-github-repository-iphone): Clone and verify the working copy.
 - [Shortcuts automation](https://gitsync.md/blog/shortcuts-automation-ios): Native pull, push, and sync actions and their safety stops.
 - [Background sync](https://gitsync.md/blog/obsidian-git-background-sync-iphone): iOS scheduling limits and supported alternatives.
@@ -39,6 +40,9 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Sync Obsidian with GitLab on iPhone, iPad and Android](https://gitsync.md/blog/obsidian-gitlab-sync): gitlab.com and self-managed GitLab with an HTTPS personal access token (read_repository and write_repository) or an SSH key, host-key checks, cloning with GitSync.md, and GitLab-specific push and token errors.
 - [Obsidian with Syncthing on iPhone and iPad](https://gitsync.md/blog/obsidian-syncthing-iphone): Third-party iOS clients (Synctrain, Möbius Sync), pairing, folder and Obsidian limits, .stignore example, conflict files, and when Git is simpler for the phone.
 - [Obsidian and Google Drive](https://gitsync.md/blog/obsidian-google-drive-sync): Per-device verdicts for Google Drive, OneDrive and Dropbox on desktop, Android and iPhone, Remotely Save free vs PRO, one sync method per vault, and moving a vault to Git.
+- [Obsidian Git plugin: commands, settings and errors](https://gitsync.md/blog/obsidian-git-plugin): Reference for the Obsidian Git community plugin: command palette names, settings grouped by job, a desktop vs mobile table, an error lookup (Cannot run Git command, xcrun, gpg, LFS) and when a native Git app is better on a phone.
+- [Where your Obsidian vault is stored and how to move it](https://gitsync.md/blog/obsidian-vault-location): Vault folder vs global settings by platform (desktop, iPhone/iPad Files app, Android), show hidden folders, Move/Rename/Remove vault, iCloud to local on iPhone, and moving a Git-backed vault with .git and .obsidian intact.
+- [Obsidian iCloud sync: set up and fix it](https://gitsync.md/blog/obsidian-icloud-sync): Official iCloud steps for iPhone, iPad and Mac, Keep Downloaded and Optimize Mac Storage, a checklist for notes or a vault not showing up, and when to move to Git.
 - [Back up an Obsidian vault with Git](https://gitsync.md/blog/obsidian-backup-git): Sync vs backup vs version history, a backup routine that includes notes written on iPhone, tested commands to restore a changed note, a deleted note or a folder, and a checklist.
 
 ## Publish
@@ -48,6 +52,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 ## Compare syncing methods
 
 - [GitSync vs GitSync.md: two different apps](https://gitsync.md/compare/gitsync-vs-gitsync-md): Two unrelated apps with similar names, compared by platform, license, price, auth and Obsidian workflow, with sources and a checked date.
+- [Best Git clients for Android (2026)](https://gitsync.md/compare/best-git-client-android): GitSync.md, MGit, Gitling, PuppyGit, GitJournal, Termux and GitHub Mobile compared by job, SSH, folder access and last release date, with sources and a checked date.
 - [Best Git clients for iPhone and iPad (2026)](https://gitsync.md/compare/best-git-client-ios): GitSync.md, Working Copy, Phogit, GitHub Mobile, a-Shell and iSH compared by job, push pricing, Files access, authentication and Android, with sources and a checked date.
 - [Obsidian Sync alternatives](https://gitsync.md/compare/obsidian-sync-alternatives): iCloud, Git, Syncthing, Self-hosted LiveSync, Remotely Save and Obsidian Sync compared by device, cost model, history, conflicts and iPhone caveats.
 - [iCloud vs Git for Obsidian](https://gitsync.md/compare/icloud-vs-git-obsidian): Device compatibility, folder locations, history, privacy, and switching methods.
@@ -57,6 +62,9 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 
 - [Obsidian Sync cost calculator](https://gitsync.md/tools/obsidian-sync-cost-calculator): Client-side calculator for whether a vault fits Sync Standard or Plus, and its multi-year cost next to Git and iCloud. Prices and limits are dated on the page.
 - [Obsidian .gitignore generator](https://gitsync.md/tools/obsidian-gitignore-generator): Client-side generator for a commented .gitignore for an Obsidian vault: notes-only, shared-settings or everything-except-device-state presets, custom config folder name, and rules that never ignore a parent directory before negating a child.
+- [Markdown diff](https://gitsync.md/tools/markdown-diff): Client-side tool that compares two versions of a Markdown note line by line and word by word, and resolves Git conflict markers (default and diff3/zdiff3 styles) by keeping ours, theirs or both.
+- [Markdown table generator](https://gitsync.md/tools/markdown-table-generator): Client-side tool that builds or edits Markdown tables for GitHub and Obsidian: imports Markdown tables, CSV and spreadsheet TSV, escapes pipes (including wikilink aliases), and writes aligned or compact output for smaller Git diffs.
+- [Markdown preview](https://gitsync.md/tools/markdown-preview): Client-side tool that renders a pasted or opened Markdown note the way GitHub and the way Obsidian show it, lists the Obsidian-only syntax (wikilinks, embeds, callouts, highlights, comments, tags, front matter) that GitHub shows differently, and copies or downloads GitHub-flavored HTML.
 - [GitHub token link builder](https://gitsync.md/tools/github-token-generator): Client-side builder for a pre-filled GitHub fine-grained personal access token link with least-privilege presets for Obsidian Git, Git apps, read-only clones and GitHub Actions publishing. It cannot pre-select the repository.
 
 ## Reading this site
