@@ -174,14 +174,8 @@ steps:
         text: STATUS VON HINTERGRUND-SYNC
         role: heading
       timeoutMs: 5000
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: In Hintergrund-Sync einbezogen, 1
-      timeoutMs: 5000
-  - echo: Status section reads "Status von Hintergrund-Sync" with the fixture vault
-      "In Hintergrund-Sync einbezogen". Scroll to the bottom data section
+  - echo: Status section reads "Status von Hintergrund-Sync". Scroll to the bottom data
+      section, where the fixture vault shows "In Hintergrund-Sync einbezogen"
   - tool: gesture-swipe
     args:
       fromX: 0.5
@@ -195,4 +189,12 @@ steps:
       selector:
         text: DATEN & DATENSCHUTZ
         role: heading
+      timeoutMs: 5000
+  # Checked after the last scroll: after the previous swipe the row can sit just
+  # below the screen edge, depending on where the earlier swipe stopped.
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: In Hintergrund-Sync einbezogen, 1
       timeoutMs: 5000
