@@ -153,6 +153,11 @@ actor RepositoryOperationCoordinator {
         try await acquire(key)
         do {
             try Task.checkCancellation()
+            // Every leased operation starts without the lock files a crashed
+            // run of this app left behind (issue #180). The Git tab hides
+            // those locks on the strength of this, so it must cover branch
+            // switches, merges, stashes and the rest, not only pulls.
+            await Task.detached { LocalGitService.recoverOwnStaleLocks(localURL: url) }.value
             let result = try await operation()
             release(key)
             return result

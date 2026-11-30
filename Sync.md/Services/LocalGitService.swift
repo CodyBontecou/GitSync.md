@@ -843,6 +843,10 @@ nonisolated enum GitOwnLockJournal {
     private static let mutex = NSLock()
     /// Locked sections currently open in this process, per Git directory.
     nonisolated(unsafe) private static var openSections: [String: Int] = [:]
+    /// Lock files (absolute paths) that `recoverStaleLocks` tried and failed
+    /// to remove in this run. `staleOwnLockPaths` leaves them out, so the
+    /// status query shows them and the user can still remove them by hand.
+    nonisolated(unsafe) private static var failedRecoveryPaths: Set<String> = []
 
     /// One locked critical section. Call `record` after each lock is taken
     /// and `end` once every lock is released. `end` also removes any recorded
@@ -872,6 +876,7 @@ nonisolated enum GitOwnLockJournal {
             defer { GitOwnLockJournal.mutex.unlock() }
             recorded.removeAll { $0.path == entry.path }
             recorded.append(entry)
+            GitOwnLockJournal.failedRecoveryPaths.remove(lockPath)
             guard var entries = GitOwnLockJournal.readEntries(gitDir: gitDir) else { return }
             entries.removeAll { $0.isThisInstall && $0.absolutePath(gitDir: gitDir) == lockPath }
             entries.append(entry)
@@ -960,8 +965,10 @@ nonisolated enum GitOwnLockJournal {
                 let path = entry.absolutePath(gitDir: gitDir)
                 if path.withCString({ Darwin.unlink($0) == 0 || errno == ENOENT }) {
                     removed.append(path)
+                    failedRecoveryPaths.remove(path)
                 } else {
                     kept.append(entry)
+                    failedRecoveryPaths.insert(path)
                 }
             case .restoreOldIndex:
                 let path = entry.absolutePath(gitDir: gitDir)
@@ -969,7 +976,13 @@ nonisolated enum GitOwnLockJournal {
                 let restored = path.withCString { lock in
                     indexPath.withCString { index in Darwin.rename(lock, index) == 0 }
                 }
-                if restored { removed.append(path) } else { kept.append(entry) }
+                if restored {
+                    removed.append(path)
+                    failedRecoveryPaths.remove(path)
+                } else {
+                    kept.append(entry)
+                    failedRecoveryPaths.insert(path)
+                }
             }
         }
         if kept != entries { writeEntries(kept, gitDir: gitDir) }
@@ -978,6 +991,8 @@ nonisolated enum GitOwnLockJournal {
 
     /// The lock files `recoverStaleLocks` would remove right now, without
     /// touching anything. Safe to call without the repository lease.
+    /// Leaves out locks whose removal already failed in this run: recovery
+    /// will not get further with them, so the user has to see them.
     static func staleOwnLockPaths(gitDir rawGitDir: String, now: Date = Date()) -> Set<String> {
         let gitDir = Section.normalized(rawGitDir)
         mutex.lock()
@@ -986,7 +1001,9 @@ nonisolated enum GitOwnLockJournal {
         var paths: Set<String> = []
         for entry in entries {
             switch plan(for: entry, gitDir: gitDir, now: now) {
-            case .unlink, .restoreOldIndex: paths.insert(entry.absolutePath(gitDir: gitDir))
+            case .unlink, .restoreOldIndex:
+                let path = entry.absolutePath(gitDir: gitDir)
+                if !failedRecoveryPaths.contains(path) { paths.insert(path) }
             case .keep, .drop: break
             }
         }
@@ -6443,10 +6460,11 @@ extension LocalGitService {
     private static func indexLockStatus(localURL: URL) -> GitIndexLockStatus? {
         let gitDir = gitDirectoryPath(localURL: localURL)
         // Locks this app left behind in an earlier, crashed run are not
-        // reported: the next Git operation removes them under the repository
-        // lease (issue #180), so only foreign locks reach the user. This is a
-        // status query that runs without the lease, so it never removes or
-        // moves anything itself.
+        // reported: every Git operation removes them when it takes the
+        // repository lease (`recoverOwnStaleLocks`, issue #180), so only
+        // foreign locks, and own locks whose removal failed, reach the user.
+        // This is a status query that runs without the lease, so it never
+        // removes or moves anything itself.
         let ownStale = Set(GitOwnLockJournal.staleOwnLockPaths(gitDir: gitDir).map(Self.resolvedPath))
         let fm = FileManager.default
         var candidates = [gitDir + "index.lock", gitDir + "HEAD.lock"]
@@ -6467,6 +6485,23 @@ extension LocalGitService {
             )
         }
         return nil
+    }
+
+    /// Clears the lock files an earlier, interrupted run of this app left in
+    /// the repository at `localURL` (`GitOwnLockJournal.recoverStaleLocks`).
+    /// `RepositoryOperationCoordinator` calls it each time it grants the
+    /// repository lease, so every Git operation starts without them, not only
+    /// the ones that take a ref or index lock themselves. A folder with no
+    /// Git directory or no journal is left untouched.
+    nonisolated static func recoverOwnStaleLocks(localURL: URL) {
+        let dotGit = localURL.appendingPathComponent(".git")
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: dotGit.path, isDirectory: &isDirectory) else { return }
+        // A plain `.git` folder needs no libgit2 lookup; a `.git` file
+        // (worktree, submodule) points elsewhere.
+        let gitDir = isDirectory.boolValue ? dotGit.path + "/" : gitDirectoryPath(localURL: localURL)
+        guard FileManager.default.fileExists(atPath: gitDir + GitOwnLockJournal.fileName) else { return }
+        GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir)
     }
 
     /// `path` with symlinks resolved (`/var` → `/private/var`), so lock paths

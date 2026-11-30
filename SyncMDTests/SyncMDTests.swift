@@ -14601,6 +14601,73 @@ final class Issue180RefLockTests: XCTestCase {
         XCTAssertTrue(fm.fileExists(atPath: branchLock), "A replaced lock file is someone else's")
     }
 
+    /// The Git tab hides the app's own stale locks, so every leased
+    /// operation must clear them, not only a pull: a branch switch after a
+    /// crashed fast-forward would otherwise fail with no Remove Lock card.
+    func testEveryLeasedOperationClearsOwnStaleLocksFirst() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180LeasedRecovery")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        var entries: [GitOwnLockJournal.Entry] = []
+        for relative in ["HEAD.lock", "refs/heads/main.lock", "index.lock"] {
+            let path = gitDir + relative
+            try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: path))
+            entries.append(try journalEntry(forFileAt: path, session: "earlier-run", recordedPath: relative))
+        }
+        try writeJournal(entries, gitDir: gitDir)
+        let status = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertNil(status, "Own stale locks are hidden from the Git tab")
+
+        // Creating and switching branches take no journalled lock of their own.
+        let serialized = SerializedGitRepository(
+            base: LocalGitService(localURL: fixture.repoURL), localURL: fixture.repoURL
+        )
+        try await serialized.createBranch(name: "feature")
+        try await serialized.switchBranch(name: "feature")
+
+        for relative in ["HEAD.lock", "refs/heads/main.lock", "index.lock", GitOwnLockJournal.fileName] {
+            XCTAssertFalse(fm.fileExists(atPath: gitDir + relative), "\(relative) must be cleared")
+        }
+        let info = try await LocalGitService(localURL: fixture.repoURL).repoInfo()
+        XCTAssertEqual(info.branch, "feature")
+    }
+
+    /// A lock that recovery could not remove must not stay hidden: the pull
+    /// error tells the user to remove it from the Git tab.
+    func testOwnStaleLockIsShownOnceRecoveryFailsToRemoveIt() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180FailedRecovery")
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headsDir = gitDir + "refs/heads"
+        defer {
+            try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: headsDir)
+            fixture.cleanup()
+        }
+        let branchLock = gitDir + "refs/heads/main.lock"
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: branchLock))
+        let entry = try journalEntry(forFileAt: branchLock, session: "earlier-run",
+                                     recordedPath: "refs/heads/main.lock")
+        try writeJournal([entry], gitDir: gitDir)
+        let hidden = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertNil(hidden, "Hidden while recovery may still remove it")
+
+        // The lock can't be unlinked from a read-only folder.
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: headsDir)
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: branchLock))
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [entry], "The entry stays for a later retry")
+
+        let shown = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertEqual(shown?.fileName, "main.lock", "The user must get the Remove Lock card")
+
+        // Once recovery succeeds, it is gone for good.
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: headsDir)
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [branchLock])
+        let cleared = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertNil(cleared)
+    }
+
     func testFastForwardReportsForeignHEADLockWithPathAndReason() async throws {
         let fixture = try await makeFastForwardFixture("Issue180ForeignLock")
         defer { fixture.cleanup() }
