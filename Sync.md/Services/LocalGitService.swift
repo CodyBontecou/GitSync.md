@@ -926,8 +926,19 @@ nonisolated enum GitOwnLockJournal {
             GitOwnLockJournal.writeEntries(entries, gitDir: gitDir)
         }
 
+        /// `gitDir` with symlinks resolved by `realpath` and a trailing slash.
+        /// libgit2 reports realpath'd paths (`/private/var/mobile/...` on a
+        /// device), while a path built from the vault URL starts `/var/...`.
+        /// The journal keys `openSections` and `failedRecoveryPaths` by these
+        /// paths, so every caller must land on the same form. A directory
+        /// that can't be resolved (missing) is kept as given.
         fileprivate static func normalized(_ gitDir: String) -> String {
-            gitDir.hasSuffix("/") ? gitDir : gitDir + "/"
+            var resolved = gitDir
+            if let raw = Darwin.realpath(gitDir, nil) {
+                resolved = String(cString: raw)
+                free(raw)
+            }
+            return resolved.hasSuffix("/") ? resolved : resolved + "/"
         }
     }
 
@@ -2437,7 +2448,9 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
                 let indexPath = git_index_path(guardedIndex).map { String(cString: $0) } ?? gitRepositoryDirectory(repo) + "index"
                 throw gitHeldLockError(
                     path: indexPath + ".lock",
-                    reason: String(localized: "The Git index is locked. Wait for other Git operations to finish, then try again. If nothing else is using this repository, tap Remove Lock in the vault's Git tab.")
+                    // Shown only when the lock was released after the wait
+                    // gave up, so don't claim it is still held.
+                    reason: String(localized: "Another Git operation holds this lock.")
                 )
             }
             defer { indexLock.release() }

@@ -14668,6 +14668,42 @@ final class Issue180RefLockTests: XCTestCase {
         XCTAssertNil(cleared)
     }
 
+    /// On a device the vault URL starts `/var/mobile/...` while libgit2
+    /// reports `/private/var/mobile/...`. The lease-time recovery builds its
+    /// path from the vault URL, the Git tab from libgit2; a failed removal
+    /// must still surface. A symlinked vault path stands in for `/var`.
+    func testFailedRecoveryThroughSymlinkedVaultPathIsShown() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180SymlinkedRecovery")
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headsDir = gitDir + "refs/heads"
+        let alias = fm.temporaryDirectory.appendingPathComponent("Issue180Alias-\(UUID().uuidString)")
+        try fm.createSymbolicLink(at: alias, withDestinationURL: fixture.repoURL)
+        defer {
+            try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: headsDir)
+            try? fm.removeItem(at: alias)
+            fixture.cleanup()
+        }
+        let branchLock = gitDir + "refs/heads/main.lock"
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: branchLock))
+        let entry = try journalEntry(forFileAt: branchLock, session: "earlier-run",
+                                     recordedPath: "refs/heads/main.lock")
+        try writeJournal([entry], gitDir: gitDir)
+
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: headsDir)
+        LocalGitService.recoverOwnStaleLocks(localURL: alias)
+        XCTAssertTrue(fm.fileExists(atPath: branchLock))
+
+        let shown = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertEqual(shown?.fileName, "main.lock", "The user must get the Remove Lock card")
+        let shownViaAlias = await LocalGitService(localURL: alias).indexLockStatus()
+        XCTAssertEqual(shownViaAlias?.fileName, "main.lock")
+
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: headsDir)
+        LocalGitService.recoverOwnStaleLocks(localURL: alias)
+        XCTAssertFalse(fm.fileExists(atPath: branchLock))
+    }
+
     func testFastForwardReportsForeignHEADLockWithPathAndReason() async throws {
         let fixture = try await makeFastForwardFixture("Issue180ForeignLock")
         defer { fixture.cleanup() }
