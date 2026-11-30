@@ -1,13 +1,34 @@
 ---
 status: active
 covers: [pr#184, issue#180]
-tested: e18bf97d9344a34cfc38f7de7919f98127472143
+tested: b0ee2b29431db05abc40eee6866a7f0343c5320c
 updated: 2026-11-30
 ---
 
 # Git ref locks on fast-forward pull (issue #180, PR #184)
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
+
+## Rerun on `b0ee2b29` (sixth review)
+
+`b0ee2b29` fixes the sixth code review of PR #184:
+
+- A fast-forward takes `index.lock` before `HEAD.lock` and the branch lock, Git's own order. Before, it held both ref locks while it waited up to 3 s for another client's `index.lock`, so that client's commit could fail on `HEAD.lock`. Release order is unchanged: the index lock is released before the ref locks.
+- A lock released just after the wait gave up reports "The lock was released while waiting. Try again." (25 languages). Before, the alert said "Another Git operation holds this lock." in exactly the case where no lock was left. The old string is gone.
+- An index lock that opens its own journal section no longer runs stale-lock recovery before it starts, since its caller may already have read the index. It tries recovery once, only when `index.lock` is busy, as the ref path does.
+- If the install ID can't be loaded or saved, that launch journals nothing. Before, it used a throwaway ID, so its leftover locks looked like another device's and were never cleared automatically.
+- A `gitsync-locks.json` that still can't be decoded after 10 minutes is moved to `gitsync-locks.json.corrupt` and a fresh journal starts. Before, automatic recovery stayed off in that vault for good. The read-only status query never moves it.
+
+| Check | Result |
+| --- | --- |
+| Full `SyncMDTests` | 655 tests, 0 failures. New: `testFastForwardIndexLockWaitHoldsNoRefLock`, `testUndecodableJournalIsMovedAsideAfterGracePeriod`; `testUnreadableInstallIDFileIsNotReplaced` and `testHeldRefLockReasonIsLocalized` updated (`ios-unit-tests-b0ee2b29.txt`) |
+| Without the lock-order change | `testFastForwardIndexLockWaitHoldsNoRefLock` fails (a ref lock was held in 39 of 40 samples while `index.lock` was busy), so the test covers the bug |
+| `issue180-own-stale-locks` | PASS 12/12 (`e2e-own-stale-locks-run-b0ee2b29.txt`) |
+| `issue180-foreign-head-lock` | FAIL at step 25 of 38 in 5 runs; steps 1 to 24 passed every time (`e2e-foreign-head-lock-run-b0ee2b29.txt`, `e2e-foreign-head-lock-b0ee2b29-step25.png`) |
+
+All ran on the iPhone 18 Pro pool simulator (iOS 27.2) with a Debug build of `b0ee2b29`.
+
+The `issue180-foreign-head-lock` failure is in the test, not the app. The steps this change touches passed in every run: the pull fails after the wait with "Could not lock .git/HEAD.lock: the lock file already exists", the foreign `HEAD.lock` stays on disk, and the GIT BRANCH LOCKED card shows. Step 24 is the coordinate tap on Remove Lock at y 0.333. After the swipes that are meant to put the list at a fixed offset, `describe` put the button's frame at y 0.255 to 0.305 in two runs. In the other three it was back near 0.333, and the tap still missed. No UI code changed since `66fe62cf`, where the test passed, so the list's bottom edge, which the swipes pin to, varies between runs. Tapping the button at its measured position by hand opened the "Remove HEAD.lock?" confirmation. Moving the tap to the new position did not make the test pass, so the test is unchanged. It needs a scroll anchor that doesn't depend on the list's height, or an id the runner can see, before it can gate this PR again.
 
 ## Rerun on `e18bf97d` (fifth review)
 
