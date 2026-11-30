@@ -1,7 +1,7 @@
 ---
 status: active
 covers: [pr#184, issue#180]
-tested: 6d247ee5c50ebc649fe4f824182a115f669ce2cf
+tested: dd773edfdab34a141601648dd3ddeb5149c506a1
 updated: 2026-11-30
 ---
 
@@ -9,11 +9,28 @@ updated: 2026-11-30
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
 
+## Rerun on `dd773edf` (third review: nits)
+
+`dd773edf` fixes the nits from the third code review:
+
+- An install-ID file that exists but can't be read (data protection before first unlock, an I/O error) is kept, not replaced; that launch uses a throwaway ID. Before, the file was overwritten, and this install's earlier journal entries then looked like another device's and were never cleared automatically.
+- The index lock retries a lock that disappeared even when the shared 3 s budget is already used up.
+- The short window between the identity check and the `unlink` in stale-lock recovery is documented as accepted.
+- Translator comments for the two "Could not lock %@…" strings say the path starts at `.git/` and the reason is usually a localized sentence.
+
+| Check | Result |
+| --- | --- |
+| Full `SyncMDTests` | 642 tests, 0 failures, 2 skipped. New: `testUnreadableInstallIDFileIsNotReplaced` (`ios-unit-tests-dd773edf.txt`) |
+| `issue180-own-stale-locks` | PASS 12/12 (`e2e-own-stale-locks-run-dd773edf.txt`) |
+| `issue180-foreign-head-lock` | PASS 38/38, with the scroll fix below (`e2e-foreign-head-lock-run-dd773edf.txt`) |
+
+All ran on the iPhone 18 Pro pool simulator (iOS 27.2) with a Debug build of `dd773edf`. The index-lock retry with no budget left has no dedicated test: the timing can't be set up reliably.
+
 ## Flaky Remove Lock tap fixed in `issue180-foreign-head-lock`
 
 The Remove Lock taps are coordinate taps: the e2e runner reads the UIKit view tree, and this SwiftUI screen has no views there with the card's id or text. On 2026-11-30, with the screen from step 19 showing, `assert: { visible: { id: gitIndexLock.remove } }`, `{ text: Remove Lock }` and `{ text: Pull failed }` all failed, and `native-full-hierarchy` reported `ok` with only `UIWindow` > `UITransitionView`. The test used to bring the button on screen with one swipe from wherever the list happened to be, so the button's height varied between runs and the tap sometimes landed on the "Created … ago" line above it.
 
-The test now pins the list to its bottom edge with three full swipes, then swipes back down a fixed 0.4. Remove Lock lands at the same point every time (frame 0.080,0.308,0.841,0.050; identical pixels from two different starting offsets). The confirmation popover now opens below the button, so its confirm tap moved to y 0.611. The return to the top uses two swipes: overscrolling the top much further starts a pull-to-refresh.
+Measured and run on `1e6995df` (the app code there is the same as `6d247ee5`). The test now pins the list to its bottom edge with three full swipes, then swipes back down a fixed 0.4. Remove Lock lands at the same point every time (frame 0.080,0.308,0.841,0.050; identical pixels from two different starting offsets). The confirmation popover now opens below the button, so its confirm tap moved to y 0.611. The return to the top uses two swipes: overscrolling the top much further starts a pull-to-refresh.
 
 | Check | Result |
 | --- | --- |
