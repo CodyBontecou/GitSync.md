@@ -2,6 +2,7 @@
 // -UITestGitToolsFixture seeding writes the fixture vault's path to the
 // simulator's host-shared /tmp, so these scripts can reach its .git folder.
 // Simulator only: never point them at a real device or vault.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -20,9 +21,28 @@ export function fixtureGitDir() {
 export const LOCKS = ['HEAD.lock', 'refs/heads/main.lock', 'index.lock'];
 export const JOURNAL = 'gitsync-locks.json';
 
+/// The simulator app's install ID (GitOwnLockJournal.installID), from its
+/// data container's Application Support folder. Created the way the app
+/// creates it when the app hasn't written one yet; the app then reads it.
+export function appInstallID(gitDir) {
+  const marker = '/Documents/';
+  const at = gitDir.indexOf(marker);
+  if (at < 0) throw new Error(`No app Documents folder in ${gitDir}`);
+  const support = path.join(gitDir.slice(0, at), 'Library', 'Application Support');
+  const file = path.join(support, 'gitsync-lock-install-id');
+  if (fs.existsSync(file)) {
+    const existing = fs.readFileSync(file, 'utf8').trim();
+    if (existing) return existing;
+  }
+  const created = crypto.randomUUID().toUpperCase();
+  fs.mkdirSync(support, { recursive: true });
+  fs.writeFileSync(file, created);
+  return created;
+}
+
 /// Journal entry in the shape GitOwnLockJournal.Entry decodes. The path is
-/// relative to the Git directory, as the app writes it. No installID: like an
-/// entry from an earlier build, it counts as the simulator app's own.
+/// relative to the Git directory and the install ID is the simulator app's,
+/// as the app writes them, so the entry counts as the app's own.
 export function journalEntry(gitDir, name, session) {
   const s = fs.lstatSync(path.join(gitDir, name), { bigint: true });
   return {
@@ -33,6 +53,8 @@ export function journalEntry(gitDir, name, session) {
     inode: Number(s.ino),
     birthSeconds: Number(s.birthtimeNs / 1_000_000_000n),
     birthNanoseconds: Number(s.birthtimeNs % 1_000_000_000n),
+    installID: appInstallID(gitDir),
+    recordedAt: Date.now() / 1000,
   };
 }
 

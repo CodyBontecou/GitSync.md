@@ -14506,13 +14506,14 @@ final class Issue180RefLockTests: XCTestCase {
         return path.hasSuffix("/") ? path : path + "/"
     }
 
-    /// Without `recordedPath` the entry holds the absolute path and no install
-    /// ID, as earlier builds wrote it.
+    /// Without `recordedPath` the entry holds the absolute path, as earlier
+    /// builds wrote it. `installID` defaults to this install's; pass nil for
+    /// an entry from a pre-release build, which counts as another install's.
     private func journalEntry(
         forFileAt path: String,
         session: String,
         recordedPath: String? = nil,
-        installID: String? = nil
+        installID: String? = GitOwnLockJournal.installID
     ) throws -> GitOwnLockJournal.Entry {
         var info = stat()
         XCTAssertEqual(lstat(path, &info), 0, path)
@@ -14936,6 +14937,69 @@ final class Issue180RefLockTests: XCTestCase {
         XCTAssertFalse(fm.fileExists(atPath: indexLock))
         XCTAssertTrue(fm.fileExists(atPath: headLock))
         XCTAssertEqual(try readJournal(gitDir: gitDir), [other])
+    }
+
+    /// No shipped build writes entries without an install ID. One synced in
+    /// from a pre-release build must not let this device remove the lock; the
+    /// entry is only pruned once its lock file is gone.
+    func testJournalEntriesWithoutInstallIDCountAsAnotherInstalls() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180NoInstallID-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let headLock = gitDir + "HEAD.lock"
+        try Data().write(to: URL(fileURLWithPath: headLock))
+        let entry = try journalEntry(forFileAt: headLock, session: "earlier-run", recordedPath: "HEAD.lock", installID: nil)
+        try writeJournal([entry], gitDir: gitDir)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertEqual(GitOwnLockJournal.staleOwnLockPaths(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: headLock), "A lock with an ID-less entry is not removed")
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [entry])
+
+        try fm.removeItem(atPath: headLock)
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertFalse(fm.fileExists(atPath: gitDir + GitOwnLockJournal.fileName),
+                       "Once its lock is gone the ID-less entry is pruned")
+    }
+
+    /// A busy-lock retry runs inside the caller's own section. That section
+    /// must not stop it from clearing a lock an earlier section of this same
+    /// run leaked, and must keep the locks the section itself holds.
+    func testRecoveryInsideASectionClearsALeakFromEarlierInThisRun() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180SameRunLeak-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let leaked = gitDir + "HEAD.lock"
+        try Data().write(to: URL(fileURLWithPath: leaked))
+        try writeJournal([try journalEntry(forFileAt: leaked, session: GitOwnLockJournal.sessionID,
+                                           recordedPath: "HEAD.lock")], gitDir: gitDir)
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir, recover: false)
+        defer { section.end() }
+        let held = gitDir + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: held))
+        section.record(lockPath: held)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [],
+                       "Without `excluding`, an open section of this run keeps its entries")
+        let removed = GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir, excluding: section)
+        XCTAssertEqual(removed.map { ($0 as NSString).lastPathComponent }, ["HEAD.lock"])
+        XCTAssertFalse(fm.fileExists(atPath: leaked))
+        XCTAssertTrue(fm.fileExists(atPath: held), "The caller's own lock is kept")
+        XCTAssertEqual(try readJournal(gitDir: gitDir).map(\.path), ["index.lock"])
+
+        // Another open section of this run still holds recovery back.
+        let other = GitOwnLockJournal.Section(gitDir: gitDir, recover: false)
+        defer { other.end() }
+        try Data().write(to: URL(fileURLWithPath: leaked))
+        try writeJournal(try readJournal(gitDir: gitDir) + [try journalEntry(
+            forFileAt: leaked, session: GitOwnLockJournal.sessionID, recordedPath: "HEAD.lock")], gitDir: gitDir)
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir, excluding: section), [])
+        XCTAssertTrue(fm.fileExists(atPath: leaked))
     }
 
     func testLockJournalSectionRemovesOnlyItsOwnLeakedLock() throws {
@@ -15387,7 +15451,7 @@ final class Issue180RefLockTests: XCTestCase {
             var transaction: OpaquePointer?
             defer { if let transaction { git_transaction_free(transaction) } }
             do {
-                try lockRefsInNewTransactionForTesting(
+                try await lockRefsInNewTransactionForTesting(
                     &transaction, repo: repo, refNames: ["HEAD", "refs/heads/main"],
                     deadline: ProcessInfo.processInfo.systemUptime + 5
                 )
@@ -15488,16 +15552,19 @@ final class Issue180RefLockTests: XCTestCase {
 
         let section = GitOwnLockJournal.Section(gitDir: gitDir, recover: false)
         var busy: OpaquePointer?
-        XCTAssertThrowsError(try lockRefsInNewTransactionForTesting(
-            &busy, repo: repo, refNames: ["HEAD", "refs/heads/main"], journal: section,
-            deadline: ProcessInfo.processInfo.systemUptime + 0.3
-        ))
+        do {
+            try await lockRefsInNewTransactionForTesting(
+                &busy, repo: repo, refNames: ["HEAD", "refs/heads/main"], journal: section,
+                deadline: ProcessInfo.processInfo.systemUptime + 0.3
+            )
+            XCTFail("The branch lock is held, so the transaction must not lock")
+        } catch {}
         if let busy { git_transaction_free(busy) }
         XCTAssertFalse(fm.fileExists(atPath: journalPath), "No attempt locked every ref, so nothing is journaled")
 
         try fm.removeItem(atPath: branchLock)
         var locked: OpaquePointer?
-        try lockRefsInNewTransactionForTesting(
+        try await lockRefsInNewTransactionForTesting(
             &locked, repo: repo, refNames: ["HEAD", "refs/heads/main"], journal: section,
             deadline: ProcessInfo.processInfo.systemUptime + 1
         )
@@ -15588,8 +15655,8 @@ final class Issue180RefLockTests: XCTestCase {
         defer { if let transaction { git_transaction_free(transaction) } }
 
         do {
-            try lockRefsInNewTransactionForTesting(&transaction, repo: repo, refNames: ["HEAD"],
-                                                   deadline: ProcessInfo.processInfo.systemUptime)
+            try await lockRefsInNewTransactionForTesting(&transaction, repo: repo, refNames: ["HEAD"],
+                                                         deadline: ProcessInfo.processInfo.systemUptime)
             XCTFail("A foreign HEAD.lock must not be taken")
         } catch LocalGitError.lockFileUnavailable(let path, _, let reason) {
             XCTAssertEqual(path, headLock)
