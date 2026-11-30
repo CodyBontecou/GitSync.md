@@ -15471,6 +15471,111 @@ final class Issue180RefLockTests: XCTestCase {
         section.end()
     }
 
+    /// Waiting on a busy branch lock must not journal the HEAD lock each
+    /// attempt takes and releases: only a fully locked transaction is
+    /// recorded, so the journal isn't rewritten every 100 ms of the wait.
+    func testRefLocksAreJournaledOnlyOnceTheTransactionIsLocked() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180JournalOnce")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let journalPath = gitDir + GitOwnLockJournal.fileName
+        let branchLock = gitDir + "refs/heads/main.lock"
+        try Data("foreign\n".utf8).write(to: URL(fileURLWithPath: branchLock))
+        var repo: OpaquePointer?
+        defer { if let repo { git_repository_free(repo) } }
+        XCTAssertEqual(git_repository_open(&repo, fixture.repoURL.path), 0)
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir, recover: false)
+        var busy: OpaquePointer?
+        XCTAssertThrowsError(try lockRefsInNewTransactionForTesting(
+            &busy, repo: repo, refNames: ["HEAD", "refs/heads/main"], journal: section,
+            deadline: ProcessInfo.processInfo.systemUptime + 0.3
+        ))
+        if let busy { git_transaction_free(busy) }
+        XCTAssertFalse(fm.fileExists(atPath: journalPath), "No attempt locked every ref, so nothing is journaled")
+
+        try fm.removeItem(atPath: branchLock)
+        var locked: OpaquePointer?
+        try lockRefsInNewTransactionForTesting(
+            &locked, repo: repo, refNames: ["HEAD", "refs/heads/main"], journal: section,
+            deadline: ProcessInfo.processInfo.systemUptime + 1
+        )
+        XCTAssertEqual(try readJournal(gitDir: gitDir).map(\.path).sorted(), ["HEAD.lock", "refs/heads/main.lock"])
+        if let locked { git_transaction_free(locked) }
+        section.end()
+        XCTAssertFalse(fm.fileExists(atPath: journalPath))
+    }
+
+    /// A lock path spelled through a symlinked vault path is recorded
+    /// relative to the Git directory, so recovery and `record` key it alike.
+    func testSectionRecordsLockPathGivenThroughSymlinkRelatively() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180AliasRecord-\(UUID().uuidString)", isDirectory: true)
+        let alias = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180AliasRecordLink-\(UUID().uuidString)")
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        try fm.createSymbolicLink(at: alias, withDestinationURL: dir)
+        defer {
+            try? fm.removeItem(at: alias)
+            try? fm.removeItem(at: dir)
+        }
+        let section = GitOwnLockJournal.Section(gitDir: dir.path, recover: false)
+        let aliasLock = alias.path + "/index.lock"
+        try Data().write(to: URL(fileURLWithPath: aliasLock))
+        section.record(lockPath: aliasLock)
+        XCTAssertEqual(try readJournal(gitDir: dir.path + "/").map(\.path), ["index.lock"])
+        section.end()
+        XCTAssertFalse(fm.fileExists(atPath: aliasLock))
+    }
+
+    /// The Git tab clears this app's own stale locks when the repository is
+    /// idle, instead of hiding them until the next sync while they block
+    /// other Git apps. While an operation holds the repository it waits for
+    /// nothing and leaves them to that operation's lease.
+    func testIdleRecoveryClearsOwnStaleLocksOnlyWhenRepositoryIsFree() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180IdleRecovery")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headLock = gitDir + "HEAD.lock"
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: headLock))
+        try writeJournal([try journalEntry(forFileAt: headLock, session: "earlier-run", recordedPath: "HEAD.lock")],
+                         gitDir: gitDir)
+        let service = LocalGitService(localURL: fixture.repoURL)
+        let hasStale = await service.hasOwnStaleLocks()
+        XCTAssertTrue(hasStale)
+
+        let coordinator = RepositoryOperationCoordinator()
+        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
+        let (release, releaseContinuation) = AsyncStream<Void>.makeStream()
+        let url = fixture.repoURL
+        let holder = Task {
+            try await coordinator.withRepository(at: url) {
+                startedContinuation.yield()
+                for await _ in release { break }
+            }
+        }
+        for await _ in started { break }
+        // The lease grant recovered once; plant the stale lock again so the
+        // busy path has something it must leave alone.
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: headLock))
+        try writeJournal([try journalEntry(forFileAt: headLock, session: "earlier-run", recordedPath: "HEAD.lock")],
+                         gitDir: gitDir)
+        let whileBusy = await coordinator.recoverOwnStaleLocksIfIdle(at: url)
+        XCTAssertFalse(whileBusy)
+        XCTAssertTrue(fm.fileExists(atPath: headLock))
+        releaseContinuation.yield()
+        try await holder.value
+
+        let whenIdle = await coordinator.recoverOwnStaleLocksIfIdle(at: url)
+        XCTAssertTrue(whenIdle)
+        XCTAssertFalse(fm.fileExists(atPath: headLock))
+        let stillStale = await service.hasOwnStaleLocks()
+        XCTAssertFalse(stillStale)
+        // The repository is free again afterwards.
+        try await coordinator.withRepository(at: url) {}
+    }
+
     func testHeldRefLockReasonIsLocalized() async throws {
         let fixture = try await makeFastForwardFixture("Issue180HeldReason")
         defer { fixture.cleanup() }

@@ -738,10 +738,22 @@ nonisolated enum GitOwnLockJournal {
     /// not in UserDefaults: a phone restored from another phone's backup must
     /// not inherit its ID, or the two would remove each other's entries.
     ///
-    /// nil when the ID can't be loaded or saved this launch. Nothing is
-    /// journaled then: an entry under a one-off ID would look like another
-    /// device's to every later launch and never be recovered.
-    static let installID: String? = loadInstallID()
+    /// nil while the ID can't be loaded or saved. Nothing is journaled then:
+    /// an entry under a one-off ID would look like another device's to every
+    /// later launch and never be recovered. A nil result is not cached: a
+    /// launch in the background before first unlock can't read the file yet,
+    /// and once the phone is unlocked the next call loads the real ID, so
+    /// this run can still recover the locks it left under that ID.
+    static var installID: String? {
+        installIDMutex.lock()
+        defer { installIDMutex.unlock() }
+        if let cachedInstallID { return cachedInstallID }
+        cachedInstallID = loadInstallID()
+        return cachedInstallID
+    }
+
+    private static let installIDMutex = NSLock()
+    nonisolated(unsafe) private static var cachedInstallID: String?
 
     static func loadInstallID(
         directory: URL? = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
@@ -889,16 +901,22 @@ nonisolated enum GitOwnLockJournal {
 
         deinit { end() }
 
-        func record(lockPath: String, retainedIndex: RetainedIndex? = nil) {
+        func record(lockPath rawLockPath: String, retainedIndex: RetainedIndex? = nil) {
+            // The lock's folder in the same realpath'd form as `gitDir`, so
+            // the entry is stored relative to it and its absolute path is the
+            // key `recoverStaleLocks` uses for `failedRecoveryPaths`.
+            let lockPath = Self.normalized((rawLockPath as NSString).deletingLastPathComponent)
+                + (rawLockPath as NSString).lastPathComponent
             guard var entry = GitOwnLockJournal.entry(forLockAt: lockPath, gitDir: gitDir) else { return }
             entry.retainedIndex = retainedIndex
             GitOwnLockJournal.mutex.lock()
             defer { GitOwnLockJournal.mutex.unlock() }
             recorded.removeAll { $0.path == entry.path }
             recorded.append(entry)
-            GitOwnLockJournal.failedRecoveryPaths.remove(lockPath)
+            let absolutePath = entry.absolutePath(gitDir: gitDir)
+            GitOwnLockJournal.failedRecoveryPaths.remove(absolutePath)
             guard var entries = GitOwnLockJournal.readEntries(gitDir: gitDir) else { return }
-            entries.removeAll { $0.isThisInstall && $0.absolutePath(gitDir: gitDir) == lockPath }
+            entries.removeAll { $0.isThisInstall && $0.absolutePath(gitDir: gitDir) == absolutePath }
             entries.append(entry)
             GitOwnLockJournal.writeEntries(entries, gitDir: gitDir)
         }
@@ -1278,13 +1296,22 @@ nonisolated private func lockRefsInNewTransaction(
         }
         try git2Check(git_transaction_new(&transaction, repo), context: context)
         var busyLockPath: String?
+        var lockedPaths: [String] = []
         for refName in refNames {
-            if let lockPath = try lockRefForTransaction(transaction, repo: repo, refName: refName, journal: journal) {
+            if let lockPath = try lockRefForTransaction(transaction, repo: repo, refName: refName) {
                 busyLockPath = lockPath
                 break
             }
+            lockedPaths.append(gitRefLockPath(repo: repo, refName: refName))
         }
-        guard let busyLockPath else { return }
+        guard let busyLockPath else {
+            // Journal once every ref is locked, not per attempt: an attempt
+            // that hits a busy lock releases what it took, so recording those
+            // would rewrite the journal every 100 ms of the wait (churn that
+            // a synced `.git` folder turns into conflict copies).
+            for lockPath in lockedPaths { journal?.record(lockPath: lockPath) }
+            return
+        }
         // Release every lock this attempt took before waiting or retrying.
         if let held = transaction {
             git_transaction_free(held)
@@ -1319,10 +1346,11 @@ nonisolated func lockRefsInNewTransactionForTesting(
     _ transaction: inout OpaquePointer?,
     repo: OpaquePointer?,
     refNames: [String],
+    journal: GitOwnLockJournal.Section? = nil,
     deadline: TimeInterval
 ) throws {
     try lockRefsInNewTransaction(&transaction, repo: repo, refNames: refNames, context: "Create ref transaction",
-                                 journal: nil, deadline: deadline)
+                                 journal: journal, deadline: deadline)
 }
 
 /// One attempt to lock `refName` in `transaction`. Returns nil once locked,
@@ -1331,17 +1359,13 @@ nonisolated func lockRefsInNewTransactionForTesting(
 nonisolated private func lockRefForTransaction(
     _ transaction: OpaquePointer?,
     repo: OpaquePointer?,
-    refName: String,
-    journal: GitOwnLockJournal.Section?
+    refName: String
 ) throws -> String? {
     let lockPath = gitRefLockPath(repo: repo, refName: refName)
     errno = 0
     let code = git_transaction_lock_ref(transaction, refName)
     let osErrno = errno
-    if code >= 0 {
-        journal?.record(lockPath: lockPath)
-        return nil
-    }
+    if code >= 0 { return nil }
     if code == GIT_ELOCKED.rawValue { return lockPath }
     let message = git2ErrorMessage()
     // Lock-file creation failed for an OS reason (permission denied,
@@ -2454,7 +2478,10 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             let localRefName = "refs/heads/\(branch)"
             // Declared before the transaction and index lock so it ends only
             // after both released their lock files (defers run in reverse).
-            let lockJournal = GitOwnLockJournal.Section(gitDir: gitRepositoryDirectory(repo))
+            // `recover: false`: the repository was opened and read already
+            // (`pullPlan` and the repository lease recovered before that).
+            // A lock still in the way is recovered by the busy-lock retry.
+            let lockJournal = GitOwnLockJournal.Section(gitDir: gitRepositoryDirectory(repo), recover: false)
             defer { lockJournal.end() }
             // Declared before the index lock so the ref locks are released
             // only after the index lock (defers run in reverse): an index
@@ -5097,7 +5124,9 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             }
 
             self.commitBeforeRefTransaction?()
-            let commitLockJournal = GitOwnLockJournal.Section(gitDir: gitRepositoryDirectory(repo))
+            // `recover: false`: the index was read to build the commit. A
+            // stale lock in the way is recovered by the busy-lock retry.
+            let commitLockJournal = GitOwnLockJournal.Section(gitDir: gitRepositoryDirectory(repo), recover: false)
             defer { commitLockJournal.end() }
             var commitTransaction: OpaquePointer?
             defer { if let commitTransaction { git_transaction_free(commitTransaction) } }
@@ -6492,6 +6521,18 @@ extension LocalGitService {
         return await Task.detached { Self.indexLockStatus(localURL: url) }.value
     }
 
+    /// Whether the repository holds lock files this app left behind that the
+    /// next leased operation would clear (`GitOwnLockJournal.staleOwnLockPaths`).
+    /// Reads only; safe without the lease.
+    func hasOwnStaleLocks() async -> Bool {
+        let url = localURL
+        return await Task.detached {
+            let gitDir = Self.gitDirectoryPath(localURL: url)
+            guard FileManager.default.fileExists(atPath: gitDir + GitOwnLockJournal.fileName) else { return false }
+            return !GitOwnLockJournal.staleOwnLockPaths(gitDir: gitDir).isEmpty
+        }.value
+    }
+
     /// Removes a stale `index.lock` after the user confirmed it. Callers must
     /// hold the repository lease so no in-app Git operation is running. The
     /// lock is only removed if it is the same file the user was shown
@@ -6521,8 +6562,10 @@ extension LocalGitService {
         let gitDir = gitDirectoryPath(localURL: localURL)
         // Locks this app left behind in an earlier, crashed run are not
         // reported: every Git operation removes them when it takes the
-        // repository lease (`recoverOwnStaleLocks`, issue #180), so only
-        // foreign locks, and own locks whose removal failed, reach the user.
+        // repository lease (`recoverOwnStaleLocks`, issue #180), and
+        // `AppState.refreshIndexLockStatus` clears them before calling this
+        // when the repository is idle, so only foreign locks, and own locks
+        // whose removal failed, reach the user.
         // This is a status query that runs without the lease, so it never
         // removes or moves anything itself.
         let ownStale = Set(GitOwnLockJournal.staleOwnLockPaths(gitDir: gitDir).map(Self.resolvedPath))
