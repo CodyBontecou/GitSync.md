@@ -1,13 +1,27 @@
 ---
 status: active
 covers: [pr#184, issue#180]
-tested: 66fe62cfe8c98263e15df0885a4d9e732b3300ac
+tested: e18bf97d9344a34cfc38f7de7919f98127472143
 updated: 2026-11-30
 ---
 
 # Git ref locks on fast-forward pull (issue #180, PR #184)
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
+
+## Rerun on `e18bf97d` (fifth review)
+
+`e18bf97d` fixes the two important findings of the fifth code review. Both concerned own stale locks that the Git tab hid although nothing would clear them:
+
+- Every operation under the repository lease now clears this app's own stale locks before it runs (`RepositoryOperationCoordinator.withRepository`). Before, only pull, fast-forward, commit, stage, push and discard did, so a branch switch, merge, revert, stash, tag, rebase or undo after a crashed fast-forward failed on a lock the Git tab hid, with no Remove Lock card.
+- A lock that recovery tried and failed to remove (`unlink` or the old-index restore) is no longer hidden by `indexLockStatus`, so the user gets the Remove Lock card the pull error points to. The failure is remembered for the app run; a later successful recovery or a new recorded lock at that path clears it.
+
+| Check | Result |
+| --- | --- |
+| Full `SyncMDTests` | 652 tests, 0 failures, 2 skipped. New: `testEveryLeasedOperationClearsOwnStaleLocksFirst`, `testOwnStaleLockIsShownOnceRecoveryFailsToRemoveIt` (`ios-unit-tests-e18bf97d.txt`) |
+| `issue180-*` e2e tests | Not rerun on `e18bf97d`. The change touches no UI; the last device runs are on `66fe62cf` below |
+
+Ran on the iPhone 18 Pro pool simulator (iOS 27.2) with a Debug build of `e18bf97d`. Neither new test was run against a build without the fix.
 
 ## Rerun on `66fe62cf` (fourth review)
 
