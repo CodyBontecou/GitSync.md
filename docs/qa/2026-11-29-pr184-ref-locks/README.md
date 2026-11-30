@@ -1,13 +1,30 @@
 ---
 status: active
 covers: [pr#184, issue#180]
-tested: f6043be8a5d09cd072f9c1bec721837e9609590d
+tested: 95eaf9bb22f3f320c69e65407e5789c32b1b86b3
 updated: 2026-11-30
 ---
 
 # Git ref locks on fast-forward pull (issue #180, PR #184)
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
+
+## Rerun on `95eaf9bb` (eighth review)
+
+`95eaf9bb` fixes the eighth code review of PR #184:
+
+- Index locks are journaled only where a section spans them (fast-forward, commit) or the operation is long (discard). The stage, untrack, folder-publish and pre-push/transport checks hold `index.lock` for milliseconds; journaling them created and deleted `gitsync-locks.json` in `.git` several times per sync, which a synced vault folder can turn into conflict copies. A commit now records its index lock and ref locks in one section. If one of the short locks is left behind by a kill, it is reported like any unrecorded lock (Remove Lock).
+- The one recovery attempt after a busy lock no longer counts the caller's own section as open (`recoverStaleLocks(excluding:)`), so it can clear a lock an earlier section of the same run leaked. The caller's own recorded locks are kept, and another open section still holds recovery back.
+- Journal entries without an install ID count as another install's. No released build wrote them, so no device removes a lock because of one; the entry is dropped once its lock file is gone. The e2e fixture now writes the simulator app's real install ID (`Library/Application Support/gitsync-lock-install-id`).
+- The index-lock wait (fast-forward, discard) and the ref-lock wait suspend the task with `Task.sleep` instead of sleeping a shared task-pool thread with `Thread.sleep`. The 3 s budget is unchanged.
+
+| Check | Result |
+| --- | --- |
+| Full `SyncMDTests` | 660 tests, 0 failures. New: `testJournalEntriesWithoutInstallIDCountAsAnotherInstalls`, `testRecoveryInsideASectionClearsALeakFromEarlierInThisRun` (`ios-unit-tests-95eaf9bb.txt`) |
+| `issue180-own-stale-locks` | PASS 12/12, with entries carrying the app's install ID (`e2e-own-stale-locks-run-95eaf9bb.txt`) |
+| `issue180-foreign-head-lock` | PASS 31/31, one idle warning at step 21 (screen still animating as it settled; the next step's wait passed) (`e2e-foreign-head-lock-run-95eaf9bb.txt`) |
+
+All ran on the iPhone 18 Pro pool simulator (iOS 27.2) with a Debug build of `95eaf9bb` (tested as the uncommitted tree, committed unchanged). The journal-churn reduction has no dedicated test. Neither new unit test was run against a build without the fix.
 
 ## Rerun on `f6043be8` (seventh review)
 
