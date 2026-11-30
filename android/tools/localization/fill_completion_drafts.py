@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Resume Android-only machine draft overrides; human linguistic review is pending.
 
-Optional dependency: translators==6.0.4 in a temporary Python environment.
+Optional dependency: translators from scripts/localization/requirements.txt in a temporary Python environment.
 Only this explicit authoring command uses the network. Import/check/build are offline.
 Existing translations and the canonical Apple catalog are never overwritten.
 """
