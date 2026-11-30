@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Sync Obsidian with Codeberg (and any Forgejo server) — GitSync.md</title>
+<meta name="description" content="Keep an Obsidian vault in a private Codeberg or Forgejo repository: the private-repo size guidance, access token, SSH, and cloning on iPhone, iPad and Android with GitSync.md.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/obsidian-codeberg-sync">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Sync Obsidian with Codeberg (and any Forgejo server) — GitSync.md">
+<meta property="og:description" content="Create a private Codeberg repo and an access token, then clone and sync an Obsidian vault on desktop, iPhone, iPad and Android. Works on any Forgejo or Gitea server.">
+<meta property="og:url" content="https://gitsync.md/blog/obsidian-codeberg-sync">
+<meta property="og:image" content="https://gitsync.md/social/blog/obsidian-codeberg-sync.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Sync Obsidian with Codeberg (and any Forgejo server)">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-11-30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sync Obsidian with Codeberg (and any Forgejo server) — GitSync.md">
+<meta name="twitter:description" content="Codeberg private-repo guidance, access token, SSH and 401 fixes for an Obsidian vault.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/obsidian-codeberg-sync.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Sync Obsidian with Codeberg (and any Forgejo server)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sync Obsidian with Codeberg (and any Forgejo server)",
+  "description": "Keep an Obsidian vault in a private Codeberg or Forgejo repository: the private-repo size guidance, access token, SSH, and cloning on iPhone, iPad and Android with GitSync.md.",
+  "image": [
+    "https://gitsync.md/screenshots/workflow-vault-view.png"
+  ],
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/obsidian-codeberg-sync"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Obsidian and Codeberg",
+      "item": "https://gitsync.md/blog/obsidian-codeberg-sync"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Codeberg free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Codeberg’s FAQ says it is “both free-as-in-beer and free-as-in-freedom, as long as you follow our Terms Of Use.” The private-repository guidance above still applies."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Gitea or a self-hosted Forgejo instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GitSync.md treats any Git server as an ordinary HTTPS or SSH remote. Use your own host name instead of codeberg.org. Token menus and scope names depend on the server version, so check your server’s docs. The self-hosted guide covers host keys."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work without the Obsidian Git plugin on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GitSync.md clones the repository into a folder Obsidian can open as a vault, and you pull, commit and push from the app instead of from a plugin."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Codeberg tokens expire?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Codeberg’s access token page doesn’t say, so this guide makes no claim. If a token you made stops working, check whether it was deleted, then make a new one."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Obsidian and Codeberg</li></ol></nav>
+        <h1>Sync Obsidian with Codeberg (and any Forgejo server)<span class="accent">.</span></h1>
+        <p class="subtitle">Keep your vault in a private Codeberg repository, create an access token, push from your computer, and clone it on iPhone, iPad and Android with GitSync.md. The same steps work on any Forgejo or Gitea server.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <span>November 30, 2026</span>
+          <span>Guide</span>
+          <span>Desktop, iPhone, iPad + Android</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <section class="side-note" aria-label="Article notes">
+        <h2>Details checked</h2>
+        <p>Checked on November 30, 2026. Codeberg and Forgejo details come from their own documentation, linked where they’re used. App details match these guides:</p>
+        <ul>
+          <li>iPhone and iPad: manual remote, HTTPS token/password or SSH private key, host-key trust</li>
+          <li>Android: <strong>Any Git host</strong> with <strong>SSH key</strong>, <strong>Token</strong> or <strong>None</strong></li>
+          <li>Pushes are verified, so a rejected push shows as an error</li>
+        </ul>
+      </section>
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">What this covers</div>
+        <ol>
+          <li><a href="#policy">Is Codeberg a good home for a vault?</a></li>
+          <li><a href="#repo">Step 1: Create the repository</a></li>
+          <li><a href="#gitignore">Step 2: Add a .gitignore</a></li>
+          <li><a href="#token">Step 3: Create an access token</a></li>
+          <li><a href="#push">Step 4: Push from desktop</a></li>
+          <li><a href="#ssh">Step 5: SSH instead of HTTPS</a></li>
+          <li><a href="#iphone">Step 6: iPhone and iPad</a></li>
+          <li><a href="#android">Step 7: Android</a></li>
+          <li><a href="#attachments">Attachments and size</a></li>
+          <li><a href="#errors">Troubleshooting</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Clone your Codeberg vault on iPhone, iPad or Android with GitSync.md.</p>
+          <p class="aside-cta-price">iPhone, iPad and Android · $9.99 once</p>
+          <a class="aside-cta-button" href="/v/web-homepage-141" target="_blank" rel="noopener">Download on the App Store</a>
+          <a class="aside-cta-button" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr">
+          <div class="tldr-title">Short answer</div>
+          <ol>
+            <li>Create a private, empty repository on Codeberg. Codeberg’s <a href="https://docs.codeberg.org/getting-started/faq/" target="_blank" rel="noopener">FAQ</a> allows up to 100 MB of private content, so keep the vault small.</li>
+            <li>Generate an access token under Settings → Applications. Forgejo’s repository read and write scopes cover Git access.</li>
+            <li>Push the vault from your computer over HTTPS: your username, and the token as the password.</li>
+            <li>Clone it on each phone with GitSync.md, open the folder in Obsidian, then pull, commit and push.</li>
+          </ol>
+        </div>
+
+        <p>Prefer another host? See the guides for <a href="/blog/sync-obsidian-github">GitHub</a>, <a href="/blog/obsidian-gitlab-sync">GitLab</a> and <a href="/blog/obsidian-bitbucket-sync">Bitbucket</a>. <a href="/v/web-homepage-141">Get GitSync.md for iPhone and iPad →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play →</a></p>
+
+        <h2 id="policy">Is Codeberg a good home for a private vault?</h2>
+        <p>Read the policy first. Codeberg’s <a href="https://docs.codeberg.org/getting-started/faq/" target="_blank" rel="noopener">FAQ</a> says: “Codeberg’s mission is to promote free/libre software.” For contributors, it says “we allow up to 100 MB of private content for your convenience,” and suggests using it “for your personal notes, your side project or any other you want to keep private.” The FAQ is the source of truth, so read the exact wording there before you rely on it for a vault.</p>
+        <p>On size, the same FAQ says there is “no quota for valid use-cases,” that Codeberg will “review larger projects and reserve the right to deny service,” and that if you intend to use more than 750 MiB for Git storage or 1.5 GiB of packages, LFS and attachments, you should request those resources first.</p>
+        <p>A text vault is usually far below 100 MB. If yours is large, has many attachments, or you don’t contribute to free software, pick another host or run your own: the FAQ describes Forgejo, the software Codeberg runs, as free software that is relatively easy to self-host. See <a href="/blog/self-hosted-git-ssh-ios">self-hosted Git with SSH on iPhone and iPad</a>. For other comparisons, see <a href="/compare/obsidian-sync-alternatives">Obsidian sync alternatives</a>.</p>
+
+        <h2 id="repo">Step 1: Create the repository on Codeberg</h2>
+        <p>Create a new repository and set it to <strong>private</strong>. If you’ll push an existing vault, leave it empty: no README, no license, no .gitignore from the form. That avoids a first push that’s rejected because the histories differ.</p>
+
+        <h2 id="gitignore">Step 2: Add a .gitignore</h2>
+        <p>Obsidian rewrites <code>.obsidian/workspace*.json</code> as you move around, which would create a commit every session. Add a <code>.gitignore</code> before the first push. The <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a> builds one, and <a href="/blog/obsidian-gitignore">the .gitignore guide</a> explains each line.</p>
+
+        <h2 id="token">Step 3: Create an access token</h2>
+        <p>These steps follow <a href="https://docs.codeberg.org/advanced/access-token/" target="_blank" rel="noopener">Codeberg’s access token page</a>:</p>
+        <ol>
+          <li>Click your profile picture in the top right and choose <strong>Settings</strong>.</li>
+          <li>Open the <strong>Applications</strong> tab.</li>
+          <li>Under <strong>Manage Access Tokens</strong>, enter a name in <strong>Token Name</strong> (for example <code>obsidian-vault</code>) and generate the token.</li>
+          <li>Copy it and store it securely. Per <a href="https://docs.codeberg.org/security/2fa/" target="_blank" rel="noopener">Codeberg’s 2FA page</a>, the token “will not be shown again.”</li>
+        </ol>
+        <p>Scopes: Codeberg runs Forgejo, and <a href="https://forgejo.org/docs/latest/user/token-scope/" target="_blank" rel="noopener">Forgejo’s token scope page</a> lists <code>read:repository</code> and <code>write:repository</code>. Reading and cloning needs read; pushing needs write. If the form on your server offers scopes, give a synced vault both. Codeberg’s page itself doesn’t name scopes, so if your form differs, follow what it shows.</p>
+        <p>That page also says tokens “grant full access to your account,” so treat them like a password, create one per app, and never paste one into a note: it would be committed with the vault.</p>
+        <p>To revoke a token, return to <strong>Settings → Applications</strong>, click the red <strong>Delete</strong> button next to it and confirm. Any app using it loses access.</p>
+        <h3>Which username and password?</h3>
+        <p>With 2FA on, <a href="https://docs.codeberg.org/security/2fa/" target="_blank" rel="noopener">Codeberg says</a> to use your username and the token as the password for HTTPS. The username is your Codeberg username.</p>
+
+        <h2 id="push">Step 4: Push the vault from desktop</h2>
+        <p>From the vault folder (the one containing <code>.obsidian</code>):</p>
+        <pre tabindex="0" role="region" aria-label="Code example"><code>git init
+git add .
+git commit -m "Initial vault"
+git branch -M main
+git remote add origin https://codeberg.org/&lt;user&gt;/&lt;repo&gt;.git
+git push -u origin main</code></pre>
+        <p>When Git asks for credentials, enter your Codeberg username and paste the token as the password. Don’t put the token in the remote URL: it would be stored in plain text in <code>.git/config</code>. To keep syncing on desktop, you can use the Obsidian Git plugin: see <a href="/blog/obsidian-git-plugin">the plugin guide</a>.</p>
+
+        <h2 id="ssh">Step 5: SSH instead of HTTPS</h2>
+        <ol>
+          <li>Add your <strong>public</strong> key in Codeberg under <strong>Settings → SSH / GPG Keys → Add key</strong>, per <a href="https://docs.codeberg.org/security/ssh-key/" target="_blank" rel="noopener">Codeberg’s SSH key page</a>. Never upload the private key.</li>
+          <li>Use the remote <code>git@codeberg.org:&lt;user&gt;/&lt;repo&gt;.git</code>.</li>
+          <li>On first connect, compare the host key fingerprint with the ones on <a href="https://docs.codeberg.org/security/ssh-fingerprint/" target="_blank" rel="noopener">Codeberg’s fingerprint page</a> before you trust it.</li>
+        </ol>
+        <p>GitSync.md’s in-app key and host-key steps are in <a href="/blog/self-hosted-git-ssh-ios">the self-hosted SSH guide</a>.</p>
+
+        <h2 id="iphone">Step 6: iPhone and iPad with GitSync.md</h2>
+        <div class="step-card" data-step="Step 1">
+          <h3>Add the repository by URL</h3>
+          <p>Tap <strong>Add Repository</strong>, then <strong>Enter URL Manually</strong>, and paste <code>https://codeberg.org/&lt;user&gt;/&lt;repo&gt;.git</code>. Under Authentication, choose <strong>HTTPS Token/Password</strong>, with your Codeberg username and the token as the password. Or choose <strong>SSH Private Key</strong> and use the SSH URL. Set your author name and email. Credentials are stored in the iOS Keychain.</p>
+        </div>
+        <div class="step-card" data-step="Step 2">
+          <h3>Choose the vault folder</h3>
+          <p>Set the save location to <strong>On My iPhone → Obsidian</strong> (on iPad, <strong>On My iPad → Obsidian</strong>), so Obsidian can open the cloned folder as a vault.</p>
+        </div>
+        <div class="step-card" data-step="Step 3">
+          <h3>Clone, then pull, edit, commit and push</h3>
+          <p>Start the clone and open the folder as a vault in Obsidian. Pull before editing, then commit and push from GitSync.md. See <a href="/blog/obsidian-git-ios-setup">the iOS setup guide</a> and <a href="/blog/obsidian-git-background-sync-iphone">background sync on iPhone</a>.</p>
+        </div>
+
+        <h2 id="android">Step 7: Android</h2>
+        <p>On the first screen, choose <strong>SSH, token or another host</strong> to open <strong>Any Git host</strong>, paste the repository URL, choose <strong>Token</strong> (or <strong>SSH key</strong>), and enter your Codeberg username and the token. Then use <strong>Test &amp; clone</strong>. <a href="/blog/obsidian-git-android">The Android guide</a> covers folder and storage steps. GitSync.md is on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>.</p>
+
+        <h2 id="attachments">Attachments and size</h2>
+        <p>Keep PDFs and images small: every version stays in Git history, and it all counts toward the 100 MB guidance above. Per the <a href="https://docs.codeberg.org/getting-started/faq/" target="_blank" rel="noopener">FAQ</a>, LFS counts toward the 1.5 GiB threshold for packages, LFS and attachments. See <a href="/blog/git-lfs-ios">Git LFS on iPhone</a>.</p>
+
+        <h2 id="errors">Troubleshooting</h2>
+        <div class="comparison-scroll" role="region" aria-label="Codeberg Git errors" tabindex="0"><table class="comparison-table"><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>401 / authentication failed</td><td>Your account password used with 2FA on, a wrong username, or a token without write access</td><td>Use your Codeberg username and the <a href="https://docs.codeberg.org/security/2fa/" target="_blank" rel="noopener">token as the password</a>. If you can clone but not push, make a token that includes <code>write:repository</code></td></tr>
+<tr><td>Host key prompt or mismatch (SSH)</td><td>First connection, or the server’s key changed</td><td>Compare with <a href="https://docs.codeberg.org/security/ssh-fingerprint/" target="_blank" rel="noopener">Codeberg’s fingerprints</a>. Trust it only if it matches</td></tr>
+<tr><td>Push rejected (non-fast-forward)</td><td>The remote has commits you don’t have</td><td>Pull first, resolve any conflict, push again. See <a href="/blog/obsidian-git-merge-conflicts-iphone">merge conflicts on iPhone</a></td></tr>
+<tr><td>Repository too large</td><td>Over the <a href="https://docs.codeberg.org/getting-started/faq/" target="_blank" rel="noopener">size guidance</a></td><td>Remove big attachments, request more resources as the FAQ describes, or move to a self-hosted Forgejo</td></tr>
+</tbody></table></div>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Is Codeberg free?</h3>
+        <p>Codeberg’s <a href="https://docs.codeberg.org/getting-started/faq/" target="_blank" rel="noopener">FAQ</a> says it is “both free-as-in-beer and free-as-in-freedom, as long as you follow our Terms Of Use.” The private-repository guidance above still applies.</p>
+        <h3>Can I use Gitea or a self-hosted Forgejo instead?</h3>
+        <p>Yes. GitSync.md treats any Git server as an ordinary HTTPS or SSH remote. Use your own host name instead of <code>codeberg.org</code>. Token menus and scope names depend on the server version, so check your server’s docs. The <a href="/blog/self-hosted-git-ssh-ios">self-hosted guide</a> covers host keys.</p>
+        <h3>Does it work without the Obsidian Git plugin on mobile?</h3>
+        <p>Yes. GitSync.md clones the repository into a folder Obsidian can open as a vault, and you pull, commit and push from the app instead of from a plugin.</p>
+        <h3>Do Codeberg tokens expire?</h3>
+        <p>Codeberg’s <a href="https://docs.codeberg.org/advanced/access-token/" target="_blank" rel="noopener">access token page</a> doesn’t say, so this guide makes no claim. If a token you made stops working, check whether it was deleted, then make a new one.</p>
+
+        <h2 id="recap">Recap</h2>
+        <p>Private repo, a small vault, an access token as your HTTPS password, and GitSync.md to clone it on your phone.</p>
+        <p><a href="/v/web-homepage-141">Clone your Codeberg vault on iPhone, iPad or Android with GitSync.md →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Android on Google Play →</a> $9.99 once.</p>
+
+        <div class="related-card">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="/blog/self-hosted-git-ssh-ios">Self-hosted Git with SSH on iPhone and iPad</a></li>
+            <li><a href="/blog/obsidian-gitlab-sync">Sync Obsidian with GitLab</a></li>
+            <li><a href="/blog/obsidian-bitbucket-sync">Sync Obsidian with Bitbucket</a></li>
+            <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-141" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
