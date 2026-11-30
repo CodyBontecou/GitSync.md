@@ -1,13 +1,33 @@
 ---
 status: active
 covers: [pr#184, issue#180]
-tested: b0ee2b29431db05abc40eee6866a7f0343c5320c
+tested: f6043be8a5d09cd072f9c1bec721837e9609590d
 updated: 2026-11-30
 ---
 
 # Git ref locks on fast-forward pull (issue #180, PR #184)
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
+
+## Rerun on `f6043be8` (seventh review)
+
+`f6043be8` fixes the seventh code review of PR #184:
+
+- The install ID is loaded again while it is nil, instead of caching nil for the whole process. Before, a launch in the background before first unlock treated every lock it had journaled under its real ID as another device's for as long as the process lived, so pulls failed on its own `HEAD.lock` until the app restarted.
+- `Section.record` resolves the lock's folder like the Git directory (`/var` vs `/private/var`). The journal entry is stored relative to `.git`, and the failed-recovery marker is cleared under the same key that recovery sets it under.
+- The fast-forward and commit sections no longer run recovery after the repository was read. The repository lease and `pullPlan` recover before that, and a lock still in the way is recovered by the busy-lock retry.
+- The Git tab now clears this app's own stale locks when no operation holds the repository (`RepositoryOperationCoordinator.recoverOwnStaleLocksIfIdle`), instead of hiding them until the next sync while they block another Git app on the vault. While an operation holds the repository it does not wait; that operation's lease already ran recovery.
+- Ref locks are journaled once the whole transaction is locked. Before, each retry while a branch lock was busy re-locked `HEAD` and rewrote `gitsync-locks.json`, about every 100 ms for up to 3 s.
+
+This rerun also settles the `tested:` header: the repaired `issue180-foreign-head-lock` from `b669f3dd` now has receipts from the tested head.
+
+| Check | Result |
+| --- | --- |
+| Full `SyncMDTests` | 658 tests, 0 failures. New: `testRefLocksAreJournaledOnlyOnceTheTransactionIsLocked`, `testSectionRecordsLockPathGivenThroughSymlinkRelatively`, `testIdleRecoveryClearsOwnStaleLocksOnlyWhenRepositoryIsFree` (`ios-unit-tests-f6043be8.txt`) |
+| `issue180-own-stale-locks` | PASS 12/12 (`e2e-own-stale-locks-run-f6043be8.txt`) |
+| `issue180-foreign-head-lock` | PASS 31/31 in 2 consecutive runs. The second had one idle warning at step 16 (something still animating as the screen settled); the next step's wait passed (`e2e-foreign-head-lock-run-f6043be8.txt` is the second) |
+
+All ran on the iPhone 18 Pro pool simulator (iOS 27.2) with a Debug build of `f6043be8`. The install-ID retry has no dedicated test: `installID` is process-wide and the before-first-unlock read failure can't be set up on a simulator. None of the new tests was run against a build without the fix.
 
 ## Rerun on `b0ee2b29` (sixth review)
 
