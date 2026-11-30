@@ -197,6 +197,7 @@
           <li>Keep a separate copy of unsynced notes and review the local diff.</li>
           <li>Open the repository in GitSync.md and inspect the current branch and remote state.</li>
           <li>If histories diverged or conflicts exist, use the manual merge or rebase workflow. The Conflict Center lets you choose ours, theirs, or an edited result. Review each affected file before completing the operation.</li>
+          <li>If the server refused the push because a file is too large, see <a href="/blog/obsidian-vault-too-large-git">Obsidian vault too large for GitHub</a>.</li>
           <li>Retry the push only after the working copy is in a state you understand. For unfamiliar history, finish on desktop using the same repository.</li>
         </ol>
         <p>GitSync.md’s automatic pulls only accept clean fast-forwards. They stop for local edits or divergence instead of resolving conflicts. Repeated authentication changes or deleting and recloning the vault will not reconcile different edits.</p>

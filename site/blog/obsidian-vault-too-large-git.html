@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Obsidian Vault Too Large for GitHub: Fix and Prevent — GitSync.md</title>
+<meta name="description" content="Fix an Obsidian vault that GitHub rejects as too large: find big files, remove them from unpushed or pushed history, move to Git LFS, then reset every device.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/obsidian-vault-too-large-git">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Obsidian Vault Too Large for GitHub: Fix and Prevent — GitSync.md">
+<meta property="og:description" content="A failed push from a vault with a big video, PDF or zip: find the file, remove it from history or move it to Git LFS, fix your phone, and keep it from happening again.">
+<meta property="og:url" content="https://gitsync.md/blog/obsidian-vault-too-large-git">
+<meta property="og:image" content="https://gitsync.md/social/blog/obsidian-vault-too-large-git.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Obsidian vault too large for GitHub">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-11-30">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Obsidian Vault Too Large for GitHub: Fix and Prevent — GitSync.md">
+<meta name="twitter:description" content="A failed push from a vault with a big video, PDF or zip: find the file, remove it from history or move it to Git LFS, fix your phone, and keep it from happening again.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/obsidian-vault-too-large-git.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Obsidian vault too large for GitHub">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Obsidian Vault Too Large for GitHub: Fix and Prevent",
+  "description": "Fix an Obsidian vault that GitHub rejects as too large: find big files, remove them from unpushed or pushed history, move to Git LFS, then reset every device.",
+  "image": [
+    "https://gitsync.md/social/blog/obsidian-vault-too-large-git.png"
+  ],
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/obsidian-vault-too-large-git"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Vault too large for GitHub",
+      "item": "https://gitsync.md/blog/obsidian-vault-too-large-git"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does deleting the file fix it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the file never left your computer in a commit. A new commit that deletes the file leaves it in the earlier commit, and GitHub’s limits apply to what you push, so the earlier commit still has to be rewritten. Use case A if nothing is pushed and case B if it is."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I lose notes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not if you back up first and only remove the big file. History rewriting changes commit IDs, so notes you wrote on another device and haven’t pushed are the real risk. Copy them out before you reset that device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need Git LFS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Moving a video out of the vault, or ignoring it, is enough. Use Git LFS when you want the file to stay in the vault and sync. GitHub’s Git LFS storage and bandwidth is metered, so check its billing page first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work from my phone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The history rewrite is a computer job: git filter-repo and git lfs migrate are command-line tools. Your phone’s part is to clone the cleaned repository again. GitSync.md on iPhone, iPad and Android can do that, and it asks you to track new large files with Git LFS."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Vault too large for GitHub</li></ol></nav>
+        <h1>Obsidian vault too large for GitHub<span class="accent">.</span></h1>
+        <p class="subtitle">A push failed after a video, a big PDF or a backup zip landed in your vault. Find the file, remove it from history or move it to Git LFS without losing notes, then reset your phone and tablet so the file doesn’t come back.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <time datetime="2026-11-30">November 30, 2026</time>
+          <span>Guide</span>
+          <span>Desktop + iPhone, iPad, Android</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <section class="side-note" aria-label="Article notes">
+        <h2>Details checked</h2>
+        <p>Checked on November 30, 2026. Size limits come from GitHub’s docs. The commands were run in a scratch repository with Git 2.39, git-filter-repo and Git LFS 3.8.1.</p>
+        <ul>
+          <li>Unpushed fix: <code>git rm --cached</code> with amend, or <code>git reset --soft</code></li>
+          <li>Pushed fix: <code>git filter-repo</code> on a fresh clone, then force push</li>
+          <li>Keep the file: <code>git lfs migrate import</code></li>
+          <li>GitSync.md claims match the <a href="/blog/git-lfs-ios">Git LFS guide</a></li>
+        </ul>
+      </section>
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">What this covers</div>
+        <ol>
+          <li><a href="#quick">Quick answer</a></li>
+          <li><a href="#find">Find what’s big</a></li>
+          <li><a href="#unpushed">Case A: only in unpushed commits</a></li>
+          <li><a href="#pushed">Case B: already pushed</a></li>
+          <li><a href="#lfs">Option C: keep it with Git LFS</a></li>
+          <li><a href="#devices">Fix every other device</a></li>
+          <li><a href="#prevent">Prevent it</a></li>
+          <li><a href="#errors">Errors and messages</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Clone and push your vault on iPhone, iPad and Android with GitSync.md — LFS built in</p>
+          <p class="aside-cta-price">iPhone, iPad and Android · $9.99 once</p>
+          <a class="aside-cta-button" href="/v/web-homepage-142" target="_blank" rel="noopener">Download on the App Store</a>
+          <a class="aside-cta-button" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr">
+          <div class="tldr-title">Short answer</div>
+          <ol>
+            <li>Deleting the file in a new commit doesn’t help: it stays in the earlier commit, and that commit is what GitHub rejects.</li>
+            <li>Not pushed yet? Remove the file from the unpushed commits (case A). Already pushed? Rewrite history with <code>git filter-repo</code> on a fresh clone and force push (case B).</li>
+            <li>Want to keep the file in the vault? Move it into Git LFS (option C).</li>
+            <li>After any rewrite, re-clone the vault on every other device. Pulling into an old clone can bring the file back.</li>
+          </ol>
+        </div>
+
+        <h2 id="quick">Quick answer</h2>
+        <p>GitHub’s <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">documentation on large files</a> says Git warns you about files over 50&nbsp;MiB, GitHub blocks files larger than 100&nbsp;MiB, and a file added through the browser can’t be over 25&nbsp;MiB. It recommends keeping a repository ideally under 1&nbsp;GB, and strongly recommends under 5&nbsp;GB. Find your symptom below.</p>
+<div class="comparison-scroll" role="region" aria-label="Symptom, cause and fix" tabindex="0"><table class="comparison-table"><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Push rejected: a file is larger than 100&nbsp;MiB</td><td>The file is in a commit you’re pushing. GitHub blocks files over that size</td><td><a href="#unpushed">Case A</a> if you haven’t pushed it, otherwise <a href="#pushed">case B</a>. Or <a href="#lfs">use Git LFS</a></td></tr>
+<tr><td>Warning about a 50&nbsp;MiB file, push succeeds</td><td>Git warns above 50&nbsp;MiB. The push still goes through</td><td>Remove the file from history if you can, or <a href="#lfs">move it to LFS</a>. It’s in the repository now</td></tr>
+<tr><td>Cloning on the phone is slow, or the repository is huge</td><td>Large files, or many versions of them, in history. Every version stays</td><td><a href="#find">Find what’s big</a>, <a href="#pushed">rewrite history</a>, then <a href="#devices">re-clone each device</a></td></tr>
+<tr><td>GitSync.md blocks the push and says to track the file with Git LFS</td><td>The large-blob guard found a big file that isn’t LFS-tracked</td><td>Track it with LFS, or take it out of the vault. See the <a href="/blog/git-lfs-ios">Git LFS guide</a></td></tr>
+</tbody></table></div>
+        <div class="callout tip"><span class="callout-label">Back up first</span><p>Case B and option C change history permanently. Before either, copy the whole vault folder, including the hidden <code>.git</code> folder, somewhere outside the vault. Do it before you run any rewrite command.</p></div>
+
+        <h2 id="find">Find what’s big</h2>
+        <p>In the vault folder, list files in your working tree over 10&nbsp;MB (change <code>+10M</code> to taste):</p>
+<pre tabindex="0" role="region" aria-label="List large files in the working tree"><code>find . -path ./.git -prune -o -type f -size +10M -print</code></pre>
+        <p>The working tree only shows what’s there now. A file you already deleted can still sit in history, so list the biggest blobs across every commit. This uses <a href="https://git-scm.com/docs/git-rev-list" target="_blank" rel="noopener">git rev-list</a> and <a href="https://git-scm.com/docs/git-cat-file" target="_blank" rel="noopener">git cat-file</a>:</p>
+<pre tabindex="0" role="region" aria-label="List the largest files in Git history"><code>git rev-list --objects --all \
+  | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)' \
+  | awk '$1=="blob"' | sort -k3 -n -r | head -10</code></pre>
+        <p>The third column is the size in bytes and the last is the path. If a path shows a big size, that file is in history even if it’s gone from your folder. For a broader report, GitHub points to <a href="https://github.com/github/git-sizer" target="_blank" rel="noopener">git-sizer</a> for repository analysis.</p>
+        <p>To see whether the file was pushed, compare your branch with the remote. <code>git status -sb</code> shows “ahead N” when you have unpushed commits, and <code>git log origin/main..HEAD --stat</code> lists what’s in them (use your own branch name instead of <code>main</code>).</p>
+
+        <h2 id="unpushed">Case A: the big file is only in unpushed commits</h2>
+        <p>This is the easy one. The file never reached GitHub, so you rewrite only your own local commits. GitHub’s <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">large files page</a> gives the first recipe.</p>
+        <h3>The file is in your latest commit</h3>
+        <p>Unstage the file, keep it on disk, and amend the commit. A new commit that deletes it won’t work, as GitHub puts it, because the file stays in the unpushed history.</p>
+<pre tabindex="0" role="region" aria-label="Remove a file from the latest unpushed commit"><code>git rm --cached Attachments/recording.mp4
+git commit --amend -CHEAD
+git push</code></pre>
+        <p>Move <code>recording.mp4</code> out of the vault afterwards, or add it to <code>.gitignore</code> (see <a href="#prevent">prevention</a>), so you don’t stage it again.</p>
+        <h3>The file is in one of several unpushed commits</h3>
+        <p>Squash your unpushed work into one commit without the file. Your edits stay in your files; only the commit history changes:</p>
+<pre tabindex="0" role="region" aria-label="Redo several unpushed commits without the big file"><code>git reset --soft origin/main
+git restore --staged Attachments/recording.mp4
+mv Attachments/recording.mp4 ~/Desktop/
+git commit -m "Notes without the recording"
+git push</code></pre>
+        <p>Run the history command from <a href="#find">Find what’s big</a> to confirm no big blob is left, then push.</p>
+
+        <h2 id="pushed">Case B: the file is already in pushed history</h2>
+        <p>Now the file is in commits other copies of the repository have. GitHub recommends <a href="https://github.com/newren/git-filter-repo" target="_blank" rel="noopener">git filter-repo</a> for removing files from history, and says an interactive rebase is an alternative only if the commits are on one branch with no merges since. Both are described under “Removing files from a repository’s history” on <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">GitHub’s page</a>, and GitHub’s <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository" target="_blank" rel="noopener">removing sensitive data guide</a> covers the filter-repo route.</p>
+        <div class="callout warning"><span class="callout-label">Warning: back up, and expect a force push</span><p>This rewrites every commit after the file first appeared, so the commit IDs change and you must force push. Anyone else with a copy, including your phone, must re-clone (see <a href="#devices">below</a>). First copy the whole vault folder, including <code>.git</code>, outside the vault. Tell any collaborators before you push.</p></div>
+        <ol>
+          <li><strong>Back up</strong> the vault folder as above.</li>
+          <li><strong>Install filter-repo.</strong> It’s a separate install, not part of Git; follow the <a href="https://github.com/newren/git-filter-repo" target="_blank" rel="noopener">git-filter-repo README</a>. It’s meant to run on a fresh clone.</li>
+          <li><strong>Make a fresh clone</strong> next to your vault (use your own URL):
+<pre tabindex="0" role="region" aria-label="Fresh clone"><code>git clone https://github.com/you/your-vault.git vault-clean
+cd vault-clean</code></pre>
+</li>
+          <li><strong>Remove the file</strong> from every commit:
+<pre tabindex="0" role="region" aria-label="Remove one path from all history"><code>git filter-repo --path Attachments/recording.mp4 --invert-paths</code></pre>
+For several files, repeat <code>--path</code>. To drop every file above a size instead, use <code>--strip-blobs-bigger-than 100M</code>. It applies to everything in history, so check the list from <a href="#find">Find what’s big</a> first.</li>
+          <li><strong>Add the remote back.</strong> filter-repo removes <code>origin</code> from the clone (<code>git remote -v</code> prints nothing afterwards):
+<pre tabindex="0" role="region" aria-label="Reconnect and force push"><code>git remote add origin https://github.com/you/your-vault.git
+git push origin --force --all
+git push origin --force --tags</code></pre>
+</li>
+          <li><strong>Check</strong> by running the history command in another fresh clone and confirming the file is gone.</li>
+        </ol>
+        <p>Your original vault folder still has the old history. Don’t push from it; replace it as described in <a href="#devices">the device section</a>. If the host rejects the force push because the branch is protected, that is a repository setting on the host, not a Git problem.</p>
+
+        <h2 id="lfs">Option C: keep the file and use Git LFS</h2>
+        <p>If the file belongs in the vault, <a href="https://git-lfs.com" target="_blank" rel="noopener">Git LFS</a> keeps small pointer files in Git and stores the real bytes separately. Install it, then run <code>git lfs install</code> once.</p>
+        <p><strong>New files.</strong> Track the pattern before you add the file, and commit the <code>.gitattributes</code> change:</p>
+<pre tabindex="0" role="region" aria-label="Track a file type with Git LFS"><code>git lfs track "*.mp4"
+git add .gitattributes
+git commit -m "Track mp4 with Git LFS"</code></pre>
+        <p><strong>Files already committed.</strong> <a href="https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-migrate.adoc" target="_blank" rel="noopener">git lfs migrate import</a> rewrites history to turn matching files into LFS pointers. That is why it also needs a force push and the <a href="#devices">device reset</a>. Back up first.</p>
+<pre tabindex="0" role="region" aria-label="Move existing mp4 files in all history to LFS"><code>git lfs migrate info --everything --include="*.mp4"
+git lfs migrate import --everything --include="*.mp4"
+git push origin --force --all</code></pre>
+        <p><code>migrate info</code> previews what would move. After <code>migrate import</code>, the files showed up as pointers in <code>git lfs ls-files</code>, and the command wrote the <code>.gitattributes</code> rule itself.</p>
+        <p>LFS storage on GitHub is metered; see <a href="https://docs.github.com/en/billing/concepts/product-billing/git-lfs" target="_blank" rel="noopener">GitHub’s Git LFS billing page</a> for the current allowance. Other hosts have their own limits: see <a href="https://docs.gitlab.com/user/gitlab_com/" target="_blank" rel="noopener">GitLab’s settings page</a>, <a href="https://support.atlassian.com/bitbucket-cloud/docs/reduce-repository-size/" target="_blank" rel="noopener">Bitbucket’s repository-size help</a> and <a href="https://docs.codeberg.org/getting-started/faq/" target="_blank" rel="noopener">Codeberg’s FAQ</a>, plus our guides for <a href="/blog/obsidian-gitlab-sync">GitLab</a>, <a href="/blog/obsidian-bitbucket-sync">Bitbucket</a> and <a href="/blog/obsidian-codeberg-sync">Codeberg</a>.</p>
+        <p>GitSync.md handles LFS natively: it downloads LFS files after clone and pull, asks before tracking a new large binary, and blocks a push of a large file that isn’t tracked. The <a href="/blog/git-lfs-ios">Git LFS guide</a> has the details.</p>
+
+        <h2 id="devices">After a history rewrite: fix every other device</h2>
+        <p>This is the step people miss. A rewrite gives the history new commit IDs. Another device still has the old commits, with the big file, and nothing there tells it to throw them away.</p>
+        <h3>Why pulling into an old clone brings the file back</h3>
+        <p>Git can’t reconcile the old and new histories. In a test, <code>git pull --no-rebase</code> in an old clone that had one new local commit printed <code>fatal: refusing to merge unrelated histories</code>, and <code>git push</code> was rejected as <code>non-fast-forward</code>. The danger is the workarounds: merging with <code>--allow-unrelated-histories</code>, or force pushing from the old clone, puts the old history and the big file back on the remote. So on every other device, don’t commit, pull or push from the old copy.</p>
+        <h3>Desktop</h3>
+        <p>Rename the old vault folder (don’t delete it yet), clone the cleaned repository, copy over any notes that exist only in the old folder, and open the new folder as your vault in Obsidian. If you have no unpushed work, you can instead reset the existing clone to the new remote:</p>
+<pre tabindex="0" role="region" aria-label="Reset an old clone to the rewritten remote"><code>git fetch origin
+git reset --hard origin/main</code></pre>
+        <p>That discards local commits and uncommitted changes, so copy out anything you want first. Old objects stay in the <code>.git</code> folder until Git cleans them up; a fresh clone is the clean option.</p>
+        <h3>iPhone, iPad and Android</h3>
+        <ol>
+          <li>Copy any notes you wrote since your last sync to a folder outside the repository.</li>
+          <li>Remove the old local copy of the repository, then clone it again in GitSync.md from the same remote. The <a href="/blog/obsidian-git-iphone-ipad">iPhone and iPad guide</a> and the <a href="/blog/obsidian-git-android">Android guide</a> cover cloning. If you use the Obsidian Git plugin, delete the vault folder and clone again the same way; see the <a href="/blog/obsidian-git-plugin">plugin reference</a>.</li>
+          <li>Open the new folder as a vault in Obsidian. If it’s in a different place, see <a href="/blog/obsidian-vault-location">where your vault is stored</a>.</li>
+          <li>Copy your saved notes back in, then commit and push as usual.</li>
+        </ol>
+        <p>If sync misbehaves afterwards, the <a href="/blog/obsidian-git-not-working-iphone">iPhone troubleshooting guide</a> covers common causes.</p>
+
+        <h2 id="prevent">Prevent it</h2>
+        <h3>Where big files come from in a vault</h3>
+        <ul>
+          <li>The attachments folder: pasted screenshots, photos, screen recordings and audio memos.</li>
+          <li>PDFs, slide decks and zip or backup files dropped in for reference.</li>
+          <li>Plugin data under <code>.obsidian/plugins</code>. Some plugins keep caches or indexes there, so check the folder’s size before syncing it.</li>
+          <li><code>.trash</code>, if Obsidian moves deleted files there.</li>
+        </ul>
+        <h3>Habits and settings</h3>
+        <ul>
+          <li><strong>Use one dedicated attachments folder</strong> (set it in Obsidian’s Files and links settings), so big files are easy to find and to ignore.</li>
+          <li><strong>Ignore what shouldn’t sync.</strong> The <a href="/blog/obsidian-gitignore">Obsidian .gitignore guide</a> explains the rules, including <code>.trash/</code> and workspace files, and the <a href="/tools/obsidian-gitignore-generator">.gitignore generator</a> builds the file. Add patterns such as <code>*.mp4</code> or <code>*.zip</code> for media you don’t want in Git. A rule does nothing for a file that’s already committed, so remove that from history first.</li>
+          <li><strong>Shrink before you add.</strong> Compress images and PDFs. Every committed version stays in history.</li>
+          <li><strong>Keep video and audio outside the vault</strong>, or in Git LFS (<a href="#lfs">option C</a>).</li>
+          <li><strong>Check before pushing:</strong> run <code>git status -sb</code> and the <code>find</code> command above. Git’s warning at 50&nbsp;MiB comes before GitHub’s block at 100&nbsp;MiB.</li>
+          <li><strong>Back up outside Git.</strong> GitHub says Git isn’t designed as a backup tool. The <a href="/blog/obsidian-backup-git">backup guide</a> covers a sensible setup, and the <a href="/blog/sync-obsidian-github">GitHub sync guide</a> the basic repository.</li>
+        </ul>
+
+        <h2 id="errors">Errors and messages</h2>
+<div class="comparison-scroll" role="region" aria-label="Messages and what they mean" tabindex="0"><table class="comparison-table"><thead><tr><th>Message or symptom</th><th>Where</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Warning for a file over 50&nbsp;MiB; the push goes through</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">GitHub docs</a></td><td>Consider removing the commit, or use LFS</td></tr>
+<tr><td>A file over 100&nbsp;MiB is blocked</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">GitHub docs</a></td><td>Case A or B, or Git LFS</td></tr>
+<tr><td>Browser upload limited to 25&nbsp;MiB</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">GitHub docs</a></td><td>Add the file with Git instead, or use LFS</td></tr>
+<tr><td><code>! [rejected] main -&gt; main (non-fast-forward)</code></td><td>Git, when the remote moved or was rewritten</td><td>Don’t force push from an old clone. See <a href="#devices">devices</a></td></tr>
+<tr><td><code>fatal: refusing to merge unrelated histories</code></td><td>Git, pulling into an old clone after a rewrite</td><td>Re-clone instead of merging</td></tr>
+<tr><td>“track them with Git LFS before pushing”</td><td>GitSync.md large-blob guard</td><td>Track the file with LFS or remove it. See <a href="/blog/git-lfs-ios">Git LFS</a></td></tr>
+<tr><td>Prompt “Use Git LFS?”</td><td>GitSync.md, when staging a large binary</td><td>Confirm to update <code>.gitattributes</code> and stage a pointer</td></tr>
+<tr><td>Other Git errors in the Obsidian Git plugin</td><td>Plugin</td><td>See the <a href="/blog/obsidian-git-plugin">error lookup</a></td></tr>
+</tbody></table></div>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Does deleting the file fix it?</h3>
+        <p>Only if the file never left your computer in a commit. A new commit that deletes the file leaves it in the earlier commit, and GitHub’s limits apply to what you push, so the earlier commit still has to be rewritten. Use case A if nothing is pushed and case B if it is.</p>
+        <h3>Will I lose notes?</h3>
+        <p>Not if you back up first and only remove the big file. History rewriting changes commit IDs, so notes you wrote on another device and haven’t pushed are the real risk. Copy them out before you reset that device.</p>
+        <h3>Do I need Git LFS?</h3>
+        <p>No. Moving a video out of the vault, or ignoring it, is enough. Use Git LFS when you want the file to stay in the vault and sync. GitHub’s Git LFS storage and bandwidth is metered, so check its billing page first.</p>
+        <h3>Does this work from my phone?</h3>
+        <p>The history rewrite is a computer job: git filter-repo and git lfs migrate are command-line tools. Your phone’s part is to clone the cleaned repository again. GitSync.md on iPhone, iPad and Android can do that, and it asks you to track new large files with Git LFS.</p>
+
+        <h2 id="recap">Recap</h2>
+        <p>Find the file, fix unpushed history with an amend or reset and pushed history with <code>git filter-repo</code>, or keep it in Git LFS. Then re-clone every other device and keep big media out of the vault.</p>
+        <p><a href="/v/web-homepage-142">Clone and push your vault on iPhone, iPad and Android with GitSync.md →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Android on Google Play →</a></p>
+
+        <div class="related-card">
+          <h2>Related guides</h2>
+          <ul>
+            <li><a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a></li>
+            <li><a href="/blog/obsidian-gitignore">Obsidian .gitignore: choose what to sync</a></li>
+            <li><a href="/blog/obsidian-backup-git">Back up an Obsidian vault with Git</a></li>
+            <li><a href="/blog/obsidian-git-plugin">Obsidian Git plugin: commands, settings and errors</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-142" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
