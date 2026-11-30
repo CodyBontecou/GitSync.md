@@ -1,13 +1,33 @@
 ---
 status: active
 covers: [pr#184, issue#180]
-tested: dd773edfdab34a141601648dd3ddeb5149c506a1
+tested: 66fe62cfe8c98263e15df0885a4d9e732b3300ac
 updated: 2026-11-30
 ---
 
 # Git ref locks on fast-forward pull (issue #180, PR #184)
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
+
+## Rerun on `66fe62cf` (fourth review)
+
+`66fe62cf` fixes the fourth code review of PR #184:
+
+- The retained old index is journaled before the publish swap, naming both the prepared index and the old one. Before, a kill right after the swap left an `index.lock` that matched no entry: it showed as a foreign lock, and Remove Lock deleted the old index while the branch still named the old commit.
+- `GitIndexFileLock` journals its own lock when the caller passes no section. Commit, push, stage and discard locks left by a killed run are now cleared automatically, not only fast-forward ones.
+- `indexLockStatus` no longer removes or moves files, since it runs without the repository lease. It hides this app's own stale locks; the next locked operation clears them.
+- Entries another install wrote are pruned once their lock file has been gone for 24 hours.
+- While a ref lock is busy, the transaction is freed between attempts, so `HEAD.lock` is not held during the wait.
+- A ref lock still held when the wait runs out reports "Another Git operation holds this lock." (25 languages) instead of libgit2's English text repeating the path.
+- Ending a section also drops this run's older entries for the same paths that a skipped journal write left behind.
+
+| Check | Result |
+| --- | --- |
+| Full `SyncMDTests` | 650 tests, 0 failures, 2 skipped. New: `testKillRightAfterIndexSwapPutsOldIndexBack`, `testKillBeforeIndexSwapRemovesPreparedIndex`, `testStageClearsOwnIndexLockLeftByKilledRun`, `testStageKeepsForeignIndexLock`, `testForeignJournalEntryIsPrunedOnceItsLockIsLongGone`, `testSectionEndDropsOwnEntryLeftByFailedJournalWrite`, `testRefLockWaitDoesNotHoldHEADLock`, `testHeldRefLockReasonIsLocalized`. `testLockStatusClearsOwnStaleLockButKeepsReplacedFile` became `testLockStatusHidesOwnStaleLockWithoutRemovingIt` (`ios-unit-tests-66fe62cf.txt`) |
+| `issue180-own-stale-locks` | PASS 12/12 (`e2e-own-stale-locks-run-66fe62cf.txt`) |
+| `issue180-foreign-head-lock` | PASS 38/38 (`e2e-foreign-head-lock-run-66fe62cf.txt`) |
+
+All ran on the iPhone 18 Pro pool simulator (iOS 27.2) with a Debug build of `66fe62cf`. The kill windows are covered by unit tests that plant the state, not by device runs: the e2e runner can't stop the app inside them. None of the new tests was run against a build without the fix.
 
 ## Rerun on `dd773edf` (third review: nits)
 
