@@ -32425,157 +32425,157 @@
       },
       "extractionState": "stale"
     },
-    "Another Git operation holds this lock.": {
-      "comment": "Lock file error reason (issue #180): another Git operation, in this app or another Git client, holds the lock file. Shown after \"Could not lock <path>:\".",
+    "The lock was released while waiting. Try again.": {
+      "comment": "Lock file error reason (issue #180): the lock file was released just after the wait for it gave up, so nothing holds it now. Shown after \"Could not lock <path>:\".",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عملية Git أخرى تحتفظ بهذا القفل."
+            "value": "تم تحرير القفل أثناء الانتظار. حاول مرة أخرى."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "En anden Git-handling holder denne lås."
+            "value": "Låsen blev frigivet under ventetiden. Prøv igen."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein anderer Git-Vorgang hält diese Sperre."
+            "value": "Die Sperre wurde während des Wartens freigegeben. Versuche es erneut."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otra operación de Git mantiene este bloqueo."
+            "value": "El bloqueo se liberó durante la espera. Inténtalo de nuevo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toinen Git-toiminto pitää tätä lukkoa."
+            "value": "Lukko vapautui odotuksen aikana. Yritä uudelleen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Une autre opération Git détient ce verrou."
+            "value": "Le verrou a été libéré pendant l’attente. Veuillez réessayer."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "פעולת Git אחרת מחזיקה בנעילה הזו."
+            "value": "הנעילה שוחררה בזמן ההמתנה. נסו שוב."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कोई दूसरा Git ऑपरेशन इस लॉक को रखे हुए है।"
+            "value": "प्रतीक्षा के दौरान लॉक छोड़ दिया गया। कृपया फिर से प्रयास करें।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Egy másik Git-művelet tartja ezt a zárolást."
+            "value": "A zárolás várakozás közben feloldódott. Próbálja újra."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Operasi Git lain sedang memegang kunci ini."
+            "value": "Kunci dilepas saat menunggu. Silakan coba lagi."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un'altra operazione Git mantiene questo blocco."
+            "value": "Il blocco è stato rilasciato durante l’attesa. Riprova."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "別の Git 操作がこのロックを保持しています。"
+            "value": "待機中にロックが解除されました。もう一度お試しください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다른 Git 작업이 이 잠금을 보유하고 있습니다."
+            "value": "기다리는 동안 잠금이 해제되었습니다. 다시 시도하십시오."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "En annen Git-operasjon holder denne låsen."
+            "value": "Låsen ble frigitt under ventingen. Prøv igjen."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Een andere Git-bewerking houdt deze vergrendeling vast."
+            "value": "De vergrendeling is tijdens het wachten vrijgegeven. Probeer het opnieuw."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inna operacja Git utrzymuje tę blokadę."
+            "value": "Blokada została zwolniona podczas oczekiwania. Spróbuj ponownie."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outra operação do Git está mantendo este bloqueio."
+            "value": "O bloqueio foi liberado durante a espera. Tente novamente."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Эту блокировку удерживает другая операция Git."
+            "value": "Блокировка была снята во время ожидания. Попробуйте ещё раз."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "En annan Git-åtgärd håller det här låset."
+            "value": "Låset släpptes under väntetiden. Försök igen."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "การดำเนินการ Git อื่นถือล็อกนี้อยู่"
+            "value": "การล็อกถูกปลดขณะรอ โปรดลองอีกครั้ง"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Başka bir Git işlemi bu kilidi tutuyor."
+            "value": "Kilit beklerken serbest bırakıldı. Lütfen yeniden deneyin."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Це блокування утримує інша операція Git."
+            "value": "Блокування було знято під час очікування. Спробуйте ще раз."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Một thao tác Git khác đang giữ khóa này."
+            "value": "Khóa đã được giải phóng trong lúc chờ. Vui lòng thử lại."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "另一个 Git 操作正持有此锁。"
+            "value": "等待期间锁已被释放。请重试。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "另一個 Git 操作正持有此鎖定。"
+            "value": "等待期間鎖定已被釋放。請再試一次。"
           }
         }
       }

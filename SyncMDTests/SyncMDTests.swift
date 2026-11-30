@@ -15029,7 +15029,7 @@ final class Issue180RefLockTests: XCTestCase {
         let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180InstallID-\(UUID().uuidString)", isDirectory: true)
         defer { try? fm.removeItem(at: dir) }
 
-        let first = GitOwnLockJournal.loadInstallID(directory: dir)
+        let first = try XCTUnwrap(GitOwnLockJournal.loadInstallID(directory: dir))
         let second = GitOwnLockJournal.loadInstallID(directory: dir)
         XCTAssertFalse(first.isEmpty)
         XCTAssertEqual(first, second)
@@ -15209,7 +15209,7 @@ final class Issue180RefLockTests: XCTestCase {
 
         let whileLocked = GitOwnLockJournal.loadInstallID(directory: dir)
 
-        XCTAssertNotEqual(whileLocked, "original-id")
+        XCTAssertNil(whileLocked, "No throwaway ID: this launch journals nothing")
         try fm.setAttributes([.posixPermissions: 0o644], ofItemAtPath: file.path)
         XCTAssertEqual(try String(contentsOf: file, encoding: .utf8), "original-id\n", "The file is left as it was")
         XCTAssertEqual(GitOwnLockJournal.loadInstallID(directory: dir), "original-id")
@@ -15412,6 +15412,65 @@ final class Issue180RefLockTests: XCTestCase {
 
     /// A ref lock still held when the wait runs out reports a localized
     /// reason, not libgit2's English text repeating the path.
+    /// A pull that waits for another client's index.lock holds no ref lock
+    /// meanwhile, so that client's commit can still take HEAD.lock.
+    func testFastForwardIndexLockWaitHoldsNoRefLock() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180IndexWaitNoRefLocks")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let indexLock = gitDir + "index.lock"
+        let headLock = gitDir + "HEAD.lock", branchLock = gitDir + "refs/heads/main.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        let repoURL = fixture.repoURL
+
+        let pulling = Task.detached {
+            try await LocalGitService(localURL: repoURL).executePullOnly(pat: "", expectedBranch: "main")
+        }
+        // The fetch runs before the lock wait; sample until the pull is done
+        // or the index lock has been held for a while.
+        var refLockSeen = 0
+        for _ in 0..<40 {
+            if fm.fileExists(atPath: headLock) || fm.fileExists(atPath: branchLock) { refLockSeen += 1 }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        try fm.removeItem(atPath: indexLock)
+        let execution = try await pulling.value
+
+        XCTAssertEqual(refLockSeen, 0, "A ref lock was held in \(refLockSeen) of 40 samples while index.lock was busy")
+        XCTAssertEqual(execution.pullResult?.newCommitSHA, fixture.remoteSHA)
+        assertNoLockFiles(fixture)
+    }
+
+    /// A journal that still can't be decoded after the grace period is moved
+    /// aside, so automatic recovery doesn't stay off in that vault for good.
+    /// The read-only status query never moves it.
+    func testUndecodableJournalIsMovedAsideAfterGracePeriod() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180OldBadJournal-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let journalPath = gitDir + GitOwnLockJournal.fileName
+        try Data(#"[{"session":"other","pid":1,"path":"HEAD.lo"#.utf8).write(to: URL(fileURLWithPath: journalPath))
+        let old = Date().addingTimeInterval(-(GitOwnLockJournal.corruptJournalGracePeriod + 60))
+        try fm.setAttributes([.modificationDate: old], ofItemAtPath: journalPath)
+
+        XCTAssertEqual(GitOwnLockJournal.staleOwnLockPaths(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: journalPath), "The status query leaves the journal alone")
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertFalse(fm.fileExists(atPath: journalPath))
+        XCTAssertTrue(fm.fileExists(atPath: journalPath + ".corrupt"))
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        let indexLock = gitDir + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        section.record(lockPath: indexLock)
+        XCTAssertEqual(try readJournal(gitDir: gitDir).map(\.path), ["index.lock"], "Journaling works again")
+        section.end()
+    }
+
     func testHeldRefLockReasonIsLocalized() async throws {
         let fixture = try await makeFastForwardFixture("Issue180HeldReason")
         defer { fixture.cleanup() }
@@ -15429,7 +15488,7 @@ final class Issue180RefLockTests: XCTestCase {
             XCTFail("A foreign HEAD.lock must not be taken")
         } catch LocalGitError.lockFileUnavailable(let path, _, let reason) {
             XCTAssertEqual(path, headLock)
-            XCTAssertEqual(reason, String(localized: "Another Git operation holds this lock."))
+            XCTAssertEqual(reason, String(localized: "The lock was released while waiting. Try again."))
             let message = LocalGitError.lockFileUnavailable(path: path, existedSince: nil, reason: reason)
                 .localizedDescription
             XCTAssertEqual(message.components(separatedBy: "HEAD.lock").count, 2, "The path appears once: \(message)")
