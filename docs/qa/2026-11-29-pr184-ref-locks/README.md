@@ -1,13 +1,32 @@
 ---
 status: active
 covers: [pr#184, issue#180]
-tested: 43d400b826967aced5c8d719a968d2f706bd0bda
+tested: 6d247ee5c50ebc649fe4f824182a115f669ce2cf
 updated: 2026-11-30
 ---
 
 # Git ref locks on fast-forward pull (issue #180, PR #184)
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
+
+## Rerun on `6d247ee5` (second review: retained old index)
+
+`6d247ee5` fixes the second code review of PR #184:
+
+- After the publish swap, `index.lock` holds the old index. Its journal entry now names the branch ref and the old and new commits. Recovery swaps the old index back while the branch still points at the old commit, deletes it once the branch moved, and otherwise leaves it for the user. Before, a kill between the swap and the branch update, or a failed swap back, deleted the old index and left the new index live under the old HEAD.
+- Ending a locked section removes only the journal entries it wrote. Before, it could drop another section's entry for the same lock path.
+- HEAD, branch and index locks share one 3 s wait, so a blocked pull holds its thread for at most 3 s instead of 9 s.
+- A lock released right as the wait runs out is retried instead of reported. libgit2's fallback text shows the path from `.git` on.
+- `errno` is reset before locking a ref and used only when it matches libgit2's OS error text.
+- A lock's creation date is clamped to now, so a lock from a device with a fast clock never reads "created in 3 minutes".
+
+| Check | Result |
+| --- | --- |
+| Full `SyncMDTests` | 641 tests, 0 failures, 2 skipped. New: `testRetainedOldIndexIsSwappedBackWhenBranchDidNotMove`, `testRetainedOldIndexIsDeletedOnceBranchMoved`, `testRetainedOldIndexIsLeftAloneWhenBranchMovedElsewhere`, `testSectionEndKeepsRetainedOldIndex`, `testSectionEndRemovesOnlyItsOwnEntries`, `testHeldLockCreationDateIsNotInTheFuture`, `testLockMessageShowsPathFromGitFolder` (`ios-unit-tests-6d247ee5.txt`) |
+| `issue180-own-stale-locks` | PASS 12/12 (`e2e-own-stale-locks-run-6d247ee5.txt`) |
+| `issue180-foreign-head-lock` | First run FAIL at step 21, steps 1 to 20 passed (`e2e-foreign-head-lock-run-6d247ee5-first.txt`); rerun PASS 33/33 (`e2e-foreign-head-lock-run-6d247ee5.txt`) |
+
+All ran on the iPhone 18 Pro pool simulator (iOS 27.2) with a Debug build of `6d247ee5`. The first `issue180-foreign-head-lock` failure is in the test, not the app: after the swipe in step 17 the list stopped higher than when it was recorded. The coordinate tap at step 20 (y 0.644) then hit the "Created … ago" line above Remove Lock, whose centre was at about 0.70 (screenshot checked). This is the same step that failed on `db4eaa02`. The steps this change touches (3 s wait, "Could not lock .git/HEAD.lock: …", foreign lock kept, GIT BRANCH LOCKED card) passed in both runs. The kill-between-swap-and-ref cases have unit tests only: the e2e runner can't stop the app inside that window.
 
 ## Rerun on `43d400b8` (review fixes)
 
@@ -65,5 +84,6 @@ The scripts in `.argent/e2e/scripts/issue180-*.mjs` plant and check lock files i
 ## Not covered
 
 - Neither e2e test was run against a build without the fix. The unit test for the `index.lock` re-record was (it fails).
-- Killing the app between the index swap and the branch update: cleanup deletes `index.lock` instead of swapping the old index back, the same as Remove Lock.
+- Killing the app between the index swap and the branch update is covered by unit tests that plant that state, not by a device run. Remove Lock on a retained old index whose branch moved somewhere unexpected still deletes it; that case is left to the user on purpose.
+- `issue180-foreign-head-lock` step 20 is a coordinate tap after a raw swipe and is flaky when the scroll stops at a different offset (failed once in two runs on `6d247ee5`).
 - No physical device run: the fixture launch argument replaces the vault list, so it must stay on a simulator.
