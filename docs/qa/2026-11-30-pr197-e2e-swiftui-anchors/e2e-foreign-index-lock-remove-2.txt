@@ -1,0 +1,31 @@
+E2E test "foreign-index-lock-remove"
+  › Launch with the behind fixture (vault one commit behind its file:// remote). Expect Home with the fixture vault
+  ✓  1 launch (3.1s)
+  ✓  2 await visible id=home.vault.git-tools-fixture (0.1s)
+  › Plant .git/index.lock as another Git client would leave it
+  ✓  3 script scripts/foreign-index-lock-plant.mjs (0.1s)
+       │ planted foreign .git/index.lock
+  ✓  4 tap id=home.vault.git-tools-fixture (0.3s)
+  ✓  5 await visible id=vault.hero.primary (0.2s)
+  › Pull; expect it to stop on the foreign index.lock
+  ✓  6 tap id=vault.hero.primary (1.1s)
+  ✓  7 await visible "The Git index is locked" (0.4s)
+  ✓  8 tap "OK" (0.3s)
+  › Open the Git tab; expect the index lock card with Remove Lock
+  ✓  9 tap id=vault.tab.git (1.1s)
+  ✓ 10 tool await-ui-element (0.1s)
+  ✓ 11 scroll-to id=gitIndexLock.remove (0.3s)
+  ✓ 12 tap id=gitIndexLock.remove (0.3s)
+  ✓ 13 await visible "Remove the Git index lock?" (0.3s)
+  ✓ 14 idle (0.9s)
+  › Confirm; expect the card to go and index.lock to be gone from disk
+  ✓ 15 tap "Remove Lock" within ("Remove the Git index lock?") (0.3s)
+  ✓ 16 await hidden id=gitIndexLock.remove (0.7s)
+  ✓ 17 script scripts/foreign-index-lock-assert-gone.mjs (0.1s)
+       │ .git/index.lock removed
+  › Scroll back up and Pull again; expect a fast-forward
+  ✓ 18 scroll-to id=vault.hero.primary (up) (0.3s)
+  ✓ 19 tap id=vault.hero.primary (0.3s)
+  ✓ 20 tool await-ui-element (0.1s)
+
+PASS (started on 1408975E-7744-4144-B15E-6D6C8280970E) — 20 passed, 0 failed, 0 errored, 0 skipped (10.6s)
