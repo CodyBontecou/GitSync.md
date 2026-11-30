@@ -14686,7 +14686,7 @@ final class Issue180RefLockTests: XCTestCase {
             XCTAssertEqual(URL(fileURLWithPath: path).resolvingSymlinksInPath(),
                            gitDir.appendingPathComponent("index.lock").resolvingSymlinksInPath())
             XCTAssertNil(existedSince, "The lock did not exist; the reason is the OS error")
-            XCTAssertEqual(reason, String(cString: strerror(EACCES)))
+            XCTAssertEqual(reason, localizedLockFailureReason(errno: EACCES))
             let message = LocalGitError.lockFileUnavailable(path: path, existedSince: nil, reason: reason)
                 .localizedDescription
             XCTAssertTrue(message.contains("Could not lock .git/index.lock: \(reason)"), message)
@@ -14855,5 +14855,85 @@ final class Issue180RefLockTests: XCTestCase {
         XCTAssertFalse(fm.fileExists(atPath: leaked), "A lock the section leaked is removed when it ends")
         XCTAssertTrue(fm.fileExists(atPath: replaced), "A file another writer created is kept")
         XCTAssertFalse(fm.fileExists(atPath: gitDir + GitOwnLockJournal.fileName))
+    }
+
+    /// The fast-forward swaps the new index in and leaves the old index at
+    /// `index.lock`. If iOS kills the app before the pull finishes, that file
+    /// must still match its journal entry so the next run removes it.
+    func testIndexLockIsRecordedAgainAfterIndexSwap() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180IndexSwap")
+        defer { fixture.cleanup() }
+        let gitDir = try gitDirPath(fixture)
+        let indexLock = gitDir + "index.lock"
+        nonisolated(unsafe) var matchedAfterSwap: Bool?
+        let service = LocalGitService(localURL: fixture.repoURL, pullOnlyBeforeFinalCheckout: {
+            // Between the index swap and finalize: where a kill leaves index.lock.
+            guard let data = FileManager.default.contents(atPath: gitDir + GitOwnLockJournal.fileName),
+                  let entries = try? JSONDecoder().decode([GitOwnLockJournal.Entry].self, from: data),
+                  let entry = entries.first(where: { $0.path == "index.lock" }) else {
+                matchedAfterSwap = false
+                return
+            }
+            var info = stat()
+            guard lstat(indexLock, &info) == 0 else { matchedAfterSwap = false; return }
+            matchedAfterSwap = entry.inode == UInt64(info.st_ino)
+                && entry.birthSeconds == Int(info.st_birthtimespec.tv_sec)
+                && entry.birthNanoseconds == Int(info.st_birthtimespec.tv_nsec)
+        })
+
+        let execution = try await service.executePullOnly(pat: "", expectedBranch: "main")
+
+        XCTAssertEqual(execution.pullResult?.updated, true)
+        XCTAssertEqual(matchedAfterSwap, true, "The swapped-in index.lock must match its journal entry")
+        assertNoLockFiles(fixture)
+    }
+
+    /// A journal iCloud has only partly synced (or a newer build wrote) can't
+    /// be decoded. It must be left as it is, not rewritten as if it were empty,
+    /// or other devices' entries are lost.
+    func testUndecodableJournalIsNotRewritten() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180BadJournal-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let journalURL = URL(fileURLWithPath: gitDir + GitOwnLockJournal.fileName)
+        let partial = Data(#"[{"session":"other","pid":1,"path":"HEAD.lo"#.utf8)
+        try partial.write(to: journalURL)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        let indexLock = gitDir + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        section.record(lockPath: indexLock)
+        XCTAssertEqual(try Data(contentsOf: journalURL), partial, "record leaves an undecodable journal alone")
+        section.end()
+
+        XCTAssertFalse(fm.fileExists(atPath: indexLock), "The section still removes its own lock")
+        XCTAssertEqual(try Data(contentsOf: journalURL), partial, "end leaves an undecodable journal alone")
+    }
+
+    /// The install ID is kept out of backups, so a phone restored from another
+    /// phone's backup gets its own ID.
+    func testLockJournalInstallIDIsStableAndExcludedFromBackup() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180InstallID-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: dir) }
+
+        let first = GitOwnLockJournal.loadInstallID(directory: dir)
+        let second = GitOwnLockJournal.loadInstallID(directory: dir)
+        XCTAssertFalse(first.isEmpty)
+        XCTAssertEqual(first, second)
+        let file = dir.appendingPathComponent("gitsync-lock-install-id")
+        let values = try file.resourceValues(forKeys: [.isExcludedFromBackupKey])
+        XCTAssertEqual(values.isExcludedFromBackup, true)
+        XCTAssertNotEqual(GitOwnLockJournal.loadInstallID(directory: dir.appendingPathComponent("other")), first)
+    }
+
+    func testLockFailureReasonsAreLocalizedForCommonErrors() {
+        for code in [EACCES, EPERM, EROFS, ENOSPC] {
+            XCTAssertNotEqual(localizedLockFailureReason(errno: code), String(cString: strerror(code)), "errno \(code)")
+        }
+        XCTAssertEqual(localizedLockFailureReason(errno: EIO), String(cString: strerror(EIO)))
     }
 }

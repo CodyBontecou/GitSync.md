@@ -457,6 +457,7 @@ nonisolated private final class GitIndexFileLock {
     private var ownsLock = false
     private var prepared = false
     private var publishedRetainingLock = false
+    private let journal: GitOwnLockJournal.Section?
 
     init(
         index: OpaquePointer?,
@@ -470,6 +471,7 @@ nonisolated private final class GitIndexFileLock {
         indexPath = String(cString: rawPath)
         lockPath = indexPath + ".lock"
         descriptor = -1
+        self.journal = journal
         let deadline = ProcessInfo.processInfo.systemUptime + waitTimeout
         while true {
             try cancellationSignal?.checkCancellation()
@@ -487,7 +489,7 @@ nonisolated private final class GitIndexFileLock {
             guard errno == EEXIST else {
                 // Permission denied, read-only or provider-backed folder:
                 // name the lock and the OS reason (issue #180).
-                let reason = String(cString: strerror(errno))
+                let reason = localizedLockFailureReason(errno: errno)
                 throw LocalGitError.lockFileUnavailable(path: lockPath, existedSince: nil, reason: reason)
             }
             let remaining = deadline - ProcessInfo.processInfo.systemUptime
@@ -588,6 +590,10 @@ nonisolated private final class GitIndexFileLock {
             )
         }
         publishedRetainingLock = true
+        // The swap leaves the old index at `<index>.lock`: a different file
+        // from the one recorded when the lock was taken. Record it again so a
+        // kill before finalize still leaves a lock the journal recognises.
+        journal?.record(lockPath: lockPath)
     }
 
     /// Call only after the paired ref transaction committed. From this point,
@@ -614,6 +620,8 @@ nonisolated private final class GitIndexFileLock {
             // exposing a known-incoherent repository to another writer.
             guard restored else { return }
             publishedRetainingLock = false
+            // The lock path holds the originally recorded file again.
+            journal?.record(lockPath: lockPath)
         }
         if ownsLock {
             let removed = lockPath.withCString { Darwin.unlink($0) == 0 || errno == ENOENT }
@@ -658,17 +666,36 @@ nonisolated enum GitOwnLockJournal {
     /// the OS reuses the old pid.
     static let sessionID = UUID().uuidString
 
-    /// Identifies this install of the app, kept in UserDefaults (outside the
-    /// vault). A vault in iCloud Drive or another synced folder shares its
-    /// journal between devices; entries from another install are never
-    /// removed or rewritten here, because that device may still hold the lock.
-    static let installID: String = {
-        let key = "GitOwnLockJournal.installID"
-        if let existing = UserDefaults.standard.string(forKey: key), !existing.isEmpty { return existing }
+    /// Identifies this install of the app. A vault in iCloud Drive or another
+    /// synced folder shares its journal between devices; entries from another
+    /// install are never removed or rewritten here, because that device may
+    /// still hold the lock.
+    ///
+    /// Kept in a file in Application Support that is excluded from backups,
+    /// not in UserDefaults: a phone restored from another phone's backup must
+    /// not inherit its ID, or the two would remove each other's entries.
+    static let installID: String = loadInstallID()
+
+    static func loadInstallID(
+        directory: URL? = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+    ) -> String {
+        guard let directory else { return UUID().uuidString }
+        var url = directory.appendingPathComponent("gitsync-lock-install-id")
+        if let data = FileManager.default.contents(atPath: url.path),
+           let existing = String(data: data, encoding: .utf8)?
+               .trimmingCharacters(in: .whitespacesAndNewlines),
+           !existing.isEmpty {
+            return existing
+        }
         let created = UUID().uuidString
-        UserDefaults.standard.set(created, forKey: key)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        if (try? Data(created.utf8).write(to: url, options: .atomic)) != nil {
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try? url.setResourceValues(values)
+        }
         return created
-    }()
+    }
 
     struct Entry: Codable, Equatable {
         let session: String
@@ -725,7 +752,7 @@ nonisolated enum GitOwnLockJournal {
             defer { GitOwnLockJournal.mutex.unlock() }
             recorded.removeAll { $0.path == entry.path }
             recorded.append(entry)
-            var entries = GitOwnLockJournal.readEntries(gitDir: gitDir)
+            guard var entries = GitOwnLockJournal.readEntries(gitDir: gitDir) else { return }
             entries.removeAll { $0.isThisInstall && $0.absolutePath(gitDir: gitDir) == lockPath }
             entries.append(entry)
             GitOwnLockJournal.writeEntries(entries, gitDir: gitDir)
@@ -743,7 +770,7 @@ nonisolated enum GitOwnLockJournal {
                 entry.absolutePath(gitDir: gitDir).withCString { _ = Darwin.unlink($0) }
             }
             let mine = Set(recorded.map(\.path))
-            var entries = GitOwnLockJournal.readEntries(gitDir: gitDir)
+            guard var entries = GitOwnLockJournal.readEntries(gitDir: gitDir) else { return }
             entries.removeAll {
                 $0.installID == GitOwnLockJournal.installID
                     && $0.session == GitOwnLockJournal.sessionID
@@ -767,8 +794,7 @@ nonisolated enum GitOwnLockJournal {
         let gitDir = Section.normalized(rawGitDir)
         mutex.lock()
         defer { mutex.unlock() }
-        let entries = readEntries(gitDir: gitDir)
-        guard !entries.isEmpty else { return [] }
+        guard let entries = readEntries(gitDir: gitDir), !entries.isEmpty else { return [] }
         let hasOpenSection = (openSections[gitDir] ?? 0) > 0
         var kept: [Entry] = []
         var removed: [String] = []
@@ -823,10 +849,16 @@ nonisolated enum GitOwnLockJournal {
 
     private static func journalPath(gitDir: String) -> String { gitDir + fileName }
 
-    private static func readEntries(gitDir: String) -> [Entry] {
-        guard let data = FileManager.default.contents(atPath: journalPath(gitDir: gitDir)),
-              let entries = try? JSONDecoder().decode([Entry].self, from: data) else { return [] }
-        return entries
+    /// The journal's entries: `[]` when there is no journal, `nil` when one
+    /// exists but cannot be decoded (half-synced by iCloud, or written by a
+    /// newer build). A `nil` journal is never rewritten, so entries other
+    /// devices wrote are not lost.
+    private static func readEntries(gitDir: String) -> [Entry]? {
+        let path = journalPath(gitDir: gitDir)
+        guard let data = FileManager.default.contents(atPath: path) else {
+            return FileManager.default.fileExists(atPath: path) ? nil : []
+        }
+        return try? JSONDecoder().decode([Entry].self, from: data)
     }
 
     private static func writeEntries(_ entries: [Entry], gitDir: String) {
@@ -861,6 +893,22 @@ nonisolated private func gitRepositoryDirectory(_ repo: OpaquePointer?) -> Strin
     return path.hasSuffix("/") ? path : path + "/"
 }
 
+/// A localized reason for an OS error while creating a lock file, so the
+/// "Could not lock …" alert is not half English. Uncommon errors fall back
+/// to the system's text.
+nonisolated func localizedLockFailureReason(errno code: Int32) -> String {
+    switch code {
+    case EACCES, EPERM:
+        return String(localized: "GitSync.md doesn't have permission to write in this folder.")
+    case EROFS:
+        return String(localized: "This folder is read-only.")
+    case ENOSPC, EDQUOT:
+        return String(localized: "There isn't enough storage left on this device.")
+    default:
+        return String(cString: strerror(code))
+    }
+}
+
 /// The error for a lock file another writer holds. Reports when the file was
 /// created; if it can no longer be read (it was just released), no date is
 /// claimed and `reason` is shown instead.
@@ -888,13 +936,22 @@ nonisolated private func lockRefForTransaction(
     while true {
         try cancellationSignal?.checkCancellation()
         let code = git_transaction_lock_ref(transaction, refName)
+        let osErrno = errno
         if code >= 0 {
             journal?.record(lockPath: lockPath)
             return
         }
         let message = git2ErrorMessage()
         guard code == GIT_ELOCKED.rawValue else {
-            throw LocalGitError.lockFileUnavailable(path: lockPath, existedSince: nil, reason: message)
+            // Lock-file creation failed for an OS reason (permission denied,
+            // read-only folder): name the lock. Anything else (invalid ref
+            // name, unreadable ref database) is not about locks at all.
+            let gitError = git_error_last()?.pointee
+            if gitError?.klass == Int32(GIT_ERROR_OS.rawValue) {
+                let reason = osErrno != 0 ? localizedLockFailureReason(errno: osErrno) : message
+                throw LocalGitError.lockFileUnavailable(path: lockPath, existedSince: nil, reason: reason)
+            }
+            throw LocalGitError.libgit2("Lock \(refName): \(message)")
         }
         if !triedRecovery {
             triedRecovery = true
@@ -4634,8 +4691,14 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             var commitTransaction: OpaquePointer?
             defer { if let commitTransaction { git_transaction_free(commitTransaction) } }
             try git2Check(git_transaction_new(&commitTransaction, repo), context: "Create commit ref transaction")
-            try lockRefForTransaction(commitTransaction, repo: repo, refName: "HEAD", journal: commitLockJournal)
-            try lockRefForTransaction(commitTransaction, repo: repo, refName: localRefName, journal: commitLockJournal)
+            try lockRefForTransaction(
+                commitTransaction, repo: repo, refName: "HEAD",
+                journal: commitLockJournal, cancellationSignal: cancellationSignal
+            )
+            try lockRefForTransaction(
+                commitTransaction, repo: repo, refName: localRefName,
+                journal: commitLockJournal, cancellationSignal: cancellationSignal
+            )
 
             var lockedHEAD: OpaquePointer?
             defer { if let lockedHEAD { git_reference_free(lockedHEAD) } }
