@@ -9,6 +9,16 @@ updated: 2026-11-30
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
 
+## Flaky Remove Lock tap fixed in `issue180-foreign-head-lock`
+
+The Remove Lock taps are coordinate taps: the e2e runner reads the UIKit view tree, and this SwiftUI screen has no views there with the card's id or text. On 2026-11-30, with the screen from step 19 showing, `assert: { visible: { id: gitIndexLock.remove } }`, `{ text: Remove Lock }` and `{ text: Pull failed }` all failed, and `native-full-hierarchy` reported `ok` with only `UIWindow` > `UITransitionView`. The test used to bring the button on screen with one swipe from wherever the list happened to be, so the button's height varied between runs and the tap sometimes landed on the "Created … ago" line above it.
+
+The test now pins the list to its bottom edge with three full swipes, then swipes back down a fixed 0.4. Remove Lock lands at the same point every time (frame 0.080,0.308,0.841,0.050; identical pixels from two different starting offsets). The confirmation popover now opens below the button, so its confirm tap moved to y 0.611. The return to the top uses two swipes: overscrolling the top much further starts a pull-to-refresh.
+
+| Check | Result |
+| --- | --- |
+| `issue180-foreign-head-lock`, 3 consecutive runs | PASS 38/38 each (`e2e-foreign-head-lock-run-scroll-fix.txt` is the third). Runs 1 and 2 had one idle warning at step 26 while the popover presented; the step before it already proves the popover is visible |
+
 ## Rerun on `6d247ee5` (second review: retained old index)
 
 `6d247ee5` fixes the second code review of PR #184:
@@ -85,5 +95,5 @@ The scripts in `.argent/e2e/scripts/issue180-*.mjs` plant and check lock files i
 
 - Neither e2e test was run against a build without the fix. The unit test for the `index.lock` re-record was (it fails).
 - Killing the app between the index swap and the branch update is covered by unit tests that plant that state, not by a device run. Remove Lock on a retained old index whose branch moved somewhere unexpected still deletes it; that case is left to the user on purpose.
-- `issue180-foreign-head-lock` step 20 is a coordinate tap after a raw swipe and is flaky when the scroll stops at a different offset (failed once in two runs on `6d247ee5`).
+- Every tap in `issue180-foreign-head-lock` and `issue180-own-stale-locks` on SwiftUI controls is a coordinate tap recorded on the iPhone 18 Pro, so the tests are tied to that screen size.
 - No physical device run: the fixture launch argument replaces the vault list, so it must stay on a simulator.

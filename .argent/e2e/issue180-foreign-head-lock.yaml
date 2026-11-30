@@ -103,15 +103,42 @@ steps:
         text: Git can't pull or commit while HEAD.lock exists
       timeoutMs: 8000
   - await: { idle: true }
-  - echo: Scroll the Git tab up to bring the Remove Lock button on screen
-  # Raw swipe: the runner cannot see gitIndexLock.remove, so scroll-to has no
-  # target it can resolve. The visible wait below proves the button is on screen.
+  - echo: Scroll to the bottom of the vault screen, then back up a fixed amount,
+      to bring the Remove Lock button to the same spot on every run
+  # Raw swipes: the runner cannot see gitIndexLock.remove, so scroll-to has no
+  # target it can resolve. A single swipe from wherever the list happened to be
+  # left the button at a different height on some runs (the tap below then
+  # missed it), so first pin the list to its bottom edge. Three full swipes
+  # reach it from any offset; the bottom has no pull-to-refresh. The list's
+  # height below the card is fixed by the fixture.
   - tool: gesture-swipe
     args:
       fromX: 0.5
-      fromY: 0.75
+      fromY: 0.85
       toX: 0.5
-      toY: 0.35
+      toY: 0.15
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.85
+      toX: 0.5
+      toY: 0.15
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.85
+      toX: 0.5
+      toY: 0.15
+      momentum: false
+  - await: { idle: true }
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.3
+      toX: 0.5
+      toY: 0.7
       momentum: false
   - tool: await-ui-element
     args:
@@ -123,11 +150,11 @@ steps:
   - await: { idle: true }
   - echo: Tap Remove Lock; expect a Remove HEAD.lock? confirmation
   # Coordinate exception: Remove Lock (gitIndexLock.remove, frame
-  # 0.080,0.619,0.841,0.050 after the swipe); the confirmation wait proves it.
+  # 0.080,0.308,0.841,0.050 after the swipes); the confirmation wait proves it.
   - tool: gesture-tap
     args:
       x: 0.5
-      y: 0.644
+      y: 0.333
   - tool: await-ui-element
     args:
       condition: visible
@@ -139,13 +166,13 @@ steps:
   - echo: Confirm with the popover's Remove Lock; expect the popover and the GIT
       BRANCH LOCKED card to go, and HEAD.lock to be gone from disk
   # Coordinate exception: the popover's Remove Lock button (frame
-  # 0.241,0.354,0.517,0.055). Never `tap: { text: Remove Lock }` here: in the
+  # 0.241,0.584,0.517,0.055; the popover opens below the card's button). Never `tap: { text: Remove Lock }` here: in the
   # runner's tree that matches the card's button behind the popover, which only
   # dismisses the popover and leaves the lock in place.
   - tool: gesture-tap
     args:
       x: 0.5
-      y: 0.381
+      y: 0.611
   - tool: await-ui-element
     args:
       condition: hidden
@@ -162,8 +189,17 @@ steps:
       path: scripts/issue180-assert-no-locks.mjs
   - echo: Lock removed by the user. Scroll back to the top; expect the vault title
       and the hero Pull button
-  # Raw swipe: scrolls the vault back to the top so the hero Pull button is at
-  # its normal position; the vault.title wait proves it.
+  # Raw swipes: scroll the vault back to the top so the hero Pull button is at
+  # its normal position; the vault.title wait proves it. Two swipes cover the
+  # distance with about the same overscroll as before; more overscroll at the
+  # top starts a pull-to-refresh.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.3
+      toX: 0.5
+      toY: 0.65
+      momentum: false
   - tool: gesture-swipe
     args:
       fromX: 0.5
