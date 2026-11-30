@@ -339875,7 +339875,7 @@
       }
     },
     "Could not lock %@: the lock file already exists (created %@). Another Git operation may still be running, or an earlier one was interrupted. If nothing else is using this repository, tap Remove Lock in the vault's Git tab.": {
-      "comment": "Pull or commit error (issue #180). First %@ is the full path of a Git lock file, second %@ is when it was created, as a relative date such as \"5 minutes ago\".",
+      "comment": "Pull or commit error (issue #180). First %@ is the lock file's path from the repository's .git folder on, such as \".git/HEAD.lock\". Second %@ is when it was created, as a relative date such as \"5 minutes ago\".",
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -340030,7 +340030,7 @@
       }
     },
     "Could not lock %@: %@": {
-      "comment": "Pull or commit error (issue #180). First %@ is the full path of a Git lock file, second %@ is the system error, such as \"Operation not permitted\".",
+      "comment": "Pull or commit error (issue #180). First %@ is the lock file's path from the repository's .git folder on, such as \".git/HEAD.lock\". Second %@ is the reason, usually a full localized sentence such as \"This folder is read-only.\", otherwise the system's error text.",
       "localizations": {
         "ar": {
           "stringUnit": {

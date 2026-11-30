@@ -484,13 +484,22 @@ nonisolated private final class GitIndexFileLock {
                 journal?.record(lockPath: lockPath)
                 return
             }
+            let openErrno = errno
             // Only explicit discard operations wait. Never remove an existing
             // lock: it may belong to another app, even if it looks abandoned.
-            if errno == EEXIST, waitTimeout <= 0 { throw LocalGitError.indexLocked }
-            guard errno == EEXIST else {
+            if openErrno == EEXIST, waitTimeout <= 0 {
+                // Released right after the failed open: try again rather
+                // than report a lock that no longer exists.
+                if vanishedRetries > 0, !gitLockFileExists(lockPath) {
+                    vanishedRetries -= 1
+                    continue
+                }
+                throw LocalGitError.indexLocked
+            }
+            guard openErrno == EEXIST else {
                 // Permission denied, read-only or provider-backed folder:
                 // name the lock and the OS reason (issue #180).
-                let reason = localizedLockFailureReason(errno: errno)
+                let reason = localizedLockFailureReason(errno: openErrno)
                 throw LocalGitError.lockFileUnavailable(path: lockPath, existedSince: nil, reason: reason)
             }
             let remaining = deadline - ProcessInfo.processInfo.systemUptime
@@ -702,11 +711,20 @@ nonisolated enum GitOwnLockJournal {
     ) -> String {
         guard let directory else { return UUID().uuidString }
         var url = directory.appendingPathComponent("gitsync-lock-install-id")
-        if let data = FileManager.default.contents(atPath: url.path),
-           let existing = String(data: data, encoding: .utf8)?
-               .trimmingCharacters(in: .whitespacesAndNewlines),
-           !existing.isEmpty {
-            return existing
+        do {
+            let data = try Data(contentsOf: url)
+            if let existing = String(data: data, encoding: .utf8)?
+                .trimmingCharacters(in: .whitespacesAndNewlines), !existing.isEmpty {
+                return existing
+            }
+        } catch CocoaError.fileReadNoSuchFile {
+            // First launch: create the ID below.
+        } catch {
+            // The file exists but can't be read right now (data protection
+            // before first unlock, an I/O error). Never replace it: the
+            // entries this install wrote under its ID must stay its own.
+            // This launch uses a throwaway ID instead.
+            return UUID().uuidString
         }
         let created = UUID().uuidString
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -860,6 +878,12 @@ nonisolated enum GitOwnLockJournal {
     /// section open there (a leaked lock). A lock is removed only when it is
     /// still the very file that was recorded. Entries written by another
     /// device are left in the journal as they are. Returns the removed paths.
+    ///
+    /// The identity check and the `unlink` are two steps. Another Git client
+    /// that deleted this stale lock and created its own in the microseconds
+    /// between them would lose its lock. That needs two writers on one vault
+    /// at the same instant as a recovery, and no POSIX call removes a file only
+    /// if it is still a given inode, so the window is accepted.
     @discardableResult
     static func recoverStaleLocks(gitDir rawGitDir: String) -> [String] {
         let gitDir = Section.normalized(rawGitDir)

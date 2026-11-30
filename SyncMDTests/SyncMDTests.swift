@@ -15083,6 +15083,29 @@ final class Issue180RefLockTests: XCTestCase {
                        "failed to lock file '.git/HEAD.lock' for writing")
     }
 
+    /// An install-ID file that exists but can't be read (data protection
+    /// before first unlock) is never replaced, or this install's journal
+    /// entries would look like another device's from then on.
+    func testUnreadableInstallIDFileIsNotReplaced() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180InstallIDLocked-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        let file = dir.appendingPathComponent("gitsync-lock-install-id")
+        defer {
+            try? fm.setAttributes([.posixPermissions: 0o644], ofItemAtPath: file.path)
+            try? fm.removeItem(at: dir)
+        }
+        try Data("original-id\n".utf8).write(to: file)
+        try fm.setAttributes([.posixPermissions: 0o000], ofItemAtPath: file.path)
+
+        let whileLocked = GitOwnLockJournal.loadInstallID(directory: dir)
+
+        XCTAssertNotEqual(whileLocked, "original-id")
+        try fm.setAttributes([.posixPermissions: 0o644], ofItemAtPath: file.path)
+        XCTAssertEqual(try String(contentsOf: file, encoding: .utf8), "original-id\n", "The file is left as it was")
+        XCTAssertEqual(GitOwnLockJournal.loadInstallID(directory: dir), "original-id")
+    }
+
     func testLockFailureReasonsAreLocalizedForCommonErrors() {
         for code in [EACCES, EPERM, EROFS, ENOSPC] {
             XCTAssertNotEqual(localizedLockFailureReason(errno: code), String(cString: strerror(code)), "errno \(code)")
