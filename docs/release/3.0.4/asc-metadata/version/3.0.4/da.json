@@ -1,0 +1,3 @@
+{
+  "whatsNew": "• Retter, at Pull og synkronisering mislykkes med \"Lock HEAD for fast-forward: failed to lock file\". GitSync.md rydder nu op i låsefiler, den selv har efterladt, og hvis en anden apps låsefil er i vejen, nævner fejlen den.\n• Retter et pull, der efterlod gamle versioner af dine noter, når opdateringen af filerne blev afbrudt. GitSync.md gør det nu færdigt.\n• Stop sporing af en enkelt fil, en mappe eller Obsidians arbejdsområdefiler, så enhedsspecifikke filer ikke længere giver konflikter mellem enheder.\n• Når en anden enhed stopper sporingen af en fil, du har redigeret, beholder Pull din lokale kopi i stedet for at gå i stå.\n• Forbedret tysk oversættelse og tydeligere tekster ved udgivelse."
+}

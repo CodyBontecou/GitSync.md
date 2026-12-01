@@ -1,2 +1,5 @@
-• Åtgärdar en krasch vid pull av ett valv som inte är på en gren (detached HEAD). Pull förklarar nu i stället hur du löser det.
-• Om GitSync.md stängs under automatisk synkronisering pausar nästa start den automatiska synkroniseringen och frågar vad du vill göra, så att appen inte kraschar vid varje start.
+• Åtgärdar att Pull och synkronisering misslyckas med "Lock HEAD for fast-forward: failed to lock file". GitSync.md rensar nu låsfiler som appen själv lämnat kvar, och om en annan apps låsfil står i vägen anger felet vilken.
+• Åtgärdar en pull som lämnade kvar gamla versioner av dina anteckningar när uppdateringen av filerna avbröts. GitSync.md slutför den nu.
+• Sluta spåra en enskild fil, en mapp eller Obsidians arbetsytefiler, så att enhetsspecifika filer inte längre orsakar konflikter mellan enheter.
+• När en annan enhet slutar spåra en fil som du har redigerat behåller Pull din lokala kopia i stället för att fastna.
+• Förbättrad tysk översättning och tydligare texter vid publicering.

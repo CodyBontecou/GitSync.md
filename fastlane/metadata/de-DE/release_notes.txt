@@ -1,2 +1,5 @@
-• Behebt einen Absturz beim Pull eines Tresors, der auf keinem Branch ist (Detached HEAD). Pull erklärt jetzt stattdessen, wie du das behebst.
-• Wird GitSync.md während der automatischen Synchronisierung beendet, pausiert der nächste Start die automatische Synchronisierung und fragt dich, wie es weitergehen soll. So stürzt die App nicht bei jedem Start erneut ab.
+• Behebt, dass Pull und Sync mit "Lock HEAD for fast-forward: failed to lock file" fehlschlagen. GitSync.md räumt jetzt eigene zurückgebliebene Lock-Dateien auf, und wenn die Lock-Datei einer anderen App im Weg ist, nennt der Fehler sie.
+• Behebt einen Pull, der alte Versionen deiner Notizen zurückließ, wenn das Aktualisieren der Dateien unterbrochen wurde. GitSync.md schließt ihn jetzt ab.
+• Beende das Tracking einer einzelnen Datei, eines Ordners oder der Obsidian-Workspace-Dateien, damit gerätespezifische Dateien keine Konflikte zwischen Geräten mehr verursachen.
+• Beendet ein anderes Gerät das Tracking einer Datei, die du bearbeitet hast, behält Pull deine lokale Kopie, statt hängen zu bleiben.
+• Verbesserte deutsche Übersetzung und klarere Texte beim Veröffentlichen.
