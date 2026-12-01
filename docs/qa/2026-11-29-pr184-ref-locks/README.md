@@ -1,5 +1,5 @@
 ---
-status: active
+status: merged
 covers: [pr#184, issue#180]
 tested: 95eaf9bb22f3f320c69e65407e5789c32b1b86b3
 updated: 2026-11-30
@@ -8,6 +8,10 @@ updated: 2026-11-30
 # Git ref locks on fast-forward pull (issue #180, PR #184)
 
 Device QA for the lock changes in PR #184: ref-lock retry, the path-and-reason error, the app's own lock journal (`.git/gitsync-locks.json`) and the Remove Lock flow. It adds the Argent e2e coverage the PR description listed as not done.
+
+## Merged
+
+PR #184 merged on 2026-11-30 as `933dfa62c081ed47bbdcf411376e5a7b21e3716a` (squash). The merge picked up main at `5e088688` (site and dependency changes only, no app code), and CI passed on that head. Issue #180 stays open until the reporter confirms the fix on the 3.0.4 TestFlight build from this merge.
 
 ## Rerun on `95eaf9bb` (eighth review)
 
