@@ -1,5 +1,9 @@
 Pillow==13.0.0
-translators==6.0.4
+# translators 6.0.4 depends on ai-cloudscraper, which pulls in js2py (no fixed
+# release). 6.0.2 is the newest release that uses cloudscraper instead; pin
+# cloudscraper too so a future release cannot bring js2py back.
+translators==6.0.2
+cloudscraper==1.2.71
 # Minimum versions for transitive dependencies of translators (via httpx).
 anyio>=4.14.2
 certifi>=2026.10.18

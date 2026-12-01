@@ -615,7 +615,7 @@ quantity cases have not executed. Human linguistic and layout review remains ope
 
 Ordinary import, audit, tests and native builds are offline. The optional
 `fill_completion_drafts.py` command uses the existing shared translation helpers
-and `translators==6.0.4` in a temporary environment to resume only missing draft
+and `translators` (pinned in `scripts/localization/requirements.txt`) in a temporary environment to resume only missing draft
 cells. Its cache is ignored. Public-copy batches stay within the provider’s
 1,000-character limit, use exact identity markers, preserve syntax multiplicity,
 and reject ambiguous or challenge responses. Protected identifiers are matched at
