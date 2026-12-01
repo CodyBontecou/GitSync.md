@@ -1,0 +1,425 @@
+# What's New text changelog (Sync.md/CHANGELOG.md -> WhatsNewSheet).
+#
+# Prerequisites: a DEBUG build of GitSync.md (bontecou.Sync-md) installed on an iOS
+# SIMULATOR (recorded on the pool iPhone 18 Pro, English locale). The DEBUG-only
+# launch argument `-UITestWhatsNewFrom <version>` marks onboarding as finished and
+# sets the seen-version key (Notelet.LatestSeenAppVersion) to <version>, which is
+# what an App Store update looks like to the app. `-app.appearance.v1 light|dark`
+# forces the app's appearance setting for that launch.
+#
+# Covers: the sheet shows after an update with only unseen versions, version
+# collapse/expand, Full changelog, the per-item "Show video" toggle, the Media
+# switch, Continue, Settings > What's new (full history), light and dark mode.
+#
+# Side effects: writes hasSeenOnboarding/hasCompletedOnboarding, the seen-version
+# key and whatsNew.mediaPreference to the app's UserDefaults. No network, no repos.
+#
+# Coordinate exceptions: SwiftUI accessibility ids (whatsNew.*, appSettings.*,
+# home.appSettings) are in the accessibility tree but not in the simulator
+# runner's native tree (same constraint as issue180-*.yaml in this repo), so
+# checks are raw await-ui-element steps on those ids and taps are frame centres
+# from `describe` on the iPhone 18 Pro. Every tap is followed by a wait that
+# proves it hit the intended control. Scrolling uses momentum-free swipes to the
+# end of the list, which is deterministic for the bundled CHANGELOG.md.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch as an upgrade from 3.0.3 in light mode. Expect the What's New sheet with only 3.0.4
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestWhatsNewFrom
+          - 3.0.3
+          - -app.appearance.v1
+          - light
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.title
+      timeoutMs: 15000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.version.3.0.4
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Improved German translation
+  # Only unseen versions: 3.0.3 appears later, after Full changelog.
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.version.3.0.3
+  - echo: Collapse version 3.0.4, expect its entries hidden, then expand it again
+  # whatsNew.version.3.0.4 header button, frame 0.060,0.211,0.881,0.037
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.229
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Improved German translation
+  # whatsNew.version.3.0.4 header button again (expand)
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.229
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Improved German translation
+  - echo: Open Full changelog. Expect older versions (3.0.3), the Media switch, and no Full changelog link
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.fullChangelog
+  # whatsNew.fullChangelog, frame 0.376,0.902,0.248,0.050
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.927
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.version.3.0.3
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.mediaSwitch
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.fullChangelog
+  - echo: Scroll to the end of the list, the 2.4.1 entry, whose video is collapsed by default
+  # 16 momentum-free swipes overshoot the end of the list on purpose; the list stops at its end.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.75
+      toX: 0.5
+      toY: 0.2
+      momentum: false
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.mediaToggle.2.4.1.0.0
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  # Let the end-of-list rubber band settle, or the tap only stops the bounce.
+  - await: { idle: true }
+  - echo: Tap Show video. Expect the inline video box
+  # whatsNew.mediaToggle.2.4.1.0.0 at the end of the list, frame 0.108,0.745,0.236+,0.037
+  - tool: gesture-tap
+    args:
+      x: 0.2
+      y: 0.763
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - echo: Hide the video with its toggle. Expect the media box gone
+  # whatsNew.mediaToggle.2.4.1.0.0 (now Hide video)
+  - tool: gesture-tap
+    args:
+      x: 0.2
+      y: 0.763
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - echo: Flip the Media switch on. Expect the media box open, overriding the collapsed default
+  # whatsNew.mediaSwitch knob, frame 0.668,0.132,0.272,0.032
+  - tool: gesture-tap
+    args:
+      x: 0.87
+      y: 0.148
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - tool: screenshot
+    args:
+      scale: 0.5
+  - echo: Flip the Media switch off. Expect the media box hidden
+  # whatsNew.mediaSwitch knob again
+  - tool: gesture-tap
+    args:
+      x: 0.87
+      y: 0.148
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - echo: Tap Continue. Expect the sheet closed on the home screen
+  # whatsNew.continue with no Full changelog link below it, frame 0.060,0.895,0.881,0.057
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.923
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.appSettings
+      timeoutMs: 8000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.title
+  - echo: Open App Settings, then What's new. Expect the full history without a Full changelog link
+  # home.appSettings gear (signed out), frame 0.867,0.083,0.058,0.027
+  - tool: gesture-tap
+    args:
+      x: 0.896
+      y: 0.096
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.appearance
+      timeoutMs: 8000
+  - await: { idle: true }
+  # Scroll Settings to its end (3 swipes overshoot on purpose) so row positions are fixed.
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.3
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.3
+      momentum: false
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.8
+      toX: 0.5
+      toY: 0.3
+      momentum: false
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.whatsNew
+  # appSettings.whatsNew row with Settings scrolled to its end, frame 0.040,0.592,0.920,0.059
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.621
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.title
+      timeoutMs: 8000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.version.3.0.3
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.fullChangelog
+  # whatsNew.continue (no Full changelog link)
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.923
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.title
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.whatsNew
+  - echo: Relaunch as an upgrade from 2.4.0 in dark mode. Expect every version with the Media switch, then dismiss
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestWhatsNewFrom
+          - 2.4.0
+          - -app.appearance.v1
+          - dark
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.title
+      timeoutMs: 15000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.mediaSwitch
+  # The launch list is already the full history, so no Full changelog link.
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.fullChangelog
+  - tool: screenshot
+    args:
+      scale: 0.5
+  # whatsNew.continue (no Full changelog link)
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.923
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.appSettings
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.title

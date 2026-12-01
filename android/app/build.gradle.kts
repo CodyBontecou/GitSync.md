@@ -149,6 +149,54 @@ play {
     defaultToAppBundles.set(true)
 }
 
+// ─── In-app changelog (What's New) ─────────────────────────────────────────
+// The What's New sheet reads android/CHANGELOG.android.md (plus optional CHANGELOG.android.<lang>.md
+// and android/changelog-media/) from assets/changelog/ as CHANGELOG.md / CHANGELOG.<lang>.md. The
+// files stay where people edit them; this copies them into a generated assets folder at build time.
+// Release assets hold only these files; the iOS fixture below is debug-only.
+//
+// Debug builds also package the iPhone app's Sync.md/CHANGELOG.md and its release-note video
+// under assets/changelog-fixtures/ios/ (read only, never moved): `-e syncmd.changelogFixture ios`
+// shows that history so Argent QA can exercise the media paths. Release builds never include it.
+abstract class ChangelogAssetsTask : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val sources: ConfigurableFileCollection
+    @get:Input abstract val folder: Property<String>
+    @get:OutputDirectory abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction fun copy() {
+        val target = outputDirectory.get().asFile.resolve(folder.get())
+        outputDirectory.get().asFile.deleteRecursively()
+        target.mkdirs()
+        // CHANGELOG.android.md -> CHANGELOG.md, CHANGELOG.android.de.md -> CHANGELOG.de.md.
+        sources.files.filter { it.isFile }.forEach {
+            it.copyTo(target.resolve(it.name.replaceFirst("CHANGELOG.android.", "CHANGELOG.")), overwrite = true)
+        }
+    }
+}
+
+val changelogAssets = tasks.register<ChangelogAssetsTask>("changelogAssets") {
+    folder.set("changelog")
+    sources.from(rootProject.fileTree(rootProject.projectDir) { include("CHANGELOG.android.md", "CHANGELOG.android.*.md") })
+    sources.from(rootProject.fileTree("changelog-media"))
+    outputDirectory.set(layout.buildDirectory.dir("generated/changelog/main"))
+}
+
+val iosChangelogFixtureAssets = tasks.register<ChangelogAssetsTask>("iosChangelogFixtureAssets") {
+    folder.set("changelog-fixtures/ios")
+    val iosApp = rootProject.projectDir.resolve("../Sync.md")
+    sources.from(iosApp.resolve("CHANGELOG.md"), iosApp.resolve("Resources/previously-cloned-delete-mobile-optimized.mp4"))
+    outputDirectory.set(layout.buildDirectory.dir("generated/changelog/debug"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(changelogAssets, ChangelogAssetsTask::outputDirectory)
+        if (variant.buildType == "debug") {
+            variant.sources.assets?.addGeneratedSourceDirectory(iosChangelogFixtureAssets, ChangelogAssetsTask::outputDirectory)
+        }
+    }
+}
+
 // ScrawlKit in debug builds: hold three fingers to record the screen, your voice and touches and
 // send them to your coding agent through Scrawl on the Mac. It comes from ~/.m2
 // (`./gradlew publishToMavenLocal` in a Scrawl checkout's android/; see docs/scrawl.md) and is left out where that isn't

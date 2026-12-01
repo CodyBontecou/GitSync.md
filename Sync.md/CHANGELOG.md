@@ -1,0 +1,89 @@
+# Changelog
+
+What's new in GitSync.md for iPhone and iPad. The app shows these entries in its What's New sheet,
+so write one line of plain text per change. Format: Keep a Changelog, sections Added / Changed / Fixed.
+Optional media goes on an indented line under its bullet: `![alt](file.mp4 "video aspect=16:9 duration=0:06")`.
+
+## [Unreleased]
+
+## [3.0.4] - 2026-11-30
+### Added
+- Stop tracking a single file, a folder or Obsidian's workspace files, so device-specific files no longer conflict between devices.
+### Changed
+- Improved German translation and clearer wording when publishing.
+### Fixed
+- Fixes Pull and Sync failing with "Lock HEAD for fast-forward: failed to lock file". GitSync.md now cleans up lock files it left behind, and if another app's lock file is in the way, the error names it.
+- Fixes a pull that left old versions of your notes in place when updating the files was interrupted. GitSync.md now finishes it.
+- When another device stops tracking a file you edited, Pull keeps your local copy instead of getting stuck.
+
+## [3.0.3] - 2026-11-22
+### Fixed
+- Fixes a crash when pulling a vault that isn't on a branch (detached HEAD). Pull now explains how to fix it instead.
+- If GitSync.md ever closes during automatic sync, the next launch pauses automatic sync and asks what to do, so it can't crash again on every launch.
+
+## [3.0.2] - 2026-11-21
+### Changed
+- If GitSync.md can't confirm where a clone should go, it now tells you exactly how to fix it.
+- Author name and email now fill in from your GitHub account, using your private no-reply address if your email is hidden.
+### Fixed
+- Cloning into another app's folder, such as Obsidian, no longer fails with "outside this vault's location".
+
+## [3.0.1] - 2026-11-16
+### Added
+- Show hidden files such as .obsidian with the new eye toggle in the file browser.
+### Changed
+- Fetch now tells you whether you're up to date, have new commits to pull, or have diverged.
+### Fixed
+- If a vault's folder moves, GitSync.md now follows it instead of showing "Not cloned", and it never deletes an intact working copy.
+- A leftover Git lock file no longer blocks syncing: GitSync.md spots it and lets you remove it safely.
+
+## [3.0] - 2026-11-06
+### Added
+- A sync rail on every vault shows at a glance what's pending, syncing, paused or up to date.
+- See what changed before you commit: pick files, read the diff, and use a suggested commit message.
+- Undo a push you didn't mean to make.
+- Commit offline: changes queue up and push when you're back online.
+- File history, Markdown preview and a new-file sheet in the vault.
+- iPad gets a workspace layout with your vaults and files side by side.
+- New Home Screen widgets show each vault's status, a Live Activity follows a sync in progress, and a Control Center toggle turns Background Sync on or off.
+- New Shortcuts: Sync All, check a vault's status, or open a vault.
+- Generate an SSH key on your iPhone or iPad to add a vault from any Git server.
+### Changed
+- GitSync.md 3.0 is a complete redesign. Every screen is new, built around one idea: always know whether your notes are in sync.
+- Merge conflicts are easier: step through each conflicted file, read both sides next to each other, and keep mine, theirs or both.
+- The new design is translated into every language GitSync.md supports.
+### Fixed
+- Publishing a folder now skips .DS_Store and other system files.
+
+## [2.5.1] - 2026-07-01
+### Added
+- GitSync.md now supports self-hosted Forgejo and Git servers that only expose SSH remotes.
+- Ed25519, ECDSA, and RSA private keys are supported for clone, pull, and push.
+- Unknown SSH hosts show a fingerprint prompt, and changed host keys are blocked until you review them.
+- GitSync.md can now remember multiple GitHub sign-ins and keep each account's token separate.
+- For repositories managed by GitSync.md, Settings now offers a separate Delete Local Files action with a clear confirmation path.
+### Changed
+- Repositories are linked to the GitHub account that added them, so switching accounts shows the matching repo list and uses the right credentials.
+- GitHub sign-in now uses a private browser session so logging out and back in does not silently reuse the wrong browser account.
+- Removing a repository from GitSync.md now keeps the files on your device, so folders shared with other apps stay safe.
+- Repositories opened from existing Files folders are unlinked from GitSync.md without removing the original folder.
+
+## [2.4.7] - 2026-06-26
+### Added
+- When your local commits and remote changes both move forward, GitSync.md can now replay your local commits on top of the latest remote branch (pull with rebase).
+- If a rebase hits conflicts, use the Conflict Center to choose a side or edit the result, then continue or abort the rebase.
+- After a successful rebase, Push Current Branch sends your rewritten local commits to the remote without needing a new commit.
+
+## [2.4.5] - 2026-06-07
+### Added
+- Run Pull All Repositories or Pull Repository from the Shortcuts app to fetch and fast-forward your vaults without opening the Git controls.
+- Create a Personal Automation for when GitSync.md opens, then run Pull All Repositories to keep your notes fresh automatically.
+### Changed
+- GitSync.md now catches missing Author Name or Author Email before Commit & Push tries to create a commit.
+- If your repository needs Git author identity, you'll see exactly what to set in repository settings.
+
+## [2.4.1] - 2026-05-28
+### Added
+- Delete previously cloned repositories: remove old on-device repository copies directly from the app.
+  ![Removing a previously cloned repository from the Previously Cloned list](previously-cloned-delete-mobile-optimized.mp4 "video collapsed aspect=16:9 duration=0:06")
+- Free up device storage: clean up local files without affecting the repository on GitHub.

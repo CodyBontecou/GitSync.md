@@ -31,6 +31,13 @@ object AppAppearance {
         return mode.asStateFlow()
     }
 
+    /** DEBUG QA (debug/QaFixtures `whats-new`): force light or dark for this process without saving it. */
+    internal val sessionOverride = MutableStateFlow<ThemeMode?>(null)
+
+    fun overrideForSession(value: ThemeMode?) {
+        if (com.bontecou.syncmd.BuildConfig.DEBUG) sessionOverride.value = value
+    }
+
     fun current(context: Context): ThemeMode = mode(context).value ?: ThemeMode.SYSTEM
 
     fun set(context: Context, value: ThemeMode) {
@@ -56,9 +63,10 @@ object AppAppearance {
 /** Whether the app should draw dark right now: the saved [ThemeMode], resolved against the system setting. */
 @Composable
 fun rememberAppDarkTheme(context: Context): Boolean {
-    val mode by AppAppearance.mode(context).collectAsState()
+    val saved by AppAppearance.mode(context).collectAsState()
+    val override by AppAppearance.sessionOverride.collectAsState()
     val system = isSystemInDarkTheme()
-    return when (mode ?: ThemeMode.SYSTEM) {
+    return when (override ?: saved ?: ThemeMode.SYSTEM) {
         ThemeMode.SYSTEM -> system
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true

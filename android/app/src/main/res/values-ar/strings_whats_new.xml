@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"تم تحديث %1$s"</string>
+    <string name="whats_new_changelog" formatted="false">"سجل التغييرات"</string>
+    <string name="whats_new_media" formatted="false">"الوسائط"</string>
+    <string name="whats_new_full_changelog" formatted="false">"سجل التغييرات الكامل"</string>
+    <string name="whats_new_version">"الإصدار %1$s"</string>
+    <string name="whats_new_version_date">"الإصدار %1$s، %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"موسّع"</string>
+    <string name="whats_new_collapsed" formatted="false">"مطوي"</string>
+    <string name="whats_new_collapse_version" formatted="false">"طي هذا الإصدار"</string>
+    <string name="whats_new_expand_version" formatted="false">"توسيع هذا الإصدار"</string>
+    <string name="whats_new_show_video" formatted="false">"عرض الفيديو"</string>
+    <string name="whats_new_show_video_duration">"عرض الفيديو · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"إخفاء الفيديو"</string>
+    <string name="whats_new_show_gif" formatted="false">"عرض GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"إخفاء GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"عرض الصورة"</string>
+    <string name="whats_new_hide_image" formatted="false">"إخفاء الصورة"</string>
+    <string name="whats_new_play_video">"تشغيل الفيديو: %1$s"</string>
+    <string name="whats_new_play">"تشغيل: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"مضاف"</string>
+    <string name="whats_new_section_changed" formatted="false">"تم التغيير"</string>
+    <string name="whats_new_section_fixed" formatted="false">"تم الإصلاح"</string>
+    <string name="whats_new_section_removed" formatted="false">"محذوف"</string>
+    <string name="whats_new_section_security" formatted="false">"الأمان"</string>
+</resources>

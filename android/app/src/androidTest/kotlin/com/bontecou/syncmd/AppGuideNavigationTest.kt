@@ -64,17 +64,17 @@ class AppGuideNavigationTest {
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("app-tour").fetchSemanticsNodes().isEmpty() }
         assertTrue(guide.getBoolean("completed", false))
         compose.onNode(hasScrollAction()).performScrollToNode(hasTestTag("open-release-notes")); compose.onNodeWithTag("open-release-notes").performClick()
-        awaitTag("release-notes"); capture("release-notes.png")
+        awaitTag("whatsNew.sheet"); capture("release-notes.png")
         scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        compose.waitUntil(10_000) { compose.onAllNodesWithTag("release-notes").fetchSemanticsNodes().isEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("whatsNew.sheet").fetchSemanticsNodes().isEmpty() }
     }
     @Test fun newBuildNotesAreAcknowledgedWithoutReenteringOnboarding() {
         check(guide.edit().putBoolean("initialized",true).putBoolean("completed",true).putInt("notes_seen",BuildConfig.VERSION_CODE-1).remove("pending").commit())
-        scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java)); awaitTag("notes-acknowledge")
-        compose.onNodeWithTag("notes-acknowledge").performClick()
+        scenario = ActivityScenario.launch(Intent(context, MainActivity::class.java)); awaitTag("whatsNew.continue")
+        compose.onNodeWithTag("whatsNew.continue").performClick()
         compose.waitUntil(10_000) { guide.getInt("notes_seen",-1)==BuildConfig.VERSION_CODE }
         scenario!!.recreate()
-        compose.onAllNodesWithTag("notes-acknowledge").assertCountEquals(0)
+        compose.onAllNodesWithTag("whatsNew.continue").assertCountEquals(0)
         compose.onAllNodesWithTag("onboarding").assertCountEquals(0)
     }
     @Test fun supportActionsOpenDraftIntentsAndCopyThePublicAddress() {
