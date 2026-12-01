@@ -34,6 +34,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 ## Android workflows
 
 - [Obsidian Git on Android](https://gitsync.md/blog/obsidian-git-android): Plugin, Termux and native-client options, vault folder and storage access, and Android background limits.
+- [Sync a Logseq graph with Git on Android](https://gitsync.md/blog/logseq-git-sync-android): File graphs only (not DB graphs): clone the graph repository into a shared-storage folder such as Documents/Logseq, open it in Logseq, and pull, edit and push with GitSync.md, without Termux.
 
 ## Cross-device
 
