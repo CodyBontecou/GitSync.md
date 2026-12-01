@@ -49,6 +49,8 @@ extension AppState {
         syncStateRuntime.started = true
         syncStateRuntime.premiumRuntime = premiumRuntime
         restoreSyncStates()
+        // Live Activities an earlier process left behind (#198).
+        syncStateRuntime.liveActivity.endOrphanedActivities()
         startConnectivityMonitor()
         observeStatusForWidgets()
         applyPendingBackgroundSyncToggle()
@@ -63,6 +65,7 @@ extension AppState {
     }
 
     private func applicationDidBecomeActiveForSyncStates() {
+        syncStateRuntime.liveActivity.endOrphanedActivities()
         applyPendingBackgroundSyncToggle()
         scheduleWidgetSnapshot()
     }
