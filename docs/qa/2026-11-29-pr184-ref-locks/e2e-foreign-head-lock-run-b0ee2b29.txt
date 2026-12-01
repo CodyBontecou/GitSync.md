@@ -1,0 +1,60 @@
+E2E test "issue180-foreign-head-lock"
+  › Launch with the behind fixture (vault one commit behind its file:// remote, a plain fast-forward). Expect Home with the fixture vault
+  ✓  1 launch (3.3s)
+  ✓  2 tool await-ui-element (0.1s)
+  ✓  3 idle (0.5s)
+  › Plant .git/HEAD.lock with no GitSync.md journal entry, as another Git client or a synced folder would leave it
+  ✓  4 script scripts/issue180-plant-foreign-head-lock.mjs (0.1s)
+       │ planted foreign ~/Library/Developer/CoreSimulator/Devices/1408975E-7744-4144-B15E-6D6C8280970E/data/Containers/Data/Application/90532542-9048-4D60-AADA-F7B3CB146A5E/Documents/git-tools-fixture/.git/HEAD.lock
+  › Open the fixture vault; expect the vault screen
+  ✓  5 tool gesture-tap (0.1s)
+  ✓  6 tool await-ui-element (0.2s)
+  ✓  7 idle (1.2s)
+  › Vault is 1 to pull with a foreign HEAD.lock. Tap Pull. Expect it to fail (after the 3 s retry) with "Could not lock .git/HEAD.lock: the lock file already exists"
+  ✓  8 tool gesture-tap (0.1s)
+  ✓  9 tool await-ui-element (3.3s)
+  › The foreign HEAD.lock (no journal entry) must still be on disk: never removed automatically
+  ✓ 10 script scripts/issue180-assert-head-lock-kept.mjs (0.1s)
+       │ foreign HEAD.lock still on disk
+  › Dismiss the error alert with OK; expect the Pull failed card
+  ✓ 11 tap "OK" (0.3s)
+  ✓ 12 tool await-ui-element (0.1s)
+  ✓ 13 idle (1.3s)
+  › Open the Git tab, as the message says; expect the GIT BRANCH LOCKED card for HEAD.lock
+  ✓ 14 tool gesture-tap (0.1s)
+  ✓ 15 tool await-ui-element (0.1s)
+  ✓ 16 idle (0.8s)
+  › Scroll to the bottom of the vault screen, then back up a fixed amount, to bring the Remove Lock button to the same spot on every run
+  ✓ 17 tool gesture-swipe (0.3s)
+  ✓ 18 tool gesture-swipe (0.3s)
+  ✓ 19 tool gesture-swipe (0.3s)
+  ✓ 20 idle (1.2s)
+  ✓ 21 tool gesture-swipe (0.3s)
+  ✓ 22 tool await-ui-element (0.1s)
+  ✓ 23 idle (0.5s)
+  › Tap Remove Lock; expect a Remove HEAD.lock? confirmation
+  ✓ 24 tool gesture-tap (0.1s)
+  ✗ 25 tool await-ui-element (5.0s) — await-ui-element condition not met: no element matched the selector before timeout
+  · 26 idle
+  · › Confirm with the popover's Remove Lock; expect the popover and the GIT BRANCH LOCKED card to go, and HEAD.lock to be gone from disk
+  · 27 tool
+  · 28 tool
+  · 29 tool
+  · 30 script scripts/issue180-assert-no-locks.mjs
+  · › Lock removed by the user. Scroll back to the top; expect the vault title and the hero Pull button
+  · 31 tool
+  · 32 tool
+  · 33 tool
+  · 34 idle
+  · › Tap Pull again; expect a fast-forward, 0 ahead 0 behind, and no lock files or journal left behind
+  · 35 tool
+  · 36 tool
+  · 37 tool
+  · 38 script scripts/issue180-assert-no-locks.mjs
+  tool (step 25):
+       screen: <scratch>/e2e-issue180-foreign-head-lock/issue180-foreign-head-lock/step-25-screen.png
+
+  ✗ step 25 tool await-ui-element
+    await-ui-element condition not met: no element matched the selector before timeout
+
+FAIL (started on 1408975E-7744-4144-B15E-6D6C8280970E) — 24 passed, 1 failed, 0 errored, 13 skipped (19.9s)
