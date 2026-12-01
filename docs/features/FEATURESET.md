@@ -114,6 +114,7 @@
 | 7.2 | App Intents: "Pull All Repositories" + "Pull Repository" (entity picker of cloned repos, Siri phrases, dialog summaries, pull-only by design); "Push Repository" + "Sync Repository" (background execution via `openAppWhenRun=false`, auto-stage+commit+push under one lease, structured `GitSyncResultEntity` status/sha/message output, auth/uncloned errors thrown for Shortcuts branching) | Core | `SyncShortcuts.swift`, `RepositoryPushRunner.swift` |
 | 7.3 | Foreground change detection & re-validation on scene activation | Core | `Sync_mdApp` |
 | 7.4 | StoreKit review request after first clone (2s delay) | Core | `ContentView` §1.7 |
+| 7.5 | Free download with a one-time lifetime unlock (non-consumable `gitsync.md.lifetime`, StoreKit 2 purchase/restore, verified on-device via `Transaction.currentEntitlements`). The vault check is free; cloning, linking an existing clone or publishing a folder needs the unlock. People who bought the paid app (`AppTransaction.originalAppVersion` below `firstFreeBuild`) and installs that already had vaults are unlocked without paying. Gated by `FeatureFlags.hardPaywallEnabled`; Android mirrors it with `BuildConfig.HARD_PAYWALL` and Play Billing | Core | `AppUnlock.swift`, `UnlockSheet`, `AddRepoView`, `VaultCheckView`; Android `billing/BillingGateway.kt` |
 
 ## 8. Background Sync (included with the app)
 
@@ -183,7 +184,7 @@
 | 14.8 | Localization pipeline (~20 guarded scripts: translate→audit→release notes→metadata→screenshot OCR validation→ASC apply with read-only pre/postflight) | Dev | `scripts/localization/`, `localization/reports/` |
 | 14.9 | AI-assisted App Store marketing image generator (OpenAI backgrounds + screenshot compositing) | Dev | `scripts/app-store-images/` |
 | 14.10 | ASC pricing script (JWT-signed REST price update) | Dev | `scripts/set_price_paid.py` |
-| 14.11 | Legacy paid-unlock receipt verifier Worker (freemium-era; app now paid-up-front, worker dormant) | Dev (legacy) | `worker/src/index.ts` |
+| 14.11 | Legacy paid-unlock receipt verifier Worker (first freemium era; dormant: the current lifetime unlock, row 7.5, is verified on-device) | Dev (legacy) | `worker/src/index.ts` |
 | 14.12 | No-secret Background Sync validation: static source/config lint, safe simulator + persisted defaults/log extraction, fail-closed LLDB task commands, deterministic local bare-remote fixtures, and strengthened Release simulator artifact audit with timestamped receipts | Dev | `scripts/background-sync/`, `docs/background-sync-validation.md` |
 
 ## 15. Push Sync & quick sync triggers (widget / Control Center / notifications)
@@ -213,9 +214,9 @@ Version-by-version shipped-feature history (2.4.1 delete-cloned-repos, 2.4.5 Sho
 - No in-editor search, line numbers, keyboard accessory toolbar; no file move UI.
 - No dedicated iPad split-view layouts.
 - Background Sync stages/commits/pushes only after separate explicit publishing consent; it never rebases, merges, switches branches, resolves conflicts, recreates missing branches, or force-pushes.
-- No subscription products: the monthly $1.99 / annual $14.99 auto-renewables and their `GitSyncAssist.storekit` configuration were removed in ed001a9 when Background Sync was included with the app purchase (former row 8.1) — there are no subscriptions or in-app purchases.
-- No purchase flow: StoreKit 2 purchase/restore/manage (`PremiumStorefront`) was removed in ed001a9 (former row 8.2) — the only remaining StoreKit use is the App Store review request (row 7.4).
-- No entitlement verification: on-device verification of Apple-signed StoreKit transactions (`PremiumStorefront.swift`) was removed in ed001a9 (former row 8.7) — Background Sync is gated only by `FeatureFlags.gitSyncAssistEnabled` plus the user's explicit opt-in (with independent pull/push consent).
+- No subscription products: the monthly $1.99 / annual $14.99 auto-renewables and their `GitSyncAssist.storekit` configuration were removed in ed001a9 when Background Sync was included with the app purchase (former row 8.1). The only in-app purchase is the one-time lifetime unlock (row 7.5).
+- No subscription purchase flow: StoreKit 2 subscription purchase/restore/manage (`PremiumStorefront`) was removed in ed001a9 (former row 8.2). StoreKit now handles the review request (row 7.4) and the lifetime unlock (row 7.5).
+- No Background Sync entitlement: on-device verification of subscription transactions (`PremiumStorefront.swift`) was removed in ed001a9 (former row 8.7). The lifetime unlock (row 7.5) gates adding vaults, not Background Sync, which is gated only by `FeatureFlags.gitSyncAssistEnabled` plus the user's explicit opt-in (with independent pull/push consent).
 - No server-side purchase lifecycle: App Store Server Notifications v2 handling (relay `appStoreNotification`) was removed with the relay in d8c6e98 (former row 8.8) — Background Sync no longer verifies or tracks purchases server-side.
 - No **Background Sync** relay data to delete: terminal premium-relay deletion (`deleteRelayData`, `DELETE /v1/installation`) was removed in d8c6e98 — scheduled Background Sync is on-device. Separately opted-in Push Sync has its own device unregister and per-installation unlink controls.
 - No relay operations tooling: the relay kill switch, retention crons, DLQ, and monitoring were removed in d8c6e98 (former row 8.10); the remaining gate is the compile-time in-app flag `FeatureFlags.gitSyncAssistEnabled`.
