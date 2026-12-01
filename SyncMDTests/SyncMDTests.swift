@@ -15668,3 +15668,51 @@ final class Issue180RefLockTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: headLock))
     }
 }
+
+/// Issue #180: when iOS's background time runs out mid-sync, the cancelled
+/// Git operation gets the time that is left to unwind and release its lock
+/// files, instead of the app being suspended while it still holds them.
+@MainActor
+final class Issue180BackgroundExpiryTests: XCTestCase {
+    func testGraceLeavesASafetyMarginAndIsCapped() {
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: 3), 2)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: 30), SyncBackgroundExpiry.maximumGrace)
+        // In the foreground iOS reports .greatestFiniteMagnitude.
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: .greatestFiniteMagnitude),
+                       SyncBackgroundExpiry.maximumGrace)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: 1), 0)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: 0.4), 0)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: -2), 0)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: .nan), 0)
+    }
+
+    func testExpiryCancelsFirstAndEndsOnlyAfterTheGrace() {
+        var events: [String] = []
+        var scheduled: (delay: TimeInterval, work: @MainActor () -> Void)?
+        SyncBackgroundExpiry.handle(
+            backgroundTimeRemaining: 4,
+            cancel: { events.append("cancel") },
+            end: { events.append("end") },
+            schedule: { delay, work in
+                events.append("schedule")
+                scheduled = (delay, work)
+            }
+        )
+        // Cancelled at once, but the background time is still held.
+        XCTAssertEqual(events, ["cancel", "schedule"])
+        XCTAssertEqual(scheduled?.delay, 3)
+        scheduled?.work()
+        XCTAssertEqual(events, ["cancel", "schedule", "end"])
+    }
+
+    func testExpiryWithNoTimeLeftEndsAtOnce() {
+        var events: [String] = []
+        SyncBackgroundExpiry.handle(
+            backgroundTimeRemaining: 0.5,
+            cancel: { events.append("cancel") },
+            end: { events.append("end") },
+            schedule: { _, _ in XCTFail("nothing to wait for") }
+        )
+        XCTAssertEqual(events, ["cancel", "end"])
+    }
+}

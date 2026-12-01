@@ -30,6 +30,42 @@ final class SyncStateRuntime {
     var backgroundTask: UIBackgroundTaskIdentifier = .invalid
 }
 
+/// What a foreground sync does when iOS says its background time is running
+/// out (issue #180): cancel the Git operation, then keep the background time
+/// while it unwinds and releases its lock files, ending it at the latest
+/// `safetyMargin` before iOS's deadline (iOS terminates an app that holds
+/// background time past it). With too little time left it ends at once, as
+/// before.
+@MainActor
+enum SyncBackgroundExpiry {
+    static let safetyMargin: TimeInterval = 1
+    /// Cap on the wait, in case `backgroundTimeRemaining` reports more time
+    /// than the expiration handler really has.
+    static let maximumGrace: TimeInterval = 4
+
+    static func grace(backgroundTimeRemaining remaining: TimeInterval) -> TimeInterval {
+        guard !remaining.isNaN else { return 0 }
+        return max(0, min(maximumGrace, remaining - safetyMargin))
+    }
+
+    /// `end` must do nothing once the operation already ended the
+    /// background time itself.
+    static func handle(
+        backgroundTimeRemaining remaining: TimeInterval,
+        cancel: () -> Void,
+        end: @escaping @MainActor () -> Void,
+        schedule: (TimeInterval, @escaping @MainActor () -> Void) -> Void
+    ) {
+        cancel()
+        let delay = grace(backgroundTimeRemaining: remaining)
+        if delay > 0 {
+            schedule(delay, end)
+        } else {
+            end()
+        }
+    }
+}
+
 private enum SyncStatesDefaults {
     static let authExpired = "syncStates.authExpiredRepoIDs.v1"
     static let authExpiredAt = "syncStates.authExpiredAt.v1"
@@ -167,14 +203,42 @@ extension AppState {
     /// leaves the app. If that time runs out, the operation is cancelled so
     /// libgit2 unwinds and releases its lock files instead of being frozen
     /// while holding them.
+    ///
+    /// The background time is kept until the cancelled operation has
+    /// unwound (`finishSyncActivity` ends it), or until just before iOS's
+    /// deadline (`SyncBackgroundExpiry`). Ending it in the expiration handler
+    /// itself suspended the app mid-unwind with `HEAD.lock`, the branch lock
+    /// and `index.lock` still on disk and the Live Activity still showing;
+    /// if iOS then terminated the suspended app, all of them were left
+    /// behind (issue #180, #198).
     private func beginSyncBackgroundTask(name: String) {
         endSyncBackgroundTask()
         syncStateRuntime.backgroundTask = UIApplication.shared.beginBackgroundTask(withName: name) { [weak self] in
             MainActor.assumeIsolated {
                 guard let self else { return }
-                DebugLogger.shared.info("sync", "Background time expired; cancelling the running Git operation")
-                self.cancelActiveSync()
-                self.endSyncBackgroundTask()
+                let expiring = self.syncStateRuntime.backgroundTask
+                let remaining = UIApplication.shared.backgroundTimeRemaining
+                DebugLogger.shared.info(
+                    "sync", "Background time expired; cancelling the running Git operation",
+                    detail: String(format: "%.1f s left", remaining)
+                )
+                SyncBackgroundExpiry.handle(
+                    backgroundTimeRemaining: remaining,
+                    cancel: { self.cancelActiveSync() },
+                    end: { [weak self] in
+                        // Already ended once the operation unwound, or a
+                        // newer sync owns the background time now.
+                        guard let self, self.syncStateRuntime.backgroundTask == expiring,
+                              expiring != .invalid else { return }
+                        DebugLogger.shared.warning("sync", "Cancelled Git operation still running as background time ran out")
+                        self.endSyncBackgroundTask()
+                    },
+                    schedule: { delay, work in
+                        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                            MainActor.assumeIsolated { work() }
+                        }
+                    }
+                )
             }
         }
     }
