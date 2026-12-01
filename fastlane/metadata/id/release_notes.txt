@@ -1,2 +1,5 @@
-• Memperbaiki crash saat melakukan pull vault yang tidak berada di branch (detached HEAD). Pull kini menjelaskan cara memperbaikinya.
-• Jika GitSync.md tertutup saat sinkronisasi otomatis, peluncuran berikutnya akan menjeda sinkronisasi otomatis dan menanyakan apa yang harus dilakukan, sehingga aplikasi tidak crash setiap kali dibuka.
+• Memperbaiki Pull dan sinkronisasi yang gagal dengan "Lock HEAD for fast-forward: failed to lock file". GitSync.md kini membersihkan file kunci yang ditinggalkannya, dan jika file kunci aplikasi lain menghalangi, pesan galat menyebutkan namanya.
+• Memperbaiki pull yang meninggalkan versi lama catatan Anda saat pembaruan file terputus. GitSync.md kini menyelesaikannya.
+• Hentikan pelacakan satu file, folder, atau file workspace Obsidian, agar file khusus perangkat tidak lagi menimbulkan konflik antarperangkat.
+• Saat perangkat lain berhenti melacak file yang Anda edit, Pull mempertahankan salinan lokal Anda alih-alih macet.
+• Terjemahan bahasa Jerman yang lebih baik dan teks yang lebih jelas saat menerbitkan.

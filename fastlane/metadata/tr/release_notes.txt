@@ -1,2 +1,5 @@
-• Bir dala bağlı olmayan (ayrık HEAD) bir kasayı çekerken (pull) yaşanan çökme düzeltildi. Pull artık bunun nasıl düzeltileceğini açıklıyor.
-• GitSync.md otomatik eşitleme sırasında kapanırsa, bir sonraki açılışta otomatik eşitleme duraklatılır ve ne yapılacağı sorulur; böylece uygulama her açılışta çökmez.
+• Pull ve eşzamanlamanın "Lock HEAD for fast-forward: failed to lock file" hatasıyla başarısız olması düzeltildi. GitSync.md artık kendi bıraktığı kilit dosyalarını temizliyor; başka bir uygulamanın kilit dosyası engel oluyorsa hata mesajı onu belirtiyor.
+• Dosyaların güncellenmesi yarıda kaldığında notlarınızın eski sürümlerini bırakan bir pull düzeltildi. GitSync.md artık işlemi tamamlıyor.
+• Tek bir dosyanın, bir klasörün veya Obsidian çalışma alanı dosyalarının izlenmesini durdurun; böylece cihaza özgü dosyalar artık cihazlar arasında çakışma yaratmaz.
+• Başka bir cihaz düzenlediğiniz bir dosyanın izlenmesini durdurduğunda Pull takılıp kalmak yerine yerel kopyanızı korur.
+• Geliştirilmiş Almanca çeviri ve yayınlarken daha anlaşılır metinler.

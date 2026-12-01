@@ -1,0 +1,3 @@
+{
+  "whatsNew": "• Javítja, hogy a Pull és a szinkronizálás \"Lock HEAD for fast-forward: failed to lock file\" hibával leállt. A GitSync.md mostantól eltávolítja az általa hátrahagyott zárolási fájlokat, és ha egy másik app zárolási fájlja van útban, a hibaüzenet megnevezi.\n• Javít egy olyan pullt, amely a jegyzetek régi verzióit hagyta meg, ha a fájlok frissítése megszakadt. A GitSync.md most befejezi.\n• Szüntesd meg egyetlen fájl, egy mappa vagy az Obsidian munkaterület-fájljainak követését, hogy az eszközspecifikus fájlok ne okozzanak többé ütközést az eszközök között.\n• Ha egy másik eszköz megszünteti egy általad szerkesztett fájl követését, a Pull megtartja a helyi példányodat, és nem akad el.\n• Javított német fordítás és érthetőbb szövegek közzétételkor."
+}
