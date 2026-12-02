@@ -21,18 +21,23 @@
 # from `describe` on the iPhone 18 Pro. Every tap is followed by a wait that
 # proves it hit the intended control. Scrolling uses momentum-free swipes to the
 # end of the list, which is deterministic for the bundled CHANGELOG.md.
+#
+# Content pin: the first launch upgrades from the version before the app's MARKETING_VERSION
+# (3.0.4 -> 3.0.5) and checks a bullet of the 3.0.5 entry by text. When MARKETING_VERSION moves
+# on, its CHANGELOG.md entry exists already (CI requires it), so shift the versions and that
+# text here to the new one. There is no `## [Unreleased]` section to rename.
 version: 2
 requires:
   platform: ios
 steps:
-  - echo: Launch as an upgrade from 3.0.3 in light mode. Expect the What's New sheet with only 3.0.4
+  - echo: Launch as an upgrade from 3.0.4 in light mode. Expect the What's New sheet with only 3.0.5
   - launch:
       native: bontecou.Sync-md
       ios:
         app: bontecou.Sync-md
         args:
           - -UITestWhatsNewFrom
-          - 3.0.3
+          - 3.0.4
           - -app.appearance.v1
           - light
   - tool: await-ui-element
@@ -46,20 +51,20 @@ steps:
     args:
       condition: visible
       selector:
+        identifier: whatsNew.version.3.0.5
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Live Activities no longer pile up
+  # Only unseen versions: 3.0.4 appears later, after Full changelog.
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
         identifier: whatsNew.version.3.0.4
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: Improved German translation
-  # Only unseen versions: 3.0.3 appears later, after Full changelog.
-  - tool: await-ui-element
-    args:
-      condition: hidden
-      selector:
-        identifier: whatsNew.version.3.0.3
-  - echo: Collapse version 3.0.4, expect its entries hidden, then expand it again
-  # whatsNew.version.3.0.4 header button, frame 0.060,0.211,0.881,0.037
+  - echo: Collapse version 3.0.5, expect its entries hidden, then expand it again
+  # whatsNew.version.3.0.5 header button, frame 0.060,0.211,0.881,0.037
   - tool: gesture-tap
     args:
       x: 0.5
@@ -68,8 +73,8 @@ steps:
     args:
       condition: hidden
       selector:
-        text: Improved German translation
-  # whatsNew.version.3.0.4 header button again (expand)
+        text: Live Activities no longer pile up
+  # whatsNew.version.3.0.5 header button again (expand)
   - tool: gesture-tap
     args:
       x: 0.5
@@ -78,8 +83,8 @@ steps:
     args:
       condition: visible
       selector:
-        text: Improved German translation
-  - echo: Open Full changelog. Expect older versions (3.0.3), the Media switch, and no Full changelog link
+        text: Live Activities no longer pile up
+  - echo: Open Full changelog. Expect older versions (3.0.4), the Media switch, and no Full changelog link
   - tool: await-ui-element
     args:
       condition: visible
@@ -94,7 +99,7 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: whatsNew.version.3.0.3
+        identifier: whatsNew.version.3.0.4
   - await: { idle: true }
   - tool: await-ui-element
     args:
@@ -354,7 +359,7 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: whatsNew.version.3.0.3
+        identifier: whatsNew.version.3.0.4
   - tool: await-ui-element
     args:
       condition: hidden

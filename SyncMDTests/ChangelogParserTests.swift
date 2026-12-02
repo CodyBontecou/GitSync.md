@@ -201,6 +201,13 @@ final class ChangelogParserTests: XCTestCase {
         let changelog = ChangelogParser.parse(try String(contentsOf: url, encoding: .utf8))
         XCTAssertGreaterThanOrEqual(changelog.versions.count, 5)
         XCTAssertFalse(changelog.versions.contains { $0.version.lowercased() == "unreleased" })
+        // Notes for a release go straight under `## [X.Y.Z]` (date optional); the app hides them
+        // until it runs that version. CI also checks this: scripts/check_changelog_versions.py.
+        let current = try XCTUnwrap(AppReleaseNotes.currentVersion)
+        XCTAssertTrue(
+            changelog.versions.contains { ChangelogVersionOrder.compare($0.version, current) == .orderedSame },
+            "CHANGELOG.md has no `## [\(current)]` entry; add release notes for \(current) (date optional)"
+        )
         let media = changelog.versions.flatMap(\.sections).flatMap(\.entries).compactMap(\.media)
         XCTAssertFalse(media.isEmpty)
         for item in media {
