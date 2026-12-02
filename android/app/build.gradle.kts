@@ -109,6 +109,13 @@ android {
         jvmTarget = "17"
     }
     
+    lint {
+        // Release CI runs :app:lintRelease. The baseline holds only the errors that were on main when
+        // that gate was added (6 MissingTranslation errors for pending_checkout_strings.xml), so new
+        // errors fail it and warnings stay visible. Delete an entry once its strings are translated.
+        baseline = file("lint-baseline.xml")
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
