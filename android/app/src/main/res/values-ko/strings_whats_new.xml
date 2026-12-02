@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s 업데이트됨"</string>
+    <string name="whats_new_changelog" formatted="false">"변경 내역"</string>
+    <string name="whats_new_media" formatted="false">"미디어"</string>
+    <string name="whats_new_full_changelog" formatted="false">"전체 변경 내역"</string>
+    <string name="whats_new_version">"버전 %1$s"</string>
+    <string name="whats_new_version_date">"버전 %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"펼쳐짐"</string>
+    <string name="whats_new_collapsed" formatted="false">"접힘"</string>
+    <string name="whats_new_collapse_version" formatted="false">"이 버전 접기"</string>
+    <string name="whats_new_expand_version" formatted="false">"이 버전 펼치기"</string>
+    <string name="whats_new_show_video" formatted="false">"비디오 보기"</string>
+    <string name="whats_new_show_video_duration">"비디오 보기 · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"비디오 숨기기"</string>
+    <string name="whats_new_show_gif" formatted="false">"GIF 보기"</string>
+    <string name="whats_new_hide_gif" formatted="false">"GIF 숨기기"</string>
+    <string name="whats_new_show_image" formatted="false">"이미지 보기"</string>
+    <string name="whats_new_hide_image" formatted="false">"이미지 숨기기"</string>
+    <string name="whats_new_play_video">"비디오 재생: %1$s"</string>
+    <string name="whats_new_play">"재생: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"추가"</string>
+    <string name="whats_new_section_changed" formatted="false">"변경됨"</string>
+    <string name="whats_new_section_fixed" formatted="false">"수정됨"</string>
+    <string name="whats_new_section_removed" formatted="false">"삭제"</string>
+    <string name="whats_new_section_security" formatted="false">"보안"</string>
+</resources>
