@@ -4,7 +4,15 @@ What's new in GitSync.md for iPhone and iPad. The app shows these entries in its
 so write one line of plain text per change. Format: Keep a Changelog, sections Added / Changed / Fixed.
 Optional media goes on an indented line under its bullet: `![alt](file.mp4 "video aspect=16:9 duration=0:06")`.
 
-## [Unreleased]
+Versions are the app's MARKETING_VERSION. There is no Unreleased section: write notes for the next
+release straight under `## [X.Y.Z]`. The app shows a version only once it runs that version or newer,
+so notes can land before the release. The date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when
+convenient. CI (scripts/check_changelog_versions.py) requires an entry for the current version.
+
+## [3.0.5]
+### Fixed
+- Live Activities no longer pile up on the Lock Screen. GitSync.md ends each one when its sync finishes and clears any left over when you open the app.
+- When iOS stops a sync because its background time ran out, GitSync.md now finishes cleaning up first, so Git lock files and the Live Activity aren't left behind.
 
 ## [3.0.4] - 2026-11-30
 ### Added

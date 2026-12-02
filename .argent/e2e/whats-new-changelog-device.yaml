@@ -5,24 +5,28 @@
 # targets every tap and scroll by id: on a physical iPhone the runner tree is the accessibility
 # (describe) tree, so the SwiftUI ids are reachable. No coordinate steps; the 16 + 3 overshoot
 # swipes became scroll-to steps on the target ids. Launch args are unchanged.
-# Prerequisites: Debug build of this branch (MARKETING_VERSION 3.0.4) installed over GitSync.md
+# Prerequisites: Debug build of this branch (MARKETING_VERSION 3.0.5) installed over GitSync.md
 # on the owner's iPhone, phone unlocked, English UI.
 # Side effects: -UITestWhatsNewFrom (DEBUG) writes hasSeenOnboarding/hasCompletedOnboarding=true
-# (already true on an onboarded install), the seen-version key (ends as 3.0.4, the installed
+# (already true on an onboarded install), the seen-version key (ends as 3.0.5, the installed
 # version, exactly as after a real update) and clears whatsNew.mediaPreference (ends off). No
 # network, repos or credentials are touched; -app.appearance.v1 is an argument-domain default.
+# Content pin: the first launch upgrades from the version before the app's MARKETING_VERSION
+# (3.0.4 -> 3.0.5) and checks a bullet of the 3.0.5 entry by text. When MARKETING_VERSION moves
+# on, its CHANGELOG.md entry exists already (CI requires it), so shift the versions and that
+# text here to the new one. There is no `## [Unreleased]` section to rename.
 version: 2
 requires:
   platform: ios
 steps:
-  - echo: Launch as an upgrade from 3.0.3 in light mode. Expect the What's New sheet with only 3.0.4
+  - echo: Launch as an upgrade from 3.0.4 in light mode. Expect the What's New sheet with only 3.0.5
   - launch:
       native: bontecou.Sync-md
       ios:
         app: bontecou.Sync-md
         args:
           - -UITestWhatsNewFrom
-          - 3.0.3
+          - 3.0.4
           - -app.appearance.v1
           - light
   - tool: await-ui-element
@@ -50,32 +54,32 @@ steps:
     args:
       condition: visible
       selector:
+        identifier: whatsNew.version.3.0.5
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Live Activities no longer pile up
+  # Only unseen versions: 3.0.4 appears later, after Full changelog.
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
         identifier: whatsNew.version.3.0.4
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: Improved German translation
-  # Only unseen versions: 3.0.3 appears later, after Full changelog.
+  - echo: Collapse version 3.0.5, expect its entries hidden, then expand it again
+  - tap: { id: whatsNew.version.3.0.5 }
   - tool: await-ui-element
     args:
       condition: hidden
       selector:
-        identifier: whatsNew.version.3.0.3
-  - echo: Collapse version 3.0.4, expect its entries hidden, then expand it again
-  - tap: { id: whatsNew.version.3.0.4 }
-  - tool: await-ui-element
-    args:
-      condition: hidden
-      selector:
-        text: Improved German translation
-  - tap: { id: whatsNew.version.3.0.4 }
+        text: Live Activities no longer pile up
+  - tap: { id: whatsNew.version.3.0.5 }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        text: Improved German translation
-  - echo: Open Full changelog. Expect older versions (3.0.3), the Media switch, no Full changelog link and the GitSync.md / Changelog header
+        text: Live Activities no longer pile up
+  - echo: Open Full changelog. Expect older versions (3.0.4), the Media switch, no Full changelog link and the GitSync.md / Changelog header
   - tool: await-ui-element
     args:
       condition: visible
@@ -86,7 +90,7 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: whatsNew.version.3.0.3
+        identifier: whatsNew.version.3.0.4
   - await: { idle: true }
   - tool: await-ui-element
     args:
@@ -198,7 +202,7 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: whatsNew.version.3.0.3
+        identifier: whatsNew.version.3.0.4
   - tool: await-ui-element
     args:
       condition: hidden

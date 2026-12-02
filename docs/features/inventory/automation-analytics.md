@@ -86,10 +86,10 @@ Sources: `Sync.md/Services/BackgroundProcessingScheduler.swift`, `PremiumRuntime
 
 ## 5. Release notes (What's New changelog sheet)
 
-Source of truth: `Sync.md/CHANGELOG.md` (Keep a Changelog format, sections Added / Changed / Fixed, one line per change; optional media on an indented line under a bullet). It covers 2.4.1 onward, with dates; the 2.4.1 entry carries the bundled mp4 walkthrough. Parsed by `Sync.md/Models/Changelog.swift`, loaded by `AppReleaseNotes` in `Sync.md/ReleaseNotes.swift`, shown by `Sync.md/Views/WhatsNewSheet.swift`.
+Source of truth: `Sync.md/CHANGELOG.md` (Keep a Changelog format, sections Added / Changed / Fixed, one line per change; optional media on an indented line under a bullet). It covers 2.4.1 onward, with dates; the 2.4.1 entry carries the bundled mp4 walkthrough. There is no Unreleased section: notes for the next release go straight under `## [X.Y.Z]` (the MARKETING_VERSION), dated whenever convenient (the date is optional). The app hides a version until a build reporting it runs, so notes can land before the release. CI (`changelog-has-current-version` in `.github/workflows/build-number-guard.yml`, running `scripts/check_changelog_versions.py`) fails when the current MARKETING_VERSION has no entry or an `[Unreleased]` heading exists; `ChangelogParserTests.testBundledChangelogParses` checks the same in the unit suite. Parsed by `Sync.md/Models/Changelog.swift`, loaded by `AppReleaseNotes` in `Sync.md/ReleaseNotes.swift`, shown by `Sync.md/Views/WhatsNewSheet.swift`.
 - Behavior: fresh installs never see release notes (`bootstrapFreshInstallIfNeeded` marks the version seen). On home, existing installs see every changelog version newer than the last seen one and not newer than the running app (`versionsForHomePage`); the seen key is still `Notelet.LatestSeenAppVersion`, so earlier acknowledgements carry over. Dismissing calls `markCurrentVersionAsSeen()`. Suppressed under MarketingCapture in DEBUG.
 - Settings → What's new and the sheet's "Full changelog" button show the full history (`allVersions`). A Media switch in the sheet (stored as `whatsNew.mediaPreference`) overrides the per-entry show/hide toggles.
-- Android mirrors this from `android/CHANGELOG.android.md` (see `android/FEATURE_PARITY.md`).
+- Android mirrors this from `android/CHANGELOG.android.md` (see `android/FEATURE_PARITY.md`); the same CI check requires an entry for the Android versionName.
 
 ## 6. Onboarding Analytics (iOS client)
 

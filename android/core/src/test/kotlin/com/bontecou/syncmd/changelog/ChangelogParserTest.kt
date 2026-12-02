@@ -188,13 +188,31 @@ class ChangelogParserTest {
         assertEquals("CHANGELOG.md", changelogFileName(listOf("en-US", "de-DE")) { it in present })
     }
 
-    /** The Android app's own changelog (packaged by app/build.gradle.kts) parses and has no Unreleased entries. */
+    /**
+     * The Android app's own changelog (packaged by app/build.gradle.kts) parses, has no Unreleased
+     * section and has an entry for the app's versionName. Notes for a release go straight under
+     * `## [X.Y.Z]` (date optional); the app hides them until it runs that version. CI checks the same
+     * with scripts/check_changelog_versions.py.
+     */
     @Test fun androidChangelogParses() {
         val file = listOf(File("../CHANGELOG.android.md"), File("CHANGELOG.android.md"), File("android/CHANGELOG.android.md")).firstOrNull { it.isFile }
         assertNotNull("android/CHANGELOG.android.md not found from ${File(".").absolutePath}", file)
-        val changelog = ChangelogParser.parse(file!!.readText())
+        val text = file!!.readText()
+        val changelog = ChangelogParser.parse(text)
         assertTrue(changelog.versions.size >= 3)
         assertFalse(changelog.versions.any { it.version.equals("unreleased", ignoreCase = true) })
-        assertTrue(changelog.versions.all { it.date != null })
+        assertFalse(
+            "CHANGELOG.android.md has an `## [Unreleased]` heading; move its notes under `## [X.Y.Z]`",
+            Regex("^##\\s+\\[?unreleased", setOf(RegexOption.IGNORE_CASE, RegexOption.MULTILINE)).containsMatchIn(text),
+        )
+
+        val gradle = File(file.absoluteFile.parentFile, "app/build.gradle.kts")
+        val versionName = Regex("^\\s*versionName\\s*=\\s*\"([^\"]+)\"", RegexOption.MULTILINE)
+            .find(gradle.readText())?.groupValues?.get(1)
+        assertNotNull("versionName not found in ${gradle.path}", versionName)
+        assertTrue(
+            "CHANGELOG.android.md has no `## [$versionName]` entry; add release notes for $versionName (date optional)",
+            changelog.versions.any { ChangelogVersionOrder.compare(it.version, versionName!!) == 0 },
+        )
     }
 }

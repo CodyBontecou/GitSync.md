@@ -12,7 +12,10 @@ and for 1.1.0 the en-US default.txt in commit 30e3f2b8). Not listed: 1.1.1 (no r
 1.0.3 and 1.0.4 (shipped on the separate paid listing md.gitsync.md) and 1.0.2 and older (the notes in the
 repo are ambiguous or describe a pricing model that no longer applies).
 
-## [Unreleased]
+There is no Unreleased section: write notes for the next release straight under `## [X.Y.Z]`. The app
+shows a version only once it runs that versionName or newer, so notes can land before the release. The
+date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
+(scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
 ## [1.1.4] - 2026-11-21
 ### Added
