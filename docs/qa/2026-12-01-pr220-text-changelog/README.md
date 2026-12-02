@@ -1,11 +1,13 @@
 ---
-status: active
+status: merged
 covers: [pr#220]
 tested: f4c66b1a8aadd5a72300e91a7d7f7a48105d043b
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # Plain-text changelog sheet (iOS + Android)
+
+Merged to main on 2026-12-02 as 004e9a392 (#220, including the stacked #228).
 
 QA for the pi-style What's New / changelog sheet that replaces Notelet on iOS and the old WhatsNewDialog / ReleaseNotesScreen on Android.
 
