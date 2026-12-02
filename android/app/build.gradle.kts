@@ -36,7 +36,12 @@ android {
         targetSdk = 36
         versionCode = 15
         versionName = "1.1.4"
-        
+        // Release CI (.github/workflows/android-play-release.yml) passes the Play version as
+        // -Psyncmd.versionCode=<N> -Psyncmd.versionName=<X.Y.Z>; without them the values above apply.
+        // Keep versionName above a plain string literal: scripts/check_changelog_versions.py reads it.
+        providers.gradleProperty("syncmd.versionCode").orNull?.let { versionCode = it.trim().toInt() }
+        providers.gradleProperty("syncmd.versionName").orNull?.let { versionName = it.trim() }
+
         // Free download, one-time unlock before the first vault (mirrors iOS
         // FeatureFlags.hardPaywallEnabled). False treats every install as unlocked.
         buildConfigField("boolean", "HARD_PAYWALL", "true")
