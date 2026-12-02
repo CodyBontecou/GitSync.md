@@ -65,7 +65,8 @@ GitSync.md/
 │   │   └── BrutalDesignSystem.swift # Design system (colors, typography, components)
 │   ├── Shortcuts/SyncShortcuts.swift # App Intents (pull / push / composed sync)
 │   ├── Analytics/              # Privacy-safe onboarding funnel events
-│   └── ReleaseNotes.swift      # In-app release notes
+│   ├── CHANGELOG.md            # What's New changelog (source of the in-app sheet)
+│   └── ReleaseNotes.swift      # Loads CHANGELOG.md for the What's New sheet
 │   └── Services/
 │       ├── LocalGitService.swift    # libgit2 wrapper (clone/fetch/pull/push/branches/merge/
 │       │                            # rebase/revert/stash/tags/diff/history/status/conflicts)

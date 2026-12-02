@@ -84,14 +84,12 @@ Sources: `Sync.md/Services/BackgroundProcessingScheduler.swift`, `PremiumRuntime
 - DEBUG: `INJECT_PAT` / `SIMCTL_CHILD_INJECT_PAT` env-var PAT injection.
 - Files interop (Info.plist): `UIFileSharingEnabled=true`, `LSSupportsOpeningDocumentsInPlace=true`, `LSApplicationQueriesSchemes=["shareddocuments"]`. No custom document types or exported UTIs.
 
-## 5. Release Notes chronology (Notelet-based)
+## 5. Release notes (What's New changelog sheet)
 
-Source: `Sync.md/ReleaseNotes.swift` (entire file). Versions (newest→oldest; no dates in code):
-- **2.5.1**: (a) Self-hosted SSH: clone SSH-only Forgejo/Git servers; Ed25519/ECDSA/RSA keys for clone/pull/push; host-key fingerprint trust prompt; changed-host-key blocking. (b) Multi-account GitHub: multiple sign-ins with separate tokens; repos linked to adding account; private browser session for sign-in. (c) Safer repo removal: remove-without-deleting files; separate Settings "Delete Local Files" action; external Files folders unlinked, not deleted.
-- **2.4.7**: Pull with rebase — replay local commits on latest remote; in-app conflict resolution via Conflict Center (choose side/edit, continue/abort); push rebased commits without new commit.
-- **2.4.5**: Shortcuts support (Pull All Repositories / Pull Repository; Personal Automation auto-pull on app open); commit author validation before Commit & Push (clear missing Author Name/Email errors instead of cryptic signature errors).
-- **2.4.1**: Delete previously cloned repos (local copies) + bundled mp4 walkthrough; free storage without affecting GitHub.
-- Behavior: fresh installs never see release notes (`bootstrapFreshInstallIfNeeded` marks version seen); sheet shown from home page only for existing installs (`presentedVersionForHomePage`); suppressed under MarketingCapture in DEBUG; `markCurrentVersionAsSeen()`.
+Source of truth: `Sync.md/CHANGELOG.md` (Keep a Changelog format, sections Added / Changed / Fixed, one line per change; optional media on an indented line under a bullet). It covers 2.4.1 onward, with dates; the 2.4.1 entry carries the bundled mp4 walkthrough. Parsed by `Sync.md/Models/Changelog.swift`, loaded by `AppReleaseNotes` in `Sync.md/ReleaseNotes.swift`, shown by `Sync.md/Views/WhatsNewSheet.swift`.
+- Behavior: fresh installs never see release notes (`bootstrapFreshInstallIfNeeded` marks the version seen). On home, existing installs see every changelog version newer than the last seen one and not newer than the running app (`versionsForHomePage`); the seen key is still `Notelet.LatestSeenAppVersion`, so earlier acknowledgements carry over. Dismissing calls `markCurrentVersionAsSeen()`. Suppressed under MarketingCapture in DEBUG.
+- Settings → What's new and the sheet's "Full changelog" button show the full history (`allVersions`). A Media switch in the sheet (stored as `whatsNew.mediaPreference`) overrides the per-entry show/hide toggles.
+- Android mirrors this from `android/CHANGELOG.android.md` (see `android/FEATURE_PARITY.md`).
 
 ## 6. Onboarding Analytics (iOS client)
 
@@ -169,7 +167,6 @@ Not user-facing: ships only in DEBUG builds; excluded from App Store builds.
 
 ## Gaps / uncertainties
 
-- No dates attached to release notes in code (versions only).
 - Callback pull/push/sync mapping and Shortcuts push/sync customer-visible mapping have direct coverage; URL-opening/UI redirection, system App Intent invocation, and `OnboardingAnalyticsClient` still rely on underlying-path coverage rather than dedicated end-to-end tests.
 - x-callback-url errors carry no machine-readable codes — only `status=error` + localized `message`.
 - `SyncAppDelegate` belongs to separately inventoried Push Sync. Its APNs bridge may invoke the Background Sync engine, but must not be presented as BGTask scheduling evidence or a guaranteed OS wake.
