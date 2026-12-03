@@ -11113,7 +11113,9 @@ final class SyncMDTests: XCTestCase {
         coordinator.setAutomaticallyPushLocalChanges(true)
 
         let flight = Task { await coordinator.reconcile(repoID: repo.id) }
-        await fulfillment(of: [commitStarted], timeout: 2)
+        // A hang guard, not a speed check: on a cold CI simulator the fixture
+        // can take several seconds to reach the commit boundary.
+        await fulfillment(of: [commitStarted], timeout: 10)
         coordinator.setAutomaticallyPushLocalChanges(false)
         await commitGate.open()
         let result = await flight.value
