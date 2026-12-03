@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Sync an Obsidian vault between iPhone and Android — GitSync.md</title>
+<meta name="description" content="iCloud stops at Apple devices. To sync one Obsidian vault between iPhone and Android without Obsidian Sync or a computer, use a private Git repository as the hub and GitSync.md on each phone.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/sync-obsidian-iphone-android">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Sync an Obsidian vault between iPhone and Android — GitSync.md">
+<meta property="og:description" content="iCloud stops at Apple devices. Use a private Git repository as the hub, clone it with GitSync.md on both phones, then pull before you write and push when you finish.">
+<meta property="og:url" content="https://gitsync.md/blog/sync-obsidian-iphone-android">
+<meta property="og:image" content="https://gitsync.md/social/blog/sync-obsidian-iphone-android.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Sync an Obsidian vault between iPhone and Android">
+<meta property="article:published_time" content="2026-12-03">
+<meta property="article:modified_time" content="2026-12-03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sync an Obsidian vault between iPhone and Android — GitSync.md">
+<meta name="twitter:description" content="Sync one Obsidian vault between iPhone and Android with a private Git repository and no computer.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/sync-obsidian-iphone-android.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Sync an Obsidian vault between iPhone and Android">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sync an Obsidian vault between iPhone and Android",
+  "description": "iCloud stops at Apple devices. To sync one Obsidian vault between iPhone and Android without Obsidian Sync or a computer, use a private Git repository as the hub and GitSync.md on each phone.",
+  "image": [
+    "https://gitsync.md/social/blog/sync-obsidian-iphone-android.png"
+  ],
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/sync-obsidian-iphone-android"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Obsidian on iPhone and Android",
+      "item": "https://gitsync.md/blog/sync-obsidian-iphone-android"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Obsidian on iPhone and Android</li></ol></nav>
+        <h1>Sync an Obsidian vault between iPhone and Android<span class="accent">.</span></h1>
+        <p class="subtitle">iCloud stops at Apple devices and Obsidian Sync is paid. For a free or one-time route that needs no computer, use a private Git repository as the hub and a Git app on each phone. It isn't live sync: you pull before you write and push when you finish.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <time datetime="2026-12-03">December 3, 2026</time>
+          <span>Guide</span>
+          <span>iPhone + Android</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">In this guide</div>
+        <ol>
+          <li><a href="#methods">Which methods work on both</a></li>
+          <li><a href="#why-git">Why Git works as the bridge</a></li>
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#repo">Step 1: Create the repository</a></li>
+          <li><a href="#iphone">Step 2: iPhone</a></li>
+          <li><a href="#android">Step 3: Android</a></li>
+          <li><a href="#verify">Step 4: Verify both ways</a></li>
+          <li><a href="#routine">Daily routine</a></li>
+          <li><a href="#pitfalls">Keep the phones from fighting</a></li>
+          <li><a href="#leave-cloud">Moving off iCloud or Drive</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Real Git on both phones.</p>
+          <p class="aside-cta-price">$9.99 once per platform · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-148" target="_blank" rel="noopener">Download on the App Store</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr">
+          <div class="tldr-title">Short answer</div>
+          <ol>
+            <li>iCloud covers macOS, iOS and iPadOS only. Obsidian Sync is the paid first-party option on every platform.</li>
+            <li>For a free or one-time route with no computer, make one private repository on GitHub, GitLab or Codeberg.</li>
+            <li>Clone it with GitSync.md into <strong>On My iPhone &rarr; Obsidian</strong> on the iPhone and into a shared-storage folder such as <strong>Documents/Obsidian</strong> on Android, then open each folder as a vault.</li>
+            <li>Pull before you edit, push after. Git sync isn't automatic.</li>
+          </ol>
+        </div>
+
+        <p>Searching for a way to share one Obsidian vault between an iPhone and an Android phone mostly turns up roundups of every sync tool on every device. This guide takes the pair you actually own and answers one question: which methods reach both, and how do you set one up with no desktop in the loop.</p>
+
+        <h2 id="methods">Which methods work on both iPhone and Android</h2>
+        <p>Checked December 3, 2026, against Obsidian's help page <a href="https://obsidian.md/help/Getting+started/Sync+your+notes+across+devices" target="_blank" rel="noopener">Sync your notes across devices</a>, plus the sources linked in each row. If a cell says "not covered", that page doesn't say. We left out anything we couldn't source.</p>
+        <table>
+          <thead><tr><th>Method</th><th>iPhone</th><th>Android</th><th>Needs a computer or server</th><th>Cost model</th><th>History and conflicts</th></tr></thead>
+          <tbody>
+            <tr><td>iCloud</td><td>Yes. Obsidian lists macOS, iOS and iPadOS as recommended, with the vault inside the Obsidian folder in iCloud Drive</td><td>No. Not among the systems Obsidian lists for iCloud</td><td>No</td><td>Your Apple storage plan</td><td>Not covered on Obsidian's page. See <a href="/blog/obsidian-icloud-sync">Obsidian iCloud sync</a></td></tr>
+            <tr><td>Google Drive, OneDrive, Dropbox</td><td>No. Obsidian says Google Drive, Dropbox and OneDrive aren't officially supported on iOS</td><td>Google Drive: the page includes Android setup steps. OneDrive: "may not function well"</td><td>Not covered</td><td>Your cloud storage plan</td><td>Not covered. See <a href="/blog/obsidian-google-drive-sync">Obsidian and Google Drive</a></td></tr>
+            <tr><td>Syncthing</td><td>No official support: Obsidian lists it among the unsupported options on iOS</td><td>The official Android app is no longer maintained. Obsidian points to the community fork <a href="https://github.com/Catfriend1/syncthing-android" target="_blank" rel="noopener">Syncthing-Fork</a></td><td>Obsidian describes it as not relying on cloud storage, so your own devices stay in the loop</td><td>Not covered</td><td>Not covered. See <a href="/blog/obsidian-syncthing-iphone">Syncthing on iPhone</a></td></tr>
+            <tr><td>Remotely Save and Self-hosted LiveSync (community plugins)</td><td>Obsidian says some users have used them on iOS. It doesn't officially support them</td><td>Not covered by Obsidian's page. Remotely Save's README says it supports Obsidian Mobile (see <a href="/blog/obsidian-google-drive-sync">our summary</a>)</td><td>Remotely Save needs an account with a storage service. LiveSync is self-hosted, so you run the server</td><td>Remotely Save's free tier covers some services; others need PRO. LiveSync: see its README</td><td>Not covered on Obsidian's page</td></tr>
+            <tr><td>Obsidian Sync</td><td>Yes</td><td>Yes</td><td>No</td><td>Paid plan, see <a href="https://obsidian.md/pricing" target="_blank" rel="noopener">obsidian.md/pricing</a> for today's price, or use the <a href="/tools/obsidian-sync-cost-calculator">cost calculator</a></td><td>Obsidian describes an off-site remote vault that copies your data</td></tr>
+            <tr><td>Git (this guide)</td><td>Yes, with a Git app such as GitSync.md</td><td>Yes, with a Git app such as GitSync.md</td><td>A Git host account. No computer needed after the repository exists</td><td>Your Git host's plan, plus <a href="/pricing.md">$9.99 once per platform</a> for GitSync.md</td><td>Every commit is history. Overlapping edits show as conflicts you resolve</td></tr>
+          </tbody>
+        </table>
+        <p>Two warnings from the same page apply to every row. Obsidian says syncing isn't automatic with Git: "You must manually push and pull changes." And it says to avoid syncing the same vault across multiple services. Pick one method per vault. More options are in <a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives</a>, and <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a> compares the two most common choices.</p>
+
+        <h2 id="why-git">Why Git works as the iPhone&ndash;Android bridge</h2>
+        <p>Git doesn't care which operating system a file lives on. The repository on your Git host is the hub. Each phone keeps a full local copy, pulls what the other phone pushed, and pushes its own changes. Nothing has to stay switched on at home, and there is no desktop in the middle. The same repository can be cloned later on a laptop. The trade-off is that it's a step you take, not a live connection.</p>
+        <p>GitSync.md is on both stores, so the same repository and the same routine work on both phones. For a longer look at the workflow, see <a href="/blog/sync-obsidian-github">how to sync Obsidian with GitHub on every device</a>.</p>
+
+        <h2 id="need">What you need</h2>
+        <ul>
+          <li>An account on a Git host: GitHub, GitLab or Codeberg. A private repository keeps the notes to you.</li>
+          <li>A credential for each phone. On GitHub you can sign in from GitSync.md or paste a personal access token; see GitHub's docs on <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">fine-grained personal access tokens</a> and our <a href="/tools/github-token-generator">token generator</a>.</li>
+          <li>GitSync.md on both phones: <a href="/v/web-homepage-148" target="_blank" rel="noopener">App Store</a> (iOS or iPadOS 17 or later) and <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a> (Android 9 or later). It's one $9.99 purchase per platform with no subscription; local prices vary, and the Android app runs a free vault check before you pay.</li>
+          <li>Obsidian on both phones.</li>
+        </ul>
+
+        <h2 id="repo">Step 1: Create the private repository</h2>
+        <p>Pick whichever fits where your vault is today:</p>
+        <ul>
+          <li><strong>The vault is on the iPhone.</strong> In GitSync.md open <strong>Add Repository &rarr; Publish a Folder</strong>, choose the vault folder under On My iPhone, review the files, and publish it as a <strong>Private</strong> GitHub repository. Steps are in <a href="/blog/create-git-repository-iphone">publish a vault to GitHub from your iPhone</a>.</li>
+          <li><strong>The vault is on the Android phone.</strong> Create an empty private repository in your host's web interface, then follow <a href="/blog/obsidian-git-android">Obsidian Git on Android</a> to link the folder. Its <strong>Find clones on this phone</strong> option handles a folder that is already a Git working copy. Make sure the vault is in a repository and pushed before you clone it elsewhere.</li>
+          <li><strong>Starting empty.</strong> Create the repository on the host's website with a README, then clone it on one phone and create the vault in that folder.</li>
+        </ul>
+        <p>The repository root should be the vault root, the folder that contains <code>.obsidian</code>. Before you publish, read <a href="#pitfalls">the .gitignore advice below</a> so workspace files stay out of history.</p>
+
+        <h2 id="iphone">Step 2: iPhone &mdash; clone into On My iPhone &rarr; Obsidian</h2>
+        <ol>
+          <li>Install GitSync.md and sign in with GitHub, or choose a token or SSH key for another host.</li>
+          <li>Set the save location to <strong>On My iPhone &rarr; Obsidian</strong>, a local folder Obsidian can open. Don't pick iCloud Drive; see <a href="#leave-cloud">why</a>.</li>
+          <li>Pick the repository from your account, or paste its clone URL, and clone it.</li>
+          <li>In Obsidian choose <strong>Open folder as vault</strong> and select the cloned folder.</li>
+        </ol>
+        <p>The full walkthrough, including self-hosted remotes, is in <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a>. If you can't find the folder, see <a href="/blog/obsidian-vault-location">where an Obsidian vault is stored</a>.</p>
+
+        <h2 id="android">Step 3: Android &mdash; clone into Documents/Obsidian</h2>
+        <ol>
+          <li>Install GitSync.md from Google Play and sign in, or add a token or SSH key for another host.</li>
+          <li>Open <strong>Settings &rarr; Save new clones in &rarr; Choose a device folder</strong>. When GitSync.md asks, tap <strong>Enable access</strong> and turn on <strong>Allow access to manage all files</strong>. Then pick or create a shared-storage folder such as <strong>Documents/Obsidian</strong>. Folders in app storage can't be opened by Obsidian, and cloud folders such as Google Drive can't hold a Git repository.</li>
+          <li>Go to <strong>Add a vault &rarr; Clone from GitHub</strong> (or <strong>Any Git host</strong> for other hosts) and clone the repository. A GitHub clone lands in <code>&lt;owner&gt;/&lt;repository&gt;</code> inside that folder, for example <code>Documents/Obsidian/me/MyVault</code>.</li>
+          <li>In Obsidian choose <strong>Open folder as vault</strong> and select the repository root, the folder that contains <code>.obsidian</code>.</li>
+        </ol>
+        <p>Details and screens: <a href="/blog/obsidian-git-android">Obsidian Git on Android</a>. We traced both phone setups through the existing guides and the app's source; we didn't record a two-phone run on devices for this page, so it has no screenshots.</p>
+
+        <h2 id="verify">Step 4: Verify both ways</h2>
+        <p>Do this before you trust the setup with real notes.</p>
+        <ol>
+          <li><strong>iPhone to Android.</strong> On the iPhone create a note called <code>sync-test-iphone</code> in Obsidian. In GitSync.md review the change, write a message and tap <strong>Commit &amp; Push</strong>. On the Android phone open GitSync.md, tap <strong>Pull</strong>, then open Obsidian and check that the note is there.</li>
+          <li><strong>Android to iPhone.</strong> On Android edit that note or add <code>sync-test-android</code>, then in GitSync.md tap <strong>Commit &amp; push</strong>. On the iPhone, pull in GitSync.md and check the note in Obsidian.</li>
+          <li>Open the repository on your Git host and confirm both commits are listed.</li>
+        </ol>
+
+        <h2 id="routine">Daily routine: pull, write, commit, push</h2>
+        <ol>
+          <li><strong>Pull</strong> in GitSync.md before you open the vault to edit.</li>
+          <li><strong>Write</strong> in Obsidian.</li>
+          <li><strong>Commit and push</strong> in GitSync.md when you finish.</li>
+        </ol>
+        <p>This isn't live sync. Nothing arrives on the other phone until you push from one and pull on the other. iOS decides when apps run in the background, so don't count on a sync while the app is closed; see <a href="/blog/obsidian-git-background-sync-iphone">what automatic Git sync can do on iPhone</a>. The Android app has an optional Background Sync that Android schedules on a best-effort basis, never in real time.</p>
+
+        <h2 id="pitfalls">Keep the phones from fighting</h2>
+        <h3>.obsidian settings and plugins</h3>
+        <p>Obsidian rewrites workspace files such as <code>.obsidian/workspace.json</code> and <code>workspace-mobile.json</code> as you move around, so each phone would otherwise commit its own layout. Ignore them with the <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a>. Committed themes and plugin settings travel to both phones, which is useful, but a plugin that works on one phone may not on the other, so check each community plugin on each phone.</p>
+        <h3>File names</h3>
+        <p>A name that one OS accepts can be refused by another, for example characters that Windows and Android file systems don't allow. Stick to letters, numbers, spaces, hyphens and underscores in note names, and avoid names that differ only by letter case. If a pull fails on one phone with a path error, rename the file on the phone that created it, push, and pull again. We didn't test every character, so treat this list as cautious advice, not a rule set.</p>
+        <h3>Editing the same note on both phones</h3>
+        <p>If you edit a note on both phones before pulling, the second push is rejected. Pull first and let Git merge. If the same lines changed on both sides, GitSync.md shows the conflict and you choose a version or edit by hand. See <a href="/blog/obsidian-git-merge-conflicts-iphone">Obsidian Git merge conflicts</a>. Never force-push to clear the error.</p>
+
+        <h2 id="leave-cloud">Moving off iCloud or Google Drive first</h2>
+        <p>Obsidian says to avoid syncing the same vault across multiple services. A Git working copy inside iCloud Drive, or a Google Drive folder, would have two systems moving the same files, and a hidden <code>.git</code> folder doesn't suit either. Move the vault to a local folder first.</p>
+        <ul>
+          <li><strong>From iCloud:</strong> download every file, work in a copy, push it to the repository, then clone into On My iPhone &rarr; Obsidian. Steps are in <a href="/blog/obsidian-icloud-sync">Obsidian iCloud sync</a> and <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git</a>.</li>
+          <li><strong>From Google Drive:</strong> see <a href="/blog/obsidian-google-drive-sync">Obsidian and Google Drive</a>.</li>
+        </ul>
+        <p>Keep an independent backup before you change how a vault syncs. After the move, turn the old service off for that vault.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Can I use iCloud on Android?</h3>
+        <p>Not for Obsidian. Obsidian's help page lists iCloud for macOS, iOS and iPadOS. Use another method for a mixed iPhone and Android setup.</p>
+        <h3>Does Obsidian Sync work on both?</h3>
+        <p>Yes. Obsidian lists Windows, macOS, Linux, iOS and Android for Obsidian Sync. It's a paid plan; see the <a href="https://obsidian.md/pricing" target="_blank" rel="noopener">pricing page</a> and <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>.</p>
+        <h3>Do I need a computer?</h3>
+        <p>No. Create the repository from the phone that has the vault, or in your Git host's web interface, and clone it on the other phone.</p>
+        <h3>Is it automatic?</h3>
+        <p>No. You pull before editing and push after. See <a href="/blog/obsidian-git-background-sync-iphone">background sync on iPhone</a> for what iOS allows.</p>
+        <h3>What about an iPad and an Android tablet?</h3>
+        <p>The same steps apply. On the iPad clone into <strong>On My iPad &rarr; Obsidian</strong>; on the tablet use a shared-storage folder. See <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a>.</p>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <ul>
+            <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>
+            <li><a href="/blog/obsidian-git-android">Sync an Obsidian vault with Git on Android</a></li>
+            <li><a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a></li>
+            <li><a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-148" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
