@@ -192,6 +192,9 @@
     "remote",
     "token",
     "vs %@",
-    "vs %@ · "
+    "vs %@ · ",
+    "Media",
+    "Version %@",
+    "Version %@, %@"
   ]
 }

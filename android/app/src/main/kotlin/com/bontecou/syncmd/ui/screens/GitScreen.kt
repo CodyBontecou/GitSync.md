@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -285,7 +285,7 @@ fun GitScreen(
 @Composable
 private fun WorkspaceSuggestionCard(count: Int, onStop: () -> Unit) {
     val c = M3.colors
-    com.bontecou.syncmd.ui.theme.M3OutlinedCard(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp).testTag("git-workspace-suggestion").semantics { testTagsAsResourceId = true }) {
+    com.bontecou.syncmd.ui.theme.M3OutlinedCard(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp).testTag("git-workspace-suggestion").qaResourceIds()) {
         Text(stringResource(R.string.stop_tracking_suggestion), style = M3Type.badge, color = c.onVar)
         Text(if (count == 1) stringResource(R.string.stop_tracking_suggestion_title_one) else stringResource(R.string.stop_tracking_suggestion_title_many, count),
             Modifier.padding(top = 4.dp).testTag("git-workspace-suggestion-title"), style = M3Type.bodyStrong, color = c.on)

@@ -259,7 +259,7 @@ class FileNavigationTest {
     }
     /** Text inside the owned vault's Home row (unmerged, so a match proves it is in that row). */
     private fun homeCardHas(value: String) = compose.onAllNodes(hasText(value, substring = true) and
-        hasAnyAncestor(hasTestTag("repo-card-${root.path}")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        hasAnyAncestor(hasTestTag("repo-card-${com.bontecou.syncmd.ui.screens.repoTestId(root.path)}")), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun awaitHomeCard(value: String) = compose.waitUntil(10_000) { hasRootWhenAvailable { homeCardHas(value) } }
 
     @Test fun folderPublicationEntrySurvivesActivityRecreationAndBackReturnsHome() {
@@ -1251,8 +1251,8 @@ class FileNavigationTest {
         val notRecorded=string(R.string.repository_sync_not_recorded)
         scenario=ActivityScenario.launch(Intent(context,MainActivity::class.java))
         // The Home row shows the saved alias over "branch · last sync".
-        awaitTag("repo-card-${root.path}");awaitHomeCard("Personal notes");awaitHomeCard("main")
-        compose.onNodeWithTag("repo-card-${root.path}").performScrollTo().performClick();awaitTag("vault-name")
+        awaitTag("repo-card-${com.bontecou.syncmd.ui.screens.repoTestId(root.path)}");awaitHomeCard("Personal notes");awaitHomeCard("main")
+        compose.onNodeWithTag("repo-card-${com.bontecou.syncmd.ui.screens.repoTestId(root.path)}").performScrollTo().performClick();awaitTag("vault-name")
         compose.onNodeWithTag("vault-title").assertTextEquals("Personal notes")
         compose.onNodeWithTag("vault-name").assertTextEquals("Personal notes")
         compose.onNodeWithTag("vault-owner").assertTextEquals("team")
@@ -1275,7 +1275,7 @@ class FileNavigationTest {
             com.bontecou.syncmd.services.git.LocalBranchRepository().switchBranch(root.path,"live-card").getOrThrow()
         }
         awaitHomeCard("live-card");saveEvidence("live-repository-card.png")
-        compose.onNodeWithTag("repo-card-${root.path}").performScrollTo().performClick();awaitTag("vault-name")
+        compose.onNodeWithTag("repo-card-${com.bontecou.syncmd.ui.screens.repoTestId(root.path)}").performScrollTo().performClick();awaitTag("vault-name")
         compose.onNodeWithTag("vault-tab-git").performClick();awaitTag("git-history-ready")
         openGitScreen("git-open-branches","git-branches-screen")
         val gitCommit=commit("Visible Git completion")
@@ -1299,7 +1299,7 @@ class FileNavigationTest {
         // The row re-reads the commit; an external commit is not a sync, so the sync line does not change.
         compose.waitForIdle();awaitHomeCard("main")
         assertEquals(recordedBefore,homeCardHas(neverSynced))
-        compose.onNodeWithTag("repo-card-${root.path}").performScrollTo().performClick();awaitTag("vault-ready")
+        compose.onNodeWithTag("repo-card-${com.bontecou.syncmd.ui.screens.repoTestId(root.path)}").performScrollTo().performClick();awaitTag("vault-ready")
         awaitVaultValue("vault-overview-head",commit("External vault commit"))
         compose.onNodeWithTag("vault-tab-git").performClick();awaitTag("git-history-ready")
         openGitScreen("git-open-branches","git-branches-screen")
@@ -1360,7 +1360,7 @@ class FileNavigationTest {
             compose.waitUntil(10_000) { hasRootWhenAvailable { homeCardHas(branch) && !homeCardHas(neverSynced) && !homeCardHas(unreadable) } }
         }
         homeShows(status.currentBranch)
-        compose.onNodeWithTag("repo-card-${root.path}").performScrollTo().performClick()
+        compose.onNodeWithTag("repo-card-${com.bontecou.syncmd.ui.screens.repoTestId(root.path)}").performScrollTo().performClick()
         awaitTag("vault-overview-head")
         compose.onNodeWithTag("vault-overview-head").assertTextContains(short,substring=true)
         compose.onNodeWithTag("vault-overview-sync",useUnmergedTree=true).assertTextContains(date,substring=true)

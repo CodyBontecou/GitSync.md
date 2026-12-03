@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s güncellendi"</string>
+    <string name="whats_new_changelog" formatted="false">"Değişiklik günlüğü"</string>
+    <string name="whats_new_media" formatted="false">"Medya"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Tüm değişiklik günlüğü"</string>
+    <string name="whats_new_version">"Sürüm %1$s"</string>
+    <string name="whats_new_version_date">"Sürüm %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Genişletildi"</string>
+    <string name="whats_new_collapsed" formatted="false">"Daraltıldı"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Bu sürümü daralt"</string>
+    <string name="whats_new_expand_version" formatted="false">"Bu sürümü genişlet"</string>
+    <string name="whats_new_show_video" formatted="false">"Videoyu göster"</string>
+    <string name="whats_new_show_video_duration">"Videoyu göster · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Videoyu gizle"</string>
+    <string name="whats_new_show_gif" formatted="false">"GIF’i göster"</string>
+    <string name="whats_new_hide_gif" formatted="false">"GIF’i gizle"</string>
+    <string name="whats_new_show_image" formatted="false">"Görseli göster"</string>
+    <string name="whats_new_hide_image" formatted="false">"Görseli gizle"</string>
+    <string name="whats_new_play_video">"Videoyu oynat: %1$s"</string>
+    <string name="whats_new_play">"Oynat: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Eklendi"</string>
+    <string name="whats_new_section_changed" formatted="false">"Değişen"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Düzeltildi"</string>
+    <string name="whats_new_section_removed" formatted="false">"Kaldırıldı"</string>
+    <string name="whats_new_section_security" formatted="false">"Güvenlik"</string>
+</resources>

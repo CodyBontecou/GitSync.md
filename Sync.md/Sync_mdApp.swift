@@ -57,6 +57,17 @@ struct Sync_mdApp: App {
         if ProcessInfo.processInfo.arguments.contains("-SignedOutUITest") {
             Self.resetPersistedAuthAndReposForUITest()
         }
+        // What's New e2e (.argent/e2e/whats-new-changelog.yaml): pretend the
+        // user finished onboarding on an older version, so the next home
+        // screen shows the changelog as it does after an App Store update.
+        if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "-UITestWhatsNewFrom"),
+           index + 1 < ProcessInfo.processInfo.arguments.count {
+            let defaults = UserDefaults.standard
+            defaults.set(true, forKey: "hasSeenOnboarding")
+            defaults.set(true, forKey: "hasCompletedOnboarding")
+            defaults.set(ProcessInfo.processInfo.arguments[index + 1], forKey: AppReleaseNotes.latestSeenVersionKey)
+            defaults.removeObject(forKey: WhatsNewMediaPreference.storageKey)
+        }
         #endif
         #if DEBUG
         let appState = MarketingDemoSeeder.bookmarkRecoveryAppStateIfRequested()

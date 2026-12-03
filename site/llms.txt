@@ -26,6 +26,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Share a vault with others on GitHub](https://gitsync.md/blog/share-obsidian-vault-github): Invite collaborators to a private repo, clone it on every device, and avoid token and conflict problems. Git is not live co-editing.
 - [Clone a GitHub repository](https://gitsync.md/blog/clone-github-repository-iphone): Clone and verify the working copy.
 - [Sync a Logseq graph with Git on iPhone and iPad](https://gitsync.md/blog/logseq-git-sync-iphone): File graphs only (not DB graphs): clone the graph repository into On My iPhone > Logseq, open it in Logseq, and pull, edit and push with GitSync.md.
+- [Sync iA Writer with Git on iPhone and iPad](https://gitsync.md/blog/ia-writer-git-sync-iphone): iA Writer has no Git: clone the repository into a local folder under On My iPhone with GitSync.md, add it as a Location in iA Writer, and pull, write, commit and push.
 - [Shortcuts automation](https://gitsync.md/blog/shortcuts-automation-ios): Native pull, push, and sync actions and their safety stops.
 - [Background sync](https://gitsync.md/blog/obsidian-git-background-sync-iphone): iOS scheduling limits and supported alternatives.
 - [Troubleshooting](https://gitsync.md/blog/obsidian-git-not-working-iphone): Authentication, folder selection, and sync problems.
@@ -52,6 +53,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 
 ## Publish
 
+- [Publish a Hugo, Jekyll or Astro blog post from your iPhone](https://gitsync.md/blog/publish-hugo-jekyll-blog-iphone): One phone loop for Hugo, Jekyll, Astro and Eleventy sites, with a per-generator table for folders, file names, front matter and drafts, and how to confirm the host build passed.
 - [Publish Obsidian notes with Quartz from your iPhone](https://gitsync.md/blog/publish-obsidian-quartz-iphone): Quartz 5 and GitHub Pages set up once on a computer, then publish from a phone with a commit and push; what stays public and what stays private.
 
 ## Compare syncing methods
@@ -59,6 +61,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [GitSync vs GitSync.md: two different apps](https://gitsync.md/compare/gitsync-vs-gitsync-md): Two unrelated apps with similar names, compared by platform, license, price, auth and Obsidian workflow, with sources and a checked date.
 - [Best Git clients for Android (2026)](https://gitsync.md/compare/best-git-client-android): GitSync.md, MGit, Gitling, PuppyGit, GitJournal, Termux and GitHub Mobile compared by job, SSH, folder access and last release date, with sources and a checked date.
 - [Best Git clients for iPhone and iPad (2026)](https://gitsync.md/compare/best-git-client-ios): GitSync.md, Working Copy, Phogit, GitHub Mobile, a-Shell and iSH compared by job, push pricing, Files access, authentication and Android, with sources and a checked date.
+- [GitJournal alternatives for iPhone, iPad and Android (2026)](https://gitsync.md/compare/gitjournal-alternatives): GitSync.md, GitNote, Obsidian Git, Working Copy, Markor and Termux compared by job, Git auth, price model and last release date, with sources and a checked date.
 - [Obsidian Sync alternatives](https://gitsync.md/compare/obsidian-sync-alternatives): iCloud, Git, Syncthing, Self-hosted LiveSync, Remotely Save and Obsidian Sync compared by device, cost model, history, conflicts and iPhone caveats.
 - [iCloud vs Git for Obsidian](https://gitsync.md/compare/icloud-vs-git-obsidian): Device compatibility, folder locations, history, privacy, and switching methods.
 - [Obsidian Sync vs Git](https://gitsync.md/compare/obsidian-sync-vs-git): Integrated sync compared with explicit Git commits.

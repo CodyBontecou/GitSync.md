@@ -1,5 +1,4 @@
 import SwiftUI
-import Notelet
 
 extension UUID: @retroactive Identifiable {
     public var id: UUID { self }
@@ -222,6 +221,7 @@ struct RepoListView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(String(localized: "App Settings"))
+                            .accessibilityIdentifier("home.appSettings")
                         }
                         .foregroundStyle(Tide.ink)
                     }
@@ -243,14 +243,7 @@ struct RepoListView: View {
             .animation(.easeInOut(duration: 0.16), value: showSignOutConfirm)
             .animation(.easeInOut(duration: 0.16), value: showGhostRemovalConfirm)
 
-            .noteletSheet(
-                notes: AppReleaseNotes.all,
-                version: AppReleaseNotes.presentedVersionForHomePage(
-                    hasExistingAppData: hasExistingAppDataForReleaseNotes
-                ),
-                onDismiss: AppReleaseNotes.markCurrentVersionAsSeen,
-                configuration: AppReleaseNotes.configuration
-            )
+            .whatsNewOnLaunch(hasExistingAppData: hasExistingAppDataForReleaseNotes)
             .task(id: state.lastStatusCheckDate) {
                 await state.refreshAllVaultMeta()
             }

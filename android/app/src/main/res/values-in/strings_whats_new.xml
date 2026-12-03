@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s diperbarui"</string>
+    <string name="whats_new_changelog" formatted="false">"Log perubahan"</string>
+    <string name="whats_new_media" formatted="false">"Media"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Log perubahan lengkap"</string>
+    <string name="whats_new_version">"Versi %1$s"</string>
+    <string name="whats_new_version_date">"Versi %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Diperluas"</string>
+    <string name="whats_new_collapsed" formatted="false">"Diciutkan"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Ciutkan versi ini"</string>
+    <string name="whats_new_expand_version" formatted="false">"Perluas versi ini"</string>
+    <string name="whats_new_show_video" formatted="false">"Tampilkan video"</string>
+    <string name="whats_new_show_video_duration">"Tampilkan video · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Sembunyikan video"</string>
+    <string name="whats_new_show_gif" formatted="false">"Tampilkan GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Sembunyikan GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Tampilkan gambar"</string>
+    <string name="whats_new_hide_image" formatted="false">"Sembunyikan gambar"</string>
+    <string name="whats_new_play_video">"Putar video: %1$s"</string>
+    <string name="whats_new_play">"Putar: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Ditambahkan"</string>
+    <string name="whats_new_section_changed" formatted="false">"Diubah"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Diperbaiki"</string>
+    <string name="whats_new_section_removed" formatted="false">"Dihapus"</string>
+    <string name="whats_new_section_security" formatted="false">"Keamanan"</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$sがアップデートされました"</string>
+    <string name="whats_new_changelog" formatted="false">"変更履歴"</string>
+    <string name="whats_new_media" formatted="false">"メディア"</string>
+    <string name="whats_new_full_changelog" formatted="false">"すべての変更履歴"</string>
+    <string name="whats_new_version">"バージョン %1$s"</string>
+    <string name="whats_new_version_date">"バージョン %1$s、%2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"展開"</string>
+    <string name="whats_new_collapsed" formatted="false">"折りたたみ"</string>
+    <string name="whats_new_collapse_version" formatted="false">"このバージョンを折りたたむ"</string>
+    <string name="whats_new_expand_version" formatted="false">"このバージョンを展開"</string>
+    <string name="whats_new_show_video" formatted="false">"ビデオを表示"</string>
+    <string name="whats_new_show_video_duration">"ビデオを表示 · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"ビデオを隠す"</string>
+    <string name="whats_new_show_gif" formatted="false">"GIFを表示"</string>
+    <string name="whats_new_hide_gif" formatted="false">"GIFを隠す"</string>
+    <string name="whats_new_show_image" formatted="false">"画像を表示"</string>
+    <string name="whats_new_hide_image" formatted="false">"画像を隠す"</string>
+    <string name="whats_new_play_video">"ビデオを再生: %1$s"</string>
+    <string name="whats_new_play">"再生: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"追加"</string>
+    <string name="whats_new_section_changed" formatted="false">"変更"</string>
+    <string name="whats_new_section_fixed" formatted="false">"修正"</string>
+    <string name="whats_new_section_removed" formatted="false">"削除"</string>
+    <string name="whats_new_section_security" formatted="false">"セキュリティ"</string>
+</resources>
