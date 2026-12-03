@@ -29,7 +29,6 @@ jobs:
     timeout-minutes: 30
     env:
       TEST_TARGET: SyncMDTests
-      DERIVED_DATA: ${{ github.workspace }}/../DerivedData
     steps:
       - uses: actions/checkout@v4
 
@@ -47,14 +46,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          XCODE_ID="$(xcode-select -p | shasum | cut -c1-8)"
-          echo "prefix=xcode-dd-debug-${ImageOS}-${ImageVersion}-${XCODE_ID}-" >> "$GITHUB_OUTPUT"
+          # Key on the Xcode build, not the runner image: hosted runners
+          # rotate between image versions that ship the same Xcode.
+          XCODE_BUILD="$(xcodebuild -version | awk '/Build version/ {print $3}')"
+          echo "prefix=xcode-dd-debug-${ImageOS}-${XCODE_BUILD}-" >> "$GITHUB_OUTPUT"
+          # actions/cache rejects paths containing '..', so use RUNNER_TEMP.
+          echo "DERIVED_DATA=$RUNNER_TEMP/DerivedData" >> "$GITHUB_ENV"
 
       - name: Restore DerivedData
         id: dd-cache
         uses: actions/cache/restore@v4
         with:
-          path: ${{ env.DERIVED_DATA }}
+          path: ${{ runner.temp }}/DerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
           restore-keys: ${{ steps.dd-key.outputs.prefix }}
 
@@ -117,7 +120,7 @@ jobs:
         if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: ${{ env.DERIVED_DATA }}
+          path: ${{ runner.temp }}/DerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
 
   release-audit:
@@ -126,8 +129,6 @@ jobs:
     # Runs beside the unit tests. arm64 only: the audit checks bundle
     # resources, which don't differ by architecture (x86_64 doubled the time).
     timeout-minutes: 30
-    env:
-      DERIVED_DATA: ${{ github.workspace }}/../ReleaseDerivedData
     steps:
       - uses: actions/checkout@v4
 
@@ -136,14 +137,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          XCODE_ID="$(xcode-select -p | shasum | cut -c1-8)"
-          echo "prefix=xcode-dd-release-${ImageOS}-${ImageVersion}-${XCODE_ID}-" >> "$GITHUB_OUTPUT"
+          # Key on the Xcode build, not the runner image: hosted runners
+          # rotate between image versions that ship the same Xcode.
+          XCODE_BUILD="$(xcodebuild -version | awk '/Build version/ {print $3}')"
+          echo "prefix=xcode-dd-release-${ImageOS}-${XCODE_BUILD}-" >> "$GITHUB_OUTPUT"
+          # actions/cache rejects paths containing '..', so use RUNNER_TEMP.
+          echo "DERIVED_DATA=$RUNNER_TEMP/ReleaseDerivedData" >> "$GITHUB_ENV"
 
       - name: Restore DerivedData
         id: dd-cache
         uses: actions/cache/restore@v4
         with:
-          path: ${{ env.DERIVED_DATA }}
+          path: ${{ runner.temp }}/ReleaseDerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
           restore-keys: ${{ steps.dd-key.outputs.prefix }}
 
@@ -188,5 +193,5 @@ jobs:
         if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          path: ${{ env.DERIVED_DATA }}
+          path: ${{ runner.temp }}/ReleaseDerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
