@@ -52,6 +52,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 
 ## Publish
 
+- [Publish a Hugo, Jekyll or Astro blog post from your iPhone](https://gitsync.md/blog/publish-hugo-jekyll-blog-iphone): One phone loop for Hugo, Jekyll, Astro and Eleventy sites, with a per-generator table for folders, file names, front matter and drafts, and how to confirm the host build passed.
 - [Publish Obsidian notes with Quartz from your iPhone](https://gitsync.md/blog/publish-obsidian-quartz-iphone): Quartz 5 and GitHub Pages set up once on a computer, then publish from a phone with a commit and push; what stays public and what stays private.
 
 ## Compare syncing methods
