@@ -16,15 +16,22 @@ jobs:
   unit-tests:
     name: SyncMDTests
     runs-on: macos-26
-    # The unit suite plus the Release resource audit already ran ~28 min;
-    # leave headroom for runner queue and catalog growth.
-    timeout-minutes: 45
+    # Debug build ~11 min + tests ~2 min. The Release audit runs as its own
+    # job in parallel, so the workflow's wall clock stays under 30 min.
+    timeout-minutes: 30
     env:
       XCODE_PROJECT: Sync.md.xcodeproj
       XCODE_SCHEME: Sync.md
       TEST_TARGET: SyncMDTests
     steps:
       - uses: actions/checkout@v4
+
+      - name: Cache Swift package checkouts
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/DerivedData/SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('Sync.md.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: spm-${{ runner.os }}-
 
       - name: Select iPhone simulator
         id: simulator
@@ -62,13 +69,26 @@ jobs:
           echo "udid=$SIMULATOR_UDID" >> "$GITHUB_OUTPUT"
           echo "Selected simulator: $SIMULATOR_UDID"
 
-      - name: Boot simulator
+      - name: Start simulator boot
         shell: bash
         run: |
           set -euo pipefail
           xcrun simctl shutdown all || true
-          xcrun simctl boot "${{ steps.simulator.outputs.udid }}" || true
-          xcrun simctl bootstatus "${{ steps.simulator.outputs.udid }}" -b
+          # Boot while the app compiles; "Run unit XCTest suite" waits for it.
+          nohup xcrun simctl boot "${{ steps.simulator.outputs.udid }}" \
+            > "$RUNNER_TEMP/simctl-boot.txt" 2>&1 &
+
+      - name: Build for testing
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild build-for-testing \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -destination "id=${{ steps.simulator.outputs.udid }}" \
+            -only-testing:"$TEST_TARGET" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            COMPILER_INDEX_STORE_ENABLE=NO
 
       - name: Run unit XCTest suite
         shell: bash
@@ -79,13 +99,35 @@ jobs:
           TEST_RUNNER_SKIP_STOREKIT_PURCHASE_TESTS: "1"
         run: |
           set -euo pipefail
-          xcodebuild test \
+          cat "$RUNNER_TEMP/simctl-boot.txt" || true
+          xcrun simctl boot "${{ steps.simulator.outputs.udid }}" 2>/dev/null || true
+          xcrun simctl bootstatus "${{ steps.simulator.outputs.udid }}" -b
+          xcodebuild test-without-building \
             -project "$XCODE_PROJECT" \
             -scheme "$XCODE_SCHEME" \
             -destination "id=${{ steps.simulator.outputs.udid }}" \
             -only-testing:"$TEST_TARGET" \
             -parallel-testing-enabled NO \
             -derivedDataPath "$RUNNER_TEMP/DerivedData"
+
+  release-audit:
+    name: Release resource audit
+    runs-on: macos-26
+    # Runs beside the unit tests. arm64 only: the audit checks bundle
+    # resources, which don't differ by architecture (x86_64 doubled the time).
+    timeout-minutes: 30
+    env:
+      XCODE_PROJECT: Sync.md.xcodeproj
+      XCODE_SCHEME: Sync.md
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Swift package checkouts
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ReleaseDerivedData/SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('Sync.md.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: spm-${{ runner.os }}-
 
       - name: Audit Release app resources
         shell: bash
@@ -97,7 +139,9 @@ jobs:
             -scheme "$XCODE_SCHEME" \
             -configuration Release \
             -destination "generic/platform=iOS Simulator" \
-            -derivedDataPath "$RELEASE_DERIVED_DATA"
+            -derivedDataPath "$RELEASE_DERIVED_DATA" \
+            ARCHS=arm64 \
+            COMPILER_INDEX_STORE_ENABLE=NO
 
           APP_PATH="$RELEASE_DERIVED_DATA/Build/Products/Release-iphonesimulator/Sync.md.app"
           test -d "$APP_PATH"
