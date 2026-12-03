@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"อัปเดต %1$s แล้ว"</string>
+    <string name="whats_new_changelog" formatted="false">"บันทึกการเปลี่ยนแปลง"</string>
+    <string name="whats_new_media" formatted="false">"สื่อ"</string>
+    <string name="whats_new_full_changelog" formatted="false">"บันทึกการเปลี่ยนแปลงทั้งหมด"</string>
+    <string name="whats_new_version">"เวอร์ชัน %1$s"</string>
+    <string name="whats_new_version_date">"เวอร์ชัน %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"ขยายแล้ว"</string>
+    <string name="whats_new_collapsed" formatted="false">"ยุบแล้ว"</string>
+    <string name="whats_new_collapse_version" formatted="false">"ยุบเวอร์ชันนี้"</string>
+    <string name="whats_new_expand_version" formatted="false">"ขยายเวอร์ชันนี้"</string>
+    <string name="whats_new_show_video" formatted="false">"แสดงวิดีโอ"</string>
+    <string name="whats_new_show_video_duration">"แสดงวิดีโอ · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"ซ่อนวิดีโอ"</string>
+    <string name="whats_new_show_gif" formatted="false">"แสดง GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"ซ่อน GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"แสดงรูปภาพ"</string>
+    <string name="whats_new_hide_image" formatted="false">"ซ่อนรูปภาพ"</string>
+    <string name="whats_new_play_video">"เล่นวิดีโอ: %1$s"</string>
+    <string name="whats_new_play">"เล่น: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"เพิ่มแล้ว"</string>
+    <string name="whats_new_section_changed" formatted="false">"เปลี่ยนแปลง"</string>
+    <string name="whats_new_section_fixed" formatted="false">"แก้ไขแล้ว"</string>
+    <string name="whats_new_section_removed" formatted="false">"ลบแล้ว"</string>
+    <string name="whats_new_section_security" formatted="false">"ความปลอดภัย"</string>
+</resources>

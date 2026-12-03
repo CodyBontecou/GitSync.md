@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Same copy as the iOS WhatsNewSheet, so
+     tools/localization/import_ios_catalog.py takes the translations from Sync.md/Localizable.xcstrings.
+     The changelog text itself comes from android/CHANGELOG.android.md and stays as written. -->
+<resources>
+    <string name="whats_new_app_updated">%1$s updated</string>
+    <string name="whats_new_changelog">Changelog</string>
+    <string name="whats_new_media">Media</string>
+    <string name="whats_new_full_changelog">Full changelog</string>
+    <string name="whats_new_version">Version %1$s</string>
+    <string name="whats_new_version_date">Version %1$s, %2$s</string>
+    <string name="whats_new_expanded">Expanded</string>
+    <string name="whats_new_collapsed">Collapsed</string>
+    <string name="whats_new_collapse_version">Collapse this version</string>
+    <string name="whats_new_expand_version">Expand this version</string>
+    <string name="whats_new_show_video">Show video</string>
+    <string name="whats_new_show_video_duration">Show video · %1$s</string>
+    <string name="whats_new_hide_video">Hide video</string>
+    <string name="whats_new_show_gif">Show GIF</string>
+    <string name="whats_new_hide_gif">Hide GIF</string>
+    <string name="whats_new_show_image">Show image</string>
+    <string name="whats_new_hide_image">Hide image</string>
+    <string name="whats_new_play_video">Play video: %1$s</string>
+    <string name="whats_new_play">Play: %1$s</string>
+    <string name="whats_new_section_added">Added</string>
+    <string name="whats_new_section_changed">Changed</string>
+    <string name="whats_new_section_fixed">Fixed</string>
+    <string name="whats_new_section_removed">Removed</string>
+    <string name="whats_new_section_security">Security</string>
+</resources>

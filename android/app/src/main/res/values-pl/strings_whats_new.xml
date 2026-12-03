@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"Zaktualizowano %1$s"</string>
+    <string name="whats_new_changelog" formatted="false">"Lista zmian"</string>
+    <string name="whats_new_media" formatted="false">"Multimedia"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Pełna lista zmian"</string>
+    <string name="whats_new_version">"Wersja %1$s"</string>
+    <string name="whats_new_version_date">"Wersja %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Rozwinięte"</string>
+    <string name="whats_new_collapsed" formatted="false">"Zwinięte"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Zwiń tę wersję"</string>
+    <string name="whats_new_expand_version" formatted="false">"Rozwiń tę wersję"</string>
+    <string name="whats_new_show_video" formatted="false">"Pokaż wideo"</string>
+    <string name="whats_new_show_video_duration">"Pokaż wideo · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Ukryj wideo"</string>
+    <string name="whats_new_show_gif" formatted="false">"Pokaż GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Ukryj GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Pokaż obraz"</string>
+    <string name="whats_new_hide_image" formatted="false">"Ukryj obraz"</string>
+    <string name="whats_new_play_video">"Odtwórz wideo: %1$s"</string>
+    <string name="whats_new_play">"Odtwórz: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Dodano"</string>
+    <string name="whats_new_section_changed" formatted="false">"Zmienione"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Naprawiono"</string>
+    <string name="whats_new_section_removed" formatted="false">"Usunięto"</string>
+    <string name="whats_new_section_security" formatted="false">"Bezpieczeństwo"</string>
+</resources>

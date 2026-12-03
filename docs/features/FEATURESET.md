@@ -132,7 +132,7 @@
 |---|---|---|---|
 | 9.1 | 3-slide onboarding tour (+ replayable "Show App Tour") | Core | `OnboardingView` |
 | 9.2 | Default save-location chooser step | Core | `SetupView` §3.4 |
-| 9.3 | Release notes sheet (Notelet, home + fresh install) | Core | `AppReleaseNotes` |
+| 9.3 | What's New changelog sheet (plain text from `Sync.md/CHANGELOG.md`; unseen versions on home after an update, full history from Settings, Media switch) | Core | `AppReleaseNotes`, `WhatsNewSheet`, `Changelog` |
 | 9.4 | Discord community banner + join link (dismissible) | Core | `DiscordPromoBanner` |
 | 9.5 | GitHub profile hydration (author name/email prefill) | Core | `hydrateGitHubProfileIfNeeded` |
 | 9.6 | Multi-account identity menu (avatar, name, @username, email) | Core | `RepoListView` §4.6 |

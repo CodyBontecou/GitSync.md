@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s a été mis à jour"</string>
+    <string name="whats_new_changelog" formatted="false">"Historique des versions"</string>
+    <string name="whats_new_media" formatted="false">"Médias"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Historique complet"</string>
+    <string name="whats_new_version">"Version %1$s"</string>
+    <string name="whats_new_version_date">"Version %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Développé"</string>
+    <string name="whats_new_collapsed" formatted="false">"Réduit"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Réduire cette version"</string>
+    <string name="whats_new_expand_version" formatted="false">"Développer cette version"</string>
+    <string name="whats_new_show_video" formatted="false">"Afficher la vidéo"</string>
+    <string name="whats_new_show_video_duration">"Afficher la vidéo · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Masquer la vidéo"</string>
+    <string name="whats_new_show_gif" formatted="false">"Afficher le GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Masquer le GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Afficher l’image"</string>
+    <string name="whats_new_hide_image" formatted="false">"Masquer l’image"</string>
+    <string name="whats_new_play_video">"Lire la vidéo : %1$s"</string>
+    <string name="whats_new_play">"Lire : %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Ajouté"</string>
+    <string name="whats_new_section_changed" formatted="false">"Modifiés"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Corrigé"</string>
+    <string name="whats_new_section_removed" formatted="false">"Supprimé"</string>
+    <string name="whats_new_section_security" formatted="false">"Sécurité"</string>
+</resources>

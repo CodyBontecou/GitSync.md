@@ -80,7 +80,7 @@ fun AboutHelpScreen(onBack: () -> Unit, starts: AboutHelpStarts = AboutHelpStart
     }
     BackHandler(view != AboutHelpView.HELP) { view = AboutHelpView.HELP }
     when (view) {
-        AboutHelpView.NOTES -> ReleaseNotesScreen(onBack = { view = AboutHelpView.HELP })
+        AboutHelpView.NOTES -> WhatsNewHistoryScreen(onBack = { view = AboutHelpView.HELP })
         AboutHelpView.TOUR -> HowItWorksPage(onDone = { view = AboutHelpView.HELP }, starts = starts)
         AboutHelpView.HELP -> AboutHelpContent(
             licensed = unlock?.paywallEnabled != true || unlocked,

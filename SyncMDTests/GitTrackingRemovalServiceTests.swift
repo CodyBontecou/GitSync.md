@@ -491,6 +491,7 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
         let root = fixture.appendingPathComponent("Obsidian")
         _ = try await prepareRepository(root)
         let local = GitTrackingRemovalService()
+        try await waitForMetadataToSettle(root)
         let plan = try await local.inspect(at: root)
 
         let result = try await local.removeTracking(plan, backupDirectory: fixture.appendingPathComponent("Backups"))
@@ -517,6 +518,7 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
         )
         try FileManager.default.createDirectory(at: downloads, withIntermediateDirectories: true)
         let local = GitTrackingRemovalService()
+        try await waitForMetadataToSettle(root)
         let plan = try await local.inspect(at: root)
 
         for preflight in [true, false] {
@@ -553,6 +555,7 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
         let reused = try await local.prepareAppBackupDirectory(in: fixture)
         XCTAssertEqual(reused, backups)
         XCTAssertEqual(try String(contentsOf: backups.appendingPathComponent("Existing Backup/README.txt"), encoding: .utf8), "previous backup contents\n")
+        try await waitForMetadataToSettle(root)
         let plan = try await local.inspect(at: root)
         let before = try FileManager.default.contentsOfDirectory(atPath: backups.path).sorted()
 
@@ -611,6 +614,7 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
         let original = try regularFiles(in: metadata)
         let local = GitTrackingRemovalService()
         let backups = try await local.prepareAppBackupDirectory(in: fixture)
+        try await waitForMetadataToSettle(root)
         let plan = try await local.inspect(at: root)
         try await local.validateBackupDirectory(backups, for: plan)
 
@@ -632,6 +636,7 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
         _ = try await prepareRepository(root)
         let local = GitTrackingRemovalService()
         let backups = try await local.prepareAppBackupDirectory(in: fixture)
+        try await waitForMetadataToSettle(root)
         let plan = try await local.inspect(at: root)
         let configuration = root.appendingPathComponent(".git/config")
         let configurationBytes = try Data(contentsOf: configuration)
@@ -672,6 +677,7 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
         }
         let local = GitTrackingRemovalService()
         let backups = try await local.prepareAppBackupDirectory(in: fixture)
+        try await waitForMetadataToSettle(root)
         let plan = try await local.inspect(at: root)
         let configurationBytes = try Data(contentsOf: configuration)
 
@@ -719,6 +725,7 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
             }
             let local = GitTrackingRemovalService()
             let backups = try await local.prepareAppBackupDirectory(in: fixture)
+            try await waitForMetadataToSettle(root)
             let plan = try await local.inspect(at: root)
             let originalMetadata = try regularFiles(in: root.appendingPathComponent(".git"))
             let reader = LocalGitService(localURL: root)
@@ -1197,6 +1204,43 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
         var result = stat()
         guard lstat(url.path, &result) == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
         return result
+    }
+
+    /// Fixtures in the app's Documents folder get their status change times
+    /// (ctime) touched by the system shortly after creation, without any
+    /// content or modification time change. The removal service correctly
+    /// treats that as a change after review, so wait until every metadata
+    /// entry has kept the same status for a quiet window before inspecting.
+    private func waitForMetadataToSettle(_ root: URL, quietWindow: TimeInterval = 0.3, timeout: TimeInterval = 5) async throws {
+        func statuses() throws -> [String: [Int]] {
+            var result: [String: [Int]] = [:]
+            let metadata = root.appendingPathComponent(".git", isDirectory: true)
+            var paths = [metadata]
+            if let enumerator = FileManager.default.enumerator(at: metadata, includingPropertiesForKeys: nil) {
+                for case let file as URL in enumerator { paths.append(file) }
+            }
+            for url in paths {
+                let status = try fileStatus(url)
+                result[url.path] = [Int(status.st_ino), Int(status.st_mode), Int(status.st_size),
+                                    status.st_mtimespec.tv_sec, status.st_mtimespec.tv_nsec,
+                                    status.st_ctimespec.tv_sec, status.st_ctimespec.tv_nsec]
+            }
+            return result
+        }
+        let deadline = Date().addingTimeInterval(timeout)
+        var previous = try statuses()
+        var stableSince = Date()
+        while Date() < deadline {
+            try await Task.sleep(nanoseconds: 50_000_000)
+            let current = try statuses()
+            if current != previous {
+                previous = current
+                stableSince = Date()
+            } else if Date().timeIntervalSince(stableSince) >= quietWindow {
+                return
+            }
+        }
+        XCTFail("Git metadata under \(root.lastPathComponent) kept changing for \(timeout) seconds")
     }
 
     private func changeOnlyStatusChangeTime(_ url: URL) throws {

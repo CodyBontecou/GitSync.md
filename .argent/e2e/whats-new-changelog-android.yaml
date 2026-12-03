@@ -1,0 +1,153 @@
+# What's New text changelog on Android (android/CHANGELOG.android.md -> ui/screens/WhatsNewSheet.kt).
+#
+# Prerequisites: the DEBUG build of GitSync.md for Android (com.bontecou.syncmd.debug) installed
+# on an Android device or emulator, English locale (recorded on a Pixel 7, Android 17).
+# The debug-only fixture link `syncmd://qa-fixture/whats-new?from=<versionName>&appearance=light|dark
+# [&changelog=ios]` (debug/QaFixtures.kt, debug manifest only) marks onboarding as finished and
+# sets the seen-notes keys (app_guide: notes_seen = versionCode - 1, notes_seen_version = <from>),
+# which is what a Play update looks like to the app, and forces the appearance for this process
+# without saving it. `changelog=ios` reads the iPhone app's Sync.md/CHANGELOG.md and its
+# release-note video, packaged only into debug assets, so the media paths can be exercised: the
+# Android changelog has no media yet. The open-url steps are this state setup, not navigation.
+#
+# Covers: the sheet shows after an update with only the unseen versions, version collapse and
+# expand, Full changelog, the per-item "Show video" toggle, the Media switch overriding it,
+# Continue, light and dark, and Settings > Help & about > What's new (full history). In full-history
+# mode the header reads "GitSync.md" / "Changelog" and the button Done (same id, whatsNew.continue).
+#
+# Side effects: rewrites the app_guide preferences (onboarding completed, seen-notes keys) and
+# resets whats_new/media_preference in the debug app. Repositories, accounts and the saved theme
+# are untouched; the appearance override ends when the process does.
+#
+# Coordinate exceptions: none. All taps use testTag ids (exposed as resource-ids) except the
+# home Settings button and Help row, which use their ids too (open-settings, settings-help).
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Restart the GitSync.md debug build
+  - launch: com.bontecou.syncmd.debug
+  - echo: "Debug fixture (state setup, not navigation): last seen 1.1.2, light
+      appearance. Expect the What's New sheet with 1.1.4 and 1.1.3 only"
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/whats-new?from=1.1.2&appearance=light
+  - await: { visible: { id: whatsNew.title }, timeout: 15000 }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.subtitle
+      expectedText: "GitSync.md updated"
+      textMatch: equals
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.title
+      expectedText: "new"
+      textMatch: contains
+  - await: { visible: { id: whatsNew.version.1.1.4 } }
+  - await: { visible: { id: whatsNew.version.1.1.3 } }
+  # Only unseen versions: 1.1.2 shows up after Full changelog below.
+  - await: { hidden: { id: whatsNew.version.1.1.2 } }
+
+  - echo: Collapse version 1.1.4 (its entries hide), then expand it again
+  - await: { visible: { text: Small fixes and improvements. } }
+  - tap: { id: whatsNew.version.1.1.4 }
+  - await: { hidden: { text: Small fixes and improvements. } }
+  - tap: { id: whatsNew.version.1.1.4 }
+  - await: { visible: { text: Small fixes and improvements. } }
+
+  - echo: "Full changelog: the sheet lists every version (1.1.2 appears), the
+      link goes away and the header becomes GitSync.md / Changelog"
+  - await: { visible: { id: whatsNew.fullChangelog } }
+  - tap: { id: whatsNew.fullChangelog }
+  - await: { exists: { id: whatsNew.version.1.1.2 } }
+  - await: { hidden: { id: whatsNew.fullChangelog } }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.title
+      expectedText: "Changelog"
+      textMatch: equals
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.subtitle
+      expectedText: "GitSync.md"
+      textMatch: equals
+
+  - echo: Done (the Continue button in full-history mode) closes the sheet
+  - tap: { id: whatsNew.continue }
+  - await: { hidden: { id: whatsNew.title } }
+
+  - echo: "Debug fixture: the iPhone app's CHANGELOG.md (has a video entry in
+      2.4.1), last seen 3.0.3. Expect only 3.0.4 and no Media switch, then Full
+      changelog to reach the video"
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/whats-new?from=3.0.3&changelog=ios&appearance=light
+  - await: { visible: { id: whatsNew.version.3.0.4 }, timeout: 15000 }
+  - await: { idle: true }
+  - await: { hidden: { id: whatsNew.mediaSwitch } }
+  - tap: { id: whatsNew.fullChangelog }
+  - await: { visible: { id: whatsNew.mediaSwitch } }
+
+  - echo: Scroll to the 2.4.1 video entry. Its toggle starts collapsed (author flag)
+  - scroll-to: { target: { id: whatsNew.mediaToggle.2.4.1.0.0 } }
+  - await: { visible: { id: whatsNew.mediaToggle.2.4.1.0.0 } }
+  - await: { hidden: { id: whatsNew.media.2.4.1.0.0 } }
+  - echo: "Show video: the media box with its play control appears"
+  - tap: { id: whatsNew.mediaToggle.2.4.1.0.0 }
+  - await: { visible: { id: whatsNew.media.2.4.1.0.0 } }
+
+  - echo: "Media switch on (shows every item), then off: it overrides the per-item
+      toggle and hides the video"
+  - tap: { id: whatsNew.mediaSwitch }
+  - await: { visible: { id: whatsNew.media.2.4.1.0.0 } }
+  - tap: { id: whatsNew.mediaSwitch }
+  - await: { hidden: { id: whatsNew.media.2.4.1.0.0 } }
+  - tap: { id: whatsNew.continue }
+  - await: { hidden: { id: whatsNew.title } }
+
+  - echo: "Debug fixture: Android changelog again, last seen 1.1.2, dark
+      appearance. Expect the dark sheet with 1.1.4"
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark
+  - await: { visible: { id: whatsNew.version.1.1.4 }, timeout: 15000 }
+  - await: { idle: true }
+  - tap: { id: whatsNew.continue }
+  - await: { hidden: { id: whatsNew.title } }
+
+  - echo: "Home: open Settings, then Help & about"
+  - tap: { id: open-settings }
+  - await: { visible: { id: settings-screen }, timeout: 10000 }
+  - await: { idle: true }
+  - scroll-to: { target: { id: settings-help } }
+  - tap: { id: settings-help }
+  - await: { visible: { id: about-help-screen }, timeout: 10000 }
+  - await: { idle: true }
+
+  - echo: "Help & about > What's new: the full history (every version, no Full
+      changelog link)"
+  - tap: { id: open-release-notes }
+  - await: { visible: { id: whatsNew.sheet }, timeout: 10000 }
+  - await: { idle: true }
+  - await: { exists: { id: whatsNew.version.1.1.2 } }
+  - await: { hidden: { id: whatsNew.fullChangelog } }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.title
+      expectedText: "Changelog"
+      textMatch: equals
+  - echo: Done returns to Help & about
+  - tap: { id: whatsNew.continue }
+  - await: { visible: { id: about-help-screen }, timeout: 10000 }
+  - await: { hidden: { id: whatsNew.sheet } }
