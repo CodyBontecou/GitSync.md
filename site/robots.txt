@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# App Store campaign links: tracking redirects, not pages.
+Disallow: /v/
 
 Sitemap: https://gitsync.md/sitemap.xml
