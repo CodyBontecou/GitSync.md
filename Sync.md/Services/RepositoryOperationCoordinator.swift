@@ -153,6 +153,11 @@ actor RepositoryOperationCoordinator {
         try await acquire(key)
         do {
             try Task.checkCancellation()
+            // Every leased operation starts without the lock files a crashed
+            // run of this app left behind (issue #180). The Git tab hides
+            // those locks on the strength of this, so it must cover branch
+            // switches, merges, stashes and the rest, not only pulls.
+            await Task.detached { LocalGitService.recoverOwnStaleLocks(localURL: url) }.value
             let result = try await operation()
             release(key)
             return result
@@ -160,6 +165,21 @@ actor RepositoryOperationCoordinator {
             release(key)
             throw error
         }
+    }
+
+    /// Clears this app's own stale lock files (issue #180) when no operation
+    /// holds or waits for the repository, without queuing behind one.
+    /// Returns false when the repository was busy: that operation's lease
+    /// grant already ran the same recovery. The Git tab calls this before it
+    /// hides those locks, so they don't keep blocking another Git app on the
+    /// vault until GitSync.md happens to run an operation there.
+    @discardableResult
+    func recoverOwnStaleLocksIfIdle(at url: URL) async -> Bool {
+        let key = Self.canonicalKey(for: url)
+        guard activeKeys.insert(key).inserted else { return false }
+        await Task.detached { LocalGitService.recoverOwnStaleLocks(localURL: url) }.value
+        release(key)
+        return true
     }
 
     nonisolated static func canonicalKey(for url: URL) -> String {
@@ -227,6 +247,12 @@ final class SerializedGitRepository: GitRepositoryProtocol, @unchecked Sendable 
     }
 
     var hasGitDirectory: Bool { base.hasGitDirectory }
+
+    /// `RepositoryOperationCoordinator.recoverOwnStaleLocksIfIdle`.
+    @discardableResult
+    func recoverOwnStaleLocksIfIdle() async -> Bool {
+        await coordinator.recoverOwnStaleLocksIfIdle(at: localURL)
+    }
 
     func withLease<T: Sendable>(
         _ operation: @escaping @Sendable (any GitRepositoryProtocol) async throws -> T

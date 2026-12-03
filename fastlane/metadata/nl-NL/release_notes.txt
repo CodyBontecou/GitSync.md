@@ -1,2 +1,5 @@
-• Lost een crash op bij het pullen van een kluis die niet op een branch staat (detached HEAD). Pull legt nu uit hoe je dit oplost.
-• Als GitSync.md sluit tijdens automatische synchronisatie, pauzeert de volgende start de automatische synchronisatie en vraagt wat je wilt doen, zodat de app niet bij elke start crasht.
+• Verhelpt dat Pull en synchronisatie mislukken met "Lock HEAD for fast-forward: failed to lock file". GitSync.md ruimt nu lock-bestanden op die het zelf heeft achtergelaten, en als het lock-bestand van een andere app in de weg zit, noemt de foutmelding het.
+• Verhelpt een pull die oude versies van je notities achterliet als het bijwerken van de bestanden werd onderbroken. GitSync.md maakt hem nu af.
+• Stop met het volgen van één bestand, een map of de werkruimtebestanden van Obsidian, zodat apparaatspecifieke bestanden geen conflicten tussen apparaten meer geven.
+• Als een ander apparaat stopt met het volgen van een bestand dat jij hebt bewerkt, houdt Pull je lokale kopie in plaats van vast te lopen.
+• Verbeterde Duitse vertaling en duidelijkere teksten bij publiceren.

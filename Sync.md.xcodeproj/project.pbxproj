@@ -21,7 +21,6 @@
 		7A1C53CFCAF12009E81A0EE4 /* SyncMDUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14BC444D5A4EC7FC963A5422 /* SyncMDUITests.swift */; };
 		9B1CC33021E2FBF384971478 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4CB8CE527D5D632A5D9E9D3D /* Foundation.framework */; };
 		AA2001002FAA000100AA0001 /* Citadel in Frameworks */ = {isa = PBXBuildFile; productRef = AA2001002FAA000100AA0002 /* Citadel */; };
-		AA3001002FAA000100AA0001 /* Notelet in Frameworks */ = {isa = PBXBuildFile; productRef = AA3001002FAA000100AA0002 /* Notelet */; };
 		F01D00000000000000000001 /* FolderGitServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01D00000000000000000004 /* FolderGitServiceTests.swift */; };
 		E5050000000000000000A001 /* Issue50WorkingCopyRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5050000000000000000A002 /* Issue50WorkingCopyRecoveryTests.swift */; };
 		E5137000000000000000A001 /* IncomingUntrackPullTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5137000000000000000A002 /* IncomingUntrackPullTests.swift */; };
@@ -29,6 +28,8 @@
 		F01D00000000000000000002 /* GitHubRepositoryPublisherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01D00000000000000000005 /* GitHubRepositoryPublisherTests.swift */; };
 		A9B1C0DE0000000000000001 /* AppUnlockStoreKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B1C0DE0000000000000002 /* AppUnlockStoreKitTests.swift */; };
 		B1E7A0C00000000000000001 /* ReviewPromptPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E7A0C00000000000000002 /* ReviewPromptPolicyTests.swift */; };
+		C4A1C4A10000000000000001 /* ChangelogParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A1C4A10000000000000002 /* ChangelogParserTests.swift */; };
+		B1E7A1980000000000000001 /* SyncLiveActivityControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E7A1980000000000000002 /* SyncLiveActivityControllerTests.swift */; };
 		F01D00000000000000000003 /* FolderPublicationCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01D00000000000000000006 /* FolderPublicationCoordinatorTests.swift */; };
 		D37A00000000000000000001 /* GitTrackingRemovalServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */; };
 		9CD1AECAC93040D2B54FBBA0 /* ScrawlKit in Frameworks */ = {isa = PBXBuildFile; productRef = 46264ADB53B34F9387065A9C /* ScrawlKit */; };
@@ -91,6 +92,8 @@
 		F01D00000000000000000005 /* GitHubRepositoryPublisherTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitHubRepositoryPublisherTests.swift; sourceTree = "<group>"; };
 		A9B1C0DE0000000000000002 /* AppUnlockStoreKitTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppUnlockStoreKitTests.swift; sourceTree = "<group>"; };
 		B1E7A0C00000000000000002 /* ReviewPromptPolicyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReviewPromptPolicyTests.swift; sourceTree = "<group>"; };
+		C4A1C4A10000000000000002 /* ChangelogParserTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChangelogParserTests.swift; sourceTree = "<group>"; };
+		B1E7A1980000000000000002 /* SyncLiveActivityControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncLiveActivityControllerTests.swift; sourceTree = "<group>"; };
 		F01D00000000000000000006 /* FolderPublicationCoordinatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FolderPublicationCoordinatorTests.swift; sourceTree = "<group>"; };
 		D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitTrackingRemovalServiceTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -155,7 +158,6 @@
 			files = (
 				9CD1AECAC93040D2B54FBBA0 /* ScrawlKit in Frameworks */,
 				AA2001002FAA000100AA0001 /* Citadel in Frameworks */,
-				AA3001002FAA000100AA0001 /* Notelet in Frameworks */,
 				62C953FE2F397E44001F79DF /* Clibgit2 in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -180,6 +182,8 @@
 				F01D00000000000000000005 /* GitHubRepositoryPublisherTests.swift */,
 				A9B1C0DE0000000000000002 /* AppUnlockStoreKitTests.swift */,
 				B1E7A0C00000000000000002 /* ReviewPromptPolicyTests.swift */,
+				C4A1C4A10000000000000002 /* ChangelogParserTests.swift */,
+				B1E7A1980000000000000002 /* SyncLiveActivityControllerTests.swift */,
 				F01D00000000000000000004 /* FolderGitServiceTests.swift */,
 				D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */,
 				E5050000000000000000A002 /* Issue50WorkingCopyRecoveryTests.swift */,
@@ -310,7 +314,6 @@
 				46264ADB53B34F9387065A9C /* ScrawlKit */,
 				62C951C12F3A0001001F79DF /* Clibgit2 */,
 				AA2001002FAA000100AA0002 /* Citadel */,
-				AA3001002FAA000100AA0002 /* Notelet */,
 			);
 			productName = Sync.md;
 			productReference = 62C951962F393029001F79DF /* Sync.md.app */;
@@ -400,7 +403,6 @@
 				6C8CB2E47A7145E1A993E5B7 /* XCRemoteSwiftPackageReference "scrawl" */,
 				62C951C02F3A0001001F79DF /* XCLocalSwiftPackageReference "Clibgit2" */,
 				AA2001002FAA000100AA0003 /* XCRemoteSwiftPackageReference "Citadel" */,
-				AA3001002FAA000100AA0003 /* XCRemoteSwiftPackageReference "Notelet" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 62C951972F393029001F79DF /* Products */;
@@ -468,6 +470,8 @@
 				F01D00000000000000000002 /* GitHubRepositoryPublisherTests.swift in Sources */,
 				A9B1C0DE0000000000000001 /* AppUnlockStoreKitTests.swift in Sources */,
 				B1E7A0C00000000000000001 /* ReviewPromptPolicyTests.swift in Sources */,
+				C4A1C4A10000000000000001 /* ChangelogParserTests.swift in Sources */,
+				B1E7A1980000000000000001 /* SyncLiveActivityControllerTests.swift in Sources */,
 				F01D00000000000000000001 /* FolderGitServiceTests.swift in Sources */,
 				D37A00000000000000000001 /* GitTrackingRemovalServiceTests.swift in Sources */,
 			);
@@ -523,7 +527,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = SyncWidget/SyncWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 202611220658;
+				CURRENT_PROJECT_VERSION = 202612011629;
 				DEVELOPMENT_TEAM = 67KC823C9A;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SyncWidget/Info.plist;
@@ -533,7 +537,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 3.0.3;
+				MARKETING_VERSION = 3.0.5;
 				PRODUCT_BUNDLE_IDENTIFIER = bontecou.Sync-md.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -552,7 +556,7 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_ENTITLEMENTS = SyncWidget/SyncWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 202611220658;
+				CURRENT_PROJECT_VERSION = 202612011629;
 					DEVELOPMENT_TEAM = 67KC823C9A;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = SyncWidget/Info.plist;
@@ -562,7 +566,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 3.0.3;
+				MARKETING_VERSION = 3.0.5;
 				PRODUCT_BUNDLE_IDENTIFIER = bontecou.Sync-md.widget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -741,7 +745,7 @@
 		"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = AccentColor;
 		"CODE_SIGN_ENTITLEMENTS" = "Sync.md/Sync_md.entitlements";
 		"CODE_SIGN_STYLE" = Automatic;
-		"CURRENT_PROJECT_VERSION" = 202611220658;
+		"CURRENT_PROJECT_VERSION" = 202612011629;
 		"DEVELOPMENT_TEAM" = 67KC823C9A;
 		"ENABLE_PREVIEWS" = YES;
 		"GENERATE_INFOPLIST_FILE" = YES;
@@ -755,7 +759,7 @@
 			"$(inherited)",
 			"@executable_path/Frameworks",
 		);
-		"MARKETING_VERSION" = 3.0.3;
+		"MARKETING_VERSION" = 3.0.5;
 		"PRODUCT_BUNDLE_IDENTIFIER" = "bontecou.Sync-md";
 		"PRODUCT_NAME" = "$(TARGET_NAME)";
 		"STRING_CATALOG_GENERATE_SYMBOLS" = YES;
@@ -775,7 +779,7 @@
 		"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME" = AccentColor;
 		"CODE_SIGN_ENTITLEMENTS" = "Sync.md/Sync_md.entitlements";
 		"CODE_SIGN_STYLE" = Automatic;
-		"CURRENT_PROJECT_VERSION" = 202611220658;
+		"CURRENT_PROJECT_VERSION" = 202612011629;
 		"DEVELOPMENT_TEAM" = 67KC823C9A;
 		"ENABLE_PREVIEWS" = YES;
 		"GENERATE_INFOPLIST_FILE" = YES;
@@ -789,7 +793,7 @@
 			"$(inherited)",
 			"@executable_path/Frameworks",
 		);
-		"MARKETING_VERSION" = 3.0.3;
+		"MARKETING_VERSION" = 3.0.5;
 		"PRODUCT_BUNDLE_IDENTIFIER" = "bontecou.Sync-md";
 		"PRODUCT_NAME" = "$(TARGET_NAME)";
 		"STRING_CATALOG_GENERATE_SYMBOLS" = YES;
@@ -903,14 +907,6 @@
 				minimumVersion = 0.12.1;
 			};
 		};
-		AA3001002FAA000100AA0003 /* XCRemoteSwiftPackageReference "Notelet" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/mykolaharmash/notelet.git";
-			requirement = {
-				branch = main;
-				kind = branch;
-			};
-		};
 		6C8CB2E47A7145E1A993E5B7 /* XCRemoteSwiftPackageReference "scrawl" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/kitlangton/scrawl";
@@ -930,11 +926,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AA2001002FAA000100AA0003 /* XCRemoteSwiftPackageReference "Citadel" */;
 			productName = Citadel;
-		};
-		AA3001002FAA000100AA0002 /* Notelet */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = AA3001002FAA000100AA0003 /* XCRemoteSwiftPackageReference "Notelet" */;
-			productName = Notelet;
 		};
 		46264ADB53B34F9387065A9C /* ScrawlKit */ = {
 			isa = XCSwiftPackageProductDependency;

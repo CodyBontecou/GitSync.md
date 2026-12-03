@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s er opdateret"</string>
+    <string name="whats_new_changelog" formatted="false">"Ændringslog"</string>
+    <string name="whats_new_media" formatted="false">"Medier"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Fuld ændringslog"</string>
+    <string name="whats_new_version">"Version %1$s"</string>
+    <string name="whats_new_version_date">"Version %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Udvidet"</string>
+    <string name="whats_new_collapsed" formatted="false">"Skjult"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Skjul denne version"</string>
+    <string name="whats_new_expand_version" formatted="false">"Udvid denne version"</string>
+    <string name="whats_new_show_video" formatted="false">"Vis video"</string>
+    <string name="whats_new_show_video_duration">"Vis video · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Skjul video"</string>
+    <string name="whats_new_show_gif" formatted="false">"Vis GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Skjul GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Vis billede"</string>
+    <string name="whats_new_hide_image" formatted="false">"Skjul billede"</string>
+    <string name="whats_new_play_video">"Afspil video: %1$s"</string>
+    <string name="whats_new_play">"Afspil: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Tilføjet"</string>
+    <string name="whats_new_section_changed" formatted="false">"Ændret"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Rettet"</string>
+    <string name="whats_new_section_removed" formatted="false">"Fjernet"</string>
+    <string name="whats_new_section_security" formatted="false">"Sikkerhed"</string>
+</resources>

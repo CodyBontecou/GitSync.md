@@ -1,5 +1,32 @@
 # GitSync.md Android — Release Notes
 
+## Releasing from CI (Google Play internal track)
+
+`.github/workflows/android-play-release.yml` ("Android Play release") builds, signs and uploads the phone
+app to the Play **internal** track. isobot dispatches it on `main` with `version_code`, `version_name`,
+optional `release_notes` (en-US, up to 500 characters) and `isobot_id`; it can also be run by hand from the
+Actions tab. The version comes from the inputs (`-Psyncmd.versionCode` / `-Psyncmd.versionName`), so no
+version-bump commit is needed; local builds keep the values in `app/build.gradle.kts`.
+
+Order: validate inputs → `:core:test :app:testReleaseUnitTest :app:lintRelease` and the changelog check →
+signed `:app:bundleRelease` → Play upload (edits.insert → bundles.upload → tracks.update internal
+`completed` → edits.commit, `scripts/play_release.py`) → `play-release` artifact → annotated tag
+`android/v<version_name>`. Promotion to production is done separately (isobot, Play API).
+
+Setup, in the protected `android-release` environment (Settings → Environments):
+
+| Kind | Name | Value |
+|---|---|---|
+| secret | `ANDROID_RELEASE_KEYSTORE_BASE64` | `base64 -i upload.jks \| tr -d '\n'` of the upload keystore |
+| secret | `RELEASE_STORE_PASSWORD` | keystore password |
+| secret | `RELEASE_KEY_ALIAS` | upload key alias |
+| secret | `RELEASE_KEY_PASSWORD` | upload key password |
+| variable | `GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER` | `projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>` |
+| variable | `GOOGLE_PLAY_SERVICE_ACCOUNT` | service account email with release rights on `com.bontecou.syncmd` |
+
+The signing names match `keystore.properties` and the Gradle signing config, which reads the environment
+first; local builds keep using `keystore.properties` (git-ignored).
+
 ## Version 1.1.0 (free download, one-time unlock)
 
 ### Back to the free listing `com.bontecou.syncmd`

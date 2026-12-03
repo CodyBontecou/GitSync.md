@@ -1,0 +1,272 @@
+# PHONE-SAFE COPY of whats-new-changelog.yaml for the owner's physical iPhone (real GitSync.md
+# install, signed in with real repositories). The simulator test has no destructive steps, but
+# its taps are frame centres recorded on a signed-out iPhone 18 Pro; on a signed-in install a
+# missed tap on the home screen could land on a repository row or a sync control. So this copy
+# targets every tap and scroll by id: on a physical iPhone the runner tree is the accessibility
+# (describe) tree, so the SwiftUI ids are reachable. No coordinate steps; the 16 + 3 overshoot
+# swipes became scroll-to steps on the target ids. Launch args are unchanged.
+# Prerequisites: Debug build of this branch (MARKETING_VERSION 3.0.5) installed over GitSync.md
+# on the owner's iPhone, phone unlocked, English UI.
+# Side effects: -UITestWhatsNewFrom (DEBUG) writes hasSeenOnboarding/hasCompletedOnboarding=true
+# (already true on an onboarded install), the seen-version key (ends as 3.0.5, the installed
+# version, exactly as after a real update) and clears whatsNew.mediaPreference (ends off). No
+# network, repos or credentials are touched; -app.appearance.v1 is an argument-domain default.
+# Content pin: the first launch upgrades from the version before the app's MARKETING_VERSION
+# (3.0.4 -> 3.0.5) and checks a bullet of the 3.0.5 entry by text. When MARKETING_VERSION moves
+# on, its CHANGELOG.md entry exists already (CI requires it), so shift the versions and that
+# text here to the new one. There is no `## [Unreleased]` section to rename.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch as an upgrade from 3.0.4 in light mode. Expect the What's New sheet with only 3.0.5
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestWhatsNewFrom
+          - 3.0.4
+          - -app.appearance.v1
+          - light
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.title
+      timeoutMs: 15000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.subtitle
+      expectedText: "GitSync.md updated"
+      textMatch: equals
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.title
+      expectedText: "What's new"
+      textMatch: equals
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.version.3.0.5
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Live Activities no longer pile up
+  # Only unseen versions: 3.0.4 appears later, after Full changelog.
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.version.3.0.4
+  - echo: Collapse version 3.0.5, expect its entries hidden, then expand it again
+  - tap: { id: whatsNew.version.3.0.5 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Live Activities no longer pile up
+  - tap: { id: whatsNew.version.3.0.5 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Live Activities no longer pile up
+  - echo: Open Full changelog. Expect older versions (3.0.4), the Media switch, no Full changelog link and the GitSync.md / Changelog header
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.fullChangelog
+  - tap: { id: whatsNew.fullChangelog }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.version.3.0.4
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.mediaSwitch
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.fullChangelog
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.title
+      expectedText: "Changelog"
+      textMatch: equals
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.subtitle
+      expectedText: "GitSync.md"
+      textMatch: equals
+  - echo: Scroll to the end of the list, the 2.4.1 entry, whose video is collapsed by default
+  - scroll-to: { target: { id: whatsNew.mediaToggle.2.4.1.0.0 } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.mediaToggle.2.4.1.0.0
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - await: { idle: true }
+  - echo: Tap Show video. Expect the inline video box
+  - tap: { id: whatsNew.mediaToggle.2.4.1.0.0 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - echo: Hide the video with its toggle. Expect the media box gone
+  - tap: { id: whatsNew.mediaToggle.2.4.1.0.0 }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - echo: Flip the Media switch on. Expect the media box open, overriding the collapsed default
+  - tap: { id: whatsNew.mediaSwitch }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - tool: screenshot
+    args:
+      scale: 0.5
+  - echo: Flip the Media switch off. Expect the media box hidden
+  - tap: { id: whatsNew.mediaSwitch }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.media.2.4.1.0.0
+  - echo: Tap Done (whatsNew.continue in full-history mode). Expect the sheet closed on the home screen
+  - tap: { id: whatsNew.continue }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.appSettings
+      timeoutMs: 8000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.title
+  - echo: Open App Settings, then What's new. Expect the full history without a Full changelog link
+  - tap: { id: home.appSettings }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.appearance
+      timeoutMs: 8000
+  - await: { idle: true }
+  - scroll-to: { target: { id: appSettings.whatsNew } }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.whatsNew
+  - tap: { id: appSettings.whatsNew }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.title
+      timeoutMs: 8000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.version.3.0.4
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.fullChangelog
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: whatsNew.title
+      expectedText: "Changelog"
+      textMatch: equals
+  - tap: { id: whatsNew.continue }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.title
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.whatsNew
+  - echo: Relaunch as an upgrade from 2.4.0 in dark mode. Expect every version with the Media switch, then dismiss
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestWhatsNewFrom
+          - 2.4.0
+          - -app.appearance.v1
+          - dark
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.title
+      timeoutMs: 15000
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: whatsNew.mediaSwitch
+  # The launch list is already the full history, so no Full changelog link.
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.fullChangelog
+  - tool: screenshot
+    args:
+      scale: 0.5
+  - tap: { id: whatsNew.continue }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.appSettings
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: whatsNew.title

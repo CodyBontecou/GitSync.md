@@ -1410,7 +1410,16 @@ final class AppState {
             indexLockByRepo[repoID] = nil
             return
         }
-        let status = await LocalGitService(localURL: url).indexLockStatus()
+        let service = LocalGitService(localURL: url)
+        // The status hides this app's own stale locks (issue #180). Clear
+        // them now rather than at the next sync, so another Git app on the
+        // vault isn't blocked by a lock the Git tab doesn't show. Skipped
+        // while an operation holds the repository: its lease already did it.
+        if await service.hasOwnStaleLocks(),
+           let serialized = try? serializedRepository(repoID: repoID) {
+            await serialized.recoverOwnStaleLocksIfIdle()
+        }
+        let status = await service.indexLockStatus()
         guard vaultURL(for: repoID) == url else { return }
         indexLockByRepo[repoID] = status
     }

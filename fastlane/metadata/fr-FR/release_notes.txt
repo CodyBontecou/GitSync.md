@@ -1,2 +1,5 @@
-• Corrige un plantage lors du pull d'un coffre qui n'est sur aucune branche (HEAD détachée). Le pull explique désormais comment corriger la situation.
-• Si GitSync.md se ferme pendant la synchronisation automatique, le lancement suivant met la synchronisation automatique en pause et vous demande quoi faire, pour éviter un plantage à chaque lancement.
+• Corrige l'échec de Pull et de la synchronisation avec "Lock HEAD for fast-forward: failed to lock file". GitSync.md nettoie désormais les fichiers de verrou qu'il a laissés, et si le verrou d'une autre app bloque, l'erreur indique lequel.
+• Corrige un pull qui laissait d'anciennes versions de vos notes lorsque la mise à jour des fichiers était interrompue. GitSync.md le termine désormais.
+• Arrêtez le suivi d'un fichier, d'un dossier ou des fichiers d'espace de travail d'Obsidian, pour que les fichiers propres à un appareil ne créent plus de conflits entre appareils.
+• Quand un autre appareil arrête le suivi d'un fichier que vous avez modifié, Pull conserve votre copie locale au lieu de se bloquer.
+• Traduction allemande améliorée et textes plus clairs lors de la publication.

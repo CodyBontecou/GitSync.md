@@ -11,6 +11,7 @@ struct AppSettingsView: View {
     @State private var showClearConfirm = false
     @State private var showMailCompose = false
     @State private var showOnboarding = false
+    @State private var showWhatsNew = false
     @State private var showPremiumSettings = false
     @State private var showRemoveGitTracking = false
     @State private var showSignOutConfirm = false
@@ -195,6 +196,18 @@ struct AppSettingsView: View {
 
                             AppSettingsSeparator()
 
+                            Button { showWhatsNew = true } label: {
+                                AppSettingsRow(
+                                    title: String(localized: "What's new"),
+                                    value: appVersion,
+                                    accessory: .chevron
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("appSettings.whatsNew")
+
+                            AppSettingsSeparator()
+
                             Button { showOnboarding = true } label: {
                                 AppSettingsRow(
                                     title: String(localized: "Show app tour"),
@@ -241,6 +254,11 @@ struct AppSettingsView: View {
             .sheet(isPresented: $showPremiumSettings) { PremiumSettingsView() }
             .sheet(isPresented: $showRemoveGitTracking) { RemoveGitTrackingView() }
             .fullScreenCover(isPresented: $showOnboarding) { OnboardingView(isReplay: true) }
+            .sheet(isPresented: $showWhatsNew) {
+                WhatsNewSheet(versions: AppReleaseNotes.allVersions, isFullHistory: true) {
+                    showWhatsNew = false
+                }
+            }
             .fileImporter(
                 isPresented: $showFolderPicker,
                 allowedContentTypes: [.folder],

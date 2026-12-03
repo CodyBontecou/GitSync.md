@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Publish a Hugo, Jekyll or Astro blog post from your iPhone — GitSync.md</title>
+<meta name="description" content="Write and publish a Hugo, Jekyll, Astro or Eleventy blog post from an iPhone or iPad: clone the repo, edit Markdown, push with GitSync.md, and let GitHub Pages, Cloudflare Pages or Netlify build it.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/publish-hugo-jekyll-blog-iphone">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Publish a Hugo, Jekyll or Astro blog post from your iPhone — GitSync.md">
+<meta property="og:description" content="One phone loop for every static site generator, with a per-generator table for post folders, file names, front matter and drafts, plus how to confirm the build passed.">
+<meta property="og:url" content="https://gitsync.md/blog/publish-hugo-jekyll-blog-iphone">
+<meta property="og:image" content="https://gitsync.md/social/blog/publish-hugo-jekyll-blog-iphone.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Publish a Hugo, Jekyll or Astro blog post from your iPhone">
+<meta property="article:published_time" content="2026-12-02">
+<meta property="article:modified_time" content="2026-12-02">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Publish a Hugo, Jekyll or Astro blog post from your iPhone — GitSync.md">
+<meta name="twitter:description" content="Clone your site repo, write a post, push, and check the host's build. Works with Hugo, Jekyll, Astro and Eleventy.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/publish-hugo-jekyll-blog-iphone.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Publish a Hugo, Jekyll or Astro blog post from your iPhone">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Publish a Hugo, Jekyll or Astro blog post from your iPhone",
+  "description": "Write and publish a Hugo, Jekyll, Astro or Eleventy blog post from an iPhone or iPad: clone the repo, edit Markdown, push with GitSync.md, and let GitHub Pages, Cloudflare Pages or Netlify build it.",
+  "image": [
+    "https://gitsync.md/social/blog/publish-hugo-jekyll-blog-iphone.png"
+  ],
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/publish-hugo-jekyll-blog-iphone"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Publish a Hugo, Jekyll or Astro post",
+      "item": "https://gitsync.md/blog/publish-hugo-jekyll-blog-iphone"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Publish a Hugo, Jekyll or Astro post</li></ol></nav>
+        <h1>Publish a Hugo, Jekyll or Astro blog post from your iPhone<span class="accent">.</span></h1>
+        <p class="subtitle">Your site already builds in the cloud. The phone only needs real Git and a text editor: clone the repo, write the post in Markdown, commit and push with GitSync.md, and your host builds the site.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <span>December 2, 2026</span>
+          <span>Guide</span>
+          <span>iPhone + iPad</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <section class="side-note" aria-label="Article notes">
+        <h2>Details checked</h2>
+        <p>Defaults and folder names below were checked against the official docs on December 2, 2026:</p>
+        <ul>
+          <li>Hugo: <code>buildDrafts</code> and <code>buildFuture</code> default to <code>false</code></li>
+          <li>Jekyll: <code>_posts</code> file names, <code>_drafts</code>, <code>future: false</code></li>
+          <li>Astro: content collection schemas are validated</li>
+          <li>GitSync.md only clones, commits, pulls and pushes; your host builds the site</li>
+        </ul>
+      </section>
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">What this covers</div>
+        <ol>
+          <li><a href="#how-it-fits">How the pieces fit</a></li>
+          <li><a href="#before">Before you start</a></li>
+          <li><a href="#clone">Step 1: Clone the site repo</a></li>
+          <li><a href="#editor">Step 2: Pick an editor</a></li>
+          <li><a href="#post">Step 3: Create the post</a></li>
+          <li><a href="#images">Step 4: Add images</a></li>
+          <li><a href="#push">Step 5: Review, commit, push</a></li>
+          <li><a href="#live">Step 6: Confirm it went live</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Real Git on your iPhone.</p>
+          <p class="aside-cta-price">iPhone + iPad: $9.99 once · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-147" target="_blank" rel="noopener">Download on the App Store</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr">
+          <div class="tldr-title">Short version</div>
+          <ol>
+            <li>Make sure your site already builds when you push to the remote branch (GitHub Pages, Cloudflare Pages or Netlify).</li>
+            <li>Clone the site repo with GitSync.md into a Files location your editor can open.</li>
+            <li>Duplicate your last post in an editor that opens that folder in place, then change it. Keep the front matter, folder and file-name rules for your generator.</li>
+            <li>Add images to the folder your generator expects, resized first.</li>
+            <li>Review the diff in GitSync.md, commit, and push.</li>
+            <li>Check the host's build (GitHub Actions run, Cloudflare or Netlify deploy), then reload the post URL.</li>
+          </ol>
+        </div>
+
+        <p>This works for Hugo, Jekyll, Astro and Eleventy because the phone never touches the generator. What differs is where the post goes, what it is called, what front matter it needs and how drafts work. The <a href="#post">reference table in Step 3</a> covers each.</p>
+
+        <h2 id="how-it-fits">How the pieces fit</h2>
+        <div class="flow-diagram" aria-label="Publishing workflow from a Markdown editor on iPhone to a live static site">
+          <div class="flow-node">Markdown editor (iPhone)</div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node highlight">GitSync.md commit + push</div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">Git repo</div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">Host build</div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-node">Live site</div>
+        </div>
+        <p>The phone does not run Hugo, Ruby, Node or a preview server. GitSync.md only clones, commits, pulls and pushes. The build happens on your host's servers. Because you can't preview on the phone, the build result in Step 6 takes the place of a preview. If you publish an Obsidian vault with Quartz instead, see <a href="/blog/publish-obsidian-quartz-iphone">Publish Obsidian notes with Quartz from your iPhone</a>.</p>
+
+        <h2 id="before">Before you start</h2>
+        <p>Do this one-time check on any device: the site must build when you push to the remote branch. Which setup you have decides what to look at later.</p>
+        <ul>
+          <li><strong>GitHub Pages with Jekyll from a branch</strong> (the classic setup): GitHub builds the site, but only supported plugins run. GitHub says Pages <a href="https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll" target="_blank" rel="noopener">cannot build sites using unsupported plugins</a>. Custom plugins need a build elsewhere, such as a GitHub Actions workflow.</li>
+          <li><strong>GitHub Pages with Hugo or Astro:</strong> needs a GitHub Actions workflow, and <strong>Settings → Pages → Source</strong> set to <strong>GitHub Actions</strong> (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener">GitHub: publishing source</a>). See <a href="https://gohugo.io/host-and-deploy/host-on-github-pages/" target="_blank" rel="noopener">Hugo's GitHub Pages guide</a> and <a href="https://docs.astro.build/en/guides/deploy/github/" target="_blank" rel="noopener">Astro's</a>. Astro's guide also has you set <code>site</code> (and <code>base</code> for a project site) in the config.</li>
+          <li><strong>Cloudflare Pages and Netlify:</strong> connect the repository through their Git integration (<a href="https://developers.cloudflare.com/pages/configuration/git-integration/" target="_blank" rel="noopener">Cloudflare</a>). Cloudflare <a href="https://developers.cloudflare.com/pages/configuration/preview-deployments/" target="_blank" rel="noopener">creates preview deployments for branches that aren't the production branch</a>. Netlify <a href="https://docs.netlify.com/site-deploys/deploy-previews/" target="_blank" rel="noopener">builds Deploy Previews for pull requests</a>.</li>
+        </ul>
+        <p>If your site is only built on a laptop today, set up one of these first.</p>
+
+        <div class="step-card" data-step="Step 1" id="clone">
+          <h3>Clone the site repo on the phone</h3>
+          <p>Install GitSync.md and clone your site repository. When you choose the destination, pick a Files location your editor can open, such as <strong>On My iPhone</strong> or the editor's own folder. Sign in with an HTTPS token or use SSH. The <a href="/tools/github-token-generator">token link builder</a> sets up a GitHub token, the <a href="/blog/clone-github-repository-iphone">clone guide</a> walks through the screens, and <a href="/blog/self-hosted-git-ssh-ios">the SSH guide</a> covers keys. On iPad, see <a href="/blog/git-on-ipad">Git on iPad</a>.</p>
+          <p><a href="/v/web-homepage-147" target="_blank" rel="noopener">Get GitSync.md for iPhone and iPad →</a></p>
+        </div>
+
+        <div class="step-card" data-step="Step 2" id="editor">
+          <h3>Pick an editor that opens a Files folder in place</h3>
+          <p>Apps that can open a folder from Files include iA Writer, Obsidian, Runestone, Textastic and 1Writer. Check each app's current App Store page for what it supports. "In place" matters: an editor that imports a copy of the file edits the copy, so the change never reaches the repository. After your first edit, return to GitSync.md and confirm the diff shows that change.</p>
+        </div>
+
+        <div class="step-card" data-step="Step 3" id="post">
+          <h3>Create the post</h3>
+          <p>Fastest and safest: duplicate your last post and edit it, so the front matter and folder are already right. If you start from scratch, use this table.</p>
+          <div class="comparison-scroll" role="region" aria-label="Where posts, file names, front matter and drafts differ by generator" tabindex="0"><table class="comparison-table"><thead><tr><th>Generator</th><th>Where posts go</th><th>File name</th><th>Minimal front matter</th><th>Drafts</th></tr></thead><tbody>
+            <tr><th scope="row">Hugo</th><td><code>content/posts/</code>, or the section your theme uses</td><td>Any name, or a <a href="https://gohugo.io/content-management/page-bundles/" target="_blank" rel="noopener">page bundle</a> such as <code>content/posts/my-post/index.md</code></td><td><code>title</code>, <code>date</code>, <code>draft</code> (<a href="https://gohugo.io/content-management/front-matter/" target="_blank" rel="noopener">docs</a>)</td><td><code>draft: true</code> pages aren't built by default, and neither are future-dated pages: <code>buildDrafts</code> and <code>buildFuture</code> default to <code>false</code> (<a href="https://gohugo.io/getting-started/configuration/" target="_blank" rel="noopener">docs</a>)</td></tr>
+            <tr><th scope="row">Jekyll</th><td><code>_posts/</code></td><td><code>YEAR-MONTH-DAY-title.md</code> is required (<a href="https://jekyllrb.com/docs/posts/" target="_blank" rel="noopener">docs</a>)</td><td>Front matter is required, even if empty; usually <code>layout</code> and <code>title</code></td><td>Put drafts in <code>_drafts/</code>; they aren't published (<a href="https://jekyllrb.com/docs/posts/#drafts" target="_blank" rel="noopener">docs</a>). Future-dated posts aren't published while <code>future</code> is <code>false</code>, its default (<a href="https://jekyllrb.com/docs/configuration/options/" target="_blank" rel="noopener">docs</a>)</td></tr>
+            <tr><th scope="row">Astro</th><td>The folder your collection's loader points to, for example <code>src/content/blog/</code> (<a href="https://docs.astro.build/en/guides/content-collections/" target="_blank" rel="noopener">docs</a>)</td><td>Any name your loader's pattern matches</td><td>Must match the collection schema. Copy the fields from an existing post</td><td>Only if your schema and pages define one. Check an existing post and your collection config</td></tr>
+            <tr><th scope="row">Eleventy</th><td>The folder your site uses for posts</td><td>Varies per site</td><td><code>permalink</code> and <code>tags</code> conventions vary, so copy an existing post</td><td>Varies per site</td></tr>
+          </tbody></table></div>
+          <p>Copyable front matter. Replace the values with your own, and compare with an existing post in your repo.</p>
+          <p><strong>Hugo</strong> (YAML), for example <code>content/posts/hello-from-iphone.md</code>:</p>
+          <pre tabindex="0" role="region" aria-label="Hugo front matter"><code>---
+title: "Hello from my iPhone"
+date: 2026-12-02T09:00:00-05:00
+draft: false
+---
+
+This post was written on a phone.</code></pre>
+          <p>Hugo's docs show dates such as <code>2023-10-15T13:18:50-07:00</code>. A date in the future, or <code>draft: true</code>, keeps the page out of the default build.</p>
+          <p><strong>Jekyll</strong>, for example <code>_posts/2026-12-02-hello-from-iphone.md</code>:</p>
+          <pre tabindex="0" role="region" aria-label="Jekyll front matter"><code>---
+layout: post
+title: "Hello from my iPhone"
+---
+
+This post was written on a phone.</code></pre>
+          <p>The <code>layout</code> name must exist in your site. <code>post</code> is common, but check an existing post.</p>
+          <p><strong>Astro</strong>, for example <code>src/content/blog/hello-from-iphone.md</code>. These field names are only an example; yours come from your collection schema:</p>
+          <pre tabindex="0" role="region" aria-label="Astro front matter"><code>---
+title: "Hello from my iPhone"
+description: "A first post written on a phone."
+pubDate: 2026-12-02
+---
+
+This post was written on a phone.</code></pre>
+        </div>
+
+        <div class="step-card" data-step="Step 4" id="images">
+          <h3>Add images from the phone</h3>
+          <p>Save the photo into the repo folder from Photos with <strong>Share → Save to Files</strong>, choosing the cloned repository's folder, then link to it in the post. Where images go depends on the generator:</p>
+          <ul>
+            <li><strong>Hugo:</strong> next to <code>index.md</code> in a page bundle (the bundle's files become page resources), or in <code>static/</code>.</li>
+            <li><strong>Jekyll:</strong> an <code>assets/</code> folder at the project root, linked as <code>/assets/photo.jpg</code> (<a href="https://jekyllrb.com/docs/posts/" target="_blank" rel="noopener">docs</a>).</li>
+            <li><strong>Astro:</strong> <code>src/assets/</code> or <code>public/</code>, depending on how your site and schema handle images. Copy how an existing post does it.</li>
+          </ul>
+          <p>Resize before you commit. Full-resolution phone photos bloat the repository, and every version stays in history. Use lowercase file names without spaces. If your repo already uses Git LFS, see <a href="/blog/git-lfs-ios">Git LFS on iOS</a>.</p>
+        </div>
+
+        <div class="step-card" data-step="Step 5" id="push">
+          <h3>Review, commit and push in GitSync.md</h3>
+          <p>Open the repository in GitSync.md, check the diff so only the post and its images changed, write a clear commit message, and push. If you also edit on a laptop, pull first. Before pushing, you can check how GitHub-flavored Markdown renders in the <a href="/tools/markdown-preview">Markdown preview</a>; it doesn't know your theme or generator.</p>
+        </div>
+
+        <div class="step-card" data-step="Step 6" id="live">
+          <h3>Confirm it went live</h3>
+          <p>Open the build result in your phone's browser: the repository's <strong>Actions</strong> tab for GitHub Pages, or the Cloudflare or Netlify deploy log. When it's green, reload the post URL. A failed run tells you why, usually in a few lines.</p>
+          <p>Safer option: create a branch in GitSync.md (the repository's Git tools have a Branches section with Create and Switch), commit and push that branch, and open the preview deploy. Cloudflare builds branches other than production; Netlify builds a Deploy Preview for a pull request, which you can open on GitHub. Then merge on the host's Git service. Your production branch name is whatever your host is set to use.</p>
+        </div>
+
+        <h2 id="shortcut">Optional: a one-tap Shortcut</h2>
+        <p>GitSync.md has a Sync Repository Shortcuts action that pulls first, then stages, commits and pushes, and stops with a message on a conflict or divergence instead of guessing. Add it to a Shortcut after you write and publishing becomes one tap. See <a href="/blog/shortcuts-automation-ios">Automate Git pulls with Apple Shortcuts</a> for what it does and doesn't do. It stages all non-ignored changes, so review the diff first.</p>
+
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <h3>The post doesn't appear</h3>
+        <p>Check, in order: <code>draft: true</code> in a Hugo post; a future <code>date</code> (Hugo's <code>buildFuture</code> and Jekyll's <code>future</code> are off by default); a post in the wrong folder; a Jekyll file name that is missing the date or has the wrong format; a Jekyll post in <code>_drafts/</code>. Time zones matter: a date a few hours ahead of the build's clock counts as future.</p>
+        <h3>The build failed</h3>
+        <p>Open the log. Typical causes: an Astro post whose front matter doesn't match the collection schema (Astro reports a violation, so fix the field it names); a Hugo date that isn't in a format Hugo accepts; a Jekyll plugin that GitHub Pages doesn't support when you publish from a branch.</p>
+        <h3>The push is rejected</h3>
+        <p>The remote has commits you don't. Pull first. If it conflicts, follow <a href="/blog/obsidian-git-merge-conflicts-iphone">Fix merge conflicts on iPhone</a>; the steps are the same for any Markdown repo.</p>
+        <h3>Authentication errors</h3>
+        <p>See <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a> for token and permission checks; they apply to any HTTPS remote. If you edit workflow files from the phone, the token may need the workflow permission.</p>
+        <h3>The image doesn't load</h3>
+        <p>Check the path and the case. Linux build servers treat <code>Photo.JPG</code> and <code>photo.jpg</code> as different files, and a path that works from your editor may not match the URL on the site.</p>
+
+        <h2 id="vs-apps">Dedicated blogging apps vs a Git client</h2>
+        <p>Single-purpose "blog from phone" apps exist. A general Git client such as GitSync.md also syncs notes and other repositories and shows real diffs. If you only ever publish to one site and want a guided editor, a dedicated app may be simpler. Check each app's own page for what it does.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Can I preview the site on the phone?</h3>
+        <p>No. GitSync.md doesn't build or preview sites. Push a branch and open the preview deploy from Cloudflare Pages or Netlify instead.</p>
+        <h3>Does this work on Android?</h3>
+        <p>Yes. GitSync.md is on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd">Google Play</a>, and the loop is the same with an editor that can open a Files folder, such as Markor. See <a href="/blog/markor-git-sync-android">Markor with Git on Android</a>.</p>
+        <h3>Do I need GitHub?</h3>
+        <p>No. GitLab, Codeberg and Bitbucket work as remotes too, and Cloudflare Pages and Netlify connect to some of them. See the <a href="/blog/obsidian-gitlab-sync">GitLab</a> and <a href="/blog/obsidian-codeberg-sync">Codeberg</a> guides for the Git side, and check your host's docs for which providers it supports.</p>
+        <h3>Can I schedule a post?</h3>
+        <p>Only indirectly. Hugo and Jekyll skip future-dated posts by default, so a future date publishes only if a build runs after that time, for example a scheduled workflow or a manual redeploy. A push alone won't make it appear. Check your host's docs for scheduled builds.</p>
+
+        <p><strong>Write the post, push, and let your host build it.</strong></p>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <ul>
+            <li><a href="/blog/publish-obsidian-quartz-iphone">Publish Obsidian notes with Quartz from your iPhone</a></li>
+            <li><a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone</a></li>
+            <li><a href="/blog/git-on-ipad">Git on iPad</a></li>
+            <li><a href="/blog/shortcuts-automation-ios">Shortcuts and automation</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-147" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

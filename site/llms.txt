@@ -25,6 +25,8 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Publish a local folder](https://gitsync.md/blog/create-git-repository-iphone): Review local files and create a private GitHub repository.
 - [Share a vault with others on GitHub](https://gitsync.md/blog/share-obsidian-vault-github): Invite collaborators to a private repo, clone it on every device, and avoid token and conflict problems. Git is not live co-editing.
 - [Clone a GitHub repository](https://gitsync.md/blog/clone-github-repository-iphone): Clone and verify the working copy.
+- [Sync a Logseq graph with Git on iPhone and iPad](https://gitsync.md/blog/logseq-git-sync-iphone): File graphs only (not DB graphs): clone the graph repository into On My iPhone > Logseq, open it in Logseq, and pull, edit and push with GitSync.md.
+- [Sync iA Writer with Git on iPhone and iPad](https://gitsync.md/blog/ia-writer-git-sync-iphone): iA Writer has no Git: clone the repository into a local folder under On My iPhone with GitSync.md, add it as a Location in iA Writer, and pull, write, commit and push.
 - [Shortcuts automation](https://gitsync.md/blog/shortcuts-automation-ios): Native pull, push, and sync actions and their safety stops.
 - [Background sync](https://gitsync.md/blog/obsidian-git-background-sync-iphone): iOS scheduling limits and supported alternatives.
 - [Troubleshooting](https://gitsync.md/blog/obsidian-git-not-working-iphone): Authentication, folder selection, and sync problems.
@@ -33,12 +35,15 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 ## Android workflows
 
 - [Obsidian Git on Android](https://gitsync.md/blog/obsidian-git-android): Plugin, Termux and native-client options, vault folder and storage access, and Android background limits.
+- [Sync a Logseq graph with Git on Android](https://gitsync.md/blog/logseq-git-sync-android): File graphs only (not DB graphs): clone the graph repository into a shared-storage folder such as Documents/Logseq, open it in Logseq, and pull, edit and push with GitSync.md, without Termux.
+- [Sync Markor notes with Git on Android (no Termux)](https://gitsync.md/blog/markor-git-sync-android): Clone a Markor notes repository into a shared-storage folder with GitSync.md, point the Markor Notebook at it, and pull, edit and push without Termux.
 
 ## Cross-device
 
 - [Sync Obsidian with GitHub on every device](https://gitsync.md/blog/sync-obsidian-github): Private repository, desktop Git and Obsidian Git plugin settings, then iPhone, iPad and Android routes and a two-way verification.
 - [Sync Obsidian with GitLab on iPhone, iPad and Android](https://gitsync.md/blog/obsidian-gitlab-sync): gitlab.com and self-managed GitLab with an HTTPS personal access token (read_repository and write_repository) or an SSH key, host-key checks, cloning with GitSync.md, and GitLab-specific push and token errors.
 - [Sync Obsidian with Bitbucket using API tokens](https://gitsync.md/blog/obsidian-bitbucket-sync): Bitbucket Cloud app passwords are retired; create a scoped API token (read and write repository), use your Bitbucket username, clone on desktop, iPhone, iPad and Android, or use SSH, and fix 410, 401, 403 and host-key errors.
+- [Sync Obsidian with Codeberg (and any Forgejo server)](https://gitsync.md/blog/obsidian-codeberg-sync): Codeberg private-repo size guidance, access token from Settings > Applications, HTTPS or SSH, cloning on iPhone, iPad and Android with GitSync.md, and 401 and push errors. Works on any Forgejo or Gitea server.
 - [Obsidian with Syncthing on iPhone and iPad](https://gitsync.md/blog/obsidian-syncthing-iphone): Third-party iOS clients (Synctrain, Möbius Sync), pairing, folder and Obsidian limits, .stignore example, conflict files, and when Git is simpler for the phone.
 - [Obsidian and Google Drive](https://gitsync.md/blog/obsidian-google-drive-sync): Per-device verdicts for Google Drive, OneDrive and Dropbox on desktop, Android and iPhone, Remotely Save free vs PRO, one sync method per vault, and moving a vault to Git.
 - [Obsidian Git plugin: commands, settings and errors](https://gitsync.md/blog/obsidian-git-plugin): Reference for the Obsidian Git community plugin: command palette names, settings grouped by job, a desktop vs mobile table, an error lookup (Cannot run Git command, xcrun, gpg, LFS) and when a native Git app is better on a phone.
@@ -48,6 +53,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 
 ## Publish
 
+- [Publish a Hugo, Jekyll or Astro blog post from your iPhone](https://gitsync.md/blog/publish-hugo-jekyll-blog-iphone): One phone loop for Hugo, Jekyll, Astro and Eleventy sites, with a per-generator table for folders, file names, front matter and drafts, and how to confirm the host build passed.
 - [Publish Obsidian notes with Quartz from your iPhone](https://gitsync.md/blog/publish-obsidian-quartz-iphone): Quartz 5 and GitHub Pages set up once on a computer, then publish from a phone with a commit and push; what stays public and what stays private.
 
 ## Compare syncing methods
@@ -55,6 +61,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [GitSync vs GitSync.md: two different apps](https://gitsync.md/compare/gitsync-vs-gitsync-md): Two unrelated apps with similar names, compared by platform, license, price, auth and Obsidian workflow, with sources and a checked date.
 - [Best Git clients for Android (2026)](https://gitsync.md/compare/best-git-client-android): GitSync.md, MGit, Gitling, PuppyGit, GitJournal, Termux and GitHub Mobile compared by job, SSH, folder access and last release date, with sources and a checked date.
 - [Best Git clients for iPhone and iPad (2026)](https://gitsync.md/compare/best-git-client-ios): GitSync.md, Working Copy, Phogit, GitHub Mobile, a-Shell and iSH compared by job, push pricing, Files access, authentication and Android, with sources and a checked date.
+- [GitJournal alternatives for iPhone, iPad and Android (2026)](https://gitsync.md/compare/gitjournal-alternatives): GitSync.md, GitNote, Obsidian Git, Working Copy, Markor and Termux compared by job, Git auth, price model and last release date, with sources and a checked date.
 - [Obsidian Sync alternatives](https://gitsync.md/compare/obsidian-sync-alternatives): iCloud, Git, Syncthing, Self-hosted LiveSync, Remotely Save and Obsidian Sync compared by device, cost model, history, conflicts and iPhone caveats.
 - [iCloud vs Git for Obsidian](https://gitsync.md/compare/icloud-vs-git-obsidian): Device compatibility, folder locations, history, privacy, and switching methods.
 - [Obsidian Sync vs Git](https://gitsync.md/compare/obsidian-sync-vs-git): Integrated sync compared with explicit Git commits.
@@ -73,3 +80,4 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 Canonical HTML pages support Accept: text/markdown and return Vary: Accept. The same documents are available at .md paths, with /index.md for the homepage and /blog/index.md for the guide index. Missing pages return HTTP 404, including when Markdown is requested. Use the [sitemap](https://gitsync.md/sitemap.xml) for the complete public page list.
 
 - [Git on iPad](https://gitsync.md/blog/git-on-ipad): choose local files, GitHub collaboration or browser editing; verify a commit and remote update.
+

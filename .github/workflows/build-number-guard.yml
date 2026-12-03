@@ -33,3 +33,19 @@ jobs:
             echo "$BAD"
             exit 1
           fi
+
+  # Each app's bundled changelog (What's New sheet) must have release notes for
+  # the app's current version (iOS MARKETING_VERSION, Android versionName) and
+  # no `## [Unreleased]` heading. The app hides versions newer than the running
+  # build, so notes go straight under `## [X.Y.Z]` ahead of a release.
+  changelog-has-current-version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the checker
+        run: python3 -m unittest discover -s scripts/tests -p 'test_check_changelog_versions.py'
+
+      - name: Check Sync.md/CHANGELOG.md and android/CHANGELOG.android.md
+        run: python3 scripts/check_changelog_versions.py

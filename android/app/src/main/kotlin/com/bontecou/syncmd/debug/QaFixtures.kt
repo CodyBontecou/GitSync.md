@@ -14,12 +14,24 @@ import java.io.File
  *   Obsidian Git <= 2.41 on mobile left it. Index and files still hold the base commit.
  *
  * The sample vault is then opened, like the Guide's "Try a sample" does.
+ *
+ * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
+ *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
+ *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
+ *   (or extras `syncmd.whatsNewFrom`, `syncmd.appearance`, `syncmd.changelogFixture`). `from` is the
+ *   last seen versionName (default: none), `appearance` forces light|dark for this process without
+ *   saving it (`system` clears it), `changelog=ios` reads the iPhone app's CHANGELOG.md and video
+ *   from debug assets so the media paths can be exercised. Writes only the app_guide and whats_new
+ *   preferences; repositories and accounts are untouched.
  */
 object QaFixtures {
     const val EXTRA = "syncmd.qaFixture"
 
     /** Set when a fixture was seeded; AppShell opens the sample vault and clears it. */
     val openSample = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /** Bumped when a fixture rewrote the app guide preferences; AppShell reloads the guide. */
+    val guideChanged = kotlinx.coroutines.flow.MutableStateFlow(0)
 
     /** Handles `-e syncmd.qaFixture <scenario>` or `syncmd://qa-fixture/<scenario>` (debug manifest only). */
     fun handle(context: Context, intent: Intent?) {
@@ -29,6 +41,28 @@ object QaFixtures {
         intent.removeExtra(EXTRA)
         if (data != null) intent.data = null
         when (scenario) {
+            "whats-new" -> {
+                fun param(extra: String, query: String) = intent.getStringExtra(extra) ?: data?.getQueryParameter(query)
+                val from = param("syncmd.whatsNewFrom", "from")
+                val appearance = param("syncmd.appearance", "appearance")
+                val changelog = param("syncmd.changelogFixture", "changelog")
+                listOf("syncmd.whatsNewFrom", "syncmd.appearance", "syncmd.changelogFixture").forEach(intent::removeExtra)
+                val guide = context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0)
+                    .putInt("notes_seen", BuildConfig.VERSION_CODE - 1).remove("pending")
+                if (from.isNullOrBlank()) guide.remove("notes_seen_version") else guide.putString("notes_seen_version", from)
+                check(guide.commit())
+                com.bontecou.syncmd.changelog.WhatsNewPreferences.setMedia(context,
+                    com.bontecou.syncmd.changelog.WhatsNewMediaPreference.AUTHOR_DEFAULT)
+                com.bontecou.syncmd.changelog.AppChangelog.useFixture(
+                    if (changelog == "ios") com.bontecou.syncmd.changelog.AppChangelog.IOS_FIXTURE_DIR else null)
+                when (appearance) {
+                    "light" -> com.bontecou.syncmd.ui.theme.AppAppearance.overrideForSession(com.bontecou.syncmd.ui.theme.ThemeMode.LIGHT)
+                    "dark" -> com.bontecou.syncmd.ui.theme.AppAppearance.overrideForSession(com.bontecou.syncmd.ui.theme.ThemeMode.DARK)
+                    "system" -> com.bontecou.syncmd.ui.theme.AppAppearance.overrideForSession(null)
+                }
+                guideChanged.value += 1
+            }
             "stale-worktree" -> {
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedStaleWorktree(
                     File(context.filesDir, "sample-workspace"), File(context.cacheDir, "qa-fixture-peer"))
