@@ -199,6 +199,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gitsync.md/compare/gitjournal-alternatives</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gitsync.md/compare/gitsync-vs-gitsync-md</loc>
     <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
