@@ -12,63 +12,74 @@ concurrency:
   group: xctest-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# DerivedData caching: the cache key covers the runner image (so the Xcode
+# version) and Package.resolved, so it only ever reuses third-party package
+# builds. A fresh checkout gives every app source a new mtime, so the app,
+# widget and test targets always recompile. IgnoreFileSystemDeviceInodeChanges
+# stops XCBuild from treating restored files (new inodes) as changed.
+env:
+  XCODE_PROJECT: Sync.md.xcodeproj
+  XCODE_SCHEME: Sync.md
+  PACKAGE_RESOLVED: Sync.md.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
 jobs:
   unit-tests:
     name: SyncMDTests
     runs-on: macos-26
-    # The unit suite plus the Release resource audit already ran ~28 min;
-    # leave headroom for runner queue and catalog growth.
-    timeout-minutes: 45
+    timeout-minutes: 30
     env:
-      XCODE_PROJECT: Sync.md.xcodeproj
-      XCODE_SCHEME: Sync.md
       TEST_TARGET: SyncMDTests
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select iPhone simulator
-        id: simulator
+      - name: Pick and boot simulator in the background
         shell: bash
         run: |
           set -euo pipefail
-          # Pick an iPhone from the newest installed runtime. The iOS 26.2
-          # simruntime libswift_Concurrency.dylib aborts with "pointer being
-          # freed was not allocated" during TaskLocal scope teardown on task
-          # deinit; newer runtimes are unaffected.
-          SELECT="$(xcrun simctl list devices available | python3 -c '
-          import sys
-          best = None
-          runtime = None
-          for line in sys.stdin:
-              stripped = line.strip()
-              if stripped.startswith("--") and "iOS" in stripped and stripped.endswith("--"):
-                  parts = stripped.strip("- ").split()
-                  runtime = tuple(int(x) for x in parts[-1].split("."))
-                  continue
-              if runtime and "iPhone" in line and "(" in line and ")" in line:
-                  udid = line[line.find("(") + 1 : line.find(")")]
-                  if len(udid) == 36 and (best is None or runtime > best[0]):
-                      best = (runtime, udid)
-          if best:
-              ver = ".".join(str(x) for x in best[0])
-              print(best[1] + "|" + ver)
-          ')"
-          SIMULATOR_UDID="${SELECT%%|*}"
-          RUNTIME="${SELECT##*|}"
-          if [ -z "${SIMULATOR_UDID:-}" ] || [ "$SIMULATOR_UDID" = "$SELECT" ]; then
-            echo "::error::No available iPhone simulator found"
-            exit 1
-          fi
-          echo "udid=$SIMULATOR_UDID" >> "$GITHUB_OUTPUT"
-          echo "Selected simulator: $SIMULATOR_UDID"
+          # The build targets the generic simulator platform, so it needs no
+          # device; the test step waits for this one.
+          nohup scripts/ci/boot-simulator.sh "$RUNNER_TEMP/simulator-udid" \
+            > "$RUNNER_TEMP/boot-simulator.txt" 2>&1 &
 
-      - name: Boot simulator
+      - name: DerivedData cache key
+        id: dd-key
         shell: bash
         run: |
           set -euo pipefail
-          xcrun simctl shutdown all || true
-          xcrun simctl boot "${{ steps.simulator.outputs.udid }}" || true
-          xcrun simctl bootstatus "${{ steps.simulator.outputs.udid }}" -b
+          # Key on the Xcode build, not the runner image: hosted runners
+          # rotate between image versions that ship the same Xcode.
+          XCODE_BUILD="$(xcodebuild -version | awk '/Build version/ {print $3}')"
+          echo "prefix=xcode-dd-debug-${ImageOS}-${XCODE_BUILD}-" >> "$GITHUB_OUTPUT"
+          # actions/cache rejects paths containing '..', so use RUNNER_TEMP.
+          echo "DERIVED_DATA=$RUNNER_TEMP/DerivedData" >> "$GITHUB_ENV"
+
+      - name: Restore DerivedData
+        id: dd-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/DerivedData
+          key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
+          restore-keys: ${{ steps.dd-key.outputs.prefix }}
+
+      - name: Build for testing
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          defaults write com.apple.dt.XCBuild IgnoreFileSystemDeviceInodeChanges -bool YES
+          # arm64 only: a generic destination ignores ONLY_ACTIVE_ARCH and
+          # would also compile x86_64. Hosted runners are Apple silicon.
+          xcodebuild build-for-testing \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -destination "generic/platform=iOS Simulator" \
+            -only-testing:"$TEST_TARGET" \
+            -derivedDataPath "$DERIVED_DATA" \
+            -skipPackageUpdates \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            ARCHS=arm64 \
+            COMPILER_INDEX_STORE_ENABLE=NO
 
       - name: Run unit XCTest suite
         shell: bash
@@ -79,27 +90,91 @@ jobs:
           TEST_RUNNER_SKIP_STOREKIT_PURCHASE_TESTS: "1"
         run: |
           set -euo pipefail
-          xcodebuild test \
+          UDID_FILE="$RUNNER_TEMP/simulator-udid"
+          for _ in $(seq 1 180); do
+            [ -s "$UDID_FILE" ] && break
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/boot-simulator.txt" || true
+          if [ ! -s "$UDID_FILE" ]; then
+            echo "::error::No iPhone simulator was selected; see the log above"
+            exit 1
+          fi
+          SIMULATOR_UDID="$(cat "$UDID_FILE")"
+          xcrun simctl boot "$SIMULATOR_UDID" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          xcodebuild test-without-building \
             -project "$XCODE_PROJECT" \
             -scheme "$XCODE_SCHEME" \
-            -destination "id=${{ steps.simulator.outputs.udid }}" \
+            -destination "id=$SIMULATOR_UDID" \
             -only-testing:"$TEST_TARGET" \
             -parallel-testing-enabled NO \
-            -derivedDataPath "$RUNNER_TEMP/DerivedData"
+            -derivedDataPath "$DERIVED_DATA"
 
-      - name: Audit Release app resources
+      - name: Trim DerivedData before caching
+        if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: rm -rf "$DERIVED_DATA/Logs" "$DERIVED_DATA/Index.noindex"
+
+      - name: Upload DerivedData cache
+        if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/DerivedData
+          key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
+
+  release-audit:
+    name: Release resource audit
+    runs-on: macos-26
+    # Runs beside the unit tests. arm64 only: the audit checks bundle
+    # resources, which don't differ by architecture (x86_64 doubled the time).
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: DerivedData cache key
+        id: dd-key
         shell: bash
         run: |
           set -euo pipefail
-          RELEASE_DERIVED_DATA="$RUNNER_TEMP/ReleaseDerivedData"
+          # Key on the Xcode build, not the runner image: hosted runners
+          # rotate between image versions that ship the same Xcode.
+          XCODE_BUILD="$(xcodebuild -version | awk '/Build version/ {print $3}')"
+          echo "prefix=xcode-dd-release-${ImageOS}-${XCODE_BUILD}-" >> "$GITHUB_OUTPUT"
+          # actions/cache rejects paths containing '..', so use RUNNER_TEMP.
+          echo "DERIVED_DATA=$RUNNER_TEMP/ReleaseDerivedData" >> "$GITHUB_ENV"
+
+      - name: Restore DerivedData
+        id: dd-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/ReleaseDerivedData
+          key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
+          restore-keys: ${{ steps.dd-key.outputs.prefix }}
+
+      - name: Build Release app
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          defaults write com.apple.dt.XCBuild IgnoreFileSystemDeviceInodeChanges -bool YES
           xcodebuild build \
             -project "$XCODE_PROJECT" \
             -scheme "$XCODE_SCHEME" \
             -configuration Release \
             -destination "generic/platform=iOS Simulator" \
-            -derivedDataPath "$RELEASE_DERIVED_DATA"
+            -derivedDataPath "$DERIVED_DATA" \
+            -skipPackageUpdates \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            ARCHS=arm64 \
+            COMPILER_INDEX_STORE_ENABLE=NO
 
-          APP_PATH="$RELEASE_DERIVED_DATA/Build/Products/Release-iphonesimulator/Sync.md.app"
+      - name: Audit Release app resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP_PATH="$DERIVED_DATA/Build/Products/Release-iphonesimulator/Sync.md.app"
           test -d "$APP_PATH"
           test -f "$APP_PATH/PrivacyInfo.xcprivacy"
           plutil -lint "$APP_PATH/PrivacyInfo.xcprivacy"
@@ -108,3 +183,15 @@ jobs:
             echo "::error::Local StoreKit configuration must not ship in the Release app"
             exit 1
           fi
+
+      - name: Trim DerivedData before caching
+        if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: rm -rf "$DERIVED_DATA/Logs" "$DERIVED_DATA/Index.noindex"
+
+      - name: Upload DerivedData cache
+        if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/ReleaseDerivedData
+          key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
