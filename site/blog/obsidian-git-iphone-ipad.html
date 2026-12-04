@@ -129,7 +129,7 @@
       "name": "Is it free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Obsidian Git plugin is free. GitSync.md costs $9.99 once on the US App Store, with no subscription. Compare costs with the Obsidian sync cost calculator."
+        "text": "The Obsidian Git plugin is free. GitSync.md is free to download; cloning, linking or publishing a vault needs a one-time $9.99 unlock on the US App Store, with no subscription. Compare costs with the Obsidian sync cost calculator."
       }
     }
   ]
@@ -176,7 +176,7 @@
           <li>iOS Files integration</li>
           <li>GitHub sign-in plus manual remotes over HTTPS or SSH</li>
           <li><code>syncmd://</code> x-callback-url automation</li>
-          <li>$9.99 once on the US App Store (local prices vary)</li>
+          <li>Free to download; a one-time $9.99 unlock on the US App Store to add a vault (local prices vary)</li>
         </ul>
       </section>
         <div class="guide-aside-sticky">
@@ -193,7 +193,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
-          <p class="aside-cta-price">iPhone + iPad: $9.99 once · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-102" target="_blank" rel="noopener">Download on the App Store</a>
         </div>
         </div>
@@ -220,7 +220,7 @@
           <thead><tr><th scope="col">Method</th><th scope="col">What runs Git</th><th scope="col">Auth</th><th scope="col">Local repo / offline</th><th scope="col">Main limits</th><th scope="col">Cost</th></tr></thead>
           <tbody>
             <tr><th scope="row">Obsidian Git plugin alone</th><td>isomorphic-git, a JavaScript implementation inside Obsidian</td><td>HTTPS with username and token; no SSH</td><td>Repository in the vault folder</td><td>No SSH, rebase or submodules; repo size limited by memory; docs warn of crashes</td><td>Free plugin</td></tr>
-            <tr><th scope="row">GitSync.md + Obsidian</th><td>Native libgit2 client in GitSync.md</td><td>GitHub sign-in, HTTPS token or password, or SSH key</td><td>Real <code>.git</code> folder in Files; works on the local copy</td><td>iOS 17 or later; it is a Git client, not a terminal; background work is best effort</td><td>$9.99 once (US)</td></tr>
+            <tr><th scope="row">GitSync.md + Obsidian</th><td>Native libgit2 client in GitSync.md</td><td>GitHub sign-in, HTTPS token or password, or SSH key</td><td>Real <code>.git</code> folder in Files; works on the local copy</td><td>iOS 17 or later; it is a Git client, not a terminal; background work is best effort</td><td>Free download; $9.99 one-time unlock (US)</td></tr>
             <tr><th scope="row">Working Copy + Obsidian</th><td>Working Copy, a native iOS Git app</td><td>HTTPS or SSH, per its listing</td><td>Local repository; linking an Obsidian folder needs Pro</td><td>Pushing needs Pro; see the <a href="/compare/gitsync-vs-working-copy">full comparison</a></td><td>Free download; Pro unlock, $29.99 on the US listing when we checked</td></tr>
             <tr><th scope="row">Terminal app (a-Shell or iSH)</th><td>Git run by you in the shell</td><td>Yours to set up</td><td>Depends on your setup; a-Shell lists <code>lg2</code> for repositories</td><td>Manual; neither official page documents a full Git workflow</td><td>Both free</td></tr>
             <tr><th scope="row">In-Obsidian GitHub-API sync plugin (obsidian-easy-git-sync)</th><td>The plugin, inside Obsidian; its README says no git or other app is required</td><td>Access token pasted in settings; HTTPS only on phones</td><td>Syncs with the repository on your host; not described as a local Git working copy</td><td>Files over 100 MB are skipped</td><td>Not stated in its README</td></tr>
@@ -232,7 +232,7 @@
         <h3>Obsidian Git plugin alone</h3>
         <p>The plugin’s documentation says the Git implementation on mobile is “very unstable”, that it uses isomorphic-git because native Git can’t be used on Android or iOS, that SSH authentication, the rebase merge strategy and submodules aren’t supported, and that repository size is limited by memory. It also says Obsidian may crash on clone or pull, or run indefinitely, depending on your device and free RAM. The full list is in <a href="/blog/obsidian-git-plugin#mobile">Obsidian Git on mobile</a>. It can still be enough for a small vault over HTTPS.</p>
         <h3>GitSync.md + Obsidian</h3>
-        <p>This guide. GitSync.md is a native client built on libgit2 that keeps a real <code>.git</code> folder in a Files location Obsidian can open. It signs in with GitHub or takes an HTTPS token or SSH key, offers <code>syncmd://</code> automation, requires iOS 17 or iPadOS 17, and costs $9.99 once on the US App Store. You can use it alone, or <a href="/blog/gitsync-connect-obsidian-git">hand its GitHub sign-in to the plugin with Connect</a>.</p>
+        <p>This guide. GitSync.md is a native client built on libgit2 that keeps a real <code>.git</code> folder in a Files location Obsidian can open. It signs in with GitHub or takes an HTTPS token or SSH key, offers <code>syncmd://</code> automation, requires iOS 17 or iPadOS 17, and is free to download with a one-time $9.99 unlock on the US App Store. You can use it alone, or <a href="/blog/gitsync-connect-obsidian-git">hand its GitHub sign-in to the plugin with Connect</a>.</p>
         <h3>Working Copy + Obsidian</h3>
         <p>Working Copy is another native iOS Git client. It can link an external folder such as an Obsidian vault and does its own Git operations. Its pricing, as the official <a href="https://apps.apple.com/us/app/git-client-working-copy/id896694807" target="_blank" rel="noopener">App Store listing</a> and <a href="https://workingcopy.app/" target="_blank" rel="noopener">site</a> show it, is a free download with a Pro unlock. For folder setup, authentication, automation and price side by side, read <a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a>.</p>
         <h3>Terminal apps: a-Shell and iSH</h3>
@@ -285,7 +285,7 @@
           <li><strong>Obsidian</strong> on the same iPhone or iPad.</li>
           <li><strong>A Git remote</strong> containing your vault. GitHub is the easiest path, but GitSync.md also supports manually entered remotes such as GitLab, Gitea, Bitbucket, or a self-hosted server over HTTPS token/password or SSH private key.</li>
         </ul>
-        <p>GitSync.md requires iOS 17 or iPadOS 17 or later and costs $9.99 once on the US App Store. Regional prices vary. Obsidian Git and GitSync.md Connect are separate community plugins; Connect requires GitSync.md 2.8.0 or later. Version 2.8.1 also supports connecting vaults published from a local folder.</p>
+        <p>GitSync.md requires iOS 17 or iPadOS 17 or later. It is free to download; cloning, linking or publishing a vault needs a one-time $9.99 unlock on the US App Store. Regional prices vary. Obsidian Git and GitSync.md Connect are separate community plugins; Connect requires GitSync.md 2.8.0 or later. Version 2.8.1 also supports connecting vaults published from a local folder.</p>
         <h2 id="choose-start">Start with your existing vault</h2>
         <ul>
           <li><strong>Already in a Git remote:</strong> follow the clone instructions below. The repository root should be your vault root.</li>
@@ -390,7 +390,7 @@ syncmd://x-callback-url/status?repo=MyVault</code></pre>
         <h3>Does it sync automatically in the background?</h3>
         <p>Don’t count on it. iOS decides when background work runs, so treat sync as something you trigger. <a href="/blog/obsidian-git-background-sync-iphone">How background Git sync works on iPhone</a> explains what to expect.</p>
         <h3>Is it free?</h3>
-        <p>The Obsidian Git plugin is free. GitSync.md costs $9.99 once on the US App Store, with no subscription. Compare costs with the <a href="/tools/obsidian-sync-cost-calculator">Obsidian sync cost calculator</a>.</p>
+        <p>The Obsidian Git plugin is free. GitSync.md is free to download; cloning, linking or publishing a vault needs a one-time $9.99 unlock on the US App Store, with no subscription. Compare costs with the <a href="/tools/obsidian-sync-cost-calculator">Obsidian sync cost calculator</a>.</p>
 
         <h2 id="recap">Recap</h2>
         <p>Obsidian Git on iPhone and iPad works best when you separate responsibilities: Obsidian edits Markdown, GitSync.md owns the real local Git working copy, and iOS Files is the bridge between them. Clone once, open the folder as a vault, then use <code>syncmd://</code> automation or GitSync.md's own controls to pull, commit, and push.</p>
@@ -419,7 +419,7 @@ syncmd://x-callback-url/status?repo=MyVault</code></pre>
           <a class="store-badge store-badge-apple" href="/v/web-homepage-102" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>
