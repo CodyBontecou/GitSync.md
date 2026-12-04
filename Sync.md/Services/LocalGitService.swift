@@ -3155,6 +3155,110 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         }.value
     }
 
+    /// Checks out a remote-tracking branch (e.g. `origin/feature-x`) the way
+    /// `git switch feature-x` does: reuses a local `feature-x` when one exists,
+    /// otherwise creates it at the remote commit with `origin/feature-x` as
+    /// its upstream. Returns the local branch name that is now checked out.
+    @discardableResult
+    func checkoutRemoteBranch(remoteName: String) async throws -> String {
+        let repoPath = self.localURL.path
+        let remoteShortName = remoteName.trimmingCharacters(in: .whitespacesAndNewlines)
+
+        return try await Task.detached {
+            var repo: OpaquePointer?
+            defer { if let repo { git_repository_free(repo) } }
+            try git2Check(git_repository_open(&repo, repoPath), context: "Open repo")
+
+            var remoteRef: OpaquePointer?
+            defer { if let remoteRef { git_reference_free(remoteRef) } }
+            let remoteLookup = git_branch_lookup(&remoteRef, repo, remoteShortName, GIT_BRANCH_REMOTE)
+            if remoteLookup == GIT_ENOTFOUND.rawValue {
+                throw LocalGitError.branchNotFound(remoteShortName)
+            }
+            try git2Check(remoteLookup, context: "Lookup remote branch \(remoteShortName)")
+
+            // Strip the remote's own name ("origin/") rather than guessing at
+            // the first slash, so branch names with slashes keep them.
+            guard let remoteRefName = git_reference_name(remoteRef) else {
+                throw LocalGitError.repositoryCorrupted(String(localized: "Could not read branch ref name for \(remoteShortName)"))
+            }
+            var remoteNameBuf = git_buf()
+            defer { git_buf_dispose(&remoteNameBuf) }
+            try git2Check(
+                git_branch_remote_name(&remoteNameBuf, repo, remoteRefName),
+                context: "Read remote of \(remoteShortName)"
+            )
+            let remote = String(cString: remoteNameBuf.ptr)
+            guard remoteShortName.hasPrefix(remote + "/") else {
+                throw LocalGitError.branchNotFound(remoteShortName)
+            }
+            let localName = String(remoteShortName.dropFirst(remote.count + 1))
+            guard !localName.isEmpty, localName != "HEAD" else {
+                throw LocalGitError.branchNotFound(remoteShortName)
+            }
+
+            if try Self.hasUncommittedChanges(repo: repo) {
+                throw LocalGitError.checkoutBlockedByLocalChanges
+            }
+
+            var localRef: OpaquePointer?
+            defer { if let localRef { git_reference_free(localRef) } }
+            let localLookup = git_branch_lookup(&localRef, repo, localName, GIT_BRANCH_LOCAL)
+            let localExists: Bool
+            if localLookup == 0 {
+                localExists = true
+            } else if localLookup == GIT_ENOTFOUND.rawValue {
+                localExists = false
+            } else {
+                try git2Check(localLookup, context: "Lookup branch \(localName)")
+                localExists = false
+            }
+
+            // A local branch with that name already exists: switch to it
+            // instead of creating a duplicate or moving it.
+            let sourceRef = localExists ? localRef : remoteRef
+            var targetObject: OpaquePointer?
+            defer { if let targetObject { git_object_free(targetObject) } }
+            try git2Check(
+                git_reference_peel(&targetObject, sourceRef, GIT_OBJECT_COMMIT),
+                context: "Resolve branch target \(remoteShortName)"
+            )
+
+            // Update the working tree first so a failed checkout leaves no new
+            // branch behind.
+            var checkoutOpts = git_checkout_options()
+            git_checkout_options_init(&checkoutOpts, UInt32(GIT_CHECKOUT_OPTIONS_VERSION))
+            checkoutOpts.checkout_strategy = GIT_CHECKOUT_SAFE.rawValue
+            try git2Check(
+                git_checkout_tree(repo, targetObject, &checkoutOpts),
+                context: "Checkout branch tree \(localName)"
+            )
+
+            if !localExists {
+                var createdRef: OpaquePointer?
+                try localName.withCString { cName in
+                    try git2Check(
+                        git_branch_create(&createdRef, repo, cName, targetObject, 0),
+                        context: "Create branch \(localName)"
+                    )
+                }
+                localRef = createdRef
+                try remoteShortName.withCString { cUpstream in
+                    try git2Check(
+                        git_branch_set_upstream(localRef, cUpstream),
+                        context: "Set upstream of \(localName) to \(remoteShortName)"
+                    )
+                }
+            }
+
+            guard let fullRefName = git_reference_name(localRef) else {
+                throw LocalGitError.repositoryCorrupted(String(localized: "Could not read branch ref name for \(localName)"))
+            }
+            try git2Check(git_repository_set_head(repo, fullRefName), context: "Set HEAD to \(localName)")
+            return localName
+        }.value
+    }
+
     func deleteBranch(name: String) async throws {
         let repoPath = self.localURL.path
         let branchName = name.trimmingCharacters(in: .whitespacesAndNewlines)

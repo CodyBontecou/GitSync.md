@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull tamamlanmadı</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d dosya hâlâ son pull öncesindeki sürümünde. Güncellemek için Güncellemeyi tamamla\'ya dokunun. Şimdi commit yapmak gelen değişiklikleri geri alır.</item>
+        <item quantity="other">%d dosya hâlâ son pull öncesindeki sürümünde. Güncellemek için Güncellemeyi tamamla\'ya dokunun. Şimdi commit yapmak gelen değişiklikleri geri alır.</item>
+    </plurals>
+    <string name="pending_checkout_action">Güncellemeyi tamamla</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d dosya en son sürüme güncellendi.</item>
+        <item quantity="other">%d dosya en son sürüme güncellendi.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Bu dosyalar bu cihazda değişti ve sizin sürümünüz korundu: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d dosya hâlâ güncellenemedi. Kasayı düzenliyor olabilecek diğer uygulamaları kapatıp tekrar deneyin.</item>
+        <item quantity="other">%d dosya hâlâ güncellenemedi. Kasayı düzenliyor olabilecek diğer uygulamaları kapatıp tekrar deneyin.</item>
+    </plurals>
+</resources>

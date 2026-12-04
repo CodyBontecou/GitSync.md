@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">拉取未完成</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="other">有 %d 个文件仍是上次拉取之前的版本。轻点“完成更新”将其更新到最新。现在提交会撤销这些传入的更改。</item>
+    </plurals>
+    <string name="pending_checkout_action">完成更新</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="other">已将 %d 个文件更新到最新版本。</item>
+    </plurals>
+    <string name="pending_checkout_kept">这些文件在此设备上有更改，已保留你的版本：%1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="other">仍有 %d 个文件无法更新。请关闭可能正在编辑保险库的其他 App，然后重试。</item>
+    </plurals>
+</resources>
