@@ -233,7 +233,7 @@
         <h2 id="ssh">SSH instead of tokens</h2>
         <p>SSH avoids token expiry. GitSync.md supports SSH remotes on iPhone, iPad and Android.</p>
         <ol>
-          <li>Create an Ed25519 key. On Android, GitSync.md can make a key and copy its public half. See <a href="/blog/self-hosted-git-ssh-ios">self-hosted Git with SSH on iPhone and iPad</a> for the in-app key and host-key steps.</li>
+          <li>Create an Ed25519 key. On Android, GitSync.md can make a key and copy its public half. On an iPhone or iPad, <a href="/tools/ssh-key-generator">generate one in Safari</a>. See <a href="/blog/self-hosted-git-ssh-ios">self-hosted Git with SSH on iPhone and iPad</a> for the in-app key and host-key steps.</li>
           <li>Add the <strong>public</strong> key in your personal Bitbucket settings. Never upload the private key. Atlassian’s <a href="https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/" target="_blank" rel="noopener">SSH configuration page</a> and its per-system key guides cover this.</li>
           <li>Use the SSH remote URL that Bitbucket shows for the repository, and in GitSync.md choose <strong>SSH Private Key</strong> (iPhone, iPad) or <strong>SSH key</strong> (Android).</li>
           <li>On first connect, GitSync.md shows the server’s SHA-256 fingerprint. Compare it with the bitbucket.org fingerprints Atlassian publishes on the <a href="https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/" target="_blank" rel="noopener">same SSH page</a> before you tap <strong>Trust Host</strong>. Trust it only if it matches.</li>

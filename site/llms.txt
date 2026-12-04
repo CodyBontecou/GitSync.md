@@ -74,6 +74,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Markdown table generator](https://gitsync.md/tools/markdown-table-generator): Client-side tool that builds or edits Markdown tables for GitHub and Obsidian: imports Markdown tables, CSV and spreadsheet TSV, escapes pipes (including wikilink aliases), and writes aligned or compact output for smaller Git diffs.
 - [Markdown preview](https://gitsync.md/tools/markdown-preview): Client-side tool that renders a pasted or opened Markdown note the way GitHub and the way Obsidian show it, lists the Obsidian-only syntax (wikilinks, embeds, callouts, highlights, comments, tags, front matter) that GitHub shows differently, and copies or downloads GitHub-flavored HTML.
 - [GitHub token link builder](https://gitsync.md/tools/github-token-generator): Client-side builder for a pre-filled GitHub fine-grained personal access token link with least-privilege presets for Obsidian Git, Git apps, read-only clones and GitHub Actions publishing. It cannot pre-select the repository.
+- [SSH key generator (Ed25519)](https://gitsync.md/tools/ssh-key-generator): Client-side generator for an Ed25519 SSH key pair using the browser's WebCrypto, so you can make a key on an iPhone: OpenSSH private key, public line and SHA-256 fingerprint, with paste steps for GitHub, GitLab, Codeberg, Bitbucket and GitSync.md. No network requests, no passphrase.
 
 ## Reading this site
 
