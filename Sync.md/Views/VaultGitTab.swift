@@ -442,14 +442,9 @@ struct BranchPickerSheet: View {
 
     private var inventory: BranchInventory { state.branchesByRepo[repoID] ?? .empty }
 
-    /// Remote branches without a local counterpart can be checked out too.
-    private var remoteOnly: [GitBranchInfo] {
-        let local = Set(inventory.local.map(\.shortName))
-        return inventory.remote.filter { branch in
-            guard let name = branch.shortName.split(separator: "/", maxSplits: 1).last.map(String.init) else { return false }
-            return name != "HEAD" && !local.contains(name)
-        }
-    }
+    /// Remote branches without a local counterpart can be checked out too:
+    /// picking one creates a local branch that tracks it (issue #201).
+    private var remoteOnly: [GitBranchInfo] { inventory.remoteOnly }
 
     var body: some View {
         NavigationStack {
@@ -468,7 +463,7 @@ struct BranchPickerSheet: View {
                     TideGroupedCard {
                         ForEach(Array(remoteOnly.enumerated()), id: \.element.id) { index, branch in
                             if index > 0 { TideRowDivider() }
-                            branchButton(branch.shortName, detail: nil, isCurrent: false)
+                            remoteBranchButton(branch)
                         }
                     }
                 }
@@ -477,9 +472,50 @@ struct BranchPickerSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Close")) { dismiss() }.tint(Tide.ink)
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    // Fetch so branches pushed from another device show up.
+                    Button {
+                        Task { await state.fetchRemote(repoID: repoID) }
+                    } label: {
+                        Label(String(localized: "Fetch"), systemImage: "arrow.down.circle")
+                    }
+                    .tint(Tide.ink)
+                    .disabled(state.isSyncing)
+                    .accessibilityIdentifier("branchPicker.fetch")
+                }
             }
             .task { await state.loadBranches(repoID: repoID) }
         }
+    }
+
+    private func remoteBranchButton(_ branch: GitBranchInfo) -> some View {
+        Button {
+            Task {
+                await state.checkoutRemoteBranch(repoID: repoID, remoteName: branch.shortName)
+                dismiss()
+            }
+        } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(branch.localNameForRemote ?? branch.shortName)
+                        .font(TideFont.mono(15, .semibold, relativeTo: .body))
+                        .foregroundStyle(Tide.ink)
+                    Text(String(localized: "Check out from \(branch.shortName)"))
+                        .font(TideFont.mono(11))
+                        .foregroundStyle(Tide.inkFaint)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "icloud.and.arrow.down")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(Tide.inkFaint)
+                    .accessibilityHidden(true)
+            }
+            .frame(minHeight: 52)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(state.isSyncing)
+        .accessibilityIdentifier("branchPicker.remote.\(branch.shortName)")
     }
 
     private func branchButton(_ name: String, detail: String?, isCurrent: Bool) -> some View {
@@ -527,6 +563,7 @@ struct VaultBranchesScreen: View {
     @State private var pendingMerge: GitBranchInfo?
 
     private var inventory: BranchInventory { state.branchesByRepo[repoID] ?? .empty }
+    private var remoteOnlyIDs: Set<String> { Set(inventory.remoteOnly.map(\.id)) }
 
     var body: some View {
         TideToolScreen(title: String(localized: "Branches"), subtitle: state.repo(id: repoID)?.displayName) {
@@ -575,6 +612,16 @@ struct VaultBranchesScreen: View {
                                 .font(TideFont.mono(14))
                                 .foregroundStyle(Tide.inkMid)
                             Spacer()
+                            if remoteOnlyIDs.contains(branch.id) {
+                                Button(String(localized: "Check out")) {
+                                    Task { await state.checkoutRemoteBranch(repoID: repoID, remoteName: branch.shortName) }
+                                }
+                                .font(TideFont.sans(13, .semibold))
+                                .tint(Tide.ink)
+                                .disabled(state.isSyncing)
+                                .accessibilityLabel(String(localized: "Check out \(branch.shortName) as a local branch"))
+                                .accessibilityIdentifier("branches.checkoutRemote.\(branch.shortName)")
+                            }
                         }
                         .frame(minHeight: 46)
                     }

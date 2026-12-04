@@ -322,6 +322,11 @@ final class SerializedGitRepository: GitRepositoryProtocol, @unchecked Sendable 
         try await run { try await $0.switchBranch(name: name) }
     }
 
+    @discardableResult
+    func checkoutRemoteBranch(remoteName: String) async throws -> String {
+        try await run { try await $0.checkoutRemoteBranch(remoteName: remoteName) }
+    }
+
     func deleteBranch(name: String) async throws {
         try await run { try await $0.deleteBranch(name: name) }
     }
