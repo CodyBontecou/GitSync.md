@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">プルが完了していません</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="other">%d 件のファイルが前回のプルより前のバージョンのままです。「更新を完了」をタップして最新にしてください。今コミットすると、取り込んだ変更が元に戻ります。</item>
+    </plurals>
+    <string name="pending_checkout_action">更新を完了</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="other">%d 件のファイルを最新バージョンに更新しました。</item>
+    </plurals>
+    <string name="pending_checkout_kept">次のファイルはこのデバイスで変更されていたため、あなたのバージョンを残しました: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="other">%d 件のファイルをまだ更新できません。ボールトを編集している可能性のある他のアプリを閉じて、もう一度お試しください。</item>
+    </plurals>
+</resources>

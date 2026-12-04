@@ -1211,7 +1211,11 @@ final class GitTrackingRemovalServiceTests: XCTestCase {
     /// content or modification time change. The removal service correctly
     /// treats that as a change after review, so wait until every metadata
     /// entry has kept the same status for a quiet window before inspecting.
-    private func waitForMetadataToSettle(_ root: URL, quietWindow: TimeInterval = 0.3, timeout: TimeInterval = 5) async throws {
+    // The simulator touches the ctime of new files in Documents some time after
+    // they are created (about 100 ms when idle, later when the machine is busy;
+    // a 300 ms window still lost that race about 1 run in 8). Wait for a full
+    // second of no change before reviewing. The service's checks stay exact.
+    private func waitForMetadataToSettle(_ root: URL, quietWindow: TimeInterval = 1.0, timeout: TimeInterval = 10) async throws {
         func statuses() throws -> [String: [Int]] {
             var result: [String: [Int]] = [:]
             let metadata = root.appendingPathComponent(".git", isDirectory: true)
