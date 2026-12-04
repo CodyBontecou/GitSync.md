@@ -34,4 +34,4 @@ Coordinate exceptions: the vault row, the Git and Files tabs, the Switch button,
 
 ## Not covered on device
 
-Push and pull on the new branch are covered by the unit test against real repositories, not by the e2e test. The Android app is unchanged.
+Push and pull on the new branch are covered by the unit test against real repositories, not by the e2e test. The Android app is unchanged: Android does not have remote-only branch checkout yet, recorded in `android/FEATURE_PARITY.md` ("Remote-only branch checkout as a tracking branch") for a follow-up.
