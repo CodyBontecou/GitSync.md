@@ -674,6 +674,15 @@ enum MarketingDemoSeeder {
             if scenario == "stale-worktree" {
                 try UITestGitFixtures.moveBranchToOriginWithoutCheckout(atPath: vaultURL.path)
             }
+            // Issue #201: another machine pushed a new branch after this vault
+            // was cloned. It is not fetched yet, so it appears only after Fetch.
+            if scenario == "remote-branch" {
+                var desktopFiles = files
+                desktopFiles["notes/desktop.md"] = Data("# Desktop\n\nWritten on the desktop branch.\n".utf8)
+                try UITestGitFixtures.commitToBare(
+                    atPath: remotePath, files: desktopFiles, message: "Desktop branch note", branch: "desktop/feature-x"
+                )
+            }
             if isDirty {
                 try Data("# Git Tools Fixture\n\nUnstaged local note.\n".utf8)
                     .write(to: vaultURL.appendingPathComponent("README.md"))
@@ -891,13 +900,16 @@ enum UITestGitFixtures {
     // MARK: - Bare Remote Construction
 
     /// Creates (or advances) a bare repository at `path`, committing `files`
-    /// as a full-tree snapshot onto `refs/heads/main` and pointing HEAD at it.
+    /// as a full-tree snapshot onto `refs/heads/<branch>` (default `main`) and
+    /// pointing HEAD at main. A new branch starts from main's tip.
     @discardableResult
     static func commitToBare(
         atPath path: String,
         files: [String: Data],
-        message: String
+        message: String,
+        branch: String = "main"
     ) throws -> String {
+        let branchRef = "refs/heads/\(branch)"
         let fm = FileManager.default
         if !fm.fileExists(atPath: path) {
             try fm.createDirectory(atPath: path, withIntermediateDirectories: true)
@@ -925,7 +937,10 @@ enum UITestGitFixtures {
         defer { if let parentCommit { git_commit_free(parentCommit) } }
         var ref: OpaquePointer?
         defer { if let ref { git_reference_free(ref) } }
-        let lookup = git_reference_lookup(&ref, repo, "refs/heads/main")
+        var lookup = git_reference_lookup(&ref, repo, branchRef)
+        if lookup != 0 {
+            lookup = git_reference_lookup(&ref, repo, "refs/heads/main")
+        }
         if lookup == 0, let target = git_reference_target(ref) {
             var targetCopy = target.pointee
             try check(git_commit_lookup(&parentCommit, repo, &targetCopy), "lookup parent")
@@ -936,13 +951,13 @@ enum UITestGitFixtures {
             var parents: [OpaquePointer?] = [parentCommit]
             try parents.withUnsafeMutableBufferPointer { buffer in
                 try check(
-                    git_commit_create(&commitID, repo, "refs/heads/main", sig, sig, nil, message, tree, 1, buffer.baseAddress),
+                    git_commit_create(&commitID, repo, branchRef, sig, sig, nil, message, tree, 1, buffer.baseAddress),
                     "commit \(message)"
                 )
             }
         } else {
             try check(
-                git_commit_create(&commitID, repo, "refs/heads/main", sig, sig, nil, message, tree, 0, nil),
+                git_commit_create(&commitID, repo, branchRef, sig, sig, nil, message, tree, 0, nil),
                 "initial commit \(message)"
             )
         }

@@ -1,0 +1,148 @@
+# Issue #201: check out a branch that exists only on the remote (pushed from
+# another machine) as a local tracking branch. Expects: the branch picker shows
+# only local branches until Fetch; after Fetch, desktop/feature-x is listed
+# under "On remote"; tapping it checks it out, the Git tab shows it tracking
+# origin/desktop/feature-x with 0 ahead / 0 behind, and the working tree has
+# the file that exists only on that branch (notes/desktop.md).
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (recorded on an
+# iPhone 17, English locale). Never run it on a real phone: the
+# `-UITestGitToolsFixture remote-branch` launch argument replaces the app's
+# vault list. Local-only fixture (file:// bare remote under
+# /tmp/syncmd-uitest-fixtures, branch added to the remote after the clone); no
+# network, accounts or personal data.
+# Side effects: resets the fixture area and the app's Documents/git-tools-fixture
+# folder and repo list on the simulator.
+#
+# Coordinate exceptions: SwiftUI ids and labels are in the accessibility tree
+# but not in the simulator runner's native tree (same constraint as
+# issue180-*.yaml); the recorder's role-only AXScrollArea fallback is not the
+# intended control. Each point is the element's frame centre from `describe`
+# on the iPhone 17; the raw wait after each tap proves it. Waits stay raw
+# `tool: await-ui-element` for the same reason.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch with the remote-branch fixture (origin has desktop/feature-x, not
+      fetched yet). Expect Home with the fixture vault
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestGitToolsFixture
+          - remote-branch
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.git-tools-fixture
+      timeoutMs: 15000
+  - await: { idle: true }
+  - echo: Home shows the fixture vault on main. Open it; expect the vault screen
+  # Coordinate exception: the fixture vault row (home.vault.git-tools-fixture,
+  # frame 0.085,0.322,0.831,0.075), the only row on Home.
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.36
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.title
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Vault open on main. Open the Git tab; expect the Switch branch button
+  # Coordinate exception: the "Git" segment of the vault tabs (frame
+  # 0.733,0.537,0.217,0.039).
+  - tool: gesture-tap
+    args:
+      x: 0.841
+      y: 0.556
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: gitTab.switchBranch
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Git tab on main. Tap Switch; expect the branch picker with its Fetch button
+  # Coordinate exception: the Switch button (gitTab.switchBranch, frame
+  # 0.723,0.616,0.192,0.05).
+  - tool: gesture-tap
+    args:
+      x: 0.819
+      y: 0.641
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: branchPicker.fetch
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Picker lists only local branches. Tap Fetch; expect
+      origin/desktop/feature-x under On remote
+  - tap:
+      id: arrow.down.circle
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: branchPicker.remote.origin/desktop/feature-x
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: Tap desktop/feature-x under On remote. Expect the picker to close and the
+      Git tab to show desktop/feature-x tracking origin/desktop/feature-x, 0
+      ahead, 0 behind
+  # Coordinate exception: the remote branch row
+  # (branchPicker.remote.origin/desktop/feature-x, frame 0.101,0.787,0.798,0.057).
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.815
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: gitTab.currentBranch
+      expectedText: desktop/feature-x
+      textMatch: equals
+      timeoutMs: 15000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: vs origin/desktop/feature-x · 0 ahead · 0 behind
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: On desktop/feature-x. Open the Files tab and the notes folder; expect
+      desktop.md, which exists only on the remote branch
+  # Coordinate exception: the "Files" segment of the vault tabs (frame
+  # 0.278,0.537,0.217,0.039).
+  - tool: gesture-tap
+    args:
+      x: 0.386
+      y: 0.556
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: notes, 2
+      timeoutMs: 10000
+  - await: { idle: true }
+  # Coordinate exception: the notes folder row (frame 0.08,0.656,0.841,0.052).
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.682
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: desktop.md
+      timeoutMs: 10000

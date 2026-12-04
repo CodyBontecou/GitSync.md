@@ -215,6 +215,7 @@ struct VaultGitTab: View {
                             .foregroundStyle(Tide.ink)
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
+                            .accessibilityIdentifier("gitTab.currentBranch")
                     }
                     Spacer(minLength: 8)
                     Button { showBranchPicker = true } label: {
@@ -230,6 +231,7 @@ struct VaultGitTab: View {
                     .buttonStyle(.plain)
                     .disabled(state.isSyncing)
                     .accessibilityHint(String(localized: "Choose another branch to check out"))
+                    .accessibilityIdentifier("gitTab.switchBranch")
                 }
                 upstreamLine
             }
