@@ -149,7 +149,7 @@
       "name": "Can I sync Obsidian with GitHub for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On desktop computers, yes. GitHub Free includes unlimited private repositories, and Git and the community Obsidian Git plugin are free. On a phone you need a Git client that can reach the vault folder. GitSync.md is free to download and costs $9.99 once to unlock on iPhone and iPad, and $9.99 once on Android. GitHub blocks files over 100 MiB, so very large attachments need Git LFS or another home."
+        "text": "On desktop computers, yes. GitHub Free includes unlimited private repositories, and Git and the community Obsidian Git plugin are free. On a phone you need a Git client that can reach the vault folder. GitSync.md is free to download and costs $9.99 once to unlock on iPhone and iPad, and $9.99 once to unlock on Android. GitHub blocks files over 100 MiB, so very large attachments need Git LFS or another home."
       }
     },
     {
@@ -305,7 +305,7 @@
         <h2 id="free-options">Free and one-time ways to sync</h2>
         <ul>
           <li><strong>iCloud Drive (Apple devices only).</strong> Obsidian recommends it for macOS, iOS and iPadOS. It warns that “iCloud Drive on Windows may lead to file duplication or corruption”, and there is no iCloud Drive app for Android or Linux. The free tier is 5 GB, shared with backups and photos; iCloud+ starts at $0.99 a month for 50 GB in the US (<a href="https://support.apple.com/en-us/108047">Apple’s iCloud+ plans</a>).</li>
-          <li><strong>Git with a private GitHub repository.</strong> GitHub Free includes unlimited private repositories (<a href="https://github.com/pricing">GitHub pricing</a>). On a computer, Git and the community Obsidian Git plugin are free. A phone needs a Git client that can reach the vault folder: GitSync.md is free to download, with a $9.99 one-time unlock on iPhone and iPad and $9.99 once on Android. Follow <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>.</li>
+          <li><strong>Git with a private GitHub repository.</strong> GitHub Free includes unlimited private repositories (<a href="https://github.com/pricing">GitHub pricing</a>). On a computer, Git and the community Obsidian Git plugin are free. A phone needs a Git client that can reach the vault folder: GitSync.md is free to download, with a $9.99 one-time unlock on iPhone and iPad and on Android. Follow <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>.</li>
           <li><strong>Syncthing and third-party plugins.</strong> Obsidian’s guide describes Syncthing as decentralized sync that works best with one device always on, and lists it as not officially supported on iOS. Other services and plugins exist; check each one’s own documentation.</li>
         </ul>
         <p>Obsidian keeps an overview of all of these in <a href="https://obsidian.md/help/sync-notes">Sync your notes across devices</a>. Whichever you choose, use one sync method per vault.</p>
@@ -327,7 +327,7 @@
         <h3>Is 1 GB of Obsidian Sync storage enough?</h3>
         <p>For a text-only vault, usually yes: a Markdown note is a few kilobytes. Attachments and version history fill it faster, because Obsidian counts both toward the storage limit. Standard also skips any file over 5 MB, so a vault with large PDFs, images or recordings may need Sync Plus.</p>
         <h3>Can I sync Obsidian with GitHub for free?</h3>
-        <p>On desktop computers, yes. GitHub Free includes unlimited private repositories, and Git and the community Obsidian Git plugin are free. On a phone you need a Git client that can reach the vault folder. GitSync.md is free to download and costs $9.99 once to unlock on iPhone and iPad, and $9.99 once on Android. GitHub blocks files over 100 MiB, so very large attachments need Git LFS or another home.</p>
+        <p>On desktop computers, yes. GitHub Free includes unlimited private repositories, and Git and the community Obsidian Git plugin are free. On a phone you need a Git client that can reach the vault folder. GitSync.md is free to download and costs $9.99 once to unlock on iPhone and iPad, and $9.99 once to unlock on Android. GitHub blocks files over 100 MiB, so very large attachments need Git LFS or another home.</p>
         <h3>Does a private GitHub repository encrypt my notes?</h3>
         <p>No. A private repository limits who can open it, and HTTPS or SSH protects the transfer, but the notes are not end-to-end encrypted: GitHub can read them. Obsidian Sync uses end-to-end encryption by default. If your notes need that, choose Sync or encrypt them yourself before they reach the repository.</p>
 
@@ -355,7 +355,7 @@
           <a class="store-badge store-badge-apple" href="/v/web-homepage-120" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>
@@ -548,7 +548,7 @@ var PRICES = {
     if (!r.nonApple.length) verdict += " On Apple devices only, iCloud costs " + usd(r.icloudPerYear * x.years) + " over the same period.";
     html += '<p class="calc-verdict">' + esc(verdict) + '</p>';
     if (r.mobile.length) {
-      html += '<p>Choose Git? GitSync.md is free to download, then $9.99 once on iPhone/iPad and on Android, with no subscription. <a href="/v/web-homepage-120" target="_blank" rel="noopener">Get it on the App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>, then follow <a href="/blog/sync-obsidian-github">the setup guide</a>.</p>';
+      html += '<p>Choose Git? GitSync.md is free to download, then $9.99 once to unlock on iPhone/iPad and on Android, with no subscription. <a href="/v/web-homepage-120" target="_blank" rel="noopener">Get it on the App Store</a> or <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>, then follow <a href="/blog/sync-obsidian-github">the setup guide</a>.</p>';
     } else {
       html += '<p>Choose Git? Follow <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a> to set up the repository and desktop plugin.</p>';
     }
