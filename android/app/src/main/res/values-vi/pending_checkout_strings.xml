@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull chưa hoàn tất</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="other">%d tệp vẫn còn phiên bản từ trước lần pull gần nhất. Nhấn Hoàn tất cập nhật để cập nhật. Nếu commit bây giờ, các thay đổi được kéo về sẽ bị hoàn tác.</item>
+    </plurals>
+    <string name="pending_checkout_action">Hoàn tất cập nhật</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="other">Đã cập nhật %d tệp lên phiên bản mới nhất.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Các tệp này đã thay đổi trên thiết bị này và giữ phiên bản của bạn: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="other">Vẫn chưa thể cập nhật %d tệp. Hãy đóng các ứng dụng khác có thể đang chỉnh sửa kho dữ liệu rồi thử lại.</item>
+    </plurals>
+</resources>

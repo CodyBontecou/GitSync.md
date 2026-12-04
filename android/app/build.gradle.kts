@@ -110,9 +110,9 @@ android {
     }
     
     lint {
-        // Release CI runs :app:lintRelease. The baseline holds only the errors that were on main when
-        // that gate was added (6 MissingTranslation errors for pending_checkout_strings.xml), so new
-        // errors fail it and warnings stay visible. Delete an entry once its strings are translated.
+        // Release CI runs :app:lintRelease, so new errors fail it and warnings stay visible. The baseline
+        // is empty: its 6 MissingTranslation entries for pending_checkout_strings.xml were removed once
+        // those strings were translated (#221). Keep it empty; fix new errors instead of baselining them.
         baseline = file("lint-baseline.xml")
     }
 
