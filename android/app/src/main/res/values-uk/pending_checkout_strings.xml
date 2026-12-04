@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull не завершено</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d файл досі має версію до останнього Pull. Натисніть «Завершити оновлення», щоб оновити його. Коміт зараз скасує цю вхідну зміну.</item>
+        <item quantity="few">%d файли досі мають версії до останнього Pull. Натисніть «Завершити оновлення», щоб оновити їх. Коміт зараз скасує ці вхідні зміни.</item>
+        <item quantity="many">%d файлів досі мають версії до останнього Pull. Натисніть «Завершити оновлення», щоб оновити їх. Коміт зараз скасує ці вхідні зміни.</item>
+        <item quantity="other">%d файлу досі мають версії до останнього Pull. Натисніть «Завершити оновлення», щоб оновити їх. Коміт зараз скасує ці вхідні зміни.</item>
+    </plurals>
+    <string name="pending_checkout_action">Завершити оновлення</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">Оновлено %d файл до останньої версії.</item>
+        <item quantity="few">Оновлено %d файли до останньої версії.</item>
+        <item quantity="many">Оновлено %d файлів до останньої версії.</item>
+        <item quantity="other">Оновлено %d файлу до останньої версії.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Ці файли змінено на цьому пристрої, і для них збережено вашу версію: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">Не вдалося оновити файлів: %d. Закрийте інші застосунки, які можуть редагувати сховище, і спробуйте ще раз.</item>
+        <item quantity="few">Не вдалося оновити файлів: %d. Закрийте інші застосунки, які можуть редагувати сховище, і спробуйте ще раз.</item>
+        <item quantity="many">Не вдалося оновити файлів: %d. Закрийте інші застосунки, які можуть редагувати сховище, і спробуйте ще раз.</item>
+        <item quantity="other">Не вдалося оновити файлів: %d. Закрийте інші застосунки, які можуть редагувати сховище, і спробуйте ще раз.</item>
+    </plurals>
+</resources>

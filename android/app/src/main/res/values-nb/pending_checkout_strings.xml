@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull ble ikke fullført</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d fil har fortsatt versjonen fra før siste pull. Trykk på Fullfør oppdatering for å oppdatere den. En commit nå ville angre den innkommende endringen.</item>
+        <item quantity="other">%d filer har fortsatt versjonene fra før siste pull. Trykk på Fullfør oppdatering for å oppdatere dem. En commit nå ville angre de innkommende endringene.</item>
+    </plurals>
+    <string name="pending_checkout_action">Fullfør oppdatering</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d fil oppdatert til nyeste versjon.</item>
+        <item quantity="other">%d filer oppdatert til nyeste versjon.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Disse filene ble endret på denne enheten og beholdt din versjon: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d fil kunne fortsatt ikke oppdateres. Lukk andre apper som kan redigere hvelvet, og prøv igjen.</item>
+        <item quantity="other">%d filer kunne fortsatt ikke oppdateres. Lukk andre apper som kan redigere hvelvet, og prøv igjen.</item>
+    </plurals>
+</resources>
