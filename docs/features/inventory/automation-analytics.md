@@ -91,45 +91,13 @@ Source of truth: `Sync.md/CHANGELOG.md` (Keep a Changelog format, sections Added
 - Settings → What's new and the sheet's "Full changelog" button show the full history (`allVersions`). A Media switch in the sheet (stored as `whatsNew.mediaPreference`) overrides the per-entry show/hide toggles.
 - Android mirrors this from `android/CHANGELOG.android.md` (see `android/FEATURE_PARITY.md`); the same CI check requires an entry for the Android versionName.
 
-## 6. Onboarding Analytics (iOS client)
+## 6. Onboarding analytics (removed 2026-12-05)
 
-Files: `Sync.md/Analytics/OnboardingAnalyticsEvent.swift`, `OnboardingAnalyticsFunnel.swift`, `OnboardingAnalyticsClient.swift`, `OnboardingAnalyticsTransport.swift`, `CloudflareOnboardingAnalyticsTransport.swift`.
+The app collects no analytics. The onboarding and paywall events (`Sync.md/Analytics/`) were removed; `Sync.md/Services/RetiredAnalytics.swift` drops any queued events on launch and keeps an earlier version's installation ID, read-only, for privacy requests. Git history has the old client (`git log -- Sync.md/Analytics`).
 
-### Event taxonomy (`OnboardingAnalyticsEventName`)
-| case | wire name |
-|---|---|
-| onboardingStarted | sync_onboarding_started |
-| onboardingStepViewed | sync_onboarding_step_viewed |
-| onboardingAuthStarted | sync_onboarding_auth_started |
-| onboardingAuthCompleted | sync_onboarding_auth_completed |
-| onboardingSaveLocationSelected | sync_onboarding_save_location_selected |
-| onboardingCompleted | sync_onboarding_completed |
+## 7. Onboarding Analytics Worker (Cloudflare, retired)
 
-Property keys (whitelist): `appVersion`, `buildNumber`, `platform`, `onboardingStep`, `authMethod`, `authOutcome`, `saveLocationPreference`, `errorCategory`.
-- platform: ios/macos; steps: welcome, edit_anywhere, full_git, account_choice, github_sign_in, personal_access_token, save_location, demo, ready; authMethod: github_oauth, personal_access_token, none, demo; authOutcome: started, succeeded, failed, skipped; saveLocationPreference: default_app_folder, custom_folder; errorCategory: network_unavailable, configuration_unavailable, auth_failed, unknown.
-- Sanitizers: appVersion digits/dots, 1–4 segments, ≤20 chars; buildNumber digits, 1–12. Privacy contract prohibits repo URLs, paths, branches, author identity, tokens, SSH keys, folder names, GitHub usernames, raw device IDs, IPs, user agents, free-form text.
-
-### Funnel helpers (`OnboardingAnalyticsFunnel.swift`)
-`trackOnboardingStarted(step:)`, `trackOnboardingStepViewed(_:)`, `trackOnboardingAuthStarted(method:)`, `trackOnboardingAuthCompleted(method:outcome:errorCategory:)`, `trackOnboardingSaveLocationSelected(preference:)`, `trackOnboardingCompleted(authMethod:saveLocationPreference:)`.
-
-### Client (`OnboardingAnalyticsClient.swift`)
-- `shared` singleton. Offline-safe queue in UserDefaults `onboarding.analytics.queue.v1`, cap 50 (FIFO trim), stable lowercased-UUID `eventId` at enqueue.
-- `track` → enqueue + async flush loop (utility priority), one payload at a time; on transport failure retries after 30s (0s in DEBUG when `UITEST_ANALYTICS_TRANSPORT=offline` → always-failing `OfflineOnboardingAnalyticsTransport`). `flushAndWait()` async API.
-- Opt-out: DEBUG requires `ONBOARDING_ANALYTICS_ENABLED=1`; release always enabled (no user-facing opt-out toggle found in this domain).
-
-### Transport (`CloudflareOnboardingAnalyticsTransport.swift`)
-- Default production endpoint `https://sync-md-onboarding-analytics.costream.workers.dev`; POST `<base>/v1/events` (auto-appended unless path already ends in /v1/events).
-- Config precedence: env `ONBOARDING_ANALYTICS_ENDPOINT_URL` / `ONBOARDING_ANALYTICS_INGEST_TOKEN` → Info.plist keys → default endpoint. Token sanitized (rejects `$(…)`, "replace_with", "your_"). Release requires https; DEBUG allows http for localhost/127.0.0.1/::1 only. Bearer Authorization if token present.
-- Body `{installId, events:[payload]}`; install ID = persisted UUID (UserDefaults `onboarding.analytics.install_id.v1`, v1–5 validated). Timeout 10s; non-2xx → `URLError(.badServerResponse)` (retried from queue). `NoOpOnboardingAnalyticsTransport` fallback if no valid endpoint.
-
-## 7. Onboarding Analytics Worker (Cloudflare)
-
-`worker/onboarding-analytics/`: wrangler `sync-md-onboarding-analytics`, D1 DB binding `sync-md-onboarding-analytics`, cron `29 3 * * *`, vars MAX_BATCH_SIZE=50, RETENTION_DAYS=90. Source `src/index.ts`:
-- `GET /health` → `{ok:true, service:"sync-md-onboarding-analytics"}`.
-- `POST /v1/events`: optional Bearer `INGEST_TOKEN` (401 unauthorized); body cap 64KB (413 `body_too_large`); errors `invalid_json`, `empty_batch`, `batch_too_large`, `unknown_event_name`, `unknown_property:<k>`, `invalid_property:<k>`, `invalid_property_type:<k>`, `unknown_property_value:<k>`, `invalid_event_id`, `invalid_install_id` (UUID v1–5 regex, header or body). Duplicates deduped via `INSERT OR IGNORE`; D1 batch insert. Response `{ok:true, accepted:N}`. Schema includes future paywall columns (`paywall_context`, `free_repo_slots_used/remaining`, `product_id`, `purchase_outcome`) always inserted NULL today.
-- `DELETE /v1/installations/current` with `x-installation-id` + Bearer `DELETION_TOKEN` (503 `deletion_unavailable` if unset) → per-install deletion.
-- Scheduled cron deletes events older than RETENTION_DAYS (clamped 1–365, default 90).
-- CORS `*`, `cache-control: no-store`; documented no IP/UA/URL logging.
+`worker/onboarding-analytics/` answers `POST /v1/events` from older app versions with 204 and stores nothing. Its daily cron still deletes rows past `RETENTION_DAYS` (90), and `DELETE /v1/installations/current` (Bearer `DELETION_TOKEN`) still serves privacy requests. See its README.
 
 ## 8. Test coverage evidence
 

@@ -51,6 +51,7 @@ struct Sync_mdApp: App {
     @AppStorage(AppAppearance.storageKey) private var appearanceRaw = AppAppearance.system.rawValue
 
     init() {
+        RetiredAnalytics.removeLeftovers()
         #if DEBUG
         // Deterministic signed-out starting state for UI regression tests
         // (SyncMDUITests). Never compiled into release builds.

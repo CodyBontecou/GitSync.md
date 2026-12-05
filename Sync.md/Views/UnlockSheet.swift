@@ -4,8 +4,6 @@ import SwiftUI
 /// passes its check, or before linking/publishing when the app is locked.
 /// Styled like `BackgroundSyncUpgradeSheet`.
 struct UnlockSheet: View {
-    /// Where the sheet was opened, for paywall analytics.
-    let context: OnboardingAnalyticsPaywallContext
     /// Vault this unlock is for ("notes"), when it came from a vault check.
     var vaultName: String? = nil
     /// Mono stamp under the rail ("238 MB · checked, ready to clone").
@@ -143,10 +141,6 @@ struct UnlockSheet: View {
         .interactiveDismissDisabled(unlock.isPurchasing)
         .task {
             await unlock.loadProduct()
-            OnboardingAnalyticsClient.shared.trackPaywallViewed(
-                context: context,
-                productLoaded: unlock.product != nil
-            )
         }
         // A purchase can land outside `purchase()`'s return value: an Ask to
         // Buy approval, a sheet that reported cancel after the charge went
@@ -191,31 +185,18 @@ struct UnlockSheet: View {
 
     private func buy() {
         message = nil
-        let analytics = OnboardingAnalyticsClient.shared
-        analytics.trackPaywallPurchaseStarted(context: context)
         Task {
             switch await unlock.purchase() {
             case .unlocked:
-                analytics.trackPaywallPurchaseCompleted(context: context, outcome: .unlocked)
                 finish()
             case .pending:
-                analytics.trackPaywallPurchaseCompleted(context: context, outcome: .pending)
                 message = String(localized: "Waiting for approval. Your vault clones as soon as the purchase goes through.")
             case .failed(let reason):
-                analytics.trackPaywallPurchaseCompleted(
-                    context: context,
-                    outcome: .failed,
-                    errorCategory: unlock.product == nil ? .productUnavailable : .unknown
-                )
                 message = reason
             case .cancelled:
                 // StoreKit can report a cancel even though the transaction
                 // completed; re-read entitlements before leaving the paywall up.
                 await unlock.refresh()
-                analytics.trackPaywallPurchaseCompleted(
-                    context: context,
-                    outcome: unlock.isUnlocked ? .unlocked : .cancelled
-                )
                 if unlock.isUnlocked, !didUnlock { finish() }
             }
         }
@@ -225,7 +206,6 @@ struct UnlockSheet: View {
         message = nil
         Task {
             let restored = await unlock.restore()
-            OnboardingAnalyticsClient.shared.trackPaywallRestoreCompleted(context: context, restored: restored)
             if restored {
                 finish()
             } else {
@@ -313,17 +293,13 @@ private struct UnlockPoint: View {
 extension View {
     /// Runs `action` now when the app is unlocked; otherwise presents the
     /// unlock sheet and runs it once the purchase or restore succeeds.
-    func unlockGate(
-        _ pending: Binding<(() -> Void)?>,
-        context: Binding<OnboardingAnalyticsPaywallContext>
-    ) -> some View {
-        modifier(UnlockGateModifier(pending: pending, context: context))
+    func unlockGate(_ pending: Binding<(() -> Void)?>) -> some View {
+        modifier(UnlockGateModifier(pending: pending))
     }
 }
 
 private struct UnlockGateModifier: ViewModifier {
     @Binding var pending: (() -> Void)?
-    @Binding var context: OnboardingAnalyticsPaywallContext
 
     func body(content: Content) -> some View {
         content.sheet(isPresented: Binding(
@@ -331,7 +307,7 @@ private struct UnlockGateModifier: ViewModifier {
             set: { if !$0 { pending = nil } }
         )) {
             let action = pending
-            UnlockSheet(context: context) { action?() }
+            UnlockSheet { action?() }
         }
     }
 }

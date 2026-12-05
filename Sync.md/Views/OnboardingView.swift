@@ -30,8 +30,6 @@ struct OnboardingView: View {
     @State private var appeared = false
     @State private var isSigningIn = false
 
-    private let analytics = OnboardingAnalyticsClient.shared
-
     var body: some View {
         ZStack {
             switch route {
@@ -45,15 +43,13 @@ struct OnboardingView: View {
                 SetupView(onBack: { navigate(to: .welcome) })
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             case .saveLocation:
-                SetupView(startAtSaveLocation: true, completedAuthMethod: .githubOAuth)
+                SetupView(startAtSaveLocation: true)
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             }
         }
         .animation(.easeInOut(duration: 0.3), value: route)
         .opacity(appeared ? 1 : 0)
         .onAppear {
-            analytics.trackOnboardingStarted(step: .welcome)
-            analytics.trackOnboardingStepViewed(.welcome)
             withAnimation(.easeOut(duration: 0.5)) {
                 appeared = true
             }
@@ -155,7 +151,6 @@ struct OnboardingView: View {
             .accessibilityIdentifier("onboarding.continueWithGitHub")
 
             Button {
-                analytics.trackOnboardingStepViewed(.accountChoice)
                 markSeen()
                 navigate(to: .otherWays)
             } label: {
@@ -212,29 +207,18 @@ struct OnboardingView: View {
 
     private func continueWithGitHub() {
         guard !isSigningIn else { return }
-        analytics.trackOnboardingAuthStarted(method: .githubOAuth)
-        analytics.trackOnboardingStepViewed(.githubSignIn)
         isSigningIn = true
         Task {
             await state.signInWithGitHub()
             isSigningIn = false
             if state.isSignedIn {
-                analytics.trackOnboardingAuthCompleted(method: .githubOAuth, outcome: .succeeded)
                 markSeen()
                 navigate(to: .saveLocation)
-            } else {
-                analytics.trackOnboardingAuthCompleted(
-                    method: .githubOAuth,
-                    outcome: .failed,
-                    errorCategory: .authFailed
-                )
             }
         }
     }
 
     private func startDemo() {
-        analytics.trackOnboardingAuthCompleted(method: .demo, outcome: .succeeded)
-        analytics.trackOnboardingCompleted(authMethod: .demo, saveLocationPreference: .defaultAppFolder)
         state.activateDemoMode()
         state.hasSeenOnboarding = true
         state.hasCompletedOnboarding = true
