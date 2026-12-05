@@ -517,6 +517,14 @@ enum MarketingDemoSeeder {
         )
 
         // Public, fictional files for deterministic file-browser/editor shots.
+        // `-UITestResetFileSort` clears the saved file sort so a first launch
+        // starts from the default; a relaunch without it keeps the saved choice.
+        if MarketingCapture.isFileBrowserUITestActive,
+           ProcessInfo.processInfo.arguments.contains("-UITestResetFileSort") {
+            UserDefaults.standard.removeObject(forKey: FileBrowserView.sortFieldKey)
+            UserDefaults.standard.removeObject(forKey: FileBrowserView.sortAscendingKey)
+        }
+
         let fileManager = FileManager.default
         let vaultDirectory = repo1.defaultVaultURL
         let gitDirectory = vaultDirectory.appendingPathComponent(".git", isDirectory: true)
@@ -545,6 +553,13 @@ enum MarketingDemoSeeder {
                     atomically: true,
                     encoding: .utf8
                 )
+            // Root files with fixed modification dates (alpha.md older than
+            // zeta.md) so sort-order checks do not depend on seeding time.
+            for (name, time) in [("alpha.md", 1_577_836_800.0), ("zeta.md", 1_704_067_200.0)] {
+                let url = vaultDirectory.appendingPathComponent(name)
+                try "# \(name)\n".write(to: url, atomically: true, encoding: .utf8)
+                try fileManager.setAttributes([.modificationDate: Date(timeIntervalSince1970: time)], ofItemAtPath: url.path)
+            }
             try "# Meeting Notes\n\nSample notes for the GitSync.md screenshot demo.\n"
                 .write(
                     to: notesDirectory.appendingPathComponent("meeting-notes.md"),

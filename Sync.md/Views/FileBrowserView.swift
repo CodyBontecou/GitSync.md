@@ -75,14 +75,43 @@ struct FileSort: Equatable {
     }
 }
 
+/// Sort control shown in the file list header. Writes the persisted choice
+/// that `FileBrowserListing` and the iPad workspace tree read.
+struct FileSortMenu: View {
+    @AppStorage(FileBrowserView.sortFieldKey) private var sortFieldRaw = FileSort.default.field.rawValue
+    @AppStorage(FileBrowserView.sortAscendingKey) private var sortAscending = FileSort.default.ascending
+
+    var body: some View {
+        Menu {
+            Picker(String(localized: "Sort By"), selection: $sortFieldRaw) {
+                ForEach(FileSortField.allCases) { field in
+                    Text(field.title).tag(field.rawValue)
+                }
+            }
+            Picker(String(localized: "Order"), selection: $sortAscending) {
+                Text(String(localized: "Ascending")).tag(true)
+                Text(String(localized: "Descending")).tag(false)
+            }
+        } label: {
+            Image(systemName: "arrow.up.arrow.down")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Tide.inkMid)
+                .frame(width: 30, height: 30)
+                .background(Circle().fill(Tide.card))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(String(localized: "Sort"))
+        .accessibilityIdentifier("files.sort")
+    }
+}
+
 // MARK: - Full-screen browser
 
 struct FileBrowserView: View {
     @Environment(AppState.self) private var state
     let repoID: UUID
     let relativePath: String
-    @AppStorage(FileBrowserView.sortFieldKey) private var sortFieldRaw = FileSort.default.field.rawValue
-    @AppStorage(FileBrowserView.sortAscendingKey) private var sortAscending = FileSort.default.ascending
 
     private var navTitle: String {
         relativePath.isEmpty
@@ -109,22 +138,6 @@ struct FileBrowserView: View {
                     .foregroundStyle(Tide.ink)
                     .lineLimit(1)
                     .accessibilityAddTraits(.isHeader)
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Picker(String(localized: "Sort By"), selection: $sortFieldRaw) {
-                        ForEach(FileSortField.allCases) { field in
-                            Text(field.title).tag(field.rawValue)
-                        }
-                    }
-                    Picker(String(localized: "Order"), selection: $sortAscending) {
-                        Text(String(localized: "Ascending")).tag(true)
-                        Text(String(localized: "Descending")).tag(false)
-                    }
-                } label: {
-                    Image(systemName: "arrow.up.arrow.down")
-                }
-                .accessibilityLabel(String(localized: "Sort"))
             }
         }
     }
@@ -381,6 +394,8 @@ struct FileBrowserListing: View {
             .font(TideFont.mono(12))
             .accessibilityElement(children: .combine)
 
+            FileSortMenu()
+
             Button {
                 showHiddenFiles.toggle()
             } label: {
@@ -432,6 +447,7 @@ struct FileBrowserListing: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(item.isDirectory ? "files.row.folder" : "files.row.file")
         .contextMenu { actions(for: item) }
     }
 
