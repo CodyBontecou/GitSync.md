@@ -9771,6 +9771,33 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(nested.map(\.relativePath), [".obsidian/app.json"])
     }
 
+    /// Issue #267: sort by name / created / modified, both directions, folders first.
+    func testFileBrowserSortOptions() throws {
+        let fm = FileManager.default
+        let vault = fm.temporaryDirectory.appendingPathComponent("sort-files-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: vault) }
+        try fm.createDirectory(at: vault.appendingPathComponent("Zdir", isDirectory: true), withIntermediateDirectories: true)
+        let base = Date(timeIntervalSince1970: 1_700_000_000)
+        // created order: b, c, a; modified order: b, a, c. Modified stays >= created
+        // because setting an earlier mtime also pulls the creation date back.
+        let specs: [(String, TimeInterval, TimeInterval)] = [("a.md", 200, 300), ("b.md", 100, 200), ("c.md", 150, 400)]
+        for (name, created, modified) in specs {
+            let url = vault.appendingPathComponent(name)
+            fm.createFile(atPath: url.path, contents: nil)
+            try fm.setAttributes([.creationDate: base.addingTimeInterval(created),
+                                  .modificationDate: base.addingTimeInterval(modified)], ofItemAtPath: url.path)
+        }
+        func names(_ field: FileSortField, _ asc: Bool) throws -> [String] {
+            try FileBrowserView.listContents(of: vault, parentRelativePath: "", sort: FileSort(field: field, ascending: asc)).map(\.name)
+        }
+        XCTAssertEqual(try names(.name, true), ["Zdir", "a.md", "b.md", "c.md"])
+        XCTAssertEqual(try names(.name, false), ["Zdir", "c.md", "b.md", "a.md"])
+        XCTAssertEqual(try names(.created, true), ["Zdir", "b.md", "c.md", "a.md"])
+        XCTAssertEqual(try names(.created, false), ["Zdir", "a.md", "c.md", "b.md"])
+        XCTAssertEqual(try names(.modified, true), ["Zdir", "b.md", "a.md", "c.md"])
+        XCTAssertEqual(try names(.modified, false), ["Zdir", "c.md", "a.md", "b.md"])
+    }
+
     // MARK: - RepositoryPushRunner / pushOnly / syncRepository (Issue #32)
 
     /// A status entry that is already staged — the fake never mutates its
