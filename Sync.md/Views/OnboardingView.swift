@@ -29,6 +29,9 @@ struct OnboardingView: View {
     @State private var route: Route = .welcome
     @State private var appeared = false
     @State private var isSigningIn = false
+    /// Why the last "Continue with GitHub" failed, shown inline with a retry
+    /// and a token fallback. Cleared when sign-in starts again.
+    @State private var signInFailure: String?
 
     private let analytics = OnboardingAnalyticsClient.shared
 
@@ -145,8 +148,16 @@ struct OnboardingView: View {
 
     private var actions: some View {
         VStack(spacing: 10) {
+            if let signInFailure, !isSigningIn {
+                signInFailureNote(signInFailure)
+            }
+
             OnboardingPrimaryButton(
-                title: isSigningIn ? String(localized: "Signing in…") : String(localized: "Continue with GitHub"),
+                title: isSigningIn
+                    ? String(localized: "Signing in…")
+                    : (signInFailure == nil
+                        ? String(localized: "Continue with GitHub")
+                        : String(localized: "Try GitHub again")),
                 imageName: "GitHubLogo",
                 isLoading: isSigningIn
             ) {
@@ -159,7 +170,9 @@ struct OnboardingView: View {
                 markSeen()
                 navigate(to: .otherWays)
             } label: {
-                Text(String(localized: "SSH, token or another host"))
+                Text(signInFailure == nil
+                    ? String(localized: "SSH, token or another host")
+                    : String(localized: "Use a token instead"))
                     .font(TideFont.sans(15, .medium, relativeTo: .body))
                     .foregroundStyle(Tide.heroText)
                     .frame(maxWidth: .infinity, minHeight: 54)
@@ -186,6 +199,35 @@ struct OnboardingView: View {
                 .accessibilityIdentifier("onboarding.demo")
             }
         }
+    }
+
+    /// Inline reason for a failed GitHub sign-in. The buttons below it offer
+    /// the retry and the token route, so this only explains.
+    private func signInFailureNote(_ message: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Tide.heroAhead)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(String(localized: "GitHub sign-in didn’t finish."))
+                    .font(TideFont.sans(14, .semibold, relativeTo: .subheadline))
+                    .foregroundStyle(Tide.heroText)
+                Text(message)
+                    .font(TideFont.sans(13, relativeTo: .footnote))
+                    .foregroundStyle(Tide.heroMeta)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(String(localized: "Try again, or sign in with a personal access token."))
+                    .font(TideFont.sans(13, relativeTo: .footnote))
+                    .foregroundStyle(Tide.heroMeta)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Tide.heroLine, lineWidth: 1))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("onboarding.signInFailure")
     }
 
     /// Demo mode is a first-run affordance; it swaps in a seeded demo
@@ -215,18 +257,25 @@ struct OnboardingView: View {
         analytics.trackOnboardingAuthStarted(method: .githubOAuth)
         analytics.trackOnboardingStepViewed(.githubSignIn)
         isSigningIn = true
+        signInFailure = nil
         Task {
-            await state.signInWithGitHub()
+            let result = await state.signInWithGitHub(showsErrorAlert: false)
             isSigningIn = false
-            if state.isSignedIn {
+            switch result {
+            case .signedIn:
                 analytics.trackOnboardingAuthCompleted(method: .githubOAuth, outcome: .succeeded)
                 markSeen()
                 navigate(to: .saveLocation)
-            } else {
+            case .cancelled:
+                // Closing the GitHub sheet is a choice, not a failure: no
+                // error note, and counted apart from real failures.
+                analytics.trackOnboardingAuthCompleted(method: .githubOAuth, outcome: .cancelled)
+            case .failed(let message, let category):
+                signInFailure = message
                 analytics.trackOnboardingAuthCompleted(
                     method: .githubOAuth,
                     outcome: .failed,
-                    errorCategory: .authFailed
+                    errorCategory: category
                 )
             }
         }

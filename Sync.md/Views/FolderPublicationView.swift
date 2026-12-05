@@ -7,10 +7,14 @@ struct FolderPublicationView: View {
     var onComplete: (() -> Void)? = nil
 
     @Environment(AppState.self) private var state
+    @Environment(AppUnlock.self) private var unlock
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var selectedID: UUID?
+    /// Set while the unlock sheet is up; runs the push once unlocked.
+    @State private var pendingUnlock: (() -> Void)? = nil
+    @State private var unlockContext: OnboardingAnalyticsPaywallContext = .publishFolder
     @State private var selectedPaths: Set<String> = []
     @State private var authorName = ""
     @State private var authorEmail = ""
@@ -108,6 +112,7 @@ struct FolderPublicationView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .interactiveDismissDisabled(isBusy)
+            .unlockGate($pendingUnlock, context: $unlockContext)
             .fileImporter(
                 isPresented: $showFolderPicker,
                 allowedContentTypes: [.folder],
@@ -227,7 +232,7 @@ struct FolderPublicationView: View {
                                 : String(localized: "Create public repo & push")),
                         isDisabled: isBusy || !canPrepare || nameAvailability.blocksPublishing
                     ) {
-                        prepareAndPublish(record)
+                        requireUnlock { prepareAndPublish(record) }
                     }
                     .accessibilityIdentifier("folderPublication.prepare")
                 }
@@ -256,11 +261,13 @@ struct FolderPublicationView: View {
                             || repositoryName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                             || (record.remote == nil && nameAvailability.blocksPublishing)
                     ) {
-                        perform {
-                            if record.phase == .prepared {
-                                try await coordinator.updateRepositoryName(id: record.id, name: repositoryName)
+                        requireUnlock {
+                            perform {
+                                if record.phase == .prepared {
+                                    try await coordinator.updateRepositoryName(id: record.id, name: repositoryName)
+                                }
+                                try await state.publishFolderPublication(id: record.id)
                             }
-                            try await state.publishFolderPublication(id: record.id)
                         }
                     }
                     .accessibilityIdentifier("folderPublication.publish")
@@ -1013,6 +1020,17 @@ struct FolderPublicationView: View {
     /// One tap: save the reviewed commit, create the repository, push, and
     /// register the folder. Every phase is journaled by the coordinator, so a
     /// stop or failure resumes from the saved phase instead of starting over.
+    /// Choosing and reviewing a folder is free; the unlock is asked for only
+    /// when the repository would be created and pushed.
+    private func requireUnlock(_ action: @escaping () -> Void) {
+        if unlock.isUnlocked {
+            action()
+        } else {
+            unlockContext = .publishFolder
+            pendingUnlock = action
+        }
+    }
+
     private func prepareAndPublish(_ record: FolderPublicationRecord) {
         let id = record.id
         perform {

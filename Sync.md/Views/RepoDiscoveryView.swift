@@ -20,6 +20,7 @@ struct RepoDiscoveryView: View {
     var onComplete: (() -> Void)? = nil
 
     @Environment(AppState.self) private var state
+    @Environment(AppUnlock.self) private var unlock
     @Environment(\.dismiss) private var dismiss
 
     // MARK: - Scan sources
@@ -61,6 +62,9 @@ struct RepoDiscoveryView: View {
     @State private var isAdding: Bool = false
     @State private var validationMessage: String? = nil
     @State private var showValidationAlert = false
+    /// Set while the unlock sheet is up; runs the add once unlocked.
+    @State private var pendingUnlock: (() -> Void)? = nil
+    @State private var unlockContext: OnboardingAnalyticsPaywallContext = .discoverRepos
 
     private var trimmedAuthorName: String { authorName.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var trimmedAuthorEmail: String { authorEmail.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -120,6 +124,7 @@ struct RepoDiscoveryView: View {
                 AddVaultBottomBar { addButton }
             }
             .toolbar(.hidden, for: .navigationBar)
+            .unlockGate($pendingUnlock, context: $unlockContext)
             .fileImporter(
                 isPresented: $showFolderPicker,
                 allowedContentTypes: [.folder],
@@ -460,6 +465,8 @@ struct RepoDiscoveryView: View {
 
     // MARK: - Add button
 
+    /// Scanning is free; the unlock is asked for only here, once the person
+    /// has seen which clones were found.
     private var addButton: some View {
         BPrimaryButton(
             title: selectedCount == 0
@@ -470,8 +477,14 @@ struct RepoDiscoveryView: View {
             isLoading: isAdding,
             isDisabled: selectedCount == 0 || isAdding
         ) {
-            addSelected()
+            if unlock.isUnlocked {
+                addSelected()
+            } else {
+                unlockContext = .discoverRepos
+                pendingUnlock = { addSelected() }
+            }
         }
+        .accessibilityIdentifier("repoDiscovery.add")
     }
 
     // MARK: - Scanning
