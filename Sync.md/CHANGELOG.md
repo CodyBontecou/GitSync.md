@@ -9,6 +9,14 @@ release straight under `## [X.Y.Z]`. The app shows a version only once it runs t
 so notes can land before the release. The date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when
 convenient. CI (scripts/check_changelog_versions.py) requires an entry for the current version.
 
+## [3.0.6] - 2026-12-05
+
+### Added
+- Sort your files by name, date created or date modified, in ascending or descending order, from the new sort menu in the file list.
+
+### Changed
+- Your sort choice is saved between launches, and the iPad file sidebar uses it too.
+
 ## [3.0.5]
 ### Added
 - Check out a branch that exists only on the remote as a local branch that tracks it.
