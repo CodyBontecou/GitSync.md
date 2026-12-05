@@ -30,19 +30,6 @@ class FakeD1Database {
   }
 }
 
-async function postEvents(body, env = {}) {
-  const db = new FakeD1Database();
-  const request = new Request("https://sync-md-onboarding-analytics.example/v1/events", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
-  });
-
-  const response = await worker.fetch(request, { DB: db, ...env });
-  const json = await response.json();
-  return { db, response, json };
-}
-
 async function deleteEvents(headers = {}, env = {}) {
   const db = new FakeD1Database();
   const request = new Request("https://sync-md-onboarding-analytics.example/v1/installations/current", {
@@ -53,66 +40,32 @@ async function deleteEvents(headers = {}, env = {}) {
   return { db, response, json: response.status === 204 ? undefined : await response.json() };
 }
 
-function baseProperties(extra = {}) {
-  return {
-    appVersion: "1.7.0",
-    buildNumber: "2026053001",
-    platform: "ios",
-    ...extra,
-  };
-}
-
-test("accepts onboarding events and stores onboardingStep in payload_json", async () => {
-  const events = [
-    ["00000000-0000-4000-8000-000000000101", "sync_onboarding_started", "welcome"],
-    ["00000000-0000-4000-8000-000000000102", "sync_onboarding_step_viewed", "account_choice"],
-    ["00000000-0000-4000-8000-000000000103", "sync_onboarding_auth_completed", "github_sign_in"],
-    ["00000000-0000-4000-8000-000000000104", "sync_onboarding_save_location_selected", "save_location"],
-    ["00000000-0000-4000-8000-000000000105", "sync_onboarding_completed", "ready"],
-  ].map(([eventId, eventName, onboardingStep]) => ({
-    eventId,
-    eventName,
-    properties: baseProperties({
-      onboardingStep,
-      authMethod: eventName === "sync_onboarding_auth_completed" ? "github_oauth" : undefined,
-      authOutcome: eventName === "sync_onboarding_auth_completed" ? "succeeded" : undefined,
-      saveLocationPreference: eventName === "sync_onboarding_save_location_selected" ? "custom_folder" : undefined,
+test("retired ingestion acknowledges old clients without storing anything", async () => {
+  const db = new FakeD1Database();
+  const request = new Request("https://sync-md-onboarding-analytics.example/v1/events", {
+    method: "POST",
+    headers: { "content-type": "application/json", authorization: "Bearer anything" },
+    body: JSON.stringify({
+      installId,
+      events: [{ eventName: "sync_paywall_viewed", properties: { appVersion: "3.0", platform: "ios" } }],
     }),
-  }));
+  });
 
-  const { db, response, json } = await postEvents({ installId, events });
+  const response = await worker.fetch(request, { DB: db });
 
+  assert.equal(response.status, 204);
+  assert.equal(request.bodyUsed, false, "the event body is never read");
+  assert.equal(db.preparedSql, "");
+  assert.deepEqual(db.statements, []);
+  assert.deepEqual(db.runValues, []);
+});
+
+test("health reports that ingestion is retired", async () => {
+  const response = await worker.fetch(new Request("https://sync-md-onboarding-analytics.example/health"), {
+    DB: new FakeD1Database(),
+  });
   assert.equal(response.status, 200);
-  assert.deepEqual(json, { ok: true, accepted: events.length });
-  assert.match(db.preparedSql, /onboarding_step/);
-  assert.equal(db.statements.length, events.length);
-
-  const payloadJson = db.statements[3].values.at(-1);
-  assert.equal(JSON.parse(payloadJson).properties.onboardingStep, "save_location");
-});
-
-test("rejects onboardingStep values outside the coarse allowlist", async () => {
-  const { response, json } = await postEvents({
-    installId,
-    eventId: "00000000-0000-4000-8000-000000000201",
-    eventName: "sync_onboarding_step_viewed",
-    properties: baseProperties({ onboardingStep: "folder:/Users/cody/Documents" }),
-  });
-
-  assert.equal(response.status, 400);
-  assert.equal(json.error, "unknown_property_value:onboardingStep");
-});
-
-test("rejects repo URLs and other unknown properties", async () => {
-  const { response, json } = await postEvents({
-    installId,
-    eventId: "00000000-0000-4000-8000-000000000301",
-    eventName: "sync_onboarding_completed",
-    properties: baseProperties({ repoURL: "https://github.com/cody/private.git" }),
-  });
-
-  assert.equal(response.status, 400);
-  assert.equal(json.error, "unknown_property:repoURL");
+  assert.deepEqual(await response.json(), { ok: true, service: "sync-md-onboarding-analytics", ingestion: "retired" });
 });
 
 test("installation deletion is token-authenticated and parameterized", async () => {
@@ -189,58 +142,3 @@ test("scheduled cleanup defaults invalid retention to 90 days", async () => {
   assert.deepEqual(db.runValues, [["-90 days"]]);
 });
 
-test("stores paywall events in the paywall columns", async () => {
-  const events = [
-    ["00000000-0000-4000-8000-000000000501", "sync_paywall_viewed", { errorCategory: "product_unavailable" }],
-    ["00000000-0000-4000-8000-000000000502", "sync_paywall_purchase_started", {}],
-    ["00000000-0000-4000-8000-000000000503", "sync_paywall_purchase_completed", { purchaseOutcome: "cancelled" }],
-    ["00000000-0000-4000-8000-000000000504", "sync_paywall_restore_completed", { purchaseOutcome: "not_found" }],
-  ].map(([eventId, eventName, extra]) => ({
-    eventId,
-    eventName,
-    properties: baseProperties({ paywallContext: "vault_check", productId: "gitsync.md.lifetime", ...extra }),
-  }));
-
-  const { db, response, json } = await postEvents({ installId, events });
-
-  assert.equal(response.status, 200);
-  assert.deepEqual(json, { ok: true, accepted: events.length });
-
-  // Columns: ... paywall_context(10), free_repo_slots_used, free_repo_slots_remaining,
-  // product_id(13), purchase_outcome(14), error_category(15), payload_json.
-  const [viewed, , completed] = db.statements.map((statement) => statement.values);
-  assert.equal(viewed[10], "vault_check");
-  assert.equal(viewed[13], "gitsync.md.lifetime");
-  assert.equal(viewed[15], "product_unavailable");
-  assert.equal(completed[14], "cancelled");
-});
-
-test("rejects paywall values outside the allowlist", async () => {
-  for (const [key, value] of [
-    ["paywallContext", "settings"],
-    ["productId", "com.example.other"],
-    ["purchaseOutcome", "refunded"],
-  ]) {
-    const { response, json } = await postEvents({
-      installId,
-      eventId: "00000000-0000-4000-8000-000000000601",
-      eventName: "sync_paywall_purchase_completed",
-      properties: baseProperties({ [key]: value }),
-    });
-
-    assert.equal(response.status, 400);
-    assert.equal(json.error, `unknown_property_value:${key}`);
-  }
-});
-
-test("rejects retired paid-upfront purchase event names", async () => {
-  const { response, json } = await postEvents({
-    installId,
-    eventId: "00000000-0000-4000-8000-000000000401",
-    eventName: "sync_purchase_finished",
-    properties: baseProperties(),
-  });
-
-  assert.equal(response.status, 400);
-  assert.equal(json.error, "unknown_event_name");
-});

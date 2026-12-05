@@ -26,23 +26,30 @@ enum FeedbackHelper {
         return mailtoURL(subject: subject, body: body)
     }
 
-    /// Creates an explicit user-mediated private request. The opaque onboarding
-    /// ID is an identifier, not a bearer credential, and is included only in
-    /// the user's draft email—never sent automatically or posted publicly.
-    /// Background Sync has no server records (it runs entirely on-device), so
-    /// no installation identifier is collected for it.
+    /// Creates an explicit user-mediated private request. When an earlier
+    /// version sent onboarding analytics, its opaque installation ID is
+    /// included so those records can be found; it is an identifier, not a
+    /// bearer credential, and goes only into the user's draft email, never
+    /// sent automatically or posted publicly. The app no longer collects
+    /// analytics, and Background Sync has no server records (it runs entirely
+    /// on-device), so no new identifier is ever created for this.
     static func privacyRequestMailtoURL(
         defaults: UserDefaults = .standard
     ) -> URL? {
-        let analyticsID = OnboardingAnalyticsInstallIDStore(
-            defaults: SystemOnboardingAnalyticsDefaults(defaults: defaults)
-        ).installID()
-        let body = """
+        var body = """
         Request type: [access / delete]
 
-        Please keep this opaque installation identifier private. It is included so support can locate this installation's first-party records:
-        Onboarding analytics installation: \(analyticsID)
 
+        """
+        if let analyticsID = RetiredAnalytics.previousInstallID(defaults: defaults) {
+            body += """
+            Please keep this opaque installation identifier private. It is included so support can locate the onboarding analytics an earlier version of the app sent:
+            Onboarding analytics installation: \(analyticsID)
+
+
+            """
+        }
+        body += """
         Details:
 
         """

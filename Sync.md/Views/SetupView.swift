@@ -4,7 +4,6 @@ import UniformTypeIdentifiers
 struct SetupView: View {
     @Environment(AppState.self) private var state
     @Environment(\.dismiss) private var dismiss
-    private let analytics = OnboardingAnalyticsClient.shared
 
     /// Requests a return to the previous onboarding page. When non-`nil`, the
     /// account-choice step renders a back affordance so this view reads as
@@ -16,15 +15,12 @@ struct SetupView: View {
     ///   - onBack: Returns to the welcome screen from the account choices.
     ///   - startAtSaveLocation: Opens directly on the default-save-location
     ///     step (the user already signed in from the welcome screen).
-    ///   - completedAuthMethod: How the user signed in before arriving here.
     init(
         onBack: (() -> Void)? = nil,
-        startAtSaveLocation: Bool = false,
-        completedAuthMethod: OnboardingAnalyticsAuthMethod? = nil
+        startAtSaveLocation: Bool = false
     ) {
         self.onBack = onBack
         _showSaveLocationStep = State(initialValue: startAtSaveLocation)
-        _completedAuthMethod = State(initialValue: completedAuthMethod)
     }
 
     // PAT flow
@@ -37,10 +33,6 @@ struct SetupView: View {
     @State private var showSaveLocationStep = false
     @State private var showFolderPicker = false
     @State private var selectedFolderURL: URL? = nil
-
-    // Analytics
-    @State private var trackedSteps: Set<OnboardingAnalyticsStep> = []
-    @State private var completedAuthMethod: OnboardingAnalyticsAuthMethod? = nil
 
     @FocusState private var patFocused: Bool
 
@@ -88,14 +80,10 @@ struct SetupView: View {
                 allowsMultipleSelection: false
             ) { result in
                 if case .success(let urls) = result, let url = urls.first {
-                    analytics.trackOnboardingSaveLocationSelected(preference: .customFolder)
                     withAnimation(.easeInOut(duration: 0.2)) {
                         selectedFolderURL = url
                     }
                 }
-            }
-            .onAppear {
-                trackSetupStep(showSaveLocationStep ? .saveLocation : .accountChoice)
             }
         }
     }
@@ -143,7 +131,6 @@ struct SetupView: View {
         VStack(spacing: 10) {
             // GitHub without OAuth: a personal access token.
             BSecondaryButton(title: String(localized: "Personal Access Token"), icon: "key") {
-                trackSetupStep(.personalAccessToken)
                 withAnimation(.easeInOut(duration: 0.25)) {
                     showPATFlow = true
                 }
@@ -151,8 +138,6 @@ struct SetupView: View {
 
             // Continue without GitHub for self-hosted, SSH, public, or local repos.
             BSecondaryButton(title: String(localized: "Continue without GitHub"), icon: "network") {
-                completedAuthMethod = OnboardingAnalyticsAuthMethod.none
-                analytics.trackOnboardingAuthCompleted(method: .none, outcome: .skipped)
                 presentSaveLocationStep()
             }
 
@@ -240,21 +225,11 @@ struct SetupView: View {
                 icon: isSigningIn ? nil : "arrow.right"
             ) {
                 isSigningIn = true
-                analytics.trackOnboardingAuthStarted(method: .personalAccessToken)
-                trackSetupStep(.personalAccessToken)
                 Task {
                     await state.signInWithPAT(token: patToken)
                     isSigningIn = false
                     if state.isSignedIn {
-                        completedAuthMethod = .personalAccessToken
-                        analytics.trackOnboardingAuthCompleted(method: .personalAccessToken, outcome: .succeeded)
                         presentSaveLocationStep()
-                    } else {
-                        analytics.trackOnboardingAuthCompleted(
-                            method: .personalAccessToken,
-                            outcome: .failed,
-                            errorCategory: .authFailed
-                        )
                     }
                 }
             }
@@ -266,24 +241,15 @@ struct SetupView: View {
     // MARK: - Save Location Step
 
     private func presentSaveLocationStep() {
-        trackSetupStep(.saveLocation)
         withAnimation(.easeInOut(duration: 0.3)) {
             showSaveLocationStep = true
         }
     }
 
     private func finishOnboarding() {
-        let saveLocationPreference: OnboardingAnalyticsSaveLocationPreference
         if let url = selectedFolderURL {
-            saveLocationPreference = .customFolder
             state.setDefaultSaveLocation(url)
-        } else {
-            saveLocationPreference = .defaultAppFolder
         }
-        analytics.trackOnboardingCompleted(
-            authMethod: completedAuthMethod ?? (state.isSignedIn ? .githubOAuth : .none),
-            saveLocationPreference: saveLocationPreference
-        )
         state.hasSeenOnboarding = true
         state.hasCompletedOnboarding = true
         state.saveGlobalSettings()
@@ -291,11 +257,6 @@ struct SetupView: View {
         // (the flag change above swaps in RepoListView); dismisses the
         // fullScreenCover when onboarding was replayed from App Settings.
         dismiss()
-    }
-
-    private func trackSetupStep(_ step: OnboardingAnalyticsStep) {
-        guard trackedSteps.insert(step).inserted else { return }
-        analytics.trackOnboardingStepViewed(step)
     }
 
     private var saveLocationStepView: some View {
