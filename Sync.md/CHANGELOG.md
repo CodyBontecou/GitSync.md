@@ -10,6 +10,13 @@ so notes can land before the release. The date (`## [X.Y.Z] - YYYY-MM-DD`) is op
 convenient. CI (scripts/check_changelog_versions.py) requires an entry for the current version.
 
 ## [3.0.5]
+### Added
+- Check out a branch that exists only on the remote as a local branch that tracks it.
+- Trying the demo vault? A card on Home takes you to connecting your own repo.
+### Changed
+- If GitHub sign-in doesn't finish, the welcome screen shows why and lets you try again or use a personal access token.
+- Finding clones on this iPhone and setting up a folder to publish are free to try. The unlock is asked for only when you add the vault.
+- What's New is now a plain list of changes.
 ### Fixed
 - Live Activities no longer pile up on the Lock Screen. GitSync.md ends each one when its sync finishes and clears any left over when you open the app.
 - When iOS stops a sync because its background time ran out, GitSync.md now finishes cleaning up first, so Git lock files and the Live Activity aren't left behind.
