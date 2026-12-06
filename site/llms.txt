@@ -26,6 +26,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Share a vault with others on GitHub](https://gitsync.md/blog/share-obsidian-vault-github): Invite collaborators to a private repo, clone it on every device, and avoid token and conflict problems. Git is not live co-editing.
 - [Clone a GitHub repository](https://gitsync.md/blog/clone-github-repository-iphone): Clone and verify the working copy.
 - [Sync a Logseq graph with Git on iPhone and iPad](https://gitsync.md/blog/logseq-git-sync-iphone): File graphs only (not DB graphs): clone the graph repository into On My iPhone > Logseq, open it in Logseq, and pull, edit and push with GitSync.md.
+- [Foam (VS Code) notes on iPhone, iPad and Android](https://gitsync.md/blog/foam-notes-iphone-android): Foam has no mobile app: keep the workspace in Git, clone it with GitSync.md on iPhone, iPad or Android, edit it in Obsidian, iA Writer or Markor, then commit and push.
 - [Sync iA Writer with Git on iPhone and iPad](https://gitsync.md/blog/ia-writer-git-sync-iphone): iA Writer has no Git: clone the repository into a local folder under On My iPhone with GitSync.md, add it as a Location in iA Writer, and pull, write, commit and push.
 - [Shortcuts automation](https://gitsync.md/blog/shortcuts-automation-ios): Native pull, push, and sync actions and their safety stops.
 - [Background sync](https://gitsync.md/blog/obsidian-git-background-sync-iphone): iOS scheduling limits and supported alternatives.
