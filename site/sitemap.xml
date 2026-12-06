@@ -73,6 +73,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gitsync.md/blog/foam-notes-iphone-android</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gitsync.md/blog/ia-writer-git-sync-iphone</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
