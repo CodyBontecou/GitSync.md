@@ -10,6 +10,8 @@ struct VaultWorkspaceView: View {
     @State private var selectedPath: String?
     @State private var expanded: Set<String> = []
     @AppStorage(FileBrowserView.showHiddenFilesKey) private var showHiddenFiles = false
+    @AppStorage(FileBrowserView.sortFieldKey) private var sortFieldRaw = FileSort.default.field.rawValue
+    @AppStorage(FileBrowserView.sortAscendingKey) private var sortAscending = FileSort.default.ascending
     @State private var children: [String: [FileItem]] = [:]
     @State private var lfs = GitLFSAttributes(text: "")
     @State private var didAutoExpand = false
@@ -39,6 +41,8 @@ struct VaultWorkspaceView: View {
         .task(id: vaultURL) { reloadTree() }
         .onChange(of: repo?.gitState.commitSHA) { reloadTree() }
         .onChange(of: showHiddenFiles) { reloadTree() }
+        .onChange(of: sortFieldRaw) { reloadTree() }
+        .onChange(of: sortAscending) { reloadTree() }
         .onChange(of: entries) {
             reloadTree()
             guard let vaultURL else { selectedPath = nil; return }
@@ -236,7 +240,7 @@ struct VaultWorkspaceView: View {
     private func load(folder: String) {
         guard let vaultURL else { children = [:]; return }
         let url = folder.isEmpty ? vaultURL : vaultURL.appendingPathComponent(folder)
-        children[folder] = (try? FileBrowserView.listContents(of: url, parentRelativePath: folder, includeHidden: showHiddenFiles)) ?? []
+        children[folder] = (try? FileBrowserView.listContents(of: url, parentRelativePath: folder, includeHidden: showHiddenFiles, sort: FileSort(field: FileSortField(rawValue: sortFieldRaw) ?? .name, ascending: sortAscending))) ?? []
     }
 
     /// Re-lists the root and every open folder; on first load, opens the

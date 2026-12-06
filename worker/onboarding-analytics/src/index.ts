@@ -65,7 +65,7 @@ const ONBOARDING_STEPS = new Set([
   "ready",
 ]);
 const AUTH_METHODS = new Set(["github_oauth", "personal_access_token", "none", "demo"]);
-const AUTH_OUTCOMES = new Set(["started", "succeeded", "failed", "skipped"]);
+const AUTH_OUTCOMES = new Set(["started", "succeeded", "failed", "skipped", "cancelled"]);
 const SAVE_LOCATION_PREFERENCES = new Set(["default_app_folder", "custom_folder"]);
 const ERROR_CATEGORIES = new Set([
   "network_unavailable",

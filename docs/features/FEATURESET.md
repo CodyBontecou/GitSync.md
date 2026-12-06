@@ -98,7 +98,7 @@
 
 | # | Feature | Tier | Evidence |
 |---|---|---|---|
-| 6.1 | In-app file browser (recursive dirs, git status badges A/M/D/R/?, create file, rename swipe) | Core | `FileBrowserView` §10 |
+| 6.1 | In-app file browser (recursive dirs, git status badges A/M/D/R/?, create file, rename swipe, sort by name/created/modified ascending or descending with folders first, saved across launches) | Core | `FileBrowserView` §10 |
 | 6.2 | Built-in code/markdown editor (monospace, debounced syntax highlighting, cursor preservation) | Core | `CodeEditorView` |
 | 6.3 | Syntax highlighting w/ language auto-detect — 11 languages (Swift, Markdown, JSON, YAML, JS/TS, Python, Bash, HTML/XML, CSS), VSCode Dark+/Light+ themes, 150KB cap | Core | `SyntaxHighlighter` |
 | 6.4 | Binary file detection + fallback view | Core | `FileEditorView` §11.1 |

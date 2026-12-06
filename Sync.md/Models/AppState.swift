@@ -4895,14 +4895,23 @@ final class AppState {
 
     // MARK: - OAuth
 
-    func signInWithGitHub() async {
+    /// Runs GitHub OAuth. Errors show the usual alert unless `showsErrorAlert`
+    /// is false (onboarding shows them inline instead). A cancelled sheet is
+    /// not an error.
+    @discardableResult
+    func signInWithGitHub(showsErrorAlert: Bool = true) async -> GitHubSignInResult {
         do {
             let token = try await OAuthService.shared.signIn()
             try await activateGitHubAccount(token: token)
+            return .signedIn
         } catch let oauthError as OAuthError where oauthError.isCancelled {
-            // User cancelled — do nothing
+            return .cancelled
         } catch {
-            showError(message: error.localizedDescription)
+            if showsErrorAlert { showError(message: error.localizedDescription) }
+            return .failed(
+                message: error.localizedDescription,
+                category: GitHubSignInResult.category(for: error)
+            )
         }
     }
 
