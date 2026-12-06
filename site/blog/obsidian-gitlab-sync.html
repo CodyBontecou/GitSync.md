@@ -206,7 +206,7 @@ https://git.example.com/group/vault.git</code></pre>
         <h2 id="ssh-key">Or add an SSH key</h2>
         <p>GitLab’s <a href="https://docs.gitlab.com/user/ssh/" target="_blank" rel="noopener">SSH key documentation</a> covers key types and where to add them. In short:</p>
         <ol>
-          <li>Create an Ed25519 key in OpenSSH format. On a computer, <code>ssh-keygen -t ed25519 -C "obsidian-phone"</code> writes a private key and a <code>.pub</code> public key. On Android, GitSync.md can also make a key on the phone and copy its public half.</li>
+          <li>Create an Ed25519 key in OpenSSH format. On a computer, <code>ssh-keygen -t ed25519 -C "obsidian-phone"</code> writes a private key and a <code>.pub</code> public key. On Android, GitSync.md can also make a key on the phone and copy its public half. On an iPhone or iPad, <a href="/tools/ssh-key-generator">generate an Ed25519 key in Safari</a>.</li>
           <li>In GitLab, open your avatar, then <strong>Edit profile</strong> (or <strong>Preferences</strong>), then <strong>SSH Keys</strong>, and add the <strong>public</strong> key. Never upload the private one.</li>
           <li>Keep the private key somewhere you can reach from the phone for the next step, and give it a passphrase if you can.</li>
         </ol>
