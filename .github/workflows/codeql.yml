@@ -1,0 +1,182 @@
+name: CodeQL
+
+# Advanced CodeQL setup. It replaces CodeQL "default setup", which must stay
+# off: GitHub rejects uploads from this workflow while default setup is on.
+#
+# - analyze-pr (pull requests, pushes to main, nightly): the languages that
+#   analyze on Linux in a few minutes. Categories match default setup's
+#   (/language:<lang>), so existing alerts carry over.
+# - analyze-nightly (nightly + manual dispatch): Swift. It needs a real build of
+#   the app on macOS, the same `-scheme` build as xctest.yml. Default setup's
+#   Swift autobuild (`-target` build for the device SDK) never built, and took
+#   ~27 runner minutes per PR to fail.
+#
+# Not part of ci-gate (ci.yml). A scheduled run that fails comments on the open
+# `ci-nightly` issue, or opens one.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 3 * * *" # 03:41 UTC daily; nightly.yml runs at 06:23
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  XCODE_PROJECT: Sync.md.xcodeproj
+  XCODE_SCHEME: Sync.md
+
+jobs:
+  analyze-pr:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions
+            build-mode: none
+          - language: c-cpp
+            build-mode: none
+          # Kotlin needs a build: with build-mode none, CodeQL extracts only
+          # the Java files (13 of ~620) and skips Kotlin.
+          - language: java-kotlin
+            build-mode: manual
+          - language: javascript-typescript
+            build-mode: none
+          - language: python
+            build-mode: none
+          - language: ruby
+            build-mode: none
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        if: matrix.language == 'java-kotlin'
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle.kts
+            android/gradle/libs.versions.toml
+            android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      # Compiles the Kotlin and Java sources of :core and the debug :app (with
+      # kapt/Hilt output) and nothing else: no tests, dexing or packaging.
+      # In-process Kotlin compilation and no build cache, so every source file
+      # is compiled under the CodeQL tracer.
+      - name: Compile the Android app
+        if: matrix.language == 'java-kotlin'
+        working-directory: android
+        run: >-
+          ./gradlew --no-daemon --no-build-cache --stacktrace
+          -Pkotlin.compiler.execution.strategy=in-process
+          :core:classes :app:compileDebugKotlin :app:compileDebugJavaWithJavac
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}
+
+  analyze-nightly:
+    name: Analyze (swift)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-26
+    timeout-minutes: 90
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: swift
+          build-mode: manual
+
+      # The same build as xctest.yml (runner image Xcode, generic simulator
+      # destination), as a plain build without signing. No DerivedData cache:
+      # CodeQL only sees what this build compiles.
+      - name: Build the app
+        run: |
+          set -euo pipefail
+          xcodebuild build \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -skipPackageUpdates \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            ARCHS=arm64 \
+            COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:swift
+
+  report:
+    name: Report to the ci-nightly issue
+    needs: [analyze-pr, analyze-nightly]
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      # Only reports failures: the ci-nightly issue also tracks nightly.yml,
+      # which closes it on its own next green run.
+      - name: Comment on or open the ci-nightly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PR_RESULT: ${{ needs.analyze-pr.result }}
+          SWIFT_RESULT: ${{ needs.analyze-nightly.result }}
+        run: |
+          set -euo pipefail
+          if [ "$PR_RESULT" = "success" ] && [ "$SWIFT_RESULT" = "success" ]; then
+            exit 0
+          fi
+          gh label create ci-nightly --color B60205 \
+            --description "Nightly CI (UI and emulator tests) is failing" 2>/dev/null || true
+          issue="$(gh issue list --label ci-nightly --state open --limit 1 --json number --jq '.[0].number // empty')"
+          body="Nightly CodeQL run on $(date -u +%F) at \`${GITHUB_SHA:0:8}\` did not pass: $RUN_URL
+
+          - Linux languages (actions, c-cpp, java-kotlin, javascript-typescript, python, ruby): \`$PR_RESULT\`
+          - Swift: \`$SWIFT_RESULT\`"
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --label ci-nightly --title "Nightly CI is failing" --body "$body
+
+          This issue collects nightly failures. The nightly workflows comment here on each failing run; nightly.yml closes it on its next green run."
+          fi
