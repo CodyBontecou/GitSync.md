@@ -116,13 +116,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fail when a needed job failed or was cancelled
+      - name: Require success from every suite whose files changed
+        # Checks for success rather than for failure: a called workflow whose
+        # macOS job GitHub never gave a runner has come back as neither
+        # "failure" nor "cancelled" here (2026-12-07, run 47843303713), and the
+        # old check let that through.
         env:
           RESULTS: ${{ toJSON(needs) }}
+          CHANGED: ${{ toJSON(needs.changes.outputs) }}
         run: |
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
-          bad="$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | .key] | join(", ")')"
+          bad="$(jq -nr --argjson r "$RESULTS" --argjson c "$CHANGED" '
+            [ $r | to_entries[]
+              | .key as $k | .value.result as $res
+              | if ($k == "changes" or $k == "ci-scripts") then select($res != "success")
+                elif ($c[$k] == "true") then select($res != "success")
+                else select($res != "skipped" and $res != "success") end
+              | "\($k)=\($res)" ] | join(", ")')"
           if [ -n "$bad" ]; then
-            echo "::error::Failed or cancelled: $bad"
+            echo "::error::Not passed: $bad"
             exit 1
           fi
