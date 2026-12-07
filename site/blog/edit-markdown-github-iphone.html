@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Edit Markdown files in a GitHub repo on iPhone — GitSync.md</title>
+<meta name="description" content="Edit a Markdown file in a GitHub repository from your iPhone: quick fix in GitHub Mobile or github.dev, or clone once with GitSync.md or Working Copy, edit in place and push.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/edit-markdown-github-iphone">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Edit Markdown files in a GitHub repo on iPhone — GitSync.md">
+<meta property="og:description" content="Three routes for editing .md files from a GitHub repo on iPhone, picked by the job, with a way to confirm the commit reached GitHub.">
+<meta property="og:url" content="https://gitsync.md/blog/edit-markdown-github-iphone">
+<meta property="og:image" content="https://gitsync.md/social/blog/edit-markdown-github-iphone.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Edit Markdown files in a GitHub repo on iPhone">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Edit Markdown files in a GitHub repo on iPhone — GitSync.md">
+<meta name="twitter:description" content="Quick fix, local clone or blog post: pick a route and verify the commit.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/edit-markdown-github-iphone.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Edit Markdown files in a GitHub repo on iPhone">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Edit Markdown files in a GitHub repo on iPhone",
+  "description": "Edit a Markdown file in a GitHub repository from your iPhone: quick fix in GitHub Mobile or github.dev, or clone once with GitSync.md or Working Copy, edit in place and push.",
+  "image": [
+    "https://gitsync.md/social/blog/edit-markdown-github-iphone.png"
+  ],
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/edit-markdown-github-iphone"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Edit Markdown on iPhone",
+      "item": "https://gitsync.md/blog/edit-markdown-github-iphone"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Edit Markdown on iPhone</li></ol></nav>
+        <h1>Edit Markdown files in a GitHub repo on iPhone<span class="accent">.</span></h1>
+        <p class="subtitle">Use GitHub Mobile or github.dev for a one-line fix, a local clone with GitSync.md or Working Copy for regular edits, and the Hugo or Jekyll guide for a blog post. Then confirm the commit on GitHub.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <span>December 7, 2026</span>
+          <span>Guide</span>
+          <span>iPhone + iPad + Android</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <section class="side-note" aria-label="Article notes">
+        <h2>Checked December 2026</h2>
+        <p>Third-party behavior comes from each product's own pages, linked in the text and in the source list. GitSync.md is made by this site, so it is one of the options below.</p>
+      </section>
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">What this covers</div>
+        <ol>
+          <li><a href="#which">Which route fits your edit?</a></li>
+          <li><a href="#quick">Route 1: Fix a typo without cloning</a></li>
+          <li><a href="#clone">Route 2: Clone once, edit locally, push</a></li>
+          <li><a href="#inplace">In place or import?</a></li>
+          <li><a href="#post">Route 3: A blog or docs post</a></li>
+          <li><a href="#preview">Preview before you push</a></li>
+          <li><a href="#auth">How do I sign in?</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Clone once, edit in any app, push from your phone.</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-155" target="_blank" rel="noopener">Get GitSync.md</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr">
+          <div class="tldr-title">Short answer</div>
+          <p>Fix a one-line typo in <a href="https://docs.github.com/en/get-started/using-github/github-mobile">GitHub Mobile</a> or in <a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor">github.dev</a> in Safari, with no clone. For regular edits, several files or offline work, clone the repository once with a native Git client (GitSync.md or <a href="https://workingcopy.app/">Working Copy</a>), edit in its editor or in an editor that works in place, then commit and push. For a single blog post, follow the <a href="/blog/publish-hugo-jekyll-blog-iphone">Hugo and Jekyll guide</a>.</p>
+        </div>
+
+        <h2 id="which">Which route fits your edit?</h2>
+        <p>Pick by the job. The table lists what each route needs; follow the links for current details, because apps change.</p>
+        <div class="comparison-scroll" role="region" aria-label="Routes for editing Markdown in a GitHub repository on iPhone" tabindex="0"><table class="comparison-table"><thead><tr><th>Route</th><th>Best for</th><th>Needs a clone?</th><th>Works offline?</th><th>Multi-file / branch</th><th>Markdown preview</th><th>Cost model</th></tr></thead><tbody>
+          <tr><td><a href="https://docs.github.com/en/get-started/using-github/github-mobile">GitHub Mobile</a></td><td>One-line fix to a README or doc</td><td>No</td><td>No, it commits to GitHub</td><td>Edit a file, commit to the current branch or a new branch, then open a pull request</td><td>Not described in the GitHub post</td><td>GitHub account; see GitHub's pages</td></tr>
+          <tr><td><a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor">github.dev</a> in Safari</td><td>A quick edit when you have a browser</td><td>No</td><td>No, sign-in required</td><td>Stage and commit to a branch</td><td>See the github.dev docs</td><td>GitHub account; see GitHub's docs</td></tr>
+          <tr><td>GitSync.md, built-in editor</td><td>Regular edits, several files, offline work</td><td>Yes, once</td><td>Edit and commit offline; pushing needs a connection</td><td>Yes: local clone, branches, diff, Conflict Center</td><td>No preview in the editor; use a <a href="/tools/markdown-preview">browser preview</a></td><td>Free to download; $9.99 once to unlock clone, link and publish, editor included; no subscription</td></tr>
+          <tr><td>GitSync.md plus an in-place editor (<a href="https://ia.net/writer">iA Writer</a>, <a href="https://obsidian.md">Obsidian</a>, <a href="https://runestone.app">Runestone</a>, <a href="https://www.textasticapp.com/">Textastic</a>, <a href="https://1writerapp.com/">1Writer</a>)</td><td>Writing in the editor you already like</td><td>Yes, once</td><td>Same as above</td><td>Same as above</td><td>Depends on the editor; check its page</td><td>GitSync.md as above, plus the editor's own pricing</td></tr>
+          <tr><td><a href="https://workingcopy.app/">Working Copy</a></td><td>The same clone-edit-push job in another Git client</td><td>Yes, once</td><td>Local clone; see its <a href="https://workingcopy.app/manual.html">manual</a></td><td>Yes</td><td>See its manual</td><td>Free to download; pushing needs its Pro unlock (see the <a href="/compare/gitsync-vs-working-copy">comparison</a> and its App Store page)</td></tr>
+        </tbody></table></div>
+        <p>GitSync.md is the app this site makes. For the full list of Git clients, see <a href="/compare/best-git-client-ios">the Git client comparison</a>.</p>
+
+        <h2 id="quick">Route 1: How do I fix a typo without cloning?</h2>
+        <h3>GitHub Mobile</h3>
+        <ol>
+          <li>Open the repository and tap <strong>Browse code</strong>, then open the file.</li>
+          <li>Use the menu at the top right to edit it, and make your change.</li>
+          <li>Tap <strong>Commit</strong>. GitHub's post says you can keep the branch you are browsing selected, or create a new branch while committing and then open a pull request.</li>
+        </ol>
+        <p>GitHub describes this in its <a href="https://github.blog/changelog/2022-11-15-github-for-ios-edit-files-from-browse-code/">2022 changelog</a> and in <a href="https://github.blog/news-insights/product-news/file-editing-on-github-mobile-keeps-leveling-up/">File editing on GitHub Mobile keeps leveling up</a>, which says it works for text, code or Markdown files. Menu labels can change, so check the <a href="https://docs.github.com/en/get-started/using-github/github-mobile">GitHub Mobile docs</a> if yours differ.</p>
+        <h3>github.dev in Safari</h3>
+        <p>While browsing a repository on github.com, press <kbd>.</kbd>, or change <code>github.com</code> to <code>github.dev</code> in the address bar. You must be signed in. Per the <a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor">github.dev docs</a>, your uncommitted work is kept in the browser's local storage until you commit, so commit before you close the tab or switch devices.</p>
+        <h3>Limits of this route</h3>
+        <ul>
+          <li>You need a connection and a GitHub sign-in.</li>
+          <li>github.dev has no compute, so no terminal or build.</li>
+          <li>There is no local copy, so a Files-based editor cannot see the file. For that, use Route 2.</li>
+        </ul>
+
+        <h2 id="clone">Route 2: How do I clone once, edit locally and push?</h2>
+        <ol>
+          <li><strong>Clone with GitSync.md into a Files location.</strong> GitSync.md clones into locations in Files, over HTTPS or SSH. Step-by-step setup, including picking the destination, is in <a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone</a>.</li>
+          <li><strong>Edit.</strong> Use GitSync.md's built-in syntax-highlighted editor, or open the cloned folder from another editor: <a href="/blog/ia-writer-git-sync-iphone">iA Writer</a>, <a href="/blog/obsidian-git-iphone-ipad">Obsidian</a>, Runestone, Textastic or 1Writer. Check each app's page for how it opens folders from Files.</li>
+          <li><strong>Review the diff, commit and push in GitSync.md.</strong> Stage only the files you meant to change, write a commit message, then push. You can commit offline and push later.</li>
+          <li><strong>Pull before the next edit.</strong> Pulling first avoids editing an old copy. If a pull or push hits a conflict, see <a href="/blog/obsidian-git-merge-conflicts-iphone">resolving merge conflicts on iPhone</a>; GitSync.md has a Conflict Center for this.</li>
+          <li><strong>Verify on GitHub.</strong> Open the file on github.com or in GitHub Mobile and check that its history shows your commit message. A local commit alone does not prove GitHub has it.</li>
+        </ol>
+        <p><strong>Working Copy does the same job.</strong> It clones, edits, commits and pushes; the <a href="/compare/gitsync-vs-working-copy">GitSync.md and Working Copy comparison</a> lists what each does and notes that Working Copy needs its Pro unlock to push. Check <a href="https://workingcopy.app/">its site</a> for current terms.</p>
+
+        <h2 id="inplace">In place or import: how do I know my edit reaches the repository?</h2>
+        <p>An editor that imports a copy of a file edits the copy, so the change never reaches the repository. An editor that opens the cloned folder in place edits the real file. Test it before you trust it:</p>
+        <ol>
+          <li>Make a small change to a file you own.</li>
+          <li>Go back to the Git app and open its changes view.</li>
+          <li>If the diff shows your change, the editor works in place. If not, you edited a copy.</li>
+        </ol>
+
+        <h2 id="post">Route 3: What about a blog or docs post?</h2>
+        <p>For a post in a Hugo or Jekyll site, the file location, front matter and draft settings matter as much as the editing. Follow <a href="/blog/publish-hugo-jekyll-blog-iphone">Publish a Hugo, Jekyll or Astro blog post from your iPhone</a>; it uses the same clone, edit, commit and push loop.</p>
+
+        <h2 id="preview">How do I preview Markdown before I push?</h2>
+        <p>GitHub renders GitHub Flavored Markdown, while Obsidian renders some syntax GitHub does not, such as <code>[[wikilinks]]</code>. Paste a note into the <a href="/tools/markdown-preview">Markdown preview</a> to see it the way GitHub will, and build tables with the <a href="/tools/markdown-table-generator">Markdown table generator</a>. Both run in your browser.</p>
+
+        <h2 id="auth">How do I sign in to GitHub from the app?</h2>
+        <p>Sign in with GitHub, or use a fine-grained personal access token; the <a href="/tools/github-token-generator">GitHub token generator</a> helps you pick its settings. For SSH, create a key with the <a href="/tools/ssh-key-generator">SSH key generator</a> and add the public key to GitHub. Give a token write access to the repository's contents only if you need to push.</p>
+
+        <h2 id="ipad">Does this work on iPad?</h2>
+        <p>Yes, with the same steps. Put the editor and the Git app in Split View so you can switch to the diff quickly. See <a href="/blog/git-on-ipad">Git on iPad</a>.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Can I edit a GitHub file on iPhone without an app?</h3>
+        <p>Yes. Open the repository in Safari and use github.dev (press <kbd>.</kbd> or change the URL to <code>github.dev</code>). You need to be signed in, and your work is kept in browser storage until you commit.</p>
+        <h3>Does GitHub Mobile edit Markdown?</h3>
+        <p>Yes. GitHub says you can edit text, code or Markdown files from Browse code and commit to a branch or a new branch, then open a pull request.</p>
+        <h3>Which editors edit in place?</h3>
+        <p>Editors that can open a folder from Files, such as iA Writer, Obsidian, Runestone, Textastic and 1Writer, can edit the cloned files directly. Check each app's page for current support, then use the diff test above to confirm.</p>
+        <h3>Can I do this on Android?</h3>
+        <p>Yes. GitSync.md is on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>; pair it with a Markdown editor such as <a href="https://github.com/gsantner/markor">Markor</a>. See <a href="/blog/markor-git-sync-android">Markor and Git sync on Android</a>.</p>
+        <h3>Is it free?</h3>
+        <p>GitSync.md is free to download, and checking a vault is free. Cloning, linking and publishing need a one-time $9.99 unlock (US App Store and Google Play) that includes the editor, with no subscription; see <a href="https://gitsync.md/pricing.md">pricing</a>. For other apps, see their own pages in the table.</p>
+
+        <h2 id="sources">Sources</h2>
+        <p>Checked December 2026.</p>
+        <ul>
+          <li><a href="https://github.blog/changelog/2022-11-15-github-for-ios-edit-files-from-browse-code/">GitHub changelog: GitHub for iOS, edit files from Browse code (2022-11-15)</a></li>
+          <li><a href="https://github.blog/news-insights/product-news/file-editing-on-github-mobile-keeps-leveling-up/">GitHub blog: File editing on GitHub Mobile keeps leveling up</a></li>
+          <li><a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor">GitHub Docs: The github.dev web-based editor</a></li>
+          <li><a href="https://docs.github.com/en/get-started/using-github/github-mobile">GitHub Docs: GitHub Mobile</a></li>
+          <li><a href="https://workingcopy.app/">Working Copy</a> and its <a href="https://workingcopy.app/manual.html">manual</a></li>
+          <li><a href="https://ia.net/writer">iA Writer</a>, <a href="https://obsidian.md">Obsidian</a>, <a href="https://runestone.app">Runestone</a>, <a href="https://www.textasticapp.com/">Textastic</a>, <a href="https://1writerapp.com/">1Writer</a></li>
+          <li><a href="https://gitsync.md/pricing.md">GitSync.md pricing</a></li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <ul>
+            <li><a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone</a></li>
+            <li><a href="/blog/publish-hugo-jekyll-blog-iphone">Publish a Hugo, Jekyll or Astro blog post from your iPhone</a></li>
+            <li><a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-155" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
