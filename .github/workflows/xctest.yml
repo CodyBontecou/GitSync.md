@@ -17,6 +17,8 @@ concurrency:
 # builds. A fresh checkout gives every app source a new mtime, so the app,
 # widget and test targets always recompile. IgnoreFileSystemDeviceInodeChanges
 # stops XCBuild from treating restored files (new inodes) as changed.
+# This caching applies to hosted runs only: on the Mac mini runner each job
+# keeps one persistent DerivedData folder under ~/ci-derived.
 env:
   XCODE_PROJECT: Sync.md.xcodeproj
   XCODE_SCHEME: Sync.md
@@ -25,14 +27,26 @@ env:
 jobs:
   unit-tests:
     name: SyncMDTests
-    runs-on: macos-26
-    timeout-minutes: 30
+    # Mac mini self-hosted runner (ci-runner account, Xcode 27.2): hosted macOS
+    # queues for hours at times. Public repo, so PRs from forks stay on hosted
+    # macOS (its default Xcode, best effort).
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
+    # On the mini the job may first wait for a CI slot and a simulator slot.
+    timeout-minutes: 60
     env:
       TEST_TARGET: SyncMDTests
     steps:
       - uses: actions/checkout@v4
 
-      - name: Pick and boot simulator in the background
+      - name: Select Xcode 27.2 (mini)
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/ci-hooks/select-xcode.sh" 27.2
+
+      - name: Pick and boot simulator in the background (hosted)
+        if: runner.environment != 'self-hosted'
         shell: bash
         run: |
           set -euo pipefail
@@ -41,7 +55,18 @@ jobs:
           nohup scripts/ci/boot-simulator.sh "$RUNNER_TEMP/simulator-udid" \
             > "$RUNNER_TEMP/boot-simulator.txt" 2>&1 &
 
-      - name: DerivedData cache key
+      - name: Choose the DerivedData folder (mini)
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The mini reuses one DerivedData folder for this job across runs,
+          # so it needs no actions/cache.
+          echo "DERIVED_DATA=$HOME/ci-derived/gitsync-unit-tests" >> "$GITHUB_ENV"
+          xcodebuild -version
+
+      - name: DerivedData cache key (hosted)
+        if: runner.environment != 'self-hosted'
         id: dd-key
         shell: bash
         run: |
@@ -53,7 +78,8 @@ jobs:
           # actions/cache rejects paths containing '..', so use RUNNER_TEMP.
           echo "DERIVED_DATA=$RUNNER_TEMP/DerivedData" >> "$GITHUB_ENV"
 
-      - name: Restore DerivedData
+      - name: Restore DerivedData (hosted)
+        if: runner.environment != 'self-hosted'
         id: dd-cache
         uses: actions/cache/restore@v4
         with:
@@ -81,26 +107,46 @@ jobs:
             ARCHS=arm64 \
             COMPILER_INDEX_STORE_ENABLE=NO
 
+      - name: Reserve and erase a simulator (mini)
+        # After the build, so the device slot is held only while tests run.
+        # The runner's job-completed hook shuts the simulator down and frees it.
+        if: runner.environment == 'self-hosted'
+        id: sim
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/ci-hooks/sim-slot.sh" acquire "gitsync-${{ github.run_id }}-${{ github.run_attempt }}-unit-tests" 30
+
       - name: Run unit XCTest suite
         shell: bash
         env:
+          MINI_SIMULATOR_UDID: ${{ steps.sim.outputs.udid }}
           # xcodebuild forwards TEST_RUNNER_* to the tests without the prefix.
           # StoreKit test sessions are not entitled on hosted runners, so the
           # purchase/restore tests would hang on an Apple Account prompt.
           TEST_RUNNER_SKIP_STOREKIT_PURCHASE_TESTS: "1"
         run: |
           set -euo pipefail
-          UDID_FILE="$RUNNER_TEMP/simulator-udid"
-          for _ in $(seq 1 180); do
-            [ -s "$UDID_FILE" ] && break
-            sleep 1
-          done
-          cat "$RUNNER_TEMP/boot-simulator.txt" || true
-          if [ ! -s "$UDID_FILE" ]; then
-            echo "::error::No iPhone simulator was selected; see the log above"
-            exit 1
+          if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then
+            # sim-slot.sh picked a simulator for the selected Xcode's iOS SDK.
+            SIMULATOR_UDID="$MINI_SIMULATOR_UDID"
+            if [ -z "$SIMULATOR_UDID" ]; then
+              echo "::error::sim-slot.sh returned no simulator"
+              exit 1
+            fi
+          else
+            UDID_FILE="$RUNNER_TEMP/simulator-udid"
+            for _ in $(seq 1 180); do
+              [ -s "$UDID_FILE" ] && break
+              sleep 1
+            done
+            cat "$RUNNER_TEMP/boot-simulator.txt" || true
+            if [ ! -s "$UDID_FILE" ]; then
+              echo "::error::No iPhone simulator was selected; see the log above"
+              exit 1
+            fi
+            SIMULATOR_UDID="$(cat "$UDID_FILE")"
           fi
-          SIMULATOR_UDID="$(cat "$UDID_FILE")"
           xcrun simctl boot "$SIMULATOR_UDID" 2>/dev/null || true
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
           xcodebuild test-without-building \
@@ -111,28 +157,55 @@ jobs:
             -parallel-testing-enabled NO \
             -derivedDataPath "$DERIVED_DATA"
 
-      - name: Trim DerivedData before caching
-        if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
+      - name: Trim DerivedData before caching (hosted)
+        if: always() && runner.environment != 'self-hosted' && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
         shell: bash
         run: rm -rf "$DERIVED_DATA/Logs" "$DERIVED_DATA/Index.noindex"
 
-      - name: Upload DerivedData cache
-        if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
+      - name: Upload DerivedData cache (hosted)
+        if: always() && runner.environment != 'self-hosted' && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/DerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
 
+      - name: Remove build output (mini)
+        if: always() && runner.environment == 'self-hosted'
+        shell: bash
+        run: rm -rf build
+
   release-audit:
     name: Release resource audit
-    runs-on: macos-26
-    # Runs beside the unit tests. arm64 only: the audit checks bundle
-    # resources, which don't differ by architecture (x86_64 doubled the time).
-    timeout-minutes: 30
+    # Mac mini self-hosted runner (ci-runner account, Xcode 27.2): hosted macOS
+    # queues for hours at times. Public repo, so PRs from forks stay on hosted
+    # macOS (its default Xcode, best effort).
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
+    # Runs beside the unit tests (on the mini, after them: one runner).
+    # arm64 only: the audit checks bundle resources, which don't differ by
+    # architecture (x86_64 doubled the time).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
-      - name: DerivedData cache key
+      - name: Select Xcode 27.2 (mini)
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$HOME/ci-hooks/select-xcode.sh" 27.2
+
+      - name: Choose the DerivedData folder (mini)
+        if: runner.environment == 'self-hosted'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The mini reuses one DerivedData folder for this job across runs,
+          # so it needs no actions/cache.
+          echo "DERIVED_DATA=$HOME/ci-derived/gitsync-release-audit" >> "$GITHUB_ENV"
+          xcodebuild -version
+
+      - name: DerivedData cache key (hosted)
+        if: runner.environment != 'self-hosted'
         id: dd-key
         shell: bash
         run: |
@@ -144,7 +217,8 @@ jobs:
           # actions/cache rejects paths containing '..', so use RUNNER_TEMP.
           echo "DERIVED_DATA=$RUNNER_TEMP/ReleaseDerivedData" >> "$GITHUB_ENV"
 
-      - name: Restore DerivedData
+      - name: Restore DerivedData (hosted)
+        if: runner.environment != 'self-hosted'
         id: dd-cache
         uses: actions/cache/restore@v4
         with:
@@ -184,14 +258,19 @@ jobs:
             exit 1
           fi
 
-      - name: Trim DerivedData before caching
-        if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
+      - name: Trim DerivedData before caching (hosted)
+        if: always() && runner.environment != 'self-hosted' && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
         shell: bash
         run: rm -rf "$DERIVED_DATA/Logs" "$DERIVED_DATA/Index.noindex"
 
-      - name: Upload DerivedData cache
-        if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
+      - name: Upload DerivedData cache (hosted)
+        if: always() && runner.environment != 'self-hosted' && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/ReleaseDerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
+
+      - name: Remove build output (mini)
+        if: always() && runner.environment == 'self-hosted'
+        shell: bash
+        run: rm -rf build
