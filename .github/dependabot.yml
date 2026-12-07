@@ -1,0 +1,61 @@
+# Weekly version updates, one grouped PR per ecosystem/directory for minor and
+# patch bumps; majors come as their own PRs. Security updates are separate
+# (repo setting) and not limited by open-pull-requests-limit.
+#
+# npm overrides stay: worker/package.json pins ws through "overrides" (#239)
+# and oauth-server overrides tar (#226). Dependabot updates the lockfile around
+# them; don't drop an override in a Dependabot PR, remove it on purpose once
+# the parent package ships the fixed version.
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels: [dependencies]
+    groups:
+      github-actions-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gradle
+    directory: "/android"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels: [dependencies]
+    groups:
+      gradle-minor-patch:
+        update-types: [minor, patch]
+
+  # Xcode project packages (Package.resolved in Sync.md.xcodeproj).
+  - package-ecosystem: swift
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    labels: [dependencies]
+    groups:
+      swift-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directories:
+      - "/worker"
+      - "/worker/onboarding-analytics"
+      - "/push-worker"
+      - "/oauth-server"
+      - "/scripts/app-store-images"
+      - "/android/play-store-screenshots"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]

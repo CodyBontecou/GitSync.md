@@ -4,12 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "worker/onboarding-analytics/**"
+      - "worker/**"
       - ".github/workflows/premium-workers.yml"
-  pull_request:
-    paths:
-      - "worker/onboarding-analytics/**"
-      - ".github/workflows/premium-workers.yml"
+  # Pull requests run this through ci.yml (path filter + the ci-gate check).
+  workflow_call:
+  workflow_dispatch:
 
 concurrency:
   group: premium-workers-${{ github.workflow }}-${{ github.ref }}
@@ -60,6 +59,34 @@ jobs:
       - name: Check Worker startup budget
         if: matrix.startup_check
         run: npm run startup-check
+
+  # worker/ itself is the App Store receipt verifier. Its npm override for ws
+  # (#239) is part of the lockfile; npm ci installs exactly that.
+  receipt-verifier:
+    name: receipt-verifier
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Validate deploy bundle without publishing
+        run: npm run dry-run
 
   migrations:
     name: ${{ matrix.worker }} migration

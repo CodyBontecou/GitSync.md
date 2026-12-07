@@ -20,6 +20,7 @@ plugins {
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.hilt.android) apply false
     alias(libs.plugins.play.publisher) apply false
+    alias(libs.plugins.test.retry) apply false
 }
 
 /** JGit 5/6 cannot parse C-quoted attribute paths. Core supplies an API-compatible
@@ -67,6 +68,26 @@ subprojects {
         }
     }
     configurations.configureEach { attributes.attribute(quotedAttributes, true) }
+
+    // CI only (CI=true on GitHub Actions): rerun a failing test once in the same task, never the
+    // whole build. A test that passes on the retry still passes the build; CI lists it as flaky
+    // (scripts/ci/passed_on_retry.py). Local runs keep failing on the first failure.
+    apply(plugin = "org.gradle.test-retry")
+    tasks.withType<Test>().configureEach {
+        // Hermetic Git: JGit in tests must not read the machine's system or global Git config. On
+        // GitHub's ubuntu runners /etc/gitconfig sets the git-lfs filter, so JGit ran the real
+        // `git-lfs clean`, which installs a pre-push hook that then rejected the fixture pushes in
+        // LfsNetworkIntegrationTest. A developer's `git lfs install` in ~/.gitconfig does the same.
+        val gitHome = layout.buildDirectory.dir("tmp/test-git-home/$name")
+        environment("GIT_CONFIG_NOSYSTEM", "1")
+        environment("XDG_CONFIG_HOME", gitHome.get().asFile.resolve(".config").path)
+        systemProperty("user.home", gitHome.get().asFile.path)
+        doFirst { gitHome.get().asFile.mkdirs() }
+        extensions.configure<org.gradle.testretry.TestRetryTaskExtension> {
+            maxRetries.set(if (System.getenv("CI") == "true") 1 else 0)
+            failOnPassedAfterRetry.set(false)
+        }
+    }
 }
 
 tasks.register("clean", Delete::class) {

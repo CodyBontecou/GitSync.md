@@ -103,13 +103,23 @@ jobs:
           SIMULATOR_UDID="$(cat "$UDID_FILE")"
           xcrun simctl boot "$SIMULATOR_UDID" 2>/dev/null || true
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          # One automatic retry per failing test (not per build): a test
+          # that passes on the retry is listed in the job summary below.
           xcodebuild test-without-building \
             -project "$XCODE_PROJECT" \
             -scheme "$XCODE_SCHEME" \
             -destination "id=$SIMULATOR_UDID" \
             -only-testing:"$TEST_TARGET" \
             -parallel-testing-enabled NO \
-            -derivedDataPath "$DERIVED_DATA"
+            -retry-tests-on-failure \
+            -test-iterations 2 \
+            -derivedDataPath "$DERIVED_DATA" \
+            2>&1 | tee "$RUNNER_TEMP/xcodebuild-test.txt"
+
+      - name: List tests that passed only on retry
+        if: always() && steps.build.outcome == 'success'
+        shell: bash
+        run: python3 scripts/ci/passed_on_retry.py xcodebuild "$RUNNER_TEMP/xcodebuild-test.txt"
 
       - name: Trim DerivedData before caching
         if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'

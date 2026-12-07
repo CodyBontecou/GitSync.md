@@ -1,0 +1,126 @@
+name: CI
+
+# One entry point for the path-filtered pull request checks, so they can block
+# merges without blocking PRs that don't touch them. A required check that a
+# `paths:` filter skips never reports and would hold a PR forever; here every
+# suite is a job that runs only when its files changed (a job skipped by `if:`
+# counts as passing), and `ci-gate` always reports the combined result.
+#
+# Required check on main: ci-gate (not the individual jobs below).
+# Each suite's own workflow keeps its push-to-main trigger and path list; keep
+# the filters below in step with those lists.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      android: ${{ steps.filter.outputs.android }}
+      push-worker: ${{ steps.filter.outputs.push-worker }}
+      premium-workers: ${{ steps.filter.outputs.premium-workers }}
+      obsidian-connect: ${{ steps.filter.outputs.obsidian-connect }}
+      website: ${{ steps.filter.outputs.website }}
+    steps:
+      # Lists the PR's files through the API; no checkout needed.
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            shared: &shared
+              - ".github/workflows/ci.yml"
+            android:
+              - *shared
+              - "android/**"
+              - "scripts/ci/passed_on_retry.py"
+              - ".github/workflows/android.yml"
+            push-worker:
+              - *shared
+              - "push-worker/**"
+              - ".github/workflows/push-worker.yml"
+            premium-workers:
+              - *shared
+              - "worker/**"
+              - ".github/workflows/premium-workers.yml"
+            obsidian-connect:
+              - *shared
+              - "obsidian-plugin/**"
+              - "Sync.md/Services/ObsidianCredentialHandoff.swift"
+              - ".github/workflows/obsidian-connect.yml"
+            website:
+              - *shared
+              - "site/**"
+              - "scripts/check_site_seo.py"
+              - "scripts/build_site.py"
+              - "scripts/build_social_cards.py"
+              - "scripts/assets/manrope/**"
+              - "scripts/site_markdown.py"
+              - "scripts/tests/test_site_*.py"
+              - "site-router/src/**"
+              - "site-router/scripts/markdown.test.mjs"
+              - "scripts/tests/site-testimonials.test.mjs"
+              - "scripts/tests/fixtures/app-store-reviews.json"
+              - ".github/workflows/site.yml"
+
+  ci-scripts:
+    name: CI helper scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the retry report
+        run: python3 -m unittest discover -s scripts/tests -p 'test_passed_on_retry.py'
+
+  android:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    uses: ./.github/workflows/android.yml
+
+  push-worker:
+    needs: changes
+    if: needs.changes.outputs.push-worker == 'true'
+    uses: ./.github/workflows/push-worker.yml
+
+  premium-workers:
+    needs: changes
+    if: needs.changes.outputs.premium-workers == 'true'
+    uses: ./.github/workflows/premium-workers.yml
+
+  obsidian-connect:
+    needs: changes
+    if: needs.changes.outputs.obsidian-connect == 'true'
+    uses: ./.github/workflows/obsidian-connect.yml
+
+  website:
+    needs: changes
+    if: needs.changes.outputs.website == 'true'
+    uses: ./.github/workflows/site.yml
+
+  ci-gate:
+    name: ci-gate
+    if: always()
+    needs: [changes, ci-scripts, android, push-worker, premium-workers, obsidian-connect, website]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail when a needed job failed or was cancelled
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          bad="$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result == "failure" or .value.result == "cancelled") | .key] | join(", ")')"
+          if [ -n "$bad" ]; then
+            echo "::error::Failed or cancelled: $bad"
+            exit 1
+          fi

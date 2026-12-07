@@ -6,10 +6,9 @@ on:
     paths:
       - "push-worker/**"
       - ".github/workflows/push-worker.yml"
-  pull_request:
-    paths:
-      - "push-worker/**"
-      - ".github/workflows/push-worker.yml"
+  # Pull requests run this through ci.yml (path filter + the ci-gate check).
+  workflow_call:
+  workflow_dispatch:
 
 concurrency:
   group: push-relay-${{ github.workflow }}-${{ github.ref }}

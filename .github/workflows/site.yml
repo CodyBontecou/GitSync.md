@@ -17,21 +17,10 @@ on:
       - "scripts/tests/site-testimonials.test.mjs"
       - "scripts/tests/fixtures/app-store-reviews.json"
       - ".github/workflows/site.yml"
-  pull_request:
-    paths:
-      - "site/**"
-      - "scripts/check_site_seo.py"
-      - "scripts/build_site.py"
-      - "scripts/build_social_cards.py"
-      - "scripts/assets/manrope/**"
-      - "scripts/site_markdown.py"
-      - "scripts/tests/test_site_markdown.py"
-      - "site-router/src/**"
-      - "site-router/scripts/markdown.test.mjs"
-      - "scripts/tests/test_site_seo.py"
-      - "scripts/tests/site-testimonials.test.mjs"
-      - "scripts/tests/fixtures/app-store-reviews.json"
-      - ".github/workflows/site.yml"
+  # Pull requests run this through ci.yml (path filter + the ci-gate check);
+  # keep its "website" filter in step with the paths above.
+  workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read

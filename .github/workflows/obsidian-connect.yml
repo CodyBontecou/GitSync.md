@@ -1,7 +1,7 @@
 name: Obsidian companion
 on:
-  pull_request:
-    paths: ['obsidian-plugin/**', 'Sync.md/Services/ObsidianCredentialHandoff.swift', '.github/workflows/obsidian-connect.yml']
+  # Pull requests run this through ci.yml (path filter + the ci-gate check).
+  workflow_call:
   push:
     branches: [main]
     paths: ['obsidian-plugin/**', 'Sync.md/Services/ObsidianCredentialHandoff.swift', '.github/workflows/obsidian-connect.yml']

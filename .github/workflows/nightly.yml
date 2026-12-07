@@ -1,0 +1,205 @@
+name: Nightly
+
+# Slow suites that don't block pull requests: the iOS UI tests (SyncMDUITests)
+# on a simulator and the Android instrumented tests on an emulator. Failures
+# open (or comment on) the one open issue labeled `ci-nightly`; a later green
+# run comments and closes it.
+on:
+  schedule:
+    - cron: "23 6 * * *" # 06:23 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+env:
+  XCODE_PROJECT: Sync.md.xcodeproj
+  XCODE_SCHEME: Sync.md
+  PACKAGE_RESOLVED: Sync.md.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+jobs:
+  ios-ui-tests:
+    name: iOS UI tests
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      TEST_TARGET: SyncMDUITests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Pick and boot simulator in the background
+        run: |
+          set -euo pipefail
+          nohup scripts/ci/boot-simulator.sh "$RUNNER_TEMP/simulator-udid" \
+            > "$RUNNER_TEMP/boot-simulator.txt" 2>&1 &
+
+      - name: DerivedData cache key
+        id: dd-key
+        run: |
+          set -euo pipefail
+          XCODE_BUILD="$(xcodebuild -version | awk '/Build version/ {print $3}')"
+          echo "prefix=xcode-dd-debug-${ImageOS}-${XCODE_BUILD}-" >> "$GITHUB_OUTPUT"
+          echo "DERIVED_DATA=$RUNNER_TEMP/DerivedData" >> "$GITHUB_ENV"
+
+      # Read-only reuse of the XCTest workflow's Debug cache (same key prefix);
+      # this workflow never saves one.
+      - name: Restore DerivedData
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/DerivedData
+          key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
+          restore-keys: ${{ steps.dd-key.outputs.prefix }}
+
+      - name: Build for testing
+        run: |
+          set -euo pipefail
+          defaults write com.apple.dt.XCBuild IgnoreFileSystemDeviceInodeChanges -bool YES
+          xcodebuild build-for-testing \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -destination "generic/platform=iOS Simulator" \
+            -only-testing:"$TEST_TARGET" \
+            -derivedDataPath "$DERIVED_DATA" \
+            -skipPackageUpdates \
+            -skipPackagePluginValidation \
+            -skipMacroValidation \
+            ARCHS=arm64 \
+            COMPILER_INDEX_STORE_ENABLE=NO
+
+      - name: Run UI tests
+        run: |
+          set -euo pipefail
+          UDID_FILE="$RUNNER_TEMP/simulator-udid"
+          for _ in $(seq 1 180); do
+            [ -s "$UDID_FILE" ] && break
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/boot-simulator.txt" || true
+          if [ ! -s "$UDID_FILE" ]; then
+            echo "::error::No iPhone simulator was selected; see the log above"
+            exit 1
+          fi
+          SIMULATOR_UDID="$(cat "$UDID_FILE")"
+          xcrun simctl boot "$SIMULATOR_UDID" 2>/dev/null || true
+          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          xcodebuild test-without-building \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -destination "id=$SIMULATOR_UDID" \
+            -only-testing:"$TEST_TARGET" \
+            -parallel-testing-enabled NO \
+            -retry-tests-on-failure \
+            -test-iterations 2 \
+            -resultBundlePath "$RUNNER_TEMP/SyncMDUITests.xcresult" \
+            -derivedDataPath "$DERIVED_DATA" \
+            2>&1 | tee "$RUNNER_TEMP/xcodebuild-uitest.txt"
+
+      - name: List tests that passed only on retry
+        if: always()
+        run: python3 scripts/ci/passed_on_retry.py xcodebuild "$RUNNER_TEMP/xcodebuild-uitest.txt"
+
+      - name: Keep the result bundle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-ui-tests-xcresult
+          path: ${{ runner.temp }}/SyncMDUITests.xcresult
+          retention-days: 7
+          if-no-files-found: ignore
+
+  android-instrumented-tests:
+    name: Android instrumented tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle.kts
+            android/gradle/libs.versions.toml
+            android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Build the app and test APKs before the emulator starts
+        working-directory: android
+        run: ./gradlew --stacktrace :app:assembleDebug :app:assembleDebugAndroidTest
+
+      - name: Run instrumented tests on an emulator
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          working-directory: android
+          script: ./gradlew --stacktrace :app:connectedDebugAndroidTest
+
+      - name: Keep test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-instrumented-test-reports
+          path: android/app/build/reports/androidTests/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  report:
+    name: Report to the ci-nightly issue
+    needs: [ios-ui-tests, android-instrumented-tests]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open, comment on or close the ci-nightly issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          IOS_RESULT: ${{ needs.ios-ui-tests.result }}
+          ANDROID_RESULT: ${{ needs.android-instrumented-tests.result }}
+        run: |
+          set -euo pipefail
+          gh label create ci-nightly --color B60205 \
+            --description "Nightly CI (UI and emulator tests) is failing" 2>/dev/null || true
+          issue="$(gh issue list --label ci-nightly --state open --limit 1 --json number --jq '.[0].number // empty')"
+          results="- iOS UI tests: \`$IOS_RESULT\`
+          - Android instrumented tests: \`$ANDROID_RESULT\`"
+          if [ "$IOS_RESULT" = "success" ] && [ "$ANDROID_RESULT" = "success" ]; then
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body "Nightly passed again on $(date -u +%F): $RUN_URL"
+              gh issue close "$issue" --reason completed
+            fi
+            exit 0
+          fi
+          body="Nightly run on $(date -u +%F) at \`${GITHUB_SHA:0:8}\` did not pass: $RUN_URL
+
+          $results"
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$body"
+          else
+            gh issue create --label ci-nightly --title "Nightly CI is failing" --body "$body
+
+          This issue collects nightly failures. The nightly workflow comments here on each failing run and closes it on the next green run."
+          fi
