@@ -2298,6 +2298,25 @@ final class AppState {
     }
 
     func switchBranch(repoID: UUID, name: String) async {
+        await performBranchCheckout(repoID: repoID) { repository in
+            try await repository.switchBranch(name: name)
+        }
+    }
+
+    /// Checks out a branch that so far exists only on the remote (for example
+    /// one pushed from a computer) as a local branch tracking it, so later
+    /// pulls and pushes go to that upstream (issue #201). A local branch of the
+    /// same name is checked out instead of creating a duplicate.
+    func checkoutRemoteBranch(repoID: UUID, remoteName: String) async {
+        await performBranchCheckout(repoID: repoID) { repository in
+            try await repository.checkoutRemoteBranch(remoteName: remoteName)
+        }
+    }
+
+    private func performBranchCheckout(
+        repoID: UUID,
+        _ checkout: @escaping @Sendable (any GitRepositoryProtocol) async throws -> Void
+    ) async {
         guard let repo = repo(id: repoID), repo.isCloned, !isDemoMode else { return }
         isSyncing = true; syncingRepoID = repoID; syncProgress = String(localized: "Switching branch...")
         defer { isSyncing = false; syncingRepoID = nil }
@@ -2305,7 +2324,7 @@ final class AppState {
             let serialized = try serializedRepository(repoID: repoID)
             let info = try await serialized.withLease { repository in
                 guard repository.hasGitDirectory else { throw LocalGitError.notCloned }
-                try await repository.switchBranch(name: name)
+                try await checkout(repository)
                 return try await repository.repoInfo()
             }
             markRepositoryMutated(repoID: repoID)
@@ -4876,14 +4895,23 @@ final class AppState {
 
     // MARK: - OAuth
 
-    func signInWithGitHub() async {
+    /// Runs GitHub OAuth. Errors show the usual alert unless `showsErrorAlert`
+    /// is false (onboarding shows them inline instead). A cancelled sheet is
+    /// not an error.
+    @discardableResult
+    func signInWithGitHub(showsErrorAlert: Bool = true) async -> GitHubSignInResult {
         do {
             let token = try await OAuthService.shared.signIn()
             try await activateGitHubAccount(token: token)
+            return .signedIn
         } catch let oauthError as OAuthError where oauthError.isCancelled {
-            // User cancelled — do nothing
+            return .cancelled
         } catch {
-            showError(message: error.localizedDescription)
+            if showsErrorAlert { showError(message: error.localizedDescription) }
+            return .failed(
+                message: error.localizedDescription,
+                category: GitHubSignInResult.category(for: error)
+            )
         }
     }
 

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Foam (VS Code) notes on iPhone, iPad and Android — GitSync.md</title>
+<meta name="description" content="Foam has no mobile app. Keep your Foam workspace in Git, clone it on iPhone, iPad or Android with GitSync.md, edit it in Obsidian, iA Writer or Markor, then commit and push.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/foam-notes-iphone-android">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Foam (VS Code) notes on iPhone, iPad and Android — GitSync.md">
+<meta property="og:description" content="Foam has no mobile app, but its notes are Markdown in a Git repository. Clone the workspace on your phone, edit, then commit and push.">
+<meta property="og:url" content="https://gitsync.md/blog/foam-notes-iphone-android">
+<meta property="og:image" content="https://gitsync.md/social/blog/foam-notes-iphone-android.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Foam (VS Code) notes on iPhone, iPad and Android">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Foam (VS Code) notes on iPhone, iPad and Android — GitSync.md">
+<meta name="twitter:description" content="Clone your Foam workspace on your phone, edit it, then commit and push.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/foam-notes-iphone-android.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Foam (VS Code) notes on iPhone, iPad and Android">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Foam (VS Code) notes on iPhone, iPad and Android",
+  "description": "Foam has no mobile app. Keep your Foam workspace in Git, clone it on iPhone, iPad or Android with GitSync.md, edit it in Obsidian, iA Writer or Markor, then commit and push.",
+  "image": [
+    "https://gitsync.md/social/blog/foam-notes-iphone-android.png"
+  ],
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/foam-notes-iphone-android"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Foam notes on phone",
+      "item": "https://gitsync.md/blog/foam-notes-iphone-android"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Foam notes on phone</li></ol></nav>
+        <h1>Foam (VS Code) notes on iPhone, iPad and Android<span class="accent">.</span></h1>
+        <p class="subtitle">Foam has no mobile app, but its notes are plain Markdown in a Git repository. Clone the workspace on your phone, edit it, then commit and push.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <time datetime="2026-12-06">December 6, 2026</time>
+          <span>Guide</span>
+          <span>iPhone, iPad + Android</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">In this guide</div>
+        <ol>
+          <li><a href="#short">Short answer</a></li>
+          <li><a href="#works">What works on a phone</a></li>
+          <li><a href="#desktop">Before you start (desktop)</a></li>
+          <li><a href="#ios">iPhone and iPad: clone</a></li>
+          <li><a href="#editor">Pick an editor on iOS</a></li>
+          <li><a href="#android">Android</a></li>
+          <li><a href="#routine">Daily routine on two devices</a></li>
+          <li><a href="#gotchas">Foam-specific gotchas</a></li>
+          <li><a href="#other">Other routes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Real Git on your phone.</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-154" target="_blank" rel="noopener">Download on the App Store</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+
+        <div class="tldr" id="short">
+          <div class="tldr-title">Short answer</div>
+          <ol>
+            <li>Foam has no mobile app. Its notes are Markdown files in a Git repository, so keep the workspace on a Git host.</li>
+            <li>Clone the repository on your phone with GitSync.md, into a local folder (<strong>On My iPhone</strong> or <strong>On My iPad</strong> on iOS, not iCloud Drive).</li>
+            <li>Edit the notes in a Markdown editor: Obsidian or iA Writer on iOS, Markor or Obsidian on Android.</li>
+            <li>Commit and push from GitSync.md, then pull on the desktop before you open VS Code.</li>
+          </ol>
+        </div>
+        <p>GitSync.md is on the <a href="/v/web-homepage-154" target="_blank" rel="noopener">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>. Free to download, $9.99 once to unlock, no subscription.</p>
+
+        <p><a href="https://github.com/foambubble/foam" target="_blank" rel="noopener">Foam</a> is a free, open-source note system that runs inside VS Code and keeps notes as Markdown in a Git repository, usually started from the <a href="https://github.com/foambubble/foam-template" target="_blank" rel="noopener">foam-template</a>. People have asked for a mobile app since <a href="https://github.com/foambubble/foam/issues/63" target="_blank" rel="noopener">issue #63</a>, and Foam's own <a href="https://github.com/foambubble/foam/blob/main/docs/user/recipes/take-notes-from-mobile-phone.md" target="_blank" rel="noopener">mobile recipe</a> points to third-party tools instead. This guide is that recipe for a Git client you can trust with your repository: the same repo on the phone, an editor that understands <code>[[wikilinks]]</code>, and the Foam details that cause trouble. We traced the GitSync.md steps through the app and the existing guides; we didn't record a Foam walkthrough on a device, so there are no screenshots here.</p>
+
+        <h2 id="works">What works on a phone and what doesn't</h2>
+        <p>The phone gives you your notes and links, not Foam's VS Code features.</p>
+        <table>
+          <thead><tr><th>Works on the phone</th><th>Stays in VS Code on the desktop</th></tr></thead>
+          <tbody>
+            <tr><td>Reading and editing the Markdown notes</td><td>Foam's VS Code commands</td></tr>
+            <tr><td><code>[[wikilinks]]</code>, in editors that support them</td><td>Graph view</td></tr>
+            <tr><td>Daily notes as plain files in <code>journal/</code></td><td>Template commands</td></tr>
+            <tr><td>Full Git history, pull, commit and push</td><td>Link reference definition updates</td></tr>
+          </tbody>
+        </table>
+        <p>Foam documents its <a href="https://github.com/foambubble/foam/blob/main/docs/user/features/daily-notes.md" target="_blank" rel="noopener">daily notes</a> and <a href="https://github.com/foambubble/foam/blob/main/docs/user/features/link-reference-definitions.md" target="_blank" rel="noopener">link reference definitions</a> as VS Code features; neither runs in a phone editor.</p>
+
+        <h2 id="desktop">Before you start (desktop)</h2>
+        <ul>
+          <li><strong>Give the workspace a remote.</strong> The workspace must be a Git repository with a remote on GitHub, GitLab, Codeberg, Bitbucket or a self-hosted server.</li>
+          <li><strong>Commit and push from VS Code.</strong> Foam's <a href="https://github.com/foambubble/foam/blob/main/docs/user/getting-started/sync-notes.md" target="_blank" rel="noopener">sync notes page</a> describes <strong>Git: Commit All</strong> and the GitDoc extension for this.</li>
+          <li><strong>Leave link reference definitions off.</strong> The setting is <code>foam.edit.linkReferenceDefinitions</code>; its values are <code>off</code>, <code>withoutExtensions</code> and <code>withExtensions</code>, and <code>off</code> is the documented default (<a href="https://github.com/foambubble/foam/blob/main/docs/user/features/link-reference-definitions.md" target="_blank" rel="noopener">docs</a>). When it is on, VS Code writes a generated block of reference definitions into your notes. A phone editor doesn't regenerate that block, so edits on both sides create needless diffs and conflicts. Keep it <code>off</code> unless you need it.</li>
+          <li><strong>Ignore junk files.</strong> A <code>.gitignore</code> keeps OS and editor files out of history. The <a href="/tools/obsidian-gitignore-generator">gitignore generator</a> is built for Obsidian vaults, so check its output and drop any rule you don't want in a Foam workspace.</li>
+        </ul>
+
+        <h2 id="ios">iPhone and iPad: clone with GitSync.md</h2>
+        <ol>
+          <li>Make a credential for the remote: sign in to the host, or use an HTTPS token (the <a href="/tools/github-token-generator">GitHub token generator</a> helps) or an SSH key (the <a href="/tools/ssh-key-generator">SSH key generator</a> makes one in your browser).</li>
+          <li>In GitSync.md, tap <strong>+</strong> (<strong>Add vault</strong>). Pick the repository from your account, or paste its clone URL under <strong>Or paste a URL</strong>.</li>
+          <li>Under <strong>Clone To</strong>, tap <strong>Choose a different location</strong> and pick a local folder under <strong>On My iPhone</strong> or <strong>On My iPad</strong>. Don't clone into iCloud Drive: a Git working copy has a hidden <code>.git</code> folder, and iCloud would move the same files on its own schedule. See <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git</a>.</li>
+          <li>Tap <strong>Check &amp; clone</strong> and wait for it to finish.</li>
+        </ol>
+        <p>More detail: <a href="/blog/clone-github-repository-iphone">clone a repository on iPhone</a>. Adding a vault needs the one-time unlock ($9.99 on the US App Store; local prices vary).</p>
+
+        <h2 id="editor">Pick an editor on iOS</h2>
+        <h3>a) Obsidian mobile</h3>
+        <p>Clone into <strong>On My iPhone/iPad → Obsidian</strong>, then in Obsidian's vault picker choose <strong>Open folder as vault</strong> and open the cloned folder. Foam and Obsidian both write links as <code>[[note-name]]</code>; Obsidian documents that format on its <a href="https://help.obsidian.md/links" target="_blank" rel="noopener">internal links page</a>. The folder steps are in <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a>.</p>
+        <p><strong>What it costs:</strong> opening the workspace as a vault makes Obsidian write its own settings folder (<code>.obsidian/</code>) inside your Foam repository. Add <code>.obsidian/</code> to <code>.gitignore</code> if you don't want it in history, or commit it on purpose.</p>
+        <h3>b) Any Files-app editor, such as iA Writer</h3>
+        <p>Clone into a local folder as above, then add that folder to the editor. For iA Writer, the steps are in <a href="/blog/ia-writer-git-sync-iphone">Sync iA Writer with Git on iPhone and iPad</a>. <strong>What it costs:</strong> iA Writer opens files, so it doesn't resolve Foam's links the way Obsidian does; we haven't checked how it handles <code>[[wikilinks]]</code>, so test one before you rely on it.</p>
+
+        <h2 id="android">Android</h2>
+        <p>Install <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">GitSync.md for Android</a> and clone the repository into a shared-storage folder the editor can open. Then edit in Markor (<a href="/blog/markor-git-sync-android">Sync Markor notes with Git on Android</a>) or Obsidian (<a href="/blog/obsidian-git-android">Obsidian Git on Android</a>). Pull, edit, commit and push the same way as on iOS.</p>
+
+        <h2 id="routine">Daily routine on two devices</h2>
+        <ol>
+          <li><strong>Pull before you write</strong> on the phone, so you edit the latest copy.</li>
+          <li><strong>Commit small.</strong> One note or a few related ones per commit.</li>
+          <li><strong>Push when you're done</strong> with a short session.</li>
+          <li><strong>On the desktop, pull before you open VS Code</strong> (or pull in VS Code before you edit).</li>
+        </ol>
+        <p><strong>Daily notes.</strong> Per Foam's <a href="https://github.com/foambubble/foam/blob/main/docs/user/features/daily-notes.md" target="_blank" rel="noopener">daily notes docs</a>, daily notes go in the <code>journal/</code> folder and are named <code>yyyy-mm-dd.md</code> by default, for example <code>journal/2026-12-06.md</code>. Create the same filename on the phone and desktop Foam finds it. The template that desktop Foam uses for new daily notes is <code>.foam/templates/daily-note.md</code>; a note you create by hand on the phone won't get it, so type your own heading.</p>
+        <p>If a push is rejected, nothing is lost: pull, let Git merge, push again. For overlapping edits, see the <a href="/blog/obsidian-git-merge-conflicts-iphone">merge conflict guide</a>. Don't force-push.</p>
+
+        <h2 id="gotchas">Foam-specific gotchas</h2>
+        <ul>
+          <li><strong>Don't edit <code>.vscode/</code> or <code>.foam/templates/</code> on the phone.</strong> They configure VS Code and Foam on the desktop; change them there.</li>
+          <li><strong>Links to notes that don't exist yet are fine.</strong> A <code>[[new-idea]]</code> link with no file is a normal placeholder in Foam; create the file whenever you like.</li>
+          <li><strong>Rename notes in VS Code.</strong> Foam updates links on rename inside VS Code. A rename in a phone editor or the Files app may leave links pointing at the old name, so rename on the desktop, or fix the links by hand.</li>
+          <li><strong>Phone edits don't touch the Foam graph.</strong> The graph is built on the desktop from the files, so a phone edit shows up there after you pull.</li>
+        </ul>
+
+        <h2 id="other">Other routes, briefly</h2>
+        <p><strong>GitJournal.</strong> Foam's own <a href="https://github.com/foambubble/foam/blob/main/docs/user/recipes/take-notes-from-mobile-phone.md" target="_blank" rel="noopener">mobile recipe</a> mentions GitJournal. For how it compares, see <a href="/compare/gitjournal-alternatives">GitJournal alternatives</a>; Foam users are the same people who ask that question.</p>
+        <p><strong>GitHub Codespaces or github.dev in a mobile browser.</strong> The same recipe lists Codespaces. It runs VS Code in the browser, so it needs a connection, and Codespaces has <a href="https://docs.github.com/en/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces" target="_blank" rel="noopener">usage-based billing</a>. We haven't tested either route for this guide.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Does Foam have an iOS or Android app?</h3>
+        <p>No. Foam's mobile recipe says no official app is planned, and the original request is still <a href="https://github.com/foambubble/foam/issues/63" target="_blank" rel="noopener">issue #63</a>. Use a Git client and a Markdown editor, as above.</p>
+        <h3>Can I use Obsidian and Foam on the same notes?</h3>
+        <p>On the phone, yes: Obsidian can open the cloned folder as a vault, and both tools use <code>[[note-name]]</code> links. Obsidian adds a <code>.obsidian/</code> folder, so decide whether to ignore it. Obsidian doesn't run Foam's commands or update Foam's link reference definitions.</p>
+        <h3>Do I need GitHub, or does GitLab or Codeberg work?</h3>
+        <p>Any Git remote works with GitSync.md: GitHub, GitLab, Codeberg, Bitbucket or a self-hosted server. See the <a href="/blog/self-hosted-git-ssh-ios">SSH guide</a> for self-hosted servers.</p>
+        <h3>Will my phone edits break the Foam graph?</h3>
+        <p>Editing note text won't. Broken links come from renames done outside VS Code, or from changes to <code>.vscode/</code> and <code>.foam/</code>; see the gotchas above. Keep link reference definitions off to avoid noisy diffs.</p>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <ul>
+            <li><a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a></li>
+            <li><a href="/blog/ia-writer-git-sync-iphone">Sync iA Writer with Git on iPhone and iPad</a></li>
+            <li><a href="/blog/markor-git-sync-android">Sync Markor notes with Git on Android</a></li>
+            <li><a href="/blog/logseq-git-sync-iphone">Sync a Logseq graph with Git on iPhone and iPad</a></li>
+            <li><a href="/blog/obsidian-git-merge-conflicts-iphone">Resolve merge conflicts on iPhone</a></li>
+            <li><a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-154" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

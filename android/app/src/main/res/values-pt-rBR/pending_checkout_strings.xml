@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">O pull não terminou</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d arquivo ainda está na versão de antes do último pull. Toque em Concluir atualização para atualizá-lo. Fazer commit agora desfaria essa alteração recebida.</item>
+        <item quantity="many">%d arquivos ainda estão nas versões de antes do último pull. Toque em Concluir atualização para atualizá-los. Fazer commit agora desfaria essas alterações recebidas.</item>
+        <item quantity="other">%d arquivos ainda estão nas versões de antes do último pull. Toque em Concluir atualização para atualizá-los. Fazer commit agora desfaria essas alterações recebidas.</item>
+    </plurals>
+    <string name="pending_checkout_action">Concluir atualização</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d arquivo atualizado para a versão mais recente.</item>
+        <item quantity="many">%d arquivos atualizados para a versão mais recente.</item>
+        <item quantity="other">%d arquivos atualizados para a versão mais recente.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Estes arquivos foram alterados neste dispositivo e mantiveram sua versão: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d arquivo ainda não pôde ser atualizado. Feche outros apps que possam estar editando o cofre e tente novamente.</item>
+        <item quantity="many">%d arquivos ainda não puderam ser atualizados. Feche outros apps que possam estar editando o cofre e tente novamente.</item>
+        <item quantity="other">%d arquivos ainda não puderam ser atualizados. Feche outros apps que possam estar editando o cofre e tente novamente.</item>
+    </plurals>
+</resources>

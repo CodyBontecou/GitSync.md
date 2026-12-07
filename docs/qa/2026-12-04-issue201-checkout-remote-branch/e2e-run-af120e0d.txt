@@ -1,0 +1,30 @@
+  ✓  3 idle (0.5s)
+  › Home shows the fixture vault on main. Open it; expect the vault screen
+  ✓  4 tool gesture-tap (0.1s)
+  ✓  5 tool await-ui-element (0.2s)
+  ✓  6 idle (1.5s)
+  › Vault open on main. Open the Git tab; expect the Switch branch button
+  ✓  7 tool gesture-tap (0.1s)
+  ✓  8 tool await-ui-element (0.1s)
+  ✓  9 idle (0.8s)
+  › Git tab on main. Tap Switch; expect the branch picker with its Fetch button
+  ✓ 10 tool gesture-tap (0.1s)
+  ✓ 11 tool await-ui-element (0.2s)
+  ✓ 12 idle (0.9s)
+  › Picker lists only local branches. Tap Fetch; expect origin/desktop/feature-x under On remote
+  ✓ 13 tap id=arrow.down.circle (0.3s)
+  ✓ 14 tool await-ui-element (0.2s)
+  ✓ 15 idle (1.2s)
+  › Tap desktop/feature-x under On remote. Expect the picker to close and the Git tab to show desktop/feature-x tracking origin/desktop/feature-x, 0 ahead, 0 behind
+  ✓ 16 tool gesture-tap (0.1s)
+  ✓ 17 tool await-ui-element (0.2s)
+  ✓ 18 tool await-ui-element (0.1s)
+  ✓ 19 idle (1.0s)
+  › On desktop/feature-x. Open the Files tab and the notes folder; expect desktop.md, which exists only on the remote branch
+  ✓ 20 tool gesture-tap (0.1s)
+  ✓ 21 tool await-ui-element (0.1s)
+  ✓ 22 idle (0.8s)
+  ✓ 23 tool gesture-tap (0.1s)
+  ✓ 24 tool await-ui-element (0.1s)
+
+PASS (started on FBE5DFF8-8474-4135-8B92-03C5D8A8E6CB) — 24 passed, 0 failed, 0 errored, 0 skipped (12.0s)

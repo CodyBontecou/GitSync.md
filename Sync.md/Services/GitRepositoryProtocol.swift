@@ -53,6 +53,11 @@ protocol GitRepositoryProtocol: Sendable {
     func listBranches() async throws -> BranchInventory
     func createBranch(name: String) async throws
     func switchBranch(name: String) async throws
+    /// Check out a remote-tracking branch (`origin/feature-x`) as a local
+    /// branch that tracks it, reusing an existing local branch of that name.
+    /// Returns the local branch name.
+    @discardableResult
+    func checkoutRemoteBranch(remoteName: String) async throws -> String
     func deleteBranch(name: String) async throws
     func mergeBranch(name: String, authorName: String, authorEmail: String) async throws -> MergeResult
     func pushCurrentBranch(

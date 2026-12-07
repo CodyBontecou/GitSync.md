@@ -115,7 +115,7 @@
         <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#choice">Choose by device and workflow</a></li><li><a href="#comparison">Compare the methods</a></li><li><a href="#folders">Keep the right local folder</a></li><li><a href="#history">History and recovery</a></li><li><a href="#privacy">Privacy and cost</a></li><li><a href="#switch">Switch without losing notes</a></li><li><a href="#questions">Common questions</a></li></ol></nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
-          <p class="aside-cta-price">iPhone + iPad: $9.99 once · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-117" target="_blank" rel="noopener">Download on the App Store</a>
         </div>
         </div>
@@ -131,6 +131,7 @@
 
         <h2 id="choice">Start with the devices you actually use</h2>
         <p>Obsidian lists macOS, iOS, and iPadOS as the recommended systems for its iCloud method. It warns that iCloud Drive on Windows may cause duplicated or corrupted files. That is a vault-specific caveat, not a claim that Apple offers no Windows software. Read <a href="https://obsidian.md/help/sync-notes#iCloud">Obsidian’s current iCloud guidance</a> before choosing it for a Windows vault.</p>
+        <p>If you are moving a Mac vault away from iCloud, follow <a href="/blog/sync-obsidian-mac-iphone-github">the Mac and iPhone walkthrough</a>. It starts by checking whether iCloud Drive already syncs your Documents folder.</p>
         <p>GitSync.md’s documented iPhone route uses a local Obsidian vault and a Git remote. On Windows, a desktop Git client manages another local working copy. The <a href="/blog/sync-obsidian-windows-iphone-github">Windows and iPhone walkthrough</a> explains the setup and verifies edits in both directions. This requires more deliberate handoffs than opening a cloud-synced folder.</p>
 
         <h2 id="comparison">What changes when you choose Git?</h2>
@@ -159,7 +160,7 @@
         <h2 id="privacy">Compare privacy settings and the whole cost</h2>
         <p>Apple distinguishes standard iCloud protection from optional Advanced Data Protection. Its security table lists iCloud Drive as encrypted in transit and on the server under standard protection, and end-to-end encrypted with Advanced Data Protection. Review <a href="https://support.apple.com/en-us/102651">Apple’s security overview</a>, including recovery requirements and applicable limitations, for your account.</p>
         <p>An ordinary private GitHub repository restricts access, but that does not make the notes end-to-end encrypted. Choosing HTTPS or SSH protects the connection; it does not by itself encrypt the Markdown for only your devices. Consider what you store and who can access your remote.</p>
-        <p>For cost, check whether your vault fits your available iCloud storage and whether you would need a storage plan. For the documented Git route, GitSync.md costs $9.99 once on the US App Store; local prices differ. Git hosting and any backup service have their own terms. A one-time app purchase does not include unlimited storage from a Git host. To put numbers on your own vault, try the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync cost calculator</a>, which compares iCloud, Git and both Sync plans over several years.</p>
+        <p>For cost, check whether your vault fits your available iCloud storage and whether you would need a storage plan. For the documented Git route, GitSync.md is free to download, with a one-time $9.99 unlock on the US App Store; local prices differ. Git hosting and any backup service have their own terms. A one-time app unlock does not include unlimited storage from a Git host. To put numbers on your own vault, try the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync cost calculator</a>, which compares iCloud, Git and both Sync plans over several years.</p>
 
         <h2 id="switch">Move to a new method in a separate copy</h2>
         <ol>
@@ -184,6 +185,7 @@
 
         <div class="related-card"><h2>Take the next step</h2><ul>
           <li><a href="/blog/obsidian-git-iphone-ipad">Set up a local Git vault on iPhone or iPad</a></li>
+          <li><a href="/blog/sync-obsidian-mac-iphone-github">Move a Mac vault from iCloud to GitHub</a></li>
           <li><a href="/blog/sync-obsidian-windows-iphone-github">Connect Windows and iPhone through GitHub</a></li>
           <li><a href="/blog/obsidian-vault-location">Find or move your Obsidian vault</a></li>
           <li><a href="/compare/obsidian-sync-vs-git">Compare Obsidian Sync with Git</a></li>
@@ -202,7 +204,7 @@
           <a class="store-badge store-badge-apple" href="/v/web-homepage-117" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

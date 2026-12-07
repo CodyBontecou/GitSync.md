@@ -146,7 +146,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git for your GitLab vault.</p>
-          <p class="aside-cta-price">iPhone, iPad and Android · $9.99 once</p>
+          <p class="aside-cta-price">iPhone, iPad and Android · Free to download, $9.99 once to unlock</p>
           <a class="aside-cta-button" href="/v/web-homepage-128" target="_blank" rel="noopener">Download on the App Store</a>
           <a class="aside-cta-button" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>
         </div>
@@ -206,7 +206,7 @@ https://git.example.com/group/vault.git</code></pre>
         <h2 id="ssh-key">Or add an SSH key</h2>
         <p>GitLab’s <a href="https://docs.gitlab.com/user/ssh/" target="_blank" rel="noopener">SSH key documentation</a> covers key types and where to add them. In short:</p>
         <ol>
-          <li>Create an Ed25519 key in OpenSSH format. On a computer, <code>ssh-keygen -t ed25519 -C "obsidian-phone"</code> writes a private key and a <code>.pub</code> public key. On Android, GitSync.md can also make a key on the phone and copy its public half.</li>
+          <li>Create an Ed25519 key in OpenSSH format. On a computer, <code>ssh-keygen -t ed25519 -C "obsidian-phone"</code> writes a private key and a <code>.pub</code> public key. On Android, GitSync.md can also make a key on the phone and copy its public half. On an iPhone or iPad, <a href="/tools/ssh-key-generator">generate an Ed25519 key in Safari</a>.</li>
           <li>In GitLab, open your avatar, then <strong>Edit profile</strong> (or <strong>Preferences</strong>), then <strong>SSH Keys</strong>, and add the <strong>public</strong> key. Never upload the private one.</li>
           <li>Keep the private key somewhere you can reach from the phone for the next step, and give it a passphrase if you can.</li>
         </ol>
@@ -287,7 +287,7 @@ ssh://git@git.example.com:2222/group/vault.git</code></pre>
 
         <h2 id="recap">Recap</h2>
         <p>Push the vault to a GitLab project, make a token with <code>read_repository</code> and <code>write_repository</code> (or an SSH key), add the URL in GitSync.md, clone into Obsidian’s folder and open it as a vault. Let GitSync.md own Git, check SSH host keys against GitLab’s list, and test a round trip. For comparisons and routines, see <a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives</a> and <a href="/blog/obsidian-backup-git">backing up a vault with Git</a>.</p>
-        <p><a href="/v/web-homepage-128">Real Git for your GitLab vault on iPhone and iPad →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Android on Google Play →</a> $9.99 once.</p>
+        <p><a href="/v/web-homepage-128">Real Git for your GitLab vault on iPhone and iPad →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Android on Google Play →</a> Free to download, $9.99 once to unlock.</p>
 
         <div class="related-card">
           <h2>Related guides</h2>
@@ -313,7 +313,7 @@ ssh://git@git.example.com:2222/group/vault.git</code></pre>
           <a class="store-badge store-badge-apple" href="/v/web-homepage-128" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

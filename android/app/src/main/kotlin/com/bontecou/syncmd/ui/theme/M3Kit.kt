@@ -103,7 +103,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -2264,7 +2264,7 @@ fun VaultTab.m3Label(): String = stringResource(
 @Composable
 fun M3VaultNavigationBar(selected: VaultTab, onSelect: (VaultTab) -> Unit, modifier: Modifier = Modifier, changes: Int? = null) {
     // Tab tags double as resource ids so device e2e tests can select a tab (issue #149).
-    M3NavigationBar(modifier.testTag("vault-navigation").semantics { testTagsAsResourceId = true }) {
+    M3NavigationBar(modifier.testTag("vault-navigation").qaResourceIds()) {
         VaultTab.values().forEach { tab ->
             M3NavigationBarItem(
                 tab.m3Label(), tab.icon, tab == selected, onClick = { if (tab != selected) onSelect(tab) },

@@ -268,6 +268,8 @@ nonisolated enum OnboardingAnalyticsAuthOutcome: String, CaseIterable, Sendable 
     case succeeded
     case failed
     case skipped
+    /// The person closed the GitHub sign-in sheet.
+    case cancelled
 }
 
 nonisolated enum OnboardingAnalyticsSaveLocationPreference: String, CaseIterable, Sendable {

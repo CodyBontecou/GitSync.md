@@ -6325,6 +6325,46 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(fixture.repository.deletedBranches, ["feature"])
     }
 
+    /// Issue #201: picking a remote-only branch checks it out as a local
+    /// tracking branch and records the new branch on the repo.
+    @MainActor
+    func testAppStateCheckoutRemoteBranchDelegatesAndAdoptsLocalBranch() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let appState = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        appState.repos = [fixture.repoConfig]
+
+        await appState.checkoutRemoteBranch(repoID: fixture.repoConfig.id, remoteName: "origin/feature-x")
+
+        XCTAssertNil(appState.lastError)
+        XCTAssertEqual(fixture.repository.checkedOutRemoteBranches, ["origin/feature-x"])
+        XCTAssertTrue(fixture.repository.switchedBranches.isEmpty)
+        XCTAssertEqual(appState.repo(id: fixture.repoConfig.id)?.gitState.branch, "feature-x")
+        XCTAssertFalse(appState.isSyncing)
+    }
+
+    /// Issue #201: the branch picker lists remote branches that no local
+    /// branch has the name of or tracks, and only those.
+    func testBranchInventoryRemoteOnlySkipsBranchesWithLocalCounterpart() {
+        func local(_ name: String, upstream: String? = nil) -> GitBranchInfo {
+            GitBranchInfo(name: "refs/heads/\(name)", shortName: name, scope: .local, isCurrent: false,
+                          upstreamShortName: upstream, aheadBy: nil, behindBy: nil)
+        }
+        func remote(_ name: String) -> GitBranchInfo {
+            GitBranchInfo(name: "refs/remotes/\(name)", shortName: name, scope: .remote, isCurrent: false,
+                          upstreamShortName: nil, aheadBy: nil, behindBy: nil)
+        }
+        let inventory = BranchInventory(
+            local: [local("main", upstream: "origin/main"), local("notes", upstream: "origin/renamed-notes"), local("draft")],
+            remote: [remote("origin/main"), remote("origin/renamed-notes"), remote("origin/draft"),
+                     remote("origin/desktop/feature-x"), remote("origin/HEAD"), remote("origin/new")],
+            detachedHeadOID: nil
+        )
+        XCTAssertEqual(inventory.remoteOnly.map(\.shortName), ["origin/desktop/feature-x", "origin/new"])
+        XCTAssertEqual(remote("origin/desktop/feature-x").localNameForRemote, "desktop/feature-x")
+        XCTAssertNil(local("main").localNameForRemote)
+    }
+
     @MainActor
     func testAppStateMergeBranchUpdatesCommitFromResult() async throws {
         let fixture = try GitFixtureFactory.make(state: .clean)
@@ -9731,6 +9771,33 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(nested.map(\.relativePath), [".obsidian/app.json"])
     }
 
+    /// Issue #267: sort by name / created / modified, both directions, folders first.
+    func testFileBrowserSortOptions() throws {
+        let fm = FileManager.default
+        let vault = fm.temporaryDirectory.appendingPathComponent("sort-files-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: vault) }
+        try fm.createDirectory(at: vault.appendingPathComponent("Zdir", isDirectory: true), withIntermediateDirectories: true)
+        let base = Date(timeIntervalSince1970: 1_700_000_000)
+        // created order: b, c, a; modified order: b, a, c. Modified stays >= created
+        // because setting an earlier mtime also pulls the creation date back.
+        let specs: [(String, TimeInterval, TimeInterval)] = [("a.md", 200, 300), ("b.md", 100, 200), ("c.md", 150, 400)]
+        for (name, created, modified) in specs {
+            let url = vault.appendingPathComponent(name)
+            fm.createFile(atPath: url.path, contents: nil)
+            try fm.setAttributes([.creationDate: base.addingTimeInterval(created),
+                                  .modificationDate: base.addingTimeInterval(modified)], ofItemAtPath: url.path)
+        }
+        func names(_ field: FileSortField, _ asc: Bool) throws -> [String] {
+            try FileBrowserView.listContents(of: vault, parentRelativePath: "", sort: FileSort(field: field, ascending: asc)).map(\.name)
+        }
+        XCTAssertEqual(try names(.name, true), ["Zdir", "a.md", "b.md", "c.md"])
+        XCTAssertEqual(try names(.name, false), ["Zdir", "c.md", "b.md", "a.md"])
+        XCTAssertEqual(try names(.created, true), ["Zdir", "b.md", "c.md", "a.md"])
+        XCTAssertEqual(try names(.created, false), ["Zdir", "a.md", "c.md", "b.md"])
+        XCTAssertEqual(try names(.modified, true), ["Zdir", "b.md", "a.md", "c.md"])
+        XCTAssertEqual(try names(.modified, false), ["Zdir", "c.md", "a.md", "b.md"])
+    }
+
     // MARK: - RepositoryPushRunner / pushOnly / syncRepository (Issue #32)
 
     /// A status entry that is already staged — the fake never mutates its
@@ -10642,6 +10709,117 @@ final class SyncMDTests: XCTestCase {
 
         XCTAssertFalse(result.commitSHA.isEmpty)
         XCTAssertFalse(fm.fileExists(atPath: originURL.path), "Hook proves any post-push verification fetch would fail")
+    }
+
+    /// Issue #201: a branch pushed from another machine shows up after a
+    /// fetch, checks out as a local branch tracking it, and later pulls and
+    /// pushes go to that upstream. A dirty tree blocks the checkout, and an
+    /// existing local branch of that name is reused instead of duplicated.
+    func testCheckoutRemoteOnlyBranchCreatesTrackingBranchThatPullsAndPushes() async throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("SyncMD-RemoteCheckout-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: root) }
+        let seedURL = root.appendingPathComponent("seed", isDirectory: true)
+        let originURL = root.appendingPathComponent("origin.git", isDirectory: true)
+        try fm.createDirectory(at: seedURL, withIntermediateDirectories: true)
+        var seedRepo: OpaquePointer?
+        XCTAssertEqual(git_repository_init(&seedRepo, seedURL.path, 0), 0)
+        if let seedRepo { git_repository_free(seedRepo) }
+        let seed = LocalGitService(localURL: seedURL)
+        try "base\n".write(to: seedURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await seed.stage(path: "README.md")
+        let baseSHA = try await seed.commitLocal(message: "Base", authorName: "Tests", authorEmail: "tests@example.com")
+        try makeBareOrigin(at: originURL, copyingObjectsFrom: seedURL, headSHA: baseSHA)
+        let originRemote = originURL.absoluteString
+        let branch = "desktop/feature-x"
+        let remoteBranch = "origin/\(branch)"
+
+        func clone(_ name: String, branch: String) async throws -> (LocalGitService, URL) {
+            let url = root.appendingPathComponent(name, isDirectory: true)
+            let service = LocalGitService(localURL: url)
+            _ = try await service.clone(remoteURL: originRemote, pat: "", branch: branch)
+            return (service, url)
+        }
+        func readme(_ url: URL) throws -> String {
+            try String(contentsOf: url.appendingPathComponent("README.md"), encoding: .utf8)
+        }
+
+        let (phone, phoneURL) = try await clone("phone", branch: "main")
+
+        // Another machine pushes a new branch.
+        let (desktop, desktopURL) = try await clone("desktop", branch: "main")
+        try "feature\n".write(to: desktopURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await desktop.stage(path: "README.md")
+        let featureSHA = try await desktop.commitLocal(message: "Feature", authorName: "Tests", authorEmail: "tests@example.com")
+        try await desktop.pushHeadToNewBranch(name: branch, pat: "")
+
+        let beforeFetch = try await phone.listBranches()
+        XCTAssertTrue(beforeFetch.remoteOnly.isEmpty)
+        try await phone.fetchRemote(pat: "")
+        let afterFetch = try await phone.listBranches()
+        XCTAssertEqual(afterFetch.remoteOnly.map(\.shortName), [remoteBranch])
+
+        // Uncommitted changes block the checkout and create no branch.
+        try "dirty\n".write(to: phoneURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        do {
+            try await phone.checkoutRemoteBranch(remoteName: remoteBranch)
+            XCTFail("A dirty working tree must block checking out a remote branch")
+        } catch LocalGitError.checkoutBlockedByLocalChanges {}
+        let blocked = try await phone.listBranches()
+        XCTAssertEqual(blocked.local.map(\.shortName), ["main"])
+        XCTAssertEqual(try readme(phoneURL), "dirty\n")
+        try "base\n".write(to: phoneURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+
+        // Check out: local branch with the same name, tracking the remote.
+        let localName = try await phone.checkoutRemoteBranch(remoteName: remoteBranch)
+        XCTAssertEqual(localName, branch)
+        let checkedOut = try await phone.repoInfo()
+        XCTAssertEqual(checkedOut.branch, branch)
+        XCTAssertEqual(checkedOut.commitSHA, featureSHA)
+        XCTAssertEqual(try readme(phoneURL), "feature\n")
+        let inventory = try await phone.listBranches()
+        let current = try XCTUnwrap(inventory.local.first(where: \.isCurrent))
+        XCTAssertEqual(current.shortName, branch)
+        XCTAssertEqual(current.upstreamShortName, remoteBranch)
+        XCTAssertEqual(current.aheadBy, 0)
+        XCTAssertEqual(current.behindBy, 0)
+        XCTAssertTrue(inventory.remoteOnly.isEmpty)
+
+        // Push goes to the upstream branch.
+        try "phone\n".write(to: phoneURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await phone.stage(path: "README.md")
+        let phoneSHA = try await phone.commitLocal(message: "Phone", authorName: "Tests", authorEmail: "tests@example.com")
+        try await phone.pushCurrentBranch(pat: "", expectedBranch: branch)
+        let (laptop, laptopURL) = try await clone("laptop", branch: branch)
+        let laptopInfo = try await laptop.repoInfo()
+        XCTAssertEqual(laptopInfo.commitSHA, phoneSHA)
+        XCTAssertEqual(try readme(laptopURL), "phone\n")
+
+        // Pull comes from the upstream branch.
+        try "laptop\n".write(to: laptopURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await laptop.stage(path: "README.md")
+        let laptopSHA = try await laptop.commitLocal(message: "Laptop", authorName: "Tests", authorEmail: "tests@example.com")
+        try await laptop.pushCurrentBranch(pat: "", expectedBranch: branch)
+        let pull = try await phone.executePullOnly(pat: "", expectedBranch: branch)
+        XCTAssertEqual(pull.plan.action, .fastForward)
+        XCTAssertEqual(pull.pullResult?.newCommitSHA, laptopSHA)
+        XCTAssertEqual(try readme(phoneURL), "laptop\n")
+
+        // An existing local branch is checked out, not duplicated or moved.
+        try await phone.switchBranch(name: "main")
+        XCTAssertEqual(try readme(phoneURL), "base\n")
+        try await phone.checkoutRemoteBranch(remoteName: remoteBranch)
+        let reused = try await phone.repoInfo()
+        XCTAssertEqual(reused.branch, branch)
+        XCTAssertEqual(reused.commitSHA, laptopSHA)
+        let reusedInventory = try await phone.listBranches()
+        XCTAssertEqual(reusedInventory.local.map(\.shortName).sorted(), [branch, "main"])
+        XCTAssertEqual(try readme(phoneURL), "laptop\n")
+
+        do {
+            try await phone.checkoutRemoteBranch(remoteName: "origin/missing")
+            XCTFail("A missing remote branch must fail")
+        } catch LocalGitError.branchNotFound {}
     }
 
     func testLocalGitPushCurrentBranchRemainsSuccessfulWhenOriginBecomesUnavailableAfterAcceptance() async throws {
@@ -11899,6 +12077,7 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
     var branchInventoryResult: BranchInventory = .empty
     var createdBranches: [String] = []
     var switchedBranches: [String] = []
+    var checkedOutRemoteBranches: [String] = []
     var deletedBranches: [String] = []
     var mergeResult: MergeResult = MergeResult(kind: .upToDate, sourceBranch: "main", newCommitSHA: "")
     var revertResult: RevertResult = RevertResult(kind: .reverted, targetOID: "", newCommitSHA: nil)
@@ -12082,6 +12261,13 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
     func switchBranch(name: String) async throws {
         switchedBranches.append(name)
         adoptHEAD(repoInfoResult.commitSHA, branch: name)
+    }
+
+    func checkoutRemoteBranch(remoteName: String) async throws -> String {
+        checkedOutRemoteBranches.append(remoteName)
+        let localName = String(remoteName.split(separator: "/", maxSplits: 1).last ?? Substring(remoteName))
+        adoptHEAD(repoInfoResult.commitSHA, branch: localName)
+        return localName
     }
 
     func deleteBranch(name: String) async throws {
@@ -12695,6 +12881,7 @@ private final class SerializationProbeRepository: GitRepositoryProtocol, @unchec
     func listBranches() async throws -> BranchInventory { fatalError() }
     func createBranch(name: String) async throws { fatalError() }
     func switchBranch(name: String) async throws { fatalError() }
+    func checkoutRemoteBranch(remoteName: String) async throws -> String { fatalError() }
     func deleteBranch(name: String) async throws { fatalError() }
     func mergeBranch(name: String, authorName: String, authorEmail: String) async throws -> MergeResult { fatalError() }
     func pushCurrentBranch(pat: String, expectedBranch: String?, safetyExpectation: PushSafetyExpectation?) async throws { fatalError() }

@@ -52,14 +52,53 @@ test('keeps missing URLs at 404 with Markdown recovery guidance', async t => {
 test('HEAD uses the same representation headers with no response body', async t => {
   const urls = [];
   upstream(t, async request => {
+    const path = new URL(request.url).pathname;
+    urls.push(path);
+    // The Markdown file is read with GET so HEAD reports the same canonical Link header.
+    if (path.endsWith('.md')) {
+      assert.equal(request.method, 'GET');
+      return new Response('Canonical: https://gitsync.md/blog/\n\n# Guides\n');
+    }
     assert.equal(request.method, 'HEAD');
-    urls.push(new URL(request.url).pathname);
     return new Response(null, { headers: { 'content-type': 'text/html' } });
   });
   const response = await router.fetch(new Request('https://gitsync.md/blog/', { method: 'HEAD', headers: { accept: 'text/markdown' } }), {}, {});
   assert.deepEqual(urls, ['/blog/', '/blog/index.md']);
   assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8');
+  assert.equal(response.headers.get('link'), '<https://gitsync.md/blog/>; rel="canonical"');
   assert.equal(await response.text(), '');
+});
+
+test('negotiated Markdown names its HTML page as canonical', async t => {
+  upstream(t, async request => new URL(request.url).pathname.endsWith('.md')
+    ? new Response('Canonical: https://gitsync.md/blog/guide\n\n# Guide\n')
+    : new Response('<h1>Guide</h1>', { headers: { 'content-type': 'text/html' } }));
+  const response = await router.fetch(new Request('https://gitsync.md/blog/guide', { headers: { accept: 'text/markdown' } }), {}, {});
+  assert.equal(response.headers.get('link'), '<https://gitsync.md/blog/guide>; rel="canonical"');
+  assert.equal(await response.text(), 'Canonical: https://gitsync.md/blog/guide\n\n# Guide\n');
+});
+
+test('direct .md copies of HTML pages point their canonical at the HTML page', async t => {
+  const methods = [];
+  upstream(t, async request => {
+    methods.push(request.method);
+    const body = new URL(request.url).pathname === '/blog/guide.md'
+      ? 'Canonical: https://gitsync.md/blog/guide\n\n# Guide\n' : '# GitSync.md pricing\n';
+    return new Response(request.method === 'HEAD' ? null : body, { headers: { 'content-type': 'text/markdown; charset=utf-8', etag: 'md' } });
+  });
+  const copy = await router.fetch(new Request('https://gitsync.md/blog/guide.md'), {}, {});
+  assert.equal(copy.status, 200);
+  assert.equal(copy.headers.get('link'), '<https://gitsync.md/blog/guide>; rel="canonical"');
+  assert.equal(copy.headers.get('etag'), 'md');
+  assert.equal(await copy.text(), 'Canonical: https://gitsync.md/blog/guide\n\n# Guide\n');
+  const head = await router.fetch(new Request('https://gitsync.md/blog/guide.md', { method: 'HEAD' }), {}, {});
+  assert.equal(head.headers.get('link'), '<https://gitsync.md/blog/guide>; rel="canonical"');
+  assert.equal(await head.text(), '');
+  assert.deepEqual(methods, ['GET', 'HEAD', 'GET']);
+  // Hand-written Markdown documents have no HTML page, so they stay their own canonical.
+  const standalone = await router.fetch(new Request('https://gitsync.md/pricing.md'), {}, {});
+  assert.equal(standalone.headers.get('link'), null);
+  assert.equal(await standalone.text(), '# GitSync.md pricing\n');
 });
 
 test('missing generated assets fall back to the intact HTML response', async t => {

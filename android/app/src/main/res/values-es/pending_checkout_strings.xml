@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">El pull no terminó</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d archivo aún tiene su versión de antes del último pull. Toca Terminar actualización para ponerlo al día. Si haces commit ahora, desharías ese cambio entrante.</item>
+        <item quantity="many">%d archivos aún tienen sus versiones de antes del último pull. Toca Terminar actualización para ponerlos al día. Si haces commit ahora, desharías esos cambios entrantes.</item>
+        <item quantity="other">%d archivos aún tienen sus versiones de antes del último pull. Toca Terminar actualización para ponerlos al día. Si haces commit ahora, desharías esos cambios entrantes.</item>
+    </plurals>
+    <string name="pending_checkout_action">Terminar actualización</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">Se actualizó %d archivo a la última versión.</item>
+        <item quantity="many">Se actualizaron %d archivos a la última versión.</item>
+        <item quantity="other">Se actualizaron %d archivos a la última versión.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Estos archivos cambiaron en este dispositivo y conservaron tu versión: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d archivo aún no se pudo actualizar. Cierra otras apps que puedan estar editando la bóveda e inténtalo de nuevo.</item>
+        <item quantity="many">%d archivos aún no se pudieron actualizar. Cierra otras apps que puedan estar editando la bóveda e inténtalo de nuevo.</item>
+        <item quantity="other">%d archivos aún no se pudieron actualizar. Cierra otras apps que puedan estar editando la bóveda e inténtalo de nuevo.</item>
+    </plurals>
+</resources>
