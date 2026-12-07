@@ -114,6 +114,18 @@ jobs:
         with:
           persist-credentials: false
 
+      # Fetch Swift packages and run their manifests before CodeQL starts
+      # tracing: under the tracer SwiftPM's sandboxed manifest loader can fail
+      # with "Bad CPU type in executable" (seen on vox.md, run 47875419443).
+      - name: Resolve Swift packages
+        run: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -IDEPackageSupportDisableManifestSandbox=YES
+
       - name: Initialize CodeQL
         uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
@@ -132,6 +144,9 @@ jobs:
             -destination "generic/platform=iOS Simulator" \
             -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             -skipPackageUpdates \
+            -disableAutomaticPackageResolution \
+            -IDEPackageSupportDisableManifestSandbox=YES \
+            -IDEPackageSupportDisablePluginExecutionSandbox=YES \
             -skipPackagePluginValidation \
             -skipMacroValidation \
             ARCHS=arm64 \

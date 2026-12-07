@@ -16,6 +16,7 @@ convenient. CI (scripts/check_changelog_versions.py) requires an entry for the c
 
 ### Changed
 - Your sort choice is saved between launches, and the iPad file sidebar uses it too.
+- Update vulnerable dependencies in oauth-server/package-lock.json
 
 ## [3.0.5]
 ### Added
