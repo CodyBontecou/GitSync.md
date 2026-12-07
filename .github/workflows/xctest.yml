@@ -30,7 +30,7 @@ jobs:
     env:
       TEST_TARGET: SyncMDTests
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Pick and boot simulator in the background
         shell: bash
@@ -55,7 +55,7 @@ jobs:
 
       - name: Restore DerivedData
         id: dd-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/DerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
@@ -128,7 +128,7 @@ jobs:
 
       - name: Upload DerivedData cache
         if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/DerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
@@ -140,7 +140,7 @@ jobs:
     # resources, which don't differ by architecture (x86_64 doubled the time).
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: DerivedData cache key
         id: dd-key
@@ -156,7 +156,7 @@ jobs:
 
       - name: Restore DerivedData
         id: dd-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/ReleaseDerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
@@ -201,7 +201,7 @@ jobs:
 
       - name: Upload DerivedData cache
         if: always() && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/ReleaseDerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}

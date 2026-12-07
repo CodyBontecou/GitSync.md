@@ -5,11 +5,14 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   reject-non-timestamp-build-numbers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # CFBundleVersion (CURRENT_PROJECT_VERSION) must remain a 12-digit
       # YYYYMMDDHHMM timestamp. A reset to a small integer would cause every
@@ -42,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Test the checker
         run: python3 -m unittest discover -s scripts/tests -p 'test_check_changelog_versions.py'
