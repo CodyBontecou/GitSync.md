@@ -192,6 +192,7 @@
           <li>Only the repository root's <code>.gitattributes</code> is consulted (not <code>.git/info/attributes</code> or a global file).</li>
           <li>Hydration is a sweep after clone/pull, not partial-clone/on-demand — repos with huge media history may take a while on first clone.</li>
           <li>Only the <code>origin</code> remote's LFS endpoint is resolved.</li>
+          <li>Not sure which files need LFS? The <a href="/tools/github-size-limit-checker">GitHub size limit checker</a> lists the files in a folder that GitHub will warn about or block, and writes the <code>.gitattributes</code> lines.</li>
         </ul>
 
         <h2 id="recap">Recap</h2>
