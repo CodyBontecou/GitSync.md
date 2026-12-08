@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>GitHub File and Repository Size Limit Checker</title>
+<meta name="description" content="GitHub warns over 50 MiB, blocks files over 100 MiB and recommends repos under 1 GB. Check a folder in your browser before you push and get the .gitattributes or .gitignore fix. Nothing is uploaded.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/tools/github-size-limit-checker">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="GitHub File and Repository Size Limit Checker">
+<meta property="og:description" content="GitHub warns over 50 MiB, blocks files over 100 MiB and recommends repos under 1 GB. Check a folder in your browser before you push and get the .gitattributes or .gitignore fix. Nothing is uploaded.">
+<meta property="og:url" content="https://gitsync.md/tools/github-size-limit-checker">
+<meta property="og:image" content="https://gitsync.md/social/tools/github-size-limit-checker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md free tool card: GitHub file and repository size limit checker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GitHub File and Repository Size Limit Checker">
+<meta name="twitter:description" content="GitHub warns over 50 MiB, blocks files over 100 MiB and recommends repos under 1 GB. Check a folder in your browser before you push and get the .gitattributes or .gitignore fix. Nothing is uploaded.">
+<meta name="twitter:image" content="https://gitsync.md/social/tools/github-size-limit-checker.png">
+<meta name="twitter:image:alt" content="GitSync.md free tool card: GitHub file and repository size limit checker">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GitHub file and repository size limit checker",
+  "description": "GitHub warns over 50 MiB, blocks files over 100 MiB and recommends repos under 1 GB. Check a folder in your browser before you push and get the .gitattributes or .gitignore fix. Nothing is uploaded.",
+  "url": "https://gitsync.md/tools/github-size-limit-checker",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  }
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<link rel="stylesheet" href="../comparison.css">
+<style>
+.calc { background: var(--surface); border: 2px solid var(--line); padding: 25px 28px; margin-bottom: 39px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+.calc legend, .calc .field-label { display: block; font-weight: 650; font-size: 16px; line-height: 24px; margin-bottom: 8px; padding: 0; }
+.calc .checks { display: flex; flex-direction: column; gap: 2px; }
+.calc .checks label { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 24px; min-height: 44px; padding-block: 10px 0; }
+.calc .checks label span small { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+.calc input[type="checkbox"], .calc input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue-deep); }
+.calc input[type="text"], .calc textarea { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; box-sizing: border-box; }
+.calc textarea { font-family: var(--mono); min-height: 88px; resize: vertical; }
+.calc .hint { display: block; font-size: 14px; line-height: 20px; color: var(--muted); margin-top: 6px; }
+.calc .field { margin-bottom: 22px; }
+.calc .secret-warning { background: var(--ahead-wash); color: var(--ahead-text); padding: 12px 16px; margin: 8px 0 0 30px; font-size: 15px; line-height: 22px; }
+.calc .secret-warning[hidden] { display: none; }
+.calc .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 16px 8px; }
+.calc .tool-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 16px/1.2 var(--sans); cursor: pointer; }
+.calc .tool-btn.secondary { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.calc .tool-btn:focus-visible, .calc input:focus-visible, .calc textarea:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+.calc .status { min-height: 24px; font-size: 15px; color: var(--muted); }
+.calc-results { border-top: 2px solid var(--line); padding-top: 22px; }
+.calc-results h3 { margin-top: 0; }
+.calc-results pre { margin-top: 12px; max-height: 480px; overflow: auto; }
+.calc-warnings { background: var(--ahead-wash); color: var(--ahead-text); padding: 14px 18px; margin-block: 16px; }
+.calc-warnings ul { margin: 0; }
+.calc-warnings li { color: var(--ahead-text); }
+.keeps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
+@media (max-width: 960px) { .tool-layout > .guide-aside { order: 3; margin-block: 32px 0; } .calc { padding: 20px 16px; } .calc .secret-warning { margin-left: 0; } }
+.calc input[type="file"] { display: block; width: 100%; min-height: 44px; padding: 8px 0; font: inherit; font-size: 16px; }
+.calc select { min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; max-width: 100%; }
+.calc select:focus-visible, .calc input[type="file"]:focus-visible, .table-wrap:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+.table-wrap { overflow-x: auto; margin-block: 16px; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 22px; }
+.table-wrap caption { text-align: left; font-weight: 650; padding-bottom: 8px; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.table-wrap .path-cell { font-family: var(--mono); font-weight: 400; overflow-wrap: anywhere; }
+.facts-table { min-width: 560px; }
+.calc .table-wrap td:nth-child(2) { white-space: nowrap; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "GitHub size limit checker",
+      "item": "https://gitsync.md/tools/github-size-limit-checker"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is GitHub’s file size limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub shows a warning for files over 50 MiB and blocks files larger than 100 MiB. Files added through the browser can be no larger than 25 MiB. Git LFS can store larger files, up to 2 GB on Free and Pro, 4 GB on Team and 5 GB on Enterprise Cloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the max repository size on GitHub?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub recommends repositories stay small, ideally less than 1 GB, and strongly recommends less than 5 GB. The Repository limits page lists 10 GB for on-disk size. There is no 1 GB hard limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I push a file over 100 MB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not as a normal Git file: GitHub blocks files larger than 100 MiB. Track it with Git LFS, keep it out of the repository with .gitignore, or store it somewhere else. If the file is already in a commit, it stays in history until you remove it from there."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How big can a Git LFS file be on a free account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2 GB on GitHub Free. Pro is also 2 GB, Team is 4 GB and Enterprise Cloud is 5 GB, according to GitHub’s Git LFS documentation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool upload my files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page reads only the names and sizes of the files you pick, in your browser, and makes no network requests. Nothing is sent or stored, and the file contents are never opened."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="container guide-layout tool-layout">
+      <header class="article-hero">
+        <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">GitHub size limit checker</li></ol></nav>
+      <h1>GitHub file and repository size limit checker<span class="accent">.</span></h1>
+      <p class="subtitle">GitHub warns about files over 50&nbsp;MiB, blocks files over 100&nbsp;MiB, limits browser uploads to 25&nbsp;MiB, and recommends repositories under 1&nbsp;GB (under 5&nbsp;GB is strongly recommended). Pick a folder to check it before you push.</p>
+      <div class="meta-line"><time datetime="2026-12-08">December 8, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Free tool · Runs in your browser</span></div>
+    </div>
+      </header>
+      <aside class="guide-aside" aria-label="Tool sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#checker">Checker</a></li><li><a href="#limits">Size limits at a glance</a></li><li><a href="#over-100">File over 100 MB</a></li><li><a href="#vaults">Notes vaults</a></li><li><a href="#gitsync">Git LFS with GitSync.md</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Big vault on your phone? GitSync.md handles Git LFS on iPhone, iPad and Android</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-159" target="_blank" rel="noopener">Download on the App Store</a>
+          <p class="aside-cta-price">On Android? <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>.</p>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <p><strong>Short answer:</strong> GitHub shows a warning for any file over 50&nbsp;MiB and blocks files larger than 100&nbsp;MiB. Browser uploads are capped at 25&nbsp;MiB per file, and GitHub recommends repositories under 1&nbsp;GB, with under 5&nbsp;GB strongly recommended. This page checks your own folder against those limits and writes the <code>.gitattributes</code> or <code>.gitignore</code> lines that fix it.</p>
+
+        <section class="calc" id="checker" aria-labelledby="checker-heading">
+          <h2 id="checker-heading" style="margin-top:0">Check a folder before you push</h2>
+          <p><strong>Your files never leave your browser.</strong> The page reads only file names and sizes, never the contents, and makes no network requests. Nothing is uploaded or stored.</p>
+          <div class="field">
+            <label class="field-label" for="pick-folder">Pick a folder (vault, graph, notes folder or project)</label>
+            <input type="file" id="pick-folder" webkitdirectory multiple aria-describedby="pick-hint">
+            <span class="hint" id="pick-hint">Folder picking works in desktop browsers (Chrome, Safari, Firefox, Edge). iPhone and iPad Safari may only let you pick individual files, which is a browser limitation: use the file picker below, or the sample data. The <code>.git/</code> folder is never counted.</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="pick-files">Or pick individual files</label>
+            <input type="file" id="pick-files" multiple>
+          </div>
+          <div class="field">
+            <label class="field-label" for="plan">GitHub plan (sets the Git LFS per-file maximum)</label>
+            <select id="plan">
+              <option value="free">Free (2 GB)</option>
+              <option value="pro">Pro (2 GB)</option>
+              <option value="team">Team (4 GB)</option>
+              <option value="enterprise">Enterprise Cloud (5 GB)</option>
+            </select>
+          </div>
+          <fieldset>
+            <legend>Skip folders</legend>
+            <div class="checks">
+              <label><input type="checkbox" id="skip-obsidian"><span>Skip <code>.obsidian/</code> (Obsidian settings and plugins)</span></label>
+              <label><input type="checkbox" id="skip-trash"><span>Skip <code>.trash/</code> (Obsidian’s trash)</span></label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <button type="button" class="tool-btn" id="sample-btn">Try with sample data</button>
+            <button type="button" class="tool-btn secondary" id="clear-btn">Clear</button>
+          </div>
+          <p class="status" id="status" role="status"></p>
+          <div class="calc-results" id="results" aria-live="polite"></div>
+        </section>
+
+        <h2 id="limits">GitHub’s size limits at a glance</h2>
+        <p>Checked December 2026. Sizes use MiB (1&nbsp;MiB = 1,048,576 bytes) where GitHub does. GitHub’s own pages say “GB” without defining it, and the checker counts 1&nbsp;GB as 1,073,741,824 bytes.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="GitHub size limits">
+        <table class="facts-table">
+          <caption>GitHub size limits and where each comes from</caption>
+          <thead><tr><th scope="col">Limit</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">File added through the browser</th><td>No larger than 25&nbsp;MiB (26,214,400 bytes)</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">About large files on GitHub</a></td></tr>
+            <tr><th scope="row">File that triggers a warning</th><td>Over 50&nbsp;MiB (52,428,800 bytes): Git shows a warning and the push still succeeds</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">About large files on GitHub</a></td></tr>
+            <tr><th scope="row">File that is blocked</th><td>“GitHub blocks files larger than 100&nbsp;MiB” (104,857,600 bytes)</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">About large files on GitHub</a></td></tr>
+            <tr><th scope="row">Repository size, recommended</th><td>“Ideally less than 1&nbsp;GB, and less than 5&nbsp;GB is strongly recommended”</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">About large files on GitHub</a></td></tr>
+            <tr><th scope="row">Repository on-disk size</th><td>10&nbsp;GB</td><td><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits" target="_blank" rel="noopener">Repository limits</a></td></tr>
+            <tr><th scope="row">Directory width (entries in one directory)</th><td>3,000</td><td><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits" target="_blank" rel="noopener">Repository limits</a></td></tr>
+            <tr><th scope="row">Directory depth</th><td>50</td><td><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits" target="_blank" rel="noopener">Repository limits</a></td></tr>
+            <tr><th scope="row">Branches</th><td>5,000</td><td><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits" target="_blank" rel="noopener">Repository limits</a></td></tr>
+            <tr><th scope="row">Single object</th><td>“The recommended maximum limit is 1MB. This is enforced at 100 MB.”</td><td><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits" target="_blank" rel="noopener">Repository limits</a></td></tr>
+            <tr><th scope="row">Git LFS file, Free and Pro</th><td>2&nbsp;GB</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage" target="_blank" rel="noopener">About Git Large File Storage</a></td></tr>
+            <tr><th scope="row">Git LFS file, Team</th><td>4&nbsp;GB</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage" target="_blank" rel="noopener">About Git Large File Storage</a></td></tr>
+            <tr><th scope="row">Git LFS file, Enterprise Cloud</th><td>5&nbsp;GB</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage" target="_blank" rel="noopener">About Git Large File Storage</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>There is no “1&nbsp;GB per repository” hard limit: 1&nbsp;GB is a recommendation. <a href="https://git-lfs.com" target="_blank" rel="noopener">Git LFS</a> replaces large files in your repository with small pointer files and keeps the real bytes on a separate server. GitHub does not state LFS storage or bandwidth quotas on the pages above, so see <a href="https://docs.github.com/en/billing/concepts/product-billing/git-lfs" target="_blank" rel="noopener">GitHub’s Git LFS billing page</a> for those.</p>
+
+        <h2 id="over-100">What do I do with a file over 100 MB?</h2>
+        <p><strong>Use Git LFS.</strong> Add a <code>filter=lfs</code> line for the file type to <code>.gitattributes</code> (the checker writes it) before you commit the file. The file must be under the LFS maximum for your plan. LFS only applies to new commits: a file you already committed stays in history, and GitHub’s <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">large files documentation</a> covers removing files from a repository’s history.</p>
+        <p><strong>Keep it out with <code>.gitignore</code>.</strong> If the file does not need to sync, list its exact path in <code>.gitignore</code>. The file stays on your device and is never pushed. The <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a> builds a full file for a vault, and <a href="/blog/obsidian-gitignore">the .gitignore guide</a> explains the rules.</p>
+        <p><strong>Store it elsewhere.</strong> A recording or a disk image that nobody edits can live in a cloud drive or a file server, with a link in your note.</p>
+
+        <h2 id="vaults">Why do notes vaults with big attachments hit these limits?</h2>
+        <p>Notes are tiny, but attachments are not: PDFs, pasted images, meeting recordings, audio memos and video clips quickly pass 50&nbsp;MiB each. A vault synced through GitHub keeps every one of them in history, and a phone has to download all of it. If you are setting this up, <a href="/blog/sync-obsidian-github">sync Obsidian with GitHub</a> shows how to create the repository, and <a href="/blog/obsidian-backup-git">backing up an Obsidian vault with Git</a> covers keeping the history sane. For the trade-offs against other sync options, see <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>. Run this checker before the first push, since removing a big file later means rewriting history.</p>
+
+        <h2 id="gitsync">How does GitSync.md handle Git LFS on iPhone, iPad and Android?</h2>
+        <p>GitSync.md clones LFS repositories and fetches the LFS files for you. When you stage a large binary it asks “Use Git LFS?” and updates <code>.gitattributes</code>. It uploads LFS objects before the push, and it blocks a push that contains a large file not tracked by LFS. The details are in <a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a>. GitSync.md is free to download, with a $9.99 one-time unlock and no subscription.</p>
+        <div class="related-card">
+          <h2 id="cta">Big vault on your phone? GitSync.md handles Git LFS on iPhone, iPad and Android</h2>
+          <p><a href="/v/web-homepage-159" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
+        </div>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h3>What is GitHub’s file size limit?</h3>
+        <p>GitHub shows a warning for files over 50 MiB and blocks files larger than 100 MiB. Files added through the browser can be no larger than 25 MiB. Git LFS can store larger files, up to 2 GB on Free and Pro, 4 GB on Team and 5 GB on Enterprise Cloud.</p>
+        <h3>What is the max repository size on GitHub?</h3>
+        <p>GitHub recommends repositories stay small, ideally less than 1 GB, and strongly recommends less than 5 GB. The Repository limits page lists 10 GB for on-disk size. There is no 1 GB hard limit.</p>
+        <h3>Can I push a file over 100 MB?</h3>
+        <p>Not as a normal Git file: GitHub blocks files larger than 100 MiB. Track it with Git LFS, keep it out of the repository with .gitignore, or store it somewhere else. If the file is already in a commit, it stays in history until you remove it from there.</p>
+        <h3>How big can a Git LFS file be on a free account?</h3>
+        <p>2 GB on GitHub Free. Pro is also 2 GB, Team is 4 GB and Enterprise Cloud is 5 GB, according to GitHub’s Git LFS documentation.</p>
+        <h3>Does this tool upload my files?</h3>
+        <p>No. The page reads only the names and sizes of the files you pick, in your browser, and makes no network requests. Nothing is sent or stored, and the file contents are never opened.</p>
+
+        <div class="related-card"><h2 id="next">Related guides</h2><ul>
+          <li><a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a></li>
+          <li><a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a></li>
+          <li><a href="/blog/obsidian-gitignore">Obsidian .gitignore guide</a></li>
+          <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>
+          <li><a href="/blog/obsidian-backup-git">Back up Obsidian with Git</a></li>
+          <li><a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a></li>
+        </ul></div>
+  </article>
+    </div>
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-159" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+/* GitHub file and repository size limit checker. Runs locally: no network requests, nothing stored.
+   Files you pick are only read for their names and sizes; their contents are never opened. */
+var SizeCheck = (function () {
+  var MiB = 1048576, GiB = 1073741824;
+  var LIMITS = {
+    browser: 25 * MiB, warn: 50 * MiB, block: 100 * MiB,
+    repoRecommended: 1 * GiB, repoStrong: 5 * GiB,
+    dirWidth: 3000, dirDepth: 50,
+    plans: { free: 2 * GiB, pro: 2 * GiB, team: 4 * GiB, enterprise: 5 * GiB }
+  };
+
+  function fmt(bytes) {
+    if (bytes >= GiB) return (bytes / GiB).toFixed(2) + ' GiB';
+    if (bytes >= MiB) return (bytes / MiB).toFixed(1) + ' MiB';
+    if (bytes >= 1024) return (bytes / 1024).toFixed(1) + ' KiB';
+    return bytes + ' B';
+  }
+  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  // Classify one file size. Cutoffs are "larger than", as GitHub words them.
+  function level(size, lfsMax) {
+    if (size > lfsMax) return 'lfs-max';
+    if (size > LIMITS.block) return 'blocked';
+    if (size > LIMITS.warn) return 'warn';
+    if (size > LIMITS.browser) return 'browser';
+    return 'ok';
+  }
+  var MESSAGES = {
+    'lfs-max': 'Too large even for Git LFS on this plan: keep it out of the repository',
+    blocked: 'Blocked by GitHub: use Git LFS or leave it out',
+    warn: 'Git will warn',
+    browser: 'Too big for browser upload only'
+  };
+
+  function pathParts(path) { return path.split('/').filter(function (s) { return s !== ''; }); }
+
+  // files: [{path, size}] with paths relative to the repository root.
+  function analyze(files, opts) {
+    opts = opts || {};
+    var lfsMax = LIMITS.plans[opts.plan] || LIMITS.plans.free;
+    var skipped = { git: 0, obsidian: 0, trash: 0 };
+    var kept = [], total = 0, i, j;
+    for (i = 0; i < files.length; i++) {
+      var parts = pathParts(files[i].path);
+      if (!parts.length) continue;
+      if (parts.indexOf('.git') !== -1) { skipped.git++; continue; }
+      if (opts.skipObsidian && parts.indexOf('.obsidian') !== -1) { skipped.obsidian++; continue; }
+      if (opts.skipTrash && parts.indexOf('.trash') !== -1) { skipped.trash++; continue; }
+      kept.push({ path: parts.join('/'), parts: parts, size: files[i].size });
+      total += files[i].size;
+    }
+    var flagged = [], children = {}, deep = [];
+    for (i = 0; i < kept.length; i++) {
+      var f = kept[i], lv = level(f.size, lfsMax);
+      if (lv !== 'ok') flagged.push({ path: f.path, size: f.size, level: lv, message: MESSAGES[lv] });
+      var dir = '';
+      for (j = 0; j < f.parts.length; j++) {
+        var key = dir;
+        (children[key] = children[key] || {})[f.parts[j]] = 1;
+        dir = dir ? dir + '/' + f.parts[j] : f.parts[j];
+      }
+      if (f.parts.length - 1 > LIMITS.dirDepth) deep.push({ path: f.path, depth: f.parts.length - 1 });
+    }
+    flagged.sort(function (a, b) { return b.size - a.size || (a.path < b.path ? -1 : 1); });
+    var wide = [];
+    Object.keys(children).forEach(function (d) {
+      var n = Object.keys(children[d]).length;
+      if (n > LIMITS.dirWidth) wide.push({ path: d, entries: n });
+    });
+    wide.sort(function (a, b) { return b.entries - a.entries || (a.path < b.path ? -1 : 1); });
+    deep.sort(function (a, b) { return b.depth - a.depth || (a.path < b.path ? -1 : 1); });
+
+    var status = total > LIMITS.repoStrong ? 'over-strong' : total > LIMITS.repoRecommended ? 'over-recommended' : 'within';
+    var out = { count: kept.length, total: total, status: status, skipped: skipped, flagged: flagged, wide: wide, deep: deep, lfsMax: lfsMax };
+    out.gitattributes = gitattributes(flagged);
+    out.gitignore = gitignore(flagged);
+    return out;
+  }
+
+  function escGlob(s) {
+    return s.replace(/[\\*?\[\]]/g, '\\$&').replace(/ /g, '[[:space:]]');
+  }
+  function extOf(path) {
+    var base = path.split('/').pop(), dot = base.lastIndexOf('.');
+    return dot > 0 && dot < base.length - 1 ? base.slice(dot + 1) : '';
+  }
+  // LFS can hold files up to the plan maximum; larger ones can only be left out.
+  function gitattributes(flagged) {
+    var seen = {}, lines = [], i;
+    for (i = 0; i < flagged.length; i++) {
+      var f = flagged[i];
+      if (f.level === 'lfs-max' || f.size <= LIMITS.warn) continue;
+      var ext = extOf(f.path);
+      var pattern = ext ? '*.' + escGlob(ext) : '/' + escGlob(f.path);
+      if (seen[pattern]) continue;
+      seen[pattern] = 1;
+      lines.push(pattern + ' filter=lfs diff=lfs merge=lfs -text');
+    }
+    return lines;
+  }
+  function gitignore(flagged) {
+    var lines = [], i;
+    for (i = 0; i < flagged.length; i++) {
+      if (flagged[i].size <= LIMITS.block) continue;
+      var p = flagged[i].path.replace(/[\\*?\[\]]/g, '\\$&').replace(/^([#!])/, '\\$1').replace(/ +$/, function (m) { return m.replace(/ /g, '\\ '); });
+      lines.push('/' + p);
+    }
+    return lines;
+  }
+
+  // Deterministic fake file list for the "Try with sample data" button.
+  function sample() {
+    var files = [
+      { path: 'Attachments/Recordings/lecture-2026-03.mp4', size: 140 * MiB },
+      { path: 'Attachments/Papers/survey-report.pdf', size: 60 * MiB },
+      { path: 'Attachments/Papers/slides.pdf', size: 30 * MiB },
+      { path: 'Attachments/Photos/whiteboard.png', size: 4 * MiB },
+      { path: 'Notes/Inbox.md', size: 3200 },
+      { path: 'Notes/Projects/Plan.md', size: 8100 },
+      { path: '.obsidian/app.json', size: 420 },
+      { path: '.git/objects/pack/pack-sample.pack', size: 900 * MiB }
+    ];
+    for (var i = 1; i <= 3200; i++) {
+      var n = ('0000' + i).slice(-4);
+      files.push({ path: 'Attachments/Scans/scan-' + n + '.jpg', size: 12288 });
+    }
+    return files;
+  }
+
+  return { LIMITS: LIMITS, MiB: MiB, GiB: GiB, fmt: fmt, num: num, level: level, analyze: analyze, sample: sample, extOf: extOf };
+})();
+
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+  var current = [];
+  var MAX_ROWS = 500;
+
+  function el(tag, text, attrs) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function row(cells, headFirst) {
+    var tr = document.createElement('tr');
+    cells.forEach(function (c, i) {
+      var cell = i === 0 && headFirst ? el('th', c, { scope: 'row' }) : el('td', c);
+      if (i === 0 && headFirst) cell.className = 'path-cell';
+      tr.appendChild(cell);
+    });
+    return tr;
+  }
+  function table(caption, heads, rows) {
+    var t = el('table'), cap = el('caption', caption), thead = el('thead'), htr = el('tr'), tb = el('tbody');
+    heads.forEach(function (h) { htr.appendChild(el('th', h, { scope: 'col' })); });
+    thead.appendChild(htr);
+    rows.forEach(function (r) { tb.appendChild(r); });
+    t.appendChild(cap); t.appendChild(thead); t.appendChild(tb);
+    var wrap = el('div'); wrap.className = 'table-wrap'; wrap.setAttribute('tabindex', '0'); wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', caption);
+    wrap.appendChild(t);
+    return wrap;
+  }
+  function codeBlock(title, lines, empty) {
+    var box = el('div'); box.className = 'field';
+    var id = 'out-' + title.replace(/\W+/g, '').toLowerCase();
+    box.appendChild(el('label', title, { 'for': id, 'class': 'field-label' }));
+    var ta = el('textarea', null, { id: id, readonly: 'readonly', rows: String(Math.min(Math.max(lines.length, 2), 10)), spellcheck: 'false' });
+    ta.value = lines.length ? lines.join('\n') + '\n' : empty;
+    box.appendChild(ta);
+    if (lines.length) {
+      var actions = el('div'); actions.className = 'actions';
+      var b = el('button', 'Copy ' + title, { type: 'button', 'class': 'tool-btn secondary' });
+      b.addEventListener('click', function () {
+        var done = function () { $('status').textContent = title + ' copied.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); });
+        else { ta.select(); try { document.execCommand('copy'); done(); } catch (e) { /* selected for manual copy */ } }
+      });
+      actions.appendChild(b);
+      box.appendChild(actions);
+    }
+    return box;
+  }
+
+  var STATUS_TEXT = {
+    within: 'Within GitHub’s recommended 1 GB for a repository.',
+    'over-recommended': 'Over the 1 GB GitHub recommends, but under 5 GB, the size GitHub strongly recommends staying below.',
+    'over-strong': 'Over 5 GB, the size GitHub strongly recommends staying below.'
+  };
+
+  function render() {
+    var out = $('results');
+    out.textContent = '';
+    if (!current.length) { return; }
+    var r = SizeCheck.analyze(current, { plan: $('plan').value, skipObsidian: $('skip-obsidian').checked, skipTrash: $('skip-trash').checked });
+    var sk = r.skipped;
+    var h = el('h3', 'Results'); out.appendChild(h);
+    out.appendChild(el('p', num(r.count) + ' files, ' + SizeCheck.fmt(r.total) + ' (' + num(r.total) + ' bytes) in the files you picked. ' + STATUS_TEXT[r.status]));
+    out.appendChild(el('p', 'This is the size of the files in your folder, not the repository’s packed size or its history.', { 'class': 'hint' }));
+    var skipText = [];
+    skipText.push(num(sk.git) + (sk.git === 1 ? ' file' : ' files') + ' inside .git/ ignored');
+    if (sk.obsidian) skipText.push(num(sk.obsidian) + ' inside .obsidian/ skipped');
+    if (sk.trash) skipText.push(num(sk.trash) + ' inside .trash/ skipped');
+    out.appendChild(el('p', skipText.join('; ') + '.', { 'class': 'hint' }));
+
+    if (r.flagged.length) {
+      var rows = r.flagged.slice(0, MAX_ROWS).map(function (f) { return row([f.path, SizeCheck.fmt(f.size), f.message], true); });
+      out.appendChild(table('Files over GitHub’s size thresholds, largest first', ['Path', 'Size', 'What happens'], rows));
+      if (r.flagged.length > MAX_ROWS) out.appendChild(el('p', 'Showing the largest ' + MAX_ROWS + ' of ' + num(r.flagged.length) + ' flagged files.', { 'class': 'hint' }));
+    } else {
+      out.appendChild(el('p', 'No file is over 25 MiB, so none hits a GitHub file-size threshold.'));
+    }
+    if (r.wide.length) {
+      out.appendChild(table('Directories with more than 3,000 entries', ['Directory', 'Entries'], r.wide.map(function (w) { return row([w.path || '(top level)', num(w.entries)], true); })));
+    } else {
+      out.appendChild(el('p', 'No directory has more than 3,000 entries.'));
+    }
+    if (r.deep.length) {
+      out.appendChild(table('Paths deeper than 50 directories', ['Path', 'Depth'], r.deep.slice(0, MAX_ROWS).map(function (d) { return row([d.path, String(d.depth)], true); })));
+    } else {
+      out.appendChild(el('p', 'No path is deeper than 50 directories.'));
+    }
+
+    out.appendChild(el('h3', 'Fix it'));
+    out.appendChild(codeBlock('.gitattributes', r.gitattributes, '# No file is over 50 MiB, so nothing needs Git LFS.'));
+    out.appendChild(codeBlock('.gitignore', r.gitignore, '# No file is over 100 MiB, so nothing is blocked.'));
+    out.appendChild(el('p', 'Use the .gitattributes lines to move files to Git LFS, or the .gitignore lines to keep the blocked files out of the repository. Pick one per file. Files over the LFS maximum for your plan can only be left out.'));
+    out.appendChild(el('p', 'LFS and .gitignore only affect new commits. A file you already committed stays in Git history until you remove it from there.', { 'class': 'hint' }));
+  }
+  function num(n) { return SizeCheck.num(n); }
+
+  function load(fileList) {
+    var files = [];
+    for (var i = 0; i < fileList.length; i++) {
+      var f = fileList[i], rel = f.webkitRelativePath;
+      // Drop the picked folder's own name: the repository root is the folder itself.
+      var path = rel ? rel.split('/').slice(1).join('/') : f.name;
+      files.push({ path: path, size: f.size });
+    }
+    current = files;
+    $('status').textContent = files.length ? 'Checked ' + num(files.length) + ' files. Nothing was uploaded.' : 'No files were selected.';
+    render();
+  }
+
+  $('pick-folder').addEventListener('change', function (e) { load(e.target.files); });
+  $('pick-files').addEventListener('change', function (e) { load(e.target.files); });
+  $('sample-btn').addEventListener('click', function () { current = SizeCheck.sample(); $('status').textContent = 'Sample data loaded: a made-up list, no real files.'; render(); });
+  $('clear-btn').addEventListener('click', function () { current = []; $('pick-folder').value = ''; $('pick-files').value = ''; $('status').textContent = 'Cleared.'; render(); });
+  ['plan', 'skip-obsidian', 'skip-trash'].forEach(function (id) { $(id).addEventListener('change', render); });
+})();
+</script>
+</body>
+</html>
