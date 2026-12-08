@@ -9,7 +9,8 @@
 #   - Promote the draft GitHub release for v<version> to published
 #   - Record the release and trigger the llm-wiki launch checklist scaffold
 #
-# Required secrets:
+# Required secrets (in the `release-announce` environment, deployment branch main;
+# repository_dispatch and the manual dispatch both run on main):
 #   INTERNAL_RELEASE_API_TOKEN
 #   LLM_WIKI_DISPATCH_TOKEN (fine-grained PAT with contents:write on CodyBontecou/llm-wiki)
 # Required vars:
@@ -33,7 +34,7 @@ on:
         default: true
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: announce-release
@@ -50,9 +51,12 @@ jobs:
   announce:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    environment: release-announce
+    permissions:
+      contents: write # promote the draft GitHub release
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
@@ -110,6 +114,11 @@ jobs:
           fi
           DELIVERY_KEY="${PAYLOAD_DELIVERY_KEY:-manual:${GITHUB_REPOSITORY}:${VERSION}:${PLATFORM}}"
           EVENT_TIMESTAMP="${PAYLOAD_EVENT_TIMESTAMP:-}"
+          # Both go to $GITHUB_OUTPUT; a newline would let the payload set other outputs.
+          if [[ "$DELIVERY_KEY$EVENT_TIMESTAMP" == *[$'\r\n']* ]]; then
+            echo "::error::deliveryKey or eventTimestamp contains a line break"
+            exit 1
+          fi
 
           {
             echo "version=$VERSION"
@@ -169,12 +178,15 @@ jobs:
         if: steps.meta.outputs.dry_run != 'true' && steps.release.outputs.is_draft == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release edit '${{ steps.meta.outputs.tag }}' --draft=false
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: gh release edit "$TAG" --draft=false
 
       - name: Trigger llm-wiki launch checklist scaffold
         if: steps.meta.outputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ secrets.LLM_WIKI_DISPATCH_TOKEN }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          DELIVERY_KEY: ${{ steps.meta.outputs.delivery_key }}
         run: |
           if [[ -z "${GH_TOKEN:-}" ]]; then
             echo "::notice::Skipping llm-wiki dispatch; LLM_WIKI_DISPATCH_TOKEN is not configured"
@@ -184,10 +196,10 @@ jobs:
           gh api -X POST repos/CodyBontecou/llm-wiki/dispatches \
             -f "event_type=generate-launch-checklist" \
             -F "client_payload[app]=$APP_SLUG" \
-            -F "client_payload[version]=${{ steps.meta.outputs.version }}" \
-            -F "client_payload[delivery_key]=${{ steps.meta.outputs.delivery_key }}" \
+            -F "client_payload[version]=$VERSION" \
+            -F "client_payload[delivery_key]=$DELIVERY_KEY" \
             -F "client_payload[asc_id]=$ASC_APP_ID" \
-            -F "client_payload[repo]=${{ github.repository }}"
+            -F "client_payload[repo]=$GITHUB_REPOSITORY"
 
       - name: Record release in internal registry
         if: steps.meta.outputs.dry_run != 'true'
@@ -195,6 +207,12 @@ jobs:
           INTERNAL_RELEASE_API_URL: ${{ vars.INTERNAL_RELEASE_API_URL }}
           INTERNAL_RELEASE_API_TOKEN: ${{ secrets.INTERNAL_RELEASE_API_TOKEN }}
           ASCV_ID: ${{ github.event.client_payload.appStoreVersionId }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          PLATFORM: ${{ steps.meta.outputs.platform }}
+          PLATFORM_LABEL: ${{ steps.meta.outputs.platform_label }}
+          PUBLISHED_AT: ${{ steps.release.outputs.published_at }}
+          DELIVERY_KEY: ${{ steps.meta.outputs.delivery_key }}
+          TAG: ${{ steps.meta.outputs.tag }}
         run: |
           if [[ -z "${INTERNAL_RELEASE_API_URL:-}" || -z "${INTERNAL_RELEASE_API_TOKEN:-}" ]]; then
             echo "::error::INTERNAL_RELEASE_API_URL and INTERNAL_RELEASE_API_TOKEN are required"
@@ -207,16 +225,16 @@ jobs:
             --arg slug "$APP_SLUG" \
             --arg appStoreId "$ASC_APP_ID" \
             --arg bundleId "$BUNDLE_ID" \
-            --arg repoUrl "https://github.com/${{ github.repository }}" \
+            --arg repoUrl "https://github.com/$GITHUB_REPOSITORY" \
             --arg appStoreUrl "$APP_STORE_URL" \
-            --arg version '${{ steps.meta.outputs.version }}' \
-            --arg platform '${{ steps.meta.outputs.platform }}' \
+            --arg version "$VERSION" \
+            --arg platform "$PLATFORM" \
             --rawfile releaseNotes "$RUNNER_TEMP/notes.md" \
-            --arg publishedAt '${{ steps.release.outputs.published_at }}' \
-            --arg deliveryKey '${{ steps.meta.outputs.delivery_key }}' \
+            --arg publishedAt "$PUBLISHED_AT" \
+            --arg deliveryKey "$DELIVERY_KEY" \
             --arg ascVersionId "${ASCV_ID:-}" \
             --arg source "asc-webhook" \
-            --arg sourceUrl "https://github.com/${{ github.repository }}/releases/tag/${{ steps.meta.outputs.tag }}" \
+            --arg sourceUrl "https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" \
             '{
               app: {
                 name: $name,
@@ -242,31 +260,38 @@ jobs:
             -H "Content-Type: application/json" \
             --data-binary "@$PAYLOAD_FILE")
           echo "$RESP" | jq -e '.data.release.id and (.error == null)' >/dev/null
-          echo "Recorded $APP_NAME v${{ steps.meta.outputs.version }} (${{ steps.meta.outputs.platform_label }}) in internal registry"
+          echo "Recorded $APP_NAME v$VERSION ($PLATFORM_LABEL) in internal registry"
 
       - name: Summary
         if: always()
+        env:
+          TAG: ${{ steps.meta.outputs.tag }}
+          PLATFORM_LABEL: ${{ steps.meta.outputs.platform_label }}
+          DRY_RUN: ${{ steps.meta.outputs.dry_run }}
+          HAS_RELEASE: ${{ steps.release.outputs.has_release }}
+          IS_DRAFT: ${{ steps.release.outputs.is_draft }}
+          PROMOTE_OUTCOME: ${{ steps.promote.outcome }}
         run: |
           {
-            echo "## Announce ${{ steps.meta.outputs.tag }} (${{ steps.meta.outputs.platform_label }})"
+            echo "## Announce $TAG ($PLATFORM_LABEL)"
             echo ""
-            if [[ "${{ steps.meta.outputs.dry_run }}" == "true" ]]; then
+            if [[ "$DRY_RUN" == "true" ]]; then
               echo "- Mode: dry run (no GitHub release promotion, registry write, or llm-wiki dispatch)"
             fi
-            if [[ "${{ steps.meta.outputs.dry_run }}" == "true" ]]; then
+            if [[ "$DRY_RUN" == "true" ]]; then
               echo "- GitHub release: unchanged (dry run)"
-            elif [[ "${{ steps.release.outputs.has_release }}" != "true" ]]; then
+            elif [[ "$HAS_RELEASE" != "true" ]]; then
               echo "- GitHub release: skipped (no draft existed; submitted via asc directly)"
-            elif [[ "${{ steps.release.outputs.is_draft }}" != "true" ]]; then
+            elif [[ "$IS_DRAFT" != "true" ]]; then
               echo "- GitHub release: already published"
-            elif [[ "${{ steps.promote.outcome }}" == "success" ]]; then
+            elif [[ "$PROMOTE_OUTCOME" == "success" ]]; then
               echo "- GitHub release: promoted from draft"
-            elif [[ "${{ steps.promote.outcome }}" == "failure" ]]; then
+            elif [[ "$PROMOTE_OUTCOME" == "failure" ]]; then
               echo "- GitHub release: promotion failed"
             else
               echo "- GitHub release: promotion skipped after an earlier failure"
             fi
-            if [[ "${{ steps.meta.outputs.dry_run }}" == "true" ]]; then
+            if [[ "$DRY_RUN" == "true" ]]; then
               echo "- llm-wiki: skipped"
               echo ""
               echo "### Release notes preview"

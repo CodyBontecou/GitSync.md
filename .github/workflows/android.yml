@@ -1,0 +1,69 @@
+name: Android
+
+# Fast checks for the Android app (android/): JVM unit tests for :core and :app
+# and a debug build. Pull requests run this through ci.yml (path filter + the
+# ci-gate check). Emulator (instrumented) tests run nightly (nightly.yml); the
+# release lint runs in android-play-release.yml.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "scripts/ci/passed_on_retry.py"
+      - ".github/workflows/android.yml"
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-tests:
+    name: Android unit tests and debug build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # Caches ~/.gradle/caches and the wrapper, keyed on the build files.
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle.kts
+            android/gradle/libs.versions.toml
+            android/gradle/wrapper/gradle-wrapper.properties
+
+      # CI=true turns on one retry per failing test (org.gradle.test-retry in
+      # android/build.gradle.kts).
+      - name: Unit tests and debug build
+        run: >-
+          ./gradlew --no-daemon --stacktrace
+          :core:test :app:testDebugUnitTest :app:assembleDebug
+
+      - name: List tests that passed only on retry
+        if: always()
+        working-directory: .
+        run: python3 scripts/ci/passed_on_retry.py junit android/core/build/test-results android/app/build/test-results
+
+      - name: Keep test reports
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: android-unit-test-reports
+          path: |
+            android/core/build/reports/tests/
+            android/app/build/reports/tests/
+          retention-days: 14
+          if-no-files-found: ignore
