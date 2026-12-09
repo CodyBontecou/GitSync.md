@@ -170,7 +170,8 @@
         <p>Suppose you add a 40&nbsp;MB video to a repo that isn't using LFS yet. When you stage it, GitSync.md notices it looks binary-and-large and asks:</p>
         <p><strong>"Use Git LFS? These files look binary or large and are safer in Git LFS. This will update and stage .gitattributes."</strong></p>
         <p>Confirm, and three things happen: the matching pattern (for example <code>*.mp4</code>, or an exact path for unusual files) is appended to <code>.gitattributes</code>, the real file is copied into the local LFS object store, and a pointer is staged in the index instead of the raw bytes. Your working copy keeps the playable video — the repository stays lean.</p>
-        <p>Nothing is tracked silently: the prompt is the gate, every time, for files over the size threshold or with known media extensions (PDF, video, audio, archives, images, design formats).</p>
+        <p>To write the same patterns yourself, use the <a href="/tools/gitattributes-generator">.gitattributes generator for notes and Markdown</a>.</p>
+<p>Nothing is tracked silently: the prompt is the gate, every time, for files over the size threshold or with known media extensions (PDF, video, audio, archives, images, design formats).</p>
 
         <h2 id="pushing">Pushing: uploads, locks, and guards</h2>
         <ul>

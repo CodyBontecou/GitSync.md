@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>.gitattributes Generator for Notes and Markdown (LFS, Line Endings)</title>
+<meta name="description" content="Build a commented .gitattributes for an Obsidian vault, Logseq graph or Markdown repo: text=auto line endings, binary attachments and Git LFS lines. Runs in your browser.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/tools/gitattributes-generator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content=".gitattributes Generator for Notes and Markdown (LFS, Line Endings)">
+<meta property="og:description" content="Build a commented .gitattributes for an Obsidian vault, Logseq graph or Markdown repo: text=auto line endings, binary attachments and Git LFS lines. Runs in your browser.">
+<meta property="og:url" content="https://gitsync.md/tools/gitattributes-generator">
+<meta property="og:image" content="https://gitsync.md/social/tools/gitattributes-generator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md free tool card: .gitattributes Generator for Notes and Markdown">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content=".gitattributes Generator for Notes and Markdown (LFS, Line Endings)">
+<meta name="twitter:description" content="Build a commented .gitattributes for an Obsidian vault, Logseq graph or Markdown repo: text=auto line endings, binary attachments and Git LFS lines. Runs in your browser.">
+<meta name="twitter:image" content="https://gitsync.md/social/tools/gitattributes-generator.png">
+<meta name="twitter:image:alt" content="GitSync.md free tool card: .gitattributes Generator for Notes and Markdown">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": ".gitattributes generator for notes and Markdown",
+  "description": "Build a commented .gitattributes for an Obsidian vault, Logseq graph or Markdown repo: text=auto line endings, binary attachments and Git LFS lines. Runs in your browser.",
+  "url": "https://gitsync.md/tools/gitattributes-generator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "datePublished": "2026-12-09",
+  "dateModified": "2026-12-09",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  }
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<link rel="stylesheet" href="../comparison.css">
+<style>
+.calc { background: var(--surface); border: 2px solid var(--line); padding: 25px 28px; margin-bottom: 39px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+.calc legend, .calc .field-label { display: block; font-weight: 650; font-size: 16px; line-height: 24px; margin-bottom: 8px; padding: 0; }
+.calc .checks { display: flex; flex-direction: column; gap: 2px; }
+.calc .checks label { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 24px; min-height: 44px; padding-block: 10px 0; }
+.calc .checks label span small { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+.calc input[type="checkbox"], .calc input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue-deep); }
+.calc input[type="text"], .calc textarea { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; box-sizing: border-box; }
+.calc textarea { font-family: var(--mono); min-height: 88px; resize: vertical; }
+.calc .hint { display: block; font-size: 14px; line-height: 20px; color: var(--muted); margin-top: 6px; }
+.calc .field { margin-bottom: 22px; }
+.calc .secret-warning { background: var(--ahead-wash); color: var(--ahead-text); padding: 12px 16px; margin: 8px 0 0 30px; font-size: 15px; line-height: 22px; }
+.calc .secret-warning[hidden] { display: none; }
+.calc .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 16px 8px; }
+.calc .tool-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 16px/1.2 var(--sans); cursor: pointer; }
+.calc .tool-btn.secondary { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.calc .tool-btn:focus-visible, .calc input:focus-visible, .calc textarea:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+.calc .status { min-height: 24px; font-size: 15px; color: var(--muted); }
+.calc-results { border-top: 2px solid var(--line); padding-top: 22px; }
+.calc-results h3 { margin-top: 0; }
+.calc-results pre { margin-top: 12px; max-height: 480px; overflow: auto; }
+.calc-warnings { background: var(--ahead-wash); color: var(--ahead-text); padding: 14px 18px; margin-block: 16px; }
+.calc-warnings ul { margin: 0; }
+.calc-warnings li { color: var(--ahead-text); }
+.calc .checks label[hidden] { display: none; }
+.keeps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
+@media (max-width: 960px) { .tool-layout > .guide-aside { order: 3; margin-block: 32px 0; } .calc { padding: 20px 16px; } .calc .secret-warning { margin-left: 0; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gitsync.md/"},
+    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://gitsync.md/blog/"},
+    {"@type": "ListItem", "position": 3, "name": ".gitattributes generator", "item": "https://gitsync.md/tools/gitattributes-generator"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Where does the .gitattributes file go?", "acceptedAnswer": {"@type": "Answer", "text": "In the root of the repository, next to the .git folder, so its patterns apply to the whole working tree. Git also reads .gitattributes files in subdirectories, which apply to that directory and below."}},
+    {"@type": "Question", "name": "Does .gitattributes need to be committed?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if every device should follow it. A committed .gitattributes travels with the repository on clone and pull. Git also reads a per-clone file at .git/info/attributes, but that file is never shared."}},
+    {"@type": "Question", "name": "Why does Git say \"LF will be replaced by CRLF\"?", "acceptedAnswer": {"@type": "Answer", "text": "It is a warning that Git will convert the line endings of that file the next time it touches it, because of your line-ending settings (core.autocrlf on Windows, or a text attribute). It is not an error and nothing has been lost. A committed .gitattributes with text=auto makes the behavior the same on every machine."}},
+    {"@type": "Question", "name": "Does changing .gitattributes re-normalize files that are already committed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Files already in the index keep their stored line endings until Git re-adds them. Run git add --renormalize . after changing the text attribute, review the result with git status, and commit it."}},
+    {"@type": "Question", "name": "Does Obsidian need a .gitattributes file?", "acceptedAnswer": {"@type": "Answer", "text": "No. .gitattributes is read by Git, not by Obsidian, and a vault works without one. It helps when the vault is a Git repository that is edited on several operating systems or that holds large attachments you want in Git LFS."}}
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="container guide-layout tool-layout">
+      <header class="article-hero">
+        <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">.gitattributes generator</li></ol></nav>
+      <h1>.gitattributes generator for notes and Markdown<span class="accent">.</span></h1>
+      <p class="subtitle">Line endings, binary attachments and Git LFS for an Obsidian vault or Markdown repo. Every line of the file is commented.</p>
+      <div class="meta-line"><time datetime="2026-12-09">December 9, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Free tool · Runs in your browser</span></div>
+    </div>
+      </header>
+      <aside class="guide-aside" aria-label="Tool sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#generator">Generator</a></li><li><a href="#line-endings">text=auto vs eol=lf</a></li><li><a href="#lfs">What belongs in Git LFS?</a></li><li><a href="#existing">Adding LFS to an existing vault</a></li><li><a href="#mobile">iPhone and iPad</a></li><li><a href="#vs-gitignore">.gitattributes vs .gitignore</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Git LFS on your iPhone</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-160" target="_blank" rel="noopener">Download on the App Store</a>
+          <p class="aside-cta-price">On Android? <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>.</p>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr"><div class="tldr-title">Short answer</div>
+        <p>A <code>.gitattributes</code> file sits in the root of a Git repository and sets attributes per path: how line endings are handled, which files are binary, which go to Git LFS, and which diff or merge driver applies (<a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener">Git documentation: gitattributes</a>). Most notes repositories need four things:</p>
+        <pre tabindex="0" role="region" aria-label="The four lines most notes repositories need"><code>* text=auto
+*.md text eol=lf
+*.png binary
+*.mp4 filter=lfs diff=lfs merge=lfs -text</code></pre>
+        <p>Pick a preset below to get the full file with a comment on every line.</p></div>
+
+        <section class="calc" id="generator" aria-labelledby="generator-heading">
+          <h2 id="generator-heading" style="margin-top:0">Build your .gitattributes</h2>
+          <noscript><p><strong>Turn on JavaScript to generate your file.</strong> The generator runs entirely in your browser. The four lines in the short answer above work without it.</p></noscript>
+          <form id="ga-form" hidden onsubmit="return false">
+            <fieldset>
+              <legend>Preset</legend>
+              <div class="checks">
+                <label><input type="radio" name="preset" value="obsidian" checked> <span>Obsidian vault<small>LF for notes, common attachments binary, audio, video and PDF in Git LFS.</small></span></label>
+                <label><input type="radio" name="preset" value="logseq"> <span>Logseq graph<small>LF for notes, images, PDF, audio and video binary, no LFS.</small></span></label>
+                <label><input type="radio" name="preset" value="plain"> <span>Plain Markdown notes<small>LF for text, images and PDF binary, no LFS.</small></span></label>
+                <label><input type="radio" name="preset" value="static"> <span>Static site (Hugo, Jekyll, Astro)<small>LF for text, images, PDF and video binary, no LFS, optional CRLF for Windows scripts.</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Line endings</legend>
+              <p class="hint" style="margin:0 0 8px"><code>* text=auto</code> is always written: Git detects text files and stores them with LF.</p>
+              <div class="checks">
+                <label><input type="checkbox" name="eolLf"> <span>Force LF in the working tree for text formats<small><code>*.md</code>, <code>*.markdown</code>, <code>*.txt</code>, <code>*.json</code>, <code>*.yml</code>, <code>*.yaml</code>, <code>*.css</code>, <code>*.canvas</code></small></span></label>
+                <label id="crlf-row" hidden><input type="checkbox" name="eolCrlf"> <span>Force CRLF for Windows scripts<small><code>*.bat</code>, <code>*.cmd</code></small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Binary types</legend>
+              <p class="hint" style="margin:0 0 8px">Ticked types are marked <code>binary</code>, or sent to Git LFS when the LFS box next to them is also ticked.</p>
+              <div class="checks" id="types"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Git LFS</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="lfs"> <span>Use Git LFS for the types marked “LFS”<small>Writes the same line <code>git lfs track</code> writes.</small></span></label>
+              </div>
+              <div class="calc-warnings" id="lfs-note" hidden><p style="margin:0"><strong>LFS tracking only applies to new commits.</strong> Files already in history are not converted; <a href="https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-migrate.adoc" target="_blank" rel="noopener">git lfs migrate</a> does that. See <a href="#existing">adding LFS to a vault that already has attachments</a>.</p></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>GitHub language statistics</legend>
+              <div class="field" style="margin:0">
+                <label class="field-label" for="linguist">Markdown files and GitHub’s language bar (<a href="https://github.com/github-linguist/linguist/blob/main/docs/overrides.md" target="_blank" rel="noopener">Linguist overrides</a>)</label>
+                <select id="linguist" name="linguist" style="min-height:44px;font-size:16px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);max-width:100%">
+                  <option value="none">No override (default)</option>
+                  <option value="documentation">*.md linguist-documentation</option>
+                  <option value="detectable">*.md linguist-detectable</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Advanced</legend>
+              <div class="checks">
+                <label><input type="checkbox" name="union"> <span>Union-merge Markdown (<code>*.md merge=union</code>)<small>Off by default. Not recommended.</small></span></label>
+              </div>
+              <p class="secret-warning" id="union-warning" role="note" hidden><strong>Union merges hide conflicts.</strong> The union driver keeps lines from both sides and leaves no conflict markers, so a merge can duplicate or reorder text without telling you. See “Built-in merge drivers” in <a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener">the gitattributes documentation</a>.</p>
+            </fieldset>
+
+            <div class="field">
+              <label class="field-label" for="custom">Custom patterns</label>
+              <textarea id="custom" name="custom" rows="3" placeholder="Attachments/** filter=lfs diff=lfs merge=lfs -text" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="custom-hint"></textarea>
+              <span class="hint" id="custom-hint">One rule per line, added to the end. Each rule gets a comment. Lines you start with <code>#</code> are kept as they are.</span>
+            </div>
+          </form>
+
+          <div class="calc-results" id="results" aria-live="polite" hidden>
+            <h3 id="out-heading">Your .gitattributes</h3>
+            <pre id="out" tabindex="0" role="region" aria-labelledby="out-heading"><code id="out-code"></code></pre>
+            <div class="actions">
+              <button type="button" class="tool-btn" id="copy">Copy</button>
+              <button type="button" class="tool-btn secondary" id="download">Download .gitattributes</button>
+            </div>
+            <p class="status" id="status" role="status"></p>
+            <p class="hint" style="font-size:14px;color:var(--muted)">Save it as <code>.gitattributes</code> (leading dot, no extension) in the repository root. If your browser renames the download, rename it.</p>
+            <h3>Same thing from the command line</h3>
+            <p>Desktop users can let Git LFS write the LFS lines instead. Run <code>git lfs install</code> once per machine, then these in the repository (<a href="https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-track.adoc" target="_blank" rel="noopener">git lfs track</a>):</p>
+            <pre id="track" tabindex="0" role="region" aria-label="git lfs track commands"><code id="track-code"></code></pre>
+          </div>
+        </section>
+
+        <h2 id="line-endings">Line endings: should I use text=auto or eol=lf?</h2>
+        <p><strong>Use <code>* text=auto</code> and add <code>eol=lf</code> for Markdown if people edit on Windows.</strong> Windows editors can save a line break as CRLF, while macOS, iOS and Android use LF. Without a shared rule, two devices can save the same note with different line endings, and Git then reports every line of the file as changed.</p>
+        <p><code>text=auto</code> lets Git decide per file whether it is text; Git then normalizes line endings to LF in the repository, and files it detects as binary are left alone. <code>eol=lf</code> additionally makes the checked-out copy use LF on every platform, overriding <code>core.autocrlf</code>. Both are defined in <a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener">the gitattributes documentation</a>, and GitHub recommends a committed <code>.gitattributes</code> over per-user settings in <a href="https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings" target="_blank" rel="noopener">Configuring Git to handle line endings</a>.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Line ending attributes">
+        <table class="facts-table">
+          <caption>Line-ending attributes this tool writes</caption>
+          <thead><tr><th scope="col">Line</th><th scope="col">What it does</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>* text=auto</code></th><th scope="row" style="font-weight:400">Git detects text files and normalizes their line endings</th><td><a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener">gitattributes</a></td></tr>
+            <tr><th scope="row"><code>*.md text eol=lf</code></th><th scope="row" style="font-weight:400">Marks Markdown as text and checks it out with LF on every platform</th><td><a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener">gitattributes</a></td></tr>
+            <tr><th scope="row"><code>*.bat text eol=crlf</code></th><th scope="row" style="font-weight:400">Checks Windows scripts out with CRLF</th><td><a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener">gitattributes</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="lfs">Which attachments belong in Git LFS?</h2>
+        <p><strong>Put in Git LFS the file types that are large or change as a whole: video, audio, big PDFs and archives.</strong> Small images usually stay in plain Git and only need <code>binary</code>. <a href="https://git-lfs.com" target="_blank" rel="noopener">Git LFS</a> replaces a file in the repository with a small pointer and stores the content on a separate server.</p>
+        <p>The line to decide against is size: GitHub warns for files over 50 MiB and blocks files over 100 MiB (<a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">About large files on GitHub</a>). LFS has its own storage and bandwidth quotas on GitHub; see <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage" target="_blank" rel="noopener">Configuring Git Large File Storage</a>. To see which files in a folder cross those lines, use the <a href="/tools/github-size-limit-checker">GitHub size limit checker</a>.</p>
+
+        <h2 id="existing">How do I add LFS to a vault that already has attachments?</h2>
+        <p><strong>Adding a line to <code>.gitattributes</code> changes only future commits.</strong> The <a href="https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-track.adoc" target="_blank" rel="noopener">git lfs track</a> command writes the pattern, and files committed earlier stay as ordinary Git objects in history.</p>
+        <p>To convert history, <a href="https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-migrate.adoc" target="_blank" rel="noopener"><code>git lfs migrate import</code></a> rewrites commits so matching files become LFS pointers. Because it rewrites history, you must force-push the result, and every device has to re-clone or reset to it. Back up the repository first and finish with every device synced.</p>
+
+        <h2 id="mobile">Does GitSync.md use .gitattributes on iPhone and iPad?</h2>
+        <p>Yes. According to <a href="/blog/git-lfs-ios">the GitSync.md Git LFS guide</a>, the app downloads LFS files after clone and pull, and when you stage a large binary it asks whether to use LFS and updates <code>.gitattributes</code> for you. It reads only the <code>.gitattributes</code> in the repository root. Commit the file from your computer first so every device agrees on the same rules. Setup walkthroughs: <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a> and <a href="/blog/obsidian-backup-git">backing up Obsidian with Git</a>.</p>
+        <div class="callout tip"><span class="callout-label">Git LFS on your iPhone</span>
+          <p>GitSync.md syncs your vault with real Git on iPhone, iPad and Android. Free to download, $9.99 once to unlock on iPhone and iPad.</p>
+          <p><a href="/v/web-homepage-160" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
+        </div>
+
+        <h2 id="vs-gitignore">What is the difference between .gitattributes and .gitignore?</h2>
+        <p><code>.gitignore</code> decides which files Git leaves out of the repository entirely. <code>.gitattributes</code> decides how the files Git does track are treated. For the first, use the <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a> and read <a href="/blog/obsidian-gitignore">the .gitignore guide</a>.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h3>Where does the .gitattributes file go?</h3>
+        <p>In the root of the repository, next to the <code>.git</code> folder, so its patterns apply to the whole working tree. Git also reads <code>.gitattributes</code> files in subdirectories, which apply to that directory and below (<a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener">gitattributes</a>).</p>
+        <h3>Does .gitattributes need to be committed?</h3>
+        <p>Yes, if every device should follow it. A committed file travels with the repository on clone and pull. Git also reads a per-clone file at <code>.git/info/attributes</code>, but that file is never shared.</p>
+        <h3>Why does Git say “LF will be replaced by CRLF”?</h3>
+        <p>It is a warning that Git will convert the line endings of that file the next time it touches it, because of your line-ending settings (<code>core.autocrlf</code> on Windows, or a <code>text</code> attribute). It is not an error and nothing has been lost. A committed <code>.gitattributes</code> with <code>text=auto</code> makes the behavior the same on every machine; see <a href="https://docs.github.com/en/get-started/getting-started-with-git/configuring-git-to-handle-line-endings" target="_blank" rel="noopener">GitHub’s line endings guide</a>.</p>
+        <h3>Does changing .gitattributes re-normalize files that are already committed?</h3>
+        <p>No. Files already in the index keep their stored line endings until Git re-adds them. Run <code>git add --renormalize .</code> after changing the <code>text</code> attribute, review the result with <code>git status</code>, and commit it (<a href="https://git-scm.com/docs/git-add" target="_blank" rel="noopener">git add</a>).</p>
+        <h3>Does Obsidian need a .gitattributes file?</h3>
+        <p>No. <code>.gitattributes</code> is read by Git, not by Obsidian, and a vault works without one. It helps when the vault is a Git repository edited on several operating systems or one that holds large attachments you want in Git LFS.</p>
+        <p>The generator makes no network requests and saves nothing: what you type stays in this page.</p>
+
+        <div class="related-card"><h2 id="next">Related guides and tools</h2><ul>
+          <li><a href="/blog/git-lfs-ios">Large files and Git LFS on iPhone</a></li>
+          <li><a href="/tools/github-size-limit-checker">GitHub file and repository size limit checker</a></li>
+          <li><a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a></li>
+          <li><a href="/blog/obsidian-gitignore">Obsidian .gitignore: choose what to sync</a></li>
+          <li><a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a></li>
+          <li><a href="/blog/obsidian-backup-git">Back up Obsidian with Git</a></li>
+        </ul></div>
+
+  </article>
+    </div>
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-160" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+/* .gitattributes generator for notes and Markdown repositories.
+   Runs locally: no network requests, nothing stored. Every rule line is preceded by a comment.
+   LFS lines are exactly what "git lfs track" writes: "<pattern> filter=lfs diff=lfs merge=lfs -text". */
+var GitattributesGen = (function () {
+  var LFS_ATTRS = "filter=lfs diff=lfs merge=lfs -text";
+  var TEXT_EXTS = ["md", "markdown", "txt", "json", "yml", "yaml", "css", "canvas"];
+  var TEXT_LABELS = { md: "Markdown note", markdown: "Markdown note", txt: "Plain text file", json: "JSON file", yml: "YAML file", yaml: "YAML file", css: "Stylesheet", canvas: "Canvas file" };
+  var TYPES = [
+    { key: "images", label: "Images", exts: ["png", "jpg", "jpeg", "gif", "webp", "heic", "avif"] },
+    { key: "pdf", label: "PDF", exts: ["pdf"] },
+    { key: "audio", label: "Audio", exts: ["mp3", "m4a", "wav", "ogg"] },
+    { key: "video", label: "Video", exts: ["mp4", "mov", "webm"] },
+    { key: "office", label: "Office documents", exts: ["docx", "xlsx", "pptx"] },
+    { key: "archives", label: "Archives", exts: ["zip"] }
+  ];
+  function none() { return { images: false, pdf: false, audio: false, video: false, office: false, archives: false }; }
+  function set(keys) { var o = none(); keys.forEach(function (k) { o[k] = true; }); return o; }
+  var PRESETS = {
+    obsidian: { eolLf: true, eolCrlf: false, types: set(["images", "pdf", "audio", "video"]), lfsTypes: set(["pdf", "audio", "video"]), lfs: true },
+    logseq:   { eolLf: true, eolCrlf: false, types: set(["images", "pdf", "audio", "video"]), lfsTypes: none(), lfs: false },
+    plain:    { eolLf: true, eolCrlf: false, types: set(["images", "pdf"]), lfsTypes: none(), lfs: false },
+    "static": { eolLf: true, eolCrlf: false, types: set(["images", "pdf", "video"]), lfsTypes: none(), lfs: false }
+  };
+
+  function typeComment(t, ext, lfs) {
+    var what = ext === "jpg" || ext === "jpeg" ? "JPEG" : ext.toUpperCase();
+    if (lfs) return "# " + what + " (" + t.label.toLowerCase() + "): stored in Git LFS, so the repository keeps a small pointer.";
+    return "# " + what + " (" + t.label.toLowerCase() + "): binary, so Git skips line-ending conversion and text diffs.";
+  }
+
+  function generate(o) {
+    var lines = [], seen = {}, tracks = [], warnings = [];
+    function rule(comment, line) {
+      if (seen[line]) return;
+      seen[line] = 1;
+      lines.push(comment, line);
+    }
+    function head(t) { if (lines.length) lines.push(""); lines.push("# " + t); }
+    lines.push("# .gitattributes for a notes or Markdown repository.");
+    lines.push("# Generated in your browser by https://gitsync.md/tools/gitattributes-generator");
+
+    head("Line endings");
+    rule("# Let Git detect text files and store them with LF, so Windows, macOS, iOS and Android edits do not rewrite whole files.", "* text=auto");
+    if (o.eolLf) {
+      TEXT_EXTS.forEach(function (e) {
+        rule("# " + TEXT_LABELS[e] + ": text, always checked out with LF.", "*." + e + " text eol=lf");
+      });
+    }
+    if (o.eolCrlf) {
+      ["bat", "cmd"].forEach(function (e) {
+        rule("# Windows " + (e === "bat" ? "batch" : "command") + " script: text, checked out with CRLF because Windows needs it.", "*." + e + " text eol=crlf");
+      });
+    }
+
+    var binLines = [];
+    TYPES.forEach(function (t) {
+      if (!o.types[t.key]) return;
+      var useLfs = !!(o.lfs && o.lfsTypes && o.lfsTypes[t.key]);
+      t.exts.forEach(function (e) {
+        var pat = "*." + e;
+        binLines.push({ c: typeComment(t, e, useLfs), l: useLfs ? pat + " " + LFS_ATTRS : pat + " binary" });
+        if (useLfs) tracks.push('git lfs track "' + pat + '"');
+      });
+    });
+    if (binLines.length) {
+      head("Attachments");
+      binLines.forEach(function (b) { rule(b.c, b.l); });
+    }
+
+    if (o.linguist === "documentation" || o.linguist === "detectable") {
+      head("GitHub language statistics");
+      var attr = "linguist-" + o.linguist;
+      var why = o.linguist === "documentation"
+        ? "excluded from GitHub's language statistics as documentation."
+        : "counted in GitHub's language statistics.";
+      ["md", "markdown"].forEach(function (e) { rule("# " + TEXT_LABELS[e] + ": " + why, "*." + e + " " + attr); });
+    }
+
+    if (o.union) {
+      head("Advanced");
+      rule("# WARNING: union merge keeps lines from both sides with no conflict markers and can duplicate or reorder text.", "*.md merge=union");
+      warnings.push("union");
+    }
+
+    var custom = String(o.custom || "").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (custom.length) {
+      head("Custom rules");
+      custom.forEach(function (l) {
+        if (l.charAt(0) === "#") { if (!seen[l]) { seen[l] = 1; lines.push(l); } return; }
+        rule("# Custom rule: " + l.split(/\s+/)[0] + ".", l);
+        var m = l.match(/^(\S+)\s+.*\bfilter=lfs\b/);
+        if (m) { var cmd = 'git lfs track "' + m[1] + '"'; if (tracks.indexOf(cmd) < 0) tracks.push(cmd); }
+      });
+    }
+    return { text: lines.join("\n") + "\n", tracks: tracks, warnings: warnings };
+  }
+
+  // Every non-blank, non-comment line must be preceded by a comment line.
+  function everyRuleCommented(text) {
+    var prev = "";
+    var ok = true;
+    text.split("\n").forEach(function (l) {
+      if (l && l.charAt(0) !== "#" && prev.charAt(0) !== "#") ok = false;
+      if (l) prev = l; else prev = "";
+    });
+    return ok;
+  }
+
+  function selfTest() {
+    var fails = [];
+    function check(n, c) { if (!c) fails.push(n); }
+    Object.keys(PRESETS).forEach(function (k) {
+      var p = PRESETS[k];
+      var r = generate({ eolLf: p.eolLf, eolCrlf: p.eolCrlf, types: p.types, lfsTypes: p.lfsTypes, lfs: p.lfs });
+      check(k + " commented", everyRuleCommented(r.text));
+      check(k + " text=auto", /^\* text=auto$/m.test(r.text));
+    });
+    var r = generate({ types: set(["video"]), lfsTypes: set(["video"]), lfs: true });
+    check("lfs line", r.text.indexOf("*.mp4 filter=lfs diff=lfs merge=lfs -text\n") >= 0);
+    check("lfs track", r.tracks.indexOf('git lfs track "*.mp4"') >= 0);
+    return fails;
+  }
+
+  return { generate: generate, selfTest: selfTest, presets: PRESETS, types: TYPES, everyRuleCommented: everyRuleCommented };
+})();
+
+(function () {
+  if (typeof document === "undefined") return;
+  if (/#selftest/.test(location.hash)) {
+    var fails = GitattributesGen.selfTest();
+    console.log(fails.length ? "gitattributes generator self-test FAILED: " + fails.join("; ") : "gitattributes generator self-test passed");
+  }
+  var form = document.getElementById("ga-form");
+  var results = document.getElementById("results");
+  if (!form || !results) return;
+  var el = function (id) { return document.getElementById(id); };
+  var lastText = "";
+
+  // Build the binary-type rows: one checkbox for the type, one for LFS.
+  var typesBox = el("types");
+  GitattributesGen.types.forEach(function (t) {
+    var row = document.createElement("label");
+    row.style.flexWrap = "wrap";
+    var cb = document.createElement("input"); cb.type = "checkbox"; cb.name = "t_" + t.key;
+    var span = document.createElement("span");
+    span.textContent = t.label;
+    var small = document.createElement("small");
+    small.textContent = t.exts.join(", ");
+    span.appendChild(small);
+    var lfs = document.createElement("span");
+    lfs.style.marginLeft = "auto";
+    var lcb = document.createElement("input"); lcb.type = "checkbox"; lcb.name = "l_" + t.key;
+    lcb.setAttribute("aria-label", "Use Git LFS for " + t.label);
+    lfs.appendChild(lcb); lfs.appendChild(document.createTextNode(" LFS"));
+    row.appendChild(cb); row.appendChild(span); row.appendChild(lfs);
+    typesBox.appendChild(row);
+  });
+  form.hidden = false;
+  results.hidden = false;
+
+  function applyPreset(name) {
+    var p = GitattributesGen.presets[name];
+    if (!p) return;
+    form.elements.eolLf.checked = p.eolLf;
+    form.elements.eolCrlf.checked = p.eolCrlf;
+    form.elements.lfs.checked = p.lfs;
+    GitattributesGen.types.forEach(function (t) {
+      form.elements["t_" + t.key].checked = p.types[t.key];
+      form.elements["l_" + t.key].checked = p.lfsTypes[t.key];
+    });
+    el("crlf-row").hidden = name !== "static";
+    if (name !== "static") form.elements.eolCrlf.checked = false;
+  }
+
+  function render() {
+    var o = { eolLf: form.elements.eolLf.checked, eolCrlf: form.elements.eolCrlf.checked && !el("crlf-row").hidden, lfs: form.elements.lfs.checked,
+      linguist: form.elements.linguist.value, union: form.elements.union.checked, custom: form.elements.custom.value, types: {}, lfsTypes: {} };
+    GitattributesGen.types.forEach(function (t) {
+      o.types[t.key] = form.elements["t_" + t.key].checked;
+      o.lfsTypes[t.key] = form.elements["l_" + t.key].checked;
+    });
+    var r = GitattributesGen.generate(o);
+    lastText = r.text;
+    el("out-code").textContent = r.text;
+    el("track-code").textContent = r.tracks.length ? r.tracks.join("\n") : "# No LFS patterns selected.";
+    el("lfs-note").hidden = !o.lfs;
+    el("union-warning").hidden = !o.union;
+  }
+
+  form.addEventListener("change", function (e) {
+    if (e.target && e.target.name === "preset") applyPreset(e.target.value);
+    render();
+  });
+  form.addEventListener("input", render);
+
+  function status(msg) { el("status").textContent = msg; }
+  el("copy").addEventListener("click", function () {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = lastText; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      status(ok ? "Copied. Paste it into a file named .gitattributes." : "Copy failed. Select the text above and copy it by hand.");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastText).then(function () { status("Copied. Paste it into a file named .gitattributes."); }, fallback);
+    } else fallback();
+  });
+  el("download").addEventListener("click", function () {
+    var blob = new Blob([lastText], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = ".gitattributes";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    status("Downloaded. Put .gitattributes in the repository root.");
+  });
+
+  applyPreset("obsidian");
+  render();
+})();
+</script>
+</body>
+</html>
