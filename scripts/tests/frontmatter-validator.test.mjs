@@ -127,3 +127,45 @@ test('empty input and no frontmatter', () => {
   assert.equal(FV.validate('', 'obsidian').empty, true);
   assert.deepEqual(at(FV.validate('Just text', 'obsidian'), 'no-frontmatter'), [1]);
 });
+
+test('CRLF input, comments and untouched lines survive the fixes', () => {
+  const r = FV.validate('---\r\ntitle: A # keep\r\n# note\r\ntags: a, b\r\n---\r\nbody', 'obsidian');
+  assert.deepEqual(at(r, 'list-string'), [4]);
+  assert.equal(r.fixed, '---\ntitle: A # keep\n# note\ntags:\n  - a\n  - b\n---');
+});
+
+test('"tags: #a, #b" keeps the tags in the fixed text', () => {
+  const r = FV.validate('---\ntags: #a, #b\n---', 'obsidian');
+  assert.deepEqual(at(r, 'tag-hash'), [2]);
+  assert.equal(r.fixed, '---\ntags:\n  - a\n  - b\n---');
+  assert.equal(FV.validate(r.fixed, 'obsidian').errors, 0);
+});
+
+test('valid YAML that looks unusual is not an error', () => {
+  const r = FV.validate('---\nurl: https://x.com/a:b\ntime: 10:30\nempty:\ndesc: "line one\n  line two"\nit: It’s fine\n"my key": 1\n---', 'obsidian');
+  assert.equal(r.errors, 0);
+  assert.equal(FV.validate('---\n---\nbody', 'generic').errors, 0);
+});
+
+test('duplicate fix comments out the later key and its list, keeping the data', () => {
+  const r = FV.validate('---\na:\n  - 1\na:\n  - 2\nb: 1\n---', 'generic');
+  assert.deepEqual(at(r, 'duplicate'), [4]);
+  assert.equal(r.fixed, '---\na:\n  - 1\n# a:\n#   - 2\nb: 1\n---');
+  assert.equal(FV.validate(r.fixed, 'generic').errors, 0);
+});
+
+test('stray list item, text after a quote and Jekyll ISO date', () => {
+  assert.deepEqual(at(FV.validate('---\ntitle: x\n- foo\n---', 'generic'), 'stray-item'), [3]);
+  assert.deepEqual(at(FV.validate('---\ntitle: "a" b\n---', 'generic'), 'after-quote'), [2]);
+  const j = FV.validate('---\ndate: 2026-12-10T09:30:00\n---', 'jekyll');
+  assert.deepEqual(at(j, 'jekyll-date'), [2]);
+  assert.equal(j.fixed, '---\ndate: 2026-12-10 09:30:00\n---');
+  assert.equal(FV.validate('---\ndate: 2026-12-10 09:30:00 -0500\n---', 'jekyll').issues.filter(i => i.code === 'jekyll-date').length, 0);
+});
+
+test('every fixed output for the sample inputs re-validates without errors', () => {
+  for (const t of ['obsidian', 'hugo', 'jekyll', 'generic']) {
+    const r = FV.validate('---\ntitle: “Hi”\nu: @home\nt: Git: a guide\na:b\nx:\n\t- 1\n---', t);
+    assert.equal(FV.validate(r.fixed, t).errors, 0, t);
+  }
+});

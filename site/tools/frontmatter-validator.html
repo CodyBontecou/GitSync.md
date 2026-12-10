@@ -413,9 +413,6 @@ var FrontmatterValidator = (function () {
       if (s.charAt(s.length - 1) !== "]") { r.kind = "open-flow"; return r; }
       r.kind = "list"; r.flow = true;
       r.items = splitFlow(s.slice(1, -1)).map(function (it) { return scalar(it, o); });
-      if (CURLY.test(s)) {
-        r.items.forEach(function (it) { if (it.notes.some(function (n) { return n.code === "curly-quotes"; })) {} });
-      }
       r.value = r.items.map(function (it) { return it.value; });
       return r;
     }
@@ -601,7 +598,6 @@ var FrontmatterValidator = (function () {
     var keyRe = /^("(?:[^"\\]|\\.)*"|'[^']*'|[^\s#'"\-?:,\[\]{}&*!|>%@`][^:]*?)[ ]*:(?=\s|$)(.*)$/;
     var missRe = /^([A-Za-z0-9_][\w .\-]*?):([^\s].*)$/;
     var i = from;
-    function lastSet(e) { cur = e; }
     while (i < to) {
       var rawLine = lines[i];
       if (rawLine.trim() === "") { i++; continue; }
@@ -730,6 +726,7 @@ var FrontmatterValidator = (function () {
         entry.kind = "pending-list";
         if (LIST_KEYS[key] && obsidian && /^\s*#\S/.test(sc.comment)) {
           add("error", i + 1, "tag-hash", "\"" + key + "\" is followed by a # right after the colon, which YAML treats as a comment, so the property is empty. Tags in properties are written without #.", "Write the tags as a list without #.");
+          entry.hashTags = sc.comment.split(/[,\s]+/).map(function (t) { return t.replace(/^#/, ""); }).filter(Boolean);
         }
       }
       if (sc.kind !== "open-quote" && sc.kind !== "open-flow") addNotes(i, sc, key);
@@ -757,7 +754,7 @@ var FrontmatterValidator = (function () {
     }
     entries.forEach(function (e) {
       if (e.kind === "pending-list" && e.itemList) e.kind = "list";
-      if (e.kind === "pending-list") e.type = "null";
+      if (e.kind === "pending-list") { e.type = "null"; if (e.hashTags && e.hashTags.length) e.toList = e.hashTags; }
       else if (e.kind === "list") e.type = "list";
       else if (e.kind === "map") e.type = "object";
       e.val = valueOf(e);
@@ -785,7 +782,6 @@ var FrontmatterValidator = (function () {
           if (e.flow && e.sc && e.sc.items) items = e.sc.items.map(function (x) { return { text: String(x.value), line: ln, flowItem: x }; });
           var tagsKey = (e.fixKey === "tags");
           items.forEach(function (it) {
-            if (tagsKey && !it.flowItem && !it.item) { }
             if (!tagsKey) return;
             if (/^#/.test(it.text) && !(it.item && it.item.hashHidden)) {
               add("warning", it.line + 1, "tag-hash", "The tag \"" + it.text + "\" starts with #. In properties, tags are written without the # (Obsidian's Tags help shows them as plain list items).", "Remove the #.");
@@ -848,7 +844,6 @@ var FrontmatterValidator = (function () {
     }
 
     if (obsidian) {
-      var dep = entries.filter(function (e) { return false; });
       add("info", 1, "vault-types", "A property type applies vault-wide: the same property name in another note with a different shape (text here, list there) will display oddly. Obsidian: \"all properties with that name across your vault will use the same type.\"");
     }
     if (hugo) add("info", 1, "hugo-formats", "Hugo accepts YAML (---), TOML (+++) and JSON frontmatter and works out the format from the delimiters. Only YAML is checked in depth here.");
@@ -905,7 +900,7 @@ var FrontmatterValidator = (function () {
             var ind = out[y] ? out[y][0].match(/^ */)[0] : lines[y].match(/^[ \t]*/)[0].replace(/\t/g, "  ");
             var v2 = itm.fixed;
             if (tagsLike) { var tx2 = String(itm.value).replace(/^#/, "").replace(/\s+/g, "-"); if (itm.hashHidden || tx2 !== String(itm.value)) v2 = yamlScalar(tx2); }
-            fixedLines.push(ind + "- " + v2 + (itm.comment || ""));
+            fixedLines.push(ind + "-" + (v2 ? " " + v2 : "") + (itm.comment || ""));
             x = y;
           }
           x = Math.max(x, y - 1);
@@ -923,12 +918,6 @@ var FrontmatterValidator = (function () {
     result.fixed = fixedLines.join("\n");
 
     // table
-    entries.forEach(function (e) {
-      if (e.dup) return;
-      var t = e.type;
-      var typeName = t === "text" ? "text" : t === "boolean" ? "checkbox" : t === "list" ? "list" : t === "object" ? "object" : t === "date" ? "date" : t === "datetime" ? "date & time" : t === "link" ? "text (link)" : t;
-      result.entries[result.entries.indexOf(e)] = e;
-    });
     result.table = entries.filter(function (e) { return !e.dup; }).map(function (e) {
       var t = e.type;
       var typeName = t === "boolean" ? "checkbox" : t === "datetime" ? "date & time" : t === "link" ? "text (unquoted link)" : t;
