@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>YAML Frontmatter Validator for Obsidian, Hugo and Jekyll</title>
+<meta name="description" content="Paste a Markdown note and check its YAML frontmatter against Obsidian Properties, Hugo or Jekyll rules. Get the line of each problem and corrected text. Runs in your browser.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/tools/frontmatter-validator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="YAML Frontmatter Validator for Obsidian, Hugo and Jekyll">
+<meta property="og:description" content="Paste a Markdown note and check its YAML frontmatter against Obsidian Properties, Hugo or Jekyll rules. Get the line of each problem and corrected text. Runs in your browser.">
+<meta property="og:url" content="https://gitsync.md/tools/frontmatter-validator">
+<meta property="og:image" content="https://gitsync.md/social/tools/frontmatter-validator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md free tool card: YAML Frontmatter Validator for Obsidian, Hugo and Jekyll">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="YAML Frontmatter Validator for Obsidian, Hugo and Jekyll">
+<meta name="twitter:description" content="Paste a Markdown note and check its YAML frontmatter against Obsidian Properties, Hugo or Jekyll rules. Get the line of each problem and corrected text. Runs in your browser.">
+<meta name="twitter:image" content="https://gitsync.md/social/tools/frontmatter-validator.png">
+<meta name="twitter:image:alt" content="GitSync.md free tool card: YAML Frontmatter Validator for Obsidian, Hugo and Jekyll">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "YAML frontmatter validator for Obsidian, Hugo and Jekyll",
+  "description": "Paste a Markdown note and check its YAML frontmatter against Obsidian Properties, Hugo or Jekyll rules. Get the line of each problem and corrected text. Runs in your browser.",
+  "url": "https://gitsync.md/tools/frontmatter-validator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "Cody Bontecou", "url": "https://gitsync.md/about"},
+  "publisher": {"@type": "Person", "name": "Cody Bontecou"}
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<link rel="stylesheet" href="../comparison.css">
+<style>
+.calc { background: var(--surface); border: 2px solid var(--line); padding: 25px 28px; margin-bottom: 39px; }
+.calc fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+.calc legend, .calc .field-label { display: block; font-weight: 650; font-size: 16px; line-height: 24px; margin-bottom: 8px; padding: 0; }
+.calc .checks { display: flex; flex-direction: column; gap: 2px; }
+.calc .checks label { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; line-height: 24px; min-height: 44px; padding-block: 10px 0; }
+.calc .checks label span small { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+.calc input[type="checkbox"], .calc input[type="radio"] { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--blue-deep); }
+.calc input[type="text"], .calc textarea { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; box-sizing: border-box; }
+.calc textarea { font-family: var(--mono); min-height: 88px; resize: vertical; }
+.calc .hint { display: block; font-size: 14px; line-height: 20px; color: var(--muted); margin-top: 6px; }
+.calc .field { margin-bottom: 22px; }
+.calc .secret-warning { background: var(--ahead-wash); color: var(--ahead-text); padding: 12px 16px; margin: 8px 0 0 30px; font-size: 15px; line-height: 22px; }
+.calc .secret-warning[hidden] { display: none; }
+.calc .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 16px 8px; }
+.calc .tool-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 16px/1.2 var(--sans); cursor: pointer; }
+.calc .tool-btn.secondary { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.calc .tool-btn:focus-visible, .calc input:focus-visible, .calc textarea:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+.calc .status { min-height: 24px; font-size: 15px; color: var(--muted); }
+.calc-results { border-top: 2px solid var(--line); padding-top: 22px; }
+.calc-results h3 { margin-top: 0; }
+.calc-results pre { margin-top: 12px; max-height: 480px; overflow: auto; }
+.calc-warnings { background: var(--ahead-wash); color: var(--ahead-text); padding: 14px 18px; margin-block: 16px; }
+.calc-warnings ul { margin: 0; }
+.calc-warnings li { color: var(--ahead-text); }
+.calc .checks label[hidden] { display: none; }
+.keeps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 28px; }
+@media (max-width: 960px) { .tool-layout > .guide-aside { order: 3; margin-block: 32px 0; } .calc { padding: 20px 16px; } .calc .secret-warning { margin-left: 0; } }
+.calc textarea.fm-input { min-height: 260px; line-height: 24px; white-space: pre; overflow: auto; }
+.calc select { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; box-sizing: border-box; }
+.calc select:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+.fm-summary { font-weight: 650; font-size: 18px; line-height: 26px; padding: 12px 16px; border-left: 6px solid var(--line); background: var(--paper); margin: 0 0 16px; }
+.fm-summary.pass { border-color: #1a7f37; }
+.fm-summary.fail { border-color: #c4281c; }
+#fm-issues { list-style: none; margin: 0 0 24px; padding: 0; }
+#fm-issues li { margin: 0 0 10px; padding: 0; }
+.fm-issue { display: block; width: 100%; text-align: left; font: inherit; font-size: 15px; line-height: 22px; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; min-height: 44px; overflow-wrap: anywhere; }
+.fm-issue:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+.fm-badge { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 8px; border-radius: 999px; background: var(--line); color: var(--ink); }
+.fm-error .fm-badge { background: #c4281c; color: #fff; }
+.fm-warning .fm-badge { background: #8a5a00; color: #fff; }
+.fm-fix { font-size: 14px; line-height: 20px; color: var(--muted); margin: 4px 0 0 14px; overflow-wrap: anywhere; }
+.fm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.fm-table th, .fm-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.privacy-line { font-weight: 600; font-size: 15px; margin: 12px 0 0; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gitsync.md/"},
+    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://gitsync.md/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "YAML frontmatter validator", "item": "https://gitsync.md/tools/frontmatter-validator"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is frontmatter the same as Obsidian properties?", "acceptedAnswer": {"@type": "Answer", "text": "Almost. Obsidian Properties are stored as YAML frontmatter at the top of a note, and the Properties view edits that block. Obsidian's Help page says properties can also be defined in JSON, which Obsidian reads, interprets and saves as YAML."}},
+    {"@type": "Question", "name": "Can I use TOML frontmatter in Obsidian?", "acceptedAnswer": {"@type": "Answer", "text": "No. Obsidian's Properties documentation describes YAML and JSON only. Hugo accepts TOML between +++ lines, but a note with +++ frontmatter is not read as properties by Obsidian."}},
+    {"@type": "Question", "name": "Why is my Obsidian property ignored or shown as invalid?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes are a deprecated key (tag, alias, cssclass), a comma-separated string in a list property such as tags, an unquoted [[link]], a duplicate property name, a tab used for indentation, or curly quotes typed by a phone keyboard."}},
+    {"@type": "Question", "name": "Does GitSync.md validate frontmatter?", "acceptedAnswer": {"@type": "Answer", "text": "No. This free page checks frontmatter in your browser. GitSync.md is a Git client for iPhone, iPad and Android that edits Markdown files and commits and pushes them."}}
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="container guide-layout tool-layout">
+      <header class="article-hero">
+        <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">YAML frontmatter validator</li></ol></nav>
+      <h1>YAML frontmatter validator for Obsidian, Hugo and Jekyll<span class="accent">.</span></h1>
+      <p class="subtitle">Paste a note, pick Obsidian, Hugo or Jekyll, and see which frontmatter lines will break and why, with corrected text to copy.</p>
+      <div class="meta-line"><time datetime="2026-12-10">December 10, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Free tool · Runs in your browser</span></div>
+    </div>
+      </header>
+      <aside class="guide-aside" aria-label="Tool sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#validator">Validator</a></li><li><a href="#what-is">What is frontmatter?</a></li><li><a href="#obsidian">Why Obsidian ignores properties</a></li><li><a href="#hugo-jekyll">Hugo and Jekyll</a></li><li><a href="#iphone">Editing on iPhone</a></li><li><a href="#git">Merge conflicts</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Edit notes and posts on your iPhone</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-161" target="_blank" rel="noopener">Download on the App Store</a>
+          <p class="aside-cta-price">On Android? <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>.</p>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr"><div class="tldr-title">Short answer</div>
+        <p>YAML frontmatter is the block between two <code>---</code> lines at the very top of a Markdown note. Paste your note below to find out whether it parses and whether Obsidian, Hugo or Jekyll will accept it, with the line number of each problem and a corrected version.</p>
+        <p class="privacy-line">Runs in your browser; nothing is uploaded.</p></div>
+
+        <section class="calc" id="validator" aria-labelledby="validator-heading">
+          <h2 id="validator-heading" style="margin-top:0">Check your frontmatter</h2>
+          <noscript><p><strong>Turn on JavaScript to run the validator.</strong> It works entirely in your browser; the explanations below do not need it.</p></noscript>
+          <form id="fm-form" hidden onsubmit="return false">
+            <div class="field">
+              <label class="field-label" for="fm-target">Check against</label>
+              <select id="fm-target">
+                <option value="obsidian" selected>Obsidian (Properties)</option>
+                <option value="hugo">Hugo</option>
+                <option value="jekyll">Jekyll</option>
+                <option value="generic">Generic YAML</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="fm-input">Markdown note or frontmatter block</label>
+              <textarea id="fm-input" class="fm-input" rows="12" placeholder="---&#10;title: My note&#10;tags:&#10;  - example&#10;---" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="fm-hint"></textarea>
+              <span class="hint" id="fm-hint">Paste a whole note or only the part between the <code>---</code> lines. Select an issue below to highlight its line here.</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="tool-btn" id="fm-check">Check frontmatter</button>
+              <button type="button" class="tool-btn secondary" id="fm-example">Load example with errors</button>
+              <button type="button" class="tool-btn secondary" id="fm-clear">Clear</button>
+            </div>
+          </form>
+
+          <div class="calc-results" id="fm-results" aria-live="polite">
+            <h3 id="fm-issues-heading">Result</h3>
+            <p class="fm-summary" id="fm-summary">Paste a note or its frontmatter block above to check it.</p>
+            <ul id="fm-issues" aria-labelledby="fm-issues-heading"></ul>
+            <div id="fm-fixed-wrap" hidden>
+              <h3 id="fm-fixed-heading">Fixed frontmatter</h3>
+              <p class="hint" style="margin-top:0">Automatic fixes applied: deprecated key renames, comma-string to list, quoted links, curly quotes to straight quotes, tabs to spaces. Duplicate keys are commented out, not deleted. Review before saving: the fixes are not guaranteed to be complete, and the note body is not included.</p>
+              <pre id="fm-fixed-pre" tabindex="0" role="region" aria-labelledby="fm-fixed-heading"><code id="fm-fixed"></code></pre>
+              <div class="actions"><button type="button" class="tool-btn" id="fm-copy">Copy</button></div>
+              <p class="status" id="fm-status" role="status"></p>
+            </div>
+            <div id="fm-table-wrap" hidden>
+              <h3>What the app will read</h3>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Parsed keys and values">
+              <table class="fm-table"><caption class="visually-hidden">Parsed properties</caption><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Value</th><th scope="col">Line</th></tr></thead><tbody id="fm-table-body"></tbody></table>
+              </div>
+            </div>
+          </div>
+          <p class="privacy-line">Runs in your browser; nothing is uploaded.</p>
+        </section>
+
+        <h2 id="what-is">What is YAML frontmatter?</h2>
+        <p><strong>Frontmatter is a block of <code>key: value</code> lines in YAML between two <code>---</code> lines at the top of a Markdown file.</strong> Tools read it as data about the note: Obsidian shows it as Properties, and static site generators such as Hugo and Jekyll use it for the title, date and publishing settings. Here is a minimal valid example:</p>
+        <pre tabindex="0" role="region" aria-label="A minimal valid frontmatter example"><code>---
+title: Weekly review
+tags:
+  - planning
+  - review
+date: 2026-12-10
+---
+The note text starts here.</code></pre>
+        <p>YAML is strict about indentation: the <a href="https://yaml.org/spec/1.2.2/" target="_blank" rel="noopener">YAML 1.2 specification</a> does not allow tabs for indentation. This page checks the YAML subset that frontmatter uses (scalars, quoted strings, block and flow lists, booleans, numbers, dates, <code>|</code> and <code>&gt;</code> block scalars, comments and one level of nested maps). Anything more advanced is reported as a warning, “advanced YAML, not checked”, not as an error.</p>
+
+        <h2 id="obsidian">Why does Obsidian ignore some of my properties?</h2>
+        <p><strong>Usually because the property uses a deprecated name, the wrong shape, or YAML that Obsidian can't read as written.</strong> Each rule below comes from <a href="https://obsidian.md/help/properties" target="_blank" rel="noopener">Obsidian Help: Properties</a>.</p>
+        <ul>
+          <li><strong>Deprecated keys.</strong> <code>tag</code>, <code>alias</code> and <code>cssclass</code> were deprecated in Obsidian 1.4, and support for them as default properties was dropped in 1.9. Use <code>tags</code>, <code>aliases</code> and <code>cssclasses</code>.</li>
+          <li><strong>List versus string.</strong> <code>tags</code>, <code>aliases</code> and <code>cssclasses</code> are List properties. A comma-separated string such as <code>tags: work, planning</code> is one text value; write one item per line instead. The <a href="https://obsidian.md/help/tags" target="_blank" rel="noopener">Obsidian Help page on tags</a> says tags in YAML should be formatted as a list, and that tags can't contain blank spaces.</li>
+          <li><strong>Quoted links.</strong> Internal links in Text and List properties must be surrounded with quotes: <code>related: "[[Note]]"</code>. Unquoted, YAML reads <code>[[Note]]</code> as a nested list.</li>
+          <li><strong>Dates.</strong> Date properties use <code>YYYY-MM-DD</code> and Date &amp; time properties use <code>YYYY-MM-DDTHH:mm:ss</code>.</li>
+          <li><strong>Unique names.</strong> Each property name must be unique within a note, so a duplicate key is an error.</li>
+          <li><strong>Nested objects.</strong> They are not shown in the Properties view; the help page recommends Source mode for viewing them.</li>
+          <li><strong>Types are vault-wide.</strong> All properties with the same name across a vault use the same type, so a key that is text in one note and a list in another displays oddly.</li>
+        </ul>
+
+        <h2 id="hugo-jekyll">How does frontmatter differ in Hugo and Jekyll?</h2>
+        <p><strong>Hugo accepts YAML, TOML and JSON; Jekyll expects YAML between triple-dashed lines.</strong> The table summarises what this validator checks for each, from each project's own documentation.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Frontmatter in Obsidian, Hugo and Jekyll">
+        <table class="facts-table">
+          <caption>Frontmatter formats and fields by tool</caption>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Delimiters and formats</th><th scope="col">Fields this tool checks</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Obsidian</th><td><code>---</code> YAML; JSON is read and saved as YAML</td><td><code>tags</code>, <code>aliases</code>, <code>cssclasses</code>, dates, quoted links</td><td><a href="https://obsidian.md/help/properties" target="_blank" rel="noopener">Properties</a></td></tr>
+            <tr><th scope="row">Hugo</th><td><code>---</code> YAML, <code>+++</code> TOML, or a JSON object; Hugo works out the format from the delimiters</td><td><code>date</code>, <code>lastmod</code>, <code>publishDate</code>, <code>expiryDate</code>, <code>draft</code>, <code>tags</code></td><td><a href="https://gohugo.io/content-management/front-matter/" target="_blank" rel="noopener">Front matter</a></td></tr>
+            <tr><th scope="row">Jekyll</th><td><code>---</code> YAML; must be the first thing in the file</td><td><code>layout</code>, <code>permalink</code>, <code>published</code>, <code>date</code> (<code>YYYY-MM-DD HH:MM:SS +/-TTTT</code>)</td><td><a href="https://jekyllrb.com/docs/front-matter/" target="_blank" rel="noopener">Front Matter</a>, <a href="https://jekyllrb.com/docs/posts/" target="_blank" rel="noopener">Posts</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>For where posts go and how to publish them from a phone, see <a href="/blog/publish-hugo-jekyll-blog-iphone">publishing a Hugo or Jekyll blog from your iPhone</a> and <a href="/blog/publish-obsidian-quartz-iphone">publishing Obsidian notes with Quartz</a>.</p>
+
+        <h2 id="iphone">How do I edit frontmatter on an iPhone without breaking it?</h2>
+        <p><strong>Watch for two habits: smart quotes and pasted tabs.</strong> The iOS keyboard can change a straight <code>"</code> into a curly <code>“</code> as you type. YAML only treats straight quotes as quotes, so <code>title: “My post”</code> is plain text with curly characters in it. This validator detects curly quotes used as YAML quotes and the fixed text replaces them with straight ones. Text pasted from other apps can also carry tab characters, which YAML does not allow for indentation.</p>
+        <p>Preview a note with <a href="/tools/markdown-preview">the Markdown preview tool</a>, build tables with <a href="/tools/markdown-table-generator">the Markdown table generator</a>, and follow <a href="/blog/edit-markdown-github-iphone">editing Markdown on GitHub from an iPhone</a> for the full workflow.</p>
+        <div class="callout tip"><span class="callout-label">Edit on your iPhone, push with real Git</span>
+          <p>Edit notes and posts on your iPhone, then commit and push with real Git. GitSync.md: free download, $9.99 one-time unlock to clone, no subscription. This page does not run inside the app, and GitSync.md does not validate frontmatter itself.</p>
+          <p><a href="/v/web-homepage-161" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
+        </div>
+
+        <h2 id="git">What happens to frontmatter in a Git merge conflict?</h2>
+        <p>If two devices change the same property, Git can put conflict markers inside the <code>---</code> block, and the note's properties stop parsing until you resolve them. Compare both versions with <a href="/tools/markdown-diff">the Markdown diff tool</a> and follow <a href="/blog/obsidian-git-merge-conflicts-iphone">resolving Obsidian Git merge conflicts on iPhone</a>. After you resolve it, paste the block here to check that it still parses.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h3>Is frontmatter the same as Obsidian properties?</h3>
+        <p>Almost. Obsidian stores Properties as YAML frontmatter at the top of the note. The <a href="https://obsidian.md/help/properties" target="_blank" rel="noopener">Properties help page</a> says properties can also be defined in JSON, and that the JSON block is read, interpreted and saved as YAML.</p>
+        <h3>Can I use TOML frontmatter in Obsidian?</h3>
+        <p>No. Obsidian's Properties documentation describes YAML and JSON only. Hugo does accept TOML between <code>+++</code> lines (<a href="https://gohugo.io/content-management/front-matter/" target="_blank" rel="noopener">Hugo front matter</a>).</p>
+        <h3>Why is my Obsidian property ignored or shown as invalid?</h3>
+        <p>The common causes are a deprecated key, a comma-separated string in a list property, an unquoted <code>[[link]]</code>, a duplicate property name, a tab for indentation or curly quotes. Load the example above to see each one reported with its line.</p>
+        <h3>Does GitSync.md check my frontmatter?</h3>
+        <p>No. This page is a free browser tool. GitSync.md edits Markdown files and runs Git on iPhone, iPad and Android; it does not validate frontmatter.</p>
+        <p>The validator makes no network requests and saves nothing: what you paste stays in this page.</p>
+
+        <div class="related-card"><h2 id="next">Related guides and tools</h2><ul>
+          <li><a href="/tools/markdown-preview">Markdown preview</a></li>
+          <li><a href="/tools/markdown-diff">Markdown diff</a></li>
+          <li><a href="/tools/markdown-table-generator">Markdown table generator</a></li>
+          <li><a href="/blog/publish-hugo-jekyll-blog-iphone">Publish a Hugo or Jekyll blog from your iPhone</a></li>
+          <li><a href="/blog/edit-markdown-github-iphone">Edit Markdown on GitHub from your iPhone</a></li>
+          <li><a href="/blog/obsidian-git-merge-conflicts-iphone">Obsidian Git merge conflicts on iPhone</a></li>
+          <li><a href="/blog/publish-obsidian-quartz-iphone">Publish Obsidian with Quartz from your iPhone</a></li>
+        </ul></div>
+
+  </article>
+    </div>
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-161" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+/* YAML frontmatter validator for Obsidian, Hugo and Jekyll.
+   Runs locally: no network requests, nothing stored. Parses the YAML subset frontmatter uses;
+   anything else is reported as "advanced YAML, not checked", never as an error. */
+var FrontmatterValidator = (function () {
+  var DEPRECATED = { tag: "tags", alias: "aliases", cssclass: "cssclasses" };
+  var LIST_KEYS = { tags: 1, aliases: 1, cssclasses: 1 };
+  var OBS_DATE_KEYS = { date: 1, created: 1, updated: 1, due: 1 };
+  var HUGO_DATE_KEYS = ["date", "lastmod", "publishDate", "expiryDate"];
+  var CURLY = /[“”‘’]/;
+  var ADVANCED = "advanced YAML, not checked";
+
+  function q(s) { return '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'; }
+
+  function stripComment(s) {
+    var inS = false, inD = false;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (inD) { if (c === "\\") i++; else if (c === '"') inD = false; }
+      else if (inS) { if (c === "'") inS = false; }
+      else if (c === '"' && (i === 0 || /[\s\[,{]/.test(s.charAt(i - 1)))) inD = true;
+      else if (c === "'" && (i === 0 || /[\s\[,{]/.test(s.charAt(i - 1)))) inS = true;
+      else if (c === "#" && (i === 0 || /\s/.test(s.charAt(i - 1)))) return { text: s.slice(0, i).replace(/\s+$/, ""), comment: s.slice(i) };
+    }
+    return { text: s.replace(/\s+$/, ""), comment: "" };
+  }
+
+  function typeOfPlain(s) {
+    if (s === "" || s === "~" || /^null$/i.test(s)) return "null";
+    if (/^(true|false)$/i.test(s)) return "boolean";
+    if (/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s)) return "number";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return "date";
+    if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/.test(s)) return "datetime";
+    return "text";
+  }
+
+  function splitFlow(inner) {
+    var out = [], cur = "", inS = false, inD = false, depth = 0;
+    for (var i = 0; i < inner.length; i++) {
+      var c = inner.charAt(i);
+      if (inD) { cur += c; if (c === "\\") { cur += inner.charAt(++i); } else if (c === '"') inD = false; continue; }
+      if (inS) { cur += c; if (c === "'") inS = false; continue; }
+      if (c === '"') { inD = true; cur += c; continue; }
+      if (c === "'") { inS = true; cur += c; continue; }
+      if (c === "[" || c === "{") depth++;
+      if (c === "]" || c === "}") depth--;
+      if (c === "," && depth === 0) { out.push(cur); cur = ""; continue; }
+      cur += c;
+    }
+    if (cur.trim() !== "" || out.length) out.push(cur);
+    return out.map(function (s) { return s.trim(); }).filter(function (s, i, a) { return s !== "" || i < a.length - 1; });
+  }
+
+  /* Analyse one scalar (value text after "key:" or "- "). Returns
+     { kind, type, value, fixed, notes:[{sev, code, msg, fix}], advanced } */
+  function scalar(raw, o) {
+    o = o || {};
+    var r = { kind: "scalar", type: "text", value: "", fixed: raw, notes: [], quoted: false };
+    var sc = stripComment(raw), s = sc.text, tail = sc.comment ? " " + sc.comment : "";
+    r.comment = tail;
+    r.fixed = s;
+    function note(sev, code, msg, fix) { r.notes.push({ sev: sev, code: code, msg: msg, fix: fix }); }
+    if (s === "") { r.type = "null"; r.value = ""; return r; }
+    var c = s.charAt(0);
+
+    if (CURLY.test(c)) {
+      var inner = s.replace(/^[“”‘’]/, "").replace(/[“”‘’]$/, "");
+      r.value = inner; r.quoted = true; r.type = "text";
+      r.fixed = q(inner);
+      note("error", "curly-quotes", "The value starts with a curly quote (“ ‘). YAML only treats straight quotes (\" or ') as quotes, so this is read as plain text that includes the curly characters. The iOS keyboard changes straight quotes to curly ones (smart punctuation).", true);
+      return r;
+    }
+    if (c === "[" && s.indexOf("[[") === 0) {
+      r.type = "link"; r.value = s; r.fixed = q(s);
+      if (o.obsidian) note("error", "unquoted-link", "Internal links in Text and List properties must be surrounded with quotes. Unquoted, YAML reads [[...]] as a nested list, not as a link.", true);
+      else note("info", "link-list", "YAML reads an unquoted [[...]] as a nested list. Quote it if you meant link text.", false);
+      if (!o.obsidian) r.fixed = s;
+      return r;
+    }
+    if (c === "|" || c === ">") {
+      if (/^[|>][-+0-9]*$/.test(s)) { r.kind = "block"; r.value = ""; return r; }
+      r.fixed = q(s); r.value = s;
+      note("error", "special-start", "An unquoted value can't start with \"" + c + "\": YAML reads it as the start of a block scalar. Put the value in quotes.", true);
+      return r;
+    }
+    if (c === '"') {
+      var i = 1, closed = -1;
+      while (i < s.length) { if (s.charAt(i) === "\\") { i += 2; continue; } if (s.charAt(i) === '"') { closed = i; break; } i++; }
+      if (closed < 0) { r.kind = "open-quote"; r.open = '"'; return r; }
+      var rest = s.slice(closed + 1).trim();
+      r.quoted = true; r.value = s.slice(1, closed);
+      if (rest) note("error", "after-quote", "Text after the closing quote. Quote the whole value, and escape inner quotes as \\\".", false);
+      return r;
+    }
+    if (c === "'") {
+      var j = 1, cl = -1;
+      while (j < s.length) { if (s.charAt(j) === "'") { if (s.charAt(j + 1) === "'") { j += 2; continue; } cl = j; break; } j++; }
+      if (cl < 0) { r.kind = "open-quote"; r.open = "'"; return r; }
+      r.quoted = true; r.value = s.slice(1, cl).replace(/''/g, "'");
+      if (s.slice(cl + 1).trim()) note("error", "after-quote", "Text after the closing quote.", false);
+      return r;
+    }
+    if (c === "[") {
+      if (s.charAt(s.length - 1) !== "]") { r.kind = "open-flow"; return r; }
+      r.kind = "list"; r.flow = true;
+      r.items = splitFlow(s.slice(1, -1)).map(function (it) { return scalar(it, o); });
+      r.value = r.items.map(function (it) { return it.value; });
+      return r;
+    }
+    if (c === "{") {
+      if (s.charAt(s.length - 1) === "}") { r.kind = "map"; r.flow = true; r.advanced = true; r.value = s; return r; }
+      r.kind = "open-flow"; return r;
+    }
+    if (c === "@" || c === "`" || c === "%") {
+      r.fixed = q(s); r.value = s;
+      note("error", "special-start", "An unquoted value can't start with \"" + c + "\": YAML reserves it. Put the value in quotes.", true);
+      return r;
+    }
+    if (c === "*" || c === "&") {
+      if (!/\s/.test(s) || (c === "&" && /^&[^\s]+\s+\S/.test(s))) { r.advanced = true; r.value = s; return r; }
+      r.fixed = q(s); r.value = s;
+      note("error", "special-start", "An unquoted value can't start with \"" + c + "\": YAML reads it as an alias or anchor. Put the value in quotes.", true);
+      return r;
+    }
+    if (c === "!") {
+      if (/^!!?[A-Za-z][\w-]*(\s|$)/.test(s)) { r.advanced = true; r.value = s; return r; }
+      r.fixed = q(s); r.value = s;
+      note("error", "special-start", "An unquoted value can't start with \"!\": YAML reads it as a tag. Put the value in quotes.", true);
+      return r;
+    }
+    r.value = s;
+    if (/:(\s|$)/.test(s)) {
+      r.fixed = q(s);
+      note("error", "colon-space", "A colon followed by a space inside an unquoted value starts a new mapping in YAML (as in \"title: Git: a guide\"). Put the whole value in quotes.", true);
+      return r;
+    }
+    r.type = typeOfPlain(s);
+    if (r.type === "boolean") r.value = /^true$/i.test(s);
+    else if (r.type === "number") r.value = Number(s);
+    else if (r.type === "null") r.value = null;
+    return r;
+  }
+
+  function display(v) {
+    if (v === null) return "(empty)";
+    if (Array.isArray(v)) return "[" + v.map(display).join(", ") + "]";
+    if (v && typeof v === "object") return "{" + Object.keys(v).map(function (k) { return k + ": " + display(v[k]); }).join(", ") + "}";
+    return String(v);
+  }
+
+  function findBlock(lines, target, issues) {
+    var res = { format: "yaml", start: -1, end: -1, bare: false, closed: true };
+    var first = lines[0] || "";
+    var bom = first.charCodeAt(0) === 0xFEFF;
+    var s0 = bom ? first.slice(1) : first;
+    var idx = 0;
+    var isFence = function (l) { return /^---\s*$/.test(l); };
+    if (isFence(s0) || /^\+\+\+\s*$/.test(s0) || s0.charAt(0) === "{") {
+      if (bom) issues.push({ sev: "error", line: 1, code: "bom", msg: "The file starts with a byte order mark (BOM) before the opening ---. The frontmatter must start at the very first character.", fix: "Remove the BOM (invisible character) at the start of the file. The fixed text below leaves it out." });
+    } else if (s0.trim() === "") {
+      var k = 0;
+      while (k < lines.length && lines[k].trim() === "") k++;
+      if (k < lines.length && (isFence(lines[k]) || /^\+\+\+\s*$/.test(lines[k]))) {
+        issues.push({ sev: "error", line: 1, code: "blank-before", msg: "A blank line comes before the opening fence. The frontmatter must start on line 1; " + (target === "jekyll" ? "Jekyll needs it to be the first thing in the file." : "otherwise the block is read as ordinary text.") , fix: "Delete the blank line(s) above the first ---." });
+        idx = k; s0 = lines[k];
+      }
+    }
+    var open = idx === 0 ? s0 : lines[idx];
+    if (isFence(open)) {
+      res.start = idx;
+      for (var i = idx + 1; i < lines.length; i++) {
+        if (isFence(lines[i])) { res.end = i; break; }
+        if (/^\.\.\.\s*$/.test(lines[i])) {
+          res.end = i;
+          issues.push({ sev: "error", line: i + 1, code: "dots-fence", msg: "The block is closed with \"...\". YAML allows that as a document end, but frontmatter is closed with --- (Jekyll: \"valid YAML set between triple-dashed lines\").", fix: "Replace ... with ---." });
+          res.dots = true;
+          break;
+        }
+      }
+      if (res.end < 0) {
+        res.closed = false;
+        issues.push({ sev: "error", line: idx + 1, code: "no-close", msg: "The opening --- has no closing --- line, so the whole note can be read as frontmatter or the block is ignored.", fix: "Add a --- line after the last property." });
+      }
+      return res;
+    }
+    if (/^\+\+\+\s*$/.test(open)) {
+      res.format = "toml"; res.start = idx;
+      for (var t = idx + 1; t < lines.length; t++) if (/^\+\+\+\s*$/.test(lines[t])) { res.end = t; break; }
+      if (res.end < 0) { res.closed = false; issues.push({ sev: "error", line: idx + 1, code: "no-close", msg: "The opening +++ has no closing +++ line.", fix: "Add a +++ line after the last property." }); }
+      return res;
+    }
+    if (open.charAt(0) === "{") { res.format = "json"; res.start = idx; return res; }
+    var firstContent = -1;
+    for (var n = 0; n < lines.length; n++) if (lines[n].trim() !== "") { firstContent = n; break; }
+    if (firstContent < 0) { res.empty = true; return res; }
+    if (/^[^\s#\-][^:]*:(\s|$)/.test(lines[firstContent]) || /^"[^"]*"\s*:/.test(lines[firstContent])) {
+      res.bare = true; res.start = -1; res.end = lines.length; return res;
+    }
+    res.none = true;
+    return res;
+  }
+
+  function validate(text, target) {
+    target = target || "obsidian";
+    var obsidian = target === "obsidian", hugo = target === "hugo", jekyll = target === "jekyll";
+    var issues = [], entries = [];
+    var src = String(text == null ? "" : text);
+    var lines = src.split(/\r\n?|\n/);
+    var result = { target: target, issues: issues, entries: entries, fixed: "", format: "yaml", errors: 0, warnings: 0, infos: 0, ok: true };
+    function add(sev, line, code, msg, fix) { issues.push({ sev: sev, line: line, code: code, msg: msg, fix: fix || "" }); }
+    function finish() {
+      issues.sort(function (a, b) { return (a.line - b.line) || (a.sev === "error" ? -1 : 0) - (b.sev === "error" ? -1 : 0); });
+      issues.forEach(function (i) { if (i.sev === "error") result.errors++; else if (i.sev === "warning") result.warnings++; else result.infos++; });
+      result.ok = result.errors === 0;
+      return result;
+    }
+    if (src.trim() === "") { add("info", 1, "empty", "Paste a note or its frontmatter block to check it."); result.empty = true; return finish(); }
+
+    var blk = findBlock(lines, target, issues);
+    result.format = blk.format;
+    if (blk.none) {
+      add("error", 1, "no-frontmatter", "No frontmatter found. It must start on line 1 with a --- line" + (hugo ? " (Hugo also accepts +++ or a JSON object)." : "."), "Add --- as the first line, your properties, then a closing --- line.");
+      return finish();
+    }
+    if (blk.bare) add("info", 1, "bare", "No --- fences found, so this is checked as a bare frontmatter block. Add a --- line before and after it when you paste it into a note.");
+
+    var fmt = blk.format;
+    if (fmt === "toml") {
+      if (hugo) add("info", blk.start + 1, "toml", "TOML frontmatter (+++) is one of the formats Hugo accepts. This tool does not validate TOML in depth.");
+      else if (obsidian) add("error", blk.start + 1, "toml", "TOML (+++) isn't supported. Obsidian's Properties documentation describes YAML and JSON only.", "Convert the block to YAML between --- lines.");
+      else if (jekyll) add("error", blk.start + 1, "toml", "Jekyll's documentation describes frontmatter as valid YAML between triple-dashed lines; +++ (TOML) isn't that.", "Convert the block to YAML between --- lines.");
+      else add("warning", blk.start + 1, "toml", "This is TOML (+++), not YAML. It isn't checked here.");
+      result.fixed = lines.slice(blk.start, blk.end < 0 ? lines.length : blk.end + 1).join("\n");
+      return finish();
+    }
+    if (fmt === "json") {
+      var j0 = blk.start, depth = 0, inStr = false, endLine = -1, endCol = -1;
+      outer: for (var li = j0; li < lines.length; li++) {
+        for (var ci = 0; ci < lines[li].length; ci++) {
+          var ch = lines[li].charAt(ci);
+          if (inStr) { if (ch === "\\") ci++; else if (ch === '"') inStr = false; continue; }
+          if (ch === '"') inStr = true; else if (ch === "{") depth++; else if (ch === "}") { depth--; if (depth === 0) { endLine = li; endCol = ci; break outer; } }
+        }
+      }
+      if (endLine < 0) add("error", j0 + 1, "json", "The JSON object is never closed with }.", "Add the closing }.");
+      else {
+        var jtext = lines.slice(j0, endLine).concat([lines[endLine].slice(0, endCol + 1)]).join("\n"), obj = null;
+        try { obj = JSON.parse(jtext); } catch (e) { add("error", j0 + 1, "json", "The JSON doesn't parse: " + e.message + ".", "Fix the JSON, or use YAML between --- lines."); }
+        if (obj && typeof obj === "object") {
+          Object.keys(obj).forEach(function (k) {
+            var ln = j0 + 1;
+            for (var z = j0; z <= endLine; z++) if (lines[z].indexOf('"' + k + '"') >= 0) { ln = z + 1; break; }
+            var v = obj[k];
+            entries.push({ key: k, line: ln, type: Array.isArray(v) ? "list" : v === null ? "null" : typeof v === "object" ? "object" : typeof v === "boolean" ? "checkbox" : typeof v === "number" ? "number" : "text", display: display(v) });
+          });
+        }
+      }
+      if (hugo) add("info", j0 + 1, "json", "JSON frontmatter is one of the formats Hugo accepts. This tool does not validate it in depth.");
+      else if (obsidian) add("info", j0 + 1, "json", "Obsidian accepts JSON properties: the block is read, interpreted and saved as YAML. This tool does not validate it in depth.");
+      else if (jekyll) add("error", j0 + 1, "json", "Jekyll's documentation describes frontmatter as valid YAML between triple-dashed lines, not JSON.", "Convert the block to YAML between --- lines.");
+      else add("warning", j0 + 1, "json", "This is JSON, not YAML. It isn't checked as YAML here.");
+      result.fixed = lines.slice(j0, endLine < 0 ? lines.length : endLine + 1).join("\n");
+      return finish();
+    }
+
+    // ---- YAML ----
+    var from = blk.bare ? 0 : blk.start + 1;
+    var to = blk.bare ? lines.length : (blk.end < 0 ? from : blk.end);
+    var fixedBody = null;
+    if (blk.end < 0 && !blk.bare) { result.fixed = ""; return finish(); }
+    var out = {};            // line index -> array of replacement lines (undefined = unchanged)
+    var seen = {}, cur = null, advancedWarned = {};
+    function advanced(i, why) { if (!advancedWarned[i]) { advancedWarned[i] = 1; add("warning", i + 1, "advanced", (why || "This part uses YAML beyond what this tool reads") + ": " + ADVANCED + "."); } }
+    function addNotes(i, sc, keyName) {
+      sc.notes.forEach(function (n) {
+        var msg = (keyName ? "\"" + keyName + "\": " : "") + n.msg;
+        add(n.sev, i + 1, n.code, msg, n.fix === true ? "Use " + sc.fixed + (sc.fixed === sc.value || true ? "" : "") : (n.fix || ""));
+      });
+    }
+    function closes(i, ch) {
+      for (var k = i + 1; k < to; k++) {
+        var l = lines[k];
+        if (l.trim() !== "" && !/^\s/.test(l)) return -1;
+        if (ch === "[") { if (l.indexOf("]") >= 0) return k; }
+        else if (l.indexOf(ch) >= 0) return k;
+      }
+      return -1;
+    }
+    var keyRe = /^("(?:[^"\\]|\\.)*"|'[^']*'|[^\s#'"\-?:,\[\]{}&*!|>%@`][^:]*?)[ ]*:(?=\s|$)(.*)$/;
+    var missRe = /^([A-Za-z0-9_][\w .\-]*?):([^\s].*)$/;
+    var i = from;
+    while (i < to) {
+      var rawLine = lines[i];
+      if (rawLine.trim() === "") { i++; continue; }
+      var lead = rawLine.match(/^[ \t]*/)[0];
+      var line = rawLine;
+      var hadTab = lead.indexOf("\t") >= 0;
+      if (hadTab) {
+        var fixedLead = lead.replace(/\t/g, "  ");
+        line = fixedLead + rawLine.slice(lead.length);
+        add("error", i + 1, "tab", "This line is indented with a tab. YAML doesn't allow tabs for indentation, so the line is rejected or misread.", "Replace each tab with spaces (two per tab in the fixed text).");
+        out[i] = [line];
+      }
+      var indent = line.match(/^ */)[0].length;
+      var body = line.slice(indent);
+      if (/^#/.test(body)) { i++; continue; }
+
+      // list item
+      if (/^-(\s|$)/.test(body)) {
+        if (!cur || cur.kind !== "pending-list" && cur.kind !== "list") {
+          if (cur && cur.kind === "map") { advanced(i, "A list inside a nested map"); i++; continue; }
+          if (cur && cur.type !== "null" && cur.kind === "scalar") add("error", i + 1, "stray-item", "A list item (- ...) follows \"" + cur.key + "\", which already has a value on its own line. A key has either a value or a list.", "Remove the value after the colon, or the list.");
+          else add("error", i + 1, "stray-item", "A list item with no key above it.", "Put a key and colon on the line above, such as tags:");
+          i++; continue;
+        }
+        if (cur.listIndent == null) cur.listIndent = indent;
+        else if (indent !== cur.listIndent) {
+          add("error", i + 1, "list-indent", "Inconsistent list indentation under \"" + cur.key + "\": this item is indented " + indent + " spaces, earlier items " + cur.listIndent + ".", "Indent every item of one list the same amount.");
+          line = " ".repeat(cur.listIndent) + body; out[i] = [line];
+        }
+        var rest = body.replace(/^-\s*/, "");
+        var item;
+        if (/^#\S/.test(rest) && LIST_KEYS[cur.fixKey] && obsidian) {
+          item = { kind: "scalar", type: "text", value: rest.replace(/^#/, ""), fixed: rest.replace(/^#/, ""), notes: [], hashHidden: true };
+          add("error", i + 1, "tag-hash", "\"" + rest.split(/\s/)[0] + "\" starts with #, which YAML treats as the start of a comment, so this list item is empty. Tags in properties are written without #.", "Remove the #.");
+        } else if (/^[A-Za-z0-9_][\w .\-]*:(\s|$)/.test(rest) || /^[A-Za-z0-9_][\w\-]*:\S/.test(rest) && false) {
+          advanced(i, "A list of maps"); i++; continue;
+        } else {
+          item = scalar(rest, { obsidian: obsidian });
+          if (item.kind === "open-quote") {
+            var cl = closes(i, item.open);
+            if (cl < 0) { add("error", i + 1, "quote", "Unbalanced quote: this value opens with " + item.open + " but never closes it.", "Add the closing " + item.open + " or remove the quote."); item = { kind: "scalar", type: "text", value: rest, fixed: rest, notes: [] }; }
+            else { advanced(i, "A quoted value that runs over several lines"); i = cl + 1; continue; }
+          } else if (item.kind === "open-flow") { advanced(i, "A flow collection that isn't closed on this line"); i++; continue; }
+          else if (item.advanced || item.kind === "map") { advanced(i); }
+          else if (item.kind === "list") { advanced(i, "A list inside a list"); }
+          else if (item.kind === "block") { advanced(i); }
+          addNotes(i, item, null);
+        }
+        item.line = i;
+        item.indentFix = line.slice(0, indent);
+        cur.itemList = cur.itemList || [];
+        cur.itemList.push(item);
+        cur.kind = "list";
+        i++; continue;
+      }
+
+      // indented non-list line
+      if (indent > 0) {
+        if (cur && (cur.kind === "pending-list" || cur.kind === "map" || cur.kind === "nested")) {
+          // one level of nested map
+          if (cur.kind === "pending-list" || cur.kind === "nested") { cur.kind = "map"; cur.children = cur.children || []; cur.mapIndent = indent;
+            if (obsidian) add("warning", cur.line + 1, "nested", "\"" + cur.key + "\" holds a nested object. Obsidian's Properties editor doesn't show nested objects; its help page recommends Source mode to view them.", "Flatten it to top-level properties if you need it in the Properties view.");
+            else add("info", cur.line + 1, "nested", "\"" + cur.key + "\" holds a nested map (one level read here).");
+          }
+          if (indent > cur.mapIndent) { advanced(i, "A second level of nesting"); i++; continue; }
+          var km = body.match(keyRe);
+          if (!km) { advanced(i); i++; continue; }
+          var ck = km[1].replace(/^["']|["']$/g, "");
+          var cs = scalar(km[2].replace(/^\s+/, ""), { obsidian: obsidian });
+          if (cs.kind === "open-quote" || cs.kind === "open-flow") { advanced(i); i++; continue; }
+          if (cs.kind === "block") { advanced(i, "A block scalar inside a nested map"); i++; while (i < to && (lines[i].trim() === "" || /^\s/.test(lines[i]))) i++; continue; }
+          if (cur.childSeen[ck]) add("error", i + 1, "duplicate", "Duplicate key \"" + ck + "\" inside \"" + cur.key + "\".", "Keep one of them.");
+          cur.childSeen[ck] = 1;
+          addNotes(i, cs, ck);
+          if (cs.notes.length) out[i] = [" ".repeat(indent) + km[1] + ": " + cs.fixed + cs.comment];
+          cur.children.push({ key: ck, scalar: cs, line: i });
+          i++; continue;
+        }
+        if (cur && cur.kind === "scalar" && cur.type !== "null") { advanced(i, "A value that continues on the next line"); i++; continue; }
+        advanced(i, "An indented line with no key above it"); i++; continue;
+      }
+
+      // top-level key: value
+      var km2 = body.match(keyRe), valueText, keyText;
+      if (!km2) {
+        var mm = body.match(missRe);
+        if (mm && !/^\/\//.test(mm[2])) {
+          add("error", i + 1, "no-space", "No space after the colon in \"" + body.split(":")[0] + ":\". YAML needs \"key: value\"; without the space the whole line is one text value.", "Write " + mm[1] + ": " + mm[2]);
+          keyText = mm[1]; valueText = mm[2];
+          km2 = [null, keyText, valueText];
+        } else {
+          add("error", i + 1, "not-a-pair", "This line isn't a \"key: value\" pair, a list item or a comment.", "Start it with a property name and a colon, or remove it.");
+          i++; continue;
+        }
+      }
+      keyText = km2[1]; valueText = km2[2].replace(/^\s+/, "");
+      var key = keyText.replace(/^"(.*)"$/, "$1").replace(/^'(.*)'$/, "$1");
+      var sc = scalar(valueText, { obsidian: obsidian });
+      var entry = { key: key, keyText: keyText, line: i, kind: "scalar", type: sc.type, fixKey: key, sc: sc, childSeen: {} };
+      if (sc.kind === "open-quote") {
+        var c2 = closes(i, sc.open);
+        if (c2 < 0) {
+          add("error", i + 1, "quote", "Unbalanced quote in \"" + key + "\": the value opens with " + sc.open + " but never closes it.", "Add the closing " + sc.open + ", or remove the quote.");
+          sc = { kind: "scalar", type: "text", value: valueText, fixed: valueText, notes: [], comment: "" };
+          entry.sc = sc; entry.type = "text"; entry.broken = true;
+        } else { advanced(i, "A quoted value that runs over several lines"); entry.sc = sc = { kind: "scalar", type: "text", value: "(multi-line text)", fixed: valueText, notes: [], comment: "" }; entry.type = "text"; i = c2; entry.keep = true; }
+      } else if (sc.kind === "open-flow") {
+        var c3 = closes(i, sc.fixed.charAt(0) === "[" ? "[" : "}");
+        if (c3 < 0) {
+          add("error", i + 1, "flow", "\"" + key + "\": the value opens with " + valueText.charAt(0) + " but is never closed. If you meant plain text, put it in quotes.", "Close it, or quote the value.");
+          sc = { kind: "scalar", type: "text", value: valueText, fixed: valueText, notes: [], comment: "" };
+          entry.sc = sc; entry.type = "text"; entry.broken = true;
+        } else { advanced(i, "A collection that runs over several lines"); entry.sc = sc = { kind: "scalar", type: "text", value: "(multi-line collection)", fixed: valueText, notes: [], comment: "" }; entry.type = "list"; i = c3; entry.keep = true; }
+      }
+      if (sc.kind === "block") {
+        var k2 = i + 1, buf = [];
+        while (k2 < to && (lines[k2].trim() === "" || /^\s/.test(lines[k2]))) { buf.push(lines[k2].trim()); k2++; }
+        entry.type = "text"; entry.blockValue = buf.join(valueText.charAt(0) === "|" ? "\n" : " ").replace(/\s+$/, "");
+        entry.keep = true; entry.kind = "block"; entry.endLine = k2 - 1;
+        entry.sc = { kind: "scalar", type: "text", value: entry.blockValue, fixed: valueText, notes: [], comment: "" };
+        i = k2 - 1;
+      } else if (sc.advanced) { advanced(i); entry.type = "text"; }
+      else if (sc.kind === "map") { entry.type = "object"; entry.kind = "map"; entry.flowMap = true; if (obsidian) add("warning", i + 1, "nested", "\"" + key + "\" holds a nested object. Obsidian's Properties editor doesn't show nested objects; its help page recommends Source mode to view them.", "Flatten it to top-level properties if you need it in the Properties view."); }
+      else if (sc.kind === "list") { entry.kind = "list"; entry.type = "list"; entry.flow = true; }
+      else if (sc.type === "null" && !sc.comment.replace(/^\s*#\s?/, "").match(/^\S/) || sc.type === "null") {
+        entry.kind = "pending-list";
+        if (LIST_KEYS[key] && obsidian && /^\s*#\S/.test(sc.comment)) {
+          add("error", i + 1, "tag-hash", "\"" + key + "\" is followed by a # right after the colon, which YAML treats as a comment, so the property is empty. Tags in properties are written without #.", "Write the tags as a list without #.");
+          entry.hashTags = sc.comment.split(/[,\s]+/).map(function (t) { return t.replace(/^#/, ""); }).filter(Boolean);
+        }
+      }
+      if (sc.kind !== "open-quote" && sc.kind !== "open-flow") addNotes(i, sc, key);
+      if (sc.kind === "list") sc.items.forEach(function (it) { addNotes(i, it, key); if (it.advanced || it.kind === "list") advanced(i); });
+
+      // duplicates
+      if (seen[key] != null) {
+        add("error", i + 1, "duplicate", "Duplicate key \"" + key + "\" (first used on line " + (seen[key] + 1) + "). Obsidian requires each property name to be unique within a note, and most YAML parsers reject or silently drop one of them.", "Keep one \"" + key + "\" and merge the values. The fixed text comments this line out so nothing is lost.");
+        entry.dup = true;
+      } else seen[key] = i;
+      cur = entry;
+      entries.push(entry);
+      i++;
+    }
+
+    // ---- per-key semantics ----
+    var byKey = {};
+    entries.forEach(function (e) { if (!e.dup) byKey[e.key] = e; });
+    function valueOf(e) {
+      if (e.kind === "list" && e.itemList) return e.itemList.map(function (x) { return x.value; });
+      if (e.kind === "pending-list" || e.kind === "list" && !e.flow) return e.itemList ? e.itemList.map(function (x) { return x.value; }) : null;
+      if (e.kind === "map" && e.children) { var o = {}; e.children.forEach(function (c) { o[c.key] = c.scalar.value; }); return o; }
+      if (e.flow && e.sc && e.sc.items) return e.sc.items.map(function (x) { return x.value; });
+      return e.sc ? e.sc.value : null;
+    }
+    entries.forEach(function (e) {
+      if (e.kind === "pending-list" && e.itemList) e.kind = "list";
+      if (e.kind === "pending-list") { e.type = "null"; if (e.hashTags && e.hashTags.length) e.toList = e.hashTags; }
+      else if (e.kind === "list") e.type = "list";
+      else if (e.kind === "map") e.type = "object";
+      e.val = valueOf(e);
+    });
+
+    function setList(e, items) { e.toList = items; }
+    function isDateKey(k) { return OBS_DATE_KEYS[k] === 1; }
+
+    entries.forEach(function (e) {
+      if (e.dup) return;
+      var k = e.key, v = e.val, ln = e.line;
+      // Obsidian
+      if (obsidian) {
+        if (DEPRECATED[k]) {
+          var nk = DEPRECATED[k];
+          add("warning", ln + 1, "deprecated-key", "\"" + k + "\" was deprecated in Obsidian 1.4, and support for it as a default property was dropped in 1.9. Use \"" + nk + "\", a List property.", byKey[nk] ? "\"" + nk + "\" already exists in this note: merge the values into it by hand." : "Rename it to \"" + nk + "\" and write the value as a list.");
+          if (!byKey[nk]) { e.fixKey = nk; if (e.kind === "scalar" && e.type !== "null") { setList(e, splitCommaOrOne(e)); } }
+        }
+        if (LIST_KEYS[e.fixKey] || LIST_KEYS[k]) {
+          if (e.kind === "scalar" && e.type === "text" && !e.broken && !e.keep && typeof e.sc.value === "string" && /,/.test(e.sc.value) && !e.toList) {
+            add("warning", ln + 1, "list-string", "\"" + k + "\" is a List property but holds a comma-separated string. Obsidian reads it as one text value, not as separate entries.", "Write one item per line: " + k + ":\n  - first\n  - second");
+            setList(e, splitCommaOrOne(e));
+          }
+          var items = e.toList ? e.toList.map(function (t) { return { text: t, line: ln }; }) : (e.itemList || []).map(function (x) { return { text: String(x.value), line: x.line, item: x }; });
+          if (e.flow && e.sc && e.sc.items) items = e.sc.items.map(function (x) { return { text: String(x.value), line: ln, flowItem: x }; });
+          var tagsKey = (e.fixKey === "tags");
+          items.forEach(function (it) {
+            if (!tagsKey) return;
+            if (/^#/.test(it.text) && !(it.item && it.item.hashHidden)) {
+              add("warning", it.line + 1, "tag-hash", "The tag \"" + it.text + "\" starts with #. In properties, tags are written without the # (Obsidian's Tags help shows them as plain list items).", "Remove the #.");
+              it.hash = true;
+            }
+            if (/\s/.test(it.text.replace(/^#/, ""))) {
+              add("warning", it.line + 1, "tag-space", "The tag \"" + it.text + "\" contains a space. Obsidian: \"Tags can't contain blank spaces\" (use kebab-case or snake_case).", "Replace the space with - .");
+              it.space = true;
+            }
+          });
+          e.tagItems = items;
+        }
+        if (isDateKey(k) && e.kind === "scalar" && e.sc && !e.keep && !e.broken && e.sc.kind === "scalar") {
+          var sv = String(e.sc.value);
+          if (e.sc.type !== "null" && !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2})?$/.test(sv)) {
+            var m = sv.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(:\d{2})?$/);
+            add("warning", ln + 1, "date-format", "\"" + k + "\" looks like a date field, but \"" + sv + "\" isn't in a format Obsidian's Date properties use: YYYY-MM-DD, or YYYY-MM-DDTHH:mm:ss for date and time.", m ? "Use " + m[1] + "T" + m[2] + (m[3] || ":00") : "Rewrite it as YYYY-MM-DD.");
+            if (m) e.dateFix = m[1] + "T" + m[2] + (m[3] || ":00");
+          }
+        }
+      }
+      // Hugo
+      if (hugo) {
+        if (HUGO_DATE_KEYS.indexOf(k) >= 0 && e.kind === "scalar" && e.sc && !e.keep && !e.broken && e.sc.type !== "null") {
+          var hv = String(e.sc.value);
+          var iso = /^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/.test(hv);
+          if (!iso && isNaN(Date.parse(hv))) add("warning", ln + 1, "hugo-date", "\"" + k + "\" is read by Hugo as a date, but \"" + hv + "\" doesn't look like one. Use a form such as 2026-12-10 or 2026-12-10T09:30:00Z.", "Rewrite it as YYYY-MM-DD or an RFC 3339 timestamp.");
+        }
+        if (k === "draft" && e.kind === "scalar" && !e.broken && e.sc.type !== "null" && e.sc.type !== "boolean") {
+          var qt = /^(true|false)$/i.test(String(e.sc.value));
+          add("error", ln + 1, "hugo-draft", "\"draft\" should be true or false (Hugo's front matter reference describes it as whether to disable rendering). \"" + e.sc.value + "\" is read as " + (qt ? "text, not a boolean" : "text") + ".", qt ? "Remove the quotes." : "Write draft: true or draft: false.");
+          if (qt) e.boolFix = String(e.sc.value).toLowerCase();
+        }
+        if (k === "tags" && e.kind === "scalar" && e.type === "text" && !e.broken && !e.keep) {
+          add("warning", ln + 1, "hugo-tags", "\"tags\" is a string here. Hugo's front matter documentation shows taxonomy terms as lists, so Hugo may treat this as one term.", "Write one tag per line, or tags: [a, b].");
+          setList(e, splitCommaOrOne(e));
+        }
+      }
+      // Jekyll
+      if (jekyll) {
+        if (k === "published" && e.kind === "scalar" && !e.broken && e.sc.type !== "null" && e.sc.type !== "boolean") {
+          var pq = /^(true|false)$/i.test(String(e.sc.value));
+          add("error", ln + 1, "jekyll-published", "\"published\" should be true or false (Jekyll: set it to false to leave a post out of the generated site). \"" + e.sc.value + "\" is read as text.", pq ? "Remove the quotes." : "Write published: true or published: false.");
+          if (pq) e.boolFix = String(e.sc.value).toLowerCase();
+        }
+        if (k === "date" && e.kind === "scalar" && e.sc && !e.keep && !e.broken && e.sc.type !== "null") {
+          var dv = String(e.sc.value);
+          if (!/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2}(:\d{2})?( ?[+-]\d{4})?)?$/.test(dv)) {
+            var mj = dv.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}(:\d{2})?)$/);
+            add("warning", ln + 1, "jekyll-date", "\"date\" is \"" + dv + "\". Jekyll's Posts documentation gives the format YYYY-MM-DD HH:MM:SS +/-TTTT.", mj ? "Use " + mj[1] + " " + mj[2] : "Rewrite it as YYYY-MM-DD HH:MM:SS +0000.");
+            if (mj) e.dateFix = mj[1] + " " + mj[2];
+          }
+        }
+      }
+    });
+
+    function splitCommaOrOne(e) {
+      var s = String(e.sc.value);
+      return s.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+    }
+
+    if (obsidian) {
+      add("info", 1, "vault-types", "A property type applies vault-wide: the same property name in another note with a different shape (text here, list there) will display oddly. Obsidian: \"all properties with that name across your vault will use the same type.\"");
+    }
+    if (hugo) add("info", 1, "hugo-formats", "Hugo accepts YAML (---), TOML (+++) and JSON frontmatter and works out the format from the delimiters. Only YAML is checked in depth here.");
+    if (jekyll) {
+      var pre = ["layout", "permalink", "published"].filter(function (n) { return byKey[n]; });
+      add("info", 1, "jekyll-vars", "Jekyll predefined variables: layout, permalink and published" + (pre.length ? " (used here: " + pre.join(", ") + ")" : "") + ". The block must be the first thing in the file, between triple-dashed lines.");
+    }
+
+    // ---- build fixed text ----
+    var fixedLines = [];
+    var openFence = blk.bare ? null : "---";
+    if (openFence) fixedLines.push("---");
+    var skipUntil = -1;
+    for (var x = from; x < to; x++) {
+      var ent = null;
+      for (var q2 = 0; q2 < entries.length; q2++) if (entries[q2].line === x) { ent = entries[q2]; break; }
+      if (ent && ent.dup) {
+        var endDup = x;
+        while (endDup + 1 < to && !(entries.some(function (o) { return o.line === endDup + 1; }))) endDup++;
+        for (var d = x; d <= endDup; d++) fixedLines.push("# " + (out[d] ? out[d][0] : lines[d]).replace(/^\s+/, function (m) { return m; }));
+        x = endDup; continue;
+      }
+      if (ent && !ent.keep && !ent.broken) {
+        var fx = ent.fixKey, sc2 = ent.sc;
+        var keyOut = ent.fixKey !== ent.key ? fx : ent.keyText;
+        var tl = ent.toList;
+        var tagsLike = ent.fixKey === "tags" && obsidian;
+        function cleanTag(t) { if (!tagsLike) return t; return t.replace(/^#/, "").replace(/\s+/g, "-"); }
+        if (tl) {
+          fixedLines.push(keyOut + ":");
+          tl.forEach(function (t) { fixedLines.push("  - " + yamlScalar(cleanTag(t))); });
+          // drop original child lines of this key (none for scalars)
+          continue;
+        }
+        if (ent.kind === "scalar" || ent.kind === "pending-list") {
+          var val = ent.dateFix ? ent.dateFix : ent.boolFix ? ent.boolFix : sc2.fixed;
+          if (ent.kind === "pending-list" && !sc2.fixed) val = "";
+          var cm = sc2.comment && !/^\s*#\S/.test(sc2.comment && tagsLike ? sc2.comment : "") ? sc2.comment : (sc2.comment && !tagsLike ? sc2.comment : "");
+          fixedLines.push(keyOut + ":" + (val ? " " + val : "") + cm);
+          continue;
+        }
+        if (ent.kind === "list" && ent.flow) {
+          var parts = sc2.items.map(function (it) { var t = it.fixed; if (tagsLike) { var tx = String(it.value).replace(/^#/, "").replace(/\s+/g, "-"); if (tx !== String(it.value)) t = yamlScalar(tx); } return t; });
+          fixedLines.push(keyOut + ": [" + parts.join(", ") + "]" + (sc2.comment || ""));
+          continue;
+        }
+        if (ent.kind === "list") {
+          fixedLines.push(keyOut + ":" + (sc2.comment || ""));
+          var li2 = ent.itemList;
+          var firstLine = li2[0].line;
+          for (var y = x + 1; y < to && !entries.some(function (o) { return o.line === y; }); y++) {
+            var itm = li2.filter(function (z) { return z.line === y; })[0];
+            if (!itm) { fixedLines.push(out[y] ? out[y][0] : lines[y]); continue; }
+            var ind = out[y] ? out[y][0].match(/^ */)[0] : lines[y].match(/^[ \t]*/)[0].replace(/\t/g, "  ");
+            var v2 = itm.fixed;
+            if (tagsLike) { var tx2 = String(itm.value).replace(/^#/, "").replace(/\s+/g, "-"); if (itm.hashHidden || tx2 !== String(itm.value)) v2 = yamlScalar(tx2); }
+            fixedLines.push(ind + "-" + (v2 ? " " + v2 : "") + (itm.comment || ""));
+            x = y;
+          }
+          x = Math.max(x, y - 1);
+          continue;
+        }
+        if (ent.kind === "map") {
+          fixedLines.push(keyOut + ":" + (ent.flowMap ? " " + sc2.value : ""));
+          continue;
+        }
+      }
+      if (ent && ent.keep) { for (var kk = x; kk <= (ent.endLine != null ? ent.endLine : x); kk++) fixedLines.push(out[kk] ? out[kk][0] : lines[kk]); if (ent.endLine != null) x = ent.endLine; continue; }
+      fixedLines.push(out[x] ? out[x][0] : lines[x].replace(/^\t+/, function (m) { return m.replace(/\t/g, "  "); }));
+    }
+    if (openFence) fixedLines.push("---");
+    result.fixed = fixedLines.join("\n");
+
+    // table
+    result.table = entries.filter(function (e) { return !e.dup; }).map(function (e) {
+      var t = e.type;
+      var typeName = t === "boolean" ? "checkbox" : t === "datetime" ? "date & time" : t === "link" ? "text (unquoted link)" : t;
+      var v = e.val;
+      if (e.keep && e.sc) v = e.sc.value;
+      return { key: e.key, line: e.line + 1, type: typeName, value: display(v) };
+    });
+    return finish();
+  }
+
+  function yamlScalar(t) {
+    if (t === "" || /^[\s]|[\s]$/.test(t) || /^[-?:,\[\]{}#&*!|>'"%@`]/.test(t) || /:(\s|$)|\s#/.test(t) || /^(true|false|null|~|yes|no)$/i.test(t) || /^[-+]?\d/.test(t) && typeOfPlain(t) !== "text") return q(t);
+    return t;
+  }
+
+  var EXAMPLE = [
+    "---",
+    "alias: WR",
+    "title: “Weekly review”",
+    "tags: work, planning, review",
+    "related: [[Project Alpha]]",
+    "created: 2026-12-10 09:30",
+    "status: draft",
+    "title: Weekly notes",
+    "reviewers:",
+    "\t- Sam",
+    "---",
+    "Body text starts here."
+  ].join("\n");
+
+  function selfTest() {
+    var fails = [];
+    var r = validate(EXAMPLE, "obsidian");
+    var codes = r.issues.map(function (i) { return i.code + "@" + i.line; });
+    ["deprecated-key@2", "curly-quotes@3", "list-string@4", "unquoted-link@5", "date-format@6", "duplicate@8", "tab@10"].forEach(function (c) { if (codes.indexOf(c) < 0) fails.push("missing " + c); });
+    var again = validate(r.fixed, "obsidian");
+    if (again.errors) fails.push("fixed output still has errors");
+    return fails;
+  }
+
+  var api = { validate: validate, example: EXAMPLE, selfTest: selfTest };
+
+  if (typeof document === "undefined") return api;
+
+  /* ---- UI ---- */
+  var el = function (id) { return document.getElementById(id); };
+  var input = el("fm-input"), target = el("fm-target");
+  if (!input) return api;
+  var lastFixed = "", timer = null;
+  var SEV = { error: "Error", warning: "Warning", info: "Note" };
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  function highlight(line) {
+    var lines = input.value.split(/\r\n?|\n/);
+    var start = 0;
+    for (var i = 0; i < line - 1 && i < lines.length; i++) start += lines[i].length + (input.value.substr(start + lines[i].length, 2) === "\r\n" ? 2 : 1);
+    var lh = parseFloat(getComputedStyle(input).lineHeight) || 24;
+    input.scrollTop = Math.max(0, (line - 2) * lh);
+    input.focus({ preventScroll: true });
+    input.setSelectionRange(start, start + (lines[line - 1] || "").length);
+    input.scrollIntoView({ block: "nearest" });
+  }
+
+  function render() {
+    var r = validate(input.value, target.value);
+    lastFixed = r.fixed;
+    var sum = el("fm-summary"), list = el("fm-issues");
+    if (r.empty) {
+      sum.className = "fm-summary"; sum.textContent = "Paste a note or its frontmatter block above to check it.";
+      list.innerHTML = ""; el("fm-fixed-wrap").hidden = true; el("fm-table-wrap").hidden = true; return;
+    }
+    sum.className = "fm-summary " + (r.ok ? "pass" : "fail");
+    sum.textContent = (r.ok ? "Pass: no errors." : "Fail: " + r.errors + (r.errors === 1 ? " error" : " errors") + ".") + " " + r.warnings + (r.warnings === 1 ? " warning" : " warnings") + ", " + r.infos + (r.infos === 1 ? " note" : " notes") + ". Checked for " + target.options[target.selectedIndex].text + ".";
+    list.innerHTML = r.issues.map(function (i, n) {
+      return '<li class="fm-' + i.sev + '"><button type="button" class="fm-issue" data-line="' + i.line + '"><span class="fm-badge">' + SEV[i.sev] + '</span> <strong>Line ' + i.line + '</strong>: ' + esc(i.msg) + '</button>' + (i.fix ? '<p class="fm-fix"><strong>Fix:</strong> ' + esc(i.fix).replace(/\n/g, "<br>") + '</p>' : "") + '</li>';
+    }).join("");
+    var fw = el("fm-fixed-wrap");
+    if (r.fixed) { fw.hidden = false; el("fm-fixed").textContent = r.fixed; } else fw.hidden = true;
+    var tw = el("fm-table-wrap");
+    if (r.table && r.table.length) {
+      tw.hidden = false;
+      el("fm-table-body").innerHTML = r.table.map(function (t) { return "<tr><td><code>" + esc(t.key) + "</code></td><td>" + esc(t.type) + "</td><td><code>" + esc(t.value) + "</code></td><td>" + t.line + "</td></tr>"; }).join("");
+    } else if (r.entries && r.entries.length) {
+      tw.hidden = false;
+      el("fm-table-body").innerHTML = r.entries.map(function (t) { return "<tr><td><code>" + esc(t.key) + "</code></td><td>" + esc(t.type) + "</td><td><code>" + esc(t.display) + "</code></td><td>" + t.line + "</td></tr>"; }).join("");
+    } else tw.hidden = true;
+  }
+
+  function schedule() { clearTimeout(timer); timer = setTimeout(render, 300); }
+  input.addEventListener("input", schedule);
+  target.addEventListener("change", render);
+  el("fm-check").addEventListener("click", render);
+  el("fm-example").addEventListener("click", function () { input.value = EXAMPLE; render(); });
+  el("fm-clear").addEventListener("click", function () { input.value = ""; render(); input.focus(); });
+  el("fm-issues").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".fm-issue") : null;
+    if (b) highlight(parseInt(b.getAttribute("data-line"), 10));
+  });
+  el("fm-copy").addEventListener("click", function () {
+    var st = el("fm-status");
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = lastFixed; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      st.textContent = ok ? "Copied. Review before saving." : "Copy failed. Select the text above and copy it by hand.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastFixed).then(function () { st.textContent = "Copied. Review before saving."; }, fallback);
+    else fallback();
+  });
+  el("fm-form").hidden = false;
+  render();
+  return api;
+})();
+</script>
+</body>
+</html>
