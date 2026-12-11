@@ -8,40 +8,40 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-<title>Obsidian Git Plugin: Commands, Settings and Errors Explained — GitSync.md</title>
-<meta name="description" content="Obsidian Git plugin reference: what each command and view does, settings grouped by job, desktop vs mobile limits, and a lookup table for common errors such as Cannot run Git command.">
+<title>Obsidian Git Plugin: Setup, Commands, Settings and Mobile — GitSync.md</title>
+<meta name="description" content="How to set up the Obsidian Git plugin in 6 steps, what each command and setting does, how it works on iPhone and Android, and fixes for common errors.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cody Bontecou">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://gitsync.md/blog/obsidian-git-plugin">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GitSync.md">
-<meta property="og:title" content="Obsidian Git Plugin: Commands, Settings and Errors Explained — GitSync.md">
-<meta property="og:description" content="Commands, settings by job, a desktop vs mobile table and an error lookup for the Obsidian Git plugin, checked against the plugin docs.">
+<meta property="og:title" content="Obsidian Git Plugin: Setup, Commands, Settings and Mobile — GitSync.md">
+<meta property="og:description" content="Set up the Obsidian Git plugin in 6 steps, then see its commands, settings, iPhone and Android limits and a lookup table for common errors.">
 <meta property="og:url" content="https://gitsync.md/blog/obsidian-git-plugin">
 <meta property="og:image" content="https://gitsync.md/social/blog/obsidian-git-plugin.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="GitSync.md guide card: Obsidian Git plugin commands, settings and errors">
+<meta property="og:image:alt" content="GitSync.md guide card: Obsidian Git plugin setup, commands, settings and mobile">
 <meta property="article:published_time" content="2026-11-25">
-<meta property="article:modified_time" content="2026-11-25">
+<meta property="article:modified_time" content="2026-12-11">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Obsidian Git Plugin: Commands, Settings and Errors Explained — GitSync.md">
-<meta name="twitter:description" content="Commands, settings by job, desktop vs mobile limits and an error lookup for the Obsidian Git plugin.">
+<meta name="twitter:title" content="Obsidian Git Plugin: Setup, Commands, Settings and Mobile — GitSync.md">
+<meta name="twitter:description" content="Set up the Obsidian Git plugin in 6 steps, plus commands, settings, iPhone and Android limits and common errors.">
 <meta name="twitter:image" content="https://gitsync.md/social/blog/obsidian-git-plugin.png">
-<meta name="twitter:image:alt" content="GitSync.md guide card: Obsidian Git plugin commands, settings and errors">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Obsidian Git plugin setup, commands, settings and mobile">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Obsidian Git plugin: commands, settings and errors explained",
-  "description": "Obsidian Git plugin reference: what each command and view does, settings grouped by job, desktop vs mobile limits, and a lookup table for common errors such as Cannot run Git command.",
+  "headline": "Obsidian Git plugin: setup, commands and settings explained",
+  "description": "How to set up the Obsidian Git plugin in 6 steps, what each command and setting does, how it works on iPhone and Android, and fixes for common errors.",
   "image": [
     "https://gitsync.md/social/blog/obsidian-git-plugin.png"
   ],
   "datePublished": "2026-11-25",
-  "dateModified": "2026-11-25",
+  "dateModified": "2026-12-11",
   "author": {
     "@type": "Person",
     "name": "Cody Bontecou",
@@ -92,19 +92,20 @@
       <header class="article-hero">
         <div class="article-title">
         <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Obsidian Git plugin</li></ol></nav>
-        <h1>Obsidian Git plugin: commands, settings and errors explained<span class="accent">.</span></h1>
-        <p class="subtitle">The Obsidian Git plugin by Vinzent03 commits, pulls and pushes your vault from inside Obsidian. This is a reference for what its commands and views do, which settings matter, what changes on a phone, and what to do about the errors its documentation lists.</p>
+        <h1>Obsidian Git plugin: setup, commands and settings explained<span class="accent">.</span></h1>
+        <p class="subtitle">Obsidian Git is a free community plugin by Vinzent03 that commits, pulls and pushes your vault to a Git remote such as GitHub. This guide gives the 6-step setup, what each command and setting does, what changes on iPhone, iPad and Android, and fixes for its documented errors.</p>
         <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
           <span>November 25, 2026</span>
+          <span>Updated December 11, 2026</span>
           <span>Guide</span>
-          <span>Plugin reference</span>
+          <span>Setup and reference</span>
         </div>
       </div>
       </header>
       <aside class="guide-aside" aria-label="Guide sidebar">
         <section class="side-note" aria-label="Article notes">
         <h2>Details checked</h2>
-        <p>Checked on November 25, 2026:</p>
+        <p>Checked on December 11, 2026:</p>
         <ul>
           <li>Plugin: latest GitHub release listed was 2.44.0 (published November 23)</li>
           <li>Command and setting names: the plugin’s source code on its main branch</li>
@@ -117,11 +118,12 @@
         <div class="toc-title">What this covers</div>
         <ol>
           <li><a href="#what">What the plugin does</a></li>
+          <li><a href="#quickstart">Quick start in 6 steps</a></li>
           <li><a href="#install">Install and first repo</a></li>
           <li><a href="#commands">Commands</a></li>
           <li><a href="#views">Views</a></li>
           <li><a href="#settings">Settings by job</a></li>
-          <li><a href="#mobile">Desktop vs mobile</a></li>
+          <li><a href="#mobile">Desktop vs mobile (iPhone, iPad, Android)</a></li>
           <li><a href="#errors">Error messages and fixes</a></li>
           <li><a href="#native">When to use a native Git app</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -139,15 +141,27 @@
         <div class="tldr">
           <div class="tldr-title">Short version</div>
           <ol>
-            <li>Day to day you need three commands: <strong>Git: Commit-and-sync</strong>, <strong>Git: Pull</strong> and <strong>Git: Open source control view</strong>.</li>
-            <li>Most errors on desktop are Git not being found (set <strong>Custom Git binary path</strong>) or authentication.</li>
-            <li>On a phone the plugin uses a different Git implementation with no SSH and a documented crash risk. It suits small HTTPS vaults.</li>
+            <li><strong>What it is:</strong> a free community plugin that commits, pulls and pushes your vault to a Git remote. Install it from Community plugins, connect a private repository and run <strong>Git: Commit-and-sync</strong>.</li>
+            <li><strong>On iPhone, iPad and Android</strong> it runs a JavaScript Git (isomorphic-git) that the README calls experimental, with HTTPS token authentication only. It suits small vaults.</li>
+            <li><strong>For large vaults or SSH on a phone,</strong> use a native Git app such as GitSync.md in the vault folder, with the plugin set to <strong>Disable on this device</strong>.</li>
           </ol>
         </div>
 
         <h2 id="what">What the Obsidian Git plugin does</h2>
         <p>The <a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">Obsidian Git</a> community plugin runs Git for your vault: commit, pull and push, plus a source control view, a history view and a diff view. Its docs use <strong>commit-and-sync</strong> for the whole routine: stage, commit, pull, then push. The older name for it was “backup”, which the docs now mark as no longer in use.</p>
         <p>Git suits asynchronous editing: you change a note on one device, commit, and pick the change up on another. It isn’t live co-editing, so two devices editing the same lines between syncs produce a conflict.</p>
+
+        <h2 id="quickstart">Quick start: set up Obsidian Git in 6 steps</h2>
+        <p>These steps follow the plugin’s <a href="https://publish.obsidian.md/git-doc/Getting+Started" target="_blank" rel="noopener">Getting Started</a> and <a href="https://publish.obsidian.md/git-doc/Authentication" target="_blank" rel="noopener">Authentication</a> docs.</p>
+        <ol>
+          <li><strong>Create a private repository</strong> on GitHub (or GitLab or Codeberg).</li>
+          <li><strong>Install Git on your computer.</strong> On macOS, run <code>xcode-select --install</code>; on Windows, install Git for Windows.</li>
+          <li><strong>Install the plugin.</strong> In Obsidian, open <strong>Settings → Community plugins → Browse</strong>, search for “Git” (by Vinzent03), then choose <strong>Install</strong> and <strong>Enable</strong>. See <a href="https://obsidian.md/help/community-plugins" target="_blank" rel="noopener">Obsidian’s help</a>.</li>
+          <li><strong>Make the vault a repository.</strong> Either run <code>git clone</code> of the empty repository and open that folder as a vault, or run <strong>Git: Initialize a new repo</strong> and add the remote with <strong>Git: Edit remotes</strong>, naming it <code>origin</code>. Add a <code>.gitignore</code> that ignores <code>.obsidian/workspace*.json</code> and <code>.trash/</code>; the <a href="/tools/obsidian-gitignore-generator">.gitignore generator</a> builds one.</li>
+          <li><strong>Authenticate.</strong> On desktop the plugin uses your Git credential helper or SSH key. On a phone, enter a username and a personal access token in the plugin’s settings; the <a href="/tools/github-token-generator">GitHub token link builder</a> pre-fills one, and GitHub explains <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">personal access tokens</a>.</li>
+          <li><strong>Sync.</strong> Run <strong>Git: Commit-and-sync</strong>, then confirm the commit appears on GitHub. Optionally set <strong>Auto commit interval</strong> and <strong>Pull on startup</strong>.</li>
+        </ol>
+        <p>For the full walkthrough across Mac, Windows, iPhone and Android, see <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>.</p>
 
         <h2 id="install">Install and first repo</h2>
         <p>Install it from <strong>Settings → Community plugins → Browse</strong>, as described in <a href="https://obsidian.md/help/community-plugins" target="_blank" rel="noopener">Obsidian’s help</a>. There are three ways to start, from the plugin’s <a href="https://publish.obsidian.md/git-doc/Getting+Started" target="_blank" rel="noopener">Getting Started</a> page:</p>
@@ -156,7 +170,7 @@
           <li><strong>New repository.</strong> Run <strong>Git: Initialize a new repo</strong>, make a first commit with <strong>Git: Commit all changes</strong>, set up authentication, then push to a remote named <code>origin</code>.</li>
           <li><strong>Clone.</strong> <strong>Git: Clone an existing remote repo</strong> exists, but the docs note that Git can only clone into a new folder. Clone into a subfolder of the vault and move the files up, open the subfolder as its own vault, or run <code>git clone</code> in a terminal where you want the vault.</li>
         </ul>
-        <p>For the full walkthrough with GitHub, including the repository, authentication and phone setup, follow <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>. This page doesn’t repeat it.</p>
+        <p>The quick start above uses the first two paths; <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a> has the long version.</p>
 
         <h2 id="commands">Commands you’ll actually use</h2>
         <p>Open the command palette and type <strong>Git</strong>. These names come from the plugin’s source:</p>
@@ -220,7 +234,12 @@
           <li><strong>Username on your Git server</strong> and <strong>Git server password or access token</strong> appear on mobile.</li>
         </ul>
 
-        <h2 id="mobile">Desktop vs mobile</h2>
+        <h2 id="mobile">Desktop vs mobile (iPhone, iPad, Android)</h2>
+        <h3>How do I use the Obsidian Git plugin on iOS?</h3>
+        <p>Install the plugin in Obsidian on your iPhone or iPad, enter your username and a personal access token in its settings, then clone or open the vault you already sync. It runs on isomorphic-git, which the <a href="https://github.com/Vinzent03/obsidian-git#mobile-support-experimental" target="_blank" rel="noopener">README</a> marks experimental, so it suits small HTTPS vaults. The limits are in the table below. Token steps are in <a href="/blog/obsidian-git-ios-setup">Obsidian Git on iPhone: token setup</a>, and <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iOS: options and setup</a> compares the routes.</p>
+        <p>The alternative is a native Git app. <a href="/blog/obsidian-git-iphone-ipad">GitSync.md</a> (iOS and iPadOS 17 or later, <a href="/blog/obsidian-git-android">Android 9 or later</a>) does Git over HTTPS or SSH in the folder Obsidian opens, with the plugin set to <strong>Disable on this device</strong>. <a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect</a> needs GitSync.md 2.8.0 or later. Working Copy is another native iOS Git app; see <a href="/compare/working-copy-alternatives">Working Copy alternatives</a> and <a href="/compare/best-git-client-ios">Git clients for iPhone and iPad</a>. GitSync.md is not the open-source “GitSync” app; see <a href="/compare/gitsync-vs-gitsync-md">GitSync vs GitSync.md</a>.</p>
+        <p>Get GitSync.md: <a href="/v/web-homepage-134" target="_blank" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>.</p>
+        <h3>What are the mobile limits?</h3>
         <p>Other community plugins can sync a vault with GitHub too; <a href="/compare/obsidian-github-sync-plugins">see how Obsidian Git compares with them</a>, by engine and mobile support.</p>
         <p>The README calls mobile support experimental and says the Git implementation on mobile is very unstable. On mobile the plugin can’t run a native Git program. It uses <a href="https://isomorphic-git.org/" target="_blank" rel="noopener">isomorphic-git</a>, a JavaScript implementation, so some features are missing.</p>
         <div class="comparison-scroll" role="region" aria-label="Obsidian Git on desktop and mobile" tabindex="0"><table class="comparison-table">
@@ -260,6 +279,12 @@
         <p>GitSync.md is free to download, with a one-time $9.99 unlock to add a vault (local prices vary): <a href="/v/web-homepage-134" target="_blank" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>.</p>
 
         <h2 id="faq">FAQ</h2>
+        <h3>How do I set up Obsidian Git?</h3>
+        <p>Create a private repository, install Git, install and enable the plugin from Community plugins, make the vault a repository with <code>origin</code> as its remote, authenticate, then run <strong>Git: Commit-and-sync</strong>. The <a href="#quickstart">6 steps</a> have the details.</p>
+        <h3>Is Obsidian Git safe for a large vault on iPhone?</h3>
+        <p>Not reliably. The plugin’s <a href="https://publish.obsidian.md/git-doc/Common+issues" target="_blank" rel="noopener">Common issues</a> page warns that Obsidian may crash on clone or pull, depending on device RAM. For a large vault, use a <a href="#native">native Git app</a>.</p>
+        <h3>Do I need Obsidian Sync if I use Obsidian Git?</h3>
+        <p>No. They are separate ways to move notes between devices. See <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>.</p>
         <h3>Is the Obsidian Git plugin free?</h3>
         <p>The plugin is a free community plugin, and Git itself is free. Your Git host’s plans are separate.</p>
         <h3>Does it work on iPhone?</h3>
@@ -272,7 +297,7 @@
         <p>Git works with any remote, so yes. See <a href="/blog/obsidian-gitlab-sync">Sync Obsidian with GitLab</a> for tokens and host keys.</p>
 
         <h2 id="checked">Details checked</h2>
-        <p>Checked November 25, 2026. The newest plugin release listed on <a href="https://github.com/Vinzent03/obsidian-git/releases" target="_blank" rel="noopener">GitHub</a> was 2.44.0. Command and setting names come from the plugin’s source code on its main branch, which may be ahead of your installed version, and the error strings and mobile limits from the plugin’s README and documentation. The recommended values in <a href="/blog/sync-obsidian-github">the GitHub guide</a> were written against release 2.43.0. Plugin behavior is the plugin author’s to change, so check the <a href="https://publish.obsidian.md/git-doc/Start+here" target="_blank" rel="noopener">plugin docs</a> if something differs.</p>
+        <p>Checked December 11, 2026. The newest plugin release listed on <a href="https://github.com/Vinzent03/obsidian-git/releases" target="_blank" rel="noopener">GitHub</a> was 2.44.0. Command and setting names come from the plugin’s source code on its main branch, which may be ahead of your installed version, and the error strings and mobile limits from the plugin’s README and documentation. The recommended values in <a href="/blog/sync-obsidian-github">the GitHub guide</a> were written against release 2.43.0. Plugin behavior is the plugin author’s to change, so check the <a href="https://publish.obsidian.md/git-doc/Start+here" target="_blank" rel="noopener">plugin docs</a> if something differs.</p>
 
         <div class="related-card">
           <h2>Related guides</h2>
