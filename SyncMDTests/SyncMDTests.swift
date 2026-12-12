@@ -1707,6 +1707,31 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(probe.completedOperations, 2)
     }
 
+    func testRepositoryCoordinatorIfIdleSkipsWhileLeaseHeldAndNeverQueues() async throws {
+        let coordinator = RepositoryOperationCoordinator()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("idle-\(UUID())")
+        let gate = AsyncGate()
+        let holder = Task {
+            try await coordinator.withRepository(at: root) { await gate.wait() }
+        }
+        while !(await coordinator.isBusy(at: root)) { try await Task.sleep(for: .milliseconds(5)) }
+
+        let events = EventRecorder()
+        let skipped: Int? = try await coordinator.withRepositoryIfIdle(at: root) { await events.append("probe"); return 1 }
+        XCTAssertNil(skipped)
+        let recorded = await events.values()
+        XCTAssertEqual(recorded, [])
+        let queued = await coordinator.queuedOperationCount(at: root)
+        XCTAssertEqual(queued, 0)
+
+        await gate.open()
+        try await holder.value
+        let ran: Int? = try await coordinator.withRepositoryIfIdle(at: root) { 2 }
+        XCTAssertEqual(ran, 2)
+        let busy = await coordinator.isBusy(at: root)
+        XCTAssertFalse(busy)
+    }
+
     func testRepositoryCoordinatorEscapingChildCannotInheritReleasedLease() async throws {
         let coordinator = RepositoryOperationCoordinator()
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("lease-\(UUID())")
