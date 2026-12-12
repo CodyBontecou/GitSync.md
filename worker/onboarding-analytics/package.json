@@ -16,7 +16,7 @@
     "dry-run": "wrangler deploy --dry-run"
   },
   "devDependencies": {
-    "@types/node": "^24.13.3",
+    "@types/node": "^26.6.11",
     "typescript": "^5.0.0",
     "wrangler": "^4.153.0"
   },
