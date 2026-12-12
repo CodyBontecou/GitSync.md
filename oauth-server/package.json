@@ -6,7 +6,7 @@
     "dev": "vercel dev"
   },
   "devDependencies": {
-    "@types/node": "^25.2.2",
+    "@types/node": "^26.6.11",
     "@vercel/node": "^5.10.2",
     "typescript": "^5.9.3"
   },
