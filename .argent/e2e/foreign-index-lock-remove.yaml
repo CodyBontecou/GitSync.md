@@ -1,0 +1,65 @@
+# Remove Lock on a foreign .git/index.lock, driven by selectors only. Another Git
+# client's index.lock blocks a pull with "The Git index is locked"; the Git tab
+# then offers Remove Lock, and after the user confirms, the lock is gone and the
+# pull fast-forwards. Also the reference test for SwiftUI selector taps: every tap
+# resolves an id through the DEBUG e2e anchor (`.e2eIdentifier`,
+# Sync.md/Views/E2EIdentifier.swift) or UIKit alert text. There are no coordinate
+# taps. SwiftUI text (the toast) is checked with raw `tool: await-ui-element`,
+# which reads the accessibility tree; the runner's tree has no SwiftUI text.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). Never run it on a real phone: the `-UITestGitToolsFixture behind`
+# launch argument replaces the app's vault list. Local-only fixture (file://
+# remote under /tmp/syncmd-uitest-fixtures); no network, accounts or personal
+# data. The scripts find the fixture vault through
+# /tmp/syncmd-uitest-fixtures/git-tools-worktree-path and refuse any path outside
+# a simulator container.
+# Side effects: resets the fixture area and the app's Documents/git-tools-fixture
+# folder and repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch with the behind fixture (vault one commit behind its file://
+      remote). Expect Home with the fixture vault
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, behind]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - echo: Plant .git/index.lock as another Git client would leave it
+  - script: { path: scripts/foreign-index-lock-plant.mjs }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.hero.primary } }
+  - echo: Pull; expect it to stop on the foreign index.lock
+  - tap: { id: vault.hero.primary }
+  - await: { visible: { text: The Git index is locked } }
+  - tap: { text: OK }
+  - echo: Open the Git tab; expect the index lock card with Remove Lock
+  - tap: { id: vault.tab.git }
+  # The lock card loads after the tab switch; scrolling before it exists runs
+  # to the end of the list without finding it.
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { identifier: gitIndexLock.remove }
+      timeoutMs: 8000
+  - scroll-to: { target: { id: gitIndexLock.remove } }
+  - tap: { id: gitIndexLock.remove }
+  - await: { visible: { text: Remove the Git index lock? } }
+  # Readiness: a tap while the confirmation is still presenting is swallowed.
+  - await: { idle: true }
+  - echo: Confirm; expect the card to go and index.lock to be gone from disk
+  # The confirmation is a UIKit alert whose container carries the title, so
+  # `within` keeps the tap off the card's own Remove Lock.
+  - tap: { text: Remove Lock, within: { text: Remove the Git index lock? } }
+  - await: { hidden: { id: gitIndexLock.remove } }
+  - script: { path: scripts/foreign-index-lock-assert-gone.mjs }
+  - echo: Scroll back up and Pull again; expect a fast-forward
+  - scroll-to: { target: { id: vault.hero.primary }, direction: up }
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Pulled latest changes (fast-forward) }
+      timeoutMs: 20000

@@ -758,7 +758,7 @@ struct VaultView: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("vault.hero.primary")
+        .e2eIdentifier("vault.hero.primary")
     }
 
     private func heroSecondary(_ title: String, action: @escaping () -> Void) -> some View {
@@ -859,7 +859,7 @@ struct VaultView: View {
                 bannerButton(String(localized: "Finish Update"), tint: Tide.behind) {
                     Task { await state.finishPendingCheckout(repoID: repoID) }
                 }
-                .accessibilityIdentifier("pull.finishUpdate")
+                .e2eIdentifier("pull.finishUpdate")
                 .padding(.leading, 38)
             } else if outcome.kind == .diverged, activeConflict == nil {
                 HStack(spacing: 8) {
@@ -977,6 +977,7 @@ struct VaultView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(selected ? .isSelected : [])
+                .e2eIdentifier("vault.tab.\(tab.rawValue)")
             }
         }
         .padding(4)
