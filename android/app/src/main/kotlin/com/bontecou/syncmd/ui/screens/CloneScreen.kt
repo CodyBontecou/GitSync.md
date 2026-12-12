@@ -76,7 +76,7 @@ fun CloneScreen(
     var location by rememberSaveable(repoFullName) { mutableStateOf<String?>(null) }
     LaunchedEffect(repoFullName) { viewModel.loadInfo(repoFullName) }
     // Locked installs check the repository for free first, then ask for the unlock (as on iOS).
-    val gate = com.bontecou.syncmd.ui.util.rememberUnlockGate()
+    val gate = com.bontecou.syncmd.ui.util.rememberUnlockGate(com.bontecou.syncmd.milestones.PaywallContext.VAULT_CHECK)
     val unlocked by gate.isUnlocked.collectAsState()
     val price by gate.price.collectAsState()
     var checkTarget by remember { mutableStateOf<com.bontecou.syncmd.billing.VaultTarget?>(null) }

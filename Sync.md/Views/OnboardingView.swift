@@ -33,7 +33,7 @@ struct OnboardingView: View {
     /// and a token fallback. Cleared when sign-in starts again.
     @State private var signInFailure: String?
 
-    private let analytics = OnboardingAnalyticsClient.shared
+    @ObservedObject private var milestones = AppMilestoneRecorder.shared
 
     var body: some View {
         ZStack {
@@ -48,15 +48,14 @@ struct OnboardingView: View {
                 SetupView(onBack: { navigate(to: .welcome) })
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             case .saveLocation:
-                SetupView(startAtSaveLocation: true, completedAuthMethod: .githubOAuth)
+                SetupView(startAtSaveLocation: true, completedSignIn: .github)
                     .transition(.move(edge: .trailing).combined(with: .opacity))
             }
         }
         .animation(.easeInOut(duration: 0.3), value: route)
         .opacity(appeared ? 1 : 0)
         .onAppear {
-            analytics.trackOnboardingStarted(step: .welcome)
-            analytics.trackOnboardingStepViewed(.welcome)
+            milestones.recordStep(.welcome)
             withAnimation(.easeOut(duration: 0.5)) {
                 appeared = true
             }
@@ -110,7 +109,19 @@ struct OnboardingView: View {
 
             actions
                 .padding(.horizontal, 24)
-                .padding(.bottom, 16)
+                .padding(.bottom, milestones.welcomePresentation == .none ? 16 : 8)
+
+            OnboardingSetupCountsConsent(
+                presentation: milestones.welcomePresentation,
+                onAllow: {
+                    milestones.allow()
+                    // Opt-in regions: the welcome step was not counted before Allow.
+                    milestones.recordStep(.welcome)
+                },
+                onDecline: { milestones.decline() }
+            )
+            .padding(.horizontal, 24)
+            .padding(.bottom, milestones.welcomePresentation == .none ? 0 : 12)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(Tide.heroBg.ignoresSafeArea())
@@ -166,7 +177,7 @@ struct OnboardingView: View {
             .accessibilityIdentifier("onboarding.continueWithGitHub")
 
             Button {
-                analytics.trackOnboardingStepViewed(.accountChoice)
+                milestones.recordStep(.otherWays)
                 markSeen()
                 navigate(to: .otherWays)
             } label: {
@@ -254,36 +265,29 @@ struct OnboardingView: View {
 
     private func continueWithGitHub() {
         guard !isSigningIn else { return }
-        analytics.trackOnboardingAuthStarted(method: .githubOAuth)
-        analytics.trackOnboardingStepViewed(.githubSignIn)
         isSigningIn = true
         signInFailure = nil
         Task {
             let result = await state.signInWithGitHub(showsErrorAlert: false)
             isSigningIn = false
+            milestones.record(.githubSignIn, AppMilestoneLabels.githubSignIn(result))
             switch result {
             case .signedIn:
-                analytics.trackOnboardingAuthCompleted(method: .githubOAuth, outcome: .succeeded)
                 markSeen()
                 navigate(to: .saveLocation)
             case .cancelled:
                 // Closing the GitHub sheet is a choice, not a failure: no
                 // error note, and counted apart from real failures.
-                analytics.trackOnboardingAuthCompleted(method: .githubOAuth, outcome: .cancelled)
-            case .failed(let message, let category):
+                break
+            case .failed(let message):
                 signInFailure = message
-                analytics.trackOnboardingAuthCompleted(
-                    method: .githubOAuth,
-                    outcome: .failed,
-                    errorCategory: category
-                )
             }
         }
     }
 
     private func startDemo() {
-        analytics.trackOnboardingAuthCompleted(method: .demo, outcome: .succeeded)
-        analytics.trackOnboardingCompleted(authMethod: .demo, saveLocationPreference: .defaultAppFolder)
+        milestones.record(.onboardingDone, AppMilestoneSignInRoute.demo.rawValue)
+        Task { await milestones.flush() }
         state.activateDemoMode()
         state.hasSeenOnboarding = true
         state.hasCompletedOnboarding = true
@@ -293,6 +297,65 @@ struct OnboardingView: View {
 }
 
 // MARK: - Components
+
+/// The welcome screen's anonymous setup counts line (docs/analytics/app-milestones.md):
+/// a muted notice where sharing is on by default, or a one-row Allow / No thanks
+/// prompt where the region needs consent. Nothing while the region is unknown.
+struct OnboardingSetupCountsConsent: View {
+    let presentation: AppMilestoneWelcomePresentation
+    let onAllow: () -> Void
+    let onDecline: () -> Void
+
+    var body: some View {
+        switch presentation {
+        case .none:
+            EmptyView()
+        case .notice:
+            Text(String(localized: "Anonymous setup counts help improve GitSync.md. Turn off in Settings."))
+                .font(TideFont.sans(12.5, relativeTo: .caption))
+                .foregroundStyle(OnboardingPalette.muted)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("onboarding.analytics.notice")
+        case .prompt:
+            // One compact row so the welcome keeps its layout: the question
+            // (two lines at most) with two small inline text buttons beside it.
+            HStack(alignment: .center, spacing: 12) {
+                Text(String(localized: "Share anonymous setup counts to help improve GitSync.md?"))
+                    .font(TideFont.sans(12.5, relativeTo: .caption))
+                    .foregroundStyle(OnboardingPalette.muted)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("onboarding.analytics.prompt")
+                consentButton(String(localized: "No thanks"), id: "onboarding.analytics.decline",
+                              emphasized: false, action: onDecline)
+                consentButton(String(localized: "Allow"), id: "onboarding.analytics.allow",
+                              emphasized: true, action: onAllow)
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .contain)
+        }
+    }
+
+    /// A small inline text button. The visible row stays caption-height; the
+    /// hit area extends past it so the target is still about 44 pt tall.
+    private func consentButton(_ title: String, id: String, emphasized: Bool,
+                               action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(verbatim: title)
+                .font(TideFont.sans(13.5, emphasized ? .semibold : .medium, relativeTo: .caption))
+                .foregroundStyle(emphasized ? Tide.heroText : Tide.heroMeta)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.vertical, 6)
+                .contentShape(Rectangle().inset(by: -10))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(id)
+    }
+}
 
 /// Fixed colors for the always-dark onboarding stage.
 private enum OnboardingPalette {

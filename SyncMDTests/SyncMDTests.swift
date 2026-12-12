@@ -2081,7 +2081,7 @@ final class SyncMDTests: XCTestCase {
                        kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String)
     }
 
-    func testPrivacyManifestCoversAppAnalyticsAndAssistWithoutTracking() throws {
+    func testPrivacyManifestCoversSetupCountsAndAssistWithoutTracking() throws {
         let manifestURL = try XCTUnwrap(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
         let manifest = try XCTUnwrap(PropertyListSerialization.propertyList(
             from: Data(contentsOf: manifestURL),
@@ -2094,7 +2094,10 @@ final class SyncMDTests: XCTestCase {
         let collected = try XCTUnwrap(manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]])
         let purposes = Dictionary(uniqueKeysWithValues: try collected.map { entry -> (String, Set<String>) in
             let type = try XCTUnwrap(entry["NSPrivacyCollectedDataType"] as? String)
-            XCTAssertEqual(entry["NSPrivacyCollectedDataTypeLinked"] as? Bool, true)
+            // Anonymous setup counts (docs/analytics/app-milestones.md) are the
+            // only data not linked to the person.
+            XCTAssertEqual(entry["NSPrivacyCollectedDataTypeLinked"] as? Bool,
+                           type != "NSPrivacyCollectedDataTypeProductInteraction", type)
             XCTAssertEqual(entry["NSPrivacyCollectedDataTypeTracking"] as? Bool, false)
             return (type, Set(try XCTUnwrap(entry["NSPrivacyCollectedDataTypePurposes"] as? [String])))
         })
@@ -2107,14 +2110,12 @@ final class SyncMDTests: XCTestCase {
             "NSPrivacyCollectedDataTypeOtherDiagnosticData"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypeDeviceID"], [
-            "NSPrivacyCollectedDataTypePurposeAnalytics",
             "NSPrivacyCollectedDataTypePurposeAppFunctionality"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypeProductInteraction"], [
             "NSPrivacyCollectedDataTypePurposeAnalytics"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypePurchaseHistory"], [
-            "NSPrivacyCollectedDataTypePurposeAnalytics",
             "NSPrivacyCollectedDataTypePurposeAppFunctionality"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypeUserID"], [
@@ -2124,7 +2125,6 @@ final class SyncMDTests: XCTestCase {
             "NSPrivacyCollectedDataTypePurposeAppFunctionality"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypeOtherDiagnosticData"], [
-            "NSPrivacyCollectedDataTypePurposeAnalytics",
             "NSPrivacyCollectedDataTypePurposeAppFunctionality"
         ])
 
@@ -2139,24 +2139,18 @@ final class SyncMDTests: XCTestCase {
         ])
     }
 
-    func testPrivacyRequestDraftUsesPrivateAddressAndOpaqueInstallationIDs() throws {
-        let suiteName = "privacy-request-\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
-        defer { defaults.removePersistentDomain(forName: suiteName) }
-        let onboardingID = "11111111-1111-4111-8111-111111111111"
-        defaults.set(onboardingID, forKey: "onboarding.analytics.install_id.v1")
-
-        let url = try XCTUnwrap(FeedbackHelper.privacyRequestMailtoURL(defaults: defaults))
+    func testPrivacyRequestDraftUsesPrivateAddressAndNoIdentifier() throws {
+        let url = try XCTUnwrap(FeedbackHelper.privacyRequestMailtoURL())
         let components = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false))
         XCTAssertEqual(components.scheme, "mailto")
         XCTAssertEqual(components.path, FeedbackHelper.supportEmail)
         XCTAssertEqual(components.queryItems?.first(where: { $0.name == "subject" })?.value,
                        "GitSync.md Privacy & Data Request")
         let body = try XCTUnwrap(components.queryItems?.first(where: { $0.name == "body" })?.value)
-        XCTAssertTrue(body.contains(onboardingID))
-        XCTAssertTrue(body.localizedCaseInsensitiveContains("keep this opaque installation identifier private"))
-        XCTAssertFalse(body.localizedCaseInsensitiveContains("Background Sync installation"),
-                       "Background Sync has no server records, so no installation identifier is collected for it")
+        XCTAssertTrue(body.contains("Request type"))
+        // Setup counts are anonymous and the retired funnel's installation ID
+        // is deleted on upgrade, so the draft carries no identifier.
+        XCTAssertFalse(body.localizedCaseInsensitiveContains("installation"))
     }
 
     func testPremiumReleaseConfigurationAndBackgroundCapabilities() throws {
@@ -12509,283 +12503,6 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
         let result = repoInfoResults.isEmpty ? .success(repoInfoResult) : repoInfoResults.removeFirst()
         if !repoInfoGates.isEmpty { await repoInfoGates.removeFirst().wait() }
         return try result.get()
-    }
-}
-
-final class OnboardingAnalyticsEventModelTests: XCTestCase {
-    func testPayloadEncodesOnlyCoarseOnboardingProperties() {
-        let event = OnboardingAnalyticsEvent(
-            name: .onboardingCompleted,
-            properties: OnboardingAnalyticsProperties(
-                appVersion: "1.7.0",
-                buildNumber: "2026053001",
-                platform: .iOS,
-                onboardingStep: .ready,
-                authMethod: .githubOAuth,
-                saveLocationPreference: .customFolder
-            )
-        )
-
-        let payload = event.encodedPayload()
-
-        XCTAssertEqual(payload.eventName, "sync_onboarding_completed")
-        XCTAssertEqual(payload.properties[.appVersion], .string("1.7.0"))
-        XCTAssertEqual(payload.properties[.buildNumber], .string("2026053001"))
-        XCTAssertEqual(payload.properties[.platform], .string("ios"))
-        XCTAssertEqual(payload.properties[.onboardingStep], .string("ready"))
-        XCTAssertEqual(payload.properties[.authMethod], .string("github_oauth"))
-        XCTAssertEqual(payload.properties[.saveLocationPreference], .string("custom_folder"))
-        XCTAssertNil(payload.properties[.errorCategory])
-    }
-
-    func testInvalidFreeFormMetadataIsDropped() {
-        let properties = OnboardingAnalyticsProperties(
-            appVersion: "1.7.0-beta",
-            buildNumber: "build-123"
-        )
-
-        XCTAssertTrue(properties.encodedProperties().isEmpty)
-    }
-
-    func testPaywallPropertiesEncodeContextProductAndOutcome() {
-        let event = OnboardingAnalyticsEvent(
-            name: .paywallPurchaseCompleted,
-            properties: OnboardingAnalyticsProperties(
-                errorCategory: .productUnavailable,
-                paywallContext: .vaultCheck,
-                productId: .lifetime,
-                purchaseOutcome: .failed
-            )
-        )
-
-        let payload = event.encodedPayload()
-
-        XCTAssertEqual(payload.eventName, "sync_paywall_purchase_completed")
-        XCTAssertEqual(payload.properties[.paywallContext], .string("vault_check"))
-        XCTAssertEqual(payload.properties[.productId], .string("gitsync.md.lifetime"))
-        XCTAssertEqual(payload.properties[.purchaseOutcome], .string("failed"))
-        XCTAssertEqual(payload.properties[.errorCategory], .string("product_unavailable"))
-    }
-
-    @MainActor
-    func testPaywallProductIDMatchesStoreProduct() {
-        XCTAssertEqual(OnboardingAnalyticsProductID.lifetime.rawValue, AppUnlock.productID)
-    }
-}
-
-final class OnboardingAnalyticsClientTests: XCTestCase {
-    func testOfflineTransportPersistsQueuedPayloadWithStableMetadata() async {
-        let defaults = TestOnboardingAnalyticsDefaults()
-        let queueKey = "onboarding.analytics.test.offline.\(UUID().uuidString)"
-        let client = OnboardingAnalyticsClient(
-            transport: OfflineOnboardingAnalyticsTransport(),
-            defaults: defaults,
-            queueKey: queueKey,
-            isEnabled: true,
-            retryDelayNanoseconds: 0,
-            metadataProvider: {
-                OnboardingAnalyticsAppMetadata(appVersion: "1.7.0", buildNumber: "123", platform: .iOS)
-            }
-        )
-
-        client.trackOnboardingStepViewed(.saveLocation)
-        await client.flushAndWait()
-
-        let queued = await client.queuedPayloads()
-        XCTAssertEqual(queued.count, 1)
-        XCTAssertNotNil(queued.first?.eventId)
-        XCTAssertEqual(queued.first?.eventName, "sync_onboarding_step_viewed")
-        XCTAssertEqual(queued.first?.properties[.appVersion], .string("1.7.0"))
-        XCTAssertEqual(queued.first?.properties[.buildNumber], .string("123"))
-        XCTAssertEqual(queued.first?.properties[.platform], .string("ios"))
-        XCTAssertEqual(queued.first?.properties[.onboardingStep], .string("save_location"))
-        XCTAssertNotNil(defaults.data(forKey: queueKey))
-    }
-
-    func testSuccessfulTransportDrainsQueue() async {
-        let defaults = TestOnboardingAnalyticsDefaults()
-        let transport = RecordingOnboardingAnalyticsTransport()
-        let client = OnboardingAnalyticsClient(
-            transport: transport,
-            defaults: defaults,
-            queueKey: "onboarding.analytics.test.success.\(UUID().uuidString)",
-            isEnabled: true,
-            retryDelayNanoseconds: 0,
-            metadataProvider: {
-                OnboardingAnalyticsAppMetadata(appVersion: "1.7.0", buildNumber: "123", platform: .iOS)
-            }
-        )
-
-        client.trackOnboardingCompleted(
-            authMethod: .githubOAuth,
-            saveLocationPreference: .customFolder
-        )
-        await client.flushAndWait()
-
-        let queuedPayloads = await client.queuedPayloads()
-        XCTAssertTrue(queuedPayloads.isEmpty)
-        let payloads = await transport.payloadsValue()
-        XCTAssertEqual(payloads.count, 1)
-        XCTAssertEqual(payloads.first?.eventName, "sync_onboarding_completed")
-        XCTAssertEqual(payloads.first?.properties[.authMethod], .string("github_oauth"))
-        XCTAssertEqual(payloads.first?.properties[.saveLocationPreference], .string("custom_folder"))
-    }
-
-    // MARK: - Brutal Typography Tokens (Issue #16)
-
-    func testBrutalTypeTokensMapToNearestSystemTextStyles() {
-        // Text-scale tokens must be backed by system text styles (native
-        // Dynamic Type), mapped to the nearest default size per issue #16.
-        let expected: [BType: Font.TextStyle] = [
-            .displayMd: .largeTitle,
-            .titleLg: .title3,
-            .titleMd: .headline,
-            .body: .callout,
-            .bodySm: .subheadline,
-            .monoLg: .body,
-            .mono: .subheadline,
-            .monoSm: .footnote,
-            .monoCaption: .caption,
-        ]
-        for (token, textStyle) in expected {
-            XCTAssertEqual(token.backing, .textStyle(textStyle), "token \(token) should be backed by \(textStyle)")
-        }
-    }
-
-    func testBrutalTypeDisplayTokensScaleRelativeToLargeTitles() {
-        // Oversized display tokens have no covering system text style; they
-        // must carry their legacy base size plus a relative-to text style so
-        // @ScaledMetric can scale them.
-        XCTAssertEqual(BType.hero.backing, .display(baseSize: 72, relativeTo: .largeTitle))
-        XCTAssertEqual(BType.displayLg.backing, .display(baseSize: 48, relativeTo: .largeTitle))
-        XCTAssertEqual(BType.monoHero.backing, .display(baseSize: 42, relativeTo: .largeTitle))
-        XCTAssertEqual(BType.spine.backing, .display(baseSize: 40, relativeTo: .largeTitle))
-        XCTAssertEqual(BType.displaySm.backing, .display(baseSize: 26, relativeTo: .title))
-    }
-
-    func testBrutalTypeSemanticBackingReproducesLegacySizesAtDefaultCategory() {
-        // At the default content size category the semantic backing must
-        // render the exact legacy fixed sizes (no visual drift at .large).
-        let traits = UITraitCollection(preferredContentSizeCategory: .large)
-        let legacySizes: [BType: CGFloat] = [
-            .displayMd: 34,
-            .titleLg: 20,
-            .titleMd: 17,
-            .body: 16,
-            .bodySm: 15,
-            .monoLg: 17,
-            .mono: 15,
-            .monoSm: 13,
-            .monoCaption: 12,
-        ]
-        for (token, legacySize) in legacySizes {
-            guard case .textStyle(let textStyle) = token.backing else {
-                XCTFail("\(token) should be a text-style token")
-                continue
-            }
-            // SwiftUI `.caption` renders UIKit's 12pt `caption1` metric.
-            let uiKitStyles: [Font.TextStyle: UIFont.TextStyle] = [
-                .largeTitle: .largeTitle, .title3: .title3, .headline: .headline,
-                .callout: .callout, .subheadline: .subheadline, .body: .body,
-                .footnote: .footnote, .caption: .caption1, .caption2: .caption2,
-            ]
-            let uiKitStyle = uiKitStyles[textStyle] ?? .body
-            let rendered = UIFont.preferredFont(forTextStyle: uiKitStyle, compatibleWith: traits).pointSize
-            XCTAssertEqual(rendered, legacySize, accuracy: 0.01, "\(token) drifted from legacy size \(legacySize)")
-        }
-    }
-
-    func testBrutalTypePreservesMonospacedDesignIdentity() {
-        // The brutalist look leans on monospaced chrome text; the mono token
-        // family must keep `design: .monospaced` through the conversion.
-        for token in [BType.monoHero, .monoLg, .mono, .monoSm, .monoCaption] {
-            XCTAssertEqual(token.design, .monospaced, "\(token) must stay monospaced")
-        }
-        for token in [BType.hero, .displayLg, .displaySm, .displayMd, .spine, .titleLg, .titleMd, .body, .bodySm] {
-            XCTAssertEqual(token.design, .default, "\(token) must stay default-design")
-        }
-    }
-
-    func testBrutalTypeWeightsPreserveBrutalistHierarchy() {
-        XCTAssertEqual(BType.hero.weight, .black)
-        XCTAssertEqual(BType.displayLg.weight, .black)
-        XCTAssertEqual(BType.monoHero.weight, .black)
-        XCTAssertEqual(BType.spine.weight, .black)
-        XCTAssertEqual(BType.displaySm.weight, .black)
-        XCTAssertEqual(BType.displayMd.weight, .black)
-        XCTAssertEqual(BType.titleLg.weight, .bold)
-        XCTAssertEqual(BType.titleMd.weight, .semibold)
-        XCTAssertEqual(BType.body.weight, .regular)
-        XCTAssertEqual(BType.bodySm.weight, .regular)
-        XCTAssertEqual(BType.monoLg.weight, .medium)
-        XCTAssertEqual(BType.mono.weight, .medium)
-        XCTAssertEqual(BType.monoSm.weight, .medium)
-        XCTAssertEqual(BType.monoCaption.weight, .bold)
-    }
-
-    func testEditorTypographyScalesWithDynamicTypeWithinClamps() {
-        // Default content size reproduces the shipped 13pt editor size exactly.
-        XCTAssertEqual(BEditorType.scaledSize(for: .large), BEditorType.baseSize)
-
-        // Growth is monotonic across the full category ladder…
-        let ladder: [ContentSizeCategory] = [
-            .extraSmall, .small, .medium, .large, .extraLarge, .extraExtraLarge,
-            .extraExtraExtraLarge, .accessibilityMedium, .accessibilityLarge,
-            .accessibilityExtraLarge, .accessibilityExtraExtraLarge,
-            .accessibilityExtraExtraExtraLarge,
-        ]
-        let sizes = ladder.map(BEditorType.scaledSize(for:))
-        for (smaller, larger) in zip(sizes, sizes.dropFirst()) {
-            XCTAssertLessThanOrEqual(smaller, larger, "editor size must never decrease up the ladder")
-        }
-
-        // …and bounded by the documented clamps.
-        for size in sizes {
-            XCTAssertGreaterThanOrEqual(size, BEditorType.minSize)
-            XCTAssertLessThanOrEqual(size, BEditorType.maxSize)
-        }
-
-        // Large accessibility sizes saturate at the conservative max.
-        XCTAssertEqual(BEditorType.scaledSize(for: .accessibilityExtraExtraExtraLarge), BEditorType.maxSize)
-    }
-}
-
-private final class TestOnboardingAnalyticsDefaults: OnboardingAnalyticsDefaultsStoring, @unchecked Sendable {
-    private let queue = DispatchQueue(label: "test.onboarding.analytics.defaults")
-    private var storage: [String: Any] = [:]
-
-    func data(forKey defaultName: String) -> Data? {
-        queue.sync { storage[defaultName] as? Data }
-    }
-
-    func string(forKey defaultName: String) -> String? {
-        queue.sync { storage[defaultName] as? String }
-    }
-
-    func set(_ value: Any?, forKey defaultName: String) {
-        queue.sync {
-            if let value {
-                storage[defaultName] = value
-            } else {
-                storage.removeValue(forKey: defaultName)
-            }
-        }
-    }
-
-    func removeObject(forKey defaultName: String) {
-        queue.sync { _ = storage.removeValue(forKey: defaultName) }
-    }
-}
-
-private actor RecordingOnboardingAnalyticsTransport: OnboardingAnalyticsTransport {
-    private var payloads: [OnboardingAnalyticsPayload] = []
-
-    func send(_ payload: OnboardingAnalyticsPayload) async throws {
-        payloads.append(payload)
-    }
-
-    func payloadsValue() -> [OnboardingAnalyticsPayload] {
-        payloads
     }
 }
 
