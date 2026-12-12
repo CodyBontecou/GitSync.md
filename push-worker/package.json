@@ -12,12 +12,12 @@
     "test:runtime": "node tools/check-existing-lookup-runtime.mjs"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260908.1",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "esbuild": "0.28.2",
     "miniflare": "5.20261023.3-beta",
     "typescript": "^5.0.0",
-    "vitest": "^5.0.0",
-    "wrangler": "^4.130.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.0"
   },
   "overrides": {
     "sharp": "0.35.5",
