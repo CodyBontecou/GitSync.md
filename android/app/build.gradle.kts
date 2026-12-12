@@ -223,10 +223,10 @@ dependencies {
     implementation(libs.billing)
     implementation(libs.play.review.ktx)
     implementation("com.google.firebase:firebase-messaging:25.0.1")
-    implementation("androidx.work:work-runtime-ktx:2.9.1")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
     // Foldable posture and hinge bounds (FoldingFeature) for the adaptive layouts.
     implementation("androidx.window:window:1.5.1")
-    androidTestImplementation("androidx.work:work-testing:2.9.1")
+    androidTestImplementation("androidx.work:work-testing:2.12.0")
     
     // Compose
     val composeBom = platform(libs.androidx.compose.bom)
@@ -274,7 +274,7 @@ dependencies {
     androidTestImplementation(libs.jgit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.espresso.core)
-    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.4.1")
     androidTestImplementation(platform(composeBom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 }
