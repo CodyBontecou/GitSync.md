@@ -8,16 +8,16 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-<title>Sync Obsidian Between Mac &amp; iPhone with GitHub (No iCloud) — GitSync.md</title>
-<meta name="description" content="Sync one Obsidian vault between a Mac and an iPhone with a private GitHub repository instead of iCloud. Check the iCloud Desktop &amp; Documents setting, install Git, and verify edits both ways.">
+<title>Sync Obsidian Between Mac and iPhone Without iCloud (4 Ways + Git Setup) — GitSync.md</title>
+<meta name="description" content="Four ways to sync Obsidian between a Mac and an iPhone without iCloud: Obsidian Sync, Syncthing, Self-hosted LiveSync or Git. Compare them, then set up the Git route with a private GitHub repository.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cody Bontecou">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://gitsync.md/blog/sync-obsidian-mac-iphone-github">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GitSync.md">
-<meta property="og:title" content="Sync Obsidian Between Mac &amp; iPhone with GitHub (No iCloud) — GitSync.md">
-<meta property="og:description" content="Sync one Obsidian vault between a Mac and an iPhone with a private GitHub repository instead of iCloud. Check the iCloud Desktop &amp; Documents setting, install Git, and verify edits both ways.">
+<meta property="og:title" content="Sync Obsidian Between Mac and iPhone Without iCloud (4 Ways + Git Setup) — GitSync.md">
+<meta property="og:description" content="Four ways to sync Obsidian between a Mac and an iPhone without iCloud: Obsidian Sync, Syncthing, Self-hosted LiveSync or Git. Compare them, then set up the Git route with a private GitHub repository.">
 <meta property="og:url" content="https://gitsync.md/blog/sync-obsidian-mac-iphone-github">
 <meta property="og:image" content="https://gitsync.md/social/blog/sync-obsidian-mac-iphone-github.png">
 <meta property="og:image:width" content="1200">
@@ -25,20 +25,20 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="GitSync.md guide card: Sync Obsidian Between Mac &amp; iPhone with GitHub (No iCloud)">
 <meta property="article:published_time" content="2026-12-03">
-<meta property="article:modified_time" content="2026-12-03">
+<meta property="article:modified_time" content="2026-12-13">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sync Obsidian Between Mac &amp; iPhone with GitHub (No iCloud) — GitSync.md">
-<meta name="twitter:description" content="Sync one Obsidian vault between a Mac and an iPhone with a private GitHub repository instead of iCloud. Check the iCloud Desktop &amp; Documents setting, install Git, and verify edits both ways.">
+<meta name="twitter:title" content="Sync Obsidian Between Mac and iPhone Without iCloud (4 Ways + Git Setup) — GitSync.md">
+<meta name="twitter:description" content="Four ways to sync Obsidian between a Mac and an iPhone without iCloud: Obsidian Sync, Syncthing, Self-hosted LiveSync or Git. Compare them, then set up the Git route with a private GitHub repository.">
 <meta name="twitter:image" content="https://gitsync.md/social/blog/sync-obsidian-mac-iphone-github.png">
 <meta name="twitter:image:alt" content="GitSync.md guide card: Sync Obsidian Between Mac &amp; iPhone with GitHub (No iCloud)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "Sync Obsidian between Mac and iPhone with GitHub (no iCloud)",
-  "description": "Sync one Obsidian vault between a Mac and an iPhone with a private GitHub repository instead of iCloud. Check the iCloud Desktop &amp; Documents setting, install Git, and verify edits both ways.",
+  "headline": "Sync Obsidian between Mac and iPhone without iCloud (4 ways + Git setup)",
+  "description": "Four ways to sync Obsidian between a Mac and an iPhone without iCloud: Obsidian Sync, Syncthing, Self-hosted LiveSync or Git. Compare them, then set up the Git route with a private GitHub repository.",
   "datePublished": "2026-12-03",
-  "dateModified": "2026-12-03",
+  "dateModified": "2026-12-13",
   "author": {
     "@type": "Person",
     "name": "Cody Bontecou",
@@ -104,14 +104,14 @@
   <div class="container guide-layout">
       <header class="article-hero">
         <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Mac and iPhone</li></ol></nav>
-      <h1>Sync Obsidian between Mac and iPhone with GitHub (no iCloud)<span class="accent">.</span></h1>
-      <p class="subtitle">Keep one Obsidian vault on a Mac and an iPhone using a private GitHub repository instead of iCloud. Plain Git handles the Mac copy; GitSync.md handles Git on the phone. Pull first, push last.</p>
-      <div class="meta-line"><time datetime="2026-12-03">December 3, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Mac + iPhone</span></div>
+      <h1>Sync Obsidian between Mac and iPhone without iCloud (4 ways + Git setup)<span class="accent">.</span></h1>
+      <p class="subtitle">Pick one of four ways to sync a vault between a Mac and an iPhone without iCloud, then set up the Git route with a private GitHub repository. Plain Git handles the Mac copy; GitSync.md handles Git on the phone.</p>
+      <div class="meta-line"><time datetime="2026-12-03">Published December 3, 2026</time><time datetime="2026-12-13">Updated December 13, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Mac + iPhone</span></div>
     </div>
       </header>
       <aside class="guide-aside" aria-label="Guide sidebar">
         <div class="guide-aside-sticky">
-        <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#choose">Is Git right for you?</a></li><li><a href="#requirements">What you need</a></li><li><a href="#icloud">1. Get the vault out of iCloud</a></li><li><a href="#git">2. Install Git</a></li><li><a href="#repo">3. Create a private repository</a></li><li><a href="#first-push">4. First commit and push</a></li><li><a href="#signin">5. Sign in once</a></li><li><a href="#plugin">6. Optional: Obsidian Git</a></li><li><a href="#iphone">7. Clone on iPhone</a></li><li><a href="#verify">8. Verify both ways</a></li><li><a href="#daily">Daily routine</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+        <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#compare">Four ways compared</a></li><li><a href="#choose">Is Git right for you?</a></li><li><a href="#requirements">What you need</a></li><li><a href="#icloud">1. Get the vault out of iCloud</a></li><li><a href="#git">2. Install Git</a></li><li><a href="#repo">3. Create a private repository</a></li><li><a href="#first-push">4. First commit and push</a></li><li><a href="#signin">5. Sign in once</a></li><li><a href="#plugin">6. Optional: Obsidian Git</a></li><li><a href="#iphone">7. Clone on iPhone</a></li><li><a href="#verify">8. Verify both ways</a></li><li><a href="#daily">Daily routine</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
           <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
@@ -120,20 +120,16 @@
         </div>
       </aside>
       <article class="article-body">
-        <div class="tldr"><div class="tldr-title">The route</div><ol>
-          <li>Move the vault out of iCloud Drive (and out of Desktop and Documents if those folders sync).</li>
-          <li>Put it under Git, push it to a private GitHub repository, and sign in once so the macOS Keychain remembers you.</li>
-          <li>Clone the repository on your iPhone with GitSync.md into On My iPhone → Obsidian.</li>
-          <li>Pull before you write, commit and push before you switch devices.</li>
-        </ol></div>
-        <p>Yes, you can sync Obsidian between a Mac and an iPhone without iCloud: keep a normal folder on the Mac, use Git to push it to a private GitHub repository, and clone that repository on the iPhone. It is free apart from the phone app, and every change becomes a commit you can look back at. The catch is that syncing is manual: you pull and push instead of waiting for a service.</p>
-        <p>Already have your vault on GitHub? Skip to <a href="#iphone">the iPhone steps</a>. For the same setup on other desktops, see <a href="/blog/sync-obsidian-github">syncing Obsidian with GitHub on every device</a> or <a href="/blog/sync-obsidian-windows-iphone-github">the Windows and iPhone guide</a>.</p>
+        <p>Yes. There are four ways to sync Obsidian between a Mac and an iPhone without iCloud: <a href="/compare/obsidian-sync-vs-git">Obsidian Sync</a> (paid, automatic), <a href="/blog/obsidian-syncthing-iphone">Syncthing with Möbius Sync</a> (free on the Mac, a paid iPhone app, peer to peer), <a href="/compare/livesync-vs-remotely-save-vs-git">Self-hosted LiveSync</a> (free plugin plus your own CouchDB server), or Git with a private GitHub repository and an iPhone Git app such as GitSync.md (free on the Mac, manual pull and push, full history).</p>
+        <p>The <a href="#compare">comparison below</a> helps you choose. The rest of this guide sets up the Git route step by step.</p>
+        <p>Already have your vault on GitHub? Skip to <a href="#iphone">the iPhone steps</a>. For the same Git setup on other desktops, see <a href="/blog/sync-obsidian-github">syncing Obsidian with GitHub on every device</a> or <a href="/blog/sync-obsidian-windows-iphone-github">the Windows and iPhone guide</a>.</p>
 
         <section class="side-note" aria-label="Article notes">
           <h2>Details checked</h2>
-          <p>Checked on December 3, 2026 against these sources:</p>
+          <p>Checked on December 13, 2026 against these sources:</p>
           <ul>
-            <li>Obsidian: <a href="https://obsidian.md/help/Getting+started/Sync+your+notes+across+devices" target="_blank" rel="noopener">Sync your notes across devices</a></li>
+            <li>Obsidian: <a href="https://obsidian.md/pricing" target="_blank" rel="noopener">pricing</a> and <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">Sync your notes across devices</a></li>
+            <li>Syncthing: <a href="https://syncthing.net/" target="_blank" rel="noopener">syncthing.net</a>. Self-hosted LiveSync: its <a href="https://github.com/vrtmrz/obsidian-livesync" target="_blank" rel="noopener">README</a>. Möbius Sync pricing is not stated here; check its App Store page.</li>
             <li>Apple: <a href="https://support.apple.com/en-us/102651" target="_blank" rel="noopener">Add your Desktop and Documents files to iCloud Drive</a></li>
             <li>GitHub Docs: <a href="https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git" target="_blank" rel="noopener">Caching your GitHub credentials in Git</a>, <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">Creating a new repository</a> and <a href="https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github" target="_blank" rel="noopener">Adding locally hosted code to GitHub</a></li>
             <li>Git: <a href="https://git-scm.com/install/mac" target="_blank" rel="noopener">Installing Git on macOS</a></li>
@@ -142,12 +138,32 @@
           </ul>
         </section>
 
+        <h2 id="compare">Four ways compared</h2>
+        <p>On a narrow screen, scroll the table sideways to compare all four. Prices change, so the table says “paid” or “free” and links the vendor page; check it before you buy.</p>
+        <div class="comparison-scroll" role="region" aria-label="Four ways to sync Obsidian between Mac and iPhone without iCloud" tabindex="0"><table class="comparison-table">
+          <caption>Four ways to sync Obsidian between a Mac and an iPhone without iCloud</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Cost</th><th scope="col">Automatic?</th><th scope="col">Where your notes live</th><th scope="col">Setup effort</th><th scope="col">Best for</th></tr></thead><tbody>
+          <tr><th scope="row"><a href="/compare/obsidian-sync-vs-git">Obsidian Sync</a></th><td>Paid subscription (<a href="https://obsidian.md/pricing" target="_blank" rel="noopener">Obsidian pricing</a>; <a href="/tools/obsidian-sync-cost-calculator">cost calculator</a>).</td><td>Yes, built into the Obsidian app.</td><td>Obsidian’s sync servers, plus your devices.</td><td>Lowest: sign in and connect a vault.</td><td>The simplest setup.</td></tr>
+          <tr><th scope="row"><a href="/blog/obsidian-syncthing-iphone">Syncthing + Möbius Sync</a></th><td>Syncthing is free on the Mac. Möbius Sync is a paid iPhone app; <a href="/blog/obsidian-syncthing-iphone">check the current price</a>.</td><td>Only while both devices are online and iOS lets the app run. iOS background limits apply.</td><td>Your devices only (<a href="https://syncthing.net/" target="_blank" rel="noopener">peer to peer</a>, no server copy).</td><td>Medium: pair devices and share a folder; the iPhone side relies on a third-party app.</td><td>No cloud at all.</td></tr>
+          <tr><th scope="row"><a href="/compare/livesync-vs-remotely-save-vs-git">Self-hosted LiveSync</a></th><td>Free plugin (<a href="https://github.com/vrtmrz/obsidian-livesync" target="_blank" rel="noopener">README</a>) plus the cost of your own CouchDB server.</td><td>Yes, through the plugin once it is configured.</td><td>A CouchDB database you run.</td><td>Highest: run and secure a server.</td><td>People who already run a server.</td></tr>
+          <tr><th scope="row"><a href="/compare/obsidian-sync-vs-git">Git + GitSync.md</a></th><td>Git and a private GitHub repository are free. GitSync.md is free to download; $9.99 once to unlock on the US App Store.</td><td>No. You pull and push. iOS background work is best effort.</td><td>A repository you own, plus a local copy on each device.</td><td>Medium: the steps below.</td><td>Version history and a repo you control.</td></tr>
+          </tbody></table></div>
+        <p>Prefer the Git route? <a href="/v/web-homepage-150" target="_blank" rel="noopener">Get GitSync.md for iPhone and iPad →</a></p>
+        <p>Working Copy is another iPhone Git app that works for this route; see <a href="/compare/working-copy-alternatives">Working Copy alternatives</a> or the <a href="/compare/best-git-client-ios">best Git clients for iPhone and iPad</a>. All four methods are covered in <a href="/compare/obsidian-sync-alternatives">free alternatives to Obsidian Sync</a>.</p>
+        <h3>Which should you pick?</h3>
+        <ul>
+          <li><strong>Simplest:</strong> Obsidian Sync.</li>
+          <li><strong>No cloud at all:</strong> Syncthing, accepting that the iPhone side uses a third-party app and iOS background limits.</li>
+          <li><strong>Already run a server:</strong> Self-hosted LiveSync.</li>
+          <li><strong>Want version history and a repo you control:</strong> Git.</li>
+        </ul>
+
         <h2 id="choose">Is Git right for you?</h2>
         <ul>
-          <li><strong>iCloud</strong> needs no commands and works across Apple devices, but it is the thing you are trying to leave. <a href="/blog/obsidian-icloud-sync">Obsidian and iCloud sync</a> covers fixing it instead.</li>
-          <li><strong>Obsidian Sync</strong> is Obsidian’s paid service and needs no Git. See <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a> or the <a href="/compare/obsidian-sync-alternatives">free alternatives to Obsidian Sync</a>.</li>
           <li><strong>Git</strong> gives you commit history and a remote you control, at the cost of pulling and pushing yourself. <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git for Obsidian</a> lays out the trade-offs.</li>
+          <li><strong>iCloud</strong> needs no commands and works across Apple devices, but it is the thing you are trying to leave. <a href="/blog/obsidian-icloud-sync">Obsidian and iCloud sync</a> covers fixing it instead.</li>
         </ul>
+        <p>The rest of this guide sets up the Git route step by step.</p>
 
         <h2 id="requirements">What you need</h2>
         <ul>
@@ -159,7 +175,7 @@
         <p>The Mac commands below run in Terminal (zsh). GitSync.md does not run on the Mac: the Mac side is plain Git, plus the optional Obsidian Git plugin in step 6.</p>
 
         <h2 id="icloud">1. Get the vault out of iCloud on your Mac</h2>
-        <p>Obsidian’s help says <a href="https://obsidian.md/help/Getting+started/Sync+your+notes+across+devices" target="_blank" rel="noopener">not to sync one vault with more than one service</a>. On a Mac there is an easy way to break that rule by accident: if iCloud Drive syncs your Desktop and Documents folders, a vault in <code>~/Documents</code> is already in iCloud, even if you think of it as “Git only”.</p>
+        <p>Obsidian’s help says <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">not to sync one vault with more than one service</a>. On a Mac there is an easy way to break that rule by accident: if iCloud Drive syncs your Desktop and Documents folders, a vault in <code>~/Documents</code> is already in iCloud, even if you think of it as “Git only”.</p>
         <h3>Check the setting</h3>
         <ol>
           <li>Open <strong>System Settings</strong>, click your name at the top of the sidebar, then choose <strong>iCloud</strong> and <strong>Drive</strong>.</li>
@@ -267,6 +283,10 @@ git commit -m "Stop tracking .DS_Store"</code></pre>
         <p>Make sure you cloned into On My iPhone → Obsidian, then open the folder as a vault and restart Obsidian. See <a href="/blog/obsidian-vault-location">where Obsidian stores vaults on iPhone</a>.</p>
 
         <h2 id="faq">FAQ</h2>
+        <h3>Can I sync Obsidian between Mac and iPhone for free?</h3>
+        <p>Mostly. Git and a GitHub account with private repositories are free, but the iPhone app is a one-time $9.99 unlock for GitSync.md (US App Store). Syncthing is free on the Mac, but Möbius Sync is a paid iOS app, so check the current price. Obsidian Sync is a paid subscription, and Self-hosted LiveSync needs a server you run.</p>
+        <h3>Does any method sync automatically in the background on iPhone?</h3>
+        <p>iOS limits background work for every third-party method. Obsidian Sync runs inside the Obsidian app, while Syncthing clients, LiveSync and Git apps depend on when iOS lets them run. GitSync.md Background Sync is best effort; see <a href="/blog/obsidian-git-background-sync-iphone">what automatic Git sync can do on iPhone</a>.</p>
         <h3>Is it free?</h3>
         <p>Git and a GitHub account with private repositories are free. GitSync.md is free to download, with a one-time $9.99 unlock on iPhone and iPad and no subscription.</p>
         <h3>Is my vault private?</h3>
