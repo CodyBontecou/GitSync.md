@@ -72,7 +72,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Obsidian Publish alternatives: free and Git-based ways to publish your notes (2026)](https://gitsync.md/compare/obsidian-publish-alternatives): Quartz, Digital Garden, Flowershow, MkDocs Material and Hugo or Jekyll compared with Obsidian Publish by checked price, hosting, wikilinks, what gets published and updating from iPhone, with sources and a checked date.
 - [Free Obsidian Sync alternatives](https://gitsync.md/compare/obsidian-sync-alternatives): is Obsidian Sync free (no), and the free options (iCloud, Git, Syncthing, Self-hosted LiveSync, Remotely Save) compared by device, real cost, history, conflicts and iPhone caveats.
 - [Self-hosted LiveSync vs Remotely Save vs Git](https://gitsync.md/compare/livesync-vs-remotely-save-vs-git): the three free do-it-yourself Obsidian sync methods compared by backend, iPhone and Android support, conflicts, version history and price.
-- [iCloud vs Git for Obsidian](https://gitsync.md/compare/icloud-vs-git-obsidian): Device compatibility, folder locations, history, privacy, and switching methods.
+- [Obsidian Sync vs iCloud vs Git](https://gitsync.md/compare/icloud-vs-git-obsidian): Three-way verdict with sourced prices, platforms, history, encryption, and switching methods.
 - [Obsidian Sync vs Git](https://gitsync.md/compare/obsidian-sync-vs-git): Integrated sync compared with explicit Git commits.
 
 ## Tools
