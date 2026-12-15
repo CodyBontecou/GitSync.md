@@ -205,6 +205,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gitsync.md/blog/sync-obsidian-linux-iphone-github</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gitsync.md/blog/sync-obsidian-windows-android-github</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
