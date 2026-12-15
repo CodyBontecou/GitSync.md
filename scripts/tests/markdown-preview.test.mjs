@@ -127,3 +127,76 @@ test('export document is a standalone page with an optional style block', () => 
   const doc = md.exportDocument('# A <b>', false);
   assert.match(doc, /^<!doctype html>[\s\S]*<title>A &lt;b&gt;<\/title>[\s\S]*<h1>A &lt;b&gt;<\/h1>/);
 });
+
+test('GitHub heading slugs: case, punctuation, non-ASCII and emoji', () => {
+  assert.equal(md.githubSlug('Getting Started'), 'getting-started');
+  assert.equal(md.githubSlug('What’s new? (v2.0)'), 'whats-new-v20');
+  assert.equal(md.githubSlug('Café menu'), 'café-menu');
+  assert.equal(md.githubSlug('🚀 Launch'), '-launch');
+  assert.equal(md.githubSlug('snake_case and **bold** `code`'), 'snake_case-and-bold-code');
+  assert.equal(md.githubSlug('A [link](https://x.test) here'), 'a-link-here');
+  assert.equal(md.githubSlug('日本語 ノート'), '日本語-ノート');
+});
+
+test('duplicate headings get -1, -2 and ids appear only in the GitHub preview', () => {
+  const src = '# Options\n\n## Options\n\nOptions\n-------\n\n## Options-1';
+  assert.deepEqual(Array.from(md.headings(src).map((h) => h.slug)), ['options', 'options-1', 'options-2', 'options-1-1']);
+  const out = gh(src);
+  assert.match(out, /<h1 id="gh-options">Options <a class="anchor" href="#gh-options" aria-hidden="true"/);
+  assert.match(out, /<h2 id="gh-options-2">/);
+  assert.doesNotMatch(ob(src), /id=|class="anchor"/);
+  assert.doesNotMatch(md.exportFragment(src, false), /id=|class="anchor"/);
+});
+
+test('README checks flag a broken #anchor and suggest the closest heading', () => {
+  const rows = md.checks('# Title\n\n## Install\n\nSee [Installation](#installation) and [ok](#install) and [top](#Title).\n');
+  const broken = rows.filter((r) => r.kind === 'broken in-page link');
+  assert.equal(broken.length, 1);
+  assert.equal(broken[0].line, 5);
+  assert.match(broken[0].note, /Closest heading: Install \(#install\)/);
+});
+
+test('README checks list relative paths without calling them broken', () => {
+  const rows = md.checks('![logo](images/a.png)\n[doc](./docs/x.md) [up](../y.md "t") [root](/z.md)\n[abs](https://github.com/o/r/blob/main/a.md) [web](https://example.com)\n');
+  const rel = rows.filter((r) => /^relative/.test(r.kind));
+  assert.deepEqual(Array.from(rel.map((r) => r.found)), ['images/a.png', './docs/x.md', '../y.md', '/z.md']);
+  assert.equal(rel[0].kind, 'relative image');
+  rel.forEach((r) => assert.doesNotMatch(r.note + r.kind, /broken/i));
+  assert.equal(rows.filter((r) => r.kind === 'absolute GitHub link').length, 1);
+  assert.equal(rows.length, 5);
+});
+
+test('README checks name only the GFM disallowed raw HTML tags and skip code', () => {
+  const rows = md.checks('<script>x</script> <div>ok</div> <IFRAME src=a></IFRAME>\n`<style>` here\n```\n<script>\n```\n');
+  assert.deepEqual(Array.from(rows.map((r) => [r.line, r.found]), (p) => Array.from(p)), [[1, '<script>'], [1, '<iframe>']]);
+});
+
+test('README checks ignore links in code and front matter offsets keep line numbers', () => {
+  const rows = md.checks('---\ntitle: x\n---\n# A\n\n[x](#nope)\n```\n[y](#nope2)\n```\n');
+  assert.deepEqual(Array.from(rows.map((r) => r.line)), [6]);
+});
+
+test('table of contents is nested Markdown links to the generated anchors', () => {
+  const src = '# Acme\n\n## Install\n\n### Options\n\n## Usage\n\n### Options\n\n#### Deep [x]\n';
+  assert.equal(md.toc(src), [
+    '- [Acme](#acme)',
+    '  - [Install](#install)',
+    '    - [Options](#options)',
+    '  - [Usage](#usage)',
+    '    - [Options](#options-1)',
+    '      - [Deep \\[x\\]](#deep-x)',
+    ''
+  ].join('\n'));
+  assert.equal(md.toc('no headings'), '');
+});
+
+test('sample README has a duplicate heading, one broken anchor, a relative image, an alert and a task list', () => {
+  const s = md.SAMPLE_README;
+  const slugs = md.headings(s).map((h) => h.slug);
+  assert.ok(slugs.includes('options') && slugs.includes('options-1'));
+  const rows = md.checks(s);
+  assert.equal(rows.filter((r) => r.kind === 'broken in-page link').length, 1);
+  assert.ok(rows.some((r) => r.kind === 'relative image' && r.found === 'images/logo.png'));
+  assert.match(gh(s), /markdown-alert-note/);
+  assert.match(gh(s), /contains-task-list/);
+});

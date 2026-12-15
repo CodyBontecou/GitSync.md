@@ -8,33 +8,33 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-<title>Markdown Preview for GitHub and Obsidian</title>
-<meta name="description" content="Free Markdown preview that runs in your browser: paste a note and see it the way GitHub and Obsidian each render it, see what changes on GitHub, and copy or download the HTML.">
+<title>Markdown Live Preview for GitHub READMEs and Obsidian Notes</title>
+<meta name="description" content="Markdown live preview as you type, with GitHub heading anchors, broken-link checks and an Obsidian view. Free, in your browser, nothing uploaded.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cody Bontecou">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://gitsync.md/tools/markdown-preview">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GitSync.md">
-<meta property="og:title" content="Markdown Preview for GitHub and Obsidian">
-<meta property="og:description" content="Free Markdown preview that runs in your browser: paste a note and see it the way GitHub and Obsidian each render it, see what changes on GitHub, and copy or download the HTML.">
+<meta property="og:title" content="Markdown Live Preview for GitHub READMEs and Obsidian Notes">
+<meta property="og:description" content="Markdown live preview as you type, with GitHub heading anchors, broken-link checks and an Obsidian view. Free, in your browser, nothing uploaded.">
 <meta property="og:url" content="https://gitsync.md/tools/markdown-preview">
 <meta property="og:image" content="https://gitsync.md/social/tools/markdown-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="GitSync.md free tool card: Markdown Preview for GitHub and Obsidian">
+<meta property="og:image:alt" content="GitSync.md free tool card: Markdown Live Preview for GitHub READMEs and Obsidian Notes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Markdown Preview for GitHub and Obsidian">
-<meta name="twitter:description" content="Free Markdown preview that runs in your browser: paste a note and see it the way GitHub and Obsidian each render it, see what changes on GitHub, and copy or download the HTML.">
+<meta name="twitter:title" content="Markdown Live Preview for GitHub READMEs and Obsidian Notes">
+<meta name="twitter:description" content="Markdown live preview as you type, with GitHub heading anchors, broken-link checks and an Obsidian view. Free, in your browser, nothing uploaded.">
 <meta name="twitter:image" content="https://gitsync.md/social/tools/markdown-preview.png">
-<meta name="twitter:image:alt" content="GitSync.md free tool card: Markdown Preview for GitHub and Obsidian">
+<meta name="twitter:image:alt" content="GitSync.md free tool card: Markdown Live Preview for GitHub READMEs and Obsidian Notes">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Markdown preview for GitHub and Obsidian",
-  "description": "Free Markdown preview that runs in your browser: paste a note and see it the way GitHub and Obsidian each render it, see what changes on GitHub, and copy or download the HTML.",
+  "name": "Markdown live preview for GitHub READMEs and Obsidian notes",
+  "description": "Markdown live preview as you type, with GitHub heading anchors, broken-link checks and an Obsidian view. Free, in your browser, nothing uploaded.",
   "url": "https://gitsync.md/tools/markdown-preview",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any (runs in a web browser)",
@@ -42,7 +42,7 @@
   "isAccessibleForFree": true,
   "inLanguage": "en",
   "datePublished": "2026-11-28",
-  "dateModified": "2026-11-28",
+  "dateModified": "2026-12-15",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -138,6 +138,8 @@
 .md-ob .callout-abstract, .md-ob .callout-tip { --c: 0,160,170; } .md-ob .callout-info, .md-ob .callout-todo { --c: 8,109,221; }
 .md-ob .callout-success { --c: 8,185,78; } .md-ob .callout-question, .md-ob .callout-warning, .md-ob .callout-example { --c: 224,133,0; }
 .md-ob .callout-failure, .md-ob .callout-danger, .md-ob .callout-bug { --c: 233,49,71; } .md-ob .callout-quote { --c: 158,158,158; } .md-ob .callout-example { --c: 120,82,238; }
+.md-out .anchor { margin-left: .25em; font-weight: 400; text-decoration: none; color: #59636e; visibility: hidden; }
+.md-out :is(h1,h2,h3,h4,h5,h6):hover .anchor { visibility: visible; }
 .changes-scroll { overflow-x: auto; border: 2px solid var(--line); border-radius: 8px; background: var(--paper); }
 .changes-scroll table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; line-height: 1.5; }
 .changes-scroll th, .changes-scroll td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -213,6 +215,22 @@
         "@type": "Answer",
         "text": "Yes. Load the page once, and conversion, Copy HTML and Download .html all run in your browser without a connection."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this exactly how GitHub renders it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This page is an approximation that follows the GitHub Flavored Markdown spec and GitHub Docs. Fonts and spacing differ, and Mermaid diagrams and math are shown as source instead of being drawn. Only GitHub’s own Preview tab, or the file on github.com, is exact."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I link to a heading in a README?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write [text](#anchor), where the anchor is the heading in lowercase with spaces as hyphens and punctuation removed, and repeated headings end in -1, -2. For ## Getting Started the link is [text](#getting-started). Paste the file here and use Copy table of contents to get a list of links with the anchors filled in."
+      }
     }
   ]
 }
@@ -238,14 +256,14 @@
   <div class="container guide-layout tool-layout">
       <header class="article-hero">
         <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Markdown preview</li></ol></nav>
-      <h1>Markdown preview: see a note the way GitHub and Obsidian show it.</h1>
-      <p class="subtitle">Paste a note, or open a .md file, and see it rendered twice: once as GitHub shows it, once as Obsidian shows it. It is free, runs in your browser and uploads nothing.</p>
-      <div class="meta-line"><time datetime="2026-11-28">November 28, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Free tool · Runs in your browser</span></div>
+      <h1>Markdown live preview for GitHub READMEs and Obsidian notes</h1>
+      <p class="subtitle">Paste or type Markdown and see it rendered as GitHub shows it, with the heading anchors GitHub generates, a list of in-page links that point nowhere, and an Obsidian view next to it. Nothing is uploaded.</p>
+      <div class="meta-line"><time datetime="2026-12-15">Updated December 15, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Free tool · Runs in your browser</span></div>
     </div>
       </header>
       <aside class="guide-aside" aria-label="Tool sidebar">
         <div class="guide-aside-sticky">
-        <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#tool">The tool</a></li><li><a href="#changes">What changes on GitHub</a></li><li><a href="#syntax">Obsidian syntax GitHub doesn’t render</a></li><li><a href="#html">Convert Markdown to HTML</a></li><li><a href="#phone">Preview before you push</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Checked against</a></li></ol></nav>
+        <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#tool">The tool</a></li><li><a href="#readme-checks">README checks</a></li><li><a href="#preview-readme">How do I preview a README before I commit it?</a></li><li><a href="#anchors">How does GitHub make heading links?</a></li><li><a href="#relative">Why do relative links and images break on GitHub?</a></li><li><a href="#changes">What changes on GitHub</a></li><li><a href="#syntax">Obsidian syntax GitHub doesn’t render</a></li><li><a href="#html">Convert Markdown to HTML</a></li><li><a href="#phone">Edit and preview a README from your phone</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Checked against</a></li></ol></nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Edit and push Markdown from your phone with GitSync.md.</p>
           <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
@@ -255,10 +273,10 @@
         </div>
       </aside>
       <article class="article-body">
-        <p><strong>Short answer:</strong> paste your Markdown below. The GitHub preview shows how GitHub renders a <code>.md</code> file, the Obsidian preview shows the same note the Obsidian way, and the panel underneath lists every Obsidian-only construct with its line number and what GitHub shows instead. <strong>Everything runs in this page. Nothing is uploaded, and your text is not saved.</strong></p>
+        <p><strong>Short answer:</strong> paste your README or note below. The GitHub preview shows how GitHub renders a <code>.md</code> file and gives each heading the anchor GitHub would. The README checks list in-page links that match no heading, relative links and images to verify, and raw HTML GitHub filters. The panel under that lists every Obsidian-only construct with its line number. <strong>Everything runs in this page. Nothing is uploaded, and your text is not saved.</strong> Only GitHub’s own renderer is exact; this page approximates it.</p>
 
         <section class="calc" id="tool" aria-labelledby="tool-heading">
-          <h2 id="tool-heading" style="margin-top:0">Preview a note</h2>
+          <h2 id="tool-heading" style="margin-top:0">Markdown live preview</h2>
 
           <label class="field-label" for="mp-src">Markdown</label>
           <textarea id="mp-src" rows="10" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste Markdown here"></textarea>
@@ -266,6 +284,7 @@
             <label class="tool-btn secondary file-btn" for="mp-file">Open a .md file</label>
             <input type="file" id="mp-file" class="visually-hidden-input" accept=".md,.markdown,.txt,text/markdown,text/plain">
             <button type="button" class="tool-btn secondary" id="mp-sample">Load sample note</button>
+            <button type="button" class="tool-btn secondary" id="mp-sample-readme">Load sample README</button>
             <button type="button" class="tool-btn secondary" id="mp-clear">Clear</button>
           </div>
           <p class="status" id="mp-status" aria-live="polite"></p>
@@ -281,7 +300,7 @@
             <div class="pane pane-obsidian"><p class="pane-label">Obsidian preview</p><div class="md-out md-ob" id="mp-obsidian" tabindex="0" role="region" aria-label="Obsidian preview"></div></div>
             <div class="pane pane-html"><p class="pane-label">HTML source (GitHub-flavored)</p><textarea id="mp-html" readonly rows="14" spellcheck="false" aria-label="HTML source"></textarea></div>
           </div>
-          <p class="hint">These previews are drawn by this page, not by GitHub or Obsidian, so fonts and spacing differ. Images are shown as placeholders and never fetched. Mermaid diagrams, math (<code>$…$</code>, <code>$$…$$</code>) and HTML inside Markdown are shown as source: the real GitHub renders them, this preview does not.</p>
+          <p class="hint">These previews are drawn by this page, not by GitHub or Obsidian, so fonts and spacing differ. Images are shown as placeholders and never fetched. The # beside each GitHub heading is its anchor link. Mermaid diagrams, math (<code>$…$</code>, <code>$$…$$</code>) and HTML inside Markdown are shown as source: the real GitHub renders them, this preview does not.</p>
 
           <h3>Copy or download the HTML</h3>
           <div class="actions">
@@ -291,10 +310,46 @@
           <label class="check-line" for="mp-style"><input type="checkbox" id="mp-style"> Include a minimal style block</label>
           <p class="status" id="mp-action-status" aria-live="polite"></p>
 
+          <h2 id="readme-checks">README checks</h2>
+          <p class="hint" style="margin-top:0">Checks the way GitHub will treat this file. Line numbers count from the top of your text. This page can’t see your repository, so it never says a relative path is broken.</p>
+          <div class="actions">
+            <button type="button" class="tool-btn" id="mp-toc">Copy table of contents</button>
+          </div>
+          <p class="status" id="mp-toc-status" aria-live="polite"></p>
+          <p class="status" id="mp-checks-summary" aria-live="polite"></p>
+          <div id="mp-checks"></div>
+
           <h2 id="changes">What changes on GitHub</h2>
           <p class="status" id="mp-changes-summary" aria-live="polite"></p>
           <div id="mp-changes"></div>
         </section>
+
+        <h2 id="preview-readme">How do I preview a README before I commit it?</h2>
+        <p>Three routes work, and only the last one uses GitHub’s own renderer, so it is the exact one.</p>
+        <ol>
+          <li><strong>This page.</strong> Paste the file above. You get a live preview, the heading anchors, the README checks and an Obsidian view, with nothing uploaded. It follows the <a href="https://github.github.com/gfm/" target="_blank" rel="noopener">GitHub Flavored Markdown spec</a> and GitHub Docs, but it is an approximation.</li>
+          <li><strong>VS Code’s built-in preview.</strong> Open the <code>.md</code> file and press <kbd>Ctrl</kbd>+<kbd>K</kbd> then <kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>K</kbd> then <kbd>V</kbd> on macOS) to open the preview to the side. See <a href="https://code.visualstudio.com/docs/languages/markdown" target="_blank" rel="noopener">Markdown and Visual Studio Code</a>.</li>
+          <li><strong>GitHub’s Preview tab.</strong> When you edit a file on github.com, the editor has a Preview tab that renders it with GitHub’s renderer. See <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" target="_blank" rel="noopener">GitHub Docs, Basic writing and formatting syntax</a>.</li>
+        </ol>
+
+        <h2 id="anchors">How does GitHub make heading links?</h2>
+        <p>GitHub gives every heading an anchor: it lowercases the text, replaces spaces with hyphens and removes other punctuation, and adds <code>-1</code>, <code>-2</code> and so on to repeated headings. A link to it is <code>[text](#anchor)</code>. These rules come from the “Section links” part of <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" target="_blank" rel="noopener">GitHub Docs, Basic writing and formatting syntax</a>; the preview on this page applies them and shows a # beside each heading.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Heading to anchor examples">
+        <table>
+          <thead><tr><th scope="col">Heading</th><th scope="col">Anchor</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>## Getting Started</code></th><td><code>#getting-started</code></td><td>Lowercase, space becomes a hyphen.</td></tr>
+            <tr><th scope="row"><code>## What’s new?</code></th><td><code>#whats-new</code></td><td>Punctuation is removed.</td></tr>
+            <tr><th scope="row"><code>## Café menu</code></th><td><code>#café-menu</code></td><td>Letters from other languages are kept.</td></tr>
+            <tr><th scope="row"><code>## 🚀 Launch</code></th><td><code>#-launch</code></td><td>The emoji is removed; its space becomes a hyphen.</td></tr>
+            <tr><th scope="row"><code>## Options</code> (first)</th><td><code>#options</code></td><td>First use of the text.</td></tr>
+            <tr><th scope="row"><code>## Options</code> (second)</th><td><code>#options-1</code></td><td>Repeats get <code>-1</code>, then <code>-2</code>.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h2 id="relative">Why do relative links and images break on GitHub?</h2>
+        <p>A relative link or image path such as <code>./docs/setup.md</code> or <code>images/logo.png</code> is resolved from the folder of the file that contains it, on the branch you are viewing. <code>../</code> goes up one folder. If the file isn’t at that path on that branch, the link or image breaks, and moving the README without moving what it points to is the usual cause. <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener">GitHub Docs, About READMEs</a> describes relative links and image paths. This page can’t see your repository, so the README checks list each relative path for you to confirm; they are never reported as broken.</p>
 
         <h2 id="syntax">Obsidian syntax that GitHub doesn’t render</h2>
         <p>GitHub renders <a href="https://github.github.com/gfm/" target="_blank" rel="noopener">GitHub Flavored Markdown</a>, plus a few extras its docs describe: alerts, task lists and footnotes. Obsidian adds its own syntax on top of Markdown. When a vault is pushed to GitHub, that extra syntax shows as typed.</p>
@@ -317,9 +372,9 @@
         <p>The <strong>HTML source</strong> tab shows the GitHub-flavored output for your note. <strong>Copy HTML</strong> puts exactly that text on your clipboard. <strong>Download .html</strong> saves a complete page (with <code>&lt;!doctype html&gt;</code>, a <code>&lt;title&gt;</code> taken from the first H1, and the same body) from a Blob in your browser, so no server is involved.</p>
         <p>By default the HTML has no styles, so it picks up the styles of wherever you paste it. Tick “Include a minimal style block” to add a short <code>&lt;style&gt;</code> block with readable defaults for text, tables, code and alerts. The output follows GitHub rather than Obsidian: tables, task lists, strikethrough, footnotes, alerts and front matter as a table. Obsidian-only syntax stays as typed, as in the GitHub preview. Images become <code>&lt;img&gt;</code> tags with the URL you wrote. Raw HTML, Mermaid and math are output as escaped code blocks, not rendered, so the converter never passes your HTML through.</p>
 
-        <h2 id="phone">Preview notes before you push from your phone</h2>
-        <p>With GitSync.md, you edit and commit Markdown in a repository on your iPhone, iPad or Android phone, then push to GitHub, GitLab, Bitbucket, Gitea or Forgejo. Paste a note into this page first if you want to know how it will look on GitHub. The setup guides: <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>, <a href="/blog/share-obsidian-vault-github">share an Obsidian vault with others using GitHub</a> and <a href="/blog/publish-obsidian-quartz-iphone">publish an Obsidian vault as a website</a>. To fix a table, use the <a href="/tools/markdown-table-generator">Markdown table generator</a>; to compare two versions of a note, use the <a href="/tools/markdown-diff">Markdown diff</a>.</p>
-        <p>Edit and push Markdown from your phone with GitSync.md: <a href="/v/web-homepage-138" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>. iPhone + iPad and Android: free to download, $19.99 once to unlock.</p>
+        <h2 id="phone">Edit and preview a README from your phone</h2>
+        <p>With GitSync.md, you clone a repository to your iPhone, iPad or Android phone, edit the <code>.md</code> file, then commit and push to GitHub, GitLab, Bitbucket, Gitea or Forgejo. Open the repo in GitSync.md, edit the file, paste it into this page to check it, then commit and push. For the steps on a phone, see <a href="/blog/edit-markdown-github-iphone">Edit Markdown files in a GitHub repo on iPhone</a>. The setup guides: <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>, <a href="/blog/share-obsidian-vault-github">share an Obsidian vault with others using GitHub</a> and <a href="/blog/publish-obsidian-quartz-iphone">publish an Obsidian vault as a website</a>. To fix a table, use the <a href="/tools/markdown-table-generator">Markdown table generator</a>; to compare two versions of a note, use the <a href="/tools/markdown-diff">Markdown diff</a>; to check a name before you push, use the <a href="/tools/filename-checker">filename checker</a>.</p>
+        <p>Edit a README or note on your phone, then commit and push with GitSync.md: <a href="/v/web-homepage-138" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>. iPhone + iPad and Android: free to download, $19.99 once to unlock.</p>
 
         <p>Next step: <a href="/blog/edit-markdown-github-iphone">Edit Markdown files in a GitHub repo on iPhone</a> compares the ways to change a file and push it.</p>
 
@@ -333,11 +388,18 @@
         <h3>Can I convert Markdown to HTML offline?</h3>
         <p>Yes. Load this page once, and conversion, Copy HTML and Download .html all run in your browser without a connection.</p>
 
+        <h3>Is this exactly how GitHub renders it?</h3>
+        <p>No. This page is an approximation that follows the GitHub Flavored Markdown spec and GitHub Docs. Fonts and spacing differ, and Mermaid diagrams and math are shown as source instead of being drawn. Only GitHub’s own Preview tab, or the file on github.com, is exact.</p>
+        <h3>How do I link to a heading in a README?</h3>
+        <p>Write <code>[text](#anchor)</code>, where the anchor is the heading in lowercase with spaces as hyphens and punctuation removed, and repeated headings end in <code>-1</code>, <code>-2</code>. For <code>## Getting Started</code> the link is <code>[text](#getting-started)</code>. Paste the file here and use Copy table of contents to get a list of links with the anchors filled in.</p>
+
         <h2 id="sources">Checked against</h2>
-        <p>Updated <time datetime="2026-11-28">November 28, 2026</time>. Checked against:</p>
+        <p>Updated <time datetime="2026-12-15">December 15, 2026</time>. Checked against:</p>
         <ul>
-          <li><a href="https://github.github.com/gfm/" target="_blank" rel="noopener">GitHub Flavored Markdown spec</a></li>
-          <li><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" target="_blank" rel="noopener">GitHub Docs, Basic writing and formatting syntax</a> (alerts, task lists, footnotes, hidden comments)</li>
+          <li><a href="https://github.github.com/gfm/" target="_blank" rel="noopener">GitHub Flavored Markdown spec</a> (including “Disallowed Raw HTML”)</li>
+          <li><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" target="_blank" rel="noopener">GitHub Docs, Basic writing and formatting syntax</a> (section links, relative links, alerts, task lists, footnotes, hidden comments)</li>
+          <li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" target="_blank" rel="noopener">GitHub Docs, About READMEs</a> (relative links and image paths)</li>
+          <li><a href="https://code.visualstudio.com/docs/languages/markdown" target="_blank" rel="noopener">Markdown and Visual Studio Code</a></li>
           <li><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-tables" target="_blank" rel="noopener">GitHub Docs, Organizing information with tables</a></li>
           <li><a href="https://obsidian.md/help/syntax" target="_blank" rel="noopener">Obsidian Help, Basic formatting syntax</a> (highlights, comments, footnotes, task lists)</li>
           <li><a href="https://obsidian.md/help/callouts" target="_blank" rel="noopener">Obsidian Help, Callouts</a></li>
@@ -348,6 +410,10 @@
 
         <div class="related-card"><h2 id="next">Related guides</h2><ul>
           <li><a href="/tools/markdown-table-generator">Markdown table generator for GitHub and Obsidian</a></li>
+          <li><a href="/blog/edit-markdown-github-iphone">Edit Markdown files in a GitHub repo on iPhone</a></li>
+          <li><a href="/tools/wikilink-converter">Wikilink converter</a></li>
+          <li><a href="/tools/frontmatter-validator">YAML frontmatter validator</a></li>
+          <li><a href="/tools/filename-checker">Cross-platform filename checker</a></li>
           <li><a href="/tools/markdown-diff">Markdown diff: compare two versions of a note</a></li>
           <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>
           <li><a href="/blog/share-obsidian-vault-github">Share an Obsidian vault with others using GitHub</a></li>
@@ -450,6 +516,39 @@ var MdPreview = (function () {
     "A claim with a footnote.[^1]",
     "",
     "[^1]: GitHub renders footnotes at the bottom of the file.",
+    ""
+  ].join("\n");
+
+  var SAMPLE_README = [
+    "# Acme CLI",
+    "",
+    "![Acme logo](images/logo.png)",
+    "",
+    "A small command-line tool for tidying notes. Jump to [Installation](#installation), [Usage](#usage) or read the [contributing guide](./docs/contributing.md).",
+    "",
+    "> [!NOTE]",
+    "> Requires Node 20 or newer.",
+    "",
+    "## Install",
+    "",
+    "```sh",
+    "npm install -g acme-cli",
+    "```",
+    "",
+    "## Usage",
+    "",
+    "### Options",
+    "",
+    "Run `acme --help` to list every flag.",
+    "",
+    "## Contributing",
+    "",
+    "### Options",
+    "",
+    "- [x] Fork the repo",
+    "- [ ] Open a pull request",
+    "",
+    "The full source is at [src/index.js](https://github.com/example/acme-cli/blob/main/src/index.js).",
     ""
   ].join("\n");
 
@@ -640,6 +739,42 @@ var MdPreview = (function () {
     return '<div class="notrendered">' + pre + '<p class="nr-note">' + who + " renders this" + (what ? " (" + what + ")" : "") + "; this preview shows the source.</p></div>";
   }
 
+  /* ---------- GitHub heading anchors ---------- */
+  // GitHub Docs, "Section links": lowercase the text, spaces become hyphens, other punctuation
+  // is removed, and repeated headings get -1, -2 ... added.
+  function plainHeading(raw) {
+    return String(raw)
+      .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, "$2")
+      .replace(/<\/?[A-Za-z][^>]*>/g, "")
+      .replace(/\\([\\`*_{}\[\]()#+\-.!|~<>=%$^])/g, "$1")
+      .replace(/(^|[^\w])_+([^_]+?)_+(?=[^\w]|$)/g, "$1$2")
+      .replace(/\*+|~~/g, "")
+      .replace(/\s+/g, " ").trim();
+  }
+  function githubSlug(text) {
+    return plainHeading(text).toLowerCase().replace(/[^\p{L}\p{N}\p{Pc} \-]/gu, "").replace(/ /g, "-");
+  }
+  function makeSlugger() {
+    var seen = Object.create(null);
+    return function (text) {
+      var base = githubSlug(text), slug = base;
+      while (slug in seen) { seen[base]++; slug = base + "-" + seen[base]; }
+      seen[slug] = 0;
+      return slug;
+    };
+  }
+  function heading(level, raw, o) {
+    var inner = inline(raw, o), tag = "h" + level;
+    if (o.obsidian || !(o.anchors || o.heads)) return "<" + tag + ">" + inner + "</" + tag + ">";
+    var slug = o.slugger(raw);
+    if (o.heads) o.heads.push({ level: level, text: plainHeading(raw), slug: slug });
+    if (!o.anchors) return "<" + tag + ">" + inner + "</" + tag + ">";
+    var id = esc(o.prefix + slug);
+    return "<" + tag + ' id="' + id + '">' + inner + ' <a class="anchor" href="#' + id + '" aria-hidden="true" tabindex="-1">#</a></' + tag + ">";
+  }
+
   /* ---------- blocks ---------- */
   function blocks(lines, o) {
     var out = [], n = lines.length, i = 0;
@@ -701,7 +836,7 @@ var MdPreview = (function () {
       }
 
       if ((m = headRe.exec(l))) {
-        out.push("<h" + m[1].length + ">" + inline(m[2] || "", o) + "</h" + m[1].length + ">");
+        out.push(heading(m[1].length, m[2] || "", o));
         i++;
         continue;
       }
@@ -768,7 +903,7 @@ var MdPreview = (function () {
           var sm = /^ {0,3}(=+|-+)[ \t]*$/.exec(lines[i]);
           if (sm) {
             var lvl = sm[1].charAt(0) === "=" ? 1 : 2;
-            out.push("<h" + lvl + ">" + inline(para.join("\n"), o) + "</h" + lvl + ">");
+            out.push(heading(lvl, para.join("\n"), o));
             i++; done = true; break;
           }
           if (startsBlock(i)) break;
@@ -826,7 +961,8 @@ var MdPreview = (function () {
   /* ---------- public render ---------- */
   function render(src, opts) {
     opts = opts || {};
-    var o = { obsidian: !!opts.obsidian, preview: !!opts.preview, prefix: opts.prefix || "", fn: { defs: {}, order: [] } };
+    var o = { obsidian: !!opts.obsidian, preview: !!opts.preview, prefix: opts.prefix || "", fn: { defs: {}, order: [] }, slugger: makeSlugger(), heads: opts.headings || null };
+    o.anchors = o.preview && !o.obsidian;
     var lines = String(src).replace(/\r\n?/g, "\n").split("\n");
     var front = "", fm = parseFrontMatter(lines);
     if (fm) {
@@ -898,6 +1034,95 @@ var MdPreview = (function () {
     return rows;
   }
 
+  /* ---------- README checks ---------- */
+  // GFM spec, "Disallowed Raw HTML (extension)": these tags are filtered by GitHub.
+  var DISALLOWED_TAGS = ["title", "textarea", "style", "xmp", "iframe", "noembed", "noframes", "script", "plaintext"];
+  var DISALLOWED_RE = new RegExp("<(" + DISALLOWED_TAGS.join("|") + ")(?=[\\s>/]|$)", "gi");
+  var BLOB_RE = /^https?:\/\/(?:www\.)?github\.com\/[^\/\s]+\/[^\/\s]+\/blob\/[^\/\s]+\/\S+/i;
+
+  function editDistance(a, b) {
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function closestHeading(slug, heads) {
+    var best = null, bestD = 1e9;
+    heads.forEach(function (h) { var d = editDistance(slug, h.slug); if (d < bestD) { bestD = d; best = h; } });
+    return best && bestD <= Math.max(3, Math.ceil(slug.length / 2)) ? best : null;
+  }
+
+  function headings(src) {
+    var list = [];
+    render(src, { obsidian: false, preview: false, headings: list });
+    return list;
+  }
+
+  function checks(src) {
+    var lines = String(src).replace(/\r\n?/g, "\n").split("\n"), rows = [], fm = parseFrontMatter(lines);
+    var heads = headings(src), known = Object.create(null), fence = null, i, l, m;
+    heads.forEach(function (h) { known[h.slug] = true; });
+    function add(line, kind, found, note) { rows.push({ line: line, kind: kind, found: clip(found), note: note }); }
+    function link(ln, isImg, dest) {
+      dest = dest.trim();
+      if (dest.charAt(0) === "<" && dest.charAt(dest.length - 1) === ">") dest = dest.slice(1, -1).trim();
+      if (!dest) return;
+      if (dest.charAt(0) === "#") {
+        var raw = dest.slice(1);
+        if (!raw) return;
+        var slug;
+        try { slug = decodeURIComponent(raw); } catch (e) { slug = raw; }
+        slug = slug.toLowerCase();
+        if (known[slug]) return;
+        var near = closestHeading(slug, heads);
+        add(ln, "broken in-page link", dest, "No heading on this page has the anchor #" + slug + "." +
+          (near ? " Closest heading: " + near.text + " (#" + near.slug + ")." : heads.length ? "" : " This note has no headings."));
+      } else if (/^[a-z][a-z0-9+.\-]*:/i.test(dest) || dest.slice(0, 2) === "//") {
+        if (BLOB_RE.test(dest)) add(ln, "absolute GitHub link", dest, "Information only: a link to a file in a repository on github.com. If it points into this repository, a relative path (for example docs/file.md) also works on forks and other branches.");
+      } else {
+        add(ln, isImg ? "relative image" : "relative link", dest, "Resolved against the file’s folder in the repo" + (dest.charAt(0) === "/" ? " (a leading / means the repo root)" : "") + ". This page can’t see your repo, so check the path exists on the branch you view.");
+      }
+    }
+    for (i = fm ? fm.end + 1 : 0; i < lines.length; i++) {
+      l = lines[i];
+      if (fence) {
+        if (new RegExp("^ {0,3}" + (fence.ch === "`" ? "`" : "~") + "{" + fence.len + ",}[ \\t]*$").test(l)) fence = null;
+        continue;
+      }
+      if ((m = fenceRe.exec(l))) { fence = { ch: m[1].charAt(0), len: m[1].length }; continue; }
+      var t = l.replace(/\\./g, "  ").replace(/(`+)[^`]([\s\S]*?[^`])?\1(?!`)/g, function (x) { return new Array(x.length + 1).join(" "); });
+      var ln = i + 1, lm;
+      var linkRe = /(!?)\[([^\]]*)\]\(\s*(<[^>]*>|[^\s)]*)(?:\s+"[^"]*")?\s*\)/g;
+      while ((lm = linkRe.exec(t))) link(ln, lm[1] === "!", lm[3]);
+      if ((lm = /^ {0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)/.exec(t))) link(ln, false, lm[1]);
+      var seen = {}, hm;
+      DISALLOWED_RE.lastIndex = 0;
+      while ((hm = DISALLOWED_RE.exec(t))) {
+        var tag = hm[1].toLowerCase();
+        if (seen[tag]) continue;
+        seen[tag] = true;
+        add(ln, "raw HTML removed", "<" + tag + ">", "The GFM spec’s “Disallowed Raw HTML” extension names <" + tag + ">, so GitHub does not render it as HTML.");
+      }
+    }
+    return rows;
+  }
+
+  // A nested Markdown list of the headings, linking to the anchors GitHub generates.
+  function toc(src) {
+    var stack = [], out = [];
+    headings(src).forEach(function (h) {
+      if (!h.text) return;
+      while (stack.length && stack[stack.length - 1] >= h.level) stack.pop();
+      stack.push(h.level);
+      out.push(new Array(stack.length).join("  ") + "- [" + h.text.replace(/([\[\]\\])/g, "\\$1") + "](#" + h.slug + ")");
+    });
+    return out.join("\n") + (out.length ? "\n" : "");
+  }
+
   function pageTitle(src) {
     var m = /^ {0,3}#[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$/m.exec(String(src));
     return m ? m[1].replace(/[`*_~\[\]]/g, "") : "Markdown preview";
@@ -915,7 +1140,7 @@ var MdPreview = (function () {
       render(src, { obsidian: false, preview: false, prefix: "" }) + "\n</body>\n</html>\n";
   }
 
-  return { render: render, findings: findings, exportFragment: exportFragment, exportDocument: exportDocument, pageTitle: pageTitle, esc: esc, safeUrl: safeUrl, SAMPLE: SAMPLE };
+  return { render: render, findings: findings, checks: checks, headings: headings, toc: toc, githubSlug: githubSlug, SAMPLE_README: SAMPLE_README, exportFragment: exportFragment, exportDocument: exportDocument, pageTitle: pageTitle, esc: esc, safeUrl: safeUrl, SAMPLE: SAMPLE };
 })();
 
 /* ---------- page wiring ---------- */
@@ -965,12 +1190,41 @@ var MdPreview = (function () {
     if (rows.length > 100) { var more = document.createElement("p"); more.className = "hint"; more.textContent = "and " + (rows.length - 100) + " more."; box.appendChild(more); }
   }
 
+  function renderChecks(rows, headingCount) {
+    var box = $("mp-checks"), sum = $("mp-checks-summary");
+    box.replaceChildren();
+    var problems = rows.filter(function (r) { return r.kind === "broken in-page link" || r.kind === "raw HTML removed"; }).length;
+    sum.textContent = headingCount + (headingCount === 1 ? " heading" : " headings") + " with GitHub anchors. " +
+      (rows.length ? rows.length + (rows.length === 1 ? " item" : " items") + " to look at (" + problems + (problems === 1 ? " problem" : " problems") + ")." : "Nothing to flag: every in-page link matches a heading.");
+    if (!rows.length) return;
+    var table = document.createElement("table"), head = document.createElement("tr");
+    ["Line", "Check", "In your file", "What to know"].forEach(function (h) { var th = cellText("th", h); th.scope = "col"; head.appendChild(th); });
+    var thead = document.createElement("thead"); thead.appendChild(head); table.appendChild(thead);
+    var tbody = document.createElement("tbody");
+    rows.slice(0, 100).forEach(function (r) {
+      var tr = document.createElement("tr"), code = document.createElement("code"), td = document.createElement("td");
+      code.textContent = r.found; td.appendChild(code);
+      tr.appendChild(cellText("td", String(r.line)));
+      tr.appendChild(cellText("td", r.kind));
+      tr.appendChild(td);
+      tr.appendChild(cellText("td", r.note));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    var wrap = document.createElement("div");
+    wrap.className = "changes-scroll"; wrap.tabIndex = 0; wrap.setAttribute("role", "region"); wrap.setAttribute("aria-label", "README checks");
+    wrap.appendChild(table);
+    box.appendChild(wrap);
+    if (rows.length > 100) { var more = document.createElement("p"); more.className = "hint"; more.textContent = "and " + (rows.length - 100) + " more."; box.appendChild(more); }
+  }
+
   function update() {
     var text = src.value;
     fill(gh, MdPreview.render(text, { obsidian: false, preview: true, prefix: "gh-" }));
     fill(ob, MdPreview.render(text, { obsidian: true, preview: true, prefix: "ob-" }));
     htmlOut.value = MdPreview.exportFragment(text, styleBox.checked);
     renderChanges(MdPreview.findings(text));
+    renderChecks(MdPreview.checks(text), MdPreview.headings(text).length);
     var count = text ? text.replace(/\r\n?/g, "\n").split("\n").length : 0;
     status.textContent = count ? count + (count === 1 ? " line" : " lines") + " rendered in this page." : "Paste or type Markdown to see it rendered.";
   }
@@ -1004,14 +1258,36 @@ var MdPreview = (function () {
 
   [gh, ob].forEach(function (el) {
     el.addEventListener("click", function (e) {
-      var a = e.target.closest ? e.target.closest("a.wikilink, a.rel-link") : null;
-      if (a) e.preventDefault();
+      var a = e.target.closest ? e.target.closest("a.wikilink, a.rel-link, a.anchor") : null;
+      if (!a) return;
+      e.preventDefault();
+      var t = a.getAttribute("data-target") || a.getAttribute("href") || "";
+      if (el === gh && t.charAt(0) === "#" && t.length > 1) {
+        var id; try { id = decodeURIComponent(t.slice(1)).toLowerCase(); } catch (x) { id = t.slice(1).toLowerCase(); }
+        if (a.classList.contains("anchor")) id = t.slice(1);
+        else id = "gh-" + id;
+        var dest = document.getElementById(id);
+        if (dest && gh.contains(dest)) dest.scrollIntoView({ block: "start" });
+      }
     });
   });
 
   src.addEventListener("input", schedule);
   styleBox.addEventListener("change", update);
   $("mp-sample").addEventListener("click", function () { src.value = MdPreview.SAMPLE; update(); });
+  $("mp-sample-readme").addEventListener("click", function () { src.value = MdPreview.SAMPLE_README; update(); });
+  $("mp-toc").addEventListener("click", function () {
+    var toc = MdPreview.toc(src.value), st = $("mp-toc-status");
+    if (!toc) { st.textContent = "No headings to list yet."; return; }
+    function done(ok) { st.textContent = ok ? "Table of contents copied." : "Copy failed. Try again or copy the list by hand."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(toc).then(function () { done(true); }, function () { done(false); });
+    else {
+      var ta = document.createElement("textarea"), ok = false;
+      ta.value = toc; document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove(); done(ok);
+    }
+  });
   $("mp-clear").addEventListener("click", function () { src.value = ""; update(); src.focus(); });
 
   $("mp-file").addEventListener("change", function () {
