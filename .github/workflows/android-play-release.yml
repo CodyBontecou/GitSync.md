@@ -206,8 +206,12 @@ jobs:
           set -euo pipefail
           aab=app/build/outputs/bundle/release/app-release.aab
           test -s "$aab"
-          if ! jarsigner -verify -strict "$aab" > "$RUNNER_TEMP/jarsigner.txt" 2>&1 \
-            || ! grep -q '^jar verified' "$RUNNER_TEMP/jarsigner.txt"; then
+          # No -strict: the Play upload key is self-signed and bundletool's AAB layout trips
+          # jarsigner's JarInputStream check, so -strict reports "signer errors" on every
+          # correctly signed bundle. An unsigned or partly signed bundle still fails here.
+          if ! jarsigner -verify "$aab" > "$RUNNER_TEMP/jarsigner.txt" 2>&1 \
+            || ! grep -q '^jar verified' "$RUNNER_TEMP/jarsigner.txt" \
+            || grep -qi 'unsigned entries\|not signed by alias' "$RUNNER_TEMP/jarsigner.txt"; then
             cat "$RUNNER_TEMP/jarsigner.txt"
             echo "::error::$aab is not signed; check the android-release signing secrets."
             exit 1
