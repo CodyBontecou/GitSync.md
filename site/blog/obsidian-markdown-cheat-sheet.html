@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Obsidian Markdown cheat sheet (and what works on GitHub) — GitSync.md</title>
+<meta name="description" content="Copy-paste Obsidian Markdown syntax with a column for GitHub: wikilinks, callouts, highlights, comments and footnotes, and what to write so they still render.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/obsidian-markdown-cheat-sheet">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Obsidian Markdown cheat sheet (and what works on GitHub) — GitSync.md">
+<meta property="og:description" content="Which Obsidian Markdown renders on GitHub and which shows as plain text, with a copy-paste syntax for every element.">
+<meta property="og:url" content="https://gitsync.md/blog/obsidian-markdown-cheat-sheet">
+<meta property="og:image" content="https://gitsync.md/social/blog/obsidian-markdown-cheat-sheet.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Obsidian Markdown cheat sheet (and what works on GitHub)">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Obsidian Markdown cheat sheet (and what works on GitHub) — GitSync.md">
+<meta name="twitter:description" content="One table: what Obsidian syntax renders on GitHub, and what to write instead.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/obsidian-markdown-cheat-sheet.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Obsidian Markdown cheat sheet (and what works on GitHub)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Obsidian Markdown cheat sheet (and what works on GitHub)",
+  "description": "Copy-paste Obsidian Markdown syntax with a column for GitHub: wikilinks, callouts, highlights, comments and footnotes, and what to write so they still render.",
+  "image": [
+    "https://gitsync.md/social/blog/obsidian-markdown-cheat-sheet.png"
+  ],
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/obsidian-markdown-cheat-sheet"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Obsidian Markdown cheat sheet",
+      "item": "https://gitsync.md/blog/obsidian-markdown-cheat-sheet"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Obsidian Markdown cheat sheet</li></ol></nav>
+        <h1>Obsidian Markdown cheat sheet, and what works on GitHub<span class="accent">.</span></h1>
+        <p class="subtitle">Copy-paste syntax for every Obsidian Markdown element, with a column for whether it renders on GitHub and what to write if it must.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <span>December 15, 2026</span>
+          <span>Guide</span>
+          <span>iPhone + iPad + Android</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <section class="side-note" aria-label="Article notes">
+        <h2>Checked December 2026</h2>
+        <p>Syntax comes from Obsidian Help and GitHub Docs, linked in each section and in the sources. Where those pages don't settle a GitHub behavior, this page says to check it in the preview.</p>
+      </section>
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">What this covers</div>
+        <ol>
+          <li><a href="#table">The cheat sheet table</a></li>
+          <li><a href="#basic">Basic formatting</a></li>
+          <li><a href="#lists">Lists and tasks</a></li>
+          <li><a href="#links">Links</a></li>
+          <li><a href="#embeds">Images and embeds</a></li>
+          <li><a href="#callouts">Callouts</a></li>
+          <li><a href="#footnotes">Footnotes</a></li>
+          <li><a href="#comments">Comments</a></li>
+          <li><a href="#math">Math, tables, diagrams</a></li>
+          <li><a href="#tags">Tags and properties</a></li>
+          <li><a href="#readable">Readable on GitHub</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Keep this vault in Git on your phone: clone, edit in Obsidian, push.</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-166" target="_blank" rel="noopener">Get GitSync.md</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr">
+          <div class="tldr-title">Short answer</div>
+          <p>Obsidian uses CommonMark plus GitHub Flavored Markdown, plus its own extensions: wikilinks, embeds, callouts, highlights, comments, block references and properties. Standard syntax renders the same on GitHub. Obsidian-only syntax shows up as plain text there.</p>
+        </div>
+
+        <h2 id="table">Which Obsidian syntax renders on GitHub?</h2>
+        <p>Each row links to its section. "Check it" means the cited docs don't settle it, so look at it in the <a href="/tools/markdown-preview">Markdown preview</a>.</p>
+        <div class="comparison-scroll" role="region" aria-label="Obsidian Markdown syntax and GitHub rendering" tabindex="0"><table class="comparison-table"><thead><tr><th>Element</th><th>Obsidian syntax</th><th>On GitHub?</th><th>What to use if it must work on GitHub</th></tr></thead><tbody>
+<tr><td><a href="#basic">Headings, bold, italic</a></td><td><code># Heading, **bold**, *italic*</code></td><td>Yes</td><td>Same syntax.</td></tr>
+<tr><td><a href="#basic">Strikethrough</a></td><td><code>~~text~~</code></td><td>Yes</td><td>Same syntax. GitHub documents <code>~~text~~</code>.</td></tr>
+<tr><td><a href="#basic">Highlight</a></td><td><code>==text==</code></td><td>No</td><td>Use <code>&lt;mark&gt;text&lt;/mark&gt;</code> (check it in the <a href="/tools/markdown-preview">Markdown preview</a>) or <strong>bold</strong>.</td></tr>
+<tr><td><a href="#basic">Inline code, code blocks, blockquotes, horizontal rules</a></td><td><code>`code`, ``` fences, &gt; quote, ---</code></td><td>Yes</td><td>Same syntax.</td></tr>
+<tr><td><a href="#basic">Line breaks and paragraphs</a></td><td><code>Blank line for a paragraph; two trailing spaces for a line break</code></td><td>Yes</td><td>In <code>.md</code> files GitHub documents two spaces, a backslash or <code>&lt;br/&gt;</code> at the end of the line.</td></tr>
+<tr><td><a href="#lists">Bulleted, numbered, nested lists</a></td><td><code>- item, 1. item, indented sub-items</code></td><td>Yes</td><td>Same syntax.</td></tr>
+<tr><td><a href="#lists">Task lists</a></td><td><code>- [ ] todo, - [x] done</code></td><td>Yes</td><td>Same syntax.</td></tr>
+<tr><td><a href="#links">Markdown link</a></td><td><code>[text](Note.md)</code></td><td>Yes</td><td>Use this for notes you share on GitHub.</td></tr>
+<tr><td><a href="#links">Wikilink</a></td><td><code>[[Note]], [[Note|alias]], [[Note#Heading]], [[Note#^block]]</code></td><td>No</td><td>Convert with the <a href="/tools/wikilink-converter">wikilink converter</a>.</td></tr>
+<tr><td><a href="#embeds">Image</a></td><td><code>![alt](path/image.png)</code></td><td>Yes</td><td>Same syntax.</td></tr>
+<tr><td><a href="#embeds">Image embed and size</a></td><td><code>![[image.png]], ![[image.png|300]]</code></td><td>No</td><td>Use <code>![alt](image.png)</code>.</td></tr>
+<tr><td><a href="#embeds">Note embed</a></td><td><code>![[Note]]</code></td><td>No</td><td>Link to the note instead: <code>[Note](Note.md)</code>.</td></tr>
+<tr><td><a href="#callouts">Callout</a></td><td><code>&gt; [!note] Title</code></td><td>Partly</td><td>Only the five GitHub alert types; custom titles and folding do not carry over.</td></tr>
+<tr><td><a href="#callouts">Foldable callout</a></td><td><code>&gt; [!tip]- Title</code></td><td>No</td><td>Use an alert, or an HTML <code>&lt;details&gt;</code> block (check it in the preview).</td></tr>
+<tr><td><a href="#footnotes">Footnote</a></td><td><code>Text[^1] and [^1]: Note.</code></td><td>Yes</td><td>Same syntax; GitHub Docs documents it.</td></tr>
+<tr><td><a href="#footnotes">Inline footnote</a></td><td><code>^[Inline note.]</code></td><td>Check it</td><td>GitHub Docs documents only the <code>[^1]</code> form. Check it in the preview, or use <code>[^1]</code>.</td></tr>
+<tr><td><a href="#comments">Comment</a></td><td><code>%%hidden%%</code></td><td>No</td><td>Use <code>&lt;!-- hidden --&gt;</code>.</td></tr>
+<tr><td><a href="#tables">Table</a></td><td><code>| A | B |</code></td><td>Yes</td><td>Same syntax. Build one with the <a href="/tools/markdown-table-generator">table generator</a>.</td></tr>
+<tr><td><a href="#math">Math</a></td><td><code>$x^2$ and $$x^2$$</code></td><td>Yes</td><td>Same syntax; GitHub Docs documents both.</td></tr>
+<tr><td><a href="#diagrams">Diagram</a></td><td><code>```mermaid</code></td><td>Yes</td><td>Same syntax; GitHub Docs documents it.</td></tr>
+<tr><td><a href="#tags">Tag</a></td><td><code>#tag</code></td><td>No</td><td>On GitHub a tag is plain text. Keep it if you use it in Obsidian.</td></tr>
+<tr><td><a href="#tags">Properties (YAML frontmatter)</a></td><td><code>---<br>title: x<br>---</code></td><td>Check it</td><td>Obsidian reads it as properties. Check how GitHub shows it in the preview; validate with the <a href="/tools/frontmatter-validator">frontmatter validator</a>.</td></tr>
+<tr><td><a href="#blocks">Block reference</a></td><td><code>^block-id</code></td><td>No</td><td>Plain text on GitHub; link to a heading instead.</td></tr>
+</tbody></table></div>
+
+        <h2 id="basic">How do I format text in Obsidian?</h2>
+        <p>Obsidian Help documents these in <a href="https://obsidian.md/help/syntax">Basic formatting syntax</a>. All of them except highlight render on GitHub.</p>
+        <pre><code># Heading 1
+## Heading 2
+
+**bold**, *italic*, ***both***, ~~strikethrough~~
+==highlight (Obsidian only)==
+&lt;mark&gt;highlight (check it in the preview)&lt;/mark&gt;
+
+`inline code`
+
+```js
+const x = 1;
+```
+
+&gt; A blockquote
+
+---</code></pre>
+        <p>Highlight is Obsidian only. GitHub Docs does not mention <code>&lt;mark&gt;</code>, so check it in the <a href="/tools/markdown-preview">Markdown preview</a> before you rely on it; bold works everywhere. Obsidian also accepts a color emoji after the opening <code>==</code>, which is not standard Markdown.</p>
+        <p>For a paragraph, leave a blank line. For a line break inside a paragraph, Obsidian Help says to end the line with two spaces or press <kbd>Shift</kbd>+<kbd>Enter</kbd>. GitHub Docs says a <code>.md</code> file takes two spaces, a backslash or <code>&lt;br/&gt;</code>.</p>
+
+        <h2 id="lists">How do I write lists and tasks?</h2>
+        <p>Bulleted, numbered, nested and task lists use the same syntax in Obsidian and GitHub. GitHub Docs documents <code>- [ ]</code> and <code>- [x]</code>.</p>
+        <pre><code>- Bullet
+  - Nested bullet
+1. First
+2. Second
+
+- [ ] Open task
+- [x] Done task</code></pre>
+
+        <h2 id="links">Do wikilinks work on GitHub?</h2>
+        <p>No. <code>[[Note]]</code> is Obsidian syntax; GitHub shows the brackets as typed. Obsidian Help describes both wikilinks and Markdown links as ways to write <a href="https://obsidian.md/help/links">internal links</a>. In Obsidian, <strong>Settings &gt; Files and links</strong> has a <strong>Use [[Wikilinks]]</strong> toggle; turn it off and new links are written as Markdown links. Convert existing ones with the <a href="/tools/wikilink-converter">wikilink converter</a>.</p>
+        <pre><code>[[Note]]
+[[Note|alias]]
+[[Note#Heading]]
+[[Note#^block-id]]
+
+[Note](Note.md)
+[alias](Note.md)
+[Heading](Note.md#heading)</code></pre>
+        <p>For a Markdown link to a file with spaces in its name, encode the spaces as <code>%20</code> or wrap the path in angle brackets, as Obsidian Help describes.</p>
+
+        <h2 id="embeds">How do I embed images and notes?</h2>
+        <p>Obsidian's <code>![[...]]</code> embeds (see <a href="https://obsidian.md/help/embeds">Embed files</a>) are Obsidian only. Standard <code>![alt](path)</code> images render in both.</p>
+        <pre><code>![[image.png]]
+![[image.png|300]]
+![[image.png|100x145]]
+![[Note]]
+![[Note#Heading]]
+
+![Alt text](image.png)</code></pre>
+
+        <h2 id="callouts">Do Obsidian callouts work on GitHub?</h2>
+        <p>Partly. A callout is a blockquote that starts with <code>[!type]</code>. GitHub has its own version, called alerts, and GitHub Docs lists five types: NOTE, TIP, IMPORTANT, WARNING and CAUTION. Custom titles, folding and the other Obsidian types are not part of that documentation, so use only these five on GitHub.</p>
+        <h3>Obsidian callout syntax</h3>
+        <p>Per <a href="https://obsidian.md/help/callouts">Obsidian Help</a>, text after the type becomes the title, <code>+</code> or <code>-</code> after the type makes the callout foldable (expanded or collapsed by default), and each extra <code>&gt;</code> nests one. Type names are case-insensitive.</p>
+        <pre><code>&gt; [!info] Custom title
+&gt; Body text with **Markdown** and [[Wikilinks]].
+
+&gt; [!faq]- Folded by default
+&gt; Hidden until you open it.
+
+&gt; [!tip]+ Expanded, but foldable
+&gt; Body.
+
+&gt; [!question] Nested?
+&gt; &gt; [!example] Yes, add another &gt;</code></pre>
+        <p>Obsidian's types, with aliases:</p>
+        <div class="comparison-scroll" role="region" aria-label="Obsidian callout types" tabindex="0"><table class="comparison-table"><thead><tr><th>Type</th><th>Aliases</th></tr></thead><tbody>
+          <tr><td><code>note</code></td><td>The default; unsupported types fall back to it</td></tr>
+          <tr><td><code>abstract</code></td><td><code>summary</code>, <code>tldr</code></td></tr>
+          <tr><td><code>info</code></td><td></td></tr>
+          <tr><td><code>todo</code></td><td></td></tr>
+          <tr><td><code>tip</code></td><td><code>hint</code>, <code>important</code></td></tr>
+          <tr><td><code>success</code></td><td><code>check</code>, <code>done</code></td></tr>
+          <tr><td><code>question</code></td><td><code>help</code>, <code>faq</code></td></tr>
+          <tr><td><code>warning</code></td><td><code>caution</code>, <code>attention</code></td></tr>
+          <tr><td><code>failure</code></td><td><code>fail</code>, <code>missing</code></td></tr>
+          <tr><td><code>danger</code></td><td><code>error</code></td></tr>
+          <tr><td><code>bug</code></td><td></td></tr>
+          <tr><td><code>example</code></td><td></td></tr>
+          <tr><td><code>quote</code></td><td><code>cite</code></td></tr>
+        </tbody></table></div>
+        <h3>GitHub alerts</h3>
+        <p>GitHub Docs (<a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts">Alerts</a>) gives the syntax below. It advises using alerts sparingly, not back to back, and not nested inside other elements. Obsidian's callout types are case-insensitive, so the uppercase form also works in Obsidian, where you get the matching callout. Whether a title line after the type works on GitHub is not documented, so keep the type line alone.</p>
+        <pre><code>&gt; [!NOTE]
+&gt; Useful information.
+
+&gt; [!TIP]
+&gt; Helpful advice.
+
+&gt; [!IMPORTANT]
+&gt; Key information.
+
+&gt; [!WARNING]
+&gt; Urgent info that needs attention.
+
+&gt; [!CAUTION]
+&gt; Possible negative outcomes.</code></pre>
+        <div class="comparison-scroll" role="region" aria-label="GitHub alert types and Obsidian equivalents" tabindex="0"><table class="comparison-table"><thead><tr><th>GitHub alert</th><th>Obsidian callout of the same name</th></tr></thead><tbody>
+          <tr><td><code>[!NOTE]</code></td><td><code>note</code></td></tr>
+          <tr><td><code>[!TIP]</code></td><td><code>tip</code></td></tr>
+          <tr><td><code>[!IMPORTANT]</code></td><td><code>important</code>, an alias of <code>tip</code></td></tr>
+          <tr><td><code>[!WARNING]</code></td><td><code>warning</code></td></tr>
+          <tr><td><code>[!CAUTION]</code></td><td><code>caution</code>, an alias of <code>warning</code></td></tr>
+        </tbody></table></div>
+
+        <h2 id="footnotes">Do footnotes work on GitHub?</h2>
+        <p>The <code>[^1]</code> form does: GitHub Docs documents it, and the definition can go anywhere in the file. <a href="https://obsidian.md/help/syntax">Obsidian Help</a> documents that form and also an inline footnote, <code>^[text]</code>. GitHub's footnote docs cover only <code>[^1]</code>, so check an inline footnote in the preview or use the reference form.</p>
+        <pre><code>A claim[^1] and another.[^note]
+
+[^1]: The footnote text.
+[^note]: Another footnote.
+
+An inline footnote.^[Obsidian documents this form.]</code></pre>
+
+        <h2 id="comments">How do I add a comment that does not show?</h2>
+        <p>In Obsidian, wrap text in <code>%%</code>. On GitHub that text is shown as plain text. GitHub Docs (<a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#hiding-content-with-comments">Hiding content with comments</a>) documents an HTML comment instead, which stays hidden in the rendered Markdown. Check in Obsidian's reading view that it is hidden there too.</p>
+        <pre><code>%%inline comment, Obsidian only%%
+
+%%
+A block comment
+over several lines
+%%
+
+&lt;!-- hidden in the rendered Markdown on GitHub --&gt;</code></pre>
+
+        <h2 id="tables">Do tables work on GitHub?</h2>
+        <p>Yes, with the same pipe syntax. Build one in the <a href="/tools/markdown-table-generator">Markdown table generator</a>.</p>
+        <pre><code>| Name | Type |
+| ---- | ---- |
+| Note | File |</code></pre>
+
+        <h2 id="math">Does math render on GitHub?</h2>
+        <p>Yes. GitHub Docs (<a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions">Writing mathematical expressions</a>) documents <code>$...$</code> inline and <code>$$...$$</code> blocks, and Obsidian's <a href="https://obsidian.md/help/advanced-syntax">advanced syntax</a> uses the same delimiters.</p>
+        <pre><code>Inline: $e^{i\pi} + 1 = 0$
+
+$$
+\int_0^1 x^2 \, dx = \tfrac{1}{3}
+$$</code></pre>
+
+        <h2 id="diagrams">Do Mermaid diagrams work on GitHub?</h2>
+        <p>Yes. GitHub Docs (<a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams">Creating diagrams</a>) documents a <code>mermaid</code> code block, and Obsidian's <a href="https://obsidian.md/help/advanced-syntax">advanced syntax</a> page documents diagrams the same way.</p>
+        <pre><code>```mermaid
+graph TD
+  A[Write in Obsidian] --&gt; B[Commit and push]
+  B --&gt; C[Read on GitHub]
+```</code></pre>
+
+        <h2 id="tags">What happens to tags and properties on GitHub?</h2>
+        <p>In Obsidian, <a href="https://obsidian.md/help/tags">tags</a> and <a href="https://obsidian.md/help/properties">properties</a> are metadata. On GitHub a <code>#tag</code> is plain text, so it stays readable but is not a link to a tag page. For properties, which are YAML frontmatter at the top of the note, GitHub's syntax page doesn't say how they display, so check it in the preview. Run the <a href="/tools/frontmatter-validator">frontmatter validator</a> to confirm the YAML parses.</p>
+        <pre><code>---
+title: Trip plan
+tags:
+  - travel
+  - 2026
+---
+
+Inline tag: #travel/europe</code></pre>
+
+        <h2 id="blocks">What are block references?</h2>
+        <p>A block identifier, <code>^block-id</code>, labels a paragraph or list item so you can link or embed it from another note (<a href="https://obsidian.md/help/links">Internal links</a>). It is Obsidian only: on GitHub the identifier shows as text and the link <code>[[Note#^block-id]]</code> does not resolve. Link to a heading instead.</p>
+        <pre><code>A paragraph you want to link to. ^my-block
+
+[[Note#^my-block]]</code></pre>
+
+        <h2 id="readable">How do I keep notes readable on GitHub?</h2>
+        <ol>
+          <li>Prefer Markdown links, or convert existing wikilinks with the <a href="/tools/wikilink-converter">wikilink converter</a>.</li>
+          <li>Limit callouts to the five GitHub alert types, with no title and no folding.</li>
+          <li>Use <code>&lt;!-- --&gt;</code> comments instead of <code>%%</code>.</li>
+          <li>Use <code>![alt](path)</code> for images instead of <code>![[image.png]]</code>.</li>
+          <li>Paste the note into the <a href="/tools/markdown-preview">Markdown preview</a> to see what is left.</li>
+          <li>Commit and push. The <a href="/blog/share-obsidian-vault-github">guide to sharing a vault on GitHub</a> and <a href="/blog/sync-obsidian-github">syncing Obsidian with GitHub</a> cover the Git side. To publish a vault as a site instead, see <a href="/blog/publish-obsidian-quartz-iphone">Quartz on iPhone</a> and <a href="/compare/obsidian-publish-alternatives">Obsidian Publish alternatives</a>.</li>
+        </ol>
+
+        <h2 id="mobile">How do I edit these notes on iPhone, iPad or Android?</h2>
+        <p>Obsidian mobile uses the same syntax as the desktop app. GitSync.md keeps the vault in a Git repository on the phone, so you can clone, commit and push from iPhone, iPad and Android. See <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a> and <a href="/blog/obsidian-git-android">Obsidian Git on Android</a>.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Does Obsidian use GitHub Flavored Markdown?</h3>
+        <p>Obsidian Help describes Obsidian Flavored Markdown as an extension of standard Markdown syntax, and it documents task lists, tables and footnotes that GitHub also supports. It adds its own syntax: wikilinks, embeds, callouts, highlights, comments, block references and properties. See the <a href="https://obsidian.md/help/obsidian-flavored-markdown">Obsidian Flavored Markdown</a> page.</p>
+        <h3>Do Obsidian callouts work on GitHub?</h3>
+        <p>Only as GitHub alerts. GitHub Docs lists NOTE, TIP, IMPORTANT, WARNING and CAUTION. Custom titles, folding and the other types are not documented there.</p>
+        <h3>How do I highlight text in Obsidian?</h3>
+        <p>Wrap it in two equals signs: <code>==text==</code>. GitHub does not document that syntax, so use <code>&lt;mark&gt;</code> after checking it in the preview, or bold.</p>
+        <h3>How do I add a comment that does not show?</h3>
+        <p>In Obsidian, use <code>%%comment%%</code>. For GitHub, use an HTML comment, <code>&lt;!-- comment --&gt;</code>, which GitHub Docs documents as hidden content.</p>
+        <h3>Do footnotes work on GitHub?</h3>
+        <p>Yes, the <code>[^1]</code> form. GitHub's docs do not cover Obsidian's inline <code>^[text]</code> form, so check it in the preview.</p>
+
+        <h2 id="sources">Sources</h2>
+        <p>Checked December 2026.</p>
+        <ul>
+          <li><a href="https://obsidian.md/help/syntax">Obsidian Help: Basic formatting syntax</a></li>
+          <li><a href="https://obsidian.md/help/advanced-syntax">Obsidian Help: Advanced formatting syntax</a></li>
+          <li><a href="https://obsidian.md/help/obsidian-flavored-markdown">Obsidian Help: Obsidian Flavored Markdown</a></li>
+          <li><a href="https://obsidian.md/help/callouts">Obsidian Help: Callouts</a></li>
+          <li><a href="https://obsidian.md/help/links">Obsidian Help: Internal links</a> and <a href="https://obsidian.md/help/embeds">Embed files</a></li>
+          <li><a href="https://obsidian.md/help/properties">Obsidian Help: Properties</a> and <a href="https://obsidian.md/help/tags">Tags</a></li>
+          <li><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">GitHub Docs: Basic writing and formatting syntax</a></li>
+          <li><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions">GitHub Docs: Writing mathematical expressions</a></li>
+          <li><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams">GitHub Docs: Creating diagrams</a></li>
+          <li><a href="https://github.github.com/gfm/">GitHub Flavored Markdown spec</a></li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <ul>
+            <li><a href="/blog/share-obsidian-vault-github">Share an Obsidian vault on GitHub</a></li>
+            <li><a href="/blog/edit-markdown-github-iphone">Edit Markdown files in a GitHub repo on iPhone</a></li>
+            <li><a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-166" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
