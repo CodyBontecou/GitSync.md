@@ -11664,20 +11664,28 @@ private func makeLFSLockingRepo(attributes: String = "") throws -> URL {
 
 private final class MockGitLFSTransport: GitLFSHTTPTransport, @unchecked Sendable {
     typealias Handler = (URLRequest, Data?) async throws -> (Data, Int)
+    typealias HeadersHandler = (URLRequest, Data?) async throws -> (Data, Int, [String: String])
 
-    private let handler: Handler
+    private let handler: HeadersHandler
 
     init(handler: @escaping Handler) {
-        self.handler = handler
+        self.handler = { request, body in
+            let (data, status) = try await handler(request, body)
+            return (data, status, [:])
+        }
+    }
+
+    init(headersHandler: @escaping HeadersHandler) {
+        self.handler = headersHandler
     }
 
     func response(for request: URLRequest, body: Data?) async throws -> (Data, HTTPURLResponse) {
-        let (data, statusCode) = try await handler(request, body)
+        let (data, statusCode, headers) = try await handler(request, body)
         let response = HTTPURLResponse(
             url: request.url!,
             statusCode: statusCode,
             httpVersion: nil,
-            headerFields: nil
+            headerFields: headers
         )!
         return (data, response)
     }
@@ -15903,5 +15911,405 @@ final class Issue180BackgroundExpiryTests: XCTestCase {
             schedule: { _, _ in XCTFail("nothing to wait for") }
         )
         XCTAssertEqual(events, ["cancel", "end"])
+    }
+}
+
+// MARK: - Issue #353: resumable, streamed Git LFS downloads
+
+/// Hands a body out in two parts and is cancelled between them, the way a
+/// background task that runs out of time stops a download part-way.
+private final class InterruptedLFSDownloadTransport: GitLFSHTTPTransport, @unchecked Sendable {
+    let batchResponse: Data
+    let body: Data
+    let deliveredBeforeCancel: Int
+
+    init(batchResponse: Data, body: Data, deliveredBeforeCancel: Int) {
+        self.batchResponse = batchResponse
+        self.body = body
+        self.deliveredBeforeCancel = deliveredBeforeCancel
+    }
+
+    func response(for request: URLRequest, body: Data?) async throws -> (Data, HTTPURLResponse) {
+        (batchResponse, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+    }
+
+    func streamResponse(
+        for request: URLRequest,
+        onResponse: @escaping @Sendable (HTTPURLResponse) throws -> Void,
+        onChunk: @escaping @Sendable (Data) throws -> Void
+    ) async throws {
+        try onResponse(HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        try onChunk(body.prefix(deliveredBeforeCancel))
+        throw CancellationError()
+    }
+}
+
+/// Serves LFS downloads through a real URLSession, in small chunks and with
+/// Range support, so the streaming delegate path is exercised end to end.
+private final class ChunkedLFSURLProtocol: URLProtocol {
+    static let lock = NSLock()
+    nonisolated(unsafe) static var body = Data()
+    nonisolated(unsafe) static var rangeHeaders: [String?] = []
+
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "lfs-stream.example.test" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    override func startLoading() {
+        Self.lock.lock()
+        let body = Self.body
+        let range = request.value(forHTTPHeaderField: "Range")
+        Self.rangeHeaders.append(range)
+        Self.lock.unlock()
+
+        var start = 0
+        var status = 200
+        var headers: [String: String] = [:]
+        if let range, range.hasPrefix("bytes="), let offset = Int(range.dropFirst(6).dropLast()) {
+            start = offset
+            status = 206
+            headers["Content-Range"] = "bytes \(offset)-\(body.count - 1)/\(body.count)"
+        }
+        let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        var index = start
+        while index < body.count {
+            let end = min(body.count, index + 7)
+            client?.urlProtocol(self, didLoad: body.subdata(in: index..<end))
+            index = end
+        }
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    override func stopLoading() {}
+}
+
+private final class LockedEvents: @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: [GitTransferEvent] = []
+    func append(_ event: GitTransferEvent) { lock.lock(); storage.append(event); lock.unlock() }
+    var all: [GitTransferEvent] { lock.lock(); defer { lock.unlock() }; return storage }
+}
+
+final class GitLFSResumableDownloadTests: XCTestCase {
+    private struct Fixture {
+        let repoURL: URL
+        let fileURL: URL
+        let content: Data
+        let pointer: GitLFSPointer
+        var partialURL: URL { repoURL.appendingPathComponent(".git/lfs/incomplete/\(pointer.oid)") }
+        var objectURL: URL {
+            repoURL.appendingPathComponent(".git/lfs/objects/\(pointer.oid.prefix(2))/\(pointer.oid.dropFirst(2).prefix(2))/\(pointer.oid)")
+        }
+        var downloadHref: String { "https://lfs.example.test/objects/\(pointer.oid)" }
+        var batchResponse: Data {
+            Data("""
+            {"transfer":"basic","objects":[{"oid":"\(pointer.oid)","size":\(pointer.size),"actions":{"download":{"href":"\(downloadHref)"}}}]}
+            """.utf8)
+        }
+    }
+
+    private func makeFixture(_ content: Data = Data((0..<4096).map { UInt8($0 % 251) })) throws -> Fixture {
+        let fm = FileManager.default
+        let repoURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-LFSResume-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: repoURL.appendingPathComponent(".git", isDirectory: true), withIntermediateDirectories: true)
+        try """
+        [remote "origin"]
+            url = https://github.com/example/vault.git
+        """.write(to: repoURL.appendingPathComponent(".git/config"), atomically: true, encoding: .utf8)
+        let pointer = GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: content), size: Int64(content.count))
+        let fileURL = repoURL.appendingPathComponent("Big.pdf")
+        try Data(pointer.serializedString.utf8).write(to: fileURL)
+        return Fixture(repoURL: repoURL, fileURL: fileURL, content: content, pointer: pointer)
+    }
+
+    private func isBatch(_ request: URLRequest) -> Bool {
+        request.url?.absoluteString == "https://github.com/example/vault.git/info/lfs/objects/batch"
+    }
+
+    func testDownloadResumesFromPartialFileWithRangeRequest() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let kept = 1000
+        try FileManager.default.createDirectory(at: fixture.partialURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fixture.content.prefix(kept).write(to: fixture.partialURL)
+        var seenRange: String?
+
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            XCTAssertEqual(request.url?.absoluteString, fixture.downloadHref)
+            seenRange = request.value(forHTTPHeaderField: "Range")
+            let total = fixture.content.count
+            return (fixture.content.suffix(from: kept), 206, ["Content-Range": "bytes \(kept)-\(total - 1)/\(total)"])
+        })
+
+        let result = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+            .hydrateWorktree()
+
+        XCTAssertEqual(seenRange, "bytes=\(kept)-")
+        XCTAssertEqual(result.checkedOutCount, 1)
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), fixture.content)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fixture.partialURL.path), "the partial file moves into the object store")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: fixture.objectURL.path))
+    }
+
+    func testDownloadStartsOverWhenServerIgnoresRange() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        try FileManager.default.createDirectory(at: fixture.partialURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fixture.content.prefix(700).write(to: fixture.partialURL)
+
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            return (fixture.content, 200, [:])
+        })
+
+        _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+            .hydrateWorktree()
+
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), fixture.content)
+    }
+
+    func testCancelledDownloadKeepsReceivedBytesAndNextRunFinishesFromThere() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let firstPart = 1500
+        let interrupted = InterruptedLFSDownloadTransport(
+            batchResponse: fixture.batchResponse, body: fixture.content, deliveredBeforeCancel: firstPart
+        )
+
+        do {
+            _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: interrupted)
+                .hydrateWorktree()
+            XCTFail("the interrupted download should report cancellation")
+        } catch {
+            XCTAssertTrue(error is CancellationError, "got \(error)")
+        }
+        XCTAssertEqual(try Data(contentsOf: fixture.partialURL), fixture.content.prefix(firstPart))
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), Data(fixture.pointer.serializedString.utf8), "the pointer stays until the object is complete")
+
+        var resumedFrom: String?
+        let resuming = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            resumedFrom = request.value(forHTTPHeaderField: "Range")
+            let total = fixture.content.count
+            return (fixture.content.suffix(from: firstPart), 206, ["Content-Range": "bytes \(firstPart)-\(total - 1)/\(total)"])
+        })
+        _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: resuming)
+            .hydrateWorktree()
+
+        XCTAssertEqual(resumedFrom, "bytes=\(firstPart)-")
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), fixture.content)
+    }
+
+    func testCorruptDownloadIsDiscardedAndPointerKept() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        var wrong = fixture.content
+        wrong[10] ^= 0xFF
+
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            return (wrong, 200, [:])
+        })
+
+        do {
+            _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+                .hydrateWorktree()
+            XCTFail("a corrupt object must not be checked out")
+        } catch {
+            XCTAssertTrue(error.localizedDescription.contains("verification"), "got \(error)")
+        }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fixture.partialURL.path), "bad bytes must not be resumed")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fixture.objectURL.path))
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), Data(fixture.pointer.serializedString.utf8))
+    }
+
+    func testOversizedBodyIsRejected() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            return (fixture.content + Data([1, 2, 3]), 200, [:])
+        })
+
+        do {
+            _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+                .hydrateWorktree()
+            XCTFail("more bytes than the pointer's size must fail")
+        } catch {}
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), Data(fixture.pointer.serializedString.utf8))
+    }
+
+    func testExpiredDownloadLinkIsRefreshedOnce() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        var batches = 0
+        var downloads = 0
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { batches += 1; return (fixture.batchResponse, 200, [:]) }
+            downloads += 1
+            return downloads == 1 ? (Data("expired".utf8), 403, [:]) : (fixture.content, 200, [:])
+        })
+
+        _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+            .hydrateWorktree()
+
+        XCTAssertEqual(batches, 2)
+        XCTAssertEqual(downloads, 2)
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), fixture.content)
+    }
+
+    func testURLSessionStreamsChunksAndResumesWithRange() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let kept = 2048
+        try FileManager.default.createDirectory(at: fixture.partialURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fixture.content.prefix(kept).write(to: fixture.partialURL)
+        ChunkedLFSURLProtocol.lock.lock()
+        ChunkedLFSURLProtocol.body = fixture.content
+        ChunkedLFSURLProtocol.rangeHeaders = []
+        ChunkedLFSURLProtocol.lock.unlock()
+
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [ChunkedLFSURLProtocol.self]
+        let session = URLSession(configuration: configuration)
+        let chunks = LockedEvents()
+        var request = URLRequest(url: URL(string: "https://lfs-stream.example.test/object")!)
+        request.setValue("bytes=\(kept)-", forHTTPHeaderField: "Range")
+        var received = Data()
+        let lock = NSLock()
+        try await session.streamResponse(
+            for: request,
+            onResponse: { response in XCTAssertEqual(response.statusCode, 206) },
+            onChunk: { chunk in
+                lock.lock(); received.append(chunk); lock.unlock()
+                chunks.append(.lfsDownloadFinished)
+            }
+        )
+
+        XCTAssertEqual(received, fixture.content.suffix(from: kept))
+        XCTAssertFalse(chunks.all.isEmpty)
+        XCTAssertEqual(ChunkedLFSURLProtocol.rangeHeaders, ["bytes=\(kept)-"])
+    }
+
+    func testDownloadReportsProgressToRepositoryObserver() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let events = LockedEvents()
+        GitTransferProgressCenter.shared.observe(path: fixture.repoURL.path) { events.append($0) }
+        defer { GitTransferProgressCenter.shared.stopObserving(path: fixture.repoURL.path) }
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            return (fixture.content, 200, [:])
+        })
+
+        _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+            .hydrateWorktree()
+
+        let size = fixture.pointer.size
+        XCTAssertEqual(events.all.first, .lfsDownloadProgress(completedObjects: 0, totalObjects: 1, completedBytes: 0, totalBytes: size))
+        XCTAssertTrue(events.all.contains(.lfsDownloadProgress(completedObjects: 1, totalObjects: 1, completedBytes: size, totalBytes: size)))
+        XCTAssertEqual(events.all.last, .lfsDownloadFinished)
+    }
+
+    func testSyncActivityShowsLFSDownloadStep() {
+        var activity = SyncActivity(repoID: UUID(), kind: .pull, vaultName: "Vault", branch: "main", host: "github.com", commitsAhead: 0)
+        activity.apply(.lfsDownloadProgress(completedObjects: 1, totalObjects: 4, completedBytes: 500, totalBytes: 1000))
+
+        let step = activity.steps.first { $0.kind == .lfsDownload }
+        XCTAssertEqual(step?.status, .active)
+        XCTAssertEqual(step?.fraction, 0.5)
+        XCTAssertEqual(activity.steps.filter { $0.status == .active }.count, 1, "earlier steps are finished once LFS downloads start")
+
+        activity.apply(.lfsDownloadFinished)
+        XCTAssertEqual(activity.steps.first { $0.kind == .lfsDownload }?.status, .done)
+    }
+
+    func testPendingHydrationRecordMergesAndClears() throws {
+        let repoURL = FileManager.default.temporaryDirectory.appendingPathComponent("SyncMD-LFSPending-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: repoURL.appendingPathComponent(".git"), withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: repoURL) }
+
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
+        XCTAssertEqual(GitLFSPendingHydration.merge([], into: repoURL).paths, [])
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL), "an empty set writes no record")
+
+        let first = GitLFSPendingHydration.merge(["a.pdf"], into: repoURL)
+        let second = GitLFSPendingHydration.merge(["b.pdf"], into: repoURL)
+        XCTAssertEqual(first.paths, ["a.pdf"])
+        XCTAssertEqual(second.paths, ["a.pdf", "b.pdf"])
+
+        GitLFSPendingHydration.clear(first, in: repoURL)
+        XCTAssertEqual(GitLFSPendingHydration.load(from: repoURL)?.paths, ["b.pdf"], "paths added meanwhile stay pending")
+        GitLFSPendingHydration.clear(second, in: repoURL)
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
+
+        let everything = GitLFSPendingHydration.merge(nil, into: repoURL)
+        XCTAssertNil(everything.paths)
+        XCTAssertNil(GitLFSPendingHydration.merge(["c.pdf"], into: repoURL).paths, "a whole-tree record absorbs paths")
+        GitLFSPendingHydration.clear(everything, in: repoURL)
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
+    }
+
+    func testCancellationIsRecognisedByType() {
+        XCTAssertTrue(CancellationError().isCancellation)
+        XCTAssertTrue(URLError(.cancelled).isCancellation)
+        XCTAssertTrue(CocoaError(.userCancelled).isCancellation)
+        XCTAssertTrue(NSError(domain: "wrapper", code: 1, userInfo: [NSUnderlyingErrorKey: CancellationError()]).isCancellation)
+        XCTAssertFalse(URLError(.timedOut).isCancellation)
+        XCTAssertFalse(LocalGitError.lfsFailed("Swift.CancellationError").isCancellation, "message text is not a cancellation")
+    }
+
+    /// The reporter's loop: a pull moved HEAD, LFS hydration was interrupted,
+    /// and every later run saw "up to date" and never fetched the files.
+    func testUpToDatePullFinishesLFSHydrationAnInterruptedPullLeftBehind() async throws {
+        let fm = FileManager.default
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-LFSResumeAfterPull")
+        defer { try? fm.removeItem(at: repoURL) }
+        let originURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-LFSResumeAfterPull-Origin-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: originURL) }
+        let fileURL = repoURL.appendingPathComponent("Manual.pdf")
+        let oldData = Data("old hydrated data\n".utf8)
+        let newData = Data("new hydrated data after a long download\n".utf8)
+        try "*.pdf filter=lfs diff=lfs merge=lfs -text\n".write(
+            to: repoURL.appendingPathComponent(".gitattributes"), atomically: true, encoding: .utf8
+        )
+        try oldData.write(to: fileURL)
+        let setup = LocalGitService(localURL: repoURL)
+        try await setup.stageAll()
+        let baseSHA = try await setup.commitLocal(message: "Base LFS", authorName: "Tests", authorEmail: "tests@example.com")
+        try newData.write(to: fileURL)
+        try await setup.stageAll()
+        let remoteSHA = try await setup.commitLocal(message: "Remote LFS", authorName: "Tests", authorEmail: "tests@example.com")
+        try makeBareOrigin(at: originURL, copyingObjectsFrom: repoURL, headSHA: remoteSHA)
+        try setLocalAndRemoteTrackingRefs(repoURL: repoURL, localSHA: baseSHA, remoteSHA: remoteSHA)
+        try checkoutHeadTree(repoURL: repoURL)
+        try oldData.write(to: fileURL)
+        try await setup.setRemoteURL(name: "origin", url: "file://localhost\(originURL.path)")
+
+        // The new object is not on the device yet, so hydration cannot finish
+        // (as when background time runs out mid-download).
+        let newOID = GitLFSPointer.sha256Hex(for: newData)
+        let objectURL = repoURL.appendingPathComponent(".git/lfs/objects/\(newOID.prefix(2))/\(newOID.dropFirst(2).prefix(2))/\(newOID)")
+        let parkedURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-parked-\(UUID().uuidString)")
+        defer { try? fm.removeItem(at: parkedURL) }
+        try fm.moveItem(at: objectURL, to: parkedURL)
+
+        let first = try await setup.executePullOnly(pat: "", expectedBranch: "main")
+        XCTAssertEqual(first.plan.action, .fastForward)
+        XCTAssertNotNil(first.pullResult?.attention, "HEAD moved but the LFS file is still a pointer")
+        XCTAssertNotEqual(try Data(contentsOf: fileURL), newData)
+        XCTAssertNotNil(GitLFSPendingHydration.load(from: repoURL), "the unfinished hydration is remembered")
+
+        // The object arrives (a later run's download finished).
+        try fm.moveItem(at: parkedURL, to: objectURL)
+
+        let result = await RepositoryPullRunner().run(repository: setup, credentials: "", expectedBranch: "main")
+
+        XCTAssertEqual(result, .updated(branch: "main", commitSHA: remoteSHA))
+        XCTAssertEqual(try Data(contentsOf: fileURL), newData)
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
+        let info = try await setup.repoInfo()
+        XCTAssertEqual(info.commitSHA, remoteSHA)
     }
 }
