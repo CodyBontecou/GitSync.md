@@ -469,6 +469,8 @@ final class AppState {
     // MARK: - Dependencies
 
     private let gitRepositoryFactory: (URL) -> any GitRepositoryProtocol
+    /// Repositories whose clone is running; background status checks skip them.
+    private(set) var cloneInFlightRepoIDs: Set<UUID> = []
     private let obsidianCredentialHandoff = ObsidianCredentialHandoff()
     private let sshHostKeyTrustStore: any GitLFSSSHHostKeyTrustStore
     private let repoPersistenceStore: RepoPersistenceStore
@@ -1295,6 +1297,8 @@ final class AppState {
     func detectChanges(repoID: UUID, skipIfRecentlyStartedWithin interval: TimeInterval? = nil) {
         guard let repo = repo(id: repoID), repo.isCloned else { return }
         if isDemoMode { return }
+        // No status scan while this repository is being cloned (issue #344).
+        if cloneInFlightRepoIDs.contains(repoID) { return }
         guard let vaultDir = vaultURL(for: repoID) else { return }
         let gitService = gitRepositoryFactory(vaultDir)
 
@@ -1418,6 +1422,17 @@ final class AppState {
         if await service.hasOwnStaleLocks(),
            let serialized = try? serializedRepository(repoID: repoID) {
             await serialized.recoverOwnStaleLocksIfIdle()
+        }
+        // A running clone, pull or commit holds index.lock on purpose, and
+        // reporting it would offer "Remove Lock" mid-operation. Probe only
+        // while idle; the operation's own completion refreshes this again.
+        if let serialized = try? serializedRepository(repoID: repoID) {
+            guard let status = try? await serialized.withLeaseIfIdle({ _ in
+                await service.indexLockStatus()
+            }) else { return }
+            guard vaultURL(for: repoID) == url else { return }
+            indexLockByRepo[repoID] = status
+            return
         }
         let status = await service.indexLockStatus()
         guard vaultURL(for: repoID) == url else { return }
@@ -3082,6 +3097,8 @@ final class AppState {
             DebugLogger.shared.info("clone", "Starting clone", detail: cloneURL)
             beginSyncActivity(repoID: repoID, kind: .clone)
             let clonePayload = authPayload(for: repo)
+            cloneInFlightRepoIDs.insert(repoID)
+            defer { cloneInFlightRepoIDs.remove(repoID) }
             let result = try await runCancellableThrowing {
                 try await gitService.clone(remoteURL: cloneURL, pat: clonePayload, branch: requestedBranch.isEmpty ? nil : requestedBranch)
             }
