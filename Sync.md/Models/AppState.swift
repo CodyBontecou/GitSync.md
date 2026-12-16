@@ -3098,16 +3098,10 @@ final class AppState {
             beginSyncActivity(repoID: repoID, kind: .clone)
             let clonePayload = authPayload(for: repo)
             cloneInFlightRepoIDs.insert(repoID)
-            let result: LocalCloneResult
-            do {
-                result = try await runCancellableThrowing {
-                    try await gitService.clone(remoteURL: cloneURL, pat: clonePayload, branch: requestedBranch.isEmpty ? nil : requestedBranch)
-                }
-            } catch {
-                cloneInFlightRepoIDs.remove(repoID)
-                throw error
+            defer { cloneInFlightRepoIDs.remove(repoID) }
+            let result = try await runCancellableThrowing {
+                try await gitService.clone(remoteURL: cloneURL, pat: clonePayload, branch: requestedBranch.isEmpty ? nil : requestedBranch)
             }
-            cloneInFlightRepoIDs.remove(repoID)
             finishSyncActivity(repoID: repoID, success: true)
             didSyncSuccessfully(repoID: repoID)
 
