@@ -5,13 +5,13 @@ Reviewed: December 4, 2026.
 
 ## iPhone and iPad
 
-GitSync.md is free to download. Checking a vault is free; cloning, linking or publishing a vault needs a one-time unlock, $9.99 on the US App Store. The unlock includes unlimited repositories, the editor, manual Git tools, and optional Background Sync. There is no subscription. Local store prices can differ. If you bought the app before it became free, you are already unlocked.
+GitSync.md is free to download. Checking a vault is free; cloning, linking or publishing a vault needs a one-time unlock, $19.99 on the US App Store. The unlock includes unlimited repositories, the editor, manual Git tools, and optional Background Sync. There is no subscription. Local store prices can differ. If you bought the app before it became free, you are already unlocked.
 
 [Check the current App Store price](https://apps.apple.com/us/app/gitsync-md/id6758960270).
 
 ## Android
 
-GitSync.md is free to download on Google Play. A free vault check runs first; cloning, linking or publishing a vault needs a one-time Full Access unlock, $9.99 in the US, with no subscription. Local store prices may vary. iPhone guide coverage does not imply identical Android features.
+GitSync.md is free to download on Google Play. A free vault check runs first; cloning, linking or publishing a vault needs a one-time Full Access unlock, $19.99 in the US, with no subscription. Local store prices may vary. iPhone guide coverage does not imply identical Android features.
 
 [Open Google Play](https://play.google.com/store/apps/details?id=com.bontecou.syncmd).
 

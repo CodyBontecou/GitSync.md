@@ -27,7 +27,7 @@ env:
 jobs:
   unit-tests:
     name: SyncMDTests
-    # Mac mini self-hosted runner (ci-runner account, Xcode 27.2): hosted macOS
+    # Mac mini self-hosted runner (ci-runner account, Xcode 27.3): hosted macOS
     # queues for hours at times. Public repo, so PRs from forks stay on hosted
     # macOS (its default Xcode, best effort).
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
@@ -38,12 +38,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - name: Select Xcode 27.2 (mini)
+      - name: Select Xcode 27.3 (mini)
         if: runner.environment == 'self-hosted'
         shell: bash
         run: |
           set -euo pipefail
-          "$HOME/ci-hooks/select-xcode.sh" 27.2
+          "$HOME/ci-hooks/select-xcode.sh" 27.3
 
       - name: Pick and boot simulator in the background (hosted)
         if: runner.environment != 'self-hosted'
@@ -186,7 +186,7 @@ jobs:
 
   release-audit:
     name: Release resource audit
-    # Mac mini self-hosted runner (ci-runner account, Xcode 27.2): hosted macOS
+    # Mac mini self-hosted runner (ci-runner account, Xcode 27.3): hosted macOS
     # queues for hours at times. Public repo, so PRs from forks stay on hosted
     # macOS (its default Xcode, best effort).
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
@@ -197,12 +197,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - name: Select Xcode 27.2 (mini)
+      - name: Select Xcode 27.3 (mini)
         if: runner.environment == 'self-hosted'
         shell: bash
         run: |
           set -euo pipefail
-          "$HOME/ci-hooks/select-xcode.sh" 27.2
+          "$HOME/ci-hooks/select-xcode.sh" 27.3
 
       - name: Choose the DerivedData folder (mini)
         if: runner.environment == 'self-hosted'

@@ -146,7 +146,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your Android phone.</p>
-          <p class="aside-cta-price">Android: free to download, $9.99 once to unlock on Google Play · No subscription · Local store prices may vary</p>
+          <p class="aside-cta-price">Android: free to download, $19.99 once to unlock on Google Play · No subscription · Local store prices may vary</p>
           <a class="aside-cta-button" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>
           <p class="aside-cta-price">On iPhone or iPad? <a href="/blog/obsidian-git-iphone-ipad">Read the iPhone guide</a>.</p>
         </div>
@@ -175,7 +175,7 @@
 <tr><td>Large vaults</td><td>Limited by memory; the README warns that clone or pull can crash or run indefinitely</td><td>Uses command-line Git</td><td>Git runs in the app (JGit), outside Obsidian. For GitHub, the vault check shows the repository size before you clone</td></tr>
 <tr><td>Runs in the background</td><td>While Obsidian is open</td><td>Only if you set it up, for example with Termux:Widget or a task app</td><td>Optional Background Sync. Android decides when it runs</td></tr>
 <tr><td>What you maintain</td><td>Plugin settings and credentials in each vault</td><td>Packages, scripts, keys and the scheduling you build</td><td>App settings; Git rules stay in the repository</td></tr>
-<tr><td>Cost</td><td>Free</td><td>Free</td><td>Free to download; $9.99 one-time unlock on Google Play (local store prices may vary), after a free vault check</td></tr>
+<tr><td>Cost</td><td>Free</td><td>Free</td><td>Free to download; $19.99 one-time unlock on Google Play (local store prices may vary), after a free vault check</td></tr>
 </tbody></table></div>
         <p>For more apps, see <a href="/compare/best-git-client-android">every Android Git client compared</a>.</p>
         <p><strong>Obsidian Git plugin.</strong> The plugin works on mobile through isomorphic-git, a JavaScript implementation of Git. Its <a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">README</a> marks mobile support as experimental and lists the limits: no SSH authentication, limited repository size because of memory, no rebase merge strategy and no submodules. It also says Obsidian may crash on clone or pull, depending on the device and free memory. Choose this route if your vault is small, uses an HTTPS remote, and you want everything inside Obsidian.</p>
@@ -212,7 +212,7 @@
 
         <h2 id="before-you-start">Before you start</h2>
         <ul>
-          <li><strong>The vault is already in a Git repository.</strong> Commit and push it from your computer first. The repository root should be the vault root, the folder that contains <code>.obsidian</code>. For the desktop side, see <a href="/blog/sync-obsidian-windows-iphone-github">the Windows and GitHub workflow</a>. Its desktop steps apply to Android too.</li>
+          <li><strong>The vault is already in a Git repository.</strong> Commit and push it from your computer first. The repository root should be the vault root, the folder that contains <code>.obsidian</code>. On a Windows PC, follow <a href="/blog/sync-obsidian-windows-android-github">Sync Obsidian between Windows and Android with GitHub</a> for the desktop side. For other desktops, see <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>.</li>
           <li><strong>Only one sync method.</strong> Turn off or exclude Google Drive, FolderSync, Syncthing, Obsidian Sync and any other folder-sync tool for this vault on the phone. Two tools rewriting the same files cause duplicate notes and confusing conflicts. Choose one of the routes above, not two. Not sure which method you want? Compare <a href="/compare/obsidian-sync-vs-git">Obsidian Sync and Git</a>. iCloud isn’t available on Android, but <a href="/compare/icloud-vs-git-obsidian">the iCloud and Git comparison</a> covers the same trade-offs.</li>
           <li><strong>Keep workspace files out of Git.</strong> Obsidian rewrites <code>.obsidian/workspace.json</code> and <code>workspace-mobile.json</code> as you move around the app. Ignore them so every phone session doesn’t create a commit. See <a href="/blog/obsidian-gitignore">the Obsidian .gitignore guide</a>, or generate the file with the <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a>.</li>
           <li><strong>A backup.</strong> Keep an independent copy of the vault before changing how it syncs.</li>
@@ -238,7 +238,7 @@
 
         <div class="step-card" data-step="Step 3">
           <h3>Pick the repository and run the free vault check</h3>
-          <p>Go to <strong>Add a vault → Clone from GitHub</strong> and tap <strong>Clone</strong> next to your vault repository. For another host, use <strong>Test &amp; clone</strong> on the <strong>Any Git host</strong> screen. Before you pay, GitSync.md runs a <strong>Vault check</strong>. It confirms that it can reach the repository and branch. For supported GitHub connections, it can also check write access, size and file count, Git LFS use, and whether there is an <code>.obsidian</code> folder. Only metadata is read and no notes are downloaded. If the repository passes, Full Access is a one-time purchase through Google Play with no subscription. It costs $9.99 in the US, and Google Play shows the price in your currency before you confirm.</p>
+          <p>Go to <strong>Add a vault → Clone from GitHub</strong> and tap <strong>Clone</strong> next to your vault repository. For another host, use <strong>Test &amp; clone</strong> on the <strong>Any Git host</strong> screen. Before you pay, GitSync.md runs a <strong>Vault check</strong>. It confirms that it can reach the repository and branch. For supported GitHub connections, it can also check write access, size and file count, Git LFS use, and whether there is an <code>.obsidian</code> folder. Only metadata is read and no notes are downloaded. If the repository passes, Full Access is a one-time purchase through Google Play with no subscription. It costs $19.99 in the US, and Google Play shows the price in your currency before you confirm.</p>
         </div>
 
         <div class="step-card" data-step="Step 4">
@@ -361,7 +361,7 @@
           <a class="store-badge store-badge-apple" href="https://apps.apple.com/us/app/gitsync-md/id6758960270" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>
