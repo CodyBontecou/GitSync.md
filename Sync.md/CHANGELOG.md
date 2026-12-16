@@ -12,6 +12,7 @@ convenient. CI (scripts/check_changelog_versions.py) requires an entry for the c
 ## [3.0.7] - 2026-12-16
 
 ### Fixed
+- Large Git LFS files now download in the background and pick up where they left off if sync is interrupted, instead of starting over and getting stuck. The sync sheet shows their download progress.
 - Background checks no longer start while a large repository is still cloning, so they can't leave a stuck lock behind.
 - If a clone fails, the app no longer acts as if the clone is still running, so you can try again cleanly.
 
