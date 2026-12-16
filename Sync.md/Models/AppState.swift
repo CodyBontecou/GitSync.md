@@ -5110,6 +5110,12 @@ final class AppState {
     // MARK: - Error Handling
 
     func showError(message: String, category: String = "general") {
+        // A cancelled task (for example an expired background run) is not a
+        // failure; never surface the raw `Swift.CancellationError` text.
+        if message.contains("CancellationError") {
+            syncProgress = String(localized: "Cancelled")
+            return
+        }
         // Count every sync failure toward the vault's "errors · 7d", even the
         // ones that become dedicated states below.
         let failingRepo = syncingRepoID.flatMap { repo(id: $0) }

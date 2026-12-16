@@ -225,7 +225,7 @@ struct RepositoryPushRunner: Sendable {
             if let afterSHA, !afterSHA.isEmpty, afterSHA != beforeSHA {
                 return .commitSavedNotPushed(
                     commitSHA: afterSHA,
-                    message: error.localizedDescription,
+                    message: error is CancellationError ? String(localized: "Cancelled") : error.localizedDescription,
                     trustError: Self.trustError(from: error)
                 )
             }
@@ -459,9 +459,9 @@ struct RepositoryReconciliationRunner: Sendable {
             return .init(
                 outcome: .failed,
                 pull: nil,
-                push: .failed(message: error.localizedDescription),
+                push: .failed(message: (error is CancellationError ? String(localized: "Cancelled") : error.localizedDescription)),
                 finalLocalCommitSHA: nil,
-                message: error.localizedDescription
+                message: (error is CancellationError ? String(localized: "Cancelled") : error.localizedDescription)
             )
         }
     }
