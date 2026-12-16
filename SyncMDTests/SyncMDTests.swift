@@ -1707,6 +1707,103 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(probe.completedOperations, 2)
     }
 
+    @MainActor
+    func testIndexLockProbeSkipsWhileOperationHoldsRepositoryAndRunsOnceIdle() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        let vault = fixture.repoConfig.defaultVaultURL
+        let gitDir = vault.appendingPathComponent(".git", isDirectory: true)
+        try FileManager.default.createDirectory(at: gitDir, withIntermediateDirectories: true)
+        defer { fixture.cleanup(); try? FileManager.default.removeItem(at: vault) }
+        let lock = gitDir.appendingPathComponent("index.lock")
+        try Data().write(to: lock)
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -3600)], ofItemAtPath: lock.path)
+
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [fixture.repoConfig]
+        let id = fixture.repoConfig.id
+        let gate = AsyncGate()
+        let serialized = try state.serializedRepository(repoID: id)
+        // A running clone, simulated by a lease that stays open.
+        let clone = Task { try await serialized.withLease { _ in await gate.wait() } }
+        while !(await RepositoryOperationCoordinator.shared.isBusy(at: vault)) { try await Task.sleep(for: .milliseconds(5)) }
+
+        await state.refreshIndexLockStatus(repoID: id)
+        XCTAssertNil(state.indexLockByRepo[id], "A lock held by a running operation must not offer Remove Lock")
+        let queued = await RepositoryOperationCoordinator.shared.queuedOperationCount(at: vault)
+        XCTAssertEqual(queued, 0, "The probe must skip, not queue behind the clone")
+
+        await gate.open()
+        try await clone.value
+        await state.refreshIndexLockStatus(repoID: id)
+        XCTAssertNotNil(state.indexLockByRepo[id], "Once idle, a leftover lock is reported")
+        let busy = await RepositoryOperationCoordinator.shared.isBusy(at: vault)
+        XCTAssertFalse(busy)
+    }
+
+    @MainActor
+    func testDetectChangesIsSkippedWhileCloneRunsAndResumesAfterwards() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let gate = AsyncGate()
+        fixture.repository.cloneGate = gate
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [fixture.repoConfig]
+        let id = fixture.repoConfig.id
+        defer { try? FileManager.default.removeItem(at: fixture.repoConfig.defaultVaultURL) }
+
+        let clone = Task { @MainActor in await state.clone(repoID: id) }
+        await waitUntil { fixture.repository.cloneStarted }
+        XCTAssertTrue(state.cloneInFlightRepoIDs.contains(id))
+
+        state.detectChanges(repoID: id)
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(fixture.repository.repoInfoCallCount, 0, "No status scan may start during a clone")
+
+        await gate.open()
+        await clone.value
+        XCTAssertFalse(state.cloneInFlightRepoIDs.contains(id))
+        let before = fixture.repository.repoInfoCallCount
+        state.detectChanges(repoID: id)
+        await waitUntil { fixture.repository.repoInfoCallCount > before }
+        XCTAssertGreaterThan(fixture.repository.repoInfoCallCount, before, "Status scans resume after the clone")
+    }
+
+    @MainActor
+    func testCloneInFlightMarkerClearsWhenCloneFails() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup(); try? FileManager.default.removeItem(at: fixture.repoConfig.defaultVaultURL) }
+        fixture.repository.cloneResults = [.failure(LocalGitError.cloneFailed("boom"))]
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [fixture.repoConfig]
+        await state.clone(repoID: fixture.repoConfig.id)
+        XCTAssertTrue(state.cloneInFlightRepoIDs.isEmpty)
+    }
+
+    func testRepositoryCoordinatorIfIdleSkipsWhileLeaseHeldAndNeverQueues() async throws {
+        let coordinator = RepositoryOperationCoordinator()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("idle-\(UUID())")
+        let gate = AsyncGate()
+        let holder = Task {
+            try await coordinator.withRepository(at: root) { await gate.wait() }
+        }
+        while !(await coordinator.isBusy(at: root)) { try await Task.sleep(for: .milliseconds(5)) }
+
+        let events = EventRecorder()
+        let skipped: Int? = try await coordinator.withRepositoryIfIdle(at: root) { await events.append("probe"); return 1 }
+        XCTAssertNil(skipped)
+        let recorded = await events.values()
+        XCTAssertEqual(recorded, [])
+        let queued = await coordinator.queuedOperationCount(at: root)
+        XCTAssertEqual(queued, 0)
+
+        await gate.open()
+        try await holder.value
+        let ran: Int? = try await coordinator.withRepositoryIfIdle(at: root) { 2 }
+        XCTAssertEqual(ran, 2)
+        let busy = await coordinator.isBusy(at: root)
+        XCTAssertFalse(busy)
+    }
+
     func testRepositoryCoordinatorEscapingChildCannotInheritReleasedLease() async throws {
         let coordinator = RepositoryOperationCoordinator()
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("lease-\(UUID())")
@@ -12102,6 +12199,8 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
     var lfsAutoTrackingCandidatePathRequests: [[String]?] = []
     var cloneResults: [Result<LocalCloneResult, Error>] = []
     var cloneRemoteURLs: [String] = []
+    var cloneGate: AsyncGate?
+    var cloneStarted = false
     var setRemoteURLCalls: [(name: String, url: String)] = []
     var setRemoteURLGate: AsyncGate?
     var pullPlanError: Error?
@@ -12157,6 +12256,8 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
 
     func clone(remoteURL: String, pat: String, branch: String?) async throws -> LocalCloneResult {
         cloneRemoteURLs.append(remoteURL)
+        cloneStarted = true
+        if let cloneGate { await cloneGate.wait() }
         if !cloneResults.isEmpty {
             switch cloneResults.removeFirst() {
             case .success(let result):
