@@ -109,6 +109,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gitsync.md/blog/obsidian-markdown-cheat-sheet</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gitsync.md/blog/upload-files-github-iphone</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
