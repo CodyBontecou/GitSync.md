@@ -109,6 +109,8 @@ struct Sync_mdApp: App {
             appState.startSyncStateServices(premiumRuntime: runtime)
         }
         PushSyncNotificationBridge.shared.connect(runtime: runtime)
+        // The retired onboarding funnel's installation ID and queue.
+        RetiredAnalyticsCleanup.run()
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
             SyncMDAppShortcutsProvider.updateAppShortcutParameters()
         }
@@ -204,6 +206,14 @@ struct Sync_mdApp: App {
                 }
         }
         .onChange(of: scenePhase) { _, newPhase in
+            // Anonymous setup counts (docs/analytics/app-milestones.md): the first
+            // foreground resolves the region and sends what an earlier launch left;
+            // going to the background sends the rest.
+            switch newPhase {
+            case .active: Task { await AppMilestoneRecorder.shared.start() }
+            case .background: Task { await AppMilestoneRecorder.shared.flush() }
+            default: break
+            }
             if newPhase == .active {
                 #if DEBUG
                 guard !MarketingCapture.usesSeededData || MarketingCapture.allowsFixtureStatusRefresh else { return }

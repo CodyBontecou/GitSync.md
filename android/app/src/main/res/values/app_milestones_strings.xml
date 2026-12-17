@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (milestones/, docs/analytics/app-milestones.md): onboarding welcome notice and
+     prompt, Settings > Privacy switch. -->
+<resources>
+    <string name="milestones_welcome_notice">Anonymous setup counts help improve GitSync.md. Turn off in Settings.</string>
+    <string name="milestones_welcome_prompt">Share anonymous setup counts to help improve GitSync.md?</string>
+    <string name="milestones_decline">No thanks</string>
+    <string name="milestones_allow">Allow</string>
+    <string name="milestones_settings_title">Share anonymous setup counts</string>
+    <string name="milestones_settings_body">Counts which setup steps are reached. No personal data or identifiers.</string>
+</resources>

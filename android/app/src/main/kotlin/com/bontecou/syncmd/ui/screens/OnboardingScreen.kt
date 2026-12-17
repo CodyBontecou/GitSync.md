@@ -81,6 +81,8 @@ fun OnboardingScreen(busy: Boolean, error: Boolean, onFinish: (GuideTarget) -> U
                 )
                 Text(stringResource(R.string.m3home_onboarding_body), style = M3Type.body, color = c.onVar, modifier = Modifier.padding(top = 16.dp))
                 if (error) M3Note(stringResource(R.string.m3home_onboarding_save_error), Modifier.padding(top = 16.dp), tone = M3NoteTone.Warn)
+                // Anonymous setup counts: a one-line notice, or one compact No thanks / Allow row.
+                com.bontecou.syncmd.ui.components.WelcomeMilestoneConsent(Modifier.padding(top = 16.dp))
                 Spacer(Modifier.weight(1f).heightIn(min = 32.dp))
                 M3Button(stringResource(R.string.m3home_onboarding_github), { onFinish(GuideTarget.LOGIN) },
                     Modifier.fillMaxWidth().padding(top = 32.dp).testTag("onboarding-github"), style = M3ButtonStyle.Filled, size = M3ButtonSize.Hero, enabled = !busy)

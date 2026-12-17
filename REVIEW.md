@@ -25,8 +25,8 @@ notes or their credentials. A change fails when it does any of these:
   `res/xml/backup_rules.xml` and `data_extraction_rules.xml`. Credentials never go into plain prefs, remote URLs or
   `.git/config` (`RemoteCredentialMigration.kt`), callback URLs (`ObsidianCredentialHandoff.swift`) or logs. SSH host
   keys are pinned per algorithm on first use (`GitLFSSSHHostKeyTrust.swift`); nothing auto-accepts a changed key.
-- **Sends vault data off the device.** Analytics use only the keys `OnboardingAnalyticsEvent.swift` allows (no URLs,
-  paths, names, file contents or free text). The Push Sync relay stores repository names, installation ids and APNs
+- **Sends vault data off the device.** Setup counts send only the fixed name/label pairs in `AppMilestones.swift`
+  and `docs/analytics/app-milestones.md` (no identifiers, URLs, paths, names, file contents or free text). The Push Sync relay stores repository names, installation ids and APNs
   registration only, and logs counts and error kinds only (`push-worker/README.md`).
 - **Breaks the build number or the unlock.** `CURRENT_PROJECT_VERSION` stays a 12-digit `YYYYMMDDHHMM` value, equal
   in every entry of `Sync.md.xcodeproj/project.pbxproj` (`build-number-guard.yml`): `AppUnlock.swift` recognises paid

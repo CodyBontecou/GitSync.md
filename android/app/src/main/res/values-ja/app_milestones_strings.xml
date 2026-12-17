@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">匿名のセットアップ集計は GitSync.md の改善に役立ちます。設定でオフにできます。</string>
+    <string name="milestones_welcome_prompt">GitSync.md の改善のため、匿名のセットアップ集計を共有しますか？</string>
+    <string name="milestones_decline">許可しない</string>
+    <string name="milestones_allow">許可</string>
+    <string name="milestones_settings_title">匿名のセットアップ集計を共有</string>
+    <string name="milestones_settings_body">どのセットアップ手順まで進んだかを数えます。個人データや識別子は含みません。</string>
+</resources>

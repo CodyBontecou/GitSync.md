@@ -5,6 +5,9 @@
   The one-time unlock state (syncmd_purchase_prefs.xml) is kept so a buyer stays
   unlocked after a reinstall; Google Play re-verifies the purchase on launch. Exclude volatile auth/app state from cloud backup
   and device-to-device transfer.
+
+  Anonymous setup counts (noBackupFilesDir/app_milestones.json) live in no_backup, which Android never
+  backs up or transfers, so a reinstall or a new phone starts a new once-per-install set.
 -->
 <data-extraction-rules>
     <cloud-backup>
