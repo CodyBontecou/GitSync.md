@@ -424,9 +424,11 @@ final class AppMilestoneRecorderTests: XCTestCase {
         XCTAssertEqual(pair(.pending), "purchase_issue|pending")
         XCTAssertEqual(pair(.cancelled), "purchase_issue|cancelled")
         XCTAssertEqual(pair(.failed("x")), "purchase_issue|failed")
-        XCTAssertEqual(AppMilestoneLabels.restore(restored: true).1, "restored")
-        XCTAssertEqual(AppMilestoneLabels.restore(restored: true).0, .purchaseDone)
-        XCTAssertEqual(AppMilestoneLabels.restore(restored: false).1, "restore_not_found")
-        XCTAssertEqual(AppMilestoneLabels.restore(restored: false).0, .purchaseIssue)
+        XCTAssertEqual(AppMilestoneLabels.restore(.unlocked).1, "restored")
+        XCTAssertEqual(AppMilestoneLabels.restore(.unlocked).0, .purchaseDone)
+        XCTAssertEqual(AppMilestoneLabels.restore(.nothingFound).1, "restore_not_found")
+        XCTAssertEqual(AppMilestoneLabels.restore(.nothingFound).0, .purchaseIssue)
+        XCTAssertEqual(AppMilestoneLabels.restore(.failed("offline")).1, "failed")
+        XCTAssertEqual(AppMilestoneLabels.restore(.failed("offline")).0, .purchaseIssue)
     }
 }

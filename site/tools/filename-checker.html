@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<title>Filename Checker for Git Repos and Obsidian Vaults</title>
+<meta name="description" content="Paste your file list or pick a folder to find names that break on Windows, Mac, iPhone or Android: reserved characters, case collisions, long paths and Obsidian link characters, with the git mv fix. Runs in your browser.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/tools/filename-checker">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Filename Checker for Git Repos and Obsidian Vaults">
+<meta property="og:description" content="Paste your file list or pick a folder to find names that break on Windows, Mac, iPhone or Android: reserved characters, case collisions, long paths and Obsidian link characters, with the git mv fix. Runs in your browser.">
+<meta property="og:url" content="https://gitsync.md/tools/filename-checker">
+<meta property="og:image" content="https://gitsync.md/social/tools/filename-checker.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md free tool card: Filename Checker for Git Repos and Obsidian Vaults">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Filename Checker for Git Repos and Obsidian Vaults">
+<meta name="twitter:description" content="Paste your file list or pick a folder to find names that break on Windows, Mac, iPhone or Android: reserved characters, case collisions, long paths and Obsidian link characters, with the git mv fix. Runs in your browser.">
+<meta name="twitter:image" content="https://gitsync.md/social/tools/filename-checker.png">
+<meta name="twitter:image:alt" content="GitSync.md free tool card: Filename Checker for Git Repos and Obsidian Vaults">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Filename checker for Git repos and Obsidian vaults",
+  "description": "Paste your file list or pick a folder to find names that break on Windows, Mac, iPhone or Android: reserved characters, case collisions, long paths and Obsidian link characters, with the git mv fix. Runs in your browser.",
+  "url": "https://gitsync.md/tools/filename-checker",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "author": {"@type": "Person", "name": "Cody Bontecou", "url": "https://gitsync.md/about"},
+  "publisher": {"@type": "Person", "name": "Cody Bontecou"}
+}
+</script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<link rel="stylesheet" href="../comparison.css">
+<style>
+.calc { background: var(--surface); border: 2px solid var(--line); padding: 25px 28px; margin-bottom: 39px; }
+.calc .field-label { display: block; font-weight: 650; font-size: 16px; line-height: 24px; margin-bottom: 8px; padding: 0; }
+.calc input[type="text"], .calc textarea { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 8px; box-sizing: border-box; }
+.calc textarea { font-family: var(--mono); min-height: 88px; resize: vertical; }
+.calc textarea.fc-box { min-height: 220px; line-height: 22px; white-space: pre; overflow: auto; }
+.calc .hint { display: block; font-size: 14px; line-height: 20px; color: var(--muted); margin-top: 6px; }
+.calc .field { margin-bottom: 22px; }
+.calc .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 16px 8px; }
+.calc .tool-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 16px/1.2 var(--sans); cursor: pointer; }
+.calc .tool-btn.secondary { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); }
+.calc .tool-btn:disabled { opacity: .5; cursor: default; }
+.calc .tool-btn:focus-visible, .calc input:focus-visible, .calc textarea:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+.calc .status { min-height: 24px; font-size: 15px; color: var(--muted); }
+.calc-results { border-top: 2px solid var(--line); padding-top: 22px; }
+.calc-results h3 { margin-top: 0; }
+.calc-results pre { margin-top: 12px; max-height: 360px; overflow: auto; }
+.calc details { margin-bottom: 22px; }
+.calc summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+.calc input[type="file"]:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+.fc-summary { font-weight: 650; font-size: 18px; line-height: 26px; padding: 12px 16px; border-left: 6px solid #1a7f37; background: var(--paper); margin: 0 0 16px; }
+.fc-summary.warn { border-color: #8a5a00; }
+.fc-table { width: 100%; font-size: 14px; line-height: 20px; }
+.fc-table { table-layout: fixed; }
+.fc-table th[scope="col"]:nth-child(1), .fc-table th[scope="col"]:nth-child(4) { width: 24%; }
+.fc-table th[scope="col"]:nth-child(3) { width: 17%; }
+.fc-table th, .fc-table td { text-align: left; }
+.fc-table td, .fc-table th { vertical-align: top; overflow-wrap: anywhere; }
+.fc-table code { overflow-wrap: anywhere; word-break: break-all; }
+.fc-badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .03em; padding: 1px 8px; margin: 0 4px 4px 0; border-radius: 999px; background: var(--line); color: var(--ink); white-space: nowrap; }
+.fc-badge.obsidian { background: #5b3fa8; color: #fff; }
+.fc-badge.info { background: var(--paper); border: 1px solid var(--line); }
+.fc-sev { font-weight: 700; }
+.fc-more { font-size: 15px; color: var(--muted); }
+.privacy-line { font-weight: 600; font-size: 15px; margin: 12px 0 0; }
+.fc-case { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 24px; }
+@media (max-width: 720px) {
+.fc-table, .fc-table tbody, .fc-table tr, .fc-table th, .fc-table td { display: block; width: auto; }
+.fc-table thead { position: absolute; left: -9999px; }
+.fc-table caption { display: block; width: 100%; text-align: left; }
+.fc-table tr { border: 2px solid var(--line); border-radius: 8px; margin-bottom: 12px; padding: 8px 12px; background: var(--paper); }
+.fc-table th, .fc-table td { border: 0; padding: 4px 0; text-align: left; }
+.fc-table td[data-label]::before, .fc-table th[data-label]::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.fc-table code { word-break: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 960px) { .tool-layout > .guide-aside { order: 3; margin-block: 32px 0; } .calc { padding: 20px 16px; } }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gitsync.md/"},
+    {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://gitsync.md/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "Filename checker", "item": "https://gitsync.md/tools/filename-checker"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How do I fix the invalid file name error?", "acceptedAnswer": {"@type": "Answer", "text": "Rename the file at its source. On a Mac, Linux machine or in GitHub's web editor, run git mv with a name that has no < > : \" / \\ | ? * characters, no trailing space or period and no reserved name such as CON or AUX, then commit and push. Pull again on Windows. Paste your file list into this checker to get the exact git mv lines."}},
+    {"@type": "Question", "name": "What characters are not allowed in file names?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft's Windows documentation reserves < > : \" / \\ | ? * and characters 0 to 31, and says a name must not end with a space or period. Obsidian Help lists # | ^ : %% [[ ]] as characters that may not work in links."}},
+    {"@type": "Question", "name": "Why didn't renaming a note's capitalization sync?", "acceptedAnswer": {"@type": "Answer", "text": "On a case-insensitive file system Notes.md and notes.md are the same name, so Git may see no change. Rename in two steps (Notes.md to a temporary name, then to notes.md) with git mv, on a machine where that works, then commit and push."}},
+    {"@type": "Question", "name": "What does 'filename too long' mean in Git?", "acceptedAnswer": {"@type": "Answer", "text": "On Windows a full path is limited to 260 characters (MAX_PATH) unless long paths are enabled. Shorten the folder or file names, or on Git for Windows run git config --global core.longpaths true."}},
+    {"@type": "Question", "name": "Does anything leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page has no external scripts and makes no network requests. Only the path text is read; file contents never are."}}
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="container guide-layout tool-layout">
+      <header class="article-hero">
+        <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Filename checker</li></ol></nav>
+      <h1>Filename checker for Git repos and Obsidian vaults<span class="accent">.</span></h1>
+      <p class="subtitle">Find names that break on Windows, Mac, iPhone or Android. Windows blocks <code>&lt; &gt; : " / \ | ? *</code> and names like <code>CON</code> or <code>AUX</code>; Mac and iPhone ignore letter case; Obsidian links break on <code># ^ [ ] |</code>. Paste your file list to find every problem name.</p>
+      <div class="meta-line"><time datetime="2026-12-14">December 14, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Free tool · Runs in your browser</span></div>
+    </div>
+      </header>
+      <aside class="guide-aside" aria-label="Tool sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#checker">Checker</a></li><li><a href="#list">Get your file list</a></li><li><a href="#rules">Rules by platform</a></li><li><a href="#invalid-path">Fix <code>invalid path</code></a></li><li><a href="#case">Case-only renames</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Names clean? Sync the vault to your iPhone, iPad or Android phone with GitSync.md</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-165" target="_blank" rel="noopener">Download on the App Store</a>
+          <p class="aside-cta-price">On Android? <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>.</p>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr"><div class="tldr-title">Short answer</div>
+        <p>Paste the output of <code>git ls-files</code> (or pick a folder) and this checker flags every path that Windows, macOS, iOS or Android may reject, every pair of names that differ only by letter case or Unicode form, and every name that breaks Obsidian links. Each row gives the rule, the platforms, a suggested safe name, and the <code>git mv</code> commands that rename the files.</p>
+        <p class="privacy-line">Runs in your browser; nothing is uploaded and file contents are never read.</p></div>
+
+        <section class="calc" id="checker" aria-labelledby="checker-heading">
+          <h2 id="checker-heading" style="margin-top:0">Check your file names</h2>
+          <noscript><p><strong>Turn on JavaScript to run the checker.</strong> It works entirely in your browser; the explanations below do not need it.</p></noscript>
+          <form id="fc-form" hidden onsubmit="return false">
+            <div class="field">
+              <label class="field-label" for="fc-input">File paths, one per line</label>
+              <textarea id="fc-input" class="fc-box" rows="10" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+              <span class="hint">Both <code>/</code> and <code>\</code> work as separators. The example list triggers every rule; replace it with your own.</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="fc-folder">Or pick a folder (desktop browsers)</label>
+              <input type="file" id="fc-folder" webkitdirectory multiple>
+              <span class="hint">Only each file's relative path is read, never its contents, and the <code>.git</code> folder is skipped. iPhone and iPad Safari can't pick folders, so paste your list there.</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="tool-btn secondary" id="fc-example">Load example</button>
+              <button type="button" class="tool-btn secondary" id="fc-clear">Clear</button>
+            </div>
+          </form>
+
+          <div class="calc-results" id="fc-results" aria-live="polite">
+            <h3>Result</h3>
+            <p class="fc-summary" id="fc-summary">Paste a list of paths or pick a folder to check it.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Problem files">
+              <table class="facts-table fc-table" id="fc-table" hidden>
+                <caption>Problem files, the platforms affected and a suggested rename</caption>
+                <thead><tr><th scope="col">Path</th><th scope="col">Problem</th><th scope="col">Platforms</th><th scope="col">Suggested rename</th></tr></thead>
+                <tbody id="fc-rows"></tbody>
+              </table>
+            </div>
+            <p class="fc-more" id="fc-more"></p>
+            <div class="actions"><button type="button" class="tool-btn secondary" id="fc-csv" disabled>Download report as CSV</button></div>
+
+            <h3 id="fc-git-heading">Fix it with Git</h3>
+            <p class="hint">Run these on a Mac or Linux machine, or rename the files in GitHub's web editor, when Windows can't check the files out. Review the lines first: backslashes in your list were read as folder separators.</p>
+            <label class="field-label" for="fc-git">git mv commands</label>
+            <textarea id="fc-git" class="fc-box" rows="6" readonly spellcheck="false" style="width:100%;min-height:120px"></textarea>
+            <div class="actions"><button type="button" class="tool-btn" id="fc-copy">Copy commands</button></div>
+            <p class="status" id="fc-status" role="status"></p>
+          </div>
+
+          <details>
+            <summary>Case-only rename helper</summary>
+            <p class="hint">Renaming <code>Notes.md</code> to <code>notes.md</code> directly is unreliable on case-insensitive file systems, so Git needs two steps.</p>
+            <div class="fc-case">
+              <div class="field"><label class="field-label" for="fc-old">Current name</label><input type="text" id="fc-old" value="Daily/Note.md" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+              <div class="field"><label class="field-label" for="fc-new">New name</label><input type="text" id="fc-new" value="Daily/note.md" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+            </div>
+            <label class="field-label" for="fc-case-out">Commands</label>
+            <textarea id="fc-case-out" rows="3" readonly spellcheck="false" style="width:100%"></textarea>
+          </details>
+          <p class="privacy-line">Runs in your browser; nothing is uploaded.</p>
+        </section>
+
+        <h2 id="list">How do I get my file list?</h2>
+        <p><strong>Run <code>git ls-files</code> in the repository and paste the output.</strong> Add <code>-c core.quotepath=off</code> so non-English names are printed as they are instead of in quoted escape form:</p>
+<pre><code>git -c core.quotepath=off ls-files</code></pre>
+        <p>If you can't check the repository out on Windows at all, list what is committed without a checkout:</p>
+<pre><code>git ls-tree -r --name-only HEAD</code></pre>
+        <p>On a desktop browser you can instead pick the vault folder with the folder picker above. Only relative paths are read. On an iPhone or iPad, paste the list.</p>
+
+        <h2 id="rules">Which names break on which platform?</h2>
+        <p><strong>Windows has the strictest naming rules, Apple platforms mostly collide on letter case and Unicode form, and Obsidian adds its own link characters.</strong> This table lists what the checker tests and where each rule comes from.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Filename rules by platform">
+        <table class="facts-table">
+          <caption>Rules the checker tests, by platform</caption>
+          <thead><tr><th scope="col">Platform</th><th scope="col">What breaks</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Windows</th><td>The characters <code>&lt; &gt; : " / \ | ? *</code> and characters 0 to 31; the names <code>CON</code>, <code>PRN</code>, <code>AUX</code>, <code>NUL</code>, <code>COM1</code> to <code>COM9</code> and <code>LPT1</code> to <code>LPT9</code>, also with an extension such as <code>aux.md</code>; a name ending in a space or a period; full paths of 260 characters (<code>MAX_PATH</code>) unless long paths are enabled. Windows treats names that differ only by case as the same name.</td><td><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file" target="_blank" rel="noopener">Naming Files, Paths, and Namespaces</a>, <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation" target="_blank" rel="noopener">Maximum Path Length Limitation</a></td></tr>
+            <tr><th scope="row">macOS</th><td>APFS comes in case-sensitive and case-insensitive variants; treat names that differ only by case as a collision when a repository is shared with a Mac. Git has <code>core.precomposeUnicode</code> for Mac decomposition of accented names.</td><td><a href="https://developer.apple.com/documentation/foundation/file_system/about_apple_file_system" target="_blank" rel="noopener">Apple: About Apple File System</a>, <a href="https://git-scm.com/docs/git-config" target="_blank" rel="noopener">git-config</a></td></tr>
+            <tr><th scope="row">iOS and iPadOS</th><td>Also APFS, so the same advice applies: don't keep two names that differ only by case.</td><td><a href="https://developer.apple.com/documentation/foundation/file_system/about_apple_file_system" target="_blank" rel="noopener">Apple: About Apple File System</a></td></tr>
+            <tr><th scope="row">Android</th><td>The Windows reserved characters are commonly rejected in names on shared storage. The checker flags them with an Android badge as a precaution; no official list is cited here.</td><td>Not an official rule list</td></tr>
+            <tr><th scope="row">Obsidian</th><td>Obsidian Help says a name containing <code># | ^ : %% [[ ]]</code> may not work as a link and recommends avoiding them. The checker also flags single <code>[</code> and <code>]</code> as a precaution. Names starting with <code>.</code> are commonly hidden, so notes with those names don't show up in Obsidian.</td><td><a href="https://obsidian.md/help/links" target="_blank" rel="noopener">Obsidian Help: Internal links</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The checker also warns about a single name longer than 255 bytes in UTF-8, because file systems commonly cap a name at about that size, and lists names with leading spaces or emoji as info rows: they work, but are awkward to type in links.</p>
+
+        <h2 id="invalid-path">How do I fix <code>error: invalid path</code> on Windows?</h2>
+        <p><strong>Rename the file at its source on a machine that can hold it, then commit and push.</strong> Git for Windows refuses to check out a path that Windows can't create, so the name has to change in the repository itself. Paste your <code>git ls-tree -r --name-only HEAD</code> output above, copy the generated <code>git mv</code> lines, run them on a Mac or Linux machine (or make the renames in GitHub's web editor), commit, push, and pull again on Windows.</p>
+        <p>Don't turn off <code>core.protectNTFS</code> to get past the error. The <a href="https://git-scm.com/docs/git-config" target="_blank" rel="noopener">git-config documentation</a> says it stops checkout of paths that would cause problems on NTFS, such as conflicts with 8.3 short names, and that it defaults to true on Windows.</p>
+        <p>For a path that is too long, shorten a folder or file name, or run <code>git config --global core.longpaths true</code> on Git for Windows. Microsoft's <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation" target="_blank" rel="noopener">Maximum Path Length Limitation</a> page explains the 260-character limit. The checker counts the path inside the repository only; the folder the repository sits in adds to it.</p>
+
+        <h2 id="case">Why doesn't a case-only rename sync?</h2>
+        <p><strong>On a case-insensitive file system <code>Notes.md</code> and <code>notes.md</code> are the same file, so Git may not see a change.</strong> The <a href="https://git-scm.com/docs/git-config" target="_blank" rel="noopener">git-config documentation</a> describes <code>core.ignoreCase</code> as a workaround for file systems that are not case sensitive. To rename safely, go through a temporary name with <a href="https://git-scm.com/docs/git-mv" target="_blank" rel="noopener"><code>git mv</code></a>:</p>
+<pre><code>git mv Note.md Note.md.tmp-rename &amp;&amp; git mv Note.md.tmp-rename note.md</code></pre>
+        <p>The helper under the checker writes these lines for any pair of names. The checker uses the same two steps whenever a suggested name differs from the old one only by case. Two paths that differ only by case, such as <code>Daily/Note.md</code> and <code>daily/note.md</code>, can't both exist on a case-insensitive checkout, so the checker renames the later one with a <code>-1</code> suffix.</p>
+
+        <div class="callout tip"><span class="callout-label">Names clean? Sync the vault</span>
+          <p>Names clean? Sync the vault to your iPhone, iPad or Android phone with GitSync.md: free download, $19.99 one-time unlock to clone, no subscription. GitSync.md doesn't rename or auto-fix filenames; fix them first with the commands above.</p>
+          <p><a href="/#download">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
+        </div>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h3>How do I fix the invalid file name error?</h3>
+        <p>Rename the file at its source, on a Mac, Linux machine or in GitHub's web editor, to a name without <code>&lt; &gt; : " / \ | ? *</code>, without a trailing space or period and without a reserved name such as <code>CON</code> or <code>AUX</code>. Commit, push and pull again on Windows. The checker above writes the <code>git mv</code> lines for you.</p>
+        <h3>What characters are not allowed in file names?</h3>
+        <p>Microsoft's Windows documentation reserves <code>&lt; &gt; : " / \ | ? *</code> and the control characters 0 to 31, and says a name must not end with a space or a period. For Obsidian links, Obsidian Help lists <code># | ^ : %% [[ ]]</code> as characters that may not work.</p>
+        <h3>Why didn't renaming a note's capitalization sync?</h3>
+        <p>On case-insensitive file systems the old and new names are the same file, so the change can go unnoticed. Rename in two steps through a temporary name, then commit and push. See <a href="#case">the section above</a>, or <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a> for a missing-note diagnostic.</p>
+        <h3>What does "filename too long" mean in Git?</h3>
+        <p>On Windows a full path is limited to 260 characters (<code>MAX_PATH</code>) unless long paths are enabled. Shorten the names, or on Git for Windows run <code>git config --global core.longpaths true</code>.</p>
+        <h3>Does anything leave my browser?</h3>
+        <p>No. The page has no external scripts and makes no network requests. Only the path text is read; file contents never are, and nothing is saved.</p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file" target="_blank" rel="noopener">Microsoft: Naming Files, Paths, and Namespaces</a> (reserved characters and names, trailing space or period, case, <code>MAX_PATH</code>)</li>
+          <li><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation" target="_blank" rel="noopener">Microsoft: Maximum Path Length Limitation</a></li>
+          <li><a href="https://git-scm.com/docs/git-config" target="_blank" rel="noopener">git-config</a> (<code>core.ignoreCase</code>, <code>core.protectNTFS</code>, <code>core.precomposeUnicode</code>)</li>
+          <li><a href="https://git-scm.com/docs/git-mv" target="_blank" rel="noopener">git-mv</a></li>
+          <li><a href="https://developer.apple.com/documentation/foundation/file_system/about_apple_file_system" target="_blank" rel="noopener">Apple: About Apple File System</a></li>
+          <li><a href="https://obsidian.md/help/links" target="_blank" rel="noopener">Obsidian Help: Internal links</a></li>
+        </ul>
+
+        <div class="related-card"><h2 id="next">Related guides and tools</h2><ul>
+          <li><a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a></li>
+          <li><a href="/blog/sync-obsidian-windows-android-github">Sync Obsidian between Windows and Android with GitHub</a></li>
+          <li><a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a></li>
+          <li><a href="/tools/github-size-limit-checker">GitHub file size limit checker</a></li>
+          <li><a href="/tools/wikilink-converter">Wikilink to Markdown link converter</a></li>
+        </ul></div>
+
+  </article>
+    </div>
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-165" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<script>
+var FilenameChecker = (function () {
+  "use strict";
+  var WIN_CHARS = /[<>:"|?*\u0000-\u001f]/;
+  var WIN_CHARS_G = /[<>:"|?*\u0000-\u001f]/g;
+  var OBS_CHARS = /[#^\[\]|]/;
+  var OBS_CHARS_G = /[#^\[\]|]/g;
+  var RESERVED = /^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/i;
+  var HIDDEN_OK = /^\.(git\w*|obsidian|github|trash|nojekyll)$/;
+  var EMOJI = /\p{Extended_Pictographic}/u;
+  var WIN_PLAT = ["Windows", "Android"];
+  var ALL_PLAT = ["Windows", "macOS", "iOS", "Android"];
+
+  function nfc(s) { return s.normalize("NFC"); }
+  function key(p) { return nfc(p).toLowerCase(); }
+  function bytes(s) {
+    var n = 0, i, c;
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      if (c < 0x80) n += 1;
+      else if (c < 0x800) n += 2;
+      else if (c >= 0xd800 && c <= 0xdbff) { n += 4; i++; }
+      else n += 3;
+    }
+    return n;
+  }
+  function reservedBase(seg) { return seg.split(".")[0].replace(/ +$/, ""); }
+
+  function parse(text) {
+    var seen = {}, out = [];
+    String(text).split(/\r?\n/).forEach(function (line) {
+      var p = line.replace(/\\/g, "/").replace(/^(\.\/)+/, "").replace(/^\/+/, "");
+      if (!p.replace(/\s/g, "")) return;
+      if (p === ".git" || p.indexOf(".git/") === 0 || p.indexOf("/.git/") !== -1) return;
+      if (seen[p]) return;
+      seen[p] = true;
+      out.push(p);
+    });
+    return out;
+  }
+
+  function sanitizeSegment(seg) {
+    if (seg === "." || seg === "..") return seg;
+    var s = seg.replace(WIN_CHARS_G, "-").replace(OBS_CHARS_G, "-").replace(/^\s+/, "").replace(/[ .]+$/, "");
+    if (!s) s = "unnamed";
+    if (RESERVED.test(reservedBase(s))) {
+      var dot = s.indexOf(".");
+      s = dot === -1 ? s + "-1" : s.slice(0, dot) + "-1" + s.slice(dot);
+    }
+    return s;
+  }
+  function sanitize(p) { return p.split("/").map(sanitizeSegment).join("/"); }
+  function addSuffix(p, n) {
+    var i = p.lastIndexOf("/"), dir = p.slice(0, i + 1), name = p.slice(i + 1);
+    var d = name.lastIndexOf(".");
+    if (d <= 0) return dir + name + "-" + n;
+    return dir + name.slice(0, d) + "-" + n + name.slice(d);
+  }
+
+  function analyze(text) {
+    var paths = parse(text), rows = [], i;
+    var groupsCase = {}, groupsUni = {};
+    paths.forEach(function (p) {
+      var k = key(p), u = nfc(p);
+      (groupsCase[k] = groupsCase[k] || []).push(p);
+      (groupsUni[u] = groupsUni[u] || []).push(p);
+    });
+    var winBreak = {}, caseHit = {}, obsHit = {};
+    function add(p, rule, sev, platforms, message) {
+      rows.push({ path: p, rule: rule, severity: sev, platforms: platforms, message: message });
+    }
+    paths.forEach(function (p) {
+      var segs = p.split("/");
+      var k = key(p);
+      if (p.length > 260) { add(p, "length", "warning", ["Windows"], "Path is " + p.length + " characters; Windows MAX_PATH is 260 unless long paths are enabled (on Git for Windows: git config --global core.longpaths true)."); winBreak[p] = 1; }
+      segs.forEach(function (seg) {
+        if (seg === "." || seg === "..") return;
+        var found;
+        if (WIN_CHARS.test(seg)) {
+          found = seg.match(WIN_CHARS_G).map(function (c) { var n = c.charCodeAt(0); return n < 32 ? "control character " + n : c; });
+          add(p, "reserved-chars", "error", WIN_PLAT, "Reserved character " + found.filter(function (v, j) { return found.indexOf(v) === j; }).join(" ") + " in \"" + seg + "\": Git on Windows stops with invalid path; commonly rejected on Android shared storage.");
+          winBreak[p] = 1;
+        }
+        if (RESERVED.test(reservedBase(seg))) { add(p, "reserved-name", "error", ["Windows"], "\"" + seg + "\" is a reserved Windows device name (CON, PRN, AUX, NUL, COM1-9, LPT1-9), with or without an extension."); winBreak[p] = 1; }
+        if (/[ .]$/.test(seg)) { add(p, "trailing", "error", ["Windows"], "\"" + seg + "\" ends with a " + (/ $/.test(seg) ? "space" : "period") + "; Windows strips it, so the name changes or fails."); winBreak[p] = 1; }
+        if (OBS_CHARS.test(seg)) { add(p, "obsidian-chars", "warning", ["Obsidian"], "\"" + seg + "\" contains # ^ [ or ] or |, characters that break wikilinks, heading links and block references."); obsHit[p] = 1; }
+        if (seg.charAt(0) === "." && !HIDDEN_OK.test(seg)) add(p, "hidden", "warning", ["Obsidian"], "\"" + seg + "\" starts with a dot, so it is hidden and not shown in Obsidian.");
+        if (bytes(seg) > 255) add(p, "segment-length", "warning", ALL_PLAT, "\"" + seg.slice(0, 40) + "...\" is " + bytes(seg) + " bytes in UTF-8; names over 255 bytes are commonly rejected.");
+        if (/^\s/.test(seg)) add(p, "leading-space", "info", [], "\"" + seg + "\" starts with whitespace: it works, but is awkward to type in links.");
+        if (EMOJI.test(seg)) add(p, "emoji", "info", [], "\"" + seg + "\" contains an emoji: it works, but is awkward to type in links.");
+      });
+      var cg = groupsCase[k];
+      var others = cg.filter(function (q) { return nfc(q) !== nfc(p); });
+      if (others.length) { add(p, "case-collision", "error", ["Windows", "macOS", "iOS"], "Differs only by letter case from " + others.map(function (o) { return "\"" + o + "\""; }).join(", ") + "; only one survives on a case-insensitive file system."); caseHit[p] = 1; }
+      var ug = groupsUni[nfc(p)];
+      if (ug.length > 1) add(p, "unicode-collision", "warning", ["Windows", "macOS", "iOS"], "Same name as " + ug.filter(function (q) { return q !== p; }).map(function (o) { return "\"" + o + "\""; }).join(", ") + " once Unicode forms are normalized (NFC vs NFD accents).");
+    });
+
+    // suggested renames
+    var cand = {}, owner = {}, renames = [];
+    paths.forEach(function (p) { cand[p] = sanitize(p); });
+    paths.forEach(function (p) { var k = key(cand[p]); if (cand[p] === p && !(k in owner)) owner[k] = p; });
+    paths.forEach(function (p) {
+      var k = key(cand[p]);
+      if (cand[p] === p && owner[k] === p) return;
+      var c = cand[p], n = 0;
+      while (k in owner && owner[k] !== p) { n++; c = addSuffix(cand[p], n); k = key(c); }
+      owner[k] = p;
+      renames.push({ from: p, to: c });
+    });
+    var renameOf = {};
+    renames.forEach(function (r) { renameOf[r.from] = r.to; });
+    rows.forEach(function (r) { r.rename = renameOf[r.path] || ""; });
+    var order = { error: 0, warning: 1, info: 2 };
+    rows.sort(function (a, b) { return order[a.severity] - order[b.severity]; });
+
+    return {
+      total: paths.length,
+      rows: rows,
+      renames: renames,
+      windows: Object.keys(winBreak).length,
+      caseCollisions: Object.keys(caseHit).length,
+      obsidian: Object.keys(obsHit).length,
+      summary: paths.length + " paths checked · " + Object.keys(winBreak).length + " break on Windows · " + Object.keys(caseHit).length + " case collisions · " + Object.keys(obsHit).length + " Obsidian link problems"
+    };
+  }
+
+  function quote(s) {
+    if (/[\u0000-\u001f]/.test(s)) {
+      return "$'" + s.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/[\u0000-\u001f]/g, function (c) { return "\\x" + ("0" + c.charCodeAt(0).toString(16)).slice(-2); }) + "'";
+    }
+    return "'" + s.replace(/'/g, "'\\''") + "'";
+  }
+  function gitMv(from, to) {
+    if (from !== to && from.toLowerCase() === to.toLowerCase()) {
+      var tmp = from + ".tmp-rename";
+      return "git mv " + quote(from) + " " + quote(tmp) + " && git mv " + quote(tmp) + " " + quote(to);
+    }
+    return "git mv " + quote(from) + " " + quote(to);
+  }
+  function gitScript(renames) {
+    if (!renames.length) return "";
+    return ["# Run from the repository root on a Mac or Linux machine, then commit and push.", "set -e"].concat(renames.map(function (r) { return gitMv(r.from, r.to); })).join("\n");
+  }
+
+  function csvCell(v) {
+    var s = String(v);
+    if (/^[=+@\t\r-]/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? "\"" + s.replace(/"/g, "\"\"") + "\"" : s;
+  }
+  function csv(result) {
+    var lines = [["path", "severity", "rule", "problem", "platforms", "suggested rename"].join(",")];
+    result.rows.forEach(function (r) {
+      lines.push([r.path, r.severity, r.rule, r.message, r.platforms.join("; "), r.rename].map(csvCell).join(","));
+    });
+    return lines.join("\r\n") + "\r\n";
+  }
+
+  var example = [
+    "Notes/Meeting: Q4 plan?.md",
+    "Projects/Plan <draft>.md",
+    "aux.md",
+    "Archive/CON",
+    "Journal/Today.",
+    "Journal/Draft ",
+    "Daily/Note.md",
+    "daily/note.md",
+    "Caf\u00e9/menu.md",
+    "Cafe\u0301/menu.md",
+    "Reading/Chapter #1 [draft].md",
+    "Ideas/Q3 ^goals|plan.md",
+    ".scratch/todo.md",
+    "Archive/" + new Array(13).join("very-long-folder-name-") + "/note.md",
+    "Long/" + new Array(131).join("\u00e9") + ".md",
+    "Trips/\ud83c\udfd6 Lisbon.md",
+    "Drafts/ leading space.md",
+    "Recipes/pasta.md",
+    "README.md",
+    ".obsidian/app.json"
+  ].join("\n");
+
+  function selfTest() {
+    var fails = [];
+    function eq(name, got, want) { if (got !== want) fails.push(name + ": got " + JSON.stringify(got) + ", want " + JSON.stringify(want)); }
+    function rules(r) { return r.rows.map(function (x) { return x.rule; }).sort().join(); }
+    eq("clean", analyze("README.md\nRecipes/pasta.md").rows.length, 0);
+    eq("reserved char", rules(analyze("a:b.md")), "reserved-chars");
+    eq("reserved name ext", rules(analyze("docs/aux.md")), "reserved-name");
+    eq("reserved name rename", analyze("aux.md").renames[0].to, "aux-1.md");
+    eq("trailing period", analyze("a/b.").renames[0].to, "a/b");
+    eq("case collision", analyze("Daily/Note.md\ndaily/note.md").caseCollisions, 2);
+    eq("case rename", analyze("Daily/Note.md\ndaily/note.md").renames[0].to, "daily/note-1.md");
+    eq("nfd", rules(analyze("Caf\u00e9.md\nCafe\u0301.md")), "unicode-collision,unicode-collision");
+    eq("backslash", analyze("a\\b.md").rows.length, 0);
+    eq("git skipped", analyze(".git/config\nREADME.md").total, 1);
+    eq("case-only two step", gitMv("Note.md", "note.md"), "git mv 'Note.md' 'Note.md.tmp-rename' && git mv 'Note.md.tmp-rename' 'note.md'");
+    eq("quote space", gitMv("a b.md", "a-b.md"), "git mv 'a b.md' 'a-b.md'");
+    return fails;
+  }
+
+  return { parse: parse, analyze: analyze, gitMv: gitMv, gitScript: gitScript, csv: csv, quote: quote, selfTest: selfTest, example: example };
+})();
+
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  var F = FilenameChecker, MAX_ROWS = 400;
+  function el(id) { return document.getElementById(id); }
+  var input = el("fc-input"), timer = null, last = null;
+  function cell(tag, scope) { var c = document.createElement(tag); if (scope) c.setAttribute("scope", scope); return c; }
+  function shorten(s) { return s.length > 140 ? s.slice(0, 137) + "..." : s; }
+  function code(text) { var c = document.createElement("code"); c.textContent = shorten(text); c.title = text; return c; }
+  function render() {
+    var r = last = F.analyze(input.value);
+    var body = el("fc-rows"), summary = el("fc-summary");
+    body.textContent = "";
+    r.rows.slice(0, MAX_ROWS).forEach(function (row) {
+      var tr = document.createElement("tr");
+      var a = cell("th", "row"); a.setAttribute("data-label", "Path"); a.appendChild(code(row.path)); tr.appendChild(a);
+      var b = cell("td"); b.setAttribute("data-label", "Problem"); var sev = document.createElement("span"); sev.className = "fc-sev"; sev.textContent = row.severity === "error" ? "Breaks: " : row.severity === "warning" ? "Warning: " : "Info: "; b.appendChild(sev); b.appendChild(document.createTextNode(row.message)); tr.appendChild(b);
+      var c = cell("td"); c.setAttribute("data-label", "Platforms");
+      if (!row.platforms.length) { var n = document.createElement("span"); n.className = "fc-badge info"; n.textContent = "Works everywhere"; c.appendChild(n); }
+      row.platforms.forEach(function (p) { var s = document.createElement("span"); s.className = "fc-badge" + (p === "Obsidian" ? " obsidian" : ""); s.textContent = p; c.appendChild(s); });
+      tr.appendChild(c);
+      var d = cell("td"); d.setAttribute("data-label", "Suggested rename"); if (row.rename) d.appendChild(code(row.rename)); else d.textContent = "None suggested"; tr.appendChild(d);
+      body.appendChild(tr);
+    });
+    el("fc-table").hidden = r.rows.length === 0;
+    el("fc-more").textContent = r.rows.length > MAX_ROWS ? "Showing the first " + MAX_ROWS + " of " + r.rows.length + " rows. The CSV has all of them." : "";
+    summary.textContent = r.total ? r.summary + (r.rows.length ? "" : " · No problems found.") : "Paste a list of paths or pick a folder to check it.";
+    summary.className = "fc-summary" + (r.rows.some(function (x) { return x.severity !== "info"; }) ? " warn" : "");
+    el("fc-git").value = F.gitScript(r.renames);
+    el("fc-csv").disabled = r.rows.length === 0;
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(render, 150); }
+  input.addEventListener("input", later);
+  el("fc-example").addEventListener("click", function () { input.value = F.example; render(); });
+  el("fc-clear").addEventListener("click", function () { input.value = ""; render(); input.focus(); });
+  el("fc-folder").addEventListener("change", function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    var lines = files.map(function (f) { return (f.webkitRelativePath || f.name).split("/").slice(1).join("/") || f.name; });
+    input.value = lines.join("\n");
+    render();
+    e.target.value = "";
+  });
+  el("fc-copy").addEventListener("click", function () {
+    var st = el("fc-status"), box = el("fc-git"), text = box.value;
+    if (!text) { st.textContent = "Nothing to copy."; return; }
+    function fallback() {
+      box.focus(); box.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      st.textContent = ok ? "Copied." : "Copy failed. Select the text and copy it by hand.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { st.textContent = "Copied."; }, fallback);
+    else fallback();
+  });
+  el("fc-csv").addEventListener("click", function () {
+    if (!last) return;
+    var blob = new Blob([F.csv(last)], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = "filename-report.csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  function caseHelper() {
+    var o = el("fc-old").value.replace(/\\/g, "/"), n = el("fc-new").value.replace(/\\/g, "/");
+    el("fc-case-out").value = o && n && o !== n ? F.gitMv(o, n) : "";
+  }
+  el("fc-old").addEventListener("input", caseHelper);
+  el("fc-new").addEventListener("input", caseHelper);
+  el("fc-form").hidden = false;
+  input.value = F.example;
+  caseHelper();
+  render();
+})();
+</script>
+</body>
+</html>

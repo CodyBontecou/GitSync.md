@@ -218,12 +218,15 @@ struct UnlockSheet: View {
     private func restore() {
         message = nil
         Task {
-            let restored = await unlock.restore()
-            AppMilestoneRecorder.shared.record(AppMilestoneLabels.restore(restored: restored))
-            if restored {
+            let outcome = await unlock.restore()
+            AppMilestoneRecorder.shared.record(AppMilestoneLabels.restore(outcome))
+            switch outcome {
+            case .unlocked:
                 finish()
-            } else {
+            case .nothingFound:
                 message = String(localized: "No earlier purchase found for this Apple Account.")
+            case .failed(let text):
+                message = text
             }
         }
     }

@@ -133,8 +133,12 @@ nonisolated enum AppMilestoneLabels {
         }
     }
 
-    static func restore(restored: Bool) -> (AppMilestoneName, String) {
-        restored ? (.purchaseDone, "restored") : (.purchaseIssue, "restore_not_found")
+    static func restore(_ outcome: AppUnlock.RestoreOutcome) -> (AppMilestoneName, String) {
+        switch outcome {
+        case .unlocked: return (.purchaseDone, "restored")
+        case .nothingFound: return (.purchaseIssue, "restore_not_found")
+        case .failed: return (.purchaseIssue, "failed")
+        }
     }
 
     /// The marketing version, or nil when it has any suffix (`-e2e`, `-debug`, …).

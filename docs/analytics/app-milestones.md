@@ -60,7 +60,7 @@ still allowed for all.
 | `paywall_price` | `loaded`, `unavailable` | the unlock sheet's store product loaded, or could not load (the buy button can only fail) | all | all |
 | `paywall_tap` | `lifetime` | the unlock sheet's buy button was tapped | all | all |
 | `purchase_done` | `lifetime`, `restored` | the app was unlocked by a purchase from the unlock sheet, or by Restore purchase | all | all |
-| `purchase_issue` | `cancelled`, `pending`, `failed`, `restore_not_found` | a purchase from the unlock sheet was cancelled, is waiting for approval (Ask to Buy), failed, or Restore found nothing | all | all |
+| `purchase_issue` | `cancelled`, `pending`, `failed`, `restore_not_found` | a purchase from the unlock sheet was cancelled, is waiting for approval (Ask to Buy) or failed; Restore found nothing (`restore_not_found`) or could not reach the App Store (`failed`) | all | all |
 
 The demo vault never counts as `first_repo` or `first_sync`.
 
