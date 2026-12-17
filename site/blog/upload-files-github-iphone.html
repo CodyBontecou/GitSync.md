@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Upload Files to GitHub from iPhone: 3 Ways (2026) — GitSync.md</title>
+<meta name="description" content="The GitHub iPhone app can't upload files. Upload one or a few in Safari on github.com, or clone the repo with GitSync.md, copy in files or folders with the Files app, then commit and push.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/upload-files-github-iphone">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Upload Files to GitHub from iPhone: 3 Ways (2026) — GitSync.md">
+<meta property="og:description" content="The GitHub iPhone app can't upload files. Upload one or a few in Safari on github.com, or clone the repo with GitSync.md, copy in files or folders with the Files app, then commit and push.">
+<meta property="og:url" content="https://gitsync.md/blog/upload-files-github-iphone">
+<meta property="og:image" content="https://gitsync.md/social/blog/upload-files-github-iphone.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Upload files to GitHub from iPhone">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Upload Files to GitHub from iPhone: 3 Ways (2026) — GitSync.md">
+<meta name="twitter:description" content="Three ways to get files from an iPhone into a GitHub repo: Safari, a Git client, or a pasted text file.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/upload-files-github-iphone.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Upload files to GitHub from iPhone">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Upload files to GitHub from your iPhone (3 ways)",
+  "description": "Use Git LFS repos on iPhone and iPad: automatic downloads after clone and pull, prompted tracking for large binaries, file locking, and push guards.",
+  "image": [
+    "https://gitsync.md/social/blog/upload-files-github-iphone.png"
+  ],
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/upload-files-github-iphone"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Upload files to GitHub from iPhone",
+      "item": "https://gitsync.md/blog/upload-files-github-iphone"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Upload files to GitHub from iPhone</li></ol></nav>
+        <h1>Upload files to GitHub from your iPhone (3 ways)<span class="accent">.</span></h1>
+        <p class="subtitle">The GitHub iPhone app can't upload files. For one or a few files, use github.com in Safari (Add file &gt; Upload files). For folders, many files, or files you'll keep updating, clone the repo with a Git client app such as GitSync.md, copy the files into its folder in the Files app, then commit and push. The third way is creating a text file in the browser.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <span>December 17, 2026</span>
+          <span>Guide</span>
+          <span>iPhone + Android</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <section class="side-note" aria-label="Article notes">
+        <h2>Details checked</h2>
+        <p>Limits below were checked against GitHub Docs on December 17, 2026:</p>
+        <ul>
+          <li>25&nbsp;MiB per file in the browser</li>
+          <li>Up to 100 files per browser upload</li>
+          <li>50&nbsp;MiB Git warning, 100&nbsp;MiB block</li>
+        </ul>
+      </section>
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">What this covers</div>
+        <ol>
+          <li><a href="#short-answer">Short answer</a></li>
+          <li><a href="#github-app">Can the GitHub app upload files?</a></li>
+          <li><a href="#safari">Method 1: upload in Safari</a></li>
+          <li><a href="#git-client">Method 2: use a Git client</a></li>
+          <li><a href="#text-file">Method 3: create a text file</a></li>
+          <li><a href="#large-files">Large files and photos</a></li>
+          <li><a href="#android">Android</a></li>
+          <li><a href="#faq">Troubleshooting FAQ</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Real Git on your iPhone.</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-166" target="_blank" rel="noopener">Download on the App Store</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <h2 id="short-answer">How do I upload files to a GitHub repo from my iPhone?</h2>
+        <p>Pick the method by what you are uploading. GitSync.md is our app, so method 2 uses it; other Git clients work the same way.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Folders?</th><th scope="col">Per-file size limit</th><th scope="col">Works offline?</th><th scope="col">Cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Safari on github.com</th><td>Not documented on iPhone (docs describe drag and drop)</td><td>25&nbsp;MiB</td><td>No</td><td>Free</td></tr>
+            <tr><th scope="row">2. Git client (GitSync.md)</th><td>Yes: copy the folder into the repo folder in Files, then commit</td><td>GitHub blocks files over 100&nbsp;MiB; it warns above 50&nbsp;MiB</td><td>Copy and commit offline; pushing needs a connection</td><td>GitSync.md is free to download, $19.99 once to unlock</td></tr>
+            <tr><th scope="row">3. Create a text file in the browser</th><td>No</td><td>Text only</td><td>No</td><td>Free</td></tr>
+          </tbody>
+        </table></div>
+        <p>Limits are from GitHub Docs: <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">Adding a file to a repository</a> (browser limits) and <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">About large files on GitHub</a> (push limits), checked December 17, 2026.</p>
+
+        <h2 id="github-app">Can the GitHub app upload files?</h2>
+        <p>No. GitHub's <a href="https://docs.github.com/en/get-started/using-github/github-mobile">GitHub Mobile documentation</a> lists notifications, issues and pull requests, editing files in pull requests, searching and browsing repositories, and account security. Uploading files to a repository is not on that list. A GitHub Community discussion, <a href="https://github.com/orgs/community/discussions/112768">Adding file upload feature to Github Mobile App</a>, asks for it; it is a user request, not an official GitHub statement, and a January 2025 reply there says the feature still hadn't been added. Check the app's current release notes if you are reading this much later.</p>
+
+        <h2 id="safari">Method 1: How do I upload files in Safari on github.com?</h2>
+        <ol>
+          <li>Open the repository on github.com in Safari and sign in.</li>
+          <li>Select the <strong>Add file</strong> dropdown above the list of files, then <strong>Upload files</strong>.</li>
+          <li>Tap <strong>choose your files</strong> and pick from the iOS sheet that opens (typically Photo Library, Take Photo or Video, or Choose Files; the exact options depend on your iOS version).</li>
+          <li>Write a short commit message.</li>
+          <li>Commit to the current branch, or choose a new branch and open a pull request. GitHub recommends a new branch and pull request when the current branch is the default branch.</li>
+          <li>Tap <strong>Commit changes</strong> (or <strong>Propose changes</strong> when you commit to a new branch).</li>
+        </ol>
+        <p><strong>If the Add file menu doesn't show:</strong> if the page looks like the mobile layout, request the full site. Tap <strong>aA</strong> in Safari's address bar and choose <strong>Request Desktop Website</strong>, then reload.</p>
+        <p><strong>Limits:</strong> GitHub Docs say files added via a browser are limited to 25&nbsp;MiB per file, and you can upload up to 100 files at the same time (<a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">source</a>). The same page says drag and drop works for a folder; it doesn't describe a way to choose a folder from the iPhone picker, so for folders use method 2.</p>
+        <p>For images that belong to a blog post, see <a href="/blog/publish-hugo-jekyll-blog-iphone">Publish a Hugo, Jekyll or Astro blog post from your iPhone</a>.</p>
+
+        <h2 id="git-client">Method 2: How do I add files or a folder with a Git client?</h2>
+        <p>A Git client keeps a real copy of the repository in a folder on your phone. You copy files into it and push them as one commit, with no per-file limit from the browser uploader.</p>
+        <ol>
+          <li><strong>Clone the repo</strong> into a local Files location with GitSync.md. The steps are in <a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone</a>; choose the destination under <strong>Clone To</strong>.</li>
+          <li><strong>Copy the files into the repo folder</strong> in the Files app: touch and hold a file or folder and choose <strong>Copy</strong> or <strong>Move</strong>, open the cloned repository's folder and paste. From Photos or another app, use <strong>Share &gt; Save to Files</strong> (where the app offers it) and choose the repository folder. Apple's <a href="https://support.apple.com/guide/iphone/organize-files-and-folders-iphab82e0798/ios">Files user guide</a> covers copying and moving files and folders.</li>
+          <li><strong>Open GitSync.md</strong> and review the changes. The new files appear as changes to the working copy.</li>
+          <li><strong>Stage, commit and push.</strong> Stage the files you mean to add, write a commit message and push. Then check the commit on github.com.</li>
+        </ol>
+        <p>Working Copy and other iOS Git clients follow the same pattern; see <a href="/compare/best-git-client-ios">Best Git clients for iPhone and iPad</a>. To start from files that aren't in a repository yet, read <a href="/blog/create-git-repository-iphone">Create a Git repository from your iPhone</a>.</p>
+        <div class="related-card">
+          <p>Add a whole folder and push it in one commit with GitSync.md.</p>
+          <a href="/#download">Get GitSync.md for iPhone and iPad →</a>
+        </div>
+        <p>You need write access to push. GitSync.md is free to download and costs $19.99 once to unlock on the US App Store; local prices vary. GitHub rejects files over 100&nbsp;MiB (see below).</p>
+
+        <h2 id="text-file">Method 3: How do I create or paste a text file in the browser?</h2>
+        <p>On github.com, choose <strong>Add file &gt; Create new file</strong>, type the file name (including any folder, such as <code>notes/todo.md</code>), paste or type the content and commit. This suits a README or a short note. It is not for binary files such as photos or PDFs. To edit Markdown that already exists, see <a href="/blog/edit-markdown-github-iphone">Edit Markdown files in a GitHub repo on iPhone</a>.</p>
+
+        <h2 id="large-files">What about large files and photos?</h2>
+        <p>GitHub Docs say that if you add or update a file larger than 50&nbsp;MiB, Git warns you, and that GitHub blocks files larger than 100&nbsp;MiB. For anything bigger you need Git LFS; read <a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a>, and use the <a href="/tools/github-size-limit-checker">GitHub size limit checker</a> to see which files in a folder will be warned about or blocked. Source: <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">About large files on GitHub</a>.</p>
+        <p><strong>Photos and HEIC:</strong> iPhones can capture photos in HEIF, which Apple says gives better compression than JPEG. Other software may handle it with limitations. If the image will be shown on a website, consider JPEG: in <strong>Settings &gt; Camera &gt; Formats</strong>, choose <strong>Most Compatible</strong> for new photos (Apple's <a href="https://support.apple.com/en-us/116944">Using HEIF or HEVC media on Apple devices</a>). Apple also says sharing through AirDrop, Messages or email may convert to JPEG automatically. Check the file extension in the repo after uploading.</p>
+
+        <h2 id="android">Does this work on Android?</h2>
+        <p>The browser method works in a mobile browser on Android too, with the same GitHub limits. GitSync.md is also <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">on Google Play</a> (free to download, $19.99 once to unlock).</p>
+
+        <h2 id="faq">Troubleshooting FAQ</h2>
+        <h3>The Upload files option is missing</h3>
+        <p>Request the desktop website from Safari's aA menu and reload. You also need write access to the repository; GitHub Docs say that without it, GitHub forks the project for you and helps you open a pull request.</p>
+        <h3>GitHub says my file is too big</h3>
+        <p>The browser limit is 25&nbsp;MiB per file. GitHub Docs say you can add larger files, up to 100&nbsp;MiB each, via the command line, which a Git client covers. Above 100&nbsp;MiB, use Git LFS.</p>
+        <h3>I uploaded to the wrong branch</h3>
+        <p>The upload page lets you choose the branch when you commit. If it landed on the wrong branch, upload again to the right one, then remove the file from the wrong branch (see below). In a Git client, check the current branch before you push.</p>
+        <h3>Permission denied or no write access</h3>
+        <p>You can't push to a repository you can't write to. Ask the owner for access, or fork the repository, add your files to the fork and open a pull request.</p>
+        <h3>How do I delete a file I uploaded?</h3>
+        <p>On github.com open the file, use the dropdown menu at its top right, choose <strong>Delete file</strong>, then commit (<a href="https://docs.github.com/en/repositories/working-with-files/managing-files/deleting-files-in-a-repository">GitHub Docs</a>). In a Git client, delete the file in the working copy, then stage, commit and push. Deleted data stays in the repository's Git history; GitHub Docs describe how to remove sensitive data completely.</p>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <p>Next step after adding files:</p>
+          <a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone →</a>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-166" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
