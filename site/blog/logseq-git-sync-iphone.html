@@ -156,6 +156,8 @@
         <p>A Logseq <strong>file graph</strong> is a folder of Markdown (or Org-mode) files on disk, which is what Git tracks well. Logseq's newer <strong>DB graphs</strong> are a different format. Logseq's <a href="https://raw.githubusercontent.com/logseq/docs/master/db-version.md">DB version documentation</a> shows a DB graph stored as a SQLite file (<code>db.sqlite</code>) and describes a separate importer for converting Markdown files into one, and the <a href="https://github.com/logseq/logseq">Logseq README</a> says the DB version is in beta. As of November 30, 2026, a DB graph isn't a folder of Markdown pages, so the steps below don't apply to it. Check those two pages for the current status before you migrate.</p>
         <p>If you're unsure which you have: a file graph has <code>pages</code> and <code>journals</code> folders full of <code>.md</code> files. The desktop <code>.gitignore</code> and commit steps below only make sense for that layout.</p>
 
+        <p>Comparing Git with Logseq Sync, iCloud and Syncthing? See <a href="/compare/logseq-sync-options">Logseq sync options compared</a>.</p>
+
         <h2 id="need">What you need</h2>
         <ul>
           <li>A file graph that is already a Git repository with a remote: GitHub, GitLab, Codeberg, Bitbucket or a self-hosted server.</li>
