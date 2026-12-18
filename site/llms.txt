@@ -24,6 +24,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Obsidian Connect](https://gitsync.md/blog/gitsync-connect-obsidian-git): Companion plugin and credential handoff.
 - [Publish a local folder](https://gitsync.md/blog/create-git-repository-iphone): Review local files and create a private GitHub repository.
 - [Share a vault with others on GitHub](https://gitsync.md/blog/share-obsidian-vault-github): Invite collaborators to a private repo, clone it on every device, and avoid token and conflict problems. Git is not live co-editing.
+- [Create a GitHub personal access token](https://gitsync.md/blog/github-personal-access-token): Fine-grained or classic, from a phone or computer; use it to clone and push, and fix password, 403 and expired-token errors.
 - [Clone a GitHub repository](https://gitsync.md/blog/clone-github-repository-iphone): Clone and verify the working copy.
 - [Obsidian Markdown cheat sheet (and what renders on GitHub)](https://gitsync.md/blog/obsidian-markdown-cheat-sheet): Every Obsidian syntax in one table, with whether it renders on GitHub and a GitHub-safe alternative for wikilinks, embeds, highlights, comments and callouts.
 - [Upload files to GitHub from your iPhone](https://gitsync.md/blog/upload-files-github-iphone): The GitHub app can't upload files; upload a few files in Safari, or clone with a Git client, copy files into the repo folder in Files, then commit and push. Limits and HEIC notes.
