@@ -3104,6 +3104,7 @@ final class AppState {
             }
             finishSyncActivity(repoID: repoID, success: true)
             didSyncSuccessfully(repoID: repoID)
+            if !isDemoMode { AppMilestoneRecorder.shared.recordInForeground(.firstRepo, "cloned") }
 
             // No credential is written here. The companion can request an
             // encrypted, one-time import when this folder is opened as a vault.
@@ -4481,6 +4482,7 @@ final class AppState {
             saveRepos()
             detectChanges(repoID: config.id)
             assistInventoryChangeHandler?()
+            AppMilestoneRecorder.shared.recordInForeground(.firstRepo, "linked")
         } catch {
             resolvedGrantURL.stopAccessingSecurityScopedResource()
             showError(message: String(localized: "Failed to read repository info: \(error.localizedDescription)"))
@@ -4552,6 +4554,7 @@ final class AppState {
             saveRepos()
             detectChanges(repoID: config.id)
             assistInventoryChangeHandler?()
+            AppMilestoneRecorder.shared.recordInForeground(.firstRepo, "linked")
         } catch {
             showError(message: String(localized: "Failed to read repository info: \(error.localizedDescription)"))
         }
@@ -4925,10 +4928,7 @@ final class AppState {
             return .cancelled
         } catch {
             if showsErrorAlert { showError(error) }
-            return .failed(
-                message: error.localizedDescription,
-                category: GitHubSignInResult.category(for: error)
-            )
+            return .failed(message: error.localizedDescription)
         }
     }
 

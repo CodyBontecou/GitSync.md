@@ -88,7 +88,7 @@ fun RepositoryManagementScreen(
     onCloneFromGitHub: (() -> Unit)? = null,
 ) {
     // Adding found clones is a new vault, so locked installs unlock first (as on iOS).
-    val unlockGate = com.bontecou.syncmd.ui.util.rememberUnlockGate()
+    val unlockGate = com.bontecou.syncmd.ui.util.rememberUnlockGate(com.bontecou.syncmd.milestones.PaywallContext.DISCOVER_REPOS)
     val repos by viewModel.allRepositories.collectAsState()
     val history by viewModel.repositoryHistory.collectAsState()
     val result by viewModel.discoveryResult.collectAsState()

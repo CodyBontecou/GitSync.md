@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">匿名设置统计有助于改进 GitSync.md。可在设置中关闭。</string>
+    <string name="milestones_welcome_prompt">分享匿名设置统计以帮助改进 GitSync.md？</string>
+    <string name="milestones_decline">不用了</string>
+    <string name="milestones_allow">允许</string>
+    <string name="milestones_settings_title">分享匿名设置统计</string>
+    <string name="milestones_settings_body">统计完成了哪些设置步骤。不含个人数据或标识符。</string>
+</resources>
