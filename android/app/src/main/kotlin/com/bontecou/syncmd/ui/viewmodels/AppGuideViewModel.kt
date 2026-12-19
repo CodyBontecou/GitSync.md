@@ -16,6 +16,16 @@ class AppGuideViewModel @Inject constructor(private val store: AppGuideStore) : 
     val state = _state.asStateFlow()
     init { load() }
     fun load() = run { store.load() }
+    /**
+     * DEBUG QA fixtures (debug/QaFixtures) rewrote the guide preferences: show what they hold, even
+     * when that reopens onboarding (which [run] otherwise treats as a failed completion write).
+     */
+    fun reloadFixture() {
+        viewModelScope.launch {
+            val progress = runCatching { withContext(Dispatchers.IO) { store.load() } }.getOrNull() ?: return@launch
+            _state.value = State(ready = true, progress = progress)
+        }
+    }
     fun page(value: Int) = run(fallback = _state.value.progress.copy(page = value.coerceIn(0, 3))) { store.page(value) }
     fun complete(target: GuideTarget) = run(fallback = GuideProgress(completed = true, pending = target)) { store.complete(target) }
     fun consumeTarget() = run(fallback = _state.value.progress.copy(pending = null)) { store.consumeTarget() }

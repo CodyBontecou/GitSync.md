@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">Anonieme installatietellingen helpen GitSync.md te verbeteren. Uitzetten in Instellingen.</string>
+    <string name="milestones_welcome_prompt">Anonieme installatietellingen delen om GitSync.md te helpen verbeteren?</string>
+    <string name="milestones_decline">Nee, bedankt</string>
+    <string name="milestones_allow">Toestaan</string>
+    <string name="milestones_settings_title">Anonieme installatietellingen delen</string>
+    <string name="milestones_settings_body">Telt welke installatiestappen worden bereikt. Geen persoonsgegevens of ID\'s.</string>
+</resources>

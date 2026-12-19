@@ -116,7 +116,7 @@ fun RepoPickerScreen(
     LaunchedEffect(source) { if (source.isNotEmpty()) picker.detect(source) }
 
     // Quick clone: the free check first on locked installs, then progress in the bottom bar.
-    val gate = com.bontecou.syncmd.ui.util.rememberUnlockGate()
+    val gate = com.bontecou.syncmd.ui.util.rememberUnlockGate(com.bontecou.syncmd.milestones.PaywallContext.VAULT_CHECK)
     val unlocked by gate.isUnlocked.collectAsState()
     val price by gate.price.collectAsState()
     var checkTarget by remember { mutableStateOf<com.bontecou.syncmd.billing.VaultTarget?>(null) }

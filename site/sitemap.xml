@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://gitsync.md/blog/obsidian-git-plugin</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -85,6 +85,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gitsync.md/blog/ulysses-git-sync-iphone</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/blog/1writer-git-sync-iphone</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gitsync.md/blog/ia-writer-git-sync-iphone</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -105,6 +117,23 @@
   <url>
     <loc>https://gitsync.md/blog/logseq-git-sync-iphone</loc>
     <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/blog/obsidian-markdown-cheat-sheet</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/blog/upload-files-github-iphone</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/blog/github-personal-access-token</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -205,6 +234,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gitsync.md/blog/sync-obsidian-windows-android-github</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gitsync.md/blog/sync-obsidian-windows-iphone-github</loc>
     <lastmod>2026-10-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -219,6 +254,12 @@
   <url>
     <loc>https://gitsync.md/compare/code-editors-ipad-git</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/compare/github-mobile-vs-git-client</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -267,6 +308,12 @@
   <url>
     <loc>https://gitsync.md/compare/obsidian-publish-alternatives</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/compare/logseq-sync-options</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -345,6 +392,18 @@
   <url>
     <loc>https://gitsync.md/tools/frontmatter-validator</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/tools/filename-checker</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/tools/wikilink-converter</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

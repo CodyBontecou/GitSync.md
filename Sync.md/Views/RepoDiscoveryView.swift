@@ -64,7 +64,7 @@ struct RepoDiscoveryView: View {
     @State private var showValidationAlert = false
     /// Set while the unlock sheet is up; runs the add once unlocked.
     @State private var pendingUnlock: (() -> Void)? = nil
-    @State private var unlockContext: OnboardingAnalyticsPaywallContext = .discoverRepos
+    @State private var unlockContext: UnlockSheetContext = .discoverRepos
 
     private var trimmedAuthorName: String { authorName.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var trimmedAuthorEmail: String { authorEmail.trimmingCharacters(in: .whitespacesAndNewlines) }

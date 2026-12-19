@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">Анонимная статистика настройки помогает улучшать GitSync.md. Отключить можно в настройках.</string>
+    <string name="milestones_welcome_prompt">Делиться анонимной статистикой настройки, чтобы помочь улучшить GitSync.md?</string>
+    <string name="milestones_decline">Нет, спасибо</string>
+    <string name="milestones_allow">Разрешить</string>
+    <string name="milestones_settings_title">Делиться анонимной статистикой настройки</string>
+    <string name="milestones_settings_body">Считает, до каких шагов настройки доходят. Без личных данных и идентификаторов.</string>
+</resources>

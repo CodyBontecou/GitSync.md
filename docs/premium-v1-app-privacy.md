@@ -6,14 +6,14 @@
 
 Background Sync sends repository data only as ordinary fetch/push traffic from the device to the Git provider selected by the user. It sends no Background Sync metadata to a first-party relay. Automatic publishing remains separately consented and default-off. Local policy, inclusion, health, and persisted `DebugLogger` entries remain in the app container/UserDefaults; validation exports must omit the full defaults domain and redact repository URLs, paths, content, credentials, identities, and object IDs.
 
-The shipped `Sync.md/PrivacyInfo.xcprivacy` is app-wide. Its conservative collected-data declarations—including PurchaseHistory and UserID—do **not** establish a Background Sync purchase or entitlement. Reconcile every declaration against the complete candidate binary and its other features (onboarding analytics, legacy paid-unlock code if still shipped, and separately opt-in Push Sync) before entering App Store Connect answers. The no-secret local artifact procedure is `docs/background-sync-validation.md`.
+The shipped `Sync.md/PrivacyInfo.xcprivacy` is app-wide. Its conservative collected-data declarations—including PurchaseHistory and UserID—do **not** establish a Background Sync purchase or entitlement. Reconcile every declaration against the complete candidate binary and its other features (anonymous setup counts, legacy paid-unlock code if still shipped, and separately opt-in Push Sync) before entering App Store Connect answers. The no-secret local artifact procedure is `docs/background-sync-validation.md`.
 
 Current submission checks:
 
 1. Inspect the exact candidate binary, privacy manifest, and network endpoints.
 2. Confirm no Background Sync StoreKit product, entitlement client, relay endpoint, or `.storekit` resource ships.
 3. Confirm both Background Sync identifiers/modes and on-device scheduling without describing simulator/debugger triggers as natural OS cadence.
-4. Review the separate onboarding analytics and Push Sync disclosures on their own merits.
+4. Review the separate setup-counts and Push Sync disclosures on their own merits.
 5. Record App Store privacy answers and reviewer/date in the private release bundle; never include credentials, repository identity/content/path, APNs values, or user identity.
 
 ## Superseded relay/subscription privacy archive
@@ -24,9 +24,9 @@ Use this as an implementation inventory only when interpreting that historical c
 
 The app target ships `Sync.md/PrivacyInfo.xcprivacy`. It declares no tracking and records approved required-reason API use for same-app `UserDefaults` (`CA92.1`) plus file timestamps inside the app container (`C617.1`) and user-selected security-scoped repositories (`3B52.1`). Its collected-data inventory conservatively covers app-install identifiers, coarse onboarding interactions, StoreKit transaction/subscription history, GitHub App numeric enrollment identifiers/selected branch, and opaque delivery diagnostics. These manifest declarations are separate from App Store Connect's privacy nutrition-label answers below: a privacy manifest does not replace production review or entering matching answers.
 
-## Existing first-party onboarding analytics
+## Anonymous setup counts (replaced the onboarding analytics funnel)
 
-The release app also sends coarse onboarding funnel events to the first-party Cloudflare/D1 service implemented under `Sync.md/Analytics/` and `worker/onboarding-analytics/`. It retains an app-generated install UUID, event ID/name, app version/build/platform, coarse onboarding step, coarse authentication method/outcome, default-versus-custom save-location choice, and coarse error category. It rejects repository URLs/names/content, paths/folder names, branch names, author identity, GitHub username, credentials, free-form text, raw device identifiers, user agent, and raw request IP storage. Classify this as linked **Device ID**, **Product Interaction**, and **Other Diagnostic Data** for Analytics (not tracking). The local Worker now applies a daily 90-day event-row cleanup and documents installation-scoped deletion; deployed cron/provider logging/backup settings and a live deletion drill still require verification.
+Since the setup-counts change, the app sends anonymous milestone counts to `https://gitsync.md/_i/v1/app-events` instead of the pseudonymous onboarding funnel (`docs/analytics/app-milestones.md`). No installation ID, event ID, timestamp or build number is sent; the server keeps daily counts per platform, version, country, consent basis, name and label. Consent follows the website's region rule, with a Settings switch. Classify it as **Product Interaction**, not linked, not tracking, purpose Analytics. The retired funnel's Worker (`worker/onboarding-analytics/`) still receives events from old app versions, with linked Device ID / Product Interaction / Other Diagnostic Data for Analytics; keep those App Store Connect answers until no supported version sends to it and the owner retires the Worker.
 
 ## Core Git client
 
