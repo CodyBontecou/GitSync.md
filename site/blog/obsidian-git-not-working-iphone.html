@@ -129,7 +129,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
-          <p class="aside-cta-price">iPhone + iPad: $9.99 once · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-109" target="_blank" rel="noopener">Download on the App Store</a>
         </div>
         </div>
@@ -145,7 +145,7 @@
           </ol>
         </div>
         <p>This guide covers the GitSync.md workflow on iOS 17 or iPadOS 17 and later. Connect requires GitSync.md 2.8.0 or later; use 2.8.1 or later for a vault created with Publish a Folder. The companion and Obsidian Git are separate community plugins.</p>
-        <p>Starting from scratch? Follow <a href="/blog/obsidian-git-iphone-ipad">how to sync Obsidian with Git on iPhone and iPad</a>. GitSync.md costs $9.99 once on the US App Store; regional prices vary. If you already own it, work through the matching symptom below.</p>
+        <p>Starting from scratch? Follow <a href="/blog/obsidian-git-iphone-ipad">how to sync Obsidian with Git on iPhone and iPad</a>. GitSync.md is free to download, with a one-time $19.99 unlock on the US App Store; regional prices vary. If you already own it, work through the matching symptom below.</p>
 
         <h2 id="missing-vault">Obsidian does not show the cloned vault</h2>
         <p>To find or move the vault folder, see <a href="/blog/obsidian-vault-location">where your Obsidian vault is stored and how to move it</a>.</p>
@@ -164,14 +164,14 @@
           <li>Open the repository root as your Obsidian vault, rather than a subfolder or its parent.</li>
           <li>For Connect, use a regular <code>.git</code> directory at the vault root. Custom Git directory paths, base paths, and alternate push destinations are outside that connection flow.</li>
         </ul>
-        <p>Errors on a computer, such as <strong>Cannot run Git command</strong>, are in the <a href="/blog/obsidian-git-plugin#errors">Obsidian Git error lookup</a>.</p>
+        <p>Errors on a computer, such as <strong>Cannot run Git command</strong>, are in the <a href="/blog/obsidian-git-plugin#errors">Obsidian Git error lookup</a>. For setup steps, commands and settings, see <a href="/blog/obsidian-git-plugin">Obsidian Git plugin setup and settings</a>.</p>
         <p>If your notes have never been in Git, <a href="/blog/create-git-repository-iphone">publish the local vault with GitSync.md</a> or create and push the repository on desktop first. Preserve unsynced edits before replacing a working copy. Deleting <code>.git</code> is not a setup repair.</p>
 
         <h2 id="authentication">Pull or push fails even though GitSync.md is signed in</h2>
         <p>First identify which app failed. GitSync.md stores its native credentials in Keychain. Obsidian Git needs its own configured credentials when it performs operations inside Obsidian.</p>
         <ul>
           <li><strong>GitSync.md fails too:</strong> check the selected account, remote URL, repository access, and authentication method there. For SSH, check the key, passphrase, host, and port. Follow the <a href="/blog/self-hosted-git-ssh-ios#troubleshooting">SSH and HTTPS troubleshooting steps</a>.</li>
-          <li><strong>Only Obsidian Git fails:</strong> for a supported GitHub HTTPS vault, use <a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect</a> or <a href="/blog/obsidian-git-ios-setup#github-token">configure a GitHub Personal Access Token manually</a>.</li>
+          <li><strong>Only Obsidian Git fails:</strong> for a supported GitHub HTTPS vault, use <a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect</a> or <a href="/blog/obsidian-git-ios-setup#github-token">configure a GitHub Personal Access Token manually</a> (<a href="/blog/github-personal-access-token">how to create one, and what its errors mean</a>).</li>
           <li><strong>Connect worked before a token expired or account changed:</strong> authenticate the intended account in GitSync.md, then run <strong>GitSync.md Connect: Reconnect this vault (replace existing Git credentials)</strong> in Obsidian. Automatic connection preserves existing credentials; imported tokens do not refresh in the background.</li>
         </ul>
         <p>On Bitbucket Cloud, an old app password no longer works for Git. Create a scoped API token and see <a href="/blog/obsidian-bitbucket-sync">Sync Obsidian with Bitbucket using API tokens</a>.</p>
@@ -232,6 +232,7 @@
             <li><a href="/blog/obsidian-git-iphone-ipad">Full Obsidian Git workflow for iPhone and iPad</a></li>
             <li><a href="/blog/gitsync-connect-obsidian-git">Connect your existing GitHub sign-in</a></li>
             <li><a href="/blog/obsidian-git-ios-setup">Set a GitHub token manually</a></li>
+            <li>A note missing after a pull? <a href="/tools/filename-checker">Check your file list for case collisions and invalid names</a></li>
           </ul>
         </div>
       </article>
@@ -248,7 +249,7 @@
           <a class="store-badge store-badge-apple" href="/v/web-homepage-109" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

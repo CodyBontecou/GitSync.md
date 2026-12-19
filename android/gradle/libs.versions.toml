@@ -9,6 +9,7 @@ androidMinSdk = "28"
 androidTargetSdk = "36"
 androidCompileSdk = "36"
 playPublisher = "3.12.1"
+testRetry = "1.6.6"
 
 # Jetpack
 androidx-core = "1.12.0"
@@ -121,3 +122,4 @@ android-application = { id = "com.android.application", version.ref = "androidGr
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 play-publisher = { id = "com.github.triplet.play", version.ref = "playPublisher" }
+test-retry = { id = "org.gradle.test-retry", version.ref = "testRetry" }

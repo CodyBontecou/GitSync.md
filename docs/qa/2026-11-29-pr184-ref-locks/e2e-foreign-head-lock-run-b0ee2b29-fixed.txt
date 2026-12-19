@@ -1,0 +1,49 @@
+E2E test "issue180-foreign-head-lock"
+  › Launch with the behind fixture (vault one commit behind its file:// remote, a plain fast-forward). Expect Home with the fixture vault
+  ✓  1 launch (3.1s)
+  ✓  2 tool await-ui-element (0.1s)
+  ✓  3 idle (0.5s)
+  › Plant .git/HEAD.lock with no GitSync.md journal entry, as another Git client or a synced folder would leave it
+  ✓  4 script scripts/issue180-plant-foreign-head-lock.mjs (0.1s)
+       │ planted foreign ~/Library/Developer/CoreSimulator/Devices/1408975E-7744-4144-B15E-6D6C8280970E/data/Containers/Data/Application/1A590ABD-2B86-4E10-AFDF-53EC85A1B607/Documents/git-tools-fixture/.git/HEAD.lock
+  › Open the fixture vault; expect the vault screen
+  ✓  5 tool gesture-tap (0.1s)
+  ✓  6 tool await-ui-element (0.2s)
+  ✓  7 idle (1.4s)
+  › Vault is 1 to pull with a foreign HEAD.lock. Tap Pull. Expect it to fail (after the 3 s retry) with "Could not lock .git/HEAD.lock: the lock file already exists"
+  ✓  8 tool gesture-tap (0.1s)
+  ✓  9 tool await-ui-element (3.2s)
+  › The foreign HEAD.lock (no journal entry) must still be on disk: never removed automatically
+  ✓ 10 script scripts/issue180-assert-head-lock-kept.mjs (0.1s)
+       │ foreign HEAD.lock still on disk
+  › Dismiss the error alert with OK; expect the Pull failed card
+  ✓ 11 tap "OK" (0.3s)
+  ✓ 12 tool await-ui-element (0.1s)
+  ✓ 13 idle (1.2s)
+  › Open the Git tab, as the message says; expect the GIT BRANCH LOCKED card for HEAD.lock
+  ✓ 14 tool gesture-tap (0.1s)
+  ✓ 15 tool await-ui-element (0.1s)
+  ✓ 16 idle (0.8s)
+  ✓ 17 tool await-ui-element (0.1s)
+  ✓ 18 idle (0.5s)
+  › Tap Remove Lock; expect a Remove HEAD.lock? confirmation
+  ✓ 19 tool gesture-tap (0.1s)
+  ✓ 20 tool await-ui-element (0.1s)
+  ✓ 21 idle (1.2s)
+  › Confirm with the popover's Remove Lock; expect the popover and the GIT BRANCH LOCKED card to go, and HEAD.lock to be gone from disk
+  ✓ 22 tool gesture-tap (0.1s)
+  ✓ 23 tool await-ui-element (0.1s)
+  ✓ 24 tool await-ui-element (1.0s)
+  ✓ 25 script scripts/issue180-assert-no-locks.mjs (0.1s)
+       │ no lock files or journal left
+  › Lock removed by the user. Expect the vault title and the hero Pull button, still at the top of the screen
+  ✓ 26 tool await-ui-element (0.0s)
+  ✓ 27 idle (0.7s)
+  › Tap Pull again; expect a fast-forward, 0 ahead 0 behind, and no lock files or journal left behind
+  ✓ 28 tool gesture-tap (0.1s)
+  ✓ 29 tool await-ui-element (0.1s)
+  ✓ 30 tool await-ui-element (0.0s)
+  ✓ 31 script scripts/issue180-assert-no-locks.mjs (0.1s)
+       │ no lock files or journal left
+
+PASS (started on 1408975E-7744-4144-B15E-6D6C8280970E) — 31 passed, 0 failed, 0 errored, 0 skipped (15.8s)

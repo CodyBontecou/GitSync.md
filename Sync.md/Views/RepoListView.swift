@@ -1,5 +1,4 @@
 import SwiftUI
-import Notelet
 
 extension UUID: @retroactive Identifiable {
     public var id: UUID { self }
@@ -9,7 +8,7 @@ struct RepoListView: View {
     @Environment(AppState.self) private var state
     @Environment(AppUnlock.self) private var unlock
     @State private var pendingUnlock: (() -> Void)? = nil
-    @State private var unlockContext: OnboardingAnalyticsPaywallContext = .discoverRepos
+    @State private var unlockContext: UnlockSheetContext = .discoverRepos
     @Environment(PremiumRuntime.self) private var premiumRuntime
     @ObservedObject private var repositoryHistory = RepositoryHistoryStore.shared
     @State private var showAddRepo = false
@@ -22,6 +21,7 @@ struct RepoListView: View {
     @State private var showGhostRemovedToast = false
     @State private var showEmptyDiscovery = false
     @State private var showEmptyFolderPublication = false
+    @State private var isConnectingGitHub = false
     @State private var navigationPath = NavigationPath()
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     /// Regular width (iPad, iPhone Duo open): vault picked in the sidebar.
@@ -222,6 +222,7 @@ struct RepoListView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(String(localized: "App Settings"))
+                            .accessibilityIdentifier("home.appSettings")
                         }
                         .foregroundStyle(Tide.ink)
                     }
@@ -243,14 +244,7 @@ struct RepoListView: View {
             .animation(.easeInOut(duration: 0.16), value: showSignOutConfirm)
             .animation(.easeInOut(duration: 0.16), value: showGhostRemovalConfirm)
 
-            .noteletSheet(
-                notes: AppReleaseNotes.all,
-                version: AppReleaseNotes.presentedVersionForHomePage(
-                    hasExistingAppData: hasExistingAppDataForReleaseNotes
-                ),
-                onDismiss: AppReleaseNotes.markCurrentVersionAsSeen,
-                configuration: AppReleaseNotes.configuration
-            )
+            .whatsNewOnLaunch(hasExistingAppData: hasExistingAppDataForReleaseNotes)
             .task(id: state.lastStatusCheckDate) {
                 await state.refreshAllVaultMeta()
             }
@@ -565,6 +559,16 @@ struct RepoListView: View {
                     emptyRail
                         .padding(.top, 30)
 
+                    if !state.isSignedIn, !state.isDemoMode {
+                        connectGitHubCard(
+                            title: String(localized: "Connect your GitHub"),
+                            detail: String(localized: "Sign in to see your repositories and clone one in a tap. SSH and other hosts work from Clone below.")
+                        ) {
+                            connectGitHub()
+                        }
+                        .padding(.top, 24)
+                    }
+
                     TideSectionLabel(title: String(localized: "Start with"))
                         .padding(.horizontal, 4)
                         .padding(.top, 24)
@@ -581,13 +585,13 @@ struct RepoListView: View {
                         emptyStartRow(
                             title: String(localized: "Find clones on this iPhone").forThisDevice,
                             detail: String(localized: "Obsidian, Working Copy…"),
-                            action: { requireUnlock(.discoverRepos) { showEmptyDiscovery = true } }
+                            action: { showEmptyDiscovery = true }
                         )
                         Rectangle().fill(Tide.line).frame(height: 1)
                         emptyStartRow(
                             title: String(localized: "Publish an existing folder"),
                             detail: String(localized: "creates a private repo"),
-                            action: { requireUnlock(.publishFolder) { showEmptyFolderPublication = true } }
+                            action: { showEmptyFolderPublication = true }
                         )
                     }
                     .padding(.horizontal, 18)
@@ -1291,7 +1295,25 @@ struct RepoListView: View {
 
     // MARK: - Demo Banner
 
+    /// Demo mode keeps an "use your own repo" card on screen: about a quarter
+    /// of first runs finished onboarding in the demo or by skipping sign-in.
     private var demoBanner: some View {
+        VStack(spacing: 8) {
+            demoModeRow
+            connectGitHubCard(
+                title: String(localized: "Ready for your own notes?"),
+                detail: String(localized: "Leave the demo to connect your vault with GitHub, a token or SSH."),
+                buttonTitle: String(localized: "Use my own repo"),
+                showsGitHubLogo: false
+            ) {
+                // Leaving the demo clears the session and returns to the
+                // welcome screen, which offers every sign-in route.
+                state.deactivateDemoMode()
+            }
+        }
+    }
+
+    private var demoModeRow: some View {
         HStack(alignment: .center, spacing: 12) {
             Circle()
                 .fill(Tide.ahead)
@@ -1324,6 +1346,52 @@ struct RepoListView: View {
         .padding(.trailing, 8)
         .padding(.vertical, 4)
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Tide.card))
+    }
+
+    // MARK: - Connect GitHub
+
+    /// Card for people with no GitHub account in the app (signed out, or
+    /// looking at the demo vault), so the way to a real vault stays visible.
+    private func connectGitHubCard(
+        title: String,
+        detail: String,
+        buttonTitle: String = String(localized: "Sign in with GitHub"),
+        showsGitHubLogo: Bool = true,
+        action: @escaping () -> Void
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(TideFont.sans(16, .semibold, relativeTo: .headline))
+                    .foregroundStyle(Tide.ink)
+                Text(detail)
+                    .font(TideFont.sans(13.5, relativeTo: .footnote))
+                    .foregroundStyle(Tide.inkMid)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .accessibilityElement(children: .combine)
+            BPrimaryButton(
+                title: isConnectingGitHub ? String(localized: "Signing in…") : buttonTitle,
+                isLoading: isConnectingGitHub,
+                imageName: showsGitHubLogo ? "GitHubLogo" : nil,
+                action: action
+            )
+            .accessibilityIdentifier("home.connectGitHub")
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Tide.radiusCard, style: .continuous).fill(Tide.card))
+    }
+
+    private func connectGitHub() {
+        guard !isConnectingGitHub else { return }
+        isConnectingGitHub = true
+        Task {
+            if await state.signInWithGitHub() == .signedIn {
+                await state.refreshRepos()
+            }
+            isConnectingGitHub = false
+        }
     }
 
     // MARK: - Helpers
@@ -1443,7 +1511,7 @@ struct RepoListView: View {
     }
 
     private func requireUnlock(
-        _ context: OnboardingAnalyticsPaywallContext,
+        _ context: UnlockSheetContext,
         _ action: @escaping () -> Void
     ) {
         if unlock.isUnlocked { action() } else {

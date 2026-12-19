@@ -1,0 +1,3 @@
+{
+  "whatsNew": "• Corrige el fallo de Pull y la sincronización con \"Lock HEAD for fast-forward: failed to lock file\". GitSync.md ahora limpia los archivos de bloqueo que dejó, y si el bloqueo de otra app interfiere, el error indica cuál es.\n• Corrige un pull que dejaba versiones antiguas de tus notas cuando se interrumpía la actualización de los archivos. GitSync.md ahora lo completa.\n• Deja de rastrear un archivo, una carpeta o los archivos del espacio de trabajo de Obsidian, para que los archivos propios de cada dispositivo ya no generen conflictos entre dispositivos.\n• Cuando otro dispositivo deja de rastrear un archivo que editaste, Pull conserva tu copia local en lugar de quedarse bloqueado.\n• Traducción al alemán mejorada y textos más claros al publicar."
+}

@@ -286,6 +286,11 @@
    "count": 1
   },
   {
+   "file": "app/src/main/kotlin/com/bontecou/syncmd/review/ReviewPromptHost.kt",
+   "text": "Unsupported review prompt value for $key",
+   "count": 1
+  },
+  {
    "file": "app/src/main/kotlin/com/bontecou/syncmd/security/GitHubAccounts.kt",
    "text": "Account reference needs repair",
    "count": 1

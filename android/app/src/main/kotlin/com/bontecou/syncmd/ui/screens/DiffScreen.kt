@@ -33,8 +33,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -216,11 +215,11 @@ private fun DiffContent(
                     M3IconButton(R.drawable.ic_m3_chevron_right, stringResource(R.string.diff_m3_next), onNext,
                         Modifier.testTag("diff-next"), enabled = position.first < position.second - 1)
                 }
-                if (onStopTracking != null) Box(Modifier.semantics { testTagsAsResourceId = true }) {
+                if (onStopTracking != null) Box(Modifier.qaResourceIds()) {
                     var menu by remember { mutableStateOf(false) }
                     M3IconButton(R.drawable.ic_m3_more_vert, stringResource(R.string.ui_more_d47d7cb0), { menu = true }, Modifier.testTag("diff-more"),
                         enabled = !isReverting)
-                    M3DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                    M3DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.qaResourceIds()) {
                         M3MenuItem(stringResource(R.string.stop_tracking_menu), { menu = false; onStopTracking() },
                             Modifier.testTag("diff-stop-tracking"), icon = R.drawable.ic_m3_visibility_off)
                     }

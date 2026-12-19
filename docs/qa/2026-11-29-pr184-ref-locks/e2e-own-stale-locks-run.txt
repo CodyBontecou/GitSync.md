@@ -1,0 +1,26 @@
+argent e2e run issue180-own-stale-locks --platform ios --device <iPhone 18 Pro pool simulator>
+Build: Debug, PR #184 at 7705d29900aa862f90ce27b7bfe4880eb9defdce
+Run: 2026-11-29.
+
+E2E test "issue180-own-stale-locks"
+  › Launch with the behind fixture (vault one commit behind its file:// remote, a plain fast-forward). Expect Home with the fixture vault
+  ✓  1 launch (3.1s)
+  ✓  2 tool await-ui-element (0.1s)
+  ✓  3 idle (0.5s)
+  › Plant what a fast-forward killed mid-checkout leaves: HEAD.lock, refs/heads/main.lock and index.lock, each recorded in .git/gitsync-locks.json by an earlier run of the app
+  ✓  4 script scripts/issue180-plant-own-stale-locks.mjs (0.1s)
+       │ planted HEAD.lock, refs/heads/main.lock, index.lock + gitsync-locks.json in <app container>/Documents/git-tools-fixture/.git
+  › Open the fixture vault; expect the vault screen, still 1 to pull
+  ✓  5 tool gesture-tap (0.1s)
+  ✓  6 tool await-ui-element (0.2s)
+  ✓  7 idle (1.4s)
+  › Tap Pull. Expect the app to clear its own leftover locks and fast-forward, with no lock error
+  ✓  8 tool gesture-tap (0.1s)
+  ✓  9 tool await-ui-element (0.1s)
+  ✓ 10 tool await-ui-element (1.4s)
+  ✓ 11 tool await-ui-element (0.0s)
+  › All three of the app's own leftover locks and the journal must be gone from disk
+  ✓ 12 script scripts/issue180-assert-no-locks.mjs (0.1s)
+       │ no lock files or journal left
+
+PASS (started on 1408975E-7744-4144-B15E-6D6C8280970E) — 12 passed, 0 failed, 0 errored, 0 skipped (7.4s)

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull non completato</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d file ha ancora la versione precedente all’ultimo pull. Tocca Completa aggiornamento per aggiornarlo. Un commit adesso annullerebbe questa modifica in arrivo.</item>
+        <item quantity="many">%d file hanno ancora le versioni precedenti all’ultimo pull. Tocca Completa aggiornamento per aggiornarli. Un commit adesso annullerebbe queste modifiche in arrivo.</item>
+        <item quantity="other">%d file hanno ancora le versioni precedenti all’ultimo pull. Tocca Completa aggiornamento per aggiornarli. Un commit adesso annullerebbe queste modifiche in arrivo.</item>
+    </plurals>
+    <string name="pending_checkout_action">Completa aggiornamento</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d file aggiornato all’ultima versione.</item>
+        <item quantity="many">%d file aggiornati all’ultima versione.</item>
+        <item quantity="other">%d file aggiornati all’ultima versione.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Questi file sono stati modificati su questo dispositivo e mantengono la tua versione: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">Non è stato ancora possibile aggiornare %d file. Chiudi le altre app che potrebbero modificare il deposito e riprova.</item>
+        <item quantity="many">Non è stato ancora possibile aggiornare %d file. Chiudi le altre app che potrebbero modificare il deposito e riprova.</item>
+        <item quantity="other">Non è stato ancora possibile aggiornare %d file. Chiudi le altre app che potrebbero modificare il deposito e riprova.</item>
+    </plurals>
+</resources>

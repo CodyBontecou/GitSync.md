@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Le pull n’a pas abouti</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d fichier a encore sa version d’avant le dernier pull. Touchez « Terminer la mise à jour » pour le mettre à jour. Un commit maintenant annulerait cette modification entrante.</item>
+        <item quantity="many">%d fichiers ont encore leur version d’avant le dernier pull. Touchez « Terminer la mise à jour » pour les mettre à jour. Un commit maintenant annulerait ces modifications entrantes.</item>
+        <item quantity="other">%d fichiers ont encore leur version d’avant le dernier pull. Touchez « Terminer la mise à jour » pour les mettre à jour. Un commit maintenant annulerait ces modifications entrantes.</item>
+    </plurals>
+    <string name="pending_checkout_action">Terminer la mise à jour</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d fichier mis à jour vers la dernière version.</item>
+        <item quantity="many">%d fichiers mis à jour vers la dernière version.</item>
+        <item quantity="other">%d fichiers mis à jour vers la dernière version.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Ces fichiers ont été modifiés sur cet appareil et conservent votre version : %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d fichier n’a toujours pas pu être mis à jour. Fermez les autres apps susceptibles de modifier le coffre, puis réessayez.</item>
+        <item quantity="many">%d fichiers n’ont toujours pas pu être mis à jour. Fermez les autres apps susceptibles de modifier le coffre, puis réessayez.</item>
+        <item quantity="other">%d fichiers n’ont toujours pas pu être mis à jour. Fermez les autres apps susceptibles de modifier le coffre, puis réessayez.</item>
+    </plurals>
+</resources>

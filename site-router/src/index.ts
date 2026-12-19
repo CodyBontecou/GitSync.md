@@ -286,6 +286,28 @@ export function prefersMarkdown(accept: string): boolean {
   return quality("text/markdown") >= quality("text/html");
 }
 
+// Generated Markdown copies start with "Canonical: <HTML page URL>" (scripts/site_markdown.py).
+// Search engines can find them, so name the HTML page as their canonical; otherwise
+// each copy is an indexable duplicate of the page it was generated from.
+const MARKDOWN_CANONICAL = /^Canonical: (https:\/\/gitsync\.md\/\S*)\r?\n/;
+
+function addMarkdownCanonical(headers: Headers, markdown: string): void {
+  const canonical = MARKDOWN_CANONICAL.exec(markdown)?.[1];
+  if (canonical) headers.append("link", `<${canonical}>; rel="canonical"`);
+}
+
+async function proxyMarkdownFile(request: Request, upstream: Response): Promise<Response> {
+  // HEAD has no body to read the canonical from, so read the same file with GET.
+  const source = request.method === "HEAD" ?
+    await fetch(new Request(request, { method: "GET" })) : upstream;
+  const markdown = source.status === 200 ? await source.text() : "";
+  const headers = new Headers(upstream.headers);
+  addMarkdownCanonical(headers, markdown);
+  return new Response(request.method === "HEAD" ? null : markdown, {
+    status: upstream.status, statusText: upstream.statusText, headers,
+  });
+}
+
 async function proxyToUpstream(request: Request): Promise<Response> {
   const upstreamUrl = new URL(request.url);
   upstreamUrl.hostname = UPSTREAM_HOST;
@@ -304,6 +326,10 @@ async function proxyToUpstream(request: Request): Promise<Response> {
 
   const upstream = await fetch(upstreamRequest);
   if (!(upstream.headers.get("content-type") || "").includes("text/html") && upstream.status !== 304) {
+    if (upstream.status === 200 && upstreamUrl.pathname.endsWith(".md") &&
+        (request.method === "GET" || request.method === "HEAD")) {
+      return proxyMarkdownFile(upstreamRequest, upstream);
+    }
     return upstream;
   }
 
@@ -314,14 +340,17 @@ async function proxyToUpstream(request: Request): Promise<Response> {
     markdownUrl.pathname = upstream.status === 404 ? "/404.md" :
       path.endsWith("/") ? `${path}index.md` : path.replace(/\.html$/, "") + ".md";
     const markdownRequest = new Request(markdownUrl, upstreamRequest);
-    const asset = await fetch(markdownRequest);
+    // Always GET the file: a HEAD response has no body to read the canonical from.
+    const asset = await fetch(new Request(markdownRequest, { method: "GET" }));
     if (asset.status === 200) {
       await upstream.body?.cancel();
+      const markdown = await asset.text();
       const headers = new Headers(asset.headers);
       headers.set("content-type", "text/markdown; charset=utf-8");
       headers.set("cache-control", "public, max-age=0, must-revalidate");
       if (upstream.status === 404) headers.set("x-robots-tag", "noindex");
-      response = new Response(asset.body, { status: upstream.status, headers });
+      else addMarkdownCanonical(headers, markdown);
+      response = new Response(request.method === "HEAD" ? null : markdown, { status: upstream.status, headers });
     } else {
       // A mismatched deploy must not turn a real HTML page into a missing document.
       await asset.body?.cancel();

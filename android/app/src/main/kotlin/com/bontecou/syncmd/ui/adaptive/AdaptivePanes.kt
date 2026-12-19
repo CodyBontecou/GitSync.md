@@ -33,7 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
@@ -359,7 +359,7 @@ private fun ChangeRow(row: ChangeRowUi, on: Boolean, onStopTracking: (() -> Unit
     val c = M3.colors
     var menu by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val actions = androidx.compose.ui.res.stringResource(R.string.files_m3_actions_for, nameOf(row.path))
-    androidx.compose.foundation.layout.Box(Modifier.semantics { testTagsAsResourceId = true }) {
+    androidx.compose.foundation.layout.Box(Modifier.qaResourceIds()) {
     Row(
         Modifier.padding(horizontal = 8.dp).fillMaxWidth().heightIn(min = 60.dp).clip(RoundedCornerShape(16.dp))
             .then(if (on || menu) Modifier.background(c.sc) else Modifier)

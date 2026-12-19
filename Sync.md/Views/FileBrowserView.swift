@@ -17,6 +17,8 @@ struct FileItem: Identifiable {
     /// the vault path prefix off `url.path`.
     let relativePath: String
     let isDirectory: Bool
+    var created: Date? = nil
+    var modified: Date? = nil
     var id: String { url.path }
 }
 
@@ -30,6 +32,78 @@ private struct FileItemMeta {
     var isLFSTracked = false
     /// The file on disk is still an un-hydrated LFS pointer.
     var lfsPointer: GitLFSPointer?
+}
+
+// MARK: - Sort
+
+/// What the file list is ordered by. Folders always stay grouped before files.
+enum FileSortField: String, CaseIterable, Identifiable {
+    case name, created, modified
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .name: String(localized: "Name")
+        case .created: String(localized: "Date Created")
+        case .modified: String(localized: "Date Modified")
+        }
+    }
+}
+
+struct FileSort: Equatable {
+    var field: FileSortField = .name
+    var ascending = true
+
+    static let `default` = FileSort()
+
+    /// Orders two items. Folders first; ties fall back to name A–Z.
+    func areInIncreasingOrder(_ a: FileItem, _ b: FileItem) -> Bool {
+        if a.isDirectory != b.isDirectory { return a.isDirectory }
+        let byName = a.name.localizedCaseInsensitiveCompare(b.name)
+        if field == .name {
+            return ascending ? byName == .orderedAscending : byName == .orderedDescending
+        }
+        let dateA: Date? = field == .created ? a.created : a.modified
+        let dateB: Date? = field == .created ? b.created : b.modified
+        if let x = dateA, let y = dateB, x != y {
+            return ascending ? x < y : x > y
+        }
+        // Items without a date sort last in either direction.
+        if dateA != nil && dateB == nil { return true }
+        if dateA == nil && dateB != nil { return false }
+        return byName == .orderedAscending
+    }
+}
+
+/// Sort control shown in the file list header. Writes the persisted choice
+/// that `FileBrowserListing` and the iPad workspace tree read.
+struct FileSortMenu: View {
+    @AppStorage(FileBrowserView.sortFieldKey) private var sortFieldRaw = FileSort.default.field.rawValue
+    @AppStorage(FileBrowserView.sortAscendingKey) private var sortAscending = FileSort.default.ascending
+
+    var body: some View {
+        Menu {
+            Picker(String(localized: "Sort By"), selection: $sortFieldRaw) {
+                ForEach(FileSortField.allCases) { field in
+                    Text(field.title).tag(field.rawValue)
+                }
+            }
+            Picker(String(localized: "Order"), selection: $sortAscending) {
+                Text(String(localized: "Ascending")).tag(true)
+                Text(String(localized: "Descending")).tag(false)
+            }
+        } label: {
+            Image(systemName: "arrow.up.arrow.down")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Tide.inkMid)
+                .frame(width: 30, height: 30)
+                .background(Circle().fill(Tide.card))
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
+        }
+        .accessibilityLabel(String(localized: "Sort"))
+        .accessibilityIdentifier("files.sort")
+    }
 }
 
 // MARK: - Full-screen browser
@@ -83,27 +157,27 @@ struct FileBrowserView: View {
     static func listContents(
         of directory: URL,
         parentRelativePath: String,
-        includeHidden: Bool = false
+        includeHidden: Bool = false,
+        sort: FileSort = .default
     ) throws -> [FileItem] {
         let contents = try FileManager.default.contentsOfDirectory(
             at: directory,
-            includingPropertiesForKeys: [.isDirectoryKey],
+            includingPropertiesForKeys: [.isDirectoryKey, .creationDateKey, .contentModificationDateKey],
             options: includeHidden ? [] : .skipsHiddenFiles
         )
 
         return contents.compactMap { url -> FileItem? in
             let name = url.lastPathComponent
             guard !isAlwaysHidden(name) else { return nil }
-            let isDir = (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory ?? false
+            let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .creationDateKey, .contentModificationDateKey])
+            let isDir = values?.isDirectory ?? false
             let relativePath = parentRelativePath.isEmpty
                 ? name
                 : parentRelativePath + "/" + name
-            return FileItem(url: url, name: name, relativePath: relativePath, isDirectory: isDir)
+            return FileItem(url: url, name: name, relativePath: relativePath, isDirectory: isDir,
+                            created: values?.creationDate, modified: values?.contentModificationDate)
         }
-        .sorted {
-            if $0.isDirectory != $1.isDirectory { return $0.isDirectory }
-            return $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending
-        }
+        .sorted(by: sort.areInIncreasingOrder)
     }
 
     /// Entries hidden even when the user opts into seeing dot-files.
@@ -113,6 +187,9 @@ struct FileBrowserView: View {
 
     /// `@AppStorage` key for the "show hidden files" preference.
     static let showHiddenFilesKey = "files.showHidden"
+    /// `@AppStorage` keys for the persisted sort choice.
+    static let sortFieldKey = "files.sortField"
+    static let sortAscendingKey = "files.sortAscending"
 }
 
 // MARK: - Listing (inline in the Vault Files tab and inside the browser)
@@ -129,6 +206,8 @@ struct FileBrowserListing: View {
     var fillsEmptyState = false
 
     @AppStorage(FileBrowserView.showHiddenFilesKey) private var showHiddenFiles = false
+    @AppStorage(FileBrowserView.sortFieldKey) private var sortFieldRaw = FileSort.default.field.rawValue
+    @AppStorage(FileBrowserView.sortAscendingKey) private var sortAscending = FileSort.default.ascending
     @State private var items: [FileItem] = []
     @State private var meta: [String: FileItemMeta] = [:]
     @State private var loadErrorMessage: String?
@@ -144,6 +223,9 @@ struct FileBrowserListing: View {
     @State private var openAfterCreate: FileEditorDestination?
     @State private var operationError: String?
 
+    private var sort: FileSort {
+        FileSort(field: FileSortField(rawValue: sortFieldRaw) ?? .name, ascending: sortAscending)
+    }
     private var vaultURL: URL? { state.vaultURL(for: repoID) }
     private var currentURL: URL? {
         guard let vaultURL else { return nil }
@@ -160,6 +242,11 @@ struct FileBrowserListing: View {
     }
 
     var body: some View {
+        listingBody
+            .onChange(of: sort) { loadItems() }
+    }
+
+    private var listingBody: some View {
         VStack(alignment: .leading, spacing: 0) {
             breadcrumb
                 .padding(.horizontal, 4)
@@ -307,6 +394,8 @@ struct FileBrowserListing: View {
             .font(TideFont.mono(12))
             .accessibilityElement(children: .combine)
 
+            FileSortMenu()
+
             Button {
                 showHiddenFiles.toggle()
             } label: {
@@ -358,6 +447,7 @@ struct FileBrowserListing: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier(item.isDirectory ? "files.row.folder" : "files.row.file")
         .contextMenu { actions(for: item) }
     }
 
@@ -514,7 +604,8 @@ struct FileBrowserListing: View {
             items = try FileBrowserView.listContents(
                 of: currentURL,
                 parentRelativePath: relativePath,
-                includeHidden: showHiddenFiles
+                includeHidden: showHiddenFiles,
+                sort: sort
             )
             loadErrorMessage = nil
         } catch {

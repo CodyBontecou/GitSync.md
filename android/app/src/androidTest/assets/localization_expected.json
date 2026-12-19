@@ -1,5 +1,5 @@
 {
-  "ios_catalog_sha256": "e89476fd0327dd55ab84ddd68b3325cf53b2168e3dda2408bbe94cdc0920f657",
+  "ios_catalog_sha256": "b86a4b5a9da5ab96e20842a0dc2c76a747a7910e4b7e1c37592ba4e3f763a091",
   "english": [
     {
       "name": "ui_this_history_entry_is_unavailable_c2c9f4e0",
@@ -31239,7 +31239,7 @@
       },
       {
         "name": "adaptive_review_first",
-        "source": "Erst prüfen"
+        "source": "Zuerst prüfen"
       },
       {
         "name": "adaptive_split_auto_commit",
@@ -31303,7 +31303,7 @@
       },
       {
         "name": "add_accounts_add",
-        "source": "GitHub-Konto hinzufügen"
+        "source": "GitHub-Account hinzufügen"
       },
       {
         "name": "add_accounts_browsing",
@@ -31359,11 +31359,11 @@
       },
       {
         "name": "add_ago_hours",
-        "source": "vor %lldh"
+        "source": "vor %lld h"
       },
       {
         "name": "add_ago_minutes",
-        "source": "vor %lldm"
+        "source": "vor %lld m"
       },
       {
         "name": "add_ago_months",
@@ -31391,19 +31391,19 @@
       },
       {
         "name": "add_auth_saved",
-        "source": "Gespeichert"
+        "source": "Gesichert"
       },
       {
         "name": "add_auth_ssh",
-        "source": "SSH -Schlüssel"
+        "source": "SSH-Schlüssel"
       },
       {
         "name": "add_auth_token",
-        "source": "-Token"
+        "source": "Token"
       },
       {
         "name": "add_check_access_ro",
-        "source": "nur lesen"
+        "source": "schreibgeschützt"
       },
       {
         "name": "add_check_access_rw",
@@ -31427,7 +31427,7 @@
       },
       {
         "name": "add_check_checking",
-        "source": "Prüfung läuft…"
+        "source": "Wird geprüft …"
       },
       {
         "name": "add_check_clone",
@@ -31443,7 +31443,7 @@
       },
       {
         "name": "add_check_head_blocked",
-        "source": "Zuerst muss ein Punkt behoben werden."
+        "source": "Ein Punkt muss zuerst behoben werden."
       },
       {
         "name": "add_check_head_checking",
@@ -31451,7 +31451,7 @@
       },
       {
         "name": "add_check_head_ready",
-        "source": "Ihr Vault ist bereit."
+        "source": "Dein Vault ist bereit."
       },
       {
         "name": "add_check_lfs_none",
@@ -31699,7 +31699,7 @@
       },
       {
         "name": "add_default_branch",
-        "source": "Standardbranch"
+        "source": "Standard-Branch"
       },
       {
         "name": "add_done",
@@ -31719,11 +31719,11 @@
       },
       {
         "name": "add_group_other_matching",
-        "source": "Alles andere Passende"
+        "source": "Alles andere passend zu"
       },
       {
         "name": "add_intro",
-        "source": "Holen Sie ein vorhandenes Repo, oder machen Sie aus einem Ordner eines."
+        "source": "Füge ein vorhandenes Repo hinzu oder wandle einen Ordner in eines um."
       },
       {
         "name": "add_key_copied",
@@ -31879,7 +31879,7 @@
       },
       {
         "name": "add_location_head",
-        "source": "Standardspeicherort"
+        "source": "Standard-Speicherort"
       },
       {
         "name": "add_location_head_muted",
@@ -31927,7 +31927,7 @@
       },
       {
         "name": "add_owner_yours",
-        "source": "Ihre"
+        "source": "Deine"
       },
       {
         "name": "add_picker_accounts",
@@ -31951,11 +31951,11 @@
       },
       {
         "name": "add_picker_title",
-        "source": "Repo wählen"
+        "source": "Repo auswählen"
       },
       {
         "name": "add_publish_account",
-        "source": "GitHub Konto"
+        "source": "GitHub-Account"
       },
       {
         "name": "add_publish_author_email",
@@ -32159,7 +32159,7 @@
       },
       {
         "name": "add_publish_saved_progress",
-        "source": "Gespeicherter Fortschritt"
+        "source": "Gesicherter Fortschritt"
       },
       {
         "name": "add_publish_selected",
@@ -32211,7 +32211,7 @@
       },
       {
         "name": "add_remote_intro",
-        "source": "GitLab, Gitea, Codeberg, Ihr eigener Server."
+        "source": "GitLab, Gitea, Codeberg, dein eigener Server."
       },
       {
         "name": "add_remote_label",
@@ -32275,7 +32275,7 @@
       },
       {
         "name": "add_signin_head_1",
-        "source": "Ihre Notizen."
+        "source": "Deine Notizen."
       },
       {
         "name": "add_signin_head_2",
@@ -32283,7 +32283,7 @@
       },
       {
         "name": "add_signin_head_3",
-        "source": "Immer im Gleichschritt."
+        "source": "Immer im Takt."
       },
       {
         "name": "add_signin_rail",
@@ -32367,7 +32367,7 @@
       },
       {
         "name": "add_token_label",
-        "source": "-Token"
+        "source": "Token"
       },
       {
         "name": "add_token_scopes",
@@ -32375,7 +32375,7 @@
       },
       {
         "name": "add_token_secret",
-        "source": "-Token"
+        "source": "Token"
       },
       {
         "name": "add_token_show",
@@ -32415,7 +32415,7 @@
       },
       {
         "name": "add_url_hint",
-        "source": "HTTPS, SSH, git:// oder owner/repo. Selbst gehostet? Tippen Sie auf den Schlüssel."
+        "source": "HTTPS, SSH, git:// oder owner/repo. Selbst gehostet? Tippe auf den Schlüssel."
       },
       {
         "name": "add_url_key",
@@ -32463,7 +32463,7 @@
       },
       {
         "name": "add_way_publish_sub",
-        "source": "Neues GitHub-Repo aus Ihren Notizen erstellen"
+        "source": "Neues GitHub-Repo aus deinen Notizen erstellen"
       },
       {
         "name": "automation_shortcut_label",
@@ -33259,7 +33259,7 @@
       },
       {
         "name": "editor_m3_saved",
-        "source": "Gespeichert"
+        "source": "Gesichert"
       },
       {
         "name": "editor_m3_saved_changed",
@@ -33267,7 +33267,7 @@
       },
       {
         "name": "editor_m3_saving",
-        "source": "Speichern…"
+        "source": "Sichern …"
       },
       {
         "name": "editor_m3_subtitle",
@@ -33403,11 +33403,11 @@
       },
       {
         "name": "files_m3_age_hours",
-        "source": "vor %lldh"
+        "source": "vor %lld h"
       },
       {
         "name": "files_m3_age_minutes",
-        "source": "vor %lldm"
+        "source": "vor %lld m"
       },
       {
         "name": "files_m3_age_months",
@@ -33443,7 +33443,7 @@
       },
       {
         "name": "files_m3_fetch",
-        "source": "Abruf"
+        "source": "Abrufen"
       },
       {
         "name": "files_m3_fetch_cd",
@@ -33543,7 +33543,7 @@
       },
       {
         "name": "git_fetch",
-        "source": "Abruf"
+        "source": "Abrufen"
       },
       {
         "name": "git_m3_abort",
@@ -33567,7 +33567,7 @@
       },
       {
         "name": "git_m3_access_github",
-        "source": "GitHub Anmeldung\nBei der"
+        "source": "GitHub-Anmeldung"
       },
       {
         "name": "git_m3_access_https",
@@ -33579,7 +33579,7 @@
       },
       {
         "name": "git_m3_access_ssh",
-        "source": "SSH -Schlüssel"
+        "source": "SSH-Schlüssel"
       },
       {
         "name": "git_m3_age_days",
@@ -33599,11 +33599,11 @@
       },
       {
         "name": "git_m3_ago_hours",
-        "source": "vor %lldh"
+        "source": "vor %lld h"
       },
       {
         "name": "git_m3_ago_minutes",
-        "source": "vor %lldm"
+        "source": "vor %lld m"
       },
       {
         "name": "git_m3_ago_now",
@@ -33655,7 +33655,7 @@
       },
       {
         "name": "git_m3_both_moved",
-        "source": "Beide Seiten haben sich geändert"
+        "source": "Beide Seiten wurden verschoben"
       },
       {
         "name": "git_m3_both_moved_body",
@@ -33663,7 +33663,7 @@
       },
       {
         "name": "git_m3_both_moved_headline",
-        "source": "Das Remote hat sich weiterentwickelt, während Sie geschrieben haben."
+        "source": "Auf dem Remote gab es neue Änderungen, während du geschrieben hast."
       },
       {
         "name": "git_m3_both_sides_edited",
@@ -33679,7 +33679,7 @@
       },
       {
         "name": "git_m3_branches",
-        "source": "Filialen"
+        "source": "Branches"
       },
       {
         "name": "git_m3_branches_stashes_tags",
@@ -33719,7 +33719,7 @@
       },
       {
         "name": "git_m3_conflict_body",
-        "source": "Wählen Sie die Version, die bleibt, oder behalten Sie beide und räumen Sie danach auf."
+        "source": "Wähle aus, welche Version bleibt, oder behalte beide und räume danach auf."
       },
       {
         "name": "git_m3_conflict_progress",
@@ -33759,7 +33759,7 @@
       },
       {
         "name": "git_m3_delete_branch_cd",
-        "source": "Branch %@ löschen"
+        "source": "Branch „%@“ löschen"
       },
       {
         "name": "git_m3_delete_branch_title",
@@ -33795,7 +33795,7 @@
       },
       {
         "name": "git_m3_delete_tag_cd",
-        "source": "Tag %@ löschen"
+        "source": "Tag „%@“ löschen"
       },
       {
         "name": "git_m3_delete_tag_title",
@@ -33843,7 +33843,7 @@
       },
       {
         "name": "git_m3_edit_by_hand",
-        "source": "Von Hand bearbeiten"
+        "source": "Manuell bearbeiten"
       },
       {
         "name": "git_m3_edit_connection",
@@ -33851,7 +33851,7 @@
       },
       {
         "name": "git_m3_edited_ago",
-        "source": "bearbeitet %@"
+        "source": "%@ bearbeitet"
       },
       {
         "name": "git_m3_edited_here_deleted_there",
@@ -33879,7 +33879,7 @@
       },
       {
         "name": "git_m3_fetched",
-        "source": "abgerufen %@"
+        "source": "%@ abgerufen"
       },
       {
         "name": "git_m3_finishing_merge",
@@ -33975,7 +33975,7 @@
       },
       {
         "name": "git_m3_light",
-        "source": "leicht"
+        "source": "hell"
       },
       {
         "name": "git_m3_local_only",
@@ -33999,7 +33999,7 @@
       },
       {
         "name": "git_m3_merge",
-        "source": "Zusammenführen"
+        "source": "Mergen"
       },
       {
         "name": "git_m3_merge_and_push",
@@ -34407,7 +34407,7 @@
       },
       {
         "name": "git_m3_resolve",
-        "source": "Auflösen"
+        "source": "Lösen"
       },
       {
         "name": "git_m3_resolve_conflict",
@@ -34475,11 +34475,11 @@
       },
       {
         "name": "git_m3_saved",
-        "source": "Gespeichert"
+        "source": "Gesichert"
       },
       {
         "name": "git_m3_saved_in",
-        "source": "Gespeichert in"
+        "source": "Gesichert in"
       },
       {
         "name": "git_m3_set_aside",
@@ -34715,7 +34715,7 @@
       },
       {
         "name": "git_m3_yours",
-        "source": "↑%lld Ihre"
+        "source": "↑%lld von dir"
       },
       {
         "name": "git_native_public_only",
@@ -35655,7 +35655,7 @@
       },
       {
         "name": "lfs_m3_tracked_files",
-        "source": "Getrackte Dateien"
+        "source": "Verfolgte Dateien"
       },
       {
         "name": "lfs_m3_tracking_caption",
@@ -35711,7 +35711,7 @@
       },
       {
         "name": "m3home_add_first",
-        "source": "Ersten Vault hinzufügen"
+        "source": "Deinen ersten Vault hinzufügen"
       },
       {
         "name": "m3home_add_vault",
@@ -35723,7 +35723,7 @@
       },
       {
         "name": "m3home_auth_headline",
-        "source": "Sync ist pausiert."
+        "source": "Synchronisierung ist pausiert."
       },
       {
         "name": "m3home_auth_held",
@@ -35751,7 +35751,7 @@
       },
       {
         "name": "m3home_auth_waiting_label",
-        "source": "Warte auf Anmeldung"
+        "source": "Warten auf Anmeldung"
       },
       {
         "name": "m3home_badge_both",
@@ -35759,7 +35759,7 @@
       },
       {
         "name": "m3home_badge_checking",
-        "source": "Prüfung läuft"
+        "source": "Wird geprüft"
       },
       {
         "name": "m3home_badge_in_sync",
@@ -35779,7 +35779,7 @@
       },
       {
         "name": "m3home_badge_syncing",
-        "source": "synchronisiert"
+        "source": "wird synchronisiert"
       },
       {
         "name": "m3home_badge_to_pull",
@@ -35795,7 +35795,7 @@
       },
       {
         "name": "m3home_cred_github",
-        "source": "GitHub Konto"
+        "source": "GitHub-Account"
       },
       {
         "name": "m3home_cred_local",
@@ -35807,7 +35807,7 @@
       },
       {
         "name": "m3home_cred_ssh",
-        "source": "SSH -Schlüssel"
+        "source": "SSH-Schlüssel"
       },
       {
         "name": "m3home_cred_token",
@@ -35875,7 +35875,7 @@
       },
       {
         "name": "m3home_meta_loading",
-        "source": "Prüfung läuft…"
+        "source": "wird geprüft …"
       },
       {
         "name": "m3home_meta_never_checked",
@@ -35895,7 +35895,7 @@
       },
       {
         "name": "m3home_offline_fab",
-        "source": "Synchronisiert, wenn online"
+        "source": "Synchronisiert, sobald online"
       },
       {
         "name": "m3home_offline_headline",
@@ -35927,7 +35927,7 @@
       },
       {
         "name": "m3home_onboarding_accent",
-        "source": "Immer im Gleichschritt."
+        "source": "Immer im Takt."
       },
       {
         "name": "m3home_onboarding_body",
@@ -35951,7 +35951,7 @@
       },
       {
         "name": "m3home_onboarding_rail",
-        "source": "Notizen auf Ihrem Telefon und Commits auf GitHub treffen sich an einem Sync-Punkt"
+        "source": "Notizen auf deinem iPhone und Commits auf GitHub treffen sich an einem Sync-Punkt"
       },
       {
         "name": "m3home_onboarding_save_error",
@@ -36067,7 +36067,7 @@
       },
       {
         "name": "m3home_syncing",
-        "source": "synchronisiert"
+        "source": "wird synchronisiert"
       },
       {
         "name": "m3home_syncing_meta",
@@ -36079,7 +36079,7 @@
       },
       {
         "name": "m3home_time_hours",
-        "source": "vor %lldh"
+        "source": "vor %lld h"
       },
       {
         "name": "m3home_time_minutes_long",
@@ -36087,7 +36087,7 @@
       },
       {
         "name": "m3home_time_minutes_short",
-        "source": "vor %lldm"
+        "source": "vor %lld m"
       },
       {
         "name": "m3home_time_now",
@@ -36207,7 +36207,7 @@
       },
       {
         "name": "newfile_m3_exists",
-        "source": "%@ ist in %@ bereits vorhanden. Versuchen Sie einen anderen Namen."
+        "source": "%@ existiert bereits in %@. Versuche einen anderen Namen."
       },
       {
         "name": "newfile_m3_file_name",
@@ -36519,7 +36519,7 @@
       },
       {
         "name": "publication_accounts",
-        "source": "GitHub Konto"
+        "source": "GitHub-Account"
       },
       {
         "name": "publication_adopt",
@@ -36827,7 +36827,7 @@
       },
       {
         "name": "pullall_m3_start",
-        "source": "Alle ziehen"
+        "source": "Alle pullen"
       },
       {
         "name": "pullall_m3_start_failed",
@@ -36855,7 +36855,7 @@
       },
       {
         "name": "pullall_m3_title",
-        "source": "Alle ziehen"
+        "source": "Alle pullen"
       },
       {
         "name": "pullall_m3_unreadable",
@@ -36871,7 +36871,7 @@
       },
       {
         "name": "pullall_m3_widget_name",
-        "source": "Alle ziehen"
+        "source": "Alle pullen"
       },
       {
         "name": "pullall_m3_widget_sub",
@@ -37331,15 +37331,15 @@
       },
       {
         "name": "resolve_local_action",
-        "source": "Auflösen"
+        "source": "Lösen"
       },
       {
         "name": "resolve_local_body",
-        "source": "Wir übernehmen Ihre lokalen Änderungen und führen sie dann mit der Fernbedienung zusammen. Sollten Konflikte auftreten, können Sie diese im nächsten Bildschirm lösen."
+        "source": "Wir committen deine lokalen Änderungen und führen sie dann mit dem Remote zusammen. Falls Konflikte auftreten, kannst du sie im nächsten Schritt lösen."
       },
       {
         "name": "resolve_local_commit_merge",
-        "source": "Festschreiben und Zusammenführen"
+        "source": "Committen & mergen"
       },
       {
         "name": "resolve_local_committing",
@@ -37347,7 +37347,7 @@
       },
       {
         "name": "resolve_local_default_message",
-        "source": "Lokale Änderungen von GitSync.md"
+        "source": "Lokale Änderungen aus GitSync.md"
       },
       {
         "name": "resolve_local_message_label",
@@ -37491,11 +37491,11 @@
       },
       {
         "name": "settings_m3_background_on",
-        "source": "an · %lld Vaults"
+        "source": "ein · %lld Vaults"
       },
       {
         "name": "settings_m3_background_sync",
-        "source": "Background Sync"
+        "source": "Hintergrund-Sync"
       },
       {
         "name": "settings_m3_bg_attention_short",
@@ -37547,7 +37547,7 @@
       },
       {
         "name": "settings_m3_bg_never",
-        "source": "Es wird nie"
+        "source": "Es wird niemals"
       },
       {
         "name": "settings_m3_bg_no_runs",
@@ -37575,7 +37575,7 @@
       },
       {
         "name": "settings_m3_bg_recent",
-        "source": "Letzte Läufe"
+        "source": "Letzte Durchläufe"
       },
       {
         "name": "settings_m3_bg_run_failed",
@@ -37615,7 +37615,7 @@
       },
       {
         "name": "settings_m3_bg_vault_not_included",
-        "source": "Nicht einbezogen"
+        "source": "Nicht enthalten"
       },
       {
         "name": "settings_m3_bg_vaults",
@@ -37647,7 +37647,7 @@
       },
       {
         "name": "settings_m3_debug_clear",
-        "source": "Klar"
+        "source": "Löschen"
       },
       {
         "name": "settings_m3_debug_copy",
@@ -37659,7 +37659,7 @@
       },
       {
         "name": "settings_m3_debug_error",
-        "source": "FEHLER\nDie privaten Schlüssel"
+        "source": "FEHLER"
       },
       {
         "name": "settings_m3_debug_errors_count",
@@ -37727,7 +37727,7 @@
       },
       {
         "name": "settings_m3_group_sync",
-        "source": "Sync"
+        "source": "Synchronisieren"
       },
       {
         "name": "settings_m3_help",
@@ -37863,7 +37863,7 @@
       },
       {
         "name": "settings_m3_never_send",
-        "source": "Dateien an uns senden"
+        "source": "Deine Dateien an uns senden"
       },
       {
         "name": "settings_m3_never_switch",
@@ -37871,7 +37871,7 @@
       },
       {
         "name": "settings_m3_not_now",
-        "source": "Nicht jetzt"
+        "source": "Später"
       },
       {
         "name": "settings_m3_obsidian",
@@ -37999,7 +37999,7 @@
       },
       {
         "name": "settings_m3_on",
-        "source": "an"
+        "source": "ein"
       },
       {
         "name": "settings_m3_perk_nudge_body",
@@ -38011,7 +38011,7 @@
       },
       {
         "name": "settings_m3_perk_pull_body",
-        "source": "Nur Fast-Forward. Alles Ungewöhnliche wartet auf Sie."
+        "source": "Nur Fast-Forward. Alles Ungewöhnliche wartet auf dich."
       },
       {
         "name": "settings_m3_perk_pull_title",
@@ -38019,7 +38019,7 @@
       },
       {
         "name": "settings_m3_perk_push_body",
-        "source": "Standardmäßig aus. Sie wählen, welche Vaults veröffentlichen."
+        "source": "Standardmäßig deaktiviert. Du bestimmst, welche Vaults veröffentlichen."
       },
       {
         "name": "settings_m3_perk_push_title",
@@ -38199,7 +38199,7 @@
       },
       {
         "name": "settings_m3_push_title",
-        "source": "Push Sync"
+        "source": "Push-Sync"
       },
       {
         "name": "settings_m3_push_waiting",
@@ -38207,7 +38207,7 @@
       },
       {
         "name": "settings_m3_save_clones_in",
-        "source": "Neue Klone speichern in"
+        "source": "Neue Klone sichern in"
       },
       {
         "name": "settings_m3_sc_action",
@@ -38231,7 +38231,7 @@
       },
       {
         "name": "settings_m3_sc_clear",
-        "source": "Klar"
+        "source": "Löschen"
       },
       {
         "name": "settings_m3_sc_clear_results",
@@ -38299,7 +38299,7 @@
       },
       {
         "name": "settings_m3_sc_pull_all",
-        "source": "Alle ziehen"
+        "source": "Alle pullen"
       },
       {
         "name": "settings_m3_sc_pull_all_note",
@@ -38307,7 +38307,7 @@
       },
       {
         "name": "settings_m3_sc_pull_all_repos",
-        "source": "Alle Repositorys abrufen"
+        "source": "Alle Repositorys pullen"
       },
       {
         "name": "settings_m3_sc_pull_all_title",
@@ -38383,7 +38383,7 @@
       },
       {
         "name": "settings_m3_sc_sync",
-        "source": "Sync"
+        "source": "Synchronisieren"
       },
       {
         "name": "settings_m3_sc_sync_sub",
@@ -38475,7 +38475,7 @@
       },
       {
         "name": "settings_m3_upgrade_body",
-        "source": "Öffnen Sie morgens Obsidian, und alles ist schon da."
+        "source": "Öffne morgens Obsidian und alles ist schon da."
       },
       {
         "name": "settings_m3_upgrade_illustration",
@@ -38499,15 +38499,15 @@
       },
       {
         "name": "settings_m3_upgrade_push",
-        "source": "Auch meine Änderungen committen & pushen"
+        "source": "Meine Änderungen auch committen & pushen"
       },
       {
         "name": "settings_m3_upgrade_title",
-        "source": "Synchronisieren,\nwährend Sie schlafen."
+        "source": "Synchronisiert,\nwährend du schläfst."
       },
       {
         "name": "settings_m3_upgrade_turn_on",
-        "source": "Background Sync einschalten"
+        "source": "Hintergrund-Sync einschalten"
       },
       {
         "name": "settings_m3_vault_check_ok",
@@ -38563,7 +38563,7 @@
       },
       {
         "name": "settings_m3_vault_include",
-        "source": "In Background Sync einbeziehen"
+        "source": "In Hintergrund-Sync einbeziehen"
       },
       {
         "name": "settings_m3_vault_include_review",
@@ -38623,7 +38623,7 @@
       },
       {
         "name": "settings_m3_vault_stop_tracking",
-        "source": "Tracking beenden – Dateien behalten"
+        "source": "Tracking beenden, Dateien behalten"
       },
       {
         "name": "settings_m3_vault_title",
@@ -38875,7 +38875,7 @@
       },
       {
         "name": "tide_merge_conflict_result_hint",
-        "source": "Das ist es, was inszeniert wird"
+        "source": "das wird bereitgestellt"
       },
       {
         "name": "tide_merge_diff_added",
@@ -38939,7 +38939,7 @@
       },
       {
         "name": "tide_merge_theirs",
-        "source": "Deren"
+        "source": "Eingehend"
       },
       {
         "name": "tide_merge_theirs_count",
@@ -38947,7 +38947,7 @@
       },
       {
         "name": "tide_merge_theirs_filename",
-        "source": "Deren"
+        "source": "Eingehend"
       },
       {
         "name": "tide_merge_upstream_loading",
@@ -39083,7 +39083,7 @@
       },
       {
         "name": "tide_vault_resolve",
-        "source": "Auflösen"
+        "source": "Lösen"
       },
       {
         "name": "tide_vault_sub_ahead",
@@ -39103,7 +39103,7 @@
       },
       {
         "name": "tile_m3_background_sync",
-        "source": "Background Sync"
+        "source": "Hintergrund-Sync"
       },
       {
         "name": "tile_m3_modes",
@@ -39111,7 +39111,7 @@
       },
       {
         "name": "tile_m3_pull_all",
-        "source": "Alle ziehen"
+        "source": "Alle pullen"
       },
       {
         "name": "tile_m3_pull_off",
@@ -39359,7 +39359,7 @@
       },
       {
         "name": "ui_commit_sha_d0bc6028",
-        "source": "Commit SHA"
+        "source": "Commit-SHA"
       },
       {
         "name": "ui_confirm_eebdd24a",
@@ -39503,7 +39503,7 @@
       },
       {
         "name": "ui_github_sign_in_a2e50311",
-        "source": "GitHub Anmeldung\nBei der"
+        "source": "GitHub-Anmeldung"
       },
       {
         "name": "ui_gitsync_md_needs_shared_storage_access_to_f1b339ea",
@@ -39559,7 +39559,7 @@
       },
       {
         "name": "ui_loading_dc380888",
-        "source": "Wird geladen"
+        "source": "Laden"
       },
       {
         "name": "ui_loading_repos_2f4f4a93",
@@ -39579,7 +39579,7 @@
       },
       {
         "name": "ui_merge_8851aaa7",
-        "source": "Zusammenführen"
+        "source": "Mergen"
       },
       {
         "name": "ui_more_d47d7cb0",
@@ -39911,11 +39911,11 @@
       },
       {
         "name": "ui_ssh_private_key_0e92a613",
-        "source": "SSH Privater Schlüssel"
+        "source": "Privater SSH-Schlüssel"
       },
       {
         "name": "ui_stage_de838855",
-        "source": "Bereitstellen"
+        "source": "Stagen"
       },
       {
         "name": "ui_stay_on_main_915a176c",
@@ -40011,7 +40011,7 @@
       },
       {
         "name": "upstream_branch",
-        "source": "Zweige"
+        "source": "Branch"
       },
       {
         "name": "upstream_local_branch",
@@ -40387,7 +40387,7 @@
       },
       {
         "name": "vault_m3_checking",
-        "source": "Prüfung läuft…"
+        "source": "Wird geprüft …"
       },
       {
         "name": "vault_m3_checking_remote",
@@ -40403,7 +40403,7 @@
       },
       {
         "name": "vault_m3_chip_yours",
-        "source": "↑%lld Ihre"
+        "source": "↑%lld von dir"
       },
       {
         "name": "vault_m3_commit_locally",
@@ -40419,7 +40419,7 @@
       },
       {
         "name": "vault_m3_committing",
-        "source": "Committen …"
+        "source": "Committen…"
       },
       {
         "name": "vault_m3_days_ago",
@@ -40451,7 +40451,7 @@
       },
       {
         "name": "vault_m3_effect_revert",
-        "source": "Rückgängig"
+        "source": "Zurücksetzen"
       },
       {
         "name": "vault_m3_effect_unstage",
@@ -40459,11 +40459,11 @@
       },
       {
         "name": "vault_m3_fetched_ago",
-        "source": "abgerufen %@"
+        "source": "%@ abgerufen"
       },
       {
         "name": "vault_m3_hours_ago",
-        "source": "vor %lldh"
+        "source": "vor %lld h"
       },
       {
         "name": "vault_m3_included",
@@ -40479,7 +40479,7 @@
       },
       {
         "name": "vault_m3_latest_commit",
-        "source": "Letzter Commit"
+        "source": "Neuester Commit"
       },
       {
         "name": "vault_m3_leave_note",
@@ -40503,11 +40503,11 @@
       },
       {
         "name": "vault_m3_minutes_ago",
-        "source": "vor %lldm"
+        "source": "vor %lld m"
       },
       {
         "name": "vault_m3_no_overlap_body",
-        "source": "Ihre und deren Änderungen betreffen verschiedene Dateien, daher sollte der Merge sauber gelingen."
+        "source": "Deine und deren Änderungen betreffen unterschiedliche Dateien, daher sollte der Merge sauber gelingen."
       },
       {
         "name": "vault_m3_no_overlap_title",
@@ -40575,7 +40575,7 @@
       },
       {
         "name": "vault_m3_pushed_to",
-        "source": "Nach %@ gepusht"
+        "source": "Auf %@ gepusht"
       },
       {
         "name": "vault_m3_pushing",
@@ -40583,7 +40583,7 @@
       },
       {
         "name": "vault_m3_rejected_kicker",
-        "source": "Push fehlgeschlagen"
+        "source": "Push konnte nicht durchgeführt werden"
       },
       {
         "name": "vault_m3_remote_generic",
@@ -40603,7 +40603,7 @@
       },
       {
         "name": "vault_m3_review_first",
-        "source": "Erst prüfen"
+        "source": "Zuerst prüfen"
       },
       {
         "name": "vault_m3_seconds",
@@ -40623,7 +40623,7 @@
       },
       {
         "name": "vault_m3_step_download",
-        "source": "Von %@ herunterladen"
+        "source": "Von %@ laden"
       },
       {
         "name": "vault_m3_step_merge",
@@ -40703,7 +40703,7 @@
       },
       {
         "name": "vault_m3_who_yours",
-        "source": "Ihre"
+        "source": "deine"
       },
       {
         "name": "vault_m3_yesterday",
@@ -40731,7 +40731,7 @@
       },
       {
         "name": "widget_m3_hours_ago",
-        "source": "vor %lldh"
+        "source": "vor %lld h"
       },
       {
         "name": "widget_m3_in_sync",
@@ -40747,7 +40747,7 @@
       },
       {
         "name": "widget_m3_minutes_ago",
-        "source": "vor %lldm"
+        "source": "vor %lld m"
       },
       {
         "name": "widget_m3_no_vaults",
@@ -40759,7 +40759,7 @@
       },
       {
         "name": "widget_m3_pull_all_repositories",
-        "source": "Alle Repositorys abrufen"
+        "source": "Alle Repositorys pullen"
       },
       {
         "name": "widget_m3_vault_description",

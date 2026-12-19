@@ -20,7 +20,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -62,7 +62,7 @@ fun StopTrackingSheet(state: StopTrackingViewModel.State, onChoose: (GitUntrackT
     val working = state.working
     M3ModalSheet(
         onDismissRequest = { if (!working) onDismiss() },
-        modifier = Modifier.testTag("stop-tracking-sheet").semantics { testTagsAsResourceId = true },
+        modifier = Modifier.testTag("stop-tracking-sheet").qaResourceIds(),
         title = stringResource(R.string.stop_tracking_title),
         footer = {
             M3Button(stringResource(R.string.stop_tracking_confirm), onConfirm, Modifier.fillMaxWidth().testTag("stop-tracking-confirm"),
@@ -165,7 +165,7 @@ fun StopTrackingHost(
 @Composable
 fun StopTrackingRowMenu(expanded: Boolean, onDismiss: () -> Unit, onStopTracking: () -> Unit, tag: String = "vault-change-stop-tracking") {
     com.bontecou.syncmd.ui.theme.M3DropdownMenu(expanded = expanded, onDismissRequest = onDismiss,
-        modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+        modifier = Modifier.qaResourceIds()) {
         com.bontecou.syncmd.ui.theme.M3MenuItem(stringResource(R.string.stop_tracking_menu), { onDismiss(); onStopTracking() },
             Modifier.testTag(tag), icon = R.drawable.ic_m3_visibility_off)
     }

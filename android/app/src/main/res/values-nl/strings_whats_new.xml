@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s is bijgewerkt"</string>
+    <string name="whats_new_changelog" formatted="false">"Wijzigingslogboek"</string>
+    <string name="whats_new_media" formatted="false">"Media"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Volledig wijzigingslogboek"</string>
+    <string name="whats_new_version">"Versie %1$s"</string>
+    <string name="whats_new_version_date">"Versie %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Uitgevouwen"</string>
+    <string name="whats_new_collapsed" formatted="false">"Samengevouwen"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Deze versie samenvouwen"</string>
+    <string name="whats_new_expand_version" formatted="false">"Deze versie uitvouwen"</string>
+    <string name="whats_new_show_video" formatted="false">"Toon video"</string>
+    <string name="whats_new_show_video_duration">"Toon video · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Verberg video"</string>
+    <string name="whats_new_show_gif" formatted="false">"Toon GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Verberg GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Toon afbeelding"</string>
+    <string name="whats_new_hide_image" formatted="false">"Verberg afbeelding"</string>
+    <string name="whats_new_play_video">"Speel video af: %1$s"</string>
+    <string name="whats_new_play">"Afspelen: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Toegevoegd"</string>
+    <string name="whats_new_section_changed" formatted="false">"Gewijzigd"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Opgelost"</string>
+    <string name="whats_new_section_removed" formatted="false">"Verwijderd"</string>
+    <string name="whats_new_section_security" formatted="false">"Beveiliging"</string>
+</resources>

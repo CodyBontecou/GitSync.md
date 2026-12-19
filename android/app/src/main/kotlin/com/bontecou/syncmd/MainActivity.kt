@@ -3,6 +3,7 @@ package com.bontecou.syncmd
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.material3.Surface
@@ -51,7 +52,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             SyncMdTheme(darkTheme = com.bontecou.syncmd.ui.theme.rememberAppDarkTheme(this)) {
-                Surface(color = MaterialTheme.colorScheme.background) {
+                // Debug builds only: Compose testTags double as Android resource-ids, so Argent e2e
+                // tests (.argent/e2e/*.yaml) can select stable ids instead of text or coordinates.
+                Surface(color = MaterialTheme.colorScheme.background,
+                    modifier = androidx.compose.ui.Modifier.qaResourceIds()) {
                     androidx.compose.runtime.CompositionLocalProvider(com.bontecou.syncmd.ui.util.LocalAppUnlock provides appUnlock) {
                         AppShell(settingsViewModel = settingsViewModel)
                     }

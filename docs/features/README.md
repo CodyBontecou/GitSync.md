@@ -34,7 +34,7 @@
 6. **Editor & files** — file browser (create/rename, status badges), code editor (syntax highlighting, binary fallback), diff viewer, Files-app interop (Open in Files), external editor compatibility (real .git).
 7. **Automation & integrations** — x-callback-url API, pull/push/sync App Intents with fail-closed publishing, explicit widget/Control Center pulls, foreground reconciliation, best-effort BGAppRefresh/BGProcessing opportunities, and optional one-time-GitHub-App Push Sync/APNs acceleration.
 8. **Background Sync (included with the app)** — independently controlled fail-closed automatic pull and separately consented automatic commit/push, including safe push-only mode without checkout, local per-repo inclusion, network/power policies, health/attention surfacing, and best-effort on-device reconciliation. Scheduled operation requires no relay, subscription, or StoreKit entitlement verification; independently opted-in Push Sync can request a targeted wake.
-9. **Onboarding & account UX** — tour, sign-in flows, default save location, demo mode, release notes (Notelet), StoreKit review prompts.
+9. **Onboarding & account UX** — tour, sign-in flows, default save location, demo mode, What's New changelog sheet (`CHANGELOG.md`), StoreKit review prompts.
 10. **Diagnostics & feedback** — debug log viewer (filter/share/copy/clear), in-app feedback email, Discord community.
 11. **Analytics (onboarding funnel)** — opt-out-able, coarse event capture, Cloudflare Worker transport.
 12. **Localization & accessibility** — 26 locale catalogs and App Store metadata localization; current compiler extraction is complete, while new Background Sync/safety entries remain an explicit human-translation release gate.

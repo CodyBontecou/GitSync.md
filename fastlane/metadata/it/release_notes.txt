@@ -1,2 +1,5 @@
-• Risolto un arresto anomalo durante il pull di un vault che non si trova su un ramo (HEAD scollegato). Ora il pull spiega come risolvere il problema.
-• Se GitSync.md si chiude durante la sincronizzazione automatica, all'avvio successivo la sincronizzazione automatica viene sospesa e l'app ti chiede cosa fare, così non si blocca a ogni avvio.
+• Corregge il fallimento di Pull e della sincronizzazione con "Lock HEAD for fast-forward: failed to lock file". GitSync.md ora rimuove i file di blocco che ha lasciato e, se il blocco di un'altra app è d'intralcio, l'errore indica quale.
+• Corregge un pull che lasciava vecchie versioni delle note quando l'aggiornamento dei file veniva interrotto. Ora GitSync.md lo completa.
+• Interrompi il tracciamento di un singolo file, di una cartella o dei file dell'area di lavoro di Obsidian, così i file specifici di un dispositivo non creano più conflitti tra dispositivi.
+• Quando un altro dispositivo interrompe il tracciamento di un file che hai modificato, Pull mantiene la tua copia locale invece di bloccarsi.
+• Traduzione tedesca migliorata e testi più chiari durante la pubblicazione.

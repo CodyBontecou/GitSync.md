@@ -1,0 +1,93 @@
+# Issue #180: a fast-forward killed mid-checkout (for example iOS terminating a
+# suspended pull) leaves HEAD.lock, refs/heads/main.lock and index.lock behind.
+# GitSync.md records each lock it creates in .git/gitsync-locks.json, so on the
+# next run it can tell its own leftovers from another Git client's. Expects:
+# with all three locks recorded by an earlier run of the app, Pull clears them
+# without asking and fast-forwards, and no lock file or journal is left behind.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (recorded on an
+# iPhone 18 Pro, English locale). Never run it on a real phone: the
+# `-UITestGitToolsFixture behind` launch argument replaces the app's vault list.
+# Local-only fixture (file:// remote under /tmp/syncmd-uitest-fixtures); no
+# network, accounts or personal data. The script steps plant and check lock
+# files in the fixture vault through the path the app writes to
+# /tmp/syncmd-uitest-fixtures/git-tools-worktree-path, and refuse any path
+# outside a simulator container.
+# Side effects: resets the fixture area and the app's Documents/git-tools-fixture
+# folder and repo list on the simulator.
+#
+# Coordinate exceptions: SwiftUI ids and labels are in the accessibility tree
+# but not in the simulator runner's native tree (same constraint as
+# issue180-foreign-head-lock.yaml); the recorder's role-only AXScrollArea
+# fallback is not the intended control. Each point is the element's frame
+# centre from `describe` on the iPhone 18 Pro; the wait after each tap proves
+# it. Waits stay raw `tool: await-ui-element` for the same reason.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch with the behind fixture (vault one commit behind its file://
+      remote, a plain fast-forward). Expect Home with the fixture vault
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestGitToolsFixture
+          - behind
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.git-tools-fixture
+      timeoutMs: 15000
+  - await: { idle: true }
+  - echo: "Plant what a fast-forward killed mid-checkout leaves: HEAD.lock,
+      refs/heads/main.lock and index.lock, each recorded in
+      .git/gitsync-locks.json by an earlier run of the app"
+  - script:
+      path: scripts/issue180-plant-own-stale-locks.mjs
+  - echo: Open the fixture vault; expect the vault screen, still 1 to pull
+  # Coordinate exception: the fixture vault row (home.vault.git-tools-fixture,
+  # frame 0.040,0.376,0.920,0.128), the only row on Home.
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.44
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.title
+      timeoutMs: 10000
+  - await: { idle: true }
+  - echo: Tap Pull. Expect the app to clear its own leftover locks and fast-forward,
+      with no lock error
+  # Coordinate exception: the hero's Pull button (vault.hero.primary, frame
+  # 0.090,0.434,0.821,0.057); the Pulled wait proves the tap.
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.462
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Pulled latest changes (fast-forward)
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vault.hero.primary
+      expectedText: Check for changes
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Remote note
+      timeoutMs: 10000
+  - echo: All three of the app's own leftover locks and the journal must be gone
+      from disk
+  - script:
+      path: scripts/issue180-assert-no-locks.mjs

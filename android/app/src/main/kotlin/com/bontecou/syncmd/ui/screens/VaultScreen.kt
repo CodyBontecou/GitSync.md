@@ -40,7 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.invisibleToUser
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
@@ -734,7 +734,7 @@ private fun ChangedFileRow(entry: GitStatusEntry, count: FileLineCount?, divider
     } } else null
     // Long-press opens the row's actions (issue #149: Stop tracking…), like the Files tab.
     var menuOpen by remember { mutableStateOf(false) }
-    Box(Modifier.semantics { testTagsAsResourceId = true }) {
+    Box(Modifier.qaResourceIds()) {
         M3ListRow(
             title = name,
             meta = dir,
@@ -750,7 +750,7 @@ private fun ChangedFileRow(entry: GitStatusEntry, count: FileLineCount?, divider
             onLongClickLabel = onStopTracking?.let { stringResource(R.string.files_m3_actions_for, name) },
         )
         if (onStopTracking != null) Box(Modifier.align(Alignment.TopEnd).padding(end = 12.dp)) {
-            M3DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            M3DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }, modifier = Modifier.qaResourceIds()) {
                 M3MenuItem(stringResource(R.string.stop_tracking_menu), { menuOpen = false; onStopTracking() },
                     Modifier.testTag("vault-change-stop-tracking"), icon = R.drawable.ic_m3_visibility_off)
             }

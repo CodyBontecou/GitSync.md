@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s wurde aktualisiert"</string>
+    <string name="whats_new_changelog" formatted="false">"Änderungsprotokoll"</string>
+    <string name="whats_new_media" formatted="false">"Medien"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Vollständiges Änderungsprotokoll"</string>
+    <string name="whats_new_version">"Version %1$s"</string>
+    <string name="whats_new_version_date">"Version %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Ausgeklappt"</string>
+    <string name="whats_new_collapsed" formatted="false">"Eingeklappt"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Diese Version einklappen"</string>
+    <string name="whats_new_expand_version" formatted="false">"Diese Version ausklappen"</string>
+    <string name="whats_new_show_video" formatted="false">"Video zeigen"</string>
+    <string name="whats_new_show_video_duration">"Video zeigen · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Video ausblenden"</string>
+    <string name="whats_new_show_gif" formatted="false">"GIF zeigen"</string>
+    <string name="whats_new_hide_gif" formatted="false">"GIF ausblenden"</string>
+    <string name="whats_new_show_image" formatted="false">"Bild zeigen"</string>
+    <string name="whats_new_hide_image" formatted="false">"Bild ausblenden"</string>
+    <string name="whats_new_play_video">"Video abspielen: %1$s"</string>
+    <string name="whats_new_play">"Abspielen: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Hinzugefügt"</string>
+    <string name="whats_new_section_changed" formatted="false">"Geändert"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Behoben"</string>
+    <string name="whats_new_section_removed" formatted="false">"Entfernt"</string>
+    <string name="whats_new_section_security" formatted="false">"Sicherheit"</string>
+</resources>

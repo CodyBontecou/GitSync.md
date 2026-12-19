@@ -1,0 +1,3 @@
+{
+  "whatsNew": "• Fixes Pull and Sync failing with \"Lock HEAD for fast-forward: failed to lock file\". GitSync.md now cleans up lock files it left behind, and if another app's lock file is in the way, the error names it.\n• Fixes a pull that left old versions of your notes in place when updating the files was interrupted. GitSync.md now finishes it.\n• Stop tracking a single file, a folder or Obsidian's workspace files, so device-specific files no longer conflict between devices.\n• When another device stops tracking a file you edited, Pull keeps your local copy instead of getting stuck.\n• Improved German translation and clearer wording when publishing."
+}

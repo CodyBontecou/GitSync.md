@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">गुमनाम सेटअप गिनती GitSync.md को बेहतर बनाने में मदद करती है। सेटिंग्स में बंद करें।</string>
+    <string name="milestones_welcome_prompt">GitSync.md को बेहतर बनाने के लिए गुमनाम सेटअप गिनती साझा करें?</string>
+    <string name="milestones_decline">नहीं, धन्यवाद</string>
+    <string name="milestones_allow">अनुमति दें</string>
+    <string name="milestones_settings_title">गुमनाम सेटअप गिनती साझा करें</string>
+    <string name="milestones_settings_body">गिनता है कि कौन-से सेटअप चरण पूरे हुए। कोई निजी डेटा या पहचानकर्ता नहीं।</string>
+</resources>

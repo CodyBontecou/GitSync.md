@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">A lekérés (Pull) nem fejeződött be</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d fájl még a legutóbbi lekérés előtti verzióban van. Koppints a Frissítés befejezése gombra a frissítéséhez. Ha most commitolsz, azzal visszavonod ezt a bejövő módosítást.</item>
+        <item quantity="other">%d fájl még a legutóbbi lekérés előtti verzióban van. Koppints a Frissítés befejezése gombra a frissítésükhöz. Ha most commitolsz, azzal visszavonod ezeket a bejövő módosításokat.</item>
+    </plurals>
+    <string name="pending_checkout_action">Frissítés befejezése</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d fájl frissítve a legújabb verzióra.</item>
+        <item quantity="other">%d fájl frissítve a legújabb verzióra.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Ezek a fájlok módosultak ezen az eszközön, és megmaradt a te verziód: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d fájlt továbbra sem sikerült frissíteni. Zárd be a többi alkalmazást, amely szerkesztheti a trezort, és próbáld újra.</item>
+        <item quantity="other">%d fájlt továbbra sem sikerült frissíteni. Zárd be a többi alkalmazást, amely szerkesztheti a trezort, és próbáld újra.</item>
+    </plurals>
+</resources>

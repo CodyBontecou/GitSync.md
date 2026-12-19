@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">การพุลยังไม่เสร็จสมบูรณ์</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="other">ไฟล์ %d รายการยังเป็นเวอร์ชันก่อนการพุลครั้งล่าสุด แตะ “อัปเดตให้เสร็จ” เพื่ออัปเดตให้เป็นปัจจุบัน หากคอมมิตตอนนี้ การเปลี่ยนแปลงที่เข้ามาจะถูกย้อนกลับ</item>
+    </plurals>
+    <string name="pending_checkout_action">อัปเดตให้เสร็จ</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="other">อัปเดตไฟล์ %d รายการเป็นเวอร์ชันล่าสุดแล้ว</item>
+    </plurals>
+    <string name="pending_checkout_kept">ไฟล์เหล่านี้ถูกเปลี่ยนในอุปกรณ์นี้และเก็บเวอร์ชันของคุณไว้: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="other">ยังอัปเดตไฟล์ %d รายการไม่ได้ ปิดแอปอื่นที่อาจกำลังแก้ไขคลังแล้วลองอีกครั้ง</item>
+    </plurals>
+</resources>

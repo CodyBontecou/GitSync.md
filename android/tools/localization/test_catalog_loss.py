@@ -141,5 +141,21 @@ class CatalogWriteGuardTest(unittest.TestCase):
         self.assertIn('"plural_forms": {"es": {"files": ["two"]}}',self.stderr.getvalue())
         self.assertEqual(before,self.generated_bytes())
 
+    def test_hand_written_locale_resources_are_not_duplicated_into_generated_xml(self):
+        self.write_catalog(include_lost=True)
+        (self.root/'app/src/main/res/values/recovery_strings.xml').write_text('<resources>'
+            '<string name="recover">Keep</string><plurals name="fetched"><item quantity="one">%d commit</item>'
+            '<item quantity="other">%d commits</item></plurals></resources>')
+        (self.root/'app/src/main/res/values-es/recovery_strings.xml').write_text('<resources>'
+            '<string name="recover">Conservar</string><plurals name="fetched"><item quantity="one">%d commit</item>'
+            '<item quantity="many">%d commits</item><item quantity="other">%d commits</item></plurals></resources>')
+        self.run_import('--apply')
+        report=json.loads(self.coverage.read_text())
+        self.assertEqual('android_locale_resources',report['mapped']['recover'])
+        self.assertEqual([],report['missing']);self.assertEqual([],report['unmatched_plurals'])
+        generated={item.attrib['name'] for item in ET.parse(self.xml).getroot()}
+        self.assertNotIn('recover',generated);self.assertNotIn('fetched',generated)
+        self.run_import('--check','--require-complete')
+
 
 if __name__=='__main__': unittest.main()

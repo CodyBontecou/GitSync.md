@@ -27,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
@@ -37,7 +36,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -83,7 +82,6 @@ fun RevertConfirmDialog(review: DiscardReview, onConfirmDiscard: (stashFirst: Bo
     RevertConfirmDialogHost(review, stashSupported = true, onConfirm = onConfirmDiscard, onDismiss = onDismiss)
 
 @Composable
-@OptIn(ExperimentalComposeUiApi::class)
 private fun RevertConfirmDialogHost(review: DiscardReview, stashSupported: Boolean, onConfirm: (Boolean) -> Unit, onDismiss: () -> Unit) {
     val canStash = stashSupported && review.canStash
     var stash by rememberSaveable(review) { mutableStateOf(canStash) }
@@ -100,7 +98,7 @@ private fun RevertConfirmDialogHost(review: DiscardReview, stashSupported: Boole
             onStashChange = { stash = it },
             onConfirm = { onConfirm(stash && canStash) },
             onDismiss = onDismiss,
-            modifier = Modifier.padding(bars).semantics { testTagsAsResourceId = true },
+            modifier = Modifier.padding(bars).qaResourceIds(),
         )
     }
 }

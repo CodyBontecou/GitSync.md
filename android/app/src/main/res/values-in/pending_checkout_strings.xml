@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull belum selesai</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="other">%d file masih memiliki versi dari sebelum pull terakhir. Ketuk Selesaikan pembaruan untuk memperbaruinya. Commit sekarang akan membatalkan perubahan yang masuk.</item>
+    </plurals>
+    <string name="pending_checkout_action">Selesaikan pembaruan</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="other">%d file diperbarui ke versi terbaru.</item>
+    </plurals>
+    <string name="pending_checkout_kept">File ini berubah di perangkat ini dan versi Anda dipertahankan: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="other">%d file masih belum dapat diperbarui. Tutup aplikasi lain yang mungkin sedang mengedit brankas, lalu coba lagi.</item>
+    </plurals>
+</resources>

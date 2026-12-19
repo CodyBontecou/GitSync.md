@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"Đã cập nhật %1$s"</string>
+    <string name="whats_new_changelog" formatted="false">"Nhật ký thay đổi"</string>
+    <string name="whats_new_media" formatted="false">"Phương tiện"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Toàn bộ nhật ký thay đổi"</string>
+    <string name="whats_new_version">"Phiên bản %1$s"</string>
+    <string name="whats_new_version_date">"Phiên bản %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Đã mở rộng"</string>
+    <string name="whats_new_collapsed" formatted="false">"Đã thu gọn"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Thu gọn phiên bản này"</string>
+    <string name="whats_new_expand_version" formatted="false">"Mở rộng phiên bản này"</string>
+    <string name="whats_new_show_video" formatted="false">"Hiện video"</string>
+    <string name="whats_new_show_video_duration">"Hiện video · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Ẩn video"</string>
+    <string name="whats_new_show_gif" formatted="false">"Hiện GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Ẩn GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Hiện hình ảnh"</string>
+    <string name="whats_new_hide_image" formatted="false">"Ẩn hình ảnh"</string>
+    <string name="whats_new_play_video">"Phát video: %1$s"</string>
+    <string name="whats_new_play">"Phát: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Đã thêm"</string>
+    <string name="whats_new_section_changed" formatted="false">"Đã thay đổi"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Đã sửa"</string>
+    <string name="whats_new_section_removed" formatted="false">"Đã xóa"</string>
+    <string name="whats_new_section_security" formatted="false">"Bảo mật"</string>
+</resources>

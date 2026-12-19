@@ -1,2 +1,5 @@
-• Sửa lỗi ứng dụng bị dừng khi pull một kho không nằm trên nhánh nào (detached HEAD). Giờ đây pull sẽ giải thích cách khắc phục.
-• Nếu GitSync.md bị đóng trong khi đồng bộ tự động, lần mở tiếp theo sẽ tạm dừng đồng bộ tự động và hỏi bạn muốn làm gì, để ứng dụng không bị dừng mỗi lần mở.
+• Sửa lỗi Pull và đồng bộ thất bại với "Lock HEAD for fast-forward: failed to lock file". GitSync.md giờ dọn các tệp khóa do chính nó để lại, và nếu tệp khóa của ứng dụng khác gây cản trở, thông báo lỗi sẽ nêu tên tệp đó.
+• Sửa một lần pull để lại phiên bản cũ của ghi chú khi việc cập nhật tệp bị gián đoạn. GitSync.md giờ hoàn tất việc đó.
+• Ngừng theo dõi một tệp, một thư mục hoặc các tệp workspace của Obsidian, để các tệp riêng của từng thiết bị không còn gây xung đột giữa các thiết bị.
+• Khi thiết bị khác ngừng theo dõi một tệp bạn đã sửa, Pull giữ bản sao cục bộ của bạn thay vì bị kẹt.
+• Cải thiện bản dịch tiếng Đức và câu chữ rõ ràng hơn khi xuất bản.

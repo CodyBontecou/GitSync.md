@@ -17,21 +17,10 @@ on:
       - "scripts/tests/site-testimonials.test.mjs"
       - "scripts/tests/fixtures/app-store-reviews.json"
       - ".github/workflows/site.yml"
-  pull_request:
-    paths:
-      - "site/**"
-      - "scripts/check_site_seo.py"
-      - "scripts/build_site.py"
-      - "scripts/build_social_cards.py"
-      - "scripts/assets/manrope/**"
-      - "scripts/site_markdown.py"
-      - "scripts/tests/test_site_markdown.py"
-      - "site-router/src/**"
-      - "site-router/scripts/markdown.test.mjs"
-      - "scripts/tests/test_site_seo.py"
-      - "scripts/tests/site-testimonials.test.mjs"
-      - "scripts/tests/fixtures/app-store-reviews.json"
-      - ".github/workflows/site.yml"
+  # Pull requests run this through ci.yml (path filter + the ci-gate check);
+  # keep its "website" filter in step with the paths above.
+  workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -41,11 +30,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
       - name: Validate SEO, sitemap, local assets, and navigation

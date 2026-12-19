@@ -15,6 +15,10 @@ import xml.etree.ElementTree as ET
 
 ORIGIN = 'https://gitsync.md'
 NS = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+# Hosts that only redirect to ORIGIN (site-router) or serve an unlinked duplicate (Pages).
+REDIRECTING_HOSTS = {'www.gitsync.md', 'gitsyncmd.app', 'www.gitsyncmd.app',
+                     'gitsyncmd.isolated.tech', 'syncmd.isolated.tech', 'syncmd.pages.dev'}
+MARKDOWN_LINK = re.compile(r'\]\(\s*<?([^)\s>]+)|(?<![(<\w])(https?://[^\s)<>\]]+)')
 
 
 class Page(HTMLParser):
@@ -142,6 +146,25 @@ def resolve(path, site):
 
 
 
+def link_errors(raw, base, site, pages):
+    """Return why a link would not reach a page directly, or None if it does."""
+    u = urlsplit(urljoin(base, raw))
+    host = u.netloc.lower()
+    if host in REDIRECTING_HOSTS or (host == urlsplit(ORIGIN).netloc and u.scheme != 'https'):
+        return f'link {raw} redirects; use {ORIGIN}{u.path or "/"}'
+    if host != urlsplit(ORIGIN).netloc or u.path.startswith('/v/'):
+        return None
+    target = resolve(u.path, site)
+    if (target is None or not target.is_file()) and u.path.endswith('/') and u.path != '/':
+        # Pages redirects /guide/ to /guide when only guide.html exists.
+        target = resolve(u.path.rstrip('/'), site)
+    if target is None or not target.is_file():
+        return f'missing local reference {raw}'
+    if target in pages and u.path != public_path(target, site):
+        return f'link {raw} redirects; use the canonical path {public_path(target, site)}'
+    return None
+
+
 def normalized_html(content):
     """Allow only Cloudflare's managed beacon injection in otherwise exact HTML."""
     beacon = rb'<script\b(?=[^>]*\bsrc=["\']https://static\.cloudflareinsights\.com/beacon\.min\.js(?:/[a-zA-Z0-9_-]+)?["\'])[^>]*>\s*</script>\s*'
@@ -184,14 +207,26 @@ def main():
     for file, page in pages.items():
         base = ORIGIN + public_path(file, site)
         for raw in page.references:
+            error = link_errors(raw, base, site, pages)
+            if error:
+                errors.append(f'{file.name}: {error}')
+                continue
             u = urlsplit(urljoin(base, raw))
             if u.netloc != urlsplit(ORIGIN).netloc or u.path.startswith('/v/'):
                 continue
             target = resolve(u.path, site)
-            if target is None or not target.is_file():
-                errors.append(f'{file.name}: missing local reference {raw}')
-            elif u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
+            if u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
                 errors.append(f'{file.name}: missing anchor {raw}')
+    # Agent-facing Markdown and llms.txt are crawlable too; their links must not redirect.
+    for file in sorted([*site.rglob('*.md'), *site.glob('llms.txt')]):
+        base = ORIGIN + '/' + file.relative_to(site).as_posix()
+        for match in MARKDOWN_LINK.finditer(file.read_text()):
+            raw = (match[1] or match[2]).rstrip('.,;:')
+            # Relative links here are often sample Markdown (tool pages); HTML links are checked above.
+            if urlsplit(raw).scheme in ('http', 'https'):
+                error = link_errors(raw, base, site, pages)
+                if error:
+                    errors.append(f'{file.relative_to(site)}: {error}')
     for file in site.rglob('*.css'):
         for raw in re.findall(r'url\([\'"]?([^\)\'"\s]+)', file.read_text()):
             u = urlsplit(urljoin(ORIGIN + '/' + file.relative_to(site).as_posix(), raw))
@@ -207,8 +242,14 @@ def main():
     canonicals = [page.canonical[0] for page in pages.values() if page.indexable and len(page.canonical) == 1]
     if Counter(urls) != Counter(canonicals):
         errors.append('sitemap URLs must match indexable canonical pages exactly, without duplicates')
-    if f'Sitemap: {ORIGIN}/sitemap.xml' not in (site / 'robots.txt').read_text():
+    robots = (site / 'robots.txt').read_text()
+    if f'Sitemap: {ORIGIN}/sitemap.xml' not in robots:
         errors.append('robots.txt must declare the canonical sitemap')
+    # /v/ links are App Store campaign redirects; crawling them only yields "Page with redirect".
+    campaign_links = any(urljoin(ORIGIN + public_path(f, site), raw).startswith(ORIGIN + '/v/')
+                         for f, page in pages.items() for raw in page.anchors)
+    if campaign_links and not re.search(r'^Disallow:\s*/v/\s*$', robots, re.M):
+        errors.append('robots.txt must disallow /v/ campaign redirects that pages link to')
     not_found = pages.get(site / '404.html')
     if not_found is None or not_found.indexable:
         errors.append('404.html must exist and declare noindex')

@@ -164,7 +164,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Need Windows or Android, or history? Use Git.</p>
-          <p class="aside-cta-price">iPhone + iPad: $9.99 once · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-139" target="_blank" rel="noopener">Download on the App Store</a>
         </div>
         </div>
@@ -181,7 +181,7 @@
         </div>
 
         <h2 id="short-answer">Short answer</h2>
-        <p>Obsidian's <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">sync guide</a> says iCloud can sync vaults between iOS and macOS. It also warns that iCloud Drive on Windows may lead to file duplication or corruption. Most "iCloud isn't syncing" problems come from four causes, covered in the <a href="#fix">checklist</a>: the vault is in the wrong folder on iPhone or iPad, iCloud has offloaded the files, a second service is syncing the same vault, or a Windows PC is involved. If you're still choosing a method, read <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git for Obsidian</a>.</p>
+        <p>Obsidian's <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">sync guide</a> says iCloud can sync vaults between iOS and macOS. It also warns that iCloud Drive on Windows may lead to file duplication or corruption. Most "iCloud isn't syncing" problems come from four causes, covered in the <a href="#fix">checklist</a>: the vault is in the wrong folder on iPhone or iPad, iCloud has offloaded the files, a second service is syncing the same vault, or a Windows PC is involved. If you're still choosing a method, read <a href="/compare/icloud-vs-git-obsidian">Obsidian Sync vs iCloud vs Git</a>.</p>
 
         <h2 id="before">Before you start: turn on iCloud Drive</h2>
         <ul>
@@ -218,14 +218,15 @@
         </ol>
 
         <h2 id="not-right">When iCloud isn't the right fit</h2>
-        <p><strong>Windows, Linux or Android in the mix.</strong> The iCloud route above covers iOS and macOS. For a Windows PC and an iPhone, see <a href="/blog/sync-obsidian-windows-iphone-github">sync Obsidian between Windows and iPhone with GitHub</a>. For Android, see <a href="/blog/obsidian-git-android">Obsidian Git on Android</a>.</p>
-        <p><strong>You want history you can restore from.</strong> Git keeps commits you can go back to. <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git for Obsidian</a> compares the two, and <a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives</a> covers the other options.</p>
+        <p><strong>Windows, Linux or Android in the mix.</strong> The iCloud route above covers iOS and macOS. For a Windows PC and an iPhone, see <a href="/blog/sync-obsidian-windows-iphone-github">sync Obsidian between Windows and iPhone with GitHub</a>. For Android, see <a href="/blog/obsidian-git-android">Obsidian Git on Android</a>. iCloud doesn't reach Android, so for an iPhone and an Android phone together, read <a href="/blog/sync-obsidian-iphone-android">how to sync an Obsidian vault between iPhone and Android</a>.</p>
+        <p><strong>You want to leave iCloud on a Mac.</strong> See <a href="/blog/sync-obsidian-mac-iphone-github">sync Obsidian between Mac and iPhone with GitHub (no iCloud)</a>, which also shows how to check whether your Documents folder is already in iCloud Drive.</p>
+        <p><strong>You want history you can restore from.</strong> Git keeps commits you can go back to. <a href="/compare/icloud-vs-git-obsidian">Obsidian Sync vs iCloud vs Git</a> compares the two, and <a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives</a> covers the other options.</p>
         <p><strong>You want to share the vault with someone.</strong> See <a href="/blog/share-obsidian-vault-github">share an Obsidian vault with others using GitHub</a>.</p>
-        <p>Need Windows or Android, or history? Use Git with GitSync.md, an iPhone and iPad Git client for $9.99, paid once with no subscription. It works with GitHub, GitLab, Bitbucket, Gitea and Forgejo over HTTPS or SSH, and clones into a Files location Obsidian can open. <a href="/v/web-homepage-139" target="_blank" rel="noopener">Get it on the App Store</a>, or find the Android version on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>. GitSync.md does not sync iCloud, and it doesn't fix iCloud problems. It is a different sync method. To estimate costs, try the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync cost calculator</a>.</p>
+        <p>Need Windows or Android, or history? Use Git with GitSync.md, an iPhone and iPad Git client that is free to download, with a one-time $19.99 unlock and no subscription. It works with GitHub, GitLab, Bitbucket, Gitea and Forgejo over HTTPS or SSH, and clones into a Files location Obsidian can open. <a href="/v/web-homepage-139" target="_blank" rel="noopener">Get it on the App Store</a>, or find the Android version on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>. GitSync.md does not sync iCloud, and it doesn't fix iCloud problems. It is a different sync method. To estimate costs, try the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync cost calculator</a>.</p>
 
         <h2 id="move">Move an iCloud vault to Git (summary)</h2>
         <ol>
-          <li>Work in a separate copy of the vault, as <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git for Obsidian</a> describes. Make sure every file in the copy is downloaded first.</li>
+          <li>Work in a separate copy of the vault, as <a href="/compare/icloud-vs-git-obsidian">Obsidian Sync vs iCloud vs Git</a> describes. Make sure every file in the copy is downloaded first.</li>
           <li>Put that copy in a Git repository and push it to your Git host.</li>
           <li>Clone the repository into a local Files location Obsidian can open, using GitSync.md. The full steps are in <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a>.</li>
         </ol>
@@ -244,7 +245,7 @@
         <h2>Related guides</h2>
         <div class="related-card">
           <p>Choosing between iCloud and Git?</p>
-          <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git for Obsidian →</a>
+          <a href="/compare/icloud-vs-git-obsidian">Obsidian Sync vs iCloud vs Git →</a>
         </div>
       </article>
     </div>
@@ -261,7 +262,7 @@
           <a class="store-badge store-badge-apple" href="/v/web-homepage-139" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: $9.99 once. Unlimited repositories.</span><span>Android: $9.99 once. All features included.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

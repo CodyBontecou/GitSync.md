@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Nouto jäi kesken</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d tiedostossa on yhä versio ennen viimeisintä noutoa. Päivitä se napauttamalla Viimeistele päivitys. Commit nyt kumoaisi tämän saapuvan muutoksen.</item>
+        <item quantity="other">%d tiedostossa on yhä versiot ennen viimeisintä noutoa. Päivitä ne napauttamalla Viimeistele päivitys. Commit nyt kumoaisi nämä saapuvat muutokset.</item>
+    </plurals>
+    <string name="pending_checkout_action">Viimeistele päivitys</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d tiedosto päivitettiin uusimpaan versioon.</item>
+        <item quantity="other">%d tiedostoa päivitettiin uusimpaan versioon.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Nämä tiedostot muuttuivat tällä laitteella, ja niistä säilytettiin sinun versiosi: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d tiedostoa ei vieläkään voitu päivittää. Sulje muut sovellukset, jotka saattavat muokata holvia, ja yritä uudelleen.</item>
+        <item quantity="other">%d tiedostoa ei vieläkään voitu päivittää. Sulje muut sovellukset, jotka saattavat muokata holvia, ja yritä uudelleen.</item>
+    </plurals>
+</resources>

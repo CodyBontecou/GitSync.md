@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull nicht abgeschlossen</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d Datei hat noch ihre Version von vor dem letzten Pull. Tippen Sie auf „Update abschließen“, um sie zu aktualisieren. Ein Commit jetzt würde diese eingehende Änderung rückgängig machen.</item>
+        <item quantity="other">%d Dateien haben noch ihre Versionen von vor dem letzten Pull. Tippen Sie auf „Update abschließen“, um sie zu aktualisieren. Ein Commit jetzt würde diese eingehenden Änderungen rückgängig machen.</item>
+    </plurals>
+    <string name="pending_checkout_action">Update abschließen</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d Datei auf die neueste Version aktualisiert.</item>
+        <item quantity="other">%d Dateien auf die neueste Version aktualisiert.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Diese Dateien wurden auf diesem Gerät geändert und behalten Ihre Version: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d Datei konnte noch nicht aktualisiert werden. Schließen Sie andere Apps, die den Tresor bearbeiten könnten, und versuchen Sie es erneut.</item>
+        <item quantity="other">%d Dateien konnten noch nicht aktualisiert werden. Schließen Sie andere Apps, die den Tresor bearbeiten könnten, und versuchen Sie es erneut.</item>
+    </plurals>
+</resources>

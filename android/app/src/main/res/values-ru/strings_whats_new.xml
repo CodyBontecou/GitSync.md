@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s обновлено"</string>
+    <string name="whats_new_changelog" formatted="false">"Список изменений"</string>
+    <string name="whats_new_media" formatted="false">"Медиа"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Полный список изменений"</string>
+    <string name="whats_new_version">"Версия %1$s"</string>
+    <string name="whats_new_version_date">"Версия %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Развернуто"</string>
+    <string name="whats_new_collapsed" formatted="false">"Свернуто"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Свернуть эту версию"</string>
+    <string name="whats_new_expand_version" formatted="false">"Развернуть эту версию"</string>
+    <string name="whats_new_show_video" formatted="false">"Показать видео"</string>
+    <string name="whats_new_show_video_duration">"Показать видео · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Скрыть видео"</string>
+    <string name="whats_new_show_gif" formatted="false">"Показать GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Скрыть GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Показать изображение"</string>
+    <string name="whats_new_hide_image" formatted="false">"Скрыть изображение"</string>
+    <string name="whats_new_play_video">"Воспроизвести видео: %1$s"</string>
+    <string name="whats_new_play">"Воспроизвести: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Добавлено"</string>
+    <string name="whats_new_section_changed" formatted="false">"Изменено"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Исправлено"</string>
+    <string name="whats_new_section_removed" formatted="false">"Удалено"</string>
+    <string name="whats_new_section_security" formatted="false">"Безопасность"</string>
+</resources>

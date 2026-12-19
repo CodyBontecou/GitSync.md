@@ -1,0 +1,169 @@
+# Issue #267: sort options for the repository file list. Expects: the Vault
+# Files tab list has a sort menu; choosing Date Modified, then Descending,
+# reorders the seeded files (zeta.md, modified 2024, before alpha.md, 2020) and
+# folders still come first; after a force quit and relaunch the list is still
+# in that order (the choice is saved in user defaults).
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR, English
+# locale. Never run it on a real phone: `-FileBrowserUITest` replaces the app's
+# vault list with sample vaults. Local sample data only; no network, accounts
+# or personal data.
+# Side effects: rebuilds the sample vault folder file-browser-ui-test in the
+# app's Documents and clears the saved file sort (`-UITestResetFileSort`).
+#
+# Coordinate exceptions: SwiftUI ids are in the accessibility tree but not in
+# the simulator runner's native tree (same constraint as issue201-*.yaml), so
+# waits are raw `tool: await-ui-element` and the Home vault row, the Files
+# segment and the sort button are tapped at their frame centres from
+# `describe` on the iPhone 18 Pro. The seeded vault is not a real git repo, so
+# opening it shows a "Git error" alert that is dismissed with OK.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch with the sample vault and a cleared sort. Expect Home
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -FileBrowserUITest
+          - -UITestResetFileSort
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.file-browser-ui-test
+      timeoutMs: 15000
+  - echo: Open the vault Files tab. Expect the sort menu and alpha.md first (default)
+  # home.vault.file-browser-ui-test frame centre
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.52
+  - await: { idle: true }
+  # OK button of the Git error alert (frame centre).
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.648
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.title
+      timeoutMs: 10000
+  - await: { idle: true }
+  # the Files segment of the vault tabs
+  - tool: gesture-tap
+    args:
+      x: 0.386
+      y: 0.547
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: files.sort
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: files.row.file
+      expectedText: alpha.md
+      timeoutMs: 10000
+  - echo: Sort by Date Modified (ascending). alpha.md (2020) stays first
+  # files.sort frame centre
+  - tool: gesture-tap
+    args:
+      x: 0.646
+      y: 0.61
+  - tap:
+      text: Date Modified
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: files.row.file
+      expectedText: alpha.md
+      timeoutMs: 10000
+  - echo: Switch to Descending. Expect zeta.md (2024) first
+  # files.sort frame centre
+  - tool: gesture-tap
+    args:
+      x: 0.646
+      y: 0.61
+  - tap:
+      text: Descending
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: files.row.file
+      expectedText: zeta.md
+      timeoutMs: 10000
+  - echo: Folders stay on top of the files
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: files.row.folder
+      timeoutMs: 10000
+  - echo: Relaunch without the reset. Expect the descending date order to persist
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -FileBrowserUITest
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.file-browser-ui-test
+      timeoutMs: 15000
+  # home.vault.file-browser-ui-test frame centre
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.52
+  - await: { idle: true }
+  # OK button of the Git error alert (frame centre).
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.648
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.title
+      timeoutMs: 10000
+  - await: { idle: true }
+  # the Files segment of the vault tabs
+  - tool: gesture-tap
+    args:
+      x: 0.386
+      y: 0.547
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: files.sort
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: files.row.file
+      expectedText: zeta.md
+      timeoutMs: 10000

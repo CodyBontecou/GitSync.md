@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull nie został ukończony</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d plik nadal ma wersję sprzed ostatniego Pull. Stuknij Dokończ aktualizację, aby go zaktualizować. Commit teraz cofnąłby tę przychodzącą zmianę.</item>
+        <item quantity="few">%d pliki nadal mają wersje sprzed ostatniego Pull. Stuknij Dokończ aktualizację, aby je zaktualizować. Commit teraz cofnąłby te przychodzące zmiany.</item>
+        <item quantity="many">%d plików nadal ma wersje sprzed ostatniego Pull. Stuknij Dokończ aktualizację, aby je zaktualizować. Commit teraz cofnąłby te przychodzące zmiany.</item>
+        <item quantity="other">%d pliku nadal ma wersje sprzed ostatniego Pull. Stuknij Dokończ aktualizację, aby je zaktualizować. Commit teraz cofnąłby te przychodzące zmiany.</item>
+    </plurals>
+    <string name="pending_checkout_action">Dokończ aktualizację</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">Zaktualizowano %d plik do najnowszej wersji.</item>
+        <item quantity="few">Zaktualizowano %d pliki do najnowszej wersji.</item>
+        <item quantity="many">Zaktualizowano %d plików do najnowszej wersji.</item>
+        <item quantity="other">Zaktualizowano %d pliku do najnowszej wersji.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Te pliki zmieniły się na tym urządzeniu i zachowały Twoją wersję: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">Nadal nie udało się zaktualizować plików: %d. Zamknij inne aplikacje, które mogą edytować sejf, i spróbuj ponownie.</item>
+        <item quantity="few">Nadal nie udało się zaktualizować plików: %d. Zamknij inne aplikacje, które mogą edytować sejf, i spróbuj ponownie.</item>
+        <item quantity="many">Nadal nie udało się zaktualizować plików: %d. Zamknij inne aplikacje, które mogą edytować sejf, i spróbuj ponownie.</item>
+        <item quantity="other">Nadal nie udało się zaktualizować plików: %d. Zamknij inne aplikacje, które mogą edytować sejf, i spróbuj ponownie.</item>
+    </plurals>
+</resources>

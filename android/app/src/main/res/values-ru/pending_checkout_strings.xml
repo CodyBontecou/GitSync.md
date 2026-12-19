@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull не завершён</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d файл всё ещё в версии до последнего Pull. Нажмите «Завершить обновление», чтобы обновить его. Коммит сейчас отменит это входящее изменение.</item>
+        <item quantity="few">%d файла всё ещё в версиях до последнего Pull. Нажмите «Завершить обновление», чтобы обновить их. Коммит сейчас отменит эти входящие изменения.</item>
+        <item quantity="many">%d файлов всё ещё в версиях до последнего Pull. Нажмите «Завершить обновление», чтобы обновить их. Коммит сейчас отменит эти входящие изменения.</item>
+        <item quantity="other">%d файла всё ещё в версиях до последнего Pull. Нажмите «Завершить обновление», чтобы обновить их. Коммит сейчас отменит эти входящие изменения.</item>
+    </plurals>
+    <string name="pending_checkout_action">Завершить обновление</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">Обновлён %d файл до последней версии.</item>
+        <item quantity="few">Обновлено %d файла до последней версии.</item>
+        <item quantity="many">Обновлено %d файлов до последней версии.</item>
+        <item quantity="other">Обновлено %d файла до последней версии.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Эти файлы изменены на этом устройстве, и для них сохранена ваша версия: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">Не удалось обновить файлов: %d. Закройте другие приложения, которые могут редактировать хранилище, и повторите попытку.</item>
+        <item quantity="few">Не удалось обновить файлов: %d. Закройте другие приложения, которые могут редактировать хранилище, и повторите попытку.</item>
+        <item quantity="many">Не удалось обновить файлов: %d. Закройте другие приложения, которые могут редактировать хранилище, и повторите попытку.</item>
+        <item quantity="other">Не удалось обновить файлов: %d. Закройте другие приложения, которые могут редактировать хранилище, и повторите попытку.</item>
+    </plurals>
+</resources>

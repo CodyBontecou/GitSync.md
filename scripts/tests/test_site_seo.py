@@ -78,6 +78,39 @@ class SiteChecks(unittest.TestCase):
         self.replace('blog/guide.html', f'href="{ORIGIN}/blog/guide"', f'href="{ORIGIN}/blog/guide.html"')
         self.assertNotEqual(self.check().returncode, 0)
 
+    def test_internal_links_through_redirects_fail(self):
+        hrefs = ['/blog/guide.html', '/blog/guide/', '/index.html', 'https://www.gitsync.md/blog/guide',
+                 'http://gitsync.md/blog/guide', 'https://gitsyncmd.app/blog/guide']
+        home = (self.site / 'index.html').read_text()
+        for href in hrefs:
+            with self.subTest(href=href):
+                (self.site / 'index.html').write_text(home.replace('</body>', f'<a href="{href}">Guide</a></body>'))
+                result = self.check()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f'link {href} redirects', result.stderr)
+
+    def test_directory_link_needs_its_trailing_slash(self):
+        (self.site / 'blog' / 'index.html').write_text(page('/blog/', 'Guides', '<a href="/blog/guide">Guide</a>'))
+        self.replace('sitemap.xml', '</urlset>', f'<url><loc>{ORIGIN}/blog/</loc></url></urlset>')
+        self.replace('index.html', '</body>', '<a href="/blog/">Guides</a></body>')
+        self.assertEqual(self.check().returncode, 0, self.check().stderr)
+        self.replace('index.html', '<a href="/blog/">', '<a href="/blog">')
+        self.assertIn('use the canonical path /blog/', self.check().stderr)
+
+    def test_llms_txt_links_through_redirects_fail(self):
+        (self.site / 'llms.txt').write_text(f'- [Guide]({ORIGIN}/blog/guide): ok\n- [Home]({ORIGIN}/)\n')
+        self.assertEqual(self.check().returncode, 0, self.check().stderr)
+        (self.site / 'llms.txt').write_text(f'- [Guide]({ORIGIN}/blog/guide.html)\nSee https://www.gitsync.md/.\n')
+        stderr = self.check().stderr
+        self.assertIn('llms.txt: link https://gitsync.md/blog/guide.html redirects', stderr)
+        self.assertIn('llms.txt: link https://www.gitsync.md/ redirects', stderr)
+
+    def test_campaign_redirect_links_require_robots_disallow(self):
+        self.replace('index.html', '</body>', '<a href="/v/web-homepage-100">Download</a></body>')
+        self.assertIn('robots.txt must disallow /v/', self.check().stderr)
+        self.replace('robots.txt', 'Allow: /\n', 'Allow: /\nDisallow: /v/\n')
+        self.assertEqual(self.check().returncode, 0, self.check().stderr)
+
     def test_orphaned_page_fails_even_when_in_sitemap(self):
         self.replace('index.html', '<a href="/blog/guide#steps">Read guide</a>', '')
         self.assertIn('orphaned indexable page', self.check().stderr)

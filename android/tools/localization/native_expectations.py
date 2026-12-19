@@ -31,7 +31,7 @@ def source(name,key,locale):
    return value.get(locale,value['default']) if isinstance(value,dict) else value
   value=part('prefix')+value+part('suffix')
  return value
-locales={locale:[{'name':name,'source':source(name,key,locale)} for name,key in coverage['mapped'].items()] for locale in coverage['languages']}
+locales={locale:[{'name':name,'source':source(name,key,locale)} for name,key in coverage['mapped'].items() if key!='android_locale_resources'] for locale in coverage['languages']}
 additional=[{'name':name,'source':item['source'],'arguments':len(signature(item['source']))} for name,item in overrides.items() if name not in english]
 reviewed=json.loads((ROOT/'tools/localization/reviewed_native_sources.json').read_text())
 for name,value in reviewed.items():

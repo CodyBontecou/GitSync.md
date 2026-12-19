@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s päivitettiin"</string>
+    <string name="whats_new_changelog" formatted="false">"Muutosloki"</string>
+    <string name="whats_new_media" formatted="false">"Media"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Koko muutosloki"</string>
+    <string name="whats_new_version">"Versio %1$s"</string>
+    <string name="whats_new_version_date">"Versio %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Laajennettu"</string>
+    <string name="whats_new_collapsed" formatted="false">"Tiivistetty"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Tiivistä tämä versio"</string>
+    <string name="whats_new_expand_version" formatted="false">"Laajenna tämä versio"</string>
+    <string name="whats_new_show_video" formatted="false">"Näytä video"</string>
+    <string name="whats_new_show_video_duration">"Näytä video · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Piilota video"</string>
+    <string name="whats_new_show_gif" formatted="false">"Näytä GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Piilota GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Näytä kuva"</string>
+    <string name="whats_new_hide_image" formatted="false">"Piilota kuva"</string>
+    <string name="whats_new_play_video">"Toista video: %1$s"</string>
+    <string name="whats_new_play">"Toista: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Lisätty"</string>
+    <string name="whats_new_section_changed" formatted="false">"Muutettu"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Korjattu"</string>
+    <string name="whats_new_section_removed" formatted="false">"Poistettu"</string>
+    <string name="whats_new_section_security" formatted="false">"Tietoturva"</string>
+</resources>

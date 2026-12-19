@@ -5,7 +5,7 @@ package com.bontecou.syncmd.ui.adaptive
 import com.bontecou.syncmd.ui.util.quantityPhrase
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -168,7 +168,7 @@ fun SplitVaultContent(
                 if (index > 0) Box(Modifier.fillMaxWidth().heightIn(min = 1.dp).background(c.outlineVar))
                 val stop = onStopTracking?.takeIf { row.canStopTracking }
                 var menu by remember { mutableStateOf(false) }
-                Box(Modifier.semantics { testTagsAsResourceId = true }) {
+                Box(Modifier.qaResourceIds()) {
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 56.dp)
                         .combinedClickable(role = Role.Button, onClick = { onOpen(row.path) }, onLongClick = stop?.let { { menu = true } },

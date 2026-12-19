@@ -1,2 +1,5 @@
-• Naprawiono awarię podczas pobierania (pull) sejfu, który nie jest na żadnej gałęzi (odłączony HEAD). Pull wyjaśnia teraz, jak to naprawić.
-• Jeśli GitSync.md zamknie się podczas automatycznej synchronizacji, przy następnym uruchomieniu automatyczna synchronizacja zostanie wstrzymana, a aplikacja zapyta, co zrobić, więc nie będzie się zawieszać przy każdym uruchomieniu.
+• Naprawia błąd, przez który Pull i synchronizacja kończyły się komunikatem "Lock HEAD for fast-forward: failed to lock file". GitSync.md usuwa teraz pliki blokady, które sam pozostawił, a jeśli przeszkadza blokada innej aplikacji, błąd podaje jej nazwę.
+• Naprawia pull, który zostawiał stare wersje notatek, gdy aktualizacja plików została przerwana. GitSync.md teraz go dokańcza.
+• Przestań śledzić pojedynczy plik, folder lub pliki obszaru roboczego Obsidiana, aby pliki specyficzne dla urządzenia nie powodowały już konfliktów między urządzeniami.
+• Gdy inne urządzenie przestanie śledzić plik, który edytowałeś, Pull zachowa Twoją lokalną kopię zamiast się zatrzymać.
+• Ulepszone tłumaczenie niemieckie i czytelniejsze teksty podczas publikowania.

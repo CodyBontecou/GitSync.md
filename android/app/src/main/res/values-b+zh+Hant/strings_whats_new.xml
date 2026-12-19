@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s 已更新"</string>
+    <string name="whats_new_changelog" formatted="false">"更新記錄"</string>
+    <string name="whats_new_media" formatted="false">"媒體"</string>
+    <string name="whats_new_full_changelog" formatted="false">"完整更新記錄"</string>
+    <string name="whats_new_version">"版本 %1$s"</string>
+    <string name="whats_new_version_date">"版本 %1$s，%2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"已展開"</string>
+    <string name="whats_new_collapsed" formatted="false">"已收合"</string>
+    <string name="whats_new_collapse_version" formatted="false">"收合此版本"</string>
+    <string name="whats_new_expand_version" formatted="false">"展開此版本"</string>
+    <string name="whats_new_show_video" formatted="false">"顯示影片"</string>
+    <string name="whats_new_show_video_duration">"顯示影片 · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"隱藏影片"</string>
+    <string name="whats_new_show_gif" formatted="false">"顯示 GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"隱藏 GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"顯示圖片"</string>
+    <string name="whats_new_hide_image" formatted="false">"隱藏圖片"</string>
+    <string name="whats_new_play_video">"播放影片：%1$s"</string>
+    <string name="whats_new_play">"播放：%1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"新增"</string>
+    <string name="whats_new_section_changed" formatted="false">"已更改"</string>
+    <string name="whats_new_section_fixed" formatted="false">"已修正"</string>
+    <string name="whats_new_section_removed" formatted="false">"刪除"</string>
+    <string name="whats_new_section_security" formatted="false">"安全性"</string>
+</resources>

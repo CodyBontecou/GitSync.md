@@ -25,8 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
+import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -237,13 +236,13 @@ fun DiffPaneContent(
 /** "…" with Stop tracking… (issue #149); ids `diff-more` and `diff-stop-tracking`, as on the phone diff. */
 @Composable
 private fun DiffMoreMenu(busy: Boolean, onStopTracking: () -> Unit) {
-    Box(Modifier.semantics { testTagsAsResourceId = true }) {
+    Box(Modifier.qaResourceIds()) {
         var menu by remember { mutableStateOf(false) }
         M3IconButton(R.drawable.ic_m3_more_vert, stringResource(R.string.ui_more_d47d7cb0), { menu = true }, Modifier.testTag("diff-more"),
             tint = M3.colors.on, size = 44.dp, enabled = !busy)
         // The menu is its own popup window, so it needs its own resource-id flag.
         com.bontecou.syncmd.ui.theme.M3DropdownMenu(expanded = menu, onDismissRequest = { menu = false },
-            modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+            modifier = Modifier.qaResourceIds()) {
             com.bontecou.syncmd.ui.theme.M3MenuItem(stringResource(R.string.stop_tracking_menu), { menu = false; onStopTracking() },
                 Modifier.testTag("diff-stop-tracking"), icon = R.drawable.ic_m3_visibility_off)
         }

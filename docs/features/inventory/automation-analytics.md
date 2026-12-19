@@ -84,47 +84,27 @@ Sources: `Sync.md/Services/BackgroundProcessingScheduler.swift`, `PremiumRuntime
 - DEBUG: `INJECT_PAT` / `SIMCTL_CHILD_INJECT_PAT` env-var PAT injection.
 - Files interop (Info.plist): `UIFileSharingEnabled=true`, `LSSupportsOpeningDocumentsInPlace=true`, `LSApplicationQueriesSchemes=["shareddocuments"]`. No custom document types or exported UTIs.
 
-## 5. Release Notes chronology (Notelet-based)
+## 5. Release notes (What's New changelog sheet)
 
-Source: `Sync.md/ReleaseNotes.swift` (entire file). Versions (newest→oldest; no dates in code):
-- **2.5.1**: (a) Self-hosted SSH: clone SSH-only Forgejo/Git servers; Ed25519/ECDSA/RSA keys for clone/pull/push; host-key fingerprint trust prompt; changed-host-key blocking. (b) Multi-account GitHub: multiple sign-ins with separate tokens; repos linked to adding account; private browser session for sign-in. (c) Safer repo removal: remove-without-deleting files; separate Settings "Delete Local Files" action; external Files folders unlinked, not deleted.
-- **2.4.7**: Pull with rebase — replay local commits on latest remote; in-app conflict resolution via Conflict Center (choose side/edit, continue/abort); push rebased commits without new commit.
-- **2.4.5**: Shortcuts support (Pull All Repositories / Pull Repository; Personal Automation auto-pull on app open); commit author validation before Commit & Push (clear missing Author Name/Email errors instead of cryptic signature errors).
-- **2.4.1**: Delete previously cloned repos (local copies) + bundled mp4 walkthrough; free storage without affecting GitHub.
-- Behavior: fresh installs never see release notes (`bootstrapFreshInstallIfNeeded` marks version seen); sheet shown from home page only for existing installs (`presentedVersionForHomePage`); suppressed under MarketingCapture in DEBUG; `markCurrentVersionAsSeen()`.
+Source of truth: `Sync.md/CHANGELOG.md` (Keep a Changelog format, sections Added / Changed / Fixed, one line per change; optional media on an indented line under a bullet). It covers 2.4.1 onward, with dates; the 2.4.1 entry carries the bundled mp4 walkthrough. There is no Unreleased section: notes for the next release go straight under `## [X.Y.Z]` (the MARKETING_VERSION), dated whenever convenient (the date is optional). The app hides a version until a build reporting it runs, so notes can land before the release. CI (`changelog-has-current-version` in `.github/workflows/build-number-guard.yml`, running `scripts/check_changelog_versions.py`) fails when the current MARKETING_VERSION has no entry or an `[Unreleased]` heading exists; `ChangelogParserTests.testBundledChangelogParses` checks the same in the unit suite. Parsed by `Sync.md/Models/Changelog.swift`, loaded by `AppReleaseNotes` in `Sync.md/ReleaseNotes.swift`, shown by `Sync.md/Views/WhatsNewSheet.swift`.
+- Behavior: fresh installs never see release notes (`bootstrapFreshInstallIfNeeded` marks the version seen). On home, existing installs see every changelog version newer than the last seen one and not newer than the running app (`versionsForHomePage`); the seen key is still `Notelet.LatestSeenAppVersion`, so earlier acknowledgements carry over. Dismissing calls `markCurrentVersionAsSeen()`. Suppressed under MarketingCapture in DEBUG.
+- Settings → What's new and the sheet's "Full changelog" button show the full history (`allVersions`). A Media switch in the sheet (stored as `whatsNew.mediaPreference`) overrides the per-entry show/hide toggles.
+- Android mirrors this from `android/CHANGELOG.android.md` (see `android/FEATURE_PARITY.md`); the same CI check requires an entry for the Android versionName.
 
-## 6. Onboarding Analytics (iOS client)
+## 6. Anonymous setup counts (iOS/iPadOS/macOS client)
 
-Files: `Sync.md/Analytics/OnboardingAnalyticsEvent.swift`, `OnboardingAnalyticsFunnel.swift`, `OnboardingAnalyticsClient.swift`, `OnboardingAnalyticsTransport.swift`, `CloudflareOnboardingAnalyticsTransport.swift`.
+Contract: `docs/analytics/app-milestones.md` (names, labels, consent, delivery, store disclosures). Source: `Sync.md/Analytics/AppMilestones.swift`.
+- `AppMilestoneRecorder.shared`: once-per-install name/label pairs, no identifiers. State file `Application Support/AppMilestones/state.json` (excluded from backup): region rule, choice, recorded pairs, queue (≤50).
+- Consent: `GET https://gitsync.md/_i/region` → opt-in/opt-out; failed lookup = opt-in, retried next launch. Welcome notice/prompt in `OnboardingView` (`onboarding.analytics.*` ids); Settings › Privacy switch (`settings.analytics.toggle`), off deletes the queue.
+- Delivery: `POST https://gitsync.md/_i/v1/app-events` in batches ≤20 on onboarding step changes, background and next launch; 204 clears, 400 drops, else keeps. `platform` is `macos` when `isiOSAppOnMac`.
+- Debug builds log only (os.Logger category `AppMilestones`) and never look up the region unless `-UITEST_ANALYTICS_REGION opt-in|opt-out` is passed; XCTest processes record nothing.
+- Call sites: `OnboardingView`, `SetupView`, `UnlockSheet`, `AppState.clone` / `addLocalRepo` / `relinkManagedRepo`, `AppState.didFinishPull` / `didFinishPush` (foreground only, never the demo vault).
+- `RetiredAnalyticsCleanup` (same file) deletes the retired onboarding funnel's UserDefaults keys `onboarding.analytics.install_id.v1` and `onboarding.analytics.queue.v1` at launch. The funnel client (`OnboardingAnalyticsClient`, `CloudflareOnboardingAnalyticsTransport`, install-ID store) was removed in favour of setup counts.
 
-### Event taxonomy (`OnboardingAnalyticsEventName`)
-| case | wire name |
-|---|---|
-| onboardingStarted | sync_onboarding_started |
-| onboardingStepViewed | sync_onboarding_step_viewed |
-| onboardingAuthStarted | sync_onboarding_auth_started |
-| onboardingAuthCompleted | sync_onboarding_auth_completed |
-| onboardingSaveLocationSelected | sync_onboarding_save_location_selected |
-| onboardingCompleted | sync_onboarding_completed |
+## 7. Retired onboarding analytics Worker (Cloudflare)
 
-Property keys (whitelist): `appVersion`, `buildNumber`, `platform`, `onboardingStep`, `authMethod`, `authOutcome`, `saveLocationPreference`, `errorCategory`.
-- platform: ios/macos; steps: welcome, edit_anywhere, full_git, account_choice, github_sign_in, personal_access_token, save_location, demo, ready; authMethod: github_oauth, personal_access_token, none, demo; authOutcome: started, succeeded, failed, skipped; saveLocationPreference: default_app_folder, custom_folder; errorCategory: network_unavailable, configuration_unavailable, auth_failed, unknown.
-- Sanitizers: appVersion digits/dots, 1–4 segments, ≤20 chars; buildNumber digits, 1–12. Privacy contract prohibits repo URLs, paths, branches, author identity, tokens, SSH keys, folder names, GitHub usernames, raw device IDs, IPs, user agents, free-form text.
+No current app version sends to it; old versions (≤ 3.0.x) still do. Left running until the owner retires it.
 
-### Funnel helpers (`OnboardingAnalyticsFunnel.swift`)
-`trackOnboardingStarted(step:)`, `trackOnboardingStepViewed(_:)`, `trackOnboardingAuthStarted(method:)`, `trackOnboardingAuthCompleted(method:outcome:errorCategory:)`, `trackOnboardingSaveLocationSelected(preference:)`, `trackOnboardingCompleted(authMethod:saveLocationPreference:)`.
-
-### Client (`OnboardingAnalyticsClient.swift`)
-- `shared` singleton. Offline-safe queue in UserDefaults `onboarding.analytics.queue.v1`, cap 50 (FIFO trim), stable lowercased-UUID `eventId` at enqueue.
-- `track` → enqueue + async flush loop (utility priority), one payload at a time; on transport failure retries after 30s (0s in DEBUG when `UITEST_ANALYTICS_TRANSPORT=offline` → always-failing `OfflineOnboardingAnalyticsTransport`). `flushAndWait()` async API.
-- Opt-out: DEBUG requires `ONBOARDING_ANALYTICS_ENABLED=1`; release always enabled (no user-facing opt-out toggle found in this domain).
-
-### Transport (`CloudflareOnboardingAnalyticsTransport.swift`)
-- Default production endpoint `https://sync-md-onboarding-analytics.costream.workers.dev`; POST `<base>/v1/events` (auto-appended unless path already ends in /v1/events).
-- Config precedence: env `ONBOARDING_ANALYTICS_ENDPOINT_URL` / `ONBOARDING_ANALYTICS_INGEST_TOKEN` → Info.plist keys → default endpoint. Token sanitized (rejects `$(…)`, "replace_with", "your_"). Release requires https; DEBUG allows http for localhost/127.0.0.1/::1 only. Bearer Authorization if token present.
-- Body `{installId, events:[payload]}`; install ID = persisted UUID (UserDefaults `onboarding.analytics.install_id.v1`, v1–5 validated). Timeout 10s; non-2xx → `URLError(.badServerResponse)` (retried from queue). `NoOpOnboardingAnalyticsTransport` fallback if no valid endpoint.
-
-## 7. Onboarding Analytics Worker (Cloudflare)
 
 `worker/onboarding-analytics/`: wrangler `sync-md-onboarding-analytics`, D1 DB binding `sync-md-onboarding-analytics`, cron `29 3 * * *`, vars MAX_BATCH_SIZE=50, RETENTION_DAYS=90. Source `src/index.ts`:
 - `GET /health` → `{ok:true, service:"sync-md-onboarding-analytics"}`.
@@ -137,9 +117,9 @@ Property keys (whitelist): `appVersion`, `buildNumber`, `platform`, `onboardingS
 
 `SyncMDTests/SyncMDTests.swift` (single file, 100+ tests). Automation-domain relevant:
 - Background sync: `testBackgroundCoordinatorGatesAndRecordsTypedResults`, `testBackgroundCoordinatorMapsAllAttentionOutcomesAndPreservesLastSuccess`, `testPremiumReleaseConfigurationAndBackgroundCapabilities` (silent-push/bridge tests removed with the relay).
-- Analytics/privacy: `testPrivacyManifestCoversAppAnalyticsAndAssistWithoutTracking`, `testPrivacyRequestDraftUsesPrivateAddressAndOpaqueInstallationIDs`, `testPremiumAPIRequestContainsOnlyAllowedMetadataAndFailsClosed`.
+- Analytics/privacy: `testPrivacyManifestCoversSetupCountsAndAssistWithoutTracking`, `testPrivacyRequestDraftUsesPrivateAddressAndNoIdentifier`, `AppMilestoneRecorderTests` (setup counts), `testPremiumAPIRequestContainsOnlyAllowedMetadataAndFailsClosed`.
 - Pull machinery used by Shortcuts/callback: `testRepositoryPullRunnerReturnsTypedOutcomesWithoutMutatingBlockedRepo`, `testRepositoryPullRunnerReturnsUpdatedAndUpToDate`, `testAppStatePullFastForwardUpdatesCommitAndOutcome`, `testAppStatePullBlockedByLocalChangesDoesNotMutateRepoState`, `testCallbackPullMappingPreservesEveryTypedOutcome`, `testCallbackPushAndSyncMappingsPreserveStatusesAndCompletedWork`, `testShortcutPushAndSyncMappingsReturnBlockedEntitiesAndThrowHardFailures`, `testLocalGitPullOnlySafeCheckoutPreservesWriteArrivingAfterFinalStatusRead`, `testLocalGitPullOnlyDoesNotOverwriteBranchAdvancedAfterAncestryValidation`, `testAppStatePullWithRebaseUpdatesCommitAndOutcome`, `testAppStatePullWithRebaseConflictStoresOutcome`, OAuth URL parsing `testOAuthCallbackParserValidatesURLStateBeforeToken`.
-- Callback typed pull/push/sync mappings have direct outcome coverage. Shortcuts push/sync entity-vs-thrown-error mapping is directly tested; full URL-opening/UI redirection, system App Intent invocation, and `OnboardingAnalyticsClient` still lack end-to-end unit tests in this file. The analytics worker has `worker/onboarding-analytics/test/onboarding-analytics.test.mjs`.
+- Callback typed pull/push/sync mappings have direct outcome coverage. Shortcuts push/sync entity-vs-thrown-error mapping is directly tested; full URL-opening/UI redirection, and system App Intent invocation still lack end-to-end unit tests in this file. The analytics worker has `worker/onboarding-analytics/test/onboarding-analytics.test.mjs`.
 - `SyncMDUITests/SyncMDUITests.swift`: launch smoke coverage plus a seeded UI regression that traverses four nested repository folders and verifies the leaf file is visible.
 
 ## 9. CI workflows (`.github/workflows/`)
@@ -169,7 +149,6 @@ Not user-facing: ships only in DEBUG builds; excluded from App Store builds.
 
 ## Gaps / uncertainties
 
-- No dates attached to release notes in code (versions only).
 - Callback pull/push/sync mapping and Shortcuts push/sync customer-visible mapping have direct coverage; URL-opening/UI redirection, system App Intent invocation, and `OnboardingAnalyticsClient` still rely on underlying-path coverage rather than dedicated end-to-end tests.
 - x-callback-url errors carry no machine-readable codes — only `status=error` + localized `message`.
 - `SyncAppDelegate` belongs to separately inventoried Push Sync. Its APNs bridge may invoke the Background Sync engine, but must not be presented as BGTask scheduling evidence or a guaranteed OS wake.

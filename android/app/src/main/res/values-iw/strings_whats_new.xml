@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s עודכן"</string>
+    <string name="whats_new_changelog" formatted="false">"יומן שינויים"</string>
+    <string name="whats_new_media" formatted="false">"מדיה"</string>
+    <string name="whats_new_full_changelog" formatted="false">"יומן השינויים המלא"</string>
+    <string name="whats_new_version">"גרסה %1$s"</string>
+    <string name="whats_new_version_date">"גרסה %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"מורחב"</string>
+    <string name="whats_new_collapsed" formatted="false">"מכווץ"</string>
+    <string name="whats_new_collapse_version" formatted="false">"כיווץ הגרסה הזו"</string>
+    <string name="whats_new_expand_version" formatted="false">"הרחבת הגרסה הזו"</string>
+    <string name="whats_new_show_video" formatted="false">"הצגת סרטון"</string>
+    <string name="whats_new_show_video_duration">"הצגת סרטון · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"הסתרת סרטון"</string>
+    <string name="whats_new_show_gif" formatted="false">"הצגת GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"הסתרת GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"הצגת תמונה"</string>
+    <string name="whats_new_hide_image" formatted="false">"הסתרת תמונה"</string>
+    <string name="whats_new_play_video">"הפעלת סרטון: %1$s"</string>
+    <string name="whats_new_play">"הפעלה: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"נוסף"</string>
+    <string name="whats_new_section_changed" formatted="false">"שונה"</string>
+    <string name="whats_new_section_fixed" formatted="false">"תוקן"</string>
+    <string name="whats_new_section_removed" formatted="false">"הוסר"</string>
+    <string name="whats_new_section_security" formatted="false">"אבטחה"</string>
+</resources>

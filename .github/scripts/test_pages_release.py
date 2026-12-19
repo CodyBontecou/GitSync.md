@@ -23,6 +23,46 @@ class ReleaseBoundaryTests(unittest.TestCase):
                 with self.subTest(url=url), self.assertRaises(ValueError):
                     release.local_page(root, url, 'https://site.test')
 
+class FakeResponse:
+    def __init__(self, url, final_url):
+        self.status, self.headers, self.final_url = 200, {}, final_url
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def geturl(self):
+        return self.final_url
+
+    def read(self):
+        return b'page'
+
+
+class FetchTests(unittest.TestCase):
+    def fetch_with_final_url(self, url, final_url):
+        original = release.urlopen
+        release.urlopen = lambda request, timeout: FakeResponse(request.full_url, final_url)
+        try:
+            return release.fetch(url)
+        finally:
+            release.urlopen = original
+
+    def test_url_answering_directly_passes(self):
+        self.assertEqual(self.fetch_with_final_url('https://site.test/blog/', 'https://site.test/blog/')[1], b'page')
+
+    def test_same_origin_redirect_fails(self):
+        for url, final in [('https://site.test/blog', 'https://site.test/blog/'),
+                           ('https://site.test/guide/', 'https://site.test/guide')]:
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, 'Unexpected redirect'):
+                self.fetch_with_final_url(url, final)
+
+    def test_cross_origin_redirect_fails(self):
+        with self.assertRaisesRegex(ValueError, 'cross-origin'):
+            self.fetch_with_final_url('https://site.test/', 'https://other.test/')
+
+
 class RetryTests(unittest.TestCase):
     def fake_time(self):
         now = [0.0]

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">पुल पूरा नहीं हुआ</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d फ़ाइल अभी भी पिछले पुल से पहले वाले संस्करण में है। इसे अपडेट करने के लिए अपडेट पूरा करें पर टैप करें। अभी कमिट करने से आने वाला बदलाव पूर्ववत हो जाएगा।</item>
+        <item quantity="other">%d फ़ाइलें अभी भी पिछले पुल से पहले वाले संस्करण में हैं। इन्हें अपडेट करने के लिए अपडेट पूरा करें पर टैप करें। अभी कमिट करने से आने वाले बदलाव पूर्ववत हो जाएंगे।</item>
+    </plurals>
+    <string name="pending_checkout_action">अपडेट पूरा करें</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d फ़ाइल नवीनतम संस्करण में अपडेट की गई।</item>
+        <item quantity="other">%d फ़ाइलें नवीनतम संस्करण में अपडेट की गईं।</item>
+    </plurals>
+    <string name="pending_checkout_kept">ये फ़ाइलें इस डिवाइस पर बदली गई थीं और इनमें आपका संस्करण रखा गया: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d फ़ाइल अभी भी अपडेट नहीं हो सकी। वॉल्ट को संपादित कर रहे अन्य ऐप्स बंद करें और फिर से कोशिश करें।</item>
+        <item quantity="other">%d फ़ाइलें अभी भी अपडेट नहीं हो सकीं। वॉल्ट को संपादित कर रहे अन्य ऐप्स बंद करें और फिर से कोशिश करें।</item>
+    </plurals>
+</resources>

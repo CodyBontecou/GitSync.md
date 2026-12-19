@@ -1,2 +1,5 @@
-• Corrige um travamento ao fazer pull de um cofre que não está em um branch (HEAD desanexado). Agora o pull explica como resolver.
-• Se o GitSync.md fechar durante a sincronização automática, a próxima abertura pausa a sincronização automática e pergunta o que fazer, para que o app não trave toda vez que for aberto.
+• Corrige a falha de Pull e da sincronização com "Lock HEAD for fast-forward: failed to lock file". O GitSync.md agora limpa os arquivos de bloqueio que deixou para trás e, se o bloqueio de outro app estiver no caminho, o erro informa qual é.
+• Corrige um pull que deixava versões antigas das suas notas quando a atualização dos arquivos era interrompida. O GitSync.md agora o conclui.
+• Pare de rastrear um arquivo, uma pasta ou os arquivos de workspace do Obsidian, para que arquivos específicos de cada dispositivo não gerem mais conflitos entre dispositivos.
+• Quando outro dispositivo para de rastrear um arquivo que você editou, o Pull mantém sua cópia local em vez de travar.
+• Tradução para o alemão aprimorada e textos mais claros ao publicar.

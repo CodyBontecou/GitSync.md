@@ -31,4 +31,7 @@ dependencies {
 
 tasks.test {
     useJUnit()
+    // ChangelogParserTest reads these; rerun it when the changelog or versionName changes.
+    inputs.file("../CHANGELOG.android.md").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file("../app/build.gradle.kts").withPathSensitivity(PathSensitivity.RELATIVE)
 }

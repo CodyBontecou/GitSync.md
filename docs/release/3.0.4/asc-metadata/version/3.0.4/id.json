@@ -1,0 +1,3 @@
+{
+  "whatsNew": "• Memperbaiki Pull dan sinkronisasi yang gagal dengan \"Lock HEAD for fast-forward: failed to lock file\". GitSync.md kini membersihkan file kunci yang ditinggalkannya, dan jika file kunci aplikasi lain menghalangi, pesan galat menyebutkan namanya.\n• Memperbaiki pull yang meninggalkan versi lama catatan Anda saat pembaruan file terputus. GitSync.md kini menyelesaikannya.\n• Hentikan pelacakan satu file, folder, atau file workspace Obsidian, agar file khusus perangkat tidak lagi menimbulkan konflik antarperangkat.\n• Saat perangkat lain berhenti melacak file yang Anda edit, Pull mempertahankan salinan lokal Anda alih-alih macet.\n• Terjemahan bahasa Jerman yang lebih baik dan teks yang lebih jelas saat menerbitkan."
+}

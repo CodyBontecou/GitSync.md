@@ -186,6 +186,9 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
     val pushTap by com.bontecou.syncmd.push.PushSyncRequests.pending.collectAsState()
     val registeredRepositories by settingsViewModel.allRepositories.collectAsState()
     val guideState by guide.state.collectAsState()
+    // DEBUG QA fixtures (debug/QaFixtures `whats-new`) rewrite the guide preferences; reload them.
+    val guideFixture by com.bontecou.syncmd.debug.QaFixtures.guideChanged.collectAsState()
+    LaunchedEffect(guideFixture) { if (guideFixture > 0) guide.reloadFixture() }
     if (!guideState.ready) {
         // Tide loading gate: paper ground with the quiet three-dot pulse instead of a bar.
         Box(Modifier.fillMaxSize().background(com.bontecou.syncmd.ui.theme.Tide.colors.paper), contentAlignment = Alignment.Center) {
@@ -194,8 +197,20 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
         return
     }
     if (!guideState.progress.completed) {
-        com.bontecou.syncmd.ui.screens.OnboardingScreen(guideState.busy, guideState.error, onFinish = guide::complete)
+        // Anonymous setup counts: the welcome step, then the way in that was chosen.
+        LaunchedEffect(Unit) { com.bontecou.syncmd.milestones.Milestones.step(listOf(com.bontecou.syncmd.milestones.MilestoneLabels.WELCOME)) }
+        com.bontecou.syncmd.ui.screens.OnboardingScreen(guideState.busy, guideState.error, onFinish = { target ->
+            com.bontecou.syncmd.milestones.Milestones.onboardingSignIn = target == GuideTarget.LOGIN
+            com.bontecou.syncmd.milestones.Milestones.step(com.bontecou.syncmd.milestones.MilestoneLabels.onboardingChoice(target))
+            guide.complete(target)
+        })
         return
+    }
+    // The first-run sign-in counts only until the person leaves the sign-in screen it opened.
+    val currentRoute = navigationEntry?.destination?.route
+    LaunchedEffect(currentRoute, guideState.progress.pending) {
+        if (currentRoute != null && currentRoute != Routes.LOGIN && guideState.progress.pending == null)
+            com.bontecou.syncmd.milestones.Milestones.onboardingSignIn = false
     }
     LaunchedEffect(guideState.progress.pending) {
         val target = guideState.progress.pending ?: return@LaunchedEffect
@@ -755,7 +770,7 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
                     onFinish = { navController.popBackStackSafe() }, onClose = { navController.popBackStackSafe() })
             }
             composable(Routes.NOTES) {
-                com.bontecou.syncmd.ui.screens.ReleaseNotesScreen(onBack = { navController.popBackStackSafe() })
+                com.bontecou.syncmd.ui.screens.WhatsNewHistoryScreen(onBack = { navController.popBackStackSafe() })
             }
             composable(Routes.SSH_TRUST) {
                 com.bontecou.syncmd.ui.screens.SshTrustScreen(onBack = { navController.popBackStackSafe() })
@@ -837,7 +852,11 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
         }
     }
     if (guideState.progress.showNotes && sessionError == null && repositoryError == null && navigationEntry?.destination?.route != Routes.NOTES) {
-        com.bontecou.syncmd.ui.screens.WhatsNewDialog(onDismiss = guide::notesSeen)
+        // Unseen android/CHANGELOG.android.md versions up to this build; none (a build without notes) shows nothing.
+        val launchVersions = remember(guideState.progress.notesSeenVersion, guideFixture) {
+            com.bontecou.syncmd.changelog.AppChangelog.launchVersions(context, guideState.progress.notesSeenVersion)
+        }
+        if (launchVersions.isNotEmpty()) com.bontecou.syncmd.ui.screens.WhatsNewSheet(launchVersions, onContinue = guide::notesSeen)
     }
     // Home shows a session problem inline (board "24 · Sign-in expired"); elsewhere it stays a dialog.
     if (sessionError != null && navigationEntry?.destination?.route != Routes.LOGIN && navigationEntry?.destination?.route != Routes.REPOS) {

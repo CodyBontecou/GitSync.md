@@ -207,6 +207,15 @@ fun ReposScreen(
     )
 }
 
+/**
+ * Stable, non-identifying test id for a home vault card: the first 12 hex digits of the SHA-256 of
+ * its local path. Test tags must not carry the path itself (debug builds expose them as resource-ids);
+ * tests compute the same id from the path they created.
+ */
+internal fun repoTestId(path: String): String =
+    java.security.MessageDigest.getInstance("SHA-256").digest(path.toByteArray(Charsets.UTF_8))
+        .joinToString("") { "%02x".format(it) }.take(12)
+
 internal enum class HomeMode { Home, Empty, Offline, Auth }
 
 internal data class HomeVault(
@@ -466,7 +475,7 @@ private fun PinnedCard(vault: HomeVault, offline: Boolean, onClick: () -> Unit, 
     val removeLabel = stringResource(R.string.m3home_remove)
     Box(modifier.m3Gutter()) {
         M3Hero(
-            Modifier.testTag("home-pinned-${vault.repo.path}")
+            Modifier.testTag("home-pinned-${repoTestId(vault.repo.path)}")
                 .clip(androidx.compose.foundation.shape.RoundedCornerShape(28.dp))
                 .combinedClickable(onClick = onClick, onLongClick = { menu = true },
                     onLongClickLabel = stringResource(R.string.m3home_row_actions), role = androidx.compose.ui.semantics.Role.Button)
@@ -547,7 +556,7 @@ private fun VaultRow(vault: HomeVault, meta: String, badge: Badge, divider: Bool
             onLongClick = { menu = true },
             onLongClickLabel = stringResource(R.string.m3home_row_actions),
             divider = divider,
-            modifier = Modifier.testTag("repo-card-${vault.repo.path}").semantics {
+            modifier = Modifier.testTag("repo-card-${repoTestId(vault.repo.path)}").semantics {
                 customActions = listOf(CustomAccessibilityAction(pinLabel) { onTogglePin(); true },
                     CustomAccessibilityAction(removeLabel) { confirmRemove = true; true })
             },

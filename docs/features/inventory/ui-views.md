@@ -20,8 +20,8 @@ Domain: user-facing screens and interactions. All files under `/Users/codybontec
 ### 1.4 Initial change detection scheduling
 - `state.scheduleInitialChangeDetectionIfNeeded()` on appear (skipped in DEBUG when marketing capture active).
 
-### 1.5 Release notes sheet (Notelet)
-- `AppReleaseNotes.bootstrapFreshInstallIfNeeded(hasExistingAppData:)`; also presented on home via `.noteletSheet(...)` in RepoListView.
+### 1.5 What's New changelog sheet
+- `AppReleaseNotes.bootstrapFreshInstallIfNeeded(hasExistingAppData:)`; also presented on home via `.whatsNewOnLaunch(hasExistingAppData:)` in RepoListView.
 
 ### 1.6 SSH host-key trust alert
 - **What**: Alert "Trust SSH Host?" with host key fingerprint message when a clone/pull over SSH encounters an unknown host.
@@ -133,8 +133,8 @@ Note: OnboardingView is also re-presented full-screen from AppSettingsView → "
 ### 4.9 Demo mode banner
 - Only when `state.isDemoMode`: "Demo Mode" warning badge + "Exit" button → `state.deactivateDemoMode()`.
 
-### 4.10 Release notes sheet
-- `.noteletSheet(notes: AppReleaseNotes.all, ...)` on home; marks current version seen on dismiss; only presents for appropriate `presentedVersionForHomePage`.
+### 4.10 What's New changelog sheet
+- `.whatsNewOnLaunch(hasExistingAppData:)` on home presents `WhatsNewSheet` ("GitSync.md updated / What's new") with the unseen versions from `AppReleaseNotes.versionsForHomePage`; Continue marks the current version seen, "Full changelog" shows every version. Settings → What's new opens the full history ("GitSync.md / Changelog", Done). Version headers collapse; a Media switch and per-item toggles show or hide entry media.
 
 ### 4.11 x-callback navigation
 - `.onChange(of: state.callbackNavigateToRepoID)` pushes/pops navigation path to the target VaultView (disables interactive dismiss + back button while active, handled in VaultView).
@@ -469,7 +469,7 @@ Note: no dedicated keyboard accessory toolbar exists; smart-input disabled only.
 
 **Resolved by cross-reference (later inventories):**
 - 2 (*syntax highlighting internals*) → `state-and-services.md` §7: 11 languages, VSCode Dark+/Light+, 150 KB cap.
-- 7 (*release-notes content*) → full version chronology in `automation-analytics.md` §5.
+- 7 (*release-notes content*) → `Sync.md/CHANGELOG.md`; see `automation-analytics.md` §5.
 - 8 (*Theme.swift usage unverified*) → **verified unused**: `GlassCard`, `AnimatedMeshBackground`, `LiquidButtonStyle`, `SubtleButtonStyle` have zero references outside `Theme.swift` (repo-wide grep). Dead design code.
 - 9 (*shareddocuments scheme*) → declared in Info.plist `LSApplicationQueriesSchemes` (`automation-analytics.md` §4); Files-app open is supported configuration.
 - 10 (*debug log persistence*) → `state-and-services.md` §9: 500-entry ring buffer, UserDefaults persistence.

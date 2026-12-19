@@ -469,6 +469,8 @@ final class AppState {
     // MARK: - Dependencies
 
     private let gitRepositoryFactory: (URL) -> any GitRepositoryProtocol
+    /// Repositories whose clone is running; background status checks skip them.
+    private(set) var cloneInFlightRepoIDs: Set<UUID> = []
     private let obsidianCredentialHandoff = ObsidianCredentialHandoff()
     private let sshHostKeyTrustStore: any GitLFSSSHHostKeyTrustStore
     private let repoPersistenceStore: RepoPersistenceStore
@@ -901,7 +903,7 @@ final class AppState {
     /// Nonthrowing UI operations stop before constructing a repository or touching files.
     func vaultURLForOperation(for repoID: UUID) -> URL? {
         do { return try requireVaultURL(for: repoID) }
-        catch { showError(message: error.localizedDescription); return nil }
+        catch { showError(error); return nil }
     }
 
     func vaultDisplayPath(for repoID: UUID) -> String {
@@ -1295,6 +1297,8 @@ final class AppState {
     func detectChanges(repoID: UUID, skipIfRecentlyStartedWithin interval: TimeInterval? = nil) {
         guard let repo = repo(id: repoID), repo.isCloned else { return }
         if isDemoMode { return }
+        // No status scan while this repository is being cloned (issue #344).
+        if cloneInFlightRepoIDs.contains(repoID) { return }
         guard let vaultDir = vaultURL(for: repoID) else { return }
         let gitService = gitRepositoryFactory(vaultDir)
 
@@ -1410,7 +1414,27 @@ final class AppState {
             indexLockByRepo[repoID] = nil
             return
         }
-        let status = await LocalGitService(localURL: url).indexLockStatus()
+        let service = LocalGitService(localURL: url)
+        // The status hides this app's own stale locks (issue #180). Clear
+        // them now rather than at the next sync, so another Git app on the
+        // vault isn't blocked by a lock the Git tab doesn't show. Skipped
+        // while an operation holds the repository: its lease already did it.
+        if await service.hasOwnStaleLocks(),
+           let serialized = try? serializedRepository(repoID: repoID) {
+            await serialized.recoverOwnStaleLocksIfIdle()
+        }
+        // A running clone, pull or commit holds index.lock on purpose, and
+        // reporting it would offer "Remove Lock" mid-operation. Probe only
+        // while idle; the operation's own completion refreshes this again.
+        if let serialized = try? serializedRepository(repoID: repoID) {
+            guard let status = try? await serialized.withLeaseIfIdle({ _ in
+                await service.indexLockStatus()
+            }) else { return }
+            guard vaultURL(for: repoID) == url else { return }
+            indexLockByRepo[repoID] = status
+            return
+        }
+        let status = await service.indexLockStatus()
         guard vaultURL(for: repoID) == url else { return }
         indexLockByRepo[repoID] = status
     }
@@ -1439,7 +1463,7 @@ final class AppState {
             showError(message: String(localized: "The lock changed or was just created, so another Git app may be using this repository. Close other Git apps, wait a few seconds, then try again."))
             return false
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
             return false
         }
         await refreshIndexLockStatus(repoID: repoID)
@@ -1488,7 +1512,7 @@ final class AppState {
         do {
             try await gitService.fetchRemote(pat: authPayload(for: repo))
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
             return false
         }
 
@@ -1561,7 +1585,7 @@ final class AppState {
             diffByRepo[repoID] = try await gitService.unifiedDiff(path: path)
         } catch {
             diffByRepo[repoID] = .empty
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -1587,7 +1611,7 @@ final class AppState {
             branchesByRepo[repoID] = try await gitService.listBranches()
         } catch {
             branchesByRepo[repoID] = .empty
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -1613,7 +1637,7 @@ final class AppState {
             conflictSessionByRepo[repoID] = try await gitService.conflictSession()
         } catch {
             conflictSessionByRepo[repoID] = .none
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -1635,7 +1659,7 @@ final class AppState {
             await loadConflictSession(repoID: repoID)
         } catch {
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -1651,7 +1675,7 @@ final class AppState {
         do {
             return try await gitService.conflictDetail(path: path)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
             return nil
         }
     }
@@ -1683,7 +1707,7 @@ final class AppState {
             await loadConflictSession(repoID: repoID)
         } catch {
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -1819,7 +1843,7 @@ final class AppState {
             detectChanges(repoID: repoID)
             await loadBranches(repoID: repoID)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -1861,7 +1885,7 @@ final class AppState {
             )
         } catch {
             pendingSSHHostKeyTrustRequest = nil
-            showError(message: error.localizedDescription, category: "security")
+            showError(error, category: "security")
             return
         }
 
@@ -1906,7 +1930,7 @@ final class AppState {
             }
         } catch {
             if !handleSSHHostKeyTrustIfNeeded(error, repoID: repoID, operation: .hydrateLFS) {
-                showError(message: error.localizedDescription, category: "lfs")
+                showError(error, category: "lfs")
             }
         }
     }
@@ -1937,7 +1961,7 @@ final class AppState {
             stashesByRepo[repoID] = try await gitService.listStashes()
         } catch {
             stashesByRepo[repoID] = []
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -1963,7 +1987,7 @@ final class AppState {
             detectChanges(repoID: repoID)
             await loadStashes(repoID: repoID)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2004,7 +2028,7 @@ final class AppState {
         } catch {
             await loadStashes(repoID: repoID)
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2033,7 +2057,7 @@ final class AppState {
         } catch {
             await loadStashes(repoID: repoID)
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2059,7 +2083,7 @@ final class AppState {
             await loadStashes(repoID: repoID)
         } catch {
             await loadStashes(repoID: repoID)
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2085,7 +2109,7 @@ final class AppState {
             tagsByRepo[repoID] = try await gitService.listTags()
         } catch {
             tagsByRepo[repoID] = []
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2119,7 +2143,7 @@ final class AppState {
             await loadTags(repoID: repoID)
             return true
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
             return false
         }
     }
@@ -2140,7 +2164,7 @@ final class AppState {
             try await gitService.deleteTag(name: name)
             await loadTags(repoID: repoID)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2159,7 +2183,7 @@ final class AppState {
         do {
             try await gitService.pushTag(name: name, pat: authPayload(for: repo))
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2220,7 +2244,7 @@ final class AppState {
                 commitHistoryByRepo[repoID] = []
                 commitHistoryHasMoreByRepo[repoID] = false
             }
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2261,7 +2285,7 @@ final class AppState {
         } catch {
             if let commitCachePublicationHook { await commitCachePublicationHook(repoID, trimmedOID) }
             guard isCurrent() else { return }
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2283,12 +2307,31 @@ final class AppState {
             await loadBranches(repoID: repoID)
             return true
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
             return false
         }
     }
 
     func switchBranch(repoID: UUID, name: String) async {
+        await performBranchCheckout(repoID: repoID) { repository in
+            try await repository.switchBranch(name: name)
+        }
+    }
+
+    /// Checks out a branch that so far exists only on the remote (for example
+    /// one pushed from a computer) as a local branch tracking it, so later
+    /// pulls and pushes go to that upstream (issue #201). A local branch of the
+    /// same name is checked out instead of creating a duplicate.
+    func checkoutRemoteBranch(repoID: UUID, remoteName: String) async {
+        await performBranchCheckout(repoID: repoID) { repository in
+            try await repository.checkoutRemoteBranch(remoteName: remoteName)
+        }
+    }
+
+    private func performBranchCheckout(
+        repoID: UUID,
+        _ checkout: @escaping @Sendable (any GitRepositoryProtocol) async throws -> Void
+    ) async {
         guard let repo = repo(id: repoID), repo.isCloned, !isDemoMode else { return }
         isSyncing = true; syncingRepoID = repoID; syncProgress = String(localized: "Switching branch...")
         defer { isSyncing = false; syncingRepoID = nil }
@@ -2296,7 +2339,7 @@ final class AppState {
             let serialized = try serializedRepository(repoID: repoID)
             let info = try await serialized.withLease { repository in
                 guard repository.hasGitDirectory else { throw LocalGitError.notCloned }
-                try await repository.switchBranch(name: name)
+                try await checkout(repository)
                 return try await repository.repoInfo()
             }
             markRepositoryMutated(repoID: repoID)
@@ -2306,7 +2349,7 @@ final class AppState {
                 saveRepos(); clearCommitHistoryCache(for: repoID)
             }
             detectChanges(repoID: repoID); await loadBranches(repoID: repoID)
-        } catch { showError(message: error.localizedDescription) }
+        } catch { showError(error) }
     }
 
     func deleteBranch(repoID: UUID, name: String) async {
@@ -2325,7 +2368,7 @@ final class AppState {
             try await gitService.deleteBranch(name: name)
             await loadBranches(repoID: repoID)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2362,7 +2405,7 @@ final class AppState {
             await loadConflictSession(repoID: repoID)
         } catch {
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2431,7 +2474,7 @@ final class AppState {
                 message: String(localized: "Merge has conflicts — tap a conflicted file to resolve")
             )
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2479,7 +2522,7 @@ final class AppState {
             await loadConflictSession(repoID: repoID)
         } catch {
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription, category: "revert")
+            showError(error, category: "revert")
         }
     }
 
@@ -2537,7 +2580,7 @@ final class AppState {
             }
         } catch {
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2567,7 +2610,7 @@ final class AppState {
             await loadConflictSession(repoID: repoID)
         } catch {
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription)
+            showError(error)
         }
 
         isSyncing = false
@@ -2699,7 +2742,7 @@ final class AppState {
             }
             detectChanges(repoID: repoID)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2750,7 +2793,7 @@ final class AppState {
             }
             detectChanges(repoID: repoID)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2794,7 +2837,7 @@ final class AppState {
             }
             detectChanges(repoID: repoID)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -2818,7 +2861,7 @@ final class AppState {
             detectChanges(repoID: repoID)
             DebugLogger.shared.info("revert", "Revert all complete")
         } catch {
-            showError(message: error.localizedDescription, category: "revert")
+            showError(error, category: "revert")
         }
     }
 
@@ -2842,7 +2885,7 @@ final class AppState {
             detectChanges(repoID: repoID)
             DebugLogger.shared.info("revert", "File revert complete", detail: path)
         } catch {
-            showError(message: error.localizedDescription, category: "revert")
+            showError(error, category: "revert")
         }
     }
 
@@ -3054,11 +3097,14 @@ final class AppState {
             DebugLogger.shared.info("clone", "Starting clone", detail: cloneURL)
             beginSyncActivity(repoID: repoID, kind: .clone)
             let clonePayload = authPayload(for: repo)
+            cloneInFlightRepoIDs.insert(repoID)
+            defer { cloneInFlightRepoIDs.remove(repoID) }
             let result = try await runCancellableThrowing {
                 try await gitService.clone(remoteURL: cloneURL, pat: clonePayload, branch: requestedBranch.isEmpty ? nil : requestedBranch)
             }
             finishSyncActivity(repoID: repoID, success: true)
             didSyncSuccessfully(repoID: repoID)
+            if !isDemoMode { AppMilestoneRecorder.shared.recordInForeground(.firstRepo, "cloned") }
 
             // No credential is written here. The companion can request an
             // encrypted, one-time import when this folder is opened as a vault.
@@ -3110,7 +3156,7 @@ final class AppState {
         } catch {
             finishSyncActivity(repoID: repoID, success: false)
             if !handleSSHHostKeyTrustIfNeeded(error, repoID: repoID, operation: .clone) {
-                showError(message: error.localizedDescription, category: "clone")
+                showError(error, category: "clone")
             }
         }
 
@@ -3187,7 +3233,7 @@ final class AppState {
             return completion.remainingStalePaths.isEmpty
         } catch {
             setPullOutcome(repoID: repoID, kind: .failed, message: error.localizedDescription)
-            showError(message: error.localizedDescription, category: "pull")
+            showError(error, category: "pull")
             return false
         }
     }
@@ -3672,7 +3718,7 @@ final class AppState {
             setPullOutcome(repoID: repoID, kind: .rebaseConflicts, message: String(localized: "Rebase has conflicts — resolve them, then continue rebase"))
         } catch {
             setPullOutcome(repoID: repoID, kind: .failed, message: error.localizedDescription)
-            showError(message: error.localizedDescription, category: "rebase")
+            showError(error, category: "rebase")
         }
         if showsProgressDelay { try? await Task.sleep(for: .seconds(1)) }
         return false
@@ -3725,7 +3771,7 @@ final class AppState {
             )
         } catch {
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription, category: "rebase")
+            showError(error, category: "rebase")
         }
     }
 
@@ -3759,7 +3805,7 @@ final class AppState {
             )
         } catch {
             await loadConflictSession(repoID: repoID)
-            showError(message: error.localizedDescription, category: "rebase")
+            showError(error, category: "rebase")
         }
 
         isSyncing = false
@@ -3824,7 +3870,7 @@ final class AppState {
         } catch {
             finishSyncActivity(repoID: repoID, success: false)
             if !handleSSHHostKeyTrustIfNeeded(error, repoID: repoID, operation: .pushCurrentBranch) {
-                showError(message: error.localizedDescription, category: "push")
+                showError(error, category: "push")
             }
             return false
         }
@@ -3927,7 +3973,7 @@ final class AppState {
             if error is CancellationError {
                 syncProgress = String(localized: "Cancelled")
             } else if !handleSSHHostKeyTrustIfNeeded(error, repoID: repoID, operation: .pushCommit(message: message)) {
-                showError(message: error.localizedDescription, category: "push")
+                showError(error, category: "push")
             }
         }
 
@@ -4436,6 +4482,7 @@ final class AppState {
             saveRepos()
             detectChanges(repoID: config.id)
             assistInventoryChangeHandler?()
+            AppMilestoneRecorder.shared.recordInForeground(.firstRepo, "linked")
         } catch {
             resolvedGrantURL.stopAccessingSecurityScopedResource()
             showError(message: String(localized: "Failed to read repository info: \(error.localizedDescription)"))
@@ -4507,6 +4554,7 @@ final class AppState {
             saveRepos()
             detectChanges(repoID: config.id)
             assistInventoryChangeHandler?()
+            AppMilestoneRecorder.shared.recordInForeground(.firstRepo, "linked")
         } catch {
             showError(message: String(localized: "Failed to read repository info: \(error.localizedDescription)"))
         }
@@ -4867,14 +4915,20 @@ final class AppState {
 
     // MARK: - OAuth
 
-    func signInWithGitHub() async {
+    /// Runs GitHub OAuth. Errors show the usual alert unless `showsErrorAlert`
+    /// is false (onboarding shows them inline instead). A cancelled sheet is
+    /// not an error.
+    @discardableResult
+    func signInWithGitHub(showsErrorAlert: Bool = true) async -> GitHubSignInResult {
         do {
             let token = try await OAuthService.shared.signIn()
             try await activateGitHubAccount(token: token)
+            return .signedIn
         } catch let oauthError as OAuthError where oauthError.isCancelled {
-            // User cancelled — do nothing
+            return .cancelled
         } catch {
-            showError(message: error.localizedDescription)
+            if showsErrorAlert { showError(error) }
+            return .failed(message: error.localizedDescription)
         }
     }
 
@@ -4939,7 +4993,7 @@ final class AppState {
         do {
             gitHubRepos = try await GitHubService.fetchRepos(token: token)
         } catch {
-            showError(message: error.localizedDescription)
+            showError(error)
         }
     }
 
@@ -5071,6 +5125,18 @@ final class AppState {
     }
 
     // MARK: - Error Handling
+
+    /// Shows a failed operation's error. A cancellation is not a failure: it
+    /// says "Cancelled" on the progress line instead of raising an alert with
+    /// raw text such as "Swift.CancellationError" (issue #353).
+    func showError(_ error: Error, category: String = "general") {
+        if error.isCancellation {
+            syncProgress = String(localized: "Cancelled")
+            DebugLogger.shared.info(category, "Operation cancelled")
+            return
+        }
+        showError(message: error.localizedDescription, category: category)
+    }
 
     func showError(message: String, category: String = "general") {
         // Count every sync failure toward the vault's "errors · 7d", even the

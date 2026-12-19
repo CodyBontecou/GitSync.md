@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Issue #130: an earlier update moved the branch but its checkout never finished. -->
+<resources>
+    <string name="pending_checkout_title">Pull slutfördes inte</string>
+    <plurals name="pending_checkout_body">
+        <item quantity="one">%d fil har fortfarande sin version från före senaste pull. Tryck på Slutför uppdatering för att uppdatera den. En commit nu skulle ångra den inkommande ändringen.</item>
+        <item quantity="other">%d filer har fortfarande sina versioner från före senaste pull. Tryck på Slutför uppdatering för att uppdatera dem. En commit nu skulle ångra de inkommande ändringarna.</item>
+    </plurals>
+    <string name="pending_checkout_action">Slutför uppdatering</string>
+    <plurals name="pending_checkout_done">
+        <item quantity="one">%d fil uppdaterad till senaste versionen.</item>
+        <item quantity="other">%d filer uppdaterade till senaste versionen.</item>
+    </plurals>
+    <string name="pending_checkout_kept">Dessa filer ändrades på den här enheten och behöll din version: %1$s</string>
+    <plurals name="pending_checkout_remaining">
+        <item quantity="one">%d fil kunde fortfarande inte uppdateras. Stäng andra appar som kan redigera valvet och försök igen.</item>
+        <item quantity="other">%d filer kunde fortfarande inte uppdateras. Stäng andra appar som kan redigera valvet och försök igen.</item>
+    </plurals>
+</resources>

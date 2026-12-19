@@ -1,0 +1,3 @@
+{
+  "whatsNew": "• Korjaa virheen, jossa Pull ja synkronointi epäonnistuivat viestillä \"Lock HEAD for fast-forward: failed to lock file\". GitSync.md siivoaa nyt itse jättämänsä lukitustiedostot, ja jos toisen sovelluksen lukitustiedosto on tiellä, virhe kertoo sen nimen.\n• Korjaa pullin, joka jätti muistiinpanoistasi vanhoja versioita, kun tiedostojen päivitys keskeytyi. GitSync.md vie sen nyt loppuun.\n• Lopeta yksittäisen tiedoston, kansion tai Obsidianin työtilatiedostojen seuraaminen, jotta laitekohtaiset tiedostot eivät enää aiheuta ristiriitoja laitteiden välillä.\n• Kun toinen laite lopettaa muokkaamasi tiedoston seuraamisen, Pull säilyttää paikallisen kopiosi eikä jumitu.\n• Parannettu saksankielinen käännös ja selkeämmät tekstit julkaistaessa."
+}

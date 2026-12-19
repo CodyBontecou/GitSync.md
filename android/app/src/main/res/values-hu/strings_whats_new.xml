@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"A(z) %1$s frissült"</string>
+    <string name="whats_new_changelog" formatted="false">"Változásnapló"</string>
+    <string name="whats_new_media" formatted="false">"Média"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Teljes változásnapló"</string>
+    <string name="whats_new_version">"%1$s verzió"</string>
+    <string name="whats_new_version_date">"%1$s verzió, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Kibontva"</string>
+    <string name="whats_new_collapsed" formatted="false">"Összecsukva"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Verzió összecsukása"</string>
+    <string name="whats_new_expand_version" formatted="false">"Verzió kibontása"</string>
+    <string name="whats_new_show_video" formatted="false">"Videó megjelenítése"</string>
+    <string name="whats_new_show_video_duration">"Videó megjelenítése · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Videó elrejtése"</string>
+    <string name="whats_new_show_gif" formatted="false">"GIF megjelenítése"</string>
+    <string name="whats_new_hide_gif" formatted="false">"GIF elrejtése"</string>
+    <string name="whats_new_show_image" formatted="false">"Kép megjelenítése"</string>
+    <string name="whats_new_hide_image" formatted="false">"Kép elrejtése"</string>
+    <string name="whats_new_play_video">"Videó lejátszása: %1$s"</string>
+    <string name="whats_new_play">"Lejátszás: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Hozzáadva"</string>
+    <string name="whats_new_section_changed" formatted="false">"Módosított"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Javítva"</string>
+    <string name="whats_new_section_removed" formatted="false">"Eltávolítva"</string>
+    <string name="whats_new_section_security" formatted="false">"Biztonság"</string>
+</resources>

@@ -1,2 +1,5 @@
-• Korjaa kaatumisen, kun haet (pull) holvia, joka ei ole haaralla (irrotettu HEAD). Pull kertoo nyt sen sijaan, miten tilanne korjataan.
-• Jos GitSync.md sulkeutuu automaattisen synkronoinnin aikana, seuraava käynnistys keskeyttää automaattisen synkronoinnin ja kysyy, mitä tehdään, joten sovellus ei kaadu joka käynnistyksellä.
+• Korjaa virheen, jossa Pull ja synkronointi epäonnistuivat viestillä "Lock HEAD for fast-forward: failed to lock file". GitSync.md siivoaa nyt itse jättämänsä lukitustiedostot, ja jos toisen sovelluksen lukitustiedosto on tiellä, virhe kertoo sen nimen.
+• Korjaa pullin, joka jätti muistiinpanoistasi vanhoja versioita, kun tiedostojen päivitys keskeytyi. GitSync.md vie sen nyt loppuun.
+• Lopeta yksittäisen tiedoston, kansion tai Obsidianin työtilatiedostojen seuraaminen, jotta laitekohtaiset tiedostot eivät enää aiheuta ristiriitoja laitteiden välillä.
+• Kun toinen laite lopettaa muokkaamasi tiedoston seuraamisen, Pull säilyttää paikallisen kopiosi eikä jumitu.
+• Parannettu saksankielinen käännös ja selkeämmät tekstit julkaistaessa.

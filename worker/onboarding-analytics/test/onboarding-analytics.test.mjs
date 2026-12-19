@@ -91,6 +91,23 @@ test("accepts onboarding events and stores onboardingStep in payload_json", asyn
   assert.equal(JSON.parse(payloadJson).properties.onboardingStep, "save_location");
 });
 
+test("accepts a cancelled GitHub sign-in apart from a failed one", async () => {
+  const events = [
+    ["00000000-0000-4000-8000-000000000111", "cancelled", undefined],
+    ["00000000-0000-4000-8000-000000000112", "failed", "network_unavailable"],
+  ].map(([eventId, authOutcome, errorCategory]) => ({
+    eventId,
+    eventName: "sync_onboarding_auth_completed",
+    properties: baseProperties({ authMethod: "github_oauth", authOutcome, errorCategory }),
+  }));
+
+  const { db, response, json } = await postEvents({ installId, events });
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(json, { ok: true, accepted: 2 });
+  assert.equal(JSON.parse(db.statements[0].values.at(-1)).properties.authOutcome, "cancelled");
+});
+
 test("rejects onboardingStep values outside the coarse allowlist", async () => {
   const { response, json } = await postEvents({
     installId,

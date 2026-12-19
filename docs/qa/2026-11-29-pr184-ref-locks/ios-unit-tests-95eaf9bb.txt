@@ -1,0 +1,49 @@
+xcodebuild test -project Sync.md.xcodeproj -scheme Sync.md -destination 'id=<iPhone 18 Pro pool simulator>' -only-testing:SyncMDTests
+Build: Debug, PR #184 at 95eaf9bb (tested as the uncommitted tree, committed unchanged)
+Run: 2026-11-30.
+
+Test Case '-[SyncMDTests.Issue180RefLockTests testEveryLeasedOperationClearsOwnStaleLocksFirst]' passed (0.039 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFailedRecoveryThroughSymlinkedVaultPathIsShown]' passed (0.032 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardIndexLockWaitHoldsNoRefLock]' passed (1.089 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardRemovesOwnLocksLeftByCrashedRun]' passed (0.048 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardReportsForeignHEADLockWithPathAndReason]' passed (6.066 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardReportsForeignIndexLockWithPath]' passed (3.080 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testFastForwardWaitsForBrieflyHeldBranchLock]' passed (0.598 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testForeignJournalEntryIsPrunedOnceItsLockIsLongGone]' passed (0.003 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testHeldLockCreationDateIsNotInTheFuture]' passed (0.002 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testHeldRefLockReasonIsLocalized]' passed (0.048 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testIdleRecoveryClearsOwnStaleLocksOnlyWhenRepositoryIsFree]' passed (0.034 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testIndexLockIsRecordedAgainAfterIndexSwap]' passed (0.039 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testIndexLockPermissionFailureNamesPathAndReason]' passed (0.008 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testJournalEntriesWithoutInstallIDCountAsAnotherInstalls]' passed (0.001 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testKillBeforeIndexSwapRemovesPreparedIndex]' passed (0.032 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testKillRightAfterIndexSwapPutsOldIndexBack]' passed (0.042 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockFailureReasonsAreLocalizedForCommonErrors]' passed (0.000 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockJournalInstallIDIsStableAndExcludedFromBackup]' passed (0.001 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockJournalSectionRemovesOnlyItsOwnLeakedLock]' passed (0.002 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockMessageShowsPathFromGitFolder]' passed (0.000 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockPathIsShownFromTheGitFolder]' passed (0.000 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testLockStatusHidesOwnStaleLockWithoutRemovingIt]' passed (0.033 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testMovedRepositoryStillClearsRecordedLocks]' passed (0.044 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testOtherDevicesJournalEntriesAreLeftUntouched]' passed (0.002 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testOverlappingPullsAreSerializedAndLeaveNoLocks]' passed (0.043 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testOwnStaleLockIsShownOnceRecoveryFailsToRemoveIt]' passed (0.033 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testRecoveryInsideASectionClearsALeakFromEarlierInThisRun]' passed (0.002 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testRefLocksAreJournaledOnlyOnceTheTransactionIsLocked]' passed (0.356 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testRefLockWaitDoesNotHoldHEADLock]' passed (0.573 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testRetainedOldIndexIsDeletedOnceBranchMoved]' passed (0.061 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testRetainedOldIndexIsLeftAloneWhenBranchMovedElsewhere]' passed (0.036 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testRetainedOldIndexIsSwappedBackWhenBranchDidNotMove]' passed (0.042 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testSectionEndDropsOwnEntryLeftByFailedJournalWrite]' passed (0.001 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testSectionEndKeepsRetainedOldIndex]' passed (0.031 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testSectionEndRemovesOnlyItsOwnEntries]' passed (0.002 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testSectionRecordsLockPathGivenThroughSymlinkRelatively]' passed (0.001 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testStageClearsOwnIndexLockLeftByKilledRun]' passed (0.036 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testStageKeepsForeignIndexLock]' passed (0.033 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testUndecodableJournalIsMovedAsideAfterGracePeriod]' passed (0.001 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testUndecodableJournalIsNotRewritten]' passed (0.002 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testUnreadableInstallIDFileIsNotReplaced]' passed (0.001 seconds).
+Test Case '-[SyncMDTests.Issue180RefLockTests testVanishedLockIsNotReportedAsJustCreated]' passed (0.000 seconds).
+
+	 Executed 660 tests, with 0 failures (0 unexpected) in 61.716 (61.861) seconds
+** TEST SUCCEEDED **

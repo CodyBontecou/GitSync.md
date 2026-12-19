@@ -153,6 +153,11 @@ actor RepositoryOperationCoordinator {
         try await acquire(key)
         do {
             try Task.checkCancellation()
+            // Every leased operation starts without the lock files a crashed
+            // run of this app left behind (issue #180). The Git tab hides
+            // those locks on the strength of this, so it must cover branch
+            // switches, merges, stashes and the rest, not only pulls.
+            await Task.detached { LocalGitService.recoverOwnStaleLocks(localURL: url) }.value
             let result = try await operation()
             release(key)
             return result
@@ -160,6 +165,45 @@ actor RepositoryOperationCoordinator {
             release(key)
             throw error
         }
+    }
+
+    /// Clears this app's own stale lock files (issue #180) when no operation
+    /// holds or waits for the repository, without queuing behind one.
+    /// Returns false when the repository was busy: that operation's lease
+    /// grant already ran the same recovery. The Git tab calls this before it
+    /// hides those locks, so they don't keep blocking another Git app on the
+    /// vault until GitSync.md happens to run an operation there.
+    @discardableResult
+    func recoverOwnStaleLocksIfIdle(at url: URL) async -> Bool {
+        let key = Self.canonicalKey(for: url)
+        guard activeKeys.insert(key).inserted else { return false }
+        await Task.detached { LocalGitService.recoverOwnStaleLocks(localURL: url) }.value
+        release(key)
+        return true
+    }
+
+    /// Runs `operation` only when no operation holds or waits for the
+    /// repository, otherwise returns nil without queuing. For read-only probes
+    /// (such as the index-lock check) that must not observe the lock files a
+    /// running clone or sync legitimately holds. The lease is held meanwhile.
+    func withRepositoryIfIdle<T: Sendable>(
+        at url: URL,
+        operation: @Sendable () async throws -> T
+    ) async rethrows -> T? {
+        let key = Self.canonicalKey(for: url)
+        guard activeKeys.insert(key).inserted else { return nil }
+        do {
+            let result = try await operation()
+            release(key)
+            return result
+        } catch {
+            release(key)
+            throw error
+        }
+    }
+
+    func isBusy(at url: URL) -> Bool {
+        activeKeys.contains(Self.canonicalKey(for: url))
     }
 
     nonisolated static func canonicalKey(for url: URL) -> String {
@@ -228,6 +272,21 @@ final class SerializedGitRepository: GitRepositoryProtocol, @unchecked Sendable 
 
     var hasGitDirectory: Bool { base.hasGitDirectory }
 
+    /// `RepositoryOperationCoordinator.recoverOwnStaleLocksIfIdle`.
+    @discardableResult
+    func recoverOwnStaleLocksIfIdle() async -> Bool {
+        await coordinator.recoverOwnStaleLocksIfIdle(at: localURL)
+    }
+
+    /// `RepositoryOperationCoordinator.withRepositoryIfIdle`.
+    func withLeaseIfIdle<T: Sendable>(
+        _ operation: @escaping @Sendable (any GitRepositoryProtocol) async throws -> T
+    ) async throws -> T? {
+        try await coordinator.withRepositoryIfIdle(at: localURL) { [base] in
+            try await operation(base)
+        }
+    }
+
     func withLease<T: Sendable>(
         _ operation: @escaping @Sendable (any GitRepositoryProtocol) async throws -> T
     ) async throws -> T {
@@ -294,6 +353,11 @@ final class SerializedGitRepository: GitRepositoryProtocol, @unchecked Sendable 
 
     func switchBranch(name: String) async throws {
         try await run { try await $0.switchBranch(name: name) }
+    }
+
+    @discardableResult
+    func checkoutRemoteBranch(remoteName: String) async throws -> String {
+        try await run { try await $0.checkoutRemoteBranch(remoteName: remoteName) }
     }
 
     func deleteBranch(name: String) async throws {

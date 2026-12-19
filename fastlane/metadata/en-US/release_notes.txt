@@ -1,2 +1,5 @@
-• Fixes a crash when pulling a vault that isn't on a branch (detached HEAD). Pull now explains how to fix it instead.
-• If GitSync.md ever closes during automatic sync, the next launch pauses automatic sync and asks what to do, so it can't crash again on every launch.
+• Fixes Pull and Sync failing with "Lock HEAD for fast-forward: failed to lock file". GitSync.md now cleans up lock files it left behind, and if another app's lock file is in the way, the error names it.
+• Fixes a pull that left old versions of your notes in place when updating the files was interrupted. GitSync.md now finishes it.
+• Stop tracking a single file, a folder or Obsidian's workspace files, so device-specific files no longer conflict between devices.
+• When another device stops tracking a file you edited, Pull keeps your local copy instead of getting stuck.
+• Improved German translation and clearer wording when publishing.

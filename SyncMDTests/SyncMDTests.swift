@@ -1707,6 +1707,103 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(probe.completedOperations, 2)
     }
 
+    @MainActor
+    func testIndexLockProbeSkipsWhileOperationHoldsRepositoryAndRunsOnceIdle() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        let vault = fixture.repoConfig.defaultVaultURL
+        let gitDir = vault.appendingPathComponent(".git", isDirectory: true)
+        try FileManager.default.createDirectory(at: gitDir, withIntermediateDirectories: true)
+        defer { fixture.cleanup(); try? FileManager.default.removeItem(at: vault) }
+        let lock = gitDir.appendingPathComponent("index.lock")
+        try Data().write(to: lock)
+        try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -3600)], ofItemAtPath: lock.path)
+
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [fixture.repoConfig]
+        let id = fixture.repoConfig.id
+        let gate = AsyncGate()
+        let serialized = try state.serializedRepository(repoID: id)
+        // A running clone, simulated by a lease that stays open.
+        let clone = Task { try await serialized.withLease { _ in await gate.wait() } }
+        while !(await RepositoryOperationCoordinator.shared.isBusy(at: vault)) { try await Task.sleep(for: .milliseconds(5)) }
+
+        await state.refreshIndexLockStatus(repoID: id)
+        XCTAssertNil(state.indexLockByRepo[id], "A lock held by a running operation must not offer Remove Lock")
+        let queued = await RepositoryOperationCoordinator.shared.queuedOperationCount(at: vault)
+        XCTAssertEqual(queued, 0, "The probe must skip, not queue behind the clone")
+
+        await gate.open()
+        try await clone.value
+        await state.refreshIndexLockStatus(repoID: id)
+        XCTAssertNotNil(state.indexLockByRepo[id], "Once idle, a leftover lock is reported")
+        let busy = await RepositoryOperationCoordinator.shared.isBusy(at: vault)
+        XCTAssertFalse(busy)
+    }
+
+    @MainActor
+    func testDetectChangesIsSkippedWhileCloneRunsAndResumesAfterwards() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let gate = AsyncGate()
+        fixture.repository.cloneGate = gate
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [fixture.repoConfig]
+        let id = fixture.repoConfig.id
+        defer { try? FileManager.default.removeItem(at: fixture.repoConfig.defaultVaultURL) }
+
+        let clone = Task { @MainActor in await state.clone(repoID: id) }
+        await waitUntil { fixture.repository.cloneStarted }
+        XCTAssertTrue(state.cloneInFlightRepoIDs.contains(id))
+
+        state.detectChanges(repoID: id)
+        try await Task.sleep(for: .milliseconds(100))
+        XCTAssertEqual(fixture.repository.repoInfoCallCount, 0, "No status scan may start during a clone")
+
+        await gate.open()
+        await clone.value
+        XCTAssertFalse(state.cloneInFlightRepoIDs.contains(id))
+        let before = fixture.repository.repoInfoCallCount
+        state.detectChanges(repoID: id)
+        await waitUntil { fixture.repository.repoInfoCallCount > before }
+        XCTAssertGreaterThan(fixture.repository.repoInfoCallCount, before, "Status scans resume after the clone")
+    }
+
+    @MainActor
+    func testCloneInFlightMarkerClearsWhenCloneFails() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup(); try? FileManager.default.removeItem(at: fixture.repoConfig.defaultVaultURL) }
+        fixture.repository.cloneResults = [.failure(LocalGitError.cloneFailed("boom"))]
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [fixture.repoConfig]
+        await state.clone(repoID: fixture.repoConfig.id)
+        XCTAssertTrue(state.cloneInFlightRepoIDs.isEmpty)
+    }
+
+    func testRepositoryCoordinatorIfIdleSkipsWhileLeaseHeldAndNeverQueues() async throws {
+        let coordinator = RepositoryOperationCoordinator()
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("idle-\(UUID())")
+        let gate = AsyncGate()
+        let holder = Task {
+            try await coordinator.withRepository(at: root) { await gate.wait() }
+        }
+        while !(await coordinator.isBusy(at: root)) { try await Task.sleep(for: .milliseconds(5)) }
+
+        let events = EventRecorder()
+        let skipped: Int? = try await coordinator.withRepositoryIfIdle(at: root) { await events.append("probe"); return 1 }
+        XCTAssertNil(skipped)
+        let recorded = await events.values()
+        XCTAssertEqual(recorded, [])
+        let queued = await coordinator.queuedOperationCount(at: root)
+        XCTAssertEqual(queued, 0)
+
+        await gate.open()
+        try await holder.value
+        let ran: Int? = try await coordinator.withRepositoryIfIdle(at: root) { 2 }
+        XCTAssertEqual(ran, 2)
+        let busy = await coordinator.isBusy(at: root)
+        XCTAssertFalse(busy)
+    }
+
     func testRepositoryCoordinatorEscapingChildCannotInheritReleasedLease() async throws {
         let coordinator = RepositoryOperationCoordinator()
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("lease-\(UUID())")
@@ -2081,7 +2178,7 @@ final class SyncMDTests: XCTestCase {
                        kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly as String)
     }
 
-    func testPrivacyManifestCoversAppAnalyticsAndAssistWithoutTracking() throws {
+    func testPrivacyManifestCoversSetupCountsAndAssistWithoutTracking() throws {
         let manifestURL = try XCTUnwrap(Bundle.main.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
         let manifest = try XCTUnwrap(PropertyListSerialization.propertyList(
             from: Data(contentsOf: manifestURL),
@@ -2094,7 +2191,10 @@ final class SyncMDTests: XCTestCase {
         let collected = try XCTUnwrap(manifest["NSPrivacyCollectedDataTypes"] as? [[String: Any]])
         let purposes = Dictionary(uniqueKeysWithValues: try collected.map { entry -> (String, Set<String>) in
             let type = try XCTUnwrap(entry["NSPrivacyCollectedDataType"] as? String)
-            XCTAssertEqual(entry["NSPrivacyCollectedDataTypeLinked"] as? Bool, true)
+            // Anonymous setup counts (docs/analytics/app-milestones.md) are the
+            // only data not linked to the person.
+            XCTAssertEqual(entry["NSPrivacyCollectedDataTypeLinked"] as? Bool,
+                           type != "NSPrivacyCollectedDataTypeProductInteraction", type)
             XCTAssertEqual(entry["NSPrivacyCollectedDataTypeTracking"] as? Bool, false)
             return (type, Set(try XCTUnwrap(entry["NSPrivacyCollectedDataTypePurposes"] as? [String])))
         })
@@ -2107,14 +2207,12 @@ final class SyncMDTests: XCTestCase {
             "NSPrivacyCollectedDataTypeOtherDiagnosticData"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypeDeviceID"], [
-            "NSPrivacyCollectedDataTypePurposeAnalytics",
             "NSPrivacyCollectedDataTypePurposeAppFunctionality"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypeProductInteraction"], [
             "NSPrivacyCollectedDataTypePurposeAnalytics"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypePurchaseHistory"], [
-            "NSPrivacyCollectedDataTypePurposeAnalytics",
             "NSPrivacyCollectedDataTypePurposeAppFunctionality"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypeUserID"], [
@@ -2124,7 +2222,6 @@ final class SyncMDTests: XCTestCase {
             "NSPrivacyCollectedDataTypePurposeAppFunctionality"
         ])
         XCTAssertEqual(purposes["NSPrivacyCollectedDataTypeOtherDiagnosticData"], [
-            "NSPrivacyCollectedDataTypePurposeAnalytics",
             "NSPrivacyCollectedDataTypePurposeAppFunctionality"
         ])
 
@@ -2139,24 +2236,18 @@ final class SyncMDTests: XCTestCase {
         ])
     }
 
-    func testPrivacyRequestDraftUsesPrivateAddressAndOpaqueInstallationIDs() throws {
-        let suiteName = "privacy-request-\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
-        defer { defaults.removePersistentDomain(forName: suiteName) }
-        let onboardingID = "11111111-1111-4111-8111-111111111111"
-        defaults.set(onboardingID, forKey: "onboarding.analytics.install_id.v1")
-
-        let url = try XCTUnwrap(FeedbackHelper.privacyRequestMailtoURL(defaults: defaults))
+    func testPrivacyRequestDraftUsesPrivateAddressAndNoIdentifier() throws {
+        let url = try XCTUnwrap(FeedbackHelper.privacyRequestMailtoURL())
         let components = try XCTUnwrap(URLComponents(url: url, resolvingAgainstBaseURL: false))
         XCTAssertEqual(components.scheme, "mailto")
         XCTAssertEqual(components.path, FeedbackHelper.supportEmail)
         XCTAssertEqual(components.queryItems?.first(where: { $0.name == "subject" })?.value,
                        "GitSync.md Privacy & Data Request")
         let body = try XCTUnwrap(components.queryItems?.first(where: { $0.name == "body" })?.value)
-        XCTAssertTrue(body.contains(onboardingID))
-        XCTAssertTrue(body.localizedCaseInsensitiveContains("keep this opaque installation identifier private"))
-        XCTAssertFalse(body.localizedCaseInsensitiveContains("Background Sync installation"),
-                       "Background Sync has no server records, so no installation identifier is collected for it")
+        XCTAssertTrue(body.contains("Request type"))
+        // Setup counts are anonymous and the retired funnel's installation ID
+        // is deleted on upgrade, so the draft carries no identifier.
+        XCTAssertFalse(body.localizedCaseInsensitiveContains("installation"))
     }
 
     func testPremiumReleaseConfigurationAndBackgroundCapabilities() throws {
@@ -6325,6 +6416,46 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(fixture.repository.deletedBranches, ["feature"])
     }
 
+    /// Issue #201: picking a remote-only branch checks it out as a local
+    /// tracking branch and records the new branch on the repo.
+    @MainActor
+    func testAppStateCheckoutRemoteBranchDelegatesAndAdoptsLocalBranch() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let appState = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        appState.repos = [fixture.repoConfig]
+
+        await appState.checkoutRemoteBranch(repoID: fixture.repoConfig.id, remoteName: "origin/feature-x")
+
+        XCTAssertNil(appState.lastError)
+        XCTAssertEqual(fixture.repository.checkedOutRemoteBranches, ["origin/feature-x"])
+        XCTAssertTrue(fixture.repository.switchedBranches.isEmpty)
+        XCTAssertEqual(appState.repo(id: fixture.repoConfig.id)?.gitState.branch, "feature-x")
+        XCTAssertFalse(appState.isSyncing)
+    }
+
+    /// Issue #201: the branch picker lists remote branches that no local
+    /// branch has the name of or tracks, and only those.
+    func testBranchInventoryRemoteOnlySkipsBranchesWithLocalCounterpart() {
+        func local(_ name: String, upstream: String? = nil) -> GitBranchInfo {
+            GitBranchInfo(name: "refs/heads/\(name)", shortName: name, scope: .local, isCurrent: false,
+                          upstreamShortName: upstream, aheadBy: nil, behindBy: nil)
+        }
+        func remote(_ name: String) -> GitBranchInfo {
+            GitBranchInfo(name: "refs/remotes/\(name)", shortName: name, scope: .remote, isCurrent: false,
+                          upstreamShortName: nil, aheadBy: nil, behindBy: nil)
+        }
+        let inventory = BranchInventory(
+            local: [local("main", upstream: "origin/main"), local("notes", upstream: "origin/renamed-notes"), local("draft")],
+            remote: [remote("origin/main"), remote("origin/renamed-notes"), remote("origin/draft"),
+                     remote("origin/desktop/feature-x"), remote("origin/HEAD"), remote("origin/new")],
+            detachedHeadOID: nil
+        )
+        XCTAssertEqual(inventory.remoteOnly.map(\.shortName), ["origin/desktop/feature-x", "origin/new"])
+        XCTAssertEqual(remote("origin/desktop/feature-x").localNameForRemote, "desktop/feature-x")
+        XCTAssertNil(local("main").localNameForRemote)
+    }
+
     @MainActor
     func testAppStateMergeBranchUpdatesCommitFromResult() async throws {
         let fixture = try GitFixtureFactory.make(state: .clean)
@@ -9731,6 +9862,33 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(nested.map(\.relativePath), [".obsidian/app.json"])
     }
 
+    /// Issue #267: sort by name / created / modified, both directions, folders first.
+    func testFileBrowserSortOptions() throws {
+        let fm = FileManager.default
+        let vault = fm.temporaryDirectory.appendingPathComponent("sort-files-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: vault) }
+        try fm.createDirectory(at: vault.appendingPathComponent("Zdir", isDirectory: true), withIntermediateDirectories: true)
+        let base = Date(timeIntervalSince1970: 1_700_000_000)
+        // created order: b, c, a; modified order: b, a, c. Modified stays >= created
+        // because setting an earlier mtime also pulls the creation date back.
+        let specs: [(String, TimeInterval, TimeInterval)] = [("a.md", 200, 300), ("b.md", 100, 200), ("c.md", 150, 400)]
+        for (name, created, modified) in specs {
+            let url = vault.appendingPathComponent(name)
+            fm.createFile(atPath: url.path, contents: nil)
+            try fm.setAttributes([.creationDate: base.addingTimeInterval(created),
+                                  .modificationDate: base.addingTimeInterval(modified)], ofItemAtPath: url.path)
+        }
+        func names(_ field: FileSortField, _ asc: Bool) throws -> [String] {
+            try FileBrowserView.listContents(of: vault, parentRelativePath: "", sort: FileSort(field: field, ascending: asc)).map(\.name)
+        }
+        XCTAssertEqual(try names(.name, true), ["Zdir", "a.md", "b.md", "c.md"])
+        XCTAssertEqual(try names(.name, false), ["Zdir", "c.md", "b.md", "a.md"])
+        XCTAssertEqual(try names(.created, true), ["Zdir", "b.md", "c.md", "a.md"])
+        XCTAssertEqual(try names(.created, false), ["Zdir", "a.md", "c.md", "b.md"])
+        XCTAssertEqual(try names(.modified, true), ["Zdir", "b.md", "a.md", "c.md"])
+        XCTAssertEqual(try names(.modified, false), ["Zdir", "c.md", "a.md", "b.md"])
+    }
+
     // MARK: - RepositoryPushRunner / pushOnly / syncRepository (Issue #32)
 
     /// A status entry that is already staged — the fake never mutates its
@@ -10644,6 +10802,117 @@ final class SyncMDTests: XCTestCase {
         XCTAssertFalse(fm.fileExists(atPath: originURL.path), "Hook proves any post-push verification fetch would fail")
     }
 
+    /// Issue #201: a branch pushed from another machine shows up after a
+    /// fetch, checks out as a local branch tracking it, and later pulls and
+    /// pushes go to that upstream. A dirty tree blocks the checkout, and an
+    /// existing local branch of that name is reused instead of duplicated.
+    func testCheckoutRemoteOnlyBranchCreatesTrackingBranchThatPullsAndPushes() async throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("SyncMD-RemoteCheckout-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: root) }
+        let seedURL = root.appendingPathComponent("seed", isDirectory: true)
+        let originURL = root.appendingPathComponent("origin.git", isDirectory: true)
+        try fm.createDirectory(at: seedURL, withIntermediateDirectories: true)
+        var seedRepo: OpaquePointer?
+        XCTAssertEqual(git_repository_init(&seedRepo, seedURL.path, 0), 0)
+        if let seedRepo { git_repository_free(seedRepo) }
+        let seed = LocalGitService(localURL: seedURL)
+        try "base\n".write(to: seedURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await seed.stage(path: "README.md")
+        let baseSHA = try await seed.commitLocal(message: "Base", authorName: "Tests", authorEmail: "tests@example.com")
+        try makeBareOrigin(at: originURL, copyingObjectsFrom: seedURL, headSHA: baseSHA)
+        let originRemote = originURL.absoluteString
+        let branch = "desktop/feature-x"
+        let remoteBranch = "origin/\(branch)"
+
+        func clone(_ name: String, branch: String) async throws -> (LocalGitService, URL) {
+            let url = root.appendingPathComponent(name, isDirectory: true)
+            let service = LocalGitService(localURL: url)
+            _ = try await service.clone(remoteURL: originRemote, pat: "", branch: branch)
+            return (service, url)
+        }
+        func readme(_ url: URL) throws -> String {
+            try String(contentsOf: url.appendingPathComponent("README.md"), encoding: .utf8)
+        }
+
+        let (phone, phoneURL) = try await clone("phone", branch: "main")
+
+        // Another machine pushes a new branch.
+        let (desktop, desktopURL) = try await clone("desktop", branch: "main")
+        try "feature\n".write(to: desktopURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await desktop.stage(path: "README.md")
+        let featureSHA = try await desktop.commitLocal(message: "Feature", authorName: "Tests", authorEmail: "tests@example.com")
+        try await desktop.pushHeadToNewBranch(name: branch, pat: "")
+
+        let beforeFetch = try await phone.listBranches()
+        XCTAssertTrue(beforeFetch.remoteOnly.isEmpty)
+        try await phone.fetchRemote(pat: "")
+        let afterFetch = try await phone.listBranches()
+        XCTAssertEqual(afterFetch.remoteOnly.map(\.shortName), [remoteBranch])
+
+        // Uncommitted changes block the checkout and create no branch.
+        try "dirty\n".write(to: phoneURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        do {
+            try await phone.checkoutRemoteBranch(remoteName: remoteBranch)
+            XCTFail("A dirty working tree must block checking out a remote branch")
+        } catch LocalGitError.checkoutBlockedByLocalChanges {}
+        let blocked = try await phone.listBranches()
+        XCTAssertEqual(blocked.local.map(\.shortName), ["main"])
+        XCTAssertEqual(try readme(phoneURL), "dirty\n")
+        try "base\n".write(to: phoneURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+
+        // Check out: local branch with the same name, tracking the remote.
+        let localName = try await phone.checkoutRemoteBranch(remoteName: remoteBranch)
+        XCTAssertEqual(localName, branch)
+        let checkedOut = try await phone.repoInfo()
+        XCTAssertEqual(checkedOut.branch, branch)
+        XCTAssertEqual(checkedOut.commitSHA, featureSHA)
+        XCTAssertEqual(try readme(phoneURL), "feature\n")
+        let inventory = try await phone.listBranches()
+        let current = try XCTUnwrap(inventory.local.first(where: \.isCurrent))
+        XCTAssertEqual(current.shortName, branch)
+        XCTAssertEqual(current.upstreamShortName, remoteBranch)
+        XCTAssertEqual(current.aheadBy, 0)
+        XCTAssertEqual(current.behindBy, 0)
+        XCTAssertTrue(inventory.remoteOnly.isEmpty)
+
+        // Push goes to the upstream branch.
+        try "phone\n".write(to: phoneURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await phone.stage(path: "README.md")
+        let phoneSHA = try await phone.commitLocal(message: "Phone", authorName: "Tests", authorEmail: "tests@example.com")
+        try await phone.pushCurrentBranch(pat: "", expectedBranch: branch)
+        let (laptop, laptopURL) = try await clone("laptop", branch: branch)
+        let laptopInfo = try await laptop.repoInfo()
+        XCTAssertEqual(laptopInfo.commitSHA, phoneSHA)
+        XCTAssertEqual(try readme(laptopURL), "phone\n")
+
+        // Pull comes from the upstream branch.
+        try "laptop\n".write(to: laptopURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await laptop.stage(path: "README.md")
+        let laptopSHA = try await laptop.commitLocal(message: "Laptop", authorName: "Tests", authorEmail: "tests@example.com")
+        try await laptop.pushCurrentBranch(pat: "", expectedBranch: branch)
+        let pull = try await phone.executePullOnly(pat: "", expectedBranch: branch)
+        XCTAssertEqual(pull.plan.action, .fastForward)
+        XCTAssertEqual(pull.pullResult?.newCommitSHA, laptopSHA)
+        XCTAssertEqual(try readme(phoneURL), "laptop\n")
+
+        // An existing local branch is checked out, not duplicated or moved.
+        try await phone.switchBranch(name: "main")
+        XCTAssertEqual(try readme(phoneURL), "base\n")
+        try await phone.checkoutRemoteBranch(remoteName: remoteBranch)
+        let reused = try await phone.repoInfo()
+        XCTAssertEqual(reused.branch, branch)
+        XCTAssertEqual(reused.commitSHA, laptopSHA)
+        let reusedInventory = try await phone.listBranches()
+        XCTAssertEqual(reusedInventory.local.map(\.shortName).sorted(), [branch, "main"])
+        XCTAssertEqual(try readme(phoneURL), "laptop\n")
+
+        do {
+            try await phone.checkoutRemoteBranch(remoteName: "origin/missing")
+            XCTFail("A missing remote branch must fail")
+        } catch LocalGitError.branchNotFound {}
+    }
+
     func testLocalGitPushCurrentBranchRemainsSuccessfulWhenOriginBecomesUnavailableAfterAcceptance() async throws {
         let fm = FileManager.default
         let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-AheadPushAccepted")
@@ -11113,7 +11382,9 @@ final class SyncMDTests: XCTestCase {
         coordinator.setAutomaticallyPushLocalChanges(true)
 
         let flight = Task { await coordinator.reconcile(repoID: repo.id) }
-        await fulfillment(of: [commitStarted], timeout: 2)
+        // A hang guard, not a speed check: on a cold CI simulator the fixture
+        // can take several seconds to reach the commit boundary.
+        await fulfillment(of: [commitStarted], timeout: 10)
         coordinator.setAutomaticallyPushLocalChanges(false)
         await commitGate.open()
         let result = await flight.value
@@ -11484,20 +11755,28 @@ private func makeLFSLockingRepo(attributes: String = "") throws -> URL {
 
 private final class MockGitLFSTransport: GitLFSHTTPTransport, @unchecked Sendable {
     typealias Handler = (URLRequest, Data?) async throws -> (Data, Int)
+    typealias HeadersHandler = (URLRequest, Data?) async throws -> (Data, Int, [String: String])
 
-    private let handler: Handler
+    private let handler: HeadersHandler
 
     init(handler: @escaping Handler) {
-        self.handler = handler
+        self.handler = { request, body in
+            let (data, status) = try await handler(request, body)
+            return (data, status, [:])
+        }
+    }
+
+    init(headersHandler: @escaping HeadersHandler) {
+        self.handler = headersHandler
     }
 
     func response(for request: URLRequest, body: Data?) async throws -> (Data, HTTPURLResponse) {
-        let (data, statusCode) = try await handler(request, body)
+        let (data, statusCode, headers) = try await handler(request, body)
         let response = HTTPURLResponse(
             url: request.url!,
             statusCode: statusCode,
             httpVersion: nil,
-            headerFields: nil
+            headerFields: headers
         )!
         return (data, response)
     }
@@ -11897,6 +12176,7 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
     var branchInventoryResult: BranchInventory = .empty
     var createdBranches: [String] = []
     var switchedBranches: [String] = []
+    var checkedOutRemoteBranches: [String] = []
     var deletedBranches: [String] = []
     var mergeResult: MergeResult = MergeResult(kind: .upToDate, sourceBranch: "main", newCommitSHA: "")
     var revertResult: RevertResult = RevertResult(kind: .reverted, targetOID: "", newCommitSHA: nil)
@@ -11913,6 +12193,8 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
     var lfsAutoTrackingCandidatePathRequests: [[String]?] = []
     var cloneResults: [Result<LocalCloneResult, Error>] = []
     var cloneRemoteURLs: [String] = []
+    var cloneGate: AsyncGate?
+    var cloneStarted = false
     var setRemoteURLCalls: [(name: String, url: String)] = []
     var setRemoteURLGate: AsyncGate?
     var pullPlanError: Error?
@@ -11968,6 +12250,8 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
 
     func clone(remoteURL: String, pat: String, branch: String?) async throws -> LocalCloneResult {
         cloneRemoteURLs.append(remoteURL)
+        cloneStarted = true
+        if let cloneGate { await cloneGate.wait() }
         if !cloneResults.isEmpty {
             switch cloneResults.removeFirst() {
             case .success(let result):
@@ -12080,6 +12364,13 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
     func switchBranch(name: String) async throws {
         switchedBranches.append(name)
         adoptHEAD(repoInfoResult.commitSHA, branch: name)
+    }
+
+    func checkoutRemoteBranch(remoteName: String) async throws -> String {
+        checkedOutRemoteBranches.append(remoteName)
+        let localName = String(remoteName.split(separator: "/", maxSplits: 1).last ?? Substring(remoteName))
+        adoptHEAD(repoInfoResult.commitSHA, branch: localName)
+        return localName
     }
 
     func deleteBranch(name: String) async throws {
@@ -12324,283 +12615,6 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
     }
 }
 
-final class OnboardingAnalyticsEventModelTests: XCTestCase {
-    func testPayloadEncodesOnlyCoarseOnboardingProperties() {
-        let event = OnboardingAnalyticsEvent(
-            name: .onboardingCompleted,
-            properties: OnboardingAnalyticsProperties(
-                appVersion: "1.7.0",
-                buildNumber: "2026053001",
-                platform: .iOS,
-                onboardingStep: .ready,
-                authMethod: .githubOAuth,
-                saveLocationPreference: .customFolder
-            )
-        )
-
-        let payload = event.encodedPayload()
-
-        XCTAssertEqual(payload.eventName, "sync_onboarding_completed")
-        XCTAssertEqual(payload.properties[.appVersion], .string("1.7.0"))
-        XCTAssertEqual(payload.properties[.buildNumber], .string("2026053001"))
-        XCTAssertEqual(payload.properties[.platform], .string("ios"))
-        XCTAssertEqual(payload.properties[.onboardingStep], .string("ready"))
-        XCTAssertEqual(payload.properties[.authMethod], .string("github_oauth"))
-        XCTAssertEqual(payload.properties[.saveLocationPreference], .string("custom_folder"))
-        XCTAssertNil(payload.properties[.errorCategory])
-    }
-
-    func testInvalidFreeFormMetadataIsDropped() {
-        let properties = OnboardingAnalyticsProperties(
-            appVersion: "1.7.0-beta",
-            buildNumber: "build-123"
-        )
-
-        XCTAssertTrue(properties.encodedProperties().isEmpty)
-    }
-
-    func testPaywallPropertiesEncodeContextProductAndOutcome() {
-        let event = OnboardingAnalyticsEvent(
-            name: .paywallPurchaseCompleted,
-            properties: OnboardingAnalyticsProperties(
-                errorCategory: .productUnavailable,
-                paywallContext: .vaultCheck,
-                productId: .lifetime,
-                purchaseOutcome: .failed
-            )
-        )
-
-        let payload = event.encodedPayload()
-
-        XCTAssertEqual(payload.eventName, "sync_paywall_purchase_completed")
-        XCTAssertEqual(payload.properties[.paywallContext], .string("vault_check"))
-        XCTAssertEqual(payload.properties[.productId], .string("gitsync.md.lifetime"))
-        XCTAssertEqual(payload.properties[.purchaseOutcome], .string("failed"))
-        XCTAssertEqual(payload.properties[.errorCategory], .string("product_unavailable"))
-    }
-
-    @MainActor
-    func testPaywallProductIDMatchesStoreProduct() {
-        XCTAssertEqual(OnboardingAnalyticsProductID.lifetime.rawValue, AppUnlock.productID)
-    }
-}
-
-final class OnboardingAnalyticsClientTests: XCTestCase {
-    func testOfflineTransportPersistsQueuedPayloadWithStableMetadata() async {
-        let defaults = TestOnboardingAnalyticsDefaults()
-        let queueKey = "onboarding.analytics.test.offline.\(UUID().uuidString)"
-        let client = OnboardingAnalyticsClient(
-            transport: OfflineOnboardingAnalyticsTransport(),
-            defaults: defaults,
-            queueKey: queueKey,
-            isEnabled: true,
-            retryDelayNanoseconds: 0,
-            metadataProvider: {
-                OnboardingAnalyticsAppMetadata(appVersion: "1.7.0", buildNumber: "123", platform: .iOS)
-            }
-        )
-
-        client.trackOnboardingStepViewed(.saveLocation)
-        await client.flushAndWait()
-
-        let queued = await client.queuedPayloads()
-        XCTAssertEqual(queued.count, 1)
-        XCTAssertNotNil(queued.first?.eventId)
-        XCTAssertEqual(queued.first?.eventName, "sync_onboarding_step_viewed")
-        XCTAssertEqual(queued.first?.properties[.appVersion], .string("1.7.0"))
-        XCTAssertEqual(queued.first?.properties[.buildNumber], .string("123"))
-        XCTAssertEqual(queued.first?.properties[.platform], .string("ios"))
-        XCTAssertEqual(queued.first?.properties[.onboardingStep], .string("save_location"))
-        XCTAssertNotNil(defaults.data(forKey: queueKey))
-    }
-
-    func testSuccessfulTransportDrainsQueue() async {
-        let defaults = TestOnboardingAnalyticsDefaults()
-        let transport = RecordingOnboardingAnalyticsTransport()
-        let client = OnboardingAnalyticsClient(
-            transport: transport,
-            defaults: defaults,
-            queueKey: "onboarding.analytics.test.success.\(UUID().uuidString)",
-            isEnabled: true,
-            retryDelayNanoseconds: 0,
-            metadataProvider: {
-                OnboardingAnalyticsAppMetadata(appVersion: "1.7.0", buildNumber: "123", platform: .iOS)
-            }
-        )
-
-        client.trackOnboardingCompleted(
-            authMethod: .githubOAuth,
-            saveLocationPreference: .customFolder
-        )
-        await client.flushAndWait()
-
-        let queuedPayloads = await client.queuedPayloads()
-        XCTAssertTrue(queuedPayloads.isEmpty)
-        let payloads = await transport.payloadsValue()
-        XCTAssertEqual(payloads.count, 1)
-        XCTAssertEqual(payloads.first?.eventName, "sync_onboarding_completed")
-        XCTAssertEqual(payloads.first?.properties[.authMethod], .string("github_oauth"))
-        XCTAssertEqual(payloads.first?.properties[.saveLocationPreference], .string("custom_folder"))
-    }
-
-    // MARK: - Brutal Typography Tokens (Issue #16)
-
-    func testBrutalTypeTokensMapToNearestSystemTextStyles() {
-        // Text-scale tokens must be backed by system text styles (native
-        // Dynamic Type), mapped to the nearest default size per issue #16.
-        let expected: [BType: Font.TextStyle] = [
-            .displayMd: .largeTitle,
-            .titleLg: .title3,
-            .titleMd: .headline,
-            .body: .callout,
-            .bodySm: .subheadline,
-            .monoLg: .body,
-            .mono: .subheadline,
-            .monoSm: .footnote,
-            .monoCaption: .caption,
-        ]
-        for (token, textStyle) in expected {
-            XCTAssertEqual(token.backing, .textStyle(textStyle), "token \(token) should be backed by \(textStyle)")
-        }
-    }
-
-    func testBrutalTypeDisplayTokensScaleRelativeToLargeTitles() {
-        // Oversized display tokens have no covering system text style; they
-        // must carry their legacy base size plus a relative-to text style so
-        // @ScaledMetric can scale them.
-        XCTAssertEqual(BType.hero.backing, .display(baseSize: 72, relativeTo: .largeTitle))
-        XCTAssertEqual(BType.displayLg.backing, .display(baseSize: 48, relativeTo: .largeTitle))
-        XCTAssertEqual(BType.monoHero.backing, .display(baseSize: 42, relativeTo: .largeTitle))
-        XCTAssertEqual(BType.spine.backing, .display(baseSize: 40, relativeTo: .largeTitle))
-        XCTAssertEqual(BType.displaySm.backing, .display(baseSize: 26, relativeTo: .title))
-    }
-
-    func testBrutalTypeSemanticBackingReproducesLegacySizesAtDefaultCategory() {
-        // At the default content size category the semantic backing must
-        // render the exact legacy fixed sizes (no visual drift at .large).
-        let traits = UITraitCollection(preferredContentSizeCategory: .large)
-        let legacySizes: [BType: CGFloat] = [
-            .displayMd: 34,
-            .titleLg: 20,
-            .titleMd: 17,
-            .body: 16,
-            .bodySm: 15,
-            .monoLg: 17,
-            .mono: 15,
-            .monoSm: 13,
-            .monoCaption: 12,
-        ]
-        for (token, legacySize) in legacySizes {
-            guard case .textStyle(let textStyle) = token.backing else {
-                XCTFail("\(token) should be a text-style token")
-                continue
-            }
-            // SwiftUI `.caption` renders UIKit's 12pt `caption1` metric.
-            let uiKitStyles: [Font.TextStyle: UIFont.TextStyle] = [
-                .largeTitle: .largeTitle, .title3: .title3, .headline: .headline,
-                .callout: .callout, .subheadline: .subheadline, .body: .body,
-                .footnote: .footnote, .caption: .caption1, .caption2: .caption2,
-            ]
-            let uiKitStyle = uiKitStyles[textStyle] ?? .body
-            let rendered = UIFont.preferredFont(forTextStyle: uiKitStyle, compatibleWith: traits).pointSize
-            XCTAssertEqual(rendered, legacySize, accuracy: 0.01, "\(token) drifted from legacy size \(legacySize)")
-        }
-    }
-
-    func testBrutalTypePreservesMonospacedDesignIdentity() {
-        // The brutalist look leans on monospaced chrome text; the mono token
-        // family must keep `design: .monospaced` through the conversion.
-        for token in [BType.monoHero, .monoLg, .mono, .monoSm, .monoCaption] {
-            XCTAssertEqual(token.design, .monospaced, "\(token) must stay monospaced")
-        }
-        for token in [BType.hero, .displayLg, .displaySm, .displayMd, .spine, .titleLg, .titleMd, .body, .bodySm] {
-            XCTAssertEqual(token.design, .default, "\(token) must stay default-design")
-        }
-    }
-
-    func testBrutalTypeWeightsPreserveBrutalistHierarchy() {
-        XCTAssertEqual(BType.hero.weight, .black)
-        XCTAssertEqual(BType.displayLg.weight, .black)
-        XCTAssertEqual(BType.monoHero.weight, .black)
-        XCTAssertEqual(BType.spine.weight, .black)
-        XCTAssertEqual(BType.displaySm.weight, .black)
-        XCTAssertEqual(BType.displayMd.weight, .black)
-        XCTAssertEqual(BType.titleLg.weight, .bold)
-        XCTAssertEqual(BType.titleMd.weight, .semibold)
-        XCTAssertEqual(BType.body.weight, .regular)
-        XCTAssertEqual(BType.bodySm.weight, .regular)
-        XCTAssertEqual(BType.monoLg.weight, .medium)
-        XCTAssertEqual(BType.mono.weight, .medium)
-        XCTAssertEqual(BType.monoSm.weight, .medium)
-        XCTAssertEqual(BType.monoCaption.weight, .bold)
-    }
-
-    func testEditorTypographyScalesWithDynamicTypeWithinClamps() {
-        // Default content size reproduces the shipped 13pt editor size exactly.
-        XCTAssertEqual(BEditorType.scaledSize(for: .large), BEditorType.baseSize)
-
-        // Growth is monotonic across the full category ladder…
-        let ladder: [ContentSizeCategory] = [
-            .extraSmall, .small, .medium, .large, .extraLarge, .extraExtraLarge,
-            .extraExtraExtraLarge, .accessibilityMedium, .accessibilityLarge,
-            .accessibilityExtraLarge, .accessibilityExtraExtraLarge,
-            .accessibilityExtraExtraExtraLarge,
-        ]
-        let sizes = ladder.map(BEditorType.scaledSize(for:))
-        for (smaller, larger) in zip(sizes, sizes.dropFirst()) {
-            XCTAssertLessThanOrEqual(smaller, larger, "editor size must never decrease up the ladder")
-        }
-
-        // …and bounded by the documented clamps.
-        for size in sizes {
-            XCTAssertGreaterThanOrEqual(size, BEditorType.minSize)
-            XCTAssertLessThanOrEqual(size, BEditorType.maxSize)
-        }
-
-        // Large accessibility sizes saturate at the conservative max.
-        XCTAssertEqual(BEditorType.scaledSize(for: .accessibilityExtraExtraExtraLarge), BEditorType.maxSize)
-    }
-}
-
-private final class TestOnboardingAnalyticsDefaults: OnboardingAnalyticsDefaultsStoring, @unchecked Sendable {
-    private let queue = DispatchQueue(label: "test.onboarding.analytics.defaults")
-    private var storage: [String: Any] = [:]
-
-    func data(forKey defaultName: String) -> Data? {
-        queue.sync { storage[defaultName] as? Data }
-    }
-
-    func string(forKey defaultName: String) -> String? {
-        queue.sync { storage[defaultName] as? String }
-    }
-
-    func set(_ value: Any?, forKey defaultName: String) {
-        queue.sync {
-            if let value {
-                storage[defaultName] = value
-            } else {
-                storage.removeValue(forKey: defaultName)
-            }
-        }
-    }
-
-    func removeObject(forKey defaultName: String) {
-        queue.sync { _ = storage.removeValue(forKey: defaultName) }
-    }
-}
-
-private actor RecordingOnboardingAnalyticsTransport: OnboardingAnalyticsTransport {
-    private var payloads: [OnboardingAnalyticsPayload] = []
-
-    func send(_ payload: OnboardingAnalyticsPayload) async throws {
-        payloads.append(payload)
-    }
-
-    func payloadsValue() -> [OnboardingAnalyticsPayload] {
-        payloads
-    }
-}
-
 private actor EventRecorder {
     private var events: [String] = []
     func append(_ event: String) { events.append(event) }
@@ -12693,6 +12707,7 @@ private final class SerializationProbeRepository: GitRepositoryProtocol, @unchec
     func listBranches() async throws -> BranchInventory { fatalError() }
     func createBranch(name: String) async throws { fatalError() }
     func switchBranch(name: String) async throws { fatalError() }
+    func checkoutRemoteBranch(remoteName: String) async throws -> String { fatalError() }
     func deleteBranch(name: String) async throws { fatalError() }
     func mergeBranch(name: String, authorName: String, authorEmail: String) async throws -> MergeResult { fatalError() }
     func pushCurrentBranch(pat: String, expectedBranch: String?, safetyExpectation: PushSafetyExpectation?) async throws { fatalError() }
@@ -14456,5 +14471,1663 @@ final class StaleWorktreeAfterPullTests: XCTestCase {
 
         _ = await state.pullWithRebase(repoID: fixture.repoConfig.id, showsProgressDelay: false)
         XCTAssertEqual(state.pullOutcomeByRepo[fixture.repoConfig.id]?.kind, .workingTreeBehind)
+    }
+}
+
+/// Issue #180: pull failed with "Lock HEAD for fast-forward: failed to lock
+/// file". Ref locks are retried briefly, this app's own leftover locks are
+/// cleaned up, and a foreign lock is reported with its full path and reason.
+final class Issue180RefLockTests: XCTestCase {
+    private struct Fixture {
+        let repoURL: URL
+        let originURL: URL
+        let baseSHA: String
+        let remoteSHA: String
+        var gitDir: URL { repoURL.appendingPathComponent(".git", isDirectory: true) }
+
+        func cleanup() {
+            try? FileManager.default.removeItem(at: repoURL)
+            try? FileManager.default.removeItem(at: originURL)
+        }
+    }
+
+    /// A clean clone whose remote is one commit ahead: a plain fast-forward.
+    private func makeFastForwardFixture(_ name: String) async throws -> Fixture {
+        let fm = FileManager.default
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-\(name)")
+        let originURL = fm.temporaryDirectory.appendingPathComponent(
+            "SyncMD-\(name)-Origin-\(UUID().uuidString)", isDirectory: true
+        )
+        let setup = LocalGitService(localURL: repoURL)
+        let fileURL = repoURL.appendingPathComponent("README.md")
+        try "base\n".write(to: fileURL, atomically: true, encoding: .utf8)
+        try await setup.stage(path: "README.md")
+        let baseSHA = try await setup.commitLocal(message: "Base", authorName: "Tests", authorEmail: "tests@example.com")
+        try "remote\n".write(to: fileURL, atomically: true, encoding: .utf8)
+        try await setup.stage(path: "README.md")
+        let remoteSHA = try await setup.commitLocal(message: "Remote", authorName: "Tests", authorEmail: "tests@example.com")
+        try makeBareOrigin(at: originURL, copyingObjectsFrom: repoURL, headSHA: remoteSHA)
+        try setLocalAndRemoteTrackingRefs(repoURL: repoURL, localSHA: baseSHA, remoteSHA: baseSHA)
+        try checkoutHeadTree(repoURL: repoURL)
+        try await setup.setRemoteURL(name: "origin", url: "file://localhost\(originURL.path)")
+        return Fixture(repoURL: repoURL, originURL: originURL, baseSHA: baseSHA, remoteSHA: remoteSHA)
+    }
+
+    private func gitDirPath(_ fixture: Fixture) throws -> String {
+        var repo: OpaquePointer?
+        defer { if let repo { git_repository_free(repo) } }
+        XCTAssertEqual(git_repository_open(&repo, fixture.repoURL.path), 0)
+        let path = String(cString: try XCTUnwrap(git_repository_path(repo)))
+        return path.hasSuffix("/") ? path : path + "/"
+    }
+
+    /// Without `recordedPath` the entry holds the absolute path, as earlier
+    /// builds wrote it. `installID` defaults to this install's; pass nil for
+    /// an entry from a pre-release build, which counts as another install's.
+    private func journalEntry(
+        forFileAt path: String,
+        session: String,
+        recordedPath: String? = nil,
+        installID: String? = GitOwnLockJournal.installID
+    ) throws -> GitOwnLockJournal.Entry {
+        var info = stat()
+        XCTAssertEqual(lstat(path, &info), 0, path)
+        return GitOwnLockJournal.Entry(
+            session: session,
+            pid: 1,
+            path: recordedPath ?? path,
+            device: Int64(info.st_dev),
+            inode: UInt64(info.st_ino),
+            birthSeconds: Int(info.st_birthtimespec.tv_sec),
+            birthNanoseconds: Int(info.st_birthtimespec.tv_nsec),
+            installID: installID
+        )
+    }
+
+    private func readJournal(gitDir: String) throws -> [GitOwnLockJournal.Entry] {
+        let data = try Data(contentsOf: URL(fileURLWithPath: gitDir + GitOwnLockJournal.fileName))
+        return try JSONDecoder().decode([GitOwnLockJournal.Entry].self, from: data)
+    }
+
+    private func writeJournal(_ entries: [GitOwnLockJournal.Entry], gitDir: String) throws {
+        try JSONEncoder().encode(entries)
+            .write(to: URL(fileURLWithPath: gitDir + GitOwnLockJournal.fileName))
+    }
+
+    private func assertNoLockFiles(_ fixture: Fixture, file: StaticString = #filePath, line: UInt = #line) {
+        let fm = FileManager.default
+        for relative in ["HEAD.lock", "refs/heads/main.lock", "index.lock", GitOwnLockJournal.fileName] {
+            XCTAssertFalse(fm.fileExists(atPath: fixture.gitDir.appendingPathComponent(relative).path),
+                           "\(relative) must not be left behind", file: file, line: line)
+        }
+    }
+
+    func testFastForwardRemovesOwnLocksLeftByCrashedRun() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180CrashedRun")
+        defer { fixture.cleanup() }
+        let gitDir = try gitDirPath(fixture)
+        // What a fast-forward killed mid-checkout leaves: all three locks,
+        // recorded by an earlier run of the app.
+        var entries: [GitOwnLockJournal.Entry] = []
+        for relative in ["HEAD.lock", "refs/heads/main.lock", "index.lock"] {
+            let path = gitDir + relative
+            try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: path))
+            entries.append(try journalEntry(forFileAt: path, session: "earlier-run"))
+        }
+        try writeJournal(entries, gitDir: gitDir)
+
+        let execution = try await LocalGitService(localURL: fixture.repoURL)
+            .executePullOnly(pat: "", expectedBranch: "main")
+
+        XCTAssertEqual(execution.plan.action, .fastForward)
+        XCTAssertEqual(execution.pullResult?.updated, true)
+        XCTAssertEqual(execution.pullResult?.newCommitSHA, fixture.remoteSHA)
+        let info = try await LocalGitService(localURL: fixture.repoURL).repoInfo()
+        XCTAssertEqual(info.commitSHA, fixture.remoteSHA)
+        assertNoLockFiles(fixture)
+    }
+
+    /// The status query runs without the repository lease, so it never
+    /// removes anything: it hides the app's own stale lock (the next Git
+    /// operation removes it under the lease) and shows a foreign one.
+    func testLockStatusHidesOwnStaleLockWithoutRemovingIt() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180LockStatus")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headLock = gitDir + "HEAD.lock"
+        let branchLock = gitDir + "refs/heads/main.lock"
+        try Data().write(to: URL(fileURLWithPath: headLock))
+        try Data().write(to: URL(fileURLWithPath: branchLock))
+        let headEntry = try journalEntry(forFileAt: headLock, session: "earlier-run")
+        let branchEntry = try journalEntry(forFileAt: branchLock, session: "earlier-run")
+        // Someone else re-created the branch lock after the crash: a different
+        // file at the recorded path, which must never be removed for them.
+        try fm.removeItem(atPath: branchLock)
+        try Data("foreign\n".utf8).write(to: URL(fileURLWithPath: branchLock))
+        try writeJournal([headEntry, branchEntry], gitDir: gitDir)
+
+        let status = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+
+        XCTAssertTrue(fm.fileExists(atPath: headLock), "A status query never removes a lock")
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [headEntry, branchEntry], "nor rewrites the journal")
+        XCTAssertEqual(status?.fileName, "main.lock", "Only the foreign lock is shown to the user")
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [headLock])
+        XCTAssertTrue(fm.fileExists(atPath: branchLock), "A replaced lock file is someone else's")
+    }
+
+    /// The Git tab hides the app's own stale locks, so every leased
+    /// operation must clear them, not only a pull: a branch switch after a
+    /// crashed fast-forward would otherwise fail with no Remove Lock card.
+    func testEveryLeasedOperationClearsOwnStaleLocksFirst() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180LeasedRecovery")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        var entries: [GitOwnLockJournal.Entry] = []
+        for relative in ["HEAD.lock", "refs/heads/main.lock", "index.lock"] {
+            let path = gitDir + relative
+            try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: path))
+            entries.append(try journalEntry(forFileAt: path, session: "earlier-run", recordedPath: relative))
+        }
+        try writeJournal(entries, gitDir: gitDir)
+        let status = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertNil(status, "Own stale locks are hidden from the Git tab")
+
+        // Creating and switching branches take no journalled lock of their own.
+        let serialized = SerializedGitRepository(
+            base: LocalGitService(localURL: fixture.repoURL), localURL: fixture.repoURL
+        )
+        try await serialized.createBranch(name: "feature")
+        try await serialized.switchBranch(name: "feature")
+
+        for relative in ["HEAD.lock", "refs/heads/main.lock", "index.lock", GitOwnLockJournal.fileName] {
+            XCTAssertFalse(fm.fileExists(atPath: gitDir + relative), "\(relative) must be cleared")
+        }
+        let info = try await LocalGitService(localURL: fixture.repoURL).repoInfo()
+        XCTAssertEqual(info.branch, "feature")
+    }
+
+    /// A lock that recovery could not remove must not stay hidden: the pull
+    /// error tells the user to remove it from the Git tab.
+    func testOwnStaleLockIsShownOnceRecoveryFailsToRemoveIt() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180FailedRecovery")
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headsDir = gitDir + "refs/heads"
+        defer {
+            try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: headsDir)
+            fixture.cleanup()
+        }
+        let branchLock = gitDir + "refs/heads/main.lock"
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: branchLock))
+        let entry = try journalEntry(forFileAt: branchLock, session: "earlier-run",
+                                     recordedPath: "refs/heads/main.lock")
+        try writeJournal([entry], gitDir: gitDir)
+        let hidden = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertNil(hidden, "Hidden while recovery may still remove it")
+
+        // The lock can't be unlinked from a read-only folder.
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: headsDir)
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: branchLock))
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [entry], "The entry stays for a later retry")
+
+        let shown = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertEqual(shown?.fileName, "main.lock", "The user must get the Remove Lock card")
+
+        // Once recovery succeeds, it is gone for good.
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: headsDir)
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [branchLock])
+        let cleared = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertNil(cleared)
+    }
+
+    /// On a device the vault URL starts `/var/mobile/...` while libgit2
+    /// reports `/private/var/mobile/...`. The lease-time recovery builds its
+    /// path from the vault URL, the Git tab from libgit2; a failed removal
+    /// must still surface. A symlinked vault path stands in for `/var`.
+    func testFailedRecoveryThroughSymlinkedVaultPathIsShown() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180SymlinkedRecovery")
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headsDir = gitDir + "refs/heads"
+        let alias = fm.temporaryDirectory.appendingPathComponent("Issue180Alias-\(UUID().uuidString)")
+        try fm.createSymbolicLink(at: alias, withDestinationURL: fixture.repoURL)
+        defer {
+            try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: headsDir)
+            try? fm.removeItem(at: alias)
+            fixture.cleanup()
+        }
+        let branchLock = gitDir + "refs/heads/main.lock"
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: branchLock))
+        let entry = try journalEntry(forFileAt: branchLock, session: "earlier-run",
+                                     recordedPath: "refs/heads/main.lock")
+        try writeJournal([entry], gitDir: gitDir)
+
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: headsDir)
+        LocalGitService.recoverOwnStaleLocks(localURL: alias)
+        XCTAssertTrue(fm.fileExists(atPath: branchLock))
+
+        let shown = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertEqual(shown?.fileName, "main.lock", "The user must get the Remove Lock card")
+        let shownViaAlias = await LocalGitService(localURL: alias).indexLockStatus()
+        XCTAssertEqual(shownViaAlias?.fileName, "main.lock")
+
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: headsDir)
+        LocalGitService.recoverOwnStaleLocks(localURL: alias)
+        XCTAssertFalse(fm.fileExists(atPath: branchLock))
+    }
+
+    func testFastForwardReportsForeignHEADLockWithPathAndReason() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180ForeignLock")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headLock = gitDir + "HEAD.lock"
+        try Data().write(to: URL(fileURLWithPath: headLock))
+        let created = Date().addingTimeInterval(-600)
+        try fm.setAttributes([.creationDate: created, .modificationDate: created], ofItemAtPath: headLock)
+
+        do {
+            _ = try await LocalGitService(localURL: fixture.repoURL).executePullOnly(pat: "", expectedBranch: "main")
+            XCTFail("A HEAD.lock held by another Git client must stop the fast-forward")
+        } catch LocalGitError.lockFileUnavailable(let path, let existedSince, _) {
+            XCTAssertEqual(path, headLock)
+            let since = try XCTUnwrap(existedSince, "The reason says the lock file already exists")
+            XCTAssertEqual(since.timeIntervalSince1970, created.timeIntervalSince1970, accuracy: 2,
+                           "The message reports the lock file's real creation time")
+            let message = LocalGitError.lockFileUnavailable(path: path, existedSince: existedSince, reason: "")
+                .localizedDescription
+            XCTAssertTrue(message.contains("Could not lock .git/HEAD.lock:"), message)
+            XCTAssertFalse(message.contains(headLock), "The message shows the path from .git on: \(message)")
+            XCTAssertTrue(message.contains("already exists"), message)
+            let relative = since.formatted(.relative(presentation: .named))
+            XCTAssertTrue(message.contains("(created \(relative))"), message)
+            XCTAssertFalse(relative.contains("now"), "A 10-minute-old lock must not read as just created: \(relative)")
+        }
+        XCTAssertTrue(fm.fileExists(atPath: headLock), "A lock without a journal entry is never removed automatically")
+        XCTAssertFalse(fm.fileExists(atPath: gitDir + "refs/heads/main.lock"))
+        XCTAssertFalse(fm.fileExists(atPath: gitDir + "index.lock"))
+        XCTAssertFalse(fm.fileExists(atPath: gitDir + GitOwnLockJournal.fileName))
+        let head = try referenceTargetSHA(repositoryURL: fixture.repoURL, name: "refs/heads/main")
+        XCTAssertEqual(head, fixture.baseSHA)
+
+        // The typed pull result carries the same path for the UI.
+        let result = await RepositoryPullRunner().run(
+            repository: LocalGitService(localURL: fixture.repoURL), credentials: "", expectedBranch: "main"
+        )
+        guard case .failed(let message) = result else {
+            return XCTFail("Expected a failed pull, got \(result)")
+        }
+        XCTAssertTrue(message.contains(".git/HEAD.lock"), message)
+    }
+
+    func testFastForwardReportsForeignIndexLockWithPath() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180ForeignIndexLock")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let indexLock = try gitDirPath(fixture) + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+
+        do {
+            _ = try await LocalGitService(localURL: fixture.repoURL).executePullOnly(pat: "", expectedBranch: "main")
+            XCTFail("An index.lock held by another Git client must stop the fast-forward")
+        } catch LocalGitError.lockFileUnavailable(let path, let existedSince, _) {
+            XCTAssertEqual(path, indexLock)
+            XCTAssertNotNil(existedSince)
+            let message = LocalGitError.lockFileUnavailable(path: path, existedSince: existedSince, reason: "")
+                .localizedDescription
+            XCTAssertTrue(message.contains("Could not lock .git/index.lock:"), message)
+        }
+        XCTAssertTrue(fm.fileExists(atPath: indexLock), "A foreign index.lock is never removed automatically")
+        XCTAssertFalse(fm.fileExists(atPath: fixture.gitDir.appendingPathComponent("HEAD.lock").path))
+        XCTAssertFalse(fm.fileExists(atPath: fixture.gitDir.appendingPathComponent("refs/heads/main.lock").path))
+        let head = try referenceTargetSHA(repositoryURL: fixture.repoURL, name: "refs/heads/main")
+        XCTAssertEqual(head, fixture.baseSHA)
+    }
+
+    /// A lock that can't be created for another reason (read-only or
+    /// permission-restricted folder) names the lock path and the OS error.
+    func testIndexLockPermissionFailureNamesPathAndReason() async throws {
+        let fm = FileManager.default
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-Issue180IndexPermission")
+        let gitDir = repoURL.appendingPathComponent(".git", isDirectory: true)
+        defer {
+            try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: gitDir.path)
+            try? fm.removeItem(at: repoURL)
+        }
+        try "note\n".write(to: repoURL.appendingPathComponent("Note.md"), atomically: true, encoding: .utf8)
+        let gitDirPath = gitDir.path
+        let service = LocalGitService(localURL: repoURL, stageAllBeforeWrite: {
+            try? FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: gitDirPath)
+        })
+
+        do {
+            try await service.stageAll()
+            XCTFail("Creating index.lock in a read-only Git directory must fail")
+        } catch LocalGitError.lockFileUnavailable(let path, let existedSince, let reason) {
+            XCTAssertEqual(URL(fileURLWithPath: path).resolvingSymlinksInPath(),
+                           gitDir.appendingPathComponent("index.lock").resolvingSymlinksInPath())
+            XCTAssertNil(existedSince, "The lock did not exist; the reason is the OS error")
+            XCTAssertEqual(reason, localizedLockFailureReason(errno: EACCES))
+            let message = LocalGitError.lockFileUnavailable(path: path, existedSince: nil, reason: reason)
+                .localizedDescription
+            XCTAssertTrue(message.contains("Could not lock .git/index.lock: \(reason)"), message)
+        }
+    }
+
+    func testVanishedLockIsNotReportedAsJustCreated() {
+        let missing = FileManager.default.temporaryDirectory
+            .appendingPathComponent("SyncMD-Issue180-\(UUID().uuidString)/HEAD.lock").path
+        let error = gitHeldLockError(path: missing, reason: "lock released")
+        guard case .lockFileUnavailable(let path, let existedSince, _) = error else {
+            return XCTFail("Unexpected error \(error)")
+        }
+        XCTAssertEqual(path, missing)
+        XCTAssertNil(existedSince, "No creation time is claimed for a lock that is gone")
+        XCTAssertEqual(error.localizedDescription, "Could not lock \(missing): lock released")
+    }
+
+    func testLockPathIsShownFromTheGitFolder() {
+        let container = "/private/var/mobile/Containers/Data/Application/0000/Documents/vault"
+        XCTAssertEqual(LocalGitError.displayLockPath(container + "/.git/HEAD.lock"), ".git/HEAD.lock")
+        XCTAssertEqual(LocalGitError.displayLockPath(container + "/.git/refs/heads/feature/x.lock"),
+                       ".git/refs/heads/feature/x.lock")
+        XCTAssertEqual(LocalGitError.displayLockPath(container + "/.git/worktrees/wt/HEAD.lock"),
+                       ".git/worktrees/wt/HEAD.lock")
+        // A Git directory that isn't a .git folder keeps the full path.
+        XCTAssertEqual(LocalGitError.displayLockPath("/srv/repo.git/HEAD.lock"), "/srv/repo.git/HEAD.lock")
+    }
+
+    func testFastForwardWaitsForBrieflyHeldBranchLock() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180BriefLock")
+        defer { fixture.cleanup() }
+        let branchLock = try gitDirPath(fixture) + "refs/heads/main.lock"
+        try Data().write(to: URL(fileURLWithPath: branchLock))
+        let releaser = Task.detached {
+            try? await Task.sleep(for: .milliseconds(500))
+            try? FileManager.default.removeItem(atPath: branchLock)
+        }
+
+        let execution = try await LocalGitService(localURL: fixture.repoURL)
+            .executePullOnly(pat: "", expectedBranch: "main")
+        await releaser.value
+
+        XCTAssertEqual(execution.pullResult?.updated, true)
+        XCTAssertEqual(execution.pullResult?.newCommitSHA, fixture.remoteSHA)
+        assertNoLockFiles(fixture)
+    }
+
+    func testOverlappingPullsAreSerializedAndLeaveNoLocks() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180Overlap")
+        defer { fixture.cleanup() }
+        let coordinator = RepositoryOperationCoordinator()
+        let first = SerializedGitRepository(
+            base: LocalGitService(localURL: fixture.repoURL), localURL: fixture.repoURL, coordinator: coordinator
+        )
+        let second = SerializedGitRepository(
+            base: LocalGitService(localURL: fixture.repoURL), localURL: fixture.repoURL, coordinator: coordinator
+        )
+
+        async let a = RepositoryPullRunner().run(repository: first, credentials: "", expectedBranch: "main")
+        async let b = RepositoryPullRunner().run(repository: second, credentials: "", expectedBranch: "main")
+        let results = await [a, b]
+
+        for result in results {
+            XCTAssertTrue(result.completedWithoutAttention, "Overlapping pulls must both finish: \(result)")
+            XCTAssertEqual(result.newCommitSHA, fixture.remoteSHA)
+        }
+        XCTAssertEqual(results.filter { if case .updated = $0 { true } else { false } }.count, 1)
+        assertNoLockFiles(fixture)
+    }
+
+    /// iOS can move the app's data container after an update. Entries hold
+    /// paths relative to the Git directory, so locks a killed pull left
+    /// behind are still cleared at the repository's new path.
+    func testMovedRepositoryStillClearsRecordedLocks() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180MovedRepo")
+        let fm = FileManager.default
+        let movedURL = fm.temporaryDirectory.appendingPathComponent(
+            "SyncMD-Issue180MovedRepo-New-\(UUID().uuidString)", isDirectory: true
+        )
+        defer {
+            fixture.cleanup()
+            try? fm.removeItem(at: movedURL)
+        }
+        let oldGitDir = try gitDirPath(fixture)
+        var entries: [GitOwnLockJournal.Entry] = []
+        for relative in ["HEAD.lock", "refs/heads/main.lock", "index.lock"] {
+            let path = oldGitDir + relative
+            try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: path))
+            entries.append(try journalEntry(forFileAt: path, session: "earlier-run",
+                                            recordedPath: relative, installID: GitOwnLockJournal.installID))
+        }
+        try writeJournal(entries, gitDir: oldGitDir)
+
+        try fm.moveItem(at: fixture.repoURL, to: movedURL)
+        let moved = Fixture(repoURL: movedURL, originURL: fixture.originURL,
+                            baseSHA: fixture.baseSHA, remoteSHA: fixture.remoteSHA)
+        XCTAssertTrue(fm.fileExists(atPath: moved.gitDir.appendingPathComponent("HEAD.lock").path))
+
+        let execution = try await LocalGitService(localURL: movedURL).executePullOnly(pat: "", expectedBranch: "main")
+
+        XCTAssertEqual(execution.pullResult?.updated, true)
+        XCTAssertEqual(execution.pullResult?.newCommitSHA, fixture.remoteSHA)
+        assertNoLockFiles(moved)
+    }
+
+    /// A vault in a synced folder shares its journal between devices. Another
+    /// device's entry is neither acted on nor dropped, even when its file
+    /// matches, because that device may still hold the lock.
+    func testOtherDevicesJournalEntriesAreLeftUntouched() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180OtherDevice-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let headLock = gitDir + "HEAD.lock"
+        try Data().write(to: URL(fileURLWithPath: headLock))
+        let other = try journalEntry(forFileAt: headLock, session: "other-device-session",
+                                     recordedPath: "HEAD.lock", installID: "other-device")
+        try writeJournal([other], gitDir: gitDir)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: headLock), "Another device's lock is not removed")
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [other], "Another device's entry stays in the journal")
+
+        // This device's own locked section records and releases its locks
+        // without rewriting the other device's entry.
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        let indexLock = gitDir + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        section.record(lockPath: indexLock)
+        let during = try readJournal(gitDir: gitDir)
+        XCTAssertEqual(during.first, other)
+        XCTAssertEqual(during.last?.path, "index.lock", "This install records paths relative to the Git directory")
+        XCTAssertEqual(during.last?.installID, GitOwnLockJournal.installID)
+        section.end()
+
+        XCTAssertFalse(fm.fileExists(atPath: indexLock))
+        XCTAssertTrue(fm.fileExists(atPath: headLock))
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [other])
+    }
+
+    /// No shipped build writes entries without an install ID. One synced in
+    /// from a pre-release build must not let this device remove the lock; the
+    /// entry is only pruned once its lock file is gone.
+    func testJournalEntriesWithoutInstallIDCountAsAnotherInstalls() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180NoInstallID-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let headLock = gitDir + "HEAD.lock"
+        try Data().write(to: URL(fileURLWithPath: headLock))
+        let entry = try journalEntry(forFileAt: headLock, session: "earlier-run", recordedPath: "HEAD.lock", installID: nil)
+        try writeJournal([entry], gitDir: gitDir)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertEqual(GitOwnLockJournal.staleOwnLockPaths(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: headLock), "A lock with an ID-less entry is not removed")
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [entry])
+
+        try fm.removeItem(atPath: headLock)
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertFalse(fm.fileExists(atPath: gitDir + GitOwnLockJournal.fileName),
+                       "Once its lock is gone the ID-less entry is pruned")
+    }
+
+    /// A busy-lock retry runs inside the caller's own section. That section
+    /// must not stop it from clearing a lock an earlier section of this same
+    /// run leaked, and must keep the locks the section itself holds.
+    func testRecoveryInsideASectionClearsALeakFromEarlierInThisRun() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180SameRunLeak-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let leaked = gitDir + "HEAD.lock"
+        try Data().write(to: URL(fileURLWithPath: leaked))
+        try writeJournal([try journalEntry(forFileAt: leaked, session: GitOwnLockJournal.sessionID,
+                                           recordedPath: "HEAD.lock")], gitDir: gitDir)
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir, recover: false)
+        defer { section.end() }
+        let held = gitDir + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: held))
+        section.record(lockPath: held)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [],
+                       "Without `excluding`, an open section of this run keeps its entries")
+        let removed = GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir, excluding: section)
+        XCTAssertEqual(removed.map { ($0 as NSString).lastPathComponent }, ["HEAD.lock"])
+        XCTAssertFalse(fm.fileExists(atPath: leaked))
+        XCTAssertTrue(fm.fileExists(atPath: held), "The caller's own lock is kept")
+        XCTAssertEqual(try readJournal(gitDir: gitDir).map(\.path), ["index.lock"])
+
+        // Another open section of this run still holds recovery back.
+        let other = GitOwnLockJournal.Section(gitDir: gitDir, recover: false)
+        defer { other.end() }
+        try Data().write(to: URL(fileURLWithPath: leaked))
+        try writeJournal(try readJournal(gitDir: gitDir) + [try journalEntry(
+            forFileAt: leaked, session: GitOwnLockJournal.sessionID, recordedPath: "HEAD.lock")], gitDir: gitDir)
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir, excluding: section), [])
+        XCTAssertTrue(fm.fileExists(atPath: leaked))
+    }
+
+    func testLockJournalSectionRemovesOnlyItsOwnLeakedLock() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180Journal-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let leaked = gitDir + "HEAD.lock"
+        let replaced = gitDir + "index.lock"
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        try Data().write(to: URL(fileURLWithPath: leaked))
+        try Data().write(to: URL(fileURLWithPath: replaced))
+        section.record(lockPath: leaked)
+        section.record(lockPath: replaced)
+        XCTAssertTrue(fm.fileExists(atPath: gitDir + GitOwnLockJournal.fileName))
+        // While the section is open its locks are in use, never stale.
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: leaked))
+
+        try fm.removeItem(atPath: replaced)
+        try Data("another writer\n".utf8).write(to: URL(fileURLWithPath: replaced))
+        section.end()
+
+        XCTAssertFalse(fm.fileExists(atPath: leaked), "A lock the section leaked is removed when it ends")
+        XCTAssertTrue(fm.fileExists(atPath: replaced), "A file another writer created is kept")
+        XCTAssertFalse(fm.fileExists(atPath: gitDir + GitOwnLockJournal.fileName))
+    }
+
+    /// The fast-forward swaps the new index in and leaves the old index at
+    /// `index.lock`. If iOS kills the app before the pull finishes, that file
+    /// must still match its journal entry so the next run removes it.
+    func testIndexLockIsRecordedAgainAfterIndexSwap() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180IndexSwap")
+        defer { fixture.cleanup() }
+        let gitDir = try gitDirPath(fixture)
+        let indexLock = gitDir + "index.lock"
+        nonisolated(unsafe) var matchedAfterSwap: Bool?
+        let service = LocalGitService(localURL: fixture.repoURL, pullOnlyBeforeFinalCheckout: {
+            // Between the index swap and finalize: where a kill leaves index.lock.
+            guard let data = FileManager.default.contents(atPath: gitDir + GitOwnLockJournal.fileName),
+                  let entries = try? JSONDecoder().decode([GitOwnLockJournal.Entry].self, from: data),
+                  let entry = entries.first(where: { $0.path == "index.lock" }) else {
+                matchedAfterSwap = false
+                return
+            }
+            var info = stat()
+            guard lstat(indexLock, &info) == 0 else { matchedAfterSwap = false; return }
+            matchedAfterSwap = entry.inode == UInt64(info.st_ino)
+                && entry.birthSeconds == Int(info.st_birthtimespec.tv_sec)
+                && entry.birthNanoseconds == Int(info.st_birthtimespec.tv_nsec)
+        })
+
+        let execution = try await service.executePullOnly(pat: "", expectedBranch: "main")
+
+        XCTAssertEqual(execution.pullResult?.updated, true)
+        XCTAssertEqual(matchedAfterSwap, true, "The swapped-in index.lock must match its journal entry")
+        assertNoLockFiles(fixture)
+    }
+
+    /// A journal iCloud has only partly synced (or a newer build wrote) can't
+    /// be decoded. It must be left as it is, not rewritten as if it were empty,
+    /// or other devices' entries are lost.
+    func testUndecodableJournalIsNotRewritten() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180BadJournal-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let journalURL = URL(fileURLWithPath: gitDir + GitOwnLockJournal.fileName)
+        let partial = Data(#"[{"session":"other","pid":1,"path":"HEAD.lo"#.utf8)
+        try partial.write(to: journalURL)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        let indexLock = gitDir + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        section.record(lockPath: indexLock)
+        XCTAssertEqual(try Data(contentsOf: journalURL), partial, "record leaves an undecodable journal alone")
+        section.end()
+
+        XCTAssertFalse(fm.fileExists(atPath: indexLock), "The section still removes its own lock")
+        XCTAssertEqual(try Data(contentsOf: journalURL), partial, "end leaves an undecodable journal alone")
+    }
+
+    /// The install ID is kept out of backups, so a phone restored from another
+    /// phone's backup gets its own ID.
+    func testLockJournalInstallIDIsStableAndExcludedFromBackup() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180InstallID-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: dir) }
+
+        let first = try XCTUnwrap(GitOwnLockJournal.loadInstallID(directory: dir))
+        let second = GitOwnLockJournal.loadInstallID(directory: dir)
+        XCTAssertFalse(first.isEmpty)
+        XCTAssertEqual(first, second)
+        let file = dir.appendingPathComponent("gitsync-lock-install-id")
+        let values = try file.resourceValues(forKeys: [.isExcludedFromBackupKey])
+        XCTAssertEqual(values.isExcludedFromBackup, true)
+        XCTAssertNotEqual(GitOwnLockJournal.loadInstallID(directory: dir.appendingPathComponent("other")), first)
+    }
+
+    /// The state a fast-forward leaves right after the publish swap: the new
+    /// index live at `index`, the old one at `index.lock`, recorded as a
+    /// retained old index by an earlier run. Returns the old index's bytes.
+    private func plantRetainedIndex(
+        _ fixture: Fixture, session: String = "earlier-run"
+    ) throws -> (gitDir: String, oldIndex: Data, newIndex: Data) {
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let index = gitDir + "index", lock = gitDir + "index.lock"
+        let oldIndex = try Data(contentsOf: URL(fileURLWithPath: index))
+        let newIndex = Data("published index\n".utf8)
+        try newIndex.write(to: URL(fileURLWithPath: gitDir + "index.new"))
+        try fm.moveItem(atPath: index, toPath: lock)
+        try fm.moveItem(atPath: gitDir + "index.new", toPath: index)
+        var entry = try journalEntry(forFileAt: lock, session: session,
+                                     recordedPath: "index.lock", installID: GitOwnLockJournal.installID)
+        entry.retainedIndex = GitOwnLockJournal.RetainedIndex(
+            refName: "refs/heads/main", oldOID: fixture.baseSHA, newOID: fixture.remoteSHA,
+            published: GitOwnLockJournal.FileIdentity(path: index)
+        )
+        try writeJournal([entry], gitDir: gitDir)
+        return (gitDir, oldIndex, newIndex)
+    }
+
+    /// Killed after the index swap but before the branch moved: the old
+    /// index is put back, never deleted, so index and HEAD agree again.
+    func testRetainedOldIndexIsSwappedBackWhenBranchDidNotMove() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180RetainedBack")
+        defer { fixture.cleanup() }
+        let (gitDir, oldIndex, _) = try plantRetainedIndex(fixture)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [gitDir + "index.lock"])
+
+        XCTAssertFalse(FileManager.default.fileExists(atPath: gitDir + "index.lock"))
+        XCTAssertEqual(try Data(contentsOf: URL(fileURLWithPath: gitDir + "index")), oldIndex,
+                       "The old index is live again")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: gitDir + GitOwnLockJournal.fileName))
+        let execution = try await LocalGitService(localURL: fixture.repoURL)
+            .executePullOnly(pat: "", expectedBranch: "main")
+        XCTAssertEqual(execution.pullResult?.newCommitSHA, fixture.remoteSHA)
+        assertNoLockFiles(fixture)
+    }
+
+    /// Killed after the branch moved: the published index is right, and the
+    /// retained old index is only garbage.
+    func testRetainedOldIndexIsDeletedOnceBranchMoved() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180RetainedMoved")
+        defer { fixture.cleanup() }
+        let (gitDir, _, newIndex) = try plantRetainedIndex(fixture)
+        try setLocalBranchRef(repoURL: fixture.repoURL, branch: "main", sha: fixture.remoteSHA)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [gitDir + "index.lock"])
+
+        XCTAssertFalse(FileManager.default.fileExists(atPath: gitDir + "index.lock"))
+        XCTAssertEqual(try Data(contentsOf: URL(fileURLWithPath: gitDir + "index")), newIndex)
+    }
+
+    /// The branch points somewhere neither run expected: the app can't tell
+    /// which index is right, so the lock stays for the user.
+    func testRetainedOldIndexIsLeftAloneWhenBranchMovedElsewhere() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180RetainedElsewhere")
+        defer { fixture.cleanup() }
+        let (gitDir, oldIndex, newIndex) = try plantRetainedIndex(fixture)
+        var entries = try readJournal(gitDir: gitDir)
+        entries[0].retainedIndex = GitOwnLockJournal.RetainedIndex(
+            refName: "refs/heads/main", oldOID: String(repeating: "1", count: 40),
+            newOID: String(repeating: "2", count: 40), published: entries[0].retainedIndex?.published
+        )
+        try writeJournal(entries, gitDir: gitDir)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+
+        XCTAssertEqual(try Data(contentsOf: URL(fileURLWithPath: gitDir + "index.lock")), oldIndex)
+        XCTAssertEqual(try Data(contentsOf: URL(fileURLWithPath: gitDir + "index")), newIndex)
+        XCTAssertEqual(try readJournal(gitDir: gitDir), entries, "The entry is kept for a later attempt")
+    }
+
+    /// If swapping the old index back fails in-process, `release` keeps
+    /// `index.lock`. Ending the section must not delete it; the next
+    /// recovery puts it back once nothing holds the repository.
+    func testSectionEndKeepsRetainedOldIndex() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180RetainedSection")
+        defer { fixture.cleanup() }
+        let (gitDir, oldIndex, _) = try plantRetainedIndex(fixture)
+        let planted = try readJournal(gitDir: gitDir)[0]
+        try writeJournal([], gitDir: gitDir)
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        section.record(lockPath: gitDir + "index.lock", retainedIndex: planted.retainedIndex)
+        section.end()
+
+        XCTAssertEqual(try Data(contentsOf: URL(fileURLWithPath: gitDir + "index.lock")), oldIndex,
+                       "The old index is not deleted while the branch still names the old commit")
+        XCTAssertEqual(try readJournal(gitDir: gitDir).count, 1)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [gitDir + "index.lock"])
+        XCTAssertEqual(try Data(contentsOf: URL(fileURLWithPath: gitDir + "index")), oldIndex)
+    }
+
+    /// Section A's lock was released and section B (same process) took the
+    /// same path. A ending must not drop B's entry.
+    func testSectionEndRemovesOnlyItsOwnEntries() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180TwoSections-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let headLock = gitDir + "HEAD.lock"
+
+        let a = GitOwnLockJournal.Section(gitDir: gitDir)
+        try Data("a\n".utf8).write(to: URL(fileURLWithPath: headLock))
+        a.record(lockPath: headLock)
+        try fm.removeItem(atPath: headLock)
+
+        let b = GitOwnLockJournal.Section(gitDir: gitDir)
+        try Data("b\n".utf8).write(to: URL(fileURLWithPath: headLock))
+        b.record(lockPath: headLock)
+        let bEntry = try XCTUnwrap(try readJournal(gitDir: gitDir).last)
+
+        a.end()
+        XCTAssertTrue(fm.fileExists(atPath: headLock), "B's lock is not A's to remove")
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [bEntry], "B's entry survives A ending")
+
+        b.end()
+        XCTAssertFalse(fm.fileExists(atPath: headLock))
+        XCTAssertFalse(fm.fileExists(atPath: gitDir + GitOwnLockJournal.fileName))
+    }
+
+    /// A lock synced from a device with a fast clock is never reported as
+    /// created in the future.
+    func testHeldLockCreationDateIsNotInTheFuture() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180Future-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let lock = dir.appendingPathComponent("HEAD.lock").path
+        try Data().write(to: URL(fileURLWithPath: lock))
+        let future = Date().addingTimeInterval(180)
+        try fm.setAttributes([.creationDate: future, .modificationDate: future], ofItemAtPath: lock)
+
+        let now = Date()
+        guard case .lockFileUnavailable(_, let existedSince, _) = gitHeldLockError(path: lock, reason: "", now: now) else {
+            return XCTFail("Unexpected error")
+        }
+        XCTAssertEqual(existedSince, now)
+    }
+
+    func testLockMessageShowsPathFromGitFolder() {
+        let lock = "/private/var/mobile/Containers/Data/Application/0000/Documents/vault/.git/HEAD.lock"
+        XCTAssertEqual(gitLockMessageForDisplay("failed to lock file '\(lock)' for writing", lockPath: lock),
+                       "failed to lock file '.git/HEAD.lock' for writing")
+    }
+
+    /// An install-ID file that exists but can't be read (data protection
+    /// before first unlock) is never replaced, or this install's journal
+    /// entries would look like another device's from then on.
+    func testUnreadableInstallIDFileIsNotReplaced() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180InstallIDLocked-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        let file = dir.appendingPathComponent("gitsync-lock-install-id")
+        defer {
+            try? fm.setAttributes([.posixPermissions: 0o644], ofItemAtPath: file.path)
+            try? fm.removeItem(at: dir)
+        }
+        try Data("original-id\n".utf8).write(to: file)
+        try fm.setAttributes([.posixPermissions: 0o000], ofItemAtPath: file.path)
+
+        let whileLocked = GitOwnLockJournal.loadInstallID(directory: dir)
+
+        XCTAssertNil(whileLocked, "No throwaway ID: this launch journals nothing")
+        try fm.setAttributes([.posixPermissions: 0o644], ofItemAtPath: file.path)
+        XCTAssertEqual(try String(contentsOf: file, encoding: .utf8), "original-id\n", "The file is left as it was")
+        XCTAssertEqual(GitOwnLockJournal.loadInstallID(directory: dir), "original-id")
+    }
+
+    func testLockFailureReasonsAreLocalizedForCommonErrors() {
+        for code in [EACCES, EPERM, EROFS, ENOSPC] {
+            XCTAssertNotEqual(localizedLockFailureReason(errno: code), String(cString: strerror(code)), "errno \(code)")
+        }
+        XCTAssertEqual(localizedLockFailureReason(errno: EIO), String(cString: strerror(EIO)))
+    }
+
+    // MARK: Issue #180 review fixes
+
+    /// The prepared index at `index.lock`, journaled the way
+    /// `publishPreparedIndexRetainingLock` does before it swaps. Returns the
+    /// old index's bytes.
+    private func plantPreSwapIndexEntry(_ fixture: Fixture) throws -> (gitDir: String, oldIndex: Data) {
+        let gitDir = try gitDirPath(fixture)
+        let index = gitDir + "index", lock = gitDir + "index.lock"
+        let oldIndex = try Data(contentsOf: URL(fileURLWithPath: index))
+        try Data("published index\n".utf8).write(to: URL(fileURLWithPath: lock))
+        var entry = try journalEntry(forFileAt: lock, session: "earlier-run",
+                                     recordedPath: "index.lock", installID: GitOwnLockJournal.installID)
+        entry.retainedIndex = GitOwnLockJournal.RetainedIndex(
+            refName: "refs/heads/main", oldOID: fixture.baseSHA, newOID: fixture.remoteSHA,
+            published: GitOwnLockJournal.FileIdentity(path: lock),
+            retained: GitOwnLockJournal.FileIdentity(path: index)
+        )
+        try writeJournal([entry], gitDir: gitDir)
+        return (gitDir, oldIndex)
+    }
+
+    /// Killed right after the publish swap, before the journal was rewritten:
+    /// the old index at `index.lock` is not the file the entry was written
+    /// for, but the entry still recognizes it, so it is swapped back instead
+    /// of being reported as a foreign lock the user could delete.
+    func testKillRightAfterIndexSwapPutsOldIndexBack() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180KillAfterSwap")
+        defer { fixture.cleanup() }
+        let (gitDir, oldIndex) = try plantPreSwapIndexEntry(fixture)
+        let index = gitDir + "index", lock = gitDir + "index.lock"
+        XCTAssertEqual(renamex_np(lock, index, UInt32(RENAME_SWAP)), 0)
+
+        let status = await LocalGitService(localURL: fixture.repoURL).indexLockStatus()
+        XCTAssertNil(status, "The app's own retained index is never offered for removal")
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [lock])
+        XCTAssertEqual(try Data(contentsOf: URL(fileURLWithPath: index)), oldIndex, "The old index is live again")
+        let execution = try await LocalGitService(localURL: fixture.repoURL)
+            .executePullOnly(pat: "", expectedBranch: "main")
+        XCTAssertEqual(execution.pullResult?.newCommitSHA, fixture.remoteSHA)
+        assertNoLockFiles(fixture)
+    }
+
+    /// Killed after journaling but before the swap: `index.lock` is still the
+    /// prepared file, the live index never changed, and the lock is removed.
+    func testKillBeforeIndexSwapRemovesPreparedIndex() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180KillBeforeSwap")
+        defer { fixture.cleanup() }
+        let (gitDir, oldIndex) = try plantPreSwapIndexEntry(fixture)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [gitDir + "index.lock"])
+
+        XCTAssertEqual(try Data(contentsOf: URL(fileURLWithPath: gitDir + "index")), oldIndex)
+        assertNoLockFiles(fixture)
+    }
+
+    /// Commit, push, stage and discard journal their index lock too, so one a
+    /// killed run left behind is cleared instead of blocking the next stage.
+    func testStageClearsOwnIndexLockLeftByKilledRun() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180KilledStage")
+        defer { fixture.cleanup() }
+        let gitDir = try gitDirPath(fixture)
+        let indexLock = gitDir + "index.lock"
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: indexLock))
+        try writeJournal([try journalEntry(forFileAt: indexLock, session: "earlier-run",
+                                           recordedPath: "index.lock", installID: GitOwnLockJournal.installID)],
+                         gitDir: gitDir)
+        try "changed\n".write(to: fixture.repoURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+
+        try await LocalGitService(localURL: fixture.repoURL).stageAll()
+
+        assertNoLockFiles(fixture)
+    }
+
+    /// An index lock with no journal entry is still never taken over.
+    func testStageKeepsForeignIndexLock() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180ForeignStage")
+        defer { fixture.cleanup() }
+        let indexLock = try gitDirPath(fixture) + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        try "changed\n".write(to: fixture.repoURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+
+        do {
+            try await LocalGitService(localURL: fixture.repoURL).stageAll()
+            XCTFail("A foreign index.lock must stop staging")
+        } catch LocalGitError.indexLocked {}
+        XCTAssertTrue(FileManager.default.fileExists(atPath: indexLock))
+    }
+
+    /// Entries another install left (a throwaway install ID, a restored
+    /// backup) are pruned once their lock file has been gone for a day; a
+    /// recent one may belong to a lock iCloud has not synced yet.
+    func testForeignJournalEntryIsPrunedOnceItsLockIsLongGone() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180Prune-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let now = Date()
+        func entry(_ relative: String, keepFile: Bool, age: TimeInterval) throws -> GitOwnLockJournal.Entry {
+            let path = gitDir + relative
+            try Data().write(to: URL(fileURLWithPath: path))
+            var entry = try journalEntry(forFileAt: path, session: "other", recordedPath: relative, installID: "other-install")
+            entry.recordedAt = now.timeIntervalSince1970 - age
+            if !keepFile { try fm.removeItem(atPath: path) }
+            return entry
+        }
+        let day = GitOwnLockJournal.foreignEntryRetention
+        let longGone = try entry("HEAD.lock", keepFile: false, age: day + 60)
+        let recentlyGone = try entry("index.lock", keepFile: false, age: 60)
+        let oldButHeld = try entry("ORIG_HEAD.lock", keepFile: true, age: day + 60)
+        try writeJournal([longGone, recentlyGone, oldButHeld], gitDir: gitDir)
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir, now: now), [])
+
+        XCTAssertEqual(try readJournal(gitDir: gitDir), [recentlyGone, oldButHeld])
+        XCTAssertTrue(fm.fileExists(atPath: gitDir + "ORIG_HEAD.lock"), "Another device's lock is never removed")
+    }
+
+    /// A `record` whose journal write was skipped (the journal could not be
+    /// decoded at that moment) leaves an older entry of this run for the same
+    /// path. Ending the section removes it too.
+    func testSectionEndDropsOwnEntryLeftByFailedJournalWrite() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180FailedWrite-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let headLock = gitDir + "HEAD.lock"
+        let journalURL = URL(fileURLWithPath: gitDir + GitOwnLockJournal.fileName)
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        try Data("first\n".utf8).write(to: URL(fileURLWithPath: headLock))
+        let older = try journalEntry(forFileAt: headLock, session: GitOwnLockJournal.sessionID,
+                                     recordedPath: "HEAD.lock", installID: GitOwnLockJournal.installID)
+        try fm.removeItem(atPath: headLock)
+        try Data("second\n".utf8).write(to: URL(fileURLWithPath: headLock))
+        try Data("not json".utf8).write(to: journalURL)
+        section.record(lockPath: headLock)
+        try writeJournal([older], gitDir: gitDir)
+        try fm.removeItem(atPath: headLock)
+
+        section.end()
+
+        XCTAssertFalse(fm.fileExists(atPath: journalURL.path), "No entry of the finished section is left behind")
+    }
+
+    /// While the branch lock is busy, HEAD.lock is not held across the wait,
+    /// so other Git clients can still update HEAD.
+    func testRefLockWaitDoesNotHoldHEADLock() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180WaitReleasesHEAD")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headLock = gitDir + "HEAD.lock", branchLock = gitDir + "refs/heads/main.lock"
+        try Data().write(to: URL(fileURLWithPath: branchLock))
+        let repoPath = fixture.repoURL.path
+
+        let locking = Task.detached { () -> Bool in
+            var repo: OpaquePointer?
+            defer { if let repo { git_repository_free(repo) } }
+            guard git_repository_open(&repo, repoPath) == 0 else { return false }
+            var transaction: OpaquePointer?
+            defer { if let transaction { git_transaction_free(transaction) } }
+            do {
+                try await lockRefsInNewTransactionForTesting(
+                    &transaction, repo: repo, refNames: ["HEAD", "refs/heads/main"],
+                    deadline: ProcessInfo.processInfo.systemUptime + 5
+                )
+                return true
+            } catch {
+                return false
+            }
+        }
+        try await Task.sleep(for: .milliseconds(150))
+        var held = 0
+        for _ in 0..<20 {
+            if fm.fileExists(atPath: headLock) { held += 1 }
+            try await Task.sleep(for: .milliseconds(15))
+        }
+        try fm.removeItem(atPath: branchLock)
+        let locked = await locking.value
+
+        XCTAssertTrue(locked, "The refs are locked once the branch lock is released")
+        XCTAssertLessThanOrEqual(held, 2, "HEAD.lock was held during \(held) of 20 samples while waiting")
+        XCTAssertFalse(fm.fileExists(atPath: headLock), "Freeing the transaction releases its locks")
+    }
+
+    /// A ref lock still held when the wait runs out reports a localized
+    /// reason, not libgit2's English text repeating the path.
+    /// A pull that waits for another client's index.lock holds no ref lock
+    /// meanwhile, so that client's commit can still take HEAD.lock.
+    func testFastForwardIndexLockWaitHoldsNoRefLock() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180IndexWaitNoRefLocks")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let indexLock = gitDir + "index.lock"
+        let headLock = gitDir + "HEAD.lock", branchLock = gitDir + "refs/heads/main.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        let repoURL = fixture.repoURL
+
+        let pulling = Task.detached {
+            try await LocalGitService(localURL: repoURL).executePullOnly(pat: "", expectedBranch: "main")
+        }
+        // The fetch runs before the lock wait; sample until the pull is done
+        // or the index lock has been held for a while.
+        var refLockSeen = 0
+        for _ in 0..<40 {
+            if fm.fileExists(atPath: headLock) || fm.fileExists(atPath: branchLock) { refLockSeen += 1 }
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        try fm.removeItem(atPath: indexLock)
+        let execution = try await pulling.value
+
+        XCTAssertEqual(refLockSeen, 0, "A ref lock was held in \(refLockSeen) of 40 samples while index.lock was busy")
+        XCTAssertEqual(execution.pullResult?.newCommitSHA, fixture.remoteSHA)
+        assertNoLockFiles(fixture)
+    }
+
+    /// A journal that still can't be decoded after the grace period is moved
+    /// aside, so automatic recovery doesn't stay off in that vault for good.
+    /// The read-only status query never moves it.
+    func testUndecodableJournalIsMovedAsideAfterGracePeriod() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180OldBadJournal-\(UUID().uuidString)/", isDirectory: true)
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: dir) }
+        let gitDir = dir.path + "/"
+        let journalPath = gitDir + GitOwnLockJournal.fileName
+        try Data(#"[{"session":"other","pid":1,"path":"HEAD.lo"#.utf8).write(to: URL(fileURLWithPath: journalPath))
+        let old = Date().addingTimeInterval(-(GitOwnLockJournal.corruptJournalGracePeriod + 60))
+        try fm.setAttributes([.modificationDate: old], ofItemAtPath: journalPath)
+
+        XCTAssertEqual(GitOwnLockJournal.staleOwnLockPaths(gitDir: gitDir), [])
+        XCTAssertTrue(fm.fileExists(atPath: journalPath), "The status query leaves the journal alone")
+
+        XCTAssertEqual(GitOwnLockJournal.recoverStaleLocks(gitDir: gitDir), [])
+        XCTAssertFalse(fm.fileExists(atPath: journalPath))
+        XCTAssertTrue(fm.fileExists(atPath: journalPath + ".corrupt"))
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir)
+        let indexLock = gitDir + "index.lock"
+        try Data().write(to: URL(fileURLWithPath: indexLock))
+        section.record(lockPath: indexLock)
+        XCTAssertEqual(try readJournal(gitDir: gitDir).map(\.path), ["index.lock"], "Journaling works again")
+        section.end()
+    }
+
+    /// Waiting on a busy branch lock must not journal the HEAD lock each
+    /// attempt takes and releases: only a fully locked transaction is
+    /// recorded, so the journal isn't rewritten every 100 ms of the wait.
+    func testRefLocksAreJournaledOnlyOnceTheTransactionIsLocked() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180JournalOnce")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let journalPath = gitDir + GitOwnLockJournal.fileName
+        let branchLock = gitDir + "refs/heads/main.lock"
+        try Data("foreign\n".utf8).write(to: URL(fileURLWithPath: branchLock))
+        var repo: OpaquePointer?
+        defer { if let repo { git_repository_free(repo) } }
+        XCTAssertEqual(git_repository_open(&repo, fixture.repoURL.path), 0)
+
+        let section = GitOwnLockJournal.Section(gitDir: gitDir, recover: false)
+        var busy: OpaquePointer?
+        do {
+            try await lockRefsInNewTransactionForTesting(
+                &busy, repo: repo, refNames: ["HEAD", "refs/heads/main"], journal: section,
+                deadline: ProcessInfo.processInfo.systemUptime + 0.3
+            )
+            XCTFail("The branch lock is held, so the transaction must not lock")
+        } catch {}
+        if let busy { git_transaction_free(busy) }
+        XCTAssertFalse(fm.fileExists(atPath: journalPath), "No attempt locked every ref, so nothing is journaled")
+
+        try fm.removeItem(atPath: branchLock)
+        var locked: OpaquePointer?
+        try await lockRefsInNewTransactionForTesting(
+            &locked, repo: repo, refNames: ["HEAD", "refs/heads/main"], journal: section,
+            deadline: ProcessInfo.processInfo.systemUptime + 1
+        )
+        XCTAssertEqual(try readJournal(gitDir: gitDir).map(\.path).sorted(), ["HEAD.lock", "refs/heads/main.lock"])
+        if let locked { git_transaction_free(locked) }
+        section.end()
+        XCTAssertFalse(fm.fileExists(atPath: journalPath))
+    }
+
+    /// A lock path spelled through a symlinked vault path is recorded
+    /// relative to the Git directory, so recovery and `record` key it alike.
+    func testSectionRecordsLockPathGivenThroughSymlinkRelatively() throws {
+        let fm = FileManager.default
+        let dir = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180AliasRecord-\(UUID().uuidString)", isDirectory: true)
+        let alias = fm.temporaryDirectory.appendingPathComponent("SyncMD-Issue180AliasRecordLink-\(UUID().uuidString)")
+        try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        try fm.createSymbolicLink(at: alias, withDestinationURL: dir)
+        defer {
+            try? fm.removeItem(at: alias)
+            try? fm.removeItem(at: dir)
+        }
+        let section = GitOwnLockJournal.Section(gitDir: dir.path, recover: false)
+        let aliasLock = alias.path + "/index.lock"
+        try Data().write(to: URL(fileURLWithPath: aliasLock))
+        section.record(lockPath: aliasLock)
+        XCTAssertEqual(try readJournal(gitDir: dir.path + "/").map(\.path), ["index.lock"])
+        section.end()
+        XCTAssertFalse(fm.fileExists(atPath: aliasLock))
+    }
+
+    /// The Git tab clears this app's own stale locks when the repository is
+    /// idle, instead of hiding them until the next sync while they block
+    /// other Git apps. While an operation holds the repository it waits for
+    /// nothing and leaves them to that operation's lease.
+    func testIdleRecoveryClearsOwnStaleLocksOnlyWhenRepositoryIsFree() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180IdleRecovery")
+        defer { fixture.cleanup() }
+        let fm = FileManager.default
+        let gitDir = try gitDirPath(fixture)
+        let headLock = gitDir + "HEAD.lock"
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: headLock))
+        try writeJournal([try journalEntry(forFileAt: headLock, session: "earlier-run", recordedPath: "HEAD.lock")],
+                         gitDir: gitDir)
+        let service = LocalGitService(localURL: fixture.repoURL)
+        let hasStale = await service.hasOwnStaleLocks()
+        XCTAssertTrue(hasStale)
+
+        let coordinator = RepositoryOperationCoordinator()
+        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
+        let (release, releaseContinuation) = AsyncStream<Void>.makeStream()
+        let url = fixture.repoURL
+        let holder = Task {
+            try await coordinator.withRepository(at: url) {
+                startedContinuation.yield()
+                for await _ in release { break }
+            }
+        }
+        for await _ in started { break }
+        // The lease grant recovered once; plant the stale lock again so the
+        // busy path has something it must leave alone.
+        try Data("interrupted\n".utf8).write(to: URL(fileURLWithPath: headLock))
+        try writeJournal([try journalEntry(forFileAt: headLock, session: "earlier-run", recordedPath: "HEAD.lock")],
+                         gitDir: gitDir)
+        let whileBusy = await coordinator.recoverOwnStaleLocksIfIdle(at: url)
+        XCTAssertFalse(whileBusy)
+        XCTAssertTrue(fm.fileExists(atPath: headLock))
+        releaseContinuation.yield()
+        try await holder.value
+
+        let whenIdle = await coordinator.recoverOwnStaleLocksIfIdle(at: url)
+        XCTAssertTrue(whenIdle)
+        XCTAssertFalse(fm.fileExists(atPath: headLock))
+        let stillStale = await service.hasOwnStaleLocks()
+        XCTAssertFalse(stillStale)
+        // The repository is free again afterwards.
+        try await coordinator.withRepository(at: url) {}
+    }
+
+    func testHeldRefLockReasonIsLocalized() async throws {
+        let fixture = try await makeFastForwardFixture("Issue180HeldReason")
+        defer { fixture.cleanup() }
+        let headLock = try gitDirPath(fixture) + "HEAD.lock"
+        try Data().write(to: URL(fileURLWithPath: headLock))
+        var repo: OpaquePointer?
+        defer { if let repo { git_repository_free(repo) } }
+        XCTAssertEqual(git_repository_open(&repo, fixture.repoURL.path), 0)
+        var transaction: OpaquePointer?
+        defer { if let transaction { git_transaction_free(transaction) } }
+
+        do {
+            try await lockRefsInNewTransactionForTesting(&transaction, repo: repo, refNames: ["HEAD"],
+                                                         deadline: ProcessInfo.processInfo.systemUptime)
+            XCTFail("A foreign HEAD.lock must not be taken")
+        } catch LocalGitError.lockFileUnavailable(let path, _, let reason) {
+            XCTAssertEqual(path, headLock)
+            XCTAssertEqual(reason, String(localized: "The lock was released while waiting. Try again."))
+            let message = LocalGitError.lockFileUnavailable(path: path, existedSince: nil, reason: reason)
+                .localizedDescription
+            XCTAssertEqual(message.components(separatedBy: "HEAD.lock").count, 2, "The path appears once: \(message)")
+        }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: headLock))
+    }
+}
+
+/// Issue #180: when iOS's background time runs out mid-sync, the cancelled
+/// Git operation gets the time that is left to unwind and release its lock
+/// files, instead of the app being suspended while it still holds them.
+@MainActor
+final class Issue180BackgroundExpiryTests: XCTestCase {
+    func testGraceLeavesASafetyMarginAndIsCapped() {
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: 3), 2)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: 30), SyncBackgroundExpiry.maximumGrace)
+        // In the foreground iOS reports .greatestFiniteMagnitude.
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: .greatestFiniteMagnitude),
+                       SyncBackgroundExpiry.maximumGrace)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: 1), 0)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: 0.4), 0)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: -2), 0)
+        XCTAssertEqual(SyncBackgroundExpiry.grace(backgroundTimeRemaining: .nan), 0)
+    }
+
+    func testExpiryCancelsFirstAndEndsOnlyAfterTheGrace() {
+        var events: [String] = []
+        var scheduled: (delay: TimeInterval, work: @MainActor () -> Void)?
+        SyncBackgroundExpiry.handle(
+            backgroundTimeRemaining: 4,
+            cancel: { events.append("cancel") },
+            end: { events.append("end") },
+            schedule: { delay, work in
+                events.append("schedule")
+                scheduled = (delay, work)
+            }
+        )
+        // Cancelled at once, but the background time is still held.
+        XCTAssertEqual(events, ["cancel", "schedule"])
+        XCTAssertEqual(scheduled?.delay, 3)
+        scheduled?.work()
+        XCTAssertEqual(events, ["cancel", "schedule", "end"])
+    }
+
+    func testExpiryWithNoTimeLeftEndsAtOnce() {
+        var events: [String] = []
+        SyncBackgroundExpiry.handle(
+            backgroundTimeRemaining: 0.5,
+            cancel: { events.append("cancel") },
+            end: { events.append("end") },
+            schedule: { _, _ in XCTFail("nothing to wait for") }
+        )
+        XCTAssertEqual(events, ["cancel", "end"])
+    }
+}
+
+// MARK: - Issue #353: resumable, streamed Git LFS downloads
+
+/// Hands a body out in two parts and is cancelled between them, the way a
+/// background task that runs out of time stops a download part-way.
+private final class InterruptedLFSDownloadTransport: GitLFSHTTPTransport, @unchecked Sendable {
+    let batchResponse: Data
+    let body: Data
+    let deliveredBeforeCancel: Int
+
+    init(batchResponse: Data, body: Data, deliveredBeforeCancel: Int) {
+        self.batchResponse = batchResponse
+        self.body = body
+        self.deliveredBeforeCancel = deliveredBeforeCancel
+    }
+
+    func response(for request: URLRequest, body: Data?) async throws -> (Data, HTTPURLResponse) {
+        (batchResponse, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+    }
+
+    func streamResponse(
+        for request: URLRequest,
+        onResponse: @escaping @Sendable (HTTPURLResponse) throws -> Void,
+        onChunk: @escaping @Sendable (Data) throws -> Void
+    ) async throws {
+        try onResponse(HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        try onChunk(body.prefix(deliveredBeforeCancel))
+        throw CancellationError()
+    }
+}
+
+/// Serves LFS downloads through a real URLSession, in small chunks and with
+/// Range support, so the streaming delegate path is exercised end to end.
+private final class ChunkedLFSURLProtocol: URLProtocol {
+    static let lock = NSLock()
+    nonisolated(unsafe) static var body = Data()
+    nonisolated(unsafe) static var rangeHeaders: [String?] = []
+
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "lfs-stream.example.test" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+
+    override func startLoading() {
+        Self.lock.lock()
+        let body = Self.body
+        let range = request.value(forHTTPHeaderField: "Range")
+        Self.rangeHeaders.append(range)
+        Self.lock.unlock()
+
+        var start = 0
+        var status = 200
+        var headers: [String: String] = [:]
+        if let range, range.hasPrefix("bytes="), let offset = Int(range.dropFirst(6).dropLast()) {
+            start = offset
+            status = 206
+            headers["Content-Range"] = "bytes \(offset)-\(body.count - 1)/\(body.count)"
+        }
+        let response = HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: "HTTP/1.1", headerFields: headers)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        var index = start
+        while index < body.count {
+            let end = min(body.count, index + 7)
+            client?.urlProtocol(self, didLoad: body.subdata(in: index..<end))
+            index = end
+        }
+        client?.urlProtocolDidFinishLoading(self)
+    }
+
+    override func stopLoading() {}
+}
+
+private final class LockedEvents: @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: [GitTransferEvent] = []
+    func append(_ event: GitTransferEvent) { lock.lock(); storage.append(event); lock.unlock() }
+    var all: [GitTransferEvent] { lock.lock(); defer { lock.unlock() }; return storage }
+}
+
+final class GitLFSResumableDownloadTests: XCTestCase {
+    private struct Fixture {
+        let repoURL: URL
+        let fileURL: URL
+        let content: Data
+        let pointer: GitLFSPointer
+        var partialURL: URL { repoURL.appendingPathComponent(".git/lfs/incomplete/\(pointer.oid)") }
+        var objectURL: URL {
+            repoURL.appendingPathComponent(".git/lfs/objects/\(pointer.oid.prefix(2))/\(pointer.oid.dropFirst(2).prefix(2))/\(pointer.oid)")
+        }
+        var downloadHref: String { "https://lfs.example.test/objects/\(pointer.oid)" }
+        var batchResponse: Data {
+            Data("""
+            {"transfer":"basic","objects":[{"oid":"\(pointer.oid)","size":\(pointer.size),"actions":{"download":{"href":"\(downloadHref)"}}}]}
+            """.utf8)
+        }
+    }
+
+    private func makeFixture(_ content: Data = Data((0..<4096).map { UInt8($0 % 251) })) throws -> Fixture {
+        let fm = FileManager.default
+        let repoURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-LFSResume-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: repoURL.appendingPathComponent(".git", isDirectory: true), withIntermediateDirectories: true)
+        try """
+        [remote "origin"]
+            url = https://github.com/example/vault.git
+        """.write(to: repoURL.appendingPathComponent(".git/config"), atomically: true, encoding: .utf8)
+        let pointer = GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: content), size: Int64(content.count))
+        let fileURL = repoURL.appendingPathComponent("Big.pdf")
+        try Data(pointer.serializedString.utf8).write(to: fileURL)
+        return Fixture(repoURL: repoURL, fileURL: fileURL, content: content, pointer: pointer)
+    }
+
+    private func isBatch(_ request: URLRequest) -> Bool {
+        request.url?.absoluteString == "https://github.com/example/vault.git/info/lfs/objects/batch"
+    }
+
+    func testDownloadResumesFromPartialFileWithRangeRequest() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let kept = 1000
+        try FileManager.default.createDirectory(at: fixture.partialURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fixture.content.prefix(kept).write(to: fixture.partialURL)
+        var seenRange: String?
+
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            XCTAssertEqual(request.url?.absoluteString, fixture.downloadHref)
+            seenRange = request.value(forHTTPHeaderField: "Range")
+            let total = fixture.content.count
+            return (fixture.content.suffix(from: kept), 206, ["Content-Range": "bytes \(kept)-\(total - 1)/\(total)"])
+        })
+
+        let result = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+            .hydrateWorktree()
+
+        XCTAssertEqual(seenRange, "bytes=\(kept)-")
+        XCTAssertEqual(result.checkedOutCount, 1)
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), fixture.content)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fixture.partialURL.path), "the partial file moves into the object store")
+        XCTAssertTrue(FileManager.default.fileExists(atPath: fixture.objectURL.path))
+    }
+
+    func testDownloadStartsOverWhenServerIgnoresRange() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        try FileManager.default.createDirectory(at: fixture.partialURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fixture.content.prefix(700).write(to: fixture.partialURL)
+
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            return (fixture.content, 200, [:])
+        })
+
+        _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+            .hydrateWorktree()
+
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), fixture.content)
+    }
+
+    func testCancelledDownloadKeepsReceivedBytesAndNextRunFinishesFromThere() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let firstPart = 1500
+        let interrupted = InterruptedLFSDownloadTransport(
+            batchResponse: fixture.batchResponse, body: fixture.content, deliveredBeforeCancel: firstPart
+        )
+
+        do {
+            _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: interrupted)
+                .hydrateWorktree()
+            XCTFail("the interrupted download should report cancellation")
+        } catch {
+            XCTAssertTrue(error is CancellationError, "got \(error)")
+        }
+        XCTAssertEqual(try Data(contentsOf: fixture.partialURL), fixture.content.prefix(firstPart))
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), Data(fixture.pointer.serializedString.utf8), "the pointer stays until the object is complete")
+
+        var resumedFrom: String?
+        let resuming = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            resumedFrom = request.value(forHTTPHeaderField: "Range")
+            let total = fixture.content.count
+            return (fixture.content.suffix(from: firstPart), 206, ["Content-Range": "bytes \(firstPart)-\(total - 1)/\(total)"])
+        })
+        _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: resuming)
+            .hydrateWorktree()
+
+        XCTAssertEqual(resumedFrom, "bytes=\(firstPart)-")
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), fixture.content)
+    }
+
+    func testCorruptDownloadIsDiscardedAndPointerKept() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        var wrong = fixture.content
+        wrong[10] ^= 0xFF
+
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            return (wrong, 200, [:])
+        })
+
+        do {
+            _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+                .hydrateWorktree()
+            XCTFail("a corrupt object must not be checked out")
+        } catch {
+            XCTAssertTrue(error.localizedDescription.contains("verification"), "got \(error)")
+        }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fixture.partialURL.path), "bad bytes must not be resumed")
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fixture.objectURL.path))
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), Data(fixture.pointer.serializedString.utf8))
+    }
+
+    func testOversizedBodyIsRejected() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            return (fixture.content + Data([1, 2, 3]), 200, [:])
+        })
+
+        do {
+            _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+                .hydrateWorktree()
+            XCTFail("more bytes than the pointer's size must fail")
+        } catch {}
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), Data(fixture.pointer.serializedString.utf8))
+    }
+
+    func testExpiredDownloadLinkIsRefreshedOnce() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        var batches = 0
+        var downloads = 0
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { batches += 1; return (fixture.batchResponse, 200, [:]) }
+            downloads += 1
+            return downloads == 1 ? (Data("expired".utf8), 403, [:]) : (fixture.content, 200, [:])
+        })
+
+        _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+            .hydrateWorktree()
+
+        XCTAssertEqual(batches, 2)
+        XCTAssertEqual(downloads, 2)
+        XCTAssertEqual(try Data(contentsOf: fixture.fileURL), fixture.content)
+    }
+
+    func testURLSessionStreamsChunksAndResumesWithRange() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let kept = 2048
+        try FileManager.default.createDirectory(at: fixture.partialURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fixture.content.prefix(kept).write(to: fixture.partialURL)
+        ChunkedLFSURLProtocol.lock.lock()
+        ChunkedLFSURLProtocol.body = fixture.content
+        ChunkedLFSURLProtocol.rangeHeaders = []
+        ChunkedLFSURLProtocol.lock.unlock()
+
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [ChunkedLFSURLProtocol.self]
+        let session = URLSession(configuration: configuration)
+        let chunks = LockedEvents()
+        var request = URLRequest(url: URL(string: "https://lfs-stream.example.test/object")!)
+        request.setValue("bytes=\(kept)-", forHTTPHeaderField: "Range")
+        var received = Data()
+        let lock = NSLock()
+        try await session.streamResponse(
+            for: request,
+            onResponse: { response in XCTAssertEqual(response.statusCode, 206) },
+            onChunk: { chunk in
+                lock.lock(); received.append(chunk); lock.unlock()
+                chunks.append(.lfsDownloadFinished)
+            }
+        )
+
+        XCTAssertEqual(received, fixture.content.suffix(from: kept))
+        XCTAssertFalse(chunks.all.isEmpty)
+        XCTAssertEqual(ChunkedLFSURLProtocol.rangeHeaders, ["bytes=\(kept)-"])
+    }
+
+    func testDownloadReportsProgressToRepositoryObserver() async throws {
+        let fixture = try makeFixture()
+        defer { try? FileManager.default.removeItem(at: fixture.repoURL) }
+        let events = LockedEvents()
+        GitTransferProgressCenter.shared.observe(path: fixture.repoURL.path) { events.append($0) }
+        defer { GitTransferProgressCenter.shared.stopObserving(path: fixture.repoURL.path) }
+        let transport = MockGitLFSTransport(headersHandler: { request, _ in
+            if self.isBatch(request) { return (fixture.batchResponse, 200, [:]) }
+            return (fixture.content, 200, [:])
+        })
+
+        _ = try await GitLFSService(localURL: fixture.repoURL, credentials: .gitHubPAT("ghp_test"), transport: transport)
+            .hydrateWorktree()
+
+        let size = fixture.pointer.size
+        XCTAssertEqual(events.all.first, .lfsDownloadProgress(completedObjects: 0, totalObjects: 1, completedBytes: 0, totalBytes: size))
+        XCTAssertTrue(events.all.contains(.lfsDownloadProgress(completedObjects: 1, totalObjects: 1, completedBytes: size, totalBytes: size)))
+        XCTAssertEqual(events.all.last, .lfsDownloadFinished)
+    }
+
+    func testSyncActivityShowsLFSDownloadStep() {
+        var activity = SyncActivity(repoID: UUID(), kind: .pull, vaultName: "Vault", branch: "main", host: "github.com", commitsAhead: 0)
+        activity.apply(.lfsDownloadProgress(completedObjects: 1, totalObjects: 4, completedBytes: 500, totalBytes: 1000))
+
+        let step = activity.steps.first { $0.kind == .lfsDownload }
+        XCTAssertEqual(step?.status, .active)
+        XCTAssertEqual(step?.fraction, 0.5)
+        XCTAssertEqual(activity.steps.filter { $0.status == .active }.count, 1, "earlier steps are finished once LFS downloads start")
+
+        activity.apply(.lfsDownloadFinished)
+        XCTAssertEqual(activity.steps.first { $0.kind == .lfsDownload }?.status, .done)
+    }
+
+    func testPendingHydrationRecordMergesAndClears() throws {
+        let repoURL = FileManager.default.temporaryDirectory.appendingPathComponent("SyncMD-LFSPending-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: repoURL.appendingPathComponent(".git"), withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: repoURL) }
+
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
+        XCTAssertEqual(GitLFSPendingHydration.merge([], into: repoURL).paths, [])
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL), "an empty set writes no record")
+
+        let first = GitLFSPendingHydration.merge(["a.pdf"], into: repoURL)
+        let second = GitLFSPendingHydration.merge(["b.pdf"], into: repoURL)
+        XCTAssertEqual(first.paths, ["a.pdf"])
+        XCTAssertEqual(second.paths, ["a.pdf", "b.pdf"])
+
+        GitLFSPendingHydration.clear(first, in: repoURL)
+        XCTAssertEqual(GitLFSPendingHydration.load(from: repoURL)?.paths, ["b.pdf"], "paths added meanwhile stay pending")
+        GitLFSPendingHydration.clear(second, in: repoURL)
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
+
+        let everything = GitLFSPendingHydration.merge(nil, into: repoURL)
+        XCTAssertNil(everything.paths)
+        XCTAssertNil(GitLFSPendingHydration.merge(["c.pdf"], into: repoURL).paths, "a whole-tree record absorbs paths")
+        GitLFSPendingHydration.clear(everything, in: repoURL)
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
+    }
+
+    func testCancellationIsRecognisedByType() {
+        XCTAssertTrue(CancellationError().isCancellation)
+        XCTAssertTrue(URLError(.cancelled).isCancellation)
+        XCTAssertTrue(CocoaError(.userCancelled).isCancellation)
+        XCTAssertTrue(NSError(domain: "wrapper", code: 1, userInfo: [NSUnderlyingErrorKey: CancellationError()]).isCancellation)
+        XCTAssertFalse(URLError(.timedOut).isCancellation)
+        XCTAssertFalse(LocalGitError.lfsFailed("Swift.CancellationError").isCancellation, "message text is not a cancellation")
+    }
+
+    /// The reporter's loop: a pull moved HEAD, LFS hydration was interrupted,
+    /// and every later run saw "up to date" and never fetched the files.
+    func testUpToDatePullFinishesLFSHydrationAnInterruptedPullLeftBehind() async throws {
+        let fm = FileManager.default
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-LFSResumeAfterPull")
+        defer { try? fm.removeItem(at: repoURL) }
+        let originURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-LFSResumeAfterPull-Origin-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: originURL) }
+        let fileURL = repoURL.appendingPathComponent("Manual.pdf")
+        let oldData = Data("old hydrated data\n".utf8)
+        let newData = Data("new hydrated data after a long download\n".utf8)
+        try "*.pdf filter=lfs diff=lfs merge=lfs -text\n".write(
+            to: repoURL.appendingPathComponent(".gitattributes"), atomically: true, encoding: .utf8
+        )
+        try oldData.write(to: fileURL)
+        let setup = LocalGitService(localURL: repoURL)
+        try await setup.stageAll()
+        let baseSHA = try await setup.commitLocal(message: "Base LFS", authorName: "Tests", authorEmail: "tests@example.com")
+        try newData.write(to: fileURL)
+        try await setup.stageAll()
+        let remoteSHA = try await setup.commitLocal(message: "Remote LFS", authorName: "Tests", authorEmail: "tests@example.com")
+        try makeBareOrigin(at: originURL, copyingObjectsFrom: repoURL, headSHA: remoteSHA)
+        try setLocalAndRemoteTrackingRefs(repoURL: repoURL, localSHA: baseSHA, remoteSHA: remoteSHA)
+        try checkoutHeadTree(repoURL: repoURL)
+        try oldData.write(to: fileURL)
+        try await setup.setRemoteURL(name: "origin", url: "file://localhost\(originURL.path)")
+
+        // The new object is not on the device yet, so hydration cannot finish
+        // (as when background time runs out mid-download).
+        let newOID = GitLFSPointer.sha256Hex(for: newData)
+        let objectURL = repoURL.appendingPathComponent(".git/lfs/objects/\(newOID.prefix(2))/\(newOID.dropFirst(2).prefix(2))/\(newOID)")
+        let parkedURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-parked-\(UUID().uuidString)")
+        defer { try? fm.removeItem(at: parkedURL) }
+        try fm.moveItem(at: objectURL, to: parkedURL)
+
+        let first = try await setup.executePullOnly(pat: "", expectedBranch: "main")
+        XCTAssertEqual(first.plan.action, .fastForward)
+        XCTAssertNotNil(first.pullResult?.attention, "HEAD moved but the LFS file is still a pointer")
+        XCTAssertNotEqual(try Data(contentsOf: fileURL), newData)
+        XCTAssertNotNil(GitLFSPendingHydration.load(from: repoURL), "the unfinished hydration is remembered")
+
+        // The object arrives (a later run's download finished).
+        try fm.moveItem(at: parkedURL, to: objectURL)
+
+        let result = await RepositoryPullRunner().run(repository: setup, credentials: "", expectedBranch: "main")
+
+        XCTAssertEqual(result, .updated(branch: "main", commitSHA: remoteSHA))
+        XCTAssertEqual(try Data(contentsOf: fileURL), newData)
+        XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
+        let info = try await setup.repoInfo()
+        XCTAssertEqual(info.commitSHA, remoteSHA)
     }
 }

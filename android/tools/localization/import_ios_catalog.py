@@ -60,6 +60,25 @@ def adapt(value, source, target):
 def qualifier(locale):
     return {'pt-BR':'pt-rBR','zh-Hans':'b+zh+Hans','zh-Hant':'b+zh+Hant','he':'iw','id':'in'}.get(locale,locale)
 
+GENERATED_NAME='ios_catalog_strings.xml'
+
+def android_locale_resources(root, languages):
+    """Names every locale already defines in hand-written values-<locale> files (not generated output).
+
+    Android owns these translations, so the importer must not emit a duplicate resource for them.
+    Returns ({name} for strings, {name} for plurals) defined in every locale."""
+    strings=None;plurals=None
+    for locale in languages:
+        found_strings=set();found_plurals=set()
+        for path in sorted((root/'app/src/main/res'/('values-'+qualifier(locale))).glob('*.xml')):
+            if path.name==GENERATED_NAME: continue
+            document=ET.parse(path).getroot()
+            found_strings|={element.attrib['name'] for element in document.findall('string')}
+            found_plurals|={element.attrib['name'] for element in document.findall('plurals')}
+        strings=found_strings if strings is None else strings&found_strings
+        plurals=found_plurals if plurals is None else plurals&found_plurals
+    return strings or set(),plurals or set()
+
 def load_overrides():
     strings={};plurals={}
     for name in ['android_overrides.json','android_workflow_overrides.json','android_completion_overrides.json']:
@@ -143,7 +162,11 @@ def main():
     assert set(overrides) <= set(base), 'An Android translation resource was removed'
     assert set(aliases)<=set(base) and not set(aliases)&set(overrides), 'Reviewed alias removed or overridden'
     assert set(plural_overrides)<=set(plural_base), 'An Android plural resource was removed'
+    owned,owned_plurals=android_locale_resources(ROOT,languages)
+    assert not owned&(set(overrides)|set(aliases)) and not owned_plurals&set(plural_overrides), 'Android locale resource also has a JSON translation'
     for name,text in sorted(base.items()):
+        if name in owned:
+            mapped[name]='android_locale_resources';continue
         if name in overrides:
             for locale,value in checked_translations(overrides[name],text,languages).items(): translations[locale][name]=value
             mapped[name]='android_overrides';continue
@@ -172,7 +195,7 @@ def main():
         for locale,forms in checked_plurals(item,plural_base[name],languages).items(): plural_translations[locale][name]=forms
     report={'ios_catalog_sha256':hashlib.sha256(raw).hexdigest(),'languages':languages,'base_strings':len(base),'translated_per_language':len(mapped),
         'mapped':mapped,'missing':missing,'rejected':rejected,'reviewed_aliases':{name:item['ios_key'] for name,item in aliases.items()},
-        'translated_plurals_per_language':len(plural_overrides),'unmatched_plurals':sorted(set(plural_base)-set(plural_overrides))}
+        'translated_plurals_per_language':len(plural_overrides),'unmatched_plurals':sorted(set(plural_base)-set(plural_overrides)-owned_plurals)}
     print('Languages:',len(languages),'mapped Android strings:',len(mapped),'of',len(base),'rejected candidates:',len(rejected))
     if options.require_complete and (missing or report['unmatched_plurals']):
         parser.error(f"Incomplete localization: {len(missing)} strings and {len(report['unmatched_plurals'])} plurals lack complete locale definitions.")
@@ -184,7 +207,7 @@ def main():
             if not isinstance(previous['mapped'],dict) or not isinstance(previous['languages'],list):
                 raise ValueError('mapped must be an object and languages must be a list')
             for locale in previous['languages']:
-                path=ROOT/('app/src/main/res/values-'+qualifier(locale))/'ios_catalog_strings.xml'
+                path=ROOT/('app/src/main/res/values-'+qualifier(locale))/GENERATED_NAME
                 if path.exists():
                     previous_forms[locale]={element.attrib['name']:{item.attrib['quantity'] for item in element.findall('item')}
                         for element in ET.parse(path).getroot().findall('plurals')}
@@ -202,7 +225,7 @@ def main():
         if options.check: assert path.exists() and path.read_text()==text, 'Generated localization drift: '+str(path.relative_to(ROOT))
         else: path.parent.mkdir(exist_ok=True);path.write_text(text)
     for locale,entries in translations.items():
-        path=ROOT/('app/src/main/res/values-'+qualifier(locale))/'ios_catalog_strings.xml'
+        path=ROOT/('app/src/main/res/values-'+qualifier(locale))/GENERATED_NAME
         emit(path,'<!-- Generated from the canonical Apple catalog and Android overrides by tools/localization/import_ios_catalog.py. -->\n<resources>\n'+
             ''.join('    <string name="'+name+'"'+(' formatted="false"' if not signature(base[name]) else '')+'>'+xml_text(value)+'</string>\n' for name,value in sorted(entries.items()))+
             ''.join('    <plurals name="'+name+'">\n'+''.join('        <item quantity="'+quantity+'">'+xml_text(value)+'</item>\n' for quantity,value in forms.items())+'    </plurals>\n' for name,forms in sorted(plural_translations[locale].items()))+'</resources>\n')

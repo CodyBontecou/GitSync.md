@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What's New changelog sheet (ui/screens/WhatsNewSheet.kt). Wording from the iOS catalog (Sync.md/Localizable.xcstrings). -->
+<resources>
+    <string name="whats_new_app_updated">"%1$s è stato aggiornato"</string>
+    <string name="whats_new_changelog" formatted="false">"Registro delle modifiche"</string>
+    <string name="whats_new_media" formatted="false">"Contenuti multimediali"</string>
+    <string name="whats_new_full_changelog" formatted="false">"Registro completo delle modifiche"</string>
+    <string name="whats_new_version">"Versione %1$s"</string>
+    <string name="whats_new_version_date">"Versione %1$s, %2$s"</string>
+    <string name="whats_new_expanded" formatted="false">"Espanso"</string>
+    <string name="whats_new_collapsed" formatted="false">"Compresso"</string>
+    <string name="whats_new_collapse_version" formatted="false">"Comprimi questa versione"</string>
+    <string name="whats_new_expand_version" formatted="false">"Espandi questa versione"</string>
+    <string name="whats_new_show_video" formatted="false">"Mostra video"</string>
+    <string name="whats_new_show_video_duration">"Mostra video · %1$s"</string>
+    <string name="whats_new_hide_video" formatted="false">"Nascondi video"</string>
+    <string name="whats_new_show_gif" formatted="false">"Mostra GIF"</string>
+    <string name="whats_new_hide_gif" formatted="false">"Nascondi GIF"</string>
+    <string name="whats_new_show_image" formatted="false">"Mostra immagine"</string>
+    <string name="whats_new_hide_image" formatted="false">"Nascondi immagine"</string>
+    <string name="whats_new_play_video">"Riproduci video: %1$s"</string>
+    <string name="whats_new_play">"Riproduci: %1$s"</string>
+    <string name="whats_new_section_added" formatted="false">"Aggiunto"</string>
+    <string name="whats_new_section_changed" formatted="false">"Modificati"</string>
+    <string name="whats_new_section_fixed" formatted="false">"Corretto"</string>
+    <string name="whats_new_section_removed" formatted="false">"Rimosso"</string>
+    <string name="whats_new_section_security" formatted="false">"Sicurezza"</string>
+</resources>

@@ -13,6 +13,7 @@
   "overrides": {
     "ajv": "^8.18.0",
     "path-to-regexp": "^6.3.0",
+    "tar": "^8.0.2",
     "undici": "^6.29.1"
   }
 }
