@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Use Ulysses with Git and GitHub on iPhone and iPad — GitSync.md</title>
+<meta name="description" content="Yes, through an external folder. Clone your Markdown repository with GitSync.md into a local folder, add it in Ulysses with From Files…, write, then commit and push from GitSync.md. Steps, limits and a Working Copy comparison.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/ulysses-git-sync-iphone">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Use Ulysses with Git and GitHub on iPhone and iPad — GitSync.md">
+<meta property="og:description" content="Ulysses has no built-in Git. Clone your repository with GitSync.md, add the folder in Ulysses as an external folder, then write, commit and push.">
+<meta property="og:url" content="https://gitsync.md/blog/ulysses-git-sync-iphone">
+<meta property="og:image" content="https://gitsync.md/social/blog/ulysses-git-sync-iphone.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Use Ulysses with Git and GitHub on iPhone and iPad">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Use Ulysses with Git and GitHub on iPhone and iPad — GitSync.md">
+<meta name="twitter:description" content="Clone a repository into a local folder, add it in Ulysses as an external folder, then write and push.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/ulysses-git-sync-iphone.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Use Ulysses with Git and GitHub on iPhone and iPad">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Use Ulysses with Git and GitHub on iPhone and iPad",
+  "description": "Yes, through an external folder. Clone your Markdown repository with GitSync.md into a local folder, add it in Ulysses with From Files…, write, then commit and push from GitSync.md. Steps, limits and a Working Copy comparison.",
+  "image": [
+    "https://gitsync.md/social/blog/ulysses-git-sync-iphone.png"
+  ],
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/ulysses-git-sync-iphone"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can Ulysses sync with GitHub directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Ulysses' help pages describe Git only through a separate Git client (Working Copy), and external folders through Files or Dropbox. Use a Git client such as GitSync.md to clone, commit and push, and open its folder in Ulysses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work on iPad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ulysses' external-folder instructions are written for the iOS library, and the Ulysses help doesn't separate iPhone from iPad. GitSync.md runs on iPadOS 17 or later. We did not test Ulysses on an iPad here."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Markdown XL survive in a Git repository?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not in Markdown files. Per Ulysses, Markdown XL tags (Comments, Annotations, Highlight) are not available in Markdown files; Ulysses files support them, but those are not plain .md files that Git and GitHub can use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitSync.md is free to download, with a one-time $19.99 unlock on the US App Store and no subscription. Ulysses is a separate app; see its own page for pricing, which we don't quote here."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Ulysses on iPhone",
+      "item": "https://gitsync.md/blog/ulysses-git-sync-iphone"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Ulysses on iPhone</li></ol></nav>
+        <h1>Use Ulysses with Git and GitHub on iPhone and iPad<span class="accent">.</span></h1>
+        <p class="subtitle">Ulysses has no built-in Git. Clone your repository with GitSync.md, add the folder in Ulysses as an external folder, then write, commit and push.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <time datetime="2026-12-19">December 19, 2026</time>
+          <span>Guide</span>
+          <span>iPhone + iPad</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">In this guide</div>
+        <ol>
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#clone">Clone with GitSync.md</a></li>
+          <li><a href="#add">Add the folder in Ulysses</a></li>
+          <li><a href="#markdown">Keep Markdown on</a></li>
+          <li><a href="#routine">Write, commit and push</a></li>
+          <li><a href="#other">Other devices</a></li>
+          <li><a href="#limits">What doesn't carry over</a></li>
+          <li><a href="#compared">GitSync.md or Working Copy</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Write in Ulysses, push with GitSync.md</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-172" target="_blank" rel="noopener">Download on the App Store</a>
+          <p class="aside-cta-price"><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr">
+          <div class="tldr-title">Short version</div>
+          <ol>
+            <li>Clone your repository in GitSync.md into a local folder under <strong>On My iPhone</strong> (or <strong>On My iPad</strong>), not iCloud Drive.</li>
+            <li>In Ulysses, turn on <strong>External Folders</strong> in the library, then tap <strong>+</strong> and choose <strong>From Files…</strong>.</li>
+            <li>Keep <strong>Read and Write Markdown Files</strong> on for that folder.</li>
+            <li>Write in Ulysses, then commit and push from GitSync.md.</li>
+          </ol>
+        </div>
+
+        <p><strong>Yes, you can use Ulysses with Git and GitHub on iPhone and iPad, through an external folder.</strong> Ulysses has no Git of its own, so GitSync.md keeps the repository, Ulysses edits the <code>.md</code> files in place, and GitSync.md commits and pushes. Ulysses' own help page for Git, <a href="https://help.ulysses.app/en_US/integrations/git-client-for-ios-working-copy">Git Client for iOS: Working Copy</a>, covers only Working Copy, where, per that page, you must unlock the Pro version before you can push. This page is the second option. The repository also syncs to Android with <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd">GitSync.md on Google Play</a>, though Ulysses itself is Apple-only.</p>
+
+        <h2 id="need">What do you need?</h2>
+        <ul>
+          <li>Ulysses on iPhone or iPad with external folders. Ulysses documents <a href="https://help.ulysses.app/external-folders">external folders</a>, which it adds from Files or Dropbox. We did not verify the minimum iOS or iPadOS version or which Ulysses release introduced them, so check the App Store listing for Ulysses' current requirements.</li>
+          <li>A repository with your Markdown files on GitHub or another Git host: a blog, docs or notes.</li>
+          <li>GitSync.md on an iPhone or iPad with iOS or iPadOS 17 or later. It's free to download; adding a vault needs a one-time $19.99 unlock on the US App Store (see the <a href="/#download">homepage</a>), and local prices vary. No subscription.</li>
+          <li>A credential for the remote. For GitHub over HTTPS, see the <a href="/blog/github-personal-access-token">personal access token guide</a>.</li>
+        </ul>
+        <p>We traced the GitSync.md steps through the app's source and existing guides, and the Ulysses steps through Ulysses' help pages. Not tested on a device here: the Ulysses side of this guide, so it has no Ulysses screenshots.</p>
+
+        <h2 id="clone">How do you clone the repository with GitSync.md?</h2>
+        <ol>
+          <li>In GitSync.md, tap <strong>+</strong> (<strong>Add vault</strong>). Pick your repository from your signed-in account, or paste its clone URL under <strong>Or paste a URL</strong>.</li>
+          <li>Choose the authentication method that matches the remote: your account, an HTTPS token, or an SSH key.</li>
+          <li>Under <strong>Clone To</strong>, tap <strong>Choose a different location</strong> and pick a folder under <strong>On My iPhone</strong> (or <strong>On My iPad</strong>) as the parent. GitSync.md creates the repository's folder inside it.</li>
+          <li>Tap <strong>Check &amp; clone</strong> and wait for it to finish.</li>
+        </ol>
+        <p>Use a local folder, not iCloud Drive or Dropbox. A Git working copy holds a hidden <code>.git</code> folder as well as your files, and iCloud or Dropbox move files on their own schedule rather than as one repository, so two systems would move the same files. More detail: <a href="/blog/clone-github-repository-iphone">clone a repository on iPhone</a>. The location is the checked path; we did not test whether Ulysses lists GitSync.md by name in Files, so don't look for it there.</p>
+
+        <h2 id="add">How do you add the folder in Ulysses?</h2>
+        <ol>
+          <li>In the Ulysses library, tap the gear icon, choose <strong>Customize Library</strong>, turn on <strong>External Folders</strong> and tap the checkmark. This is the path <a href="https://help.ulysses.app/tutorials/external-folders">Ulysses' external folders tutorial</a> gives for iOS. Settings may be labelled differently in your version of Ulysses.</li>
+          <li>In the <strong>External Folders</strong> section, tap <strong>+</strong> and choose <strong>From Files…</strong>. <a href="https://help.ulysses.app/external-folders">Ulysses says</a> this works with providers that support folder sharing in Apple's Files app.</li>
+          <li>Pick the repository folder, or its <code>posts</code> or <code>docs</code> subfolder if that is all you write in.</li>
+        </ol>
+        <p>Ulysses' Working Copy page words step 3 as <strong>+</strong> then <strong>Add Location…</strong> and selecting the folder inside Working Copy (<a href="https://help.ulysses.app/en_US/integrations/git-client-for-ios-working-copy">source</a>). Menu labels differ between the two Ulysses pages, so follow your version's labels. Not tested on a device here.</p>
+
+        <h2 id="markdown">Why keep "Read and Write Markdown Files" on?</h2>
+        <p>Git and GitHub work with plain text, and Ulysses' own Git page says to turn on <strong>Read and Write Markdown Files</strong> in the folder settings because Git works best with text files (<a href="https://help.ulysses.app/en_US/integrations/git-client-for-ios-working-copy">source</a>). According to Ulysses' <a href="https://help.ulysses.app/tutorials/external-folders">external folders tutorial</a>, Markdown is the default for external folders, and turning the setting off makes Ulysses use Ulysses files for newly created sheets. Those are not plain <code>.md</code> files, so Git and GitHub would have nothing readable to diff or render.</p>
+        <p>Existing <code>.md</code> files in a folder where you turn Markdown off: the Ulysses pages we read don't say what happens to them, so we don't claim anything. Leave the setting on and the question doesn't arise.</p>
+
+        <h2 id="routine">How do you write, commit and push?</h2>
+        <ol>
+          <li><strong>Pull first.</strong> Open GitSync.md and pull so you edit the latest copy.</li>
+          <li><strong>Write in Ulysses.</strong> Edit or create a sheet in the external folder.</li>
+          <li><strong>Review, commit and push.</strong> Open GitSync.md, check the changed file, write a commit message and use <strong>Commit &amp; Push</strong>.</li>
+        </ol>
+        <p>If the push is rejected, pull, let Git merge, then push again; see the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a>. For a blog, see <a href="/blog/publish-hugo-jekyll-blog-iphone">publish a Hugo or Jekyll blog from iPhone</a> and <a href="/blog/edit-markdown-github-iphone">edit Markdown files in a GitHub repo on iPhone</a>.</p>
+
+        <h2 id="other">How do you use the same repository on a Mac or another device?</h2>
+        <p>Pull before you write on each device and push when you finish. Ulysses on a Mac can also add a folder as an external folder: per the <a href="https://help.ulysses.app/tutorials/external-folders">tutorial</a>, activate <strong>External Folders</strong> under <strong>Ulysses › Settings › Sidebar</strong>, then click <strong>Add Folder…</strong>. Pointing that at a clone you also use with desktop Git is a natural fit; not tested here. Ulysses says syncing its own files across Mac, iPhone and iPad goes through Dropbox, but with Git you don't need that: pull and push move the files instead.</p>
+
+        <h2 id="limits">What doesn't carry over?</h2>
+        <ul>
+          <li><strong>Ulysses-only formatting.</strong> Per <a href="https://help.ulysses.app/external-folders">Ulysses</a>, Markdown files don't support notes, images or sheet-specific goals, and Markdown XL tags (Comments, Annotations, Highlight) are not available.</li>
+          <li><strong>Images.</strong> Ulysses says <a href="https://help.ulysses.app/tutorials/external-folders">local images can't be embedded</a> in external Markdown folders; linking to an external image URL works. Images stored in your repository won't show in Ulysses.</li>
+          <li><strong>No backup.</strong> <a href="https://help.ulysses.app/tutorials/external-folders">Ulysses doesn't create automatic backups of external folders</a>. Git becomes your backup, as long as you commit and push.</li>
+          <li><strong>The Markdown switch.</strong> Turning off Markdown for the folder moves new sheets to Ulysses files, which Git and GitHub can't use as text.</li>
+        </ul>
+
+        <h2 id="compared">GitSync.md or Working Copy for Ulysses?</h2>
+        <p>GitSync.md is made by this site. Facts below come from each app's page; "not documented" means we found no statement. Last checked December 19, 2026.</p>
+        <table>
+          <thead><tr><th></th><th>GitSync.md</th><th>Working Copy</th></tr></thead>
+          <tbody>
+            <tr><td>Download</td><td>Free to download</td><td>Free on the App Store (<a href="https://help.ulysses.app/en_US/integrations/git-client-for-ios-working-copy">Ulysses' page</a>)</td></tr>
+            <tr><td>Pushing</td><td>Included in the one-time $19.99 unlock (US App Store)</td><td>Needs the Pro version (<a href="https://help.ulysses.app/en_US/integrations/git-client-for-ios-working-copy">Ulysses' page</a>)</td></tr>
+            <tr><td>How Ulysses reaches the folder</td><td>Folder under On My iPhone or On My iPad; not tested on a device here</td><td>Working Copy location in Files, then <strong>Add Location…</strong> in Ulysses (<a href="https://help.ulysses.app/en_US/integrations/git-client-for-ios-working-copy">Ulysses' page</a>)</td></tr>
+            <tr><td>Platforms</td><td>iPhone, iPad and Android</td><td>iPhone and iPad per Ulysses' page; other platforms not documented there. See <a href="https://workingcopy.app/">workingcopy.app</a></td></tr>
+          </tbody>
+        </table>
+        <p>For prices and features in more depth, see <a href="/compare/working-copy-alternatives">Working Copy alternatives</a> and the <a href="/compare/best-git-client-ios">comparison of Git clients for iPhone and iPad</a>. The same flow for other editors: <a href="/blog/1writer-git-sync-iphone">1Writer</a> and <a href="/blog/ia-writer-git-sync-iphone">iA Writer</a>.</p>
+
+        <h2 id="troubleshooting">What if something goes wrong?</h2>
+        <h3>The folder isn't listed in Files</h3>
+        <p>Check that the clone finished and that the folder is under <strong>On My iPhone</strong> or <strong>On My iPad</strong> in the Files app. Ulysses says that if you can't access folders with a certain provider, <a href="https://help.ulysses.app/external-folders">that provider doesn't support these features on iOS</a>. A local folder avoids that question.</p>
+        <h3>Sheets don't appear</h3>
+        <p>Check that <strong>Read and Write Markdown Files</strong> is on for the folder, and that the files really end in <code>.md</code>. Also check that you picked the folder that contains them.</p>
+        <h3>Edits don't show in GitSync.md</h3>
+        <p>You may have added a different folder, or an iCloud copy instead of the clone. Confirm the folder Ulysses uses is the one GitSync.md cloned, then reopen GitSync.md and check the diff.</p>
+        <h3>Push rejected or authentication errors</h3>
+        <p>Pull first, then push, and don't force-push. For tokens, see the <a href="/blog/github-personal-access-token">token guide</a>.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Can Ulysses sync with GitHub directly?</h3>
+        <p>No. Ulysses' help pages describe Git only through a separate Git client (Working Copy), and external folders through Files or Dropbox. Use a Git client such as GitSync.md to clone, commit and push, and open its folder in Ulysses.</p>
+        <h3>Does this work on iPad?</h3>
+        <p>Ulysses' external-folder instructions are written for the iOS library, and the Ulysses help doesn't separate iPhone from iPad. GitSync.md runs on iPadOS 17 or later. We did not test Ulysses on an iPad here.</p>
+        <h3>Does Markdown XL survive in a Git repository?</h3>
+        <p>Not in Markdown files. Per Ulysses, Markdown XL tags (Comments, Annotations, Highlight) are not available in Markdown files; Ulysses files support them, but those are not plain .md files that Git and GitHub can use.</p>
+        <h3>Is this free?</h3>
+        <p>GitSync.md is free to download, with a one-time $19.99 unlock on the US App Store and no subscription. Ulysses is a separate app; see its own page for pricing, which we don't quote here.</p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://help.ulysses.app/en_US/integrations/git-client-for-ios-working-copy">Ulysses help: Git Client for iOS: Working Copy</a></li>
+          <li><a href="https://help.ulysses.app/external-folders">Ulysses help: External folders</a></li>
+          <li><a href="https://help.ulysses.app/tutorials/external-folders">Ulysses tutorial: External folders</a></li>
+          <li><a href="https://www.macstories.net/reviews/ulysses-19-brings-cursor-support-external-folders-material-sheets-and-more/">MacStories: Ulysses 19 review</a>, on external folders in Files. It states no minimum iPadOS version.</li>
+          <li><a href="https://workingcopy.app/">Working Copy</a></li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <ul>
+            <li><a href="/blog/1writer-git-sync-iphone">Use 1Writer with Git and GitHub on iPhone and iPad</a></li>
+            <li><a href="/blog/ia-writer-git-sync-iphone">Sync iA Writer with Git on iPhone and iPad</a></li>
+            <li><a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone</a></li>
+            <li><a href="/blog/edit-markdown-github-iphone">Edit Markdown files in a GitHub repo on iPhone</a></li>
+            <li><a href="/blog/github-personal-access-token">Create a GitHub personal access token</a></li>
+            <li><a href="/blog/publish-hugo-jekyll-blog-iphone">Publish a Hugo or Jekyll blog from iPhone</a></li>
+            <li><a href="/compare/working-copy-alternatives">Working Copy alternatives</a></li>
+            <li><a href="/compare/best-git-client-ios">Best Git clients for iPhone and iPad</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-172" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
