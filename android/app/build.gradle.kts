@@ -4,6 +4,7 @@ plugins {
     id("com.android.application")
     kotlin("android")
     kotlin("kapt")
+    alias(libs.plugins.kotlin.compose)
     id("com.google.dagger.hilt.android")
     alias(libs.plugins.play.publisher)
 }
@@ -105,8 +106,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     
-    kotlinOptions {
-        jvmTarget = "17"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
     }
     
     lint {
@@ -119,10 +122,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-    
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.6"
     }
     
     packaging {
@@ -251,6 +250,8 @@ dependencies {
     // Hilt
     implementation(libs.hilt.android)
     kapt(libs.hilt.android.compiler)
+    // Hilt bundles an older kotlin-metadata-jvm that cannot read Kotlin 2.5 metadata.
+    kapt(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.hilt.navigation.compose)
     
     // Browser (Custom Tabs for GitHub OAuth)
