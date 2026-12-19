@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Use 1Writer with Git and GitHub on iPhone and iPad — GitSync.md</title>
+<meta name="description" content="Clone a Markdown repository from GitHub, GitLab, Codeberg or your own server with GitSync.md, add the folder in 1Writer, then pull, write, commit and push on iPhone and iPad. No JavaScript actions needed.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/1writer-git-sync-iphone">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Use 1Writer with Git and GitHub on iPhone and iPad — GitSync.md">
+<meta property="og:description" content="1Writer has no built-in Git. Clone your repository with GitSync.md into a local folder, add that folder in 1Writer, then pull before you write and push when you are done.">
+<meta property="og:url" content="https://gitsync.md/blog/1writer-git-sync-iphone">
+<meta property="og:image" content="https://gitsync.md/social/blog/1writer-git-sync-iphone.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Use 1Writer with Git and GitHub on iPhone and iPad">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Use 1Writer with Git and GitHub on iPhone and iPad — GitSync.md">
+<meta name="twitter:description" content="Clone a repository into a local folder, add it in 1Writer, then pull, write and push.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/1writer-git-sync-iphone.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Use 1Writer with Git and GitHub on iPhone and iPad">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Use 1Writer with Git and GitHub on iPhone and iPad",
+  "description": "Clone a Markdown repository from GitHub, GitLab, Codeberg or your own server with GitSync.md, add the folder in 1Writer, then pull, write, commit and push on iPhone and iPad. No JavaScript actions needed.",
+  "image": [
+    "https://gitsync.md/social/blog/1writer-git-sync-iphone.png"
+  ],
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/1writer-git-sync-iphone"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does 1Writer support Git?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not as far as 1Writer's App Store listing or website show. They describe sync with iCloud, Dropbox and WebDAV, not Git. To get Git, use a separate Git client such as GitSync.md and open its folder in 1Writer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can 1Writer sync with GitHub?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by itself. Clone the GitHub repository with GitSync.md into a local folder, add that folder in 1Writer, then commit and push from GitSync.md."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still need JavaScript actions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not for basic sync. Older tutorials used 1Writer JavaScript actions. Since 1Writer added support for adding folders from other apps, a Git client's working copy can be opened as a folder directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this work on iPad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. 1Writer's listing says it is designed for iPad, and GitSync.md runs on iPadOS 17 or later. Clone into a folder under On My iPad."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Dropbox and Git together?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick one per folder. 1Writer's Dropbox and WebDAV sync is a separate system, and running it on a Git working copy means two systems move the same files. Keep the Git folder local and use Dropbox for other folders."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "1Writer on iPhone",
+      "item": "https://gitsync.md/blog/1writer-git-sync-iphone"
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">1Writer on iPhone</li></ol></nav>
+        <h1>Use 1Writer with Git and GitHub on iPhone and iPad<span class="accent">.</span></h1>
+        <p class="subtitle">1Writer has no built-in Git. Clone your repository with GitSync.md into a local folder, add that folder in 1Writer, then pull before you write and push when you are done.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <time datetime="2026-12-19">December 19, 2026</time>
+          <span>Guide</span>
+          <span>iPhone + iPad</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">In this guide</div>
+        <ol>
+          <li><a href="#need">What you need</a></li>
+          <li><a href="#folder">Where to put the repository</a></li>
+          <li><a href="#clone">Clone with GitSync.md</a></li>
+          <li><a href="#folder-in-1writer">Add the folder in 1Writer</a></li>
+          <li><a href="#routine">Daily routine</a></li>
+          <li><a href="#publish">Publish a blog</a></li>
+          <li><a href="#mac">Mac and other devices</a></li>
+          <li><a href="#gitignore">Keep the repository clean</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#compared">Options compared</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Write in 1Writer, push with GitSync.md</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-171" target="_blank" rel="noopener">Download on the App Store</a>
+          <p class="aside-cta-price"><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <div class="tldr">
+          <div class="tldr-title">Short version</div>
+          <ol>
+            <li>Keep your Markdown in a Git repository on GitHub, GitLab, Codeberg or your own server.</li>
+            <li>In GitSync.md, clone it into a local folder under <strong>On My iPhone</strong> (or <strong>On My iPad</strong>), not iCloud Drive.</li>
+            <li>In 1Writer, add that folder, a feature since 1Writer 2.9.4: its release note says "Added support for adding folders from iCloud Drive, On My Device, Working Copy and other apps."</li>
+            <li>Pull in GitSync.md, write in 1Writer, then commit and push.</li>
+          </ol>
+        </div>
+
+        <p>1Writer edits files, not repositories, and has no built-in Git. Any Git client that keeps its working copy in a folder visible in the Files app can feed it, and GitSync.md does exactly that on iPhone and iPad. Older tutorials used 1Writer JavaScript actions and Dropbox; for basic sync you no longer need either.</p>
+
+        <h2 id="need">What do you need?</h2>
+        <ul>
+          <li>1Writer for iPhone or iPad. Its <a href="https://apps.apple.com/us/app/1writer-markdown-text-editor/id680469088">App Store listing</a> shows $4.99 on the US store (checked December 19, 2026) and says it is "Designed for iPad". Prices vary by country.</li>
+          <li>A repository with your Markdown files on a Git host: GitHub, GitLab, Codeberg, Bitbucket or a self-hosted server.</li>
+          <li>GitSync.md on an iPhone or iPad with iOS or iPadOS 17 or later. It's free to download; adding a vault needs a one-time $19.99 unlock on the US App Store, and local prices vary.</li>
+          <li>A credential for the remote. For HTTPS, make a token (for GitHub, the <a href="/tools/github-token-generator">GitHub token generator</a> and the <a href="/blog/github-personal-access-token">token guide</a> help); for SSH, see the <a href="/blog/self-hosted-git-ssh-ios">SSH guide</a>.</li>
+        </ul>
+
+        <h2 id="folder">Where should the repository live? Local, not iCloud or Dropbox</h2>
+        <p>The 1Writer <a href="https://apps.apple.com/us/app/1writer-markdown-text-editor/id680469088">listing</a> says "Sync with iCloud, Dropbox and WebDAV", and its <a href="https://1writerapp.com/">site</a> describes the same folder sync. Don't clone into a folder those systems manage. A Git working copy holds a hidden <code>.git</code> folder as well as your files, and iCloud or Dropbox move files on their own schedule rather than as one repository. Two systems then move the same files. See <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git</a> for the details.</p>
+        <p>Clone into a <strong>local</strong> folder instead: <strong>On My iPhone</strong> or <strong>On My iPad</strong> in the Files app. Git is then the only thing that moves that folder between devices.</p>
+
+        <h2 id="clone">How do you clone with GitSync.md?</h2>
+        <ol>
+          <li>In GitSync.md, tap <strong>+</strong> (<strong>Add vault</strong>). Pick your repository from your signed-in account, or paste its clone URL under <strong>Or paste a URL</strong>.</li>
+          <li>Choose the authentication method that matches the remote: your account, an HTTPS token, or an SSH key.</li>
+          <li>Under <strong>Clone To</strong>, tap <strong>Choose a different location</strong> and pick a folder under <strong>On My iPhone</strong> as the parent. GitSync.md creates the repository's folder inside it.</li>
+          <li>Tap <strong>Check &amp; clone</strong> and wait for it to finish.</li>
+        </ol>
+        <p>More detail, including the access checks: <a href="/blog/clone-github-repository-iphone">clone a repository on iPhone</a>. We traced these steps through the app's source and the existing guides. We didn't record a 1Writer walkthrough on a device, so this guide has no 1Writer screenshots.</p>
+
+        <h2 id="folder-in-1writer">How do you add the folder in 1Writer?</h2>
+        <p>1Writer's App Store version history lists, under 2.9.4 (March 27, 2019), "Added support for adding folders from iCloud Drive, On My Device, Working Copy and other apps." So add a folder from <strong>On My iPhone</strong> (or another app) and pick the repository's <strong>root</strong> folder, the one that contains your Markdown files and the hidden <code>.git</code> folder, not a subfolder. We don't quote 1Writer's exact menu labels because the listing doesn't give them; follow 1Writer's own labels if your version differs.</p>
+        <p>Because the release note names Working Copy, both Working Copy and GitSync.md reach 1Writer through the same "folder from another app" route. We haven't tested Working Copy with 1Writer here.</p>
+
+        <h2 id="routine">What is the daily routine: pull, write, commit, push?</h2>
+        <ol>
+          <li><strong>Pull first.</strong> Open GitSync.md and pull before you open the file in 1Writer, so you edit the latest copy.</li>
+          <li><strong>Write in 1Writer.</strong> Switch back to GitSync.md when you're done.</li>
+          <li><strong>Commit and push.</strong> Review the changed files, write a message and use <strong>Commit &amp; Push</strong>.</li>
+        </ol>
+        <p><strong>If you forgot to pull first</strong> and the push is rejected, nothing is lost. Pull, let Git merge, then push again. If the same lines changed on both sides, follow the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a> and compare versions with the <a href="/tools/markdown-diff">Markdown diff tool</a>.</p>
+        <p>To make pull and push one tap, use <a href="/blog/shortcuts-automation-ios">Shortcuts automation</a>. iOS doesn't run background sync on a schedule, so don't expect a sync while the app is closed: see <a href="/blog/obsidian-git-background-sync-iphone">background sync on iPhone</a>.</p>
+
+        <h2 id="publish">Can you publish a Hugo, Jekyll or Astro blog this way?</h2>
+        <p>Yes: draft in 1Writer, then push from GitSync.md and let your host build the site. The full flow is in <a href="/blog/publish-hugo-jekyll-blog-iphone">publish a Hugo or Jekyll blog from iPhone</a>. Check how a post renders with the <a href="/tools/markdown-preview">Markdown preview</a> and its front matter with the <a href="/tools/frontmatter-validator">frontmatter validator</a> before you push.</p>
+
+        <h2 id="mac">How do you use the same repository on a Mac or Android?</h2>
+        <p>Clone the same repository on your Mac with plain <code>git</code> or any Git GUI. On Android, see <a href="/blog/markor-git-sync-android">Sync Markor notes with Git on Android</a>. Pull before you write, push when you finish, and let one device finish before you start on another.</p>
+
+        <h2 id="gitignore">How do you keep the repository clean?</h2>
+        <p>Folders on a Mac collect <code>.DS_Store</code> files that you don't want in history. Put a <code>.gitignore</code> at the repository root:</p>
+        <pre tabindex="0" role="region" aria-label="Example .gitignore"><code>.DS_Store
+._*</code></pre>
+        <p>Ignoring a file doesn't remove one that is already tracked.</p>
+
+        <h2 id="troubleshooting">What if something goes wrong?</h2>
+        <h3>1Writer doesn't offer the folder</h3>
+        <p>Check that the clone finished and that the folder is visible under <strong>On My iPhone</strong> in the Files app. Update 1Writer to 2.9.4 or later, the version whose release note adds folders from other apps. If you cloned somewhere else, clone again into a local folder as above.</p>
+        <h3>A file looks stale after a pull</h3>
+        <p>Close and reopen the file in 1Writer.</p>
+        <h3>Push rejected</h3>
+        <p>The remote has commits you don't. Pull first, then push. For overlapping edits, see the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a> and the <a href="/tools/markdown-diff">Markdown diff tool</a>. Don't force-push to clear the error.</p>
+        <h3>Authentication errors</h3>
+        <p>Check that the token has write access to the repository and hasn't expired, or that the SSH key is added on the host. See <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a>.</p>
+
+        <h2 id="compared">Which options work with 1Writer?</h2>
+        <table>
+          <thead><tr><th>Option</th><th>Git history</th><th>Push from the phone</th><th>Works as a 1Writer folder</th></tr></thead>
+          <tbody>
+            <tr><td>GitSync.md</td><td>Yes</td><td>Yes</td><td>Yes, when cloned into a folder under On My iPhone or On My iPad (not tested on a device here)</td></tr>
+            <tr><td>Working Copy</td><td>Yes</td><td>Yes</td><td>Named in 1Writer's 2.9.4 release note; not tested here</td></tr>
+            <tr><td>1Writer's own Dropbox or WebDAV sync</td><td>No</td><td>No Git push; files sync through Dropbox or WebDAV</td><td>Built in to 1Writer</td></tr>
+            <tr><td>iCloud only</td><td>No</td><td>No Git push; files sync through iCloud</td><td>Yes, 1Writer lists iCloud sync</td></tr>
+          </tbody>
+        </table>
+        <p>GitSync.md is made by this site. For features and prices, read <a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a>, <a href="/compare/working-copy-alternatives">Working Copy alternatives</a> and the <a href="/compare/best-git-client-ios">comparison of Git clients for iPhone and iPad</a>. Other editors are in <a href="/compare/code-editors-ipad-git">code editors for iPad that work with Git</a>, and the same flow for another app is in the <a href="/blog/ia-writer-git-sync-iphone">iA Writer guide</a>.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Does 1Writer support Git?</h3>
+        <p>Not as far as 1Writer's App Store listing or website show. They describe sync with iCloud, Dropbox and WebDAV, not Git. To get Git, use a separate Git client such as GitSync.md and open its folder in 1Writer.</p>
+        <h3>Can 1Writer sync with GitHub?</h3>
+        <p>Not by itself. Clone the GitHub repository with GitSync.md into a local folder, add that folder in 1Writer, then commit and push from GitSync.md.</p>
+        <h3>Do I still need JavaScript actions?</h3>
+        <p>Not for basic sync. Older tutorials used 1Writer JavaScript actions. Since 1Writer added support for adding folders from other apps, a Git client's working copy can be opened as a folder directly.</p>
+        <h3>Does this work on iPad?</h3>
+        <p>Yes. 1Writer's listing says it is designed for iPad, and GitSync.md runs on iPadOS 17 or later. Clone into a folder under On My iPad.</p>
+        <h3>Can I use Dropbox and Git together?</h3>
+        <p>Pick one per folder. 1Writer's Dropbox and WebDAV sync is a separate system, and running it on a Git working copy means two systems move the same files. Keep the Git folder local and use Dropbox for other folders.</p>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <ul>
+            <li><a href="/blog/ia-writer-git-sync-iphone">Sync iA Writer with Git on iPhone and iPad</a></li>
+            <li><a href="/blog/edit-markdown-github-iphone">Edit Markdown files in a GitHub repo on iPhone</a></li>
+            <li><a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone</a></li>
+            <li><a href="/compare/best-git-client-ios">Best Git clients for iPhone and iPad</a></li>
+            <li><a href="/compare/code-editors-ipad-git">Code editors for iPad that work with Git</a></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-171" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
