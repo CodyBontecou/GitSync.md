@@ -2,7 +2,7 @@
 status: active
 covers: [pr#197]
 tested: e1c8d9b27cba73c4622406c48df9123e09719080
-updated: 2026-11-30
+updated: 2026-12-19
 ---
 
 # SwiftUI controls tappable by id in Argent e2e tests (PR #197)
@@ -34,3 +34,7 @@ All ran on the iPhone 18 Pro pool simulator (iOS 27.2) with a Debug build of `e1
 - SwiftUI text still has to be checked with raw `tool: await-ui-element` (accessibility tree); the anchor only covers controls that get `.e2eIdentifier`.
 - No physical iPhone run: both tests use the `-UITestGitToolsFixture` launch argument, which replaces the vault list. On a physical iPhone the runner reads the accessibility tree anyway (per Argent's docs), so the anchor isn't needed there.
 - Not converted yet: `issue180-*` (waits on #184), `issue111-*` and `qa-pull-*`.
+
+## After merging main (2026-12-19)
+
+`tested` above is the pre-merge head; the Argent e2e runs were not repeated. After merging main (`3aa3bd1`), the Debug build and full `SyncMDTests` pass on the job simulator: 720 tests, 0 failures.
