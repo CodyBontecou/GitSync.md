@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -258,7 +259,7 @@ private fun VersionBlock(
     isMediaOpen: (ChangelogMedia, String) -> Boolean,
     onMediaToggle: (String, Boolean) -> Unit,
 ) {
-    val locale = LocalContext.current.resources.configuration.locales[0]
+    val locale = LocalConfiguration.current.locales[0]
     val date = version.displayDate(locale)
     val label = if (date != null) stringResource(R.string.whats_new_version_date, version.version, date)
         else stringResource(R.string.whats_new_version, version.version)
