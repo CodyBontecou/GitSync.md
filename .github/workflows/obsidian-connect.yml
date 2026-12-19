@@ -10,7 +10,9 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: macos-latest
+    # Mac mini self-hosted runner (ci-runner account): hosted macOS queues for hours at
+    # times. Public repo, so PRs from forks stay on hosted macOS.
+    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-latest' }}
     timeout-minutes: 15
     defaults:
       run:
