@@ -338,6 +338,8 @@ class VaultSyncRunner @Inject constructor(
             // Every caller is a vault screen button the person pressed: Rejected, LocalChangesBlocked,
             // Failed (diverged, conflicts, local edits in the way) and Cancelled never count or prompt.
             if (result is VaultSyncResult.Done && !result.attention) com.bontecou.syncmd.review.ReviewPrompts.shared?.userSyncSucceeded(path)
+            // Anonymous setup counts: the install's first successful pull / push (never the demo vault).
+            if (result is VaultSyncResult.Done) com.bontecou.syncmd.milestones.Milestones.synced(path, com.bontecou.syncmd.milestones.MilestoneLabels.sync(kind))
         }
         jobs[path] = job
         job.invokeOnCompletion { jobs.remove(path, job) }

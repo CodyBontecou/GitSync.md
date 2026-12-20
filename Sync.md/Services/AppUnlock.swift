@@ -34,6 +34,12 @@ final class AppUnlock {
         case failed(String)
     }
 
+    enum RestoreOutcome: Equatable {
+        case unlocked
+        case nothingFound
+        case failed(String)
+    }
+
     private(set) var reason: Reason?
     private(set) var product: Product?
     private(set) var isPurchasing = false
@@ -135,13 +141,27 @@ final class AppUnlock {
 
     /// Syncs with the App Store, then re-checks both the in-app purchase and
     /// the original paid-app receipt.
-    func restore() async -> Bool {
-        guard !isRestoring else { return isUnlocked }
+    func restore() async -> RestoreOutcome {
+        guard !isRestoring else { return isUnlocked ? .unlocked : .nothingFound }
         isRestoring = true
         defer { isRestoring = false }
-        try? await AppStore.sync()
+        var syncError: Error?
+        do {
+            try await AppStore.sync()
+        } catch {
+            syncError = error
+        }
         await refresh()
-        return isUnlocked
+        if isUnlocked { return .unlocked }
+        if let syncError { return .failed(Self.restoreFailureMessage(for: syncError)) }
+        return .nothingFound
+    }
+
+    nonisolated static func restoreFailureMessage(for error: Error) -> String {
+        if let storeError = error as? StoreKitError, case .userCancelled = storeError {
+            return String(localized: "Restore was cancelled. Try again when you're ready.")
+        }
+        return String(localized: "Couldn't reach the App Store to restore purchases. Check your connection and try again.")
     }
 
     // MARK: - Receipts

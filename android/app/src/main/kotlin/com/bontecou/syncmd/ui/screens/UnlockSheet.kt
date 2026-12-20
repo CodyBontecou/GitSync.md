@@ -68,18 +68,26 @@ private const val TERMS_URL = "https://gitsync.md/terms"
  * checked vault's size ("238 MB") for the GitHub → Obsidian route card.
  */
 @Composable
-fun UnlockSheet(unlock: AppUnlock, vaultName: String?, onDismiss: () -> Unit, detail: String? = null) {
+fun UnlockSheet(unlock: AppUnlock, vaultName: String?, onDismiss: () -> Unit, detail: String? = null,
+    context: com.bontecou.syncmd.milestones.PaywallContext = com.bontecou.syncmd.milestones.PaywallContext.OTHER) {
     val purchase by unlock.purchase.collectAsState()
     val restoring by unlock.restoring.collectAsState()
     val price by unlock.price.collectAsState()
     val busy = purchase == UnlockPurchase.Purchasing || restoring
     val scope = rememberCoroutineScope()
+    val paywallContext = context
     val context = LocalContext.current
     val parentConfiguration = LocalConfiguration.current
     val parentDirection = LocalLayoutDirection.current
     val parentDensity = LocalDensity.current
     val activityView = androidx.compose.ui.platform.LocalView.current
-    androidx.compose.runtime.LaunchedEffect(unlock) { unlock.clearFailure(); unlock.loadOffer() }
+    androidx.compose.runtime.LaunchedEffect(unlock) {
+        unlock.clearFailure()
+        // Anonymous setup counts: what opened the sheet, then whether Play's product loaded.
+        com.bontecou.syncmd.milestones.Milestones.record(com.bontecou.syncmd.milestones.MilestoneLabels.paywallView(paywallContext))
+        val offer = unlock.loadOffer()
+        com.bontecou.syncmd.milestones.Milestones.record(com.bontecou.syncmd.milestones.MilestoneLabels.paywallPrice(loaded = offer != null))
+    }
     val dismiss = { if (!busy) { unlock.clearFailure(); onDismiss() } }
     Dialog(onDismissRequest = dismiss, properties = DialogProperties(dismissOnBackPress = !busy, dismissOnClickOutside = false,
         usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {

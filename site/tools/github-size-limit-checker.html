@@ -8,16 +8,16 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-<title>GitHub File and Repository Size Limit Checker</title>
-<meta name="description" content="GitHub warns over 50 MiB, blocks files over 100 MiB and recommends repos under 1 GB. Check a folder in your browser before you push and get the .gitattributes or .gitignore fix. Nothing is uploaded.">
+<title>GitHub File Size Limit (100 MB), Repo and Storage Limits + Checker</title>
+<meta name="description" content="GitHub file size limit: 25 MiB in the browser, 100 MiB blocked, repos under 1 GB, free Git LFS storage 10 GiB. Check your folder in the browser first.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cody Bontecou">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://gitsync.md/tools/github-size-limit-checker">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GitSync.md">
-<meta property="og:title" content="GitHub File and Repository Size Limit Checker">
-<meta property="og:description" content="GitHub warns over 50 MiB, blocks files over 100 MiB and recommends repos under 1 GB. Check a folder in your browser before you push and get the .gitattributes or .gitignore fix. Nothing is uploaded.">
+<meta property="og:title" content="GitHub File Size Limit (100 MB), Repo and Storage Limits + Checker">
+<meta property="og:description" content="GitHub file size limit: 25 MiB in the browser, 100 MiB blocked, repos under 1 GB, free Git LFS storage 10 GiB. Check your folder in the browser first.">
 <meta property="og:url" content="https://gitsync.md/tools/github-size-limit-checker">
 <meta property="og:image" content="https://gitsync.md/social/tools/github-size-limit-checker.png">
 <meta property="og:image:width" content="1200">
@@ -25,16 +25,16 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="GitSync.md free tool card: GitHub file and repository size limit checker">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GitHub File and Repository Size Limit Checker">
-<meta name="twitter:description" content="GitHub warns over 50 MiB, blocks files over 100 MiB and recommends repos under 1 GB. Check a folder in your browser before you push and get the .gitattributes or .gitignore fix. Nothing is uploaded.">
+<meta name="twitter:title" content="GitHub File Size Limit (100 MB), Repo and Storage Limits + Checker">
+<meta name="twitter:description" content="GitHub file size limit: 25 MiB in the browser, 100 MiB blocked, repos under 1 GB, free Git LFS storage 10 GiB. Check your folder in the browser first.">
 <meta name="twitter:image" content="https://gitsync.md/social/tools/github-size-limit-checker.png">
 <meta name="twitter:image:alt" content="GitSync.md free tool card: GitHub file and repository size limit checker">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "GitHub file and repository size limit checker",
-  "description": "GitHub warns over 50 MiB, blocks files over 100 MiB and recommends repos under 1 GB. Check a folder in your browser before you push and get the .gitattributes or .gitignore fix. Nothing is uploaded.",
+  "name": "GitHub file size limit (100 MB), repo and storage limits checker",
+  "description": "GitHub file size limit: 25 MiB in the browser, 100 MiB blocked, repos under 1 GB, free Git LFS storage 10 GiB. Check your folder in the browser first.",
   "url": "https://gitsync.md/tools/github-size-limit-checker",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any (runs in a web browser)",
@@ -42,7 +42,7 @@
   "isAccessibleForFree": true,
   "inLanguage": "en",
   "datePublished": "2026-12-08",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-18",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -133,6 +133,22 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "What is GitHub’s storage limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub Free, Pro and Free for organizations include 10 GiB of Git LFS storage and 10 GiB of bandwidth; Team and Enterprise Cloud include 250 GiB of each. Without a payment method, going over storage means you can still clone but cannot push new files, and going over bandwidth disables Git LFS until next month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I upload a file bigger than 25 MB to GitHub?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The 25 MiB limit applies only to files added through the browser. From the command line or a Git client you can push files up to 100 MiB, and larger files need Git LFS."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "What is GitHub’s file size limit?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -195,24 +211,36 @@
   <div class="container guide-layout tool-layout">
       <header class="article-hero">
         <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">GitHub size limit checker</li></ol></nav>
-      <h1>GitHub file and repository size limit checker<span class="accent">.</span></h1>
-      <p class="subtitle">GitHub warns about files over 50&nbsp;MiB, blocks files over 100&nbsp;MiB, limits browser uploads to 25&nbsp;MiB, and recommends repositories under 1&nbsp;GB (under 5&nbsp;GB is strongly recommended). Pick a folder to check it before you push.</p>
-      <div class="meta-line"><time datetime="2026-12-08">December 8, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Free tool · Runs in your browser</span></div>
+      <h1>GitHub file size limit (100&nbsp;MB), repo size and storage limits<span class="accent">.</span></h1>
+      <p class="subtitle">The GitHub file size limit is 100&nbsp;MiB: larger files are blocked. Browser uploads stop at 25&nbsp;MiB, and repositories should ideally stay under 1&nbsp;GB. Pick a folder to check it before you push.</p>
+      <div class="meta-line"><time datetime="2026-12-18">December 18, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Free tool · Runs in your browser</span></div>
     </div>
       </header>
       <aside class="guide-aside" aria-label="Tool sidebar">
         <div class="guide-aside-sticky">
-        <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#checker">Checker</a></li><li><a href="#limits">Size limits at a glance</a></li><li><a href="#over-100">File over 100 MB</a></li><li><a href="#vaults">Notes vaults</a></li><li><a href="#gitsync">Git LFS with GitSync.md</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+        <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#checker">Checker</a></li><li><a href="#limits">Size limits at a glance</a></li><li><a href="#storage">Storage limit: Git LFS quota</a></li><li><a href="#over-25">Over 25 MB</a></li><li><a href="#over-100">Get around 100 MB</a></li><li><a href="#vaults">Notes vaults</a></li><li><a href="#gitsync">Git LFS with GitSync.md</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Big vault on your phone? GitSync.md handles Git LFS on iPhone, iPad and Android</p>
-          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-159" target="_blank" rel="noopener">Download on the App Store</a>
           <p class="aside-cta-price">On Android? <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>.</p>
         </div>
         </div>
       </aside>
       <article class="article-body">
-        <p><strong>Short answer:</strong> GitHub shows a warning for any file over 50&nbsp;MiB and blocks files larger than 100&nbsp;MiB. Browser uploads are capped at 25&nbsp;MiB per file, and GitHub recommends repositories under 1&nbsp;GB, with under 5&nbsp;GB strongly recommended. This page checks your own folder against those limits and writes the <code>.gitattributes</code> or <code>.gitignore</code> lines that fix it.</p>
+        <p><strong>Short answer:</strong> the GitHub file size limit is 100&nbsp;MiB: GitHub blocks larger files. To store a file over 100&nbsp;MB, use Git LFS (up to 2&nbsp;GB per file on Free). This page also checks your own folder and writes the <code>.gitattributes</code> or <code>.gitignore</code> fix.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Short answer: GitHub limits">
+        <table class="facts-table">
+          <caption>The numbers most people look for</caption>
+          <thead><tr><th scope="col">Limit</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Upload in the browser</th><td>25&nbsp;MiB per file</td></tr>
+            <tr><th scope="row">File size warning / blocked</th><td>Warning over 50&nbsp;MiB; blocked over 100&nbsp;MiB</td></tr>
+            <tr><th scope="row">Repository size</th><td>Ideally under 1&nbsp;GB; under 5&nbsp;GB strongly recommended</td></tr>
+            <tr><th scope="row">Free Git LFS storage</th><td>10&nbsp;GiB storage plus 10&nbsp;GiB bandwidth</td></tr>
+          </tbody>
+        </table>
+        </div>
 
         <section class="calc" id="checker" aria-labelledby="checker-heading">
           <h2 id="checker-heading" style="margin-top:0">Check a folder before you push</h2>
@@ -269,12 +297,25 @@
             <tr><th scope="row">Git LFS file, Free and Pro</th><td>2&nbsp;GB</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage" target="_blank" rel="noopener">About Git Large File Storage</a></td></tr>
             <tr><th scope="row">Git LFS file, Team</th><td>4&nbsp;GB</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage" target="_blank" rel="noopener">About Git Large File Storage</a></td></tr>
             <tr><th scope="row">Git LFS file, Enterprise Cloud</th><td>5&nbsp;GB</td><td><a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage" target="_blank" rel="noopener">About Git Large File Storage</a></td></tr>
+            <tr><th scope="row">Git LFS storage and bandwidth, Free, Pro and Free for organizations</th><td>10&nbsp;GiB storage and 10&nbsp;GiB bandwidth included</td><td><a href="https://docs.github.com/en/billing/concepts/product-billing/git-lfs" target="_blank" rel="noopener">Git LFS billing</a></td></tr>
+            <tr><th scope="row">Git LFS storage and bandwidth, Team and Enterprise Cloud</th><td>250&nbsp;GiB storage and 250&nbsp;GiB bandwidth included</td><td><a href="https://docs.github.com/en/billing/concepts/product-billing/git-lfs" target="_blank" rel="noopener">Git LFS billing</a></td></tr>
+            <tr><th scope="row">File in a release</th><td>Each file must be under 2&nbsp;GiB; no limit on the total size of a release</td><td><a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases" target="_blank" rel="noopener">About releases</a></td></tr>
           </tbody>
         </table>
         </div>
-        <p>There is no “1&nbsp;GB per repository” hard limit: 1&nbsp;GB is a recommendation. <a href="https://git-lfs.com" target="_blank" rel="noopener">Git LFS</a> replaces large files in your repository with small pointer files and keeps the real bytes on a separate server. GitHub does not state LFS storage or bandwidth quotas on the pages above, so see <a href="https://docs.github.com/en/billing/concepts/product-billing/git-lfs" target="_blank" rel="noopener">GitHub’s Git LFS billing page</a> for those.</p>
+        <p>There is no “1&nbsp;GB per repository” hard limit: 1&nbsp;GB is a recommendation. <a href="https://git-lfs.com" target="_blank" rel="noopener">Git LFS</a> replaces large files in your repository with small pointer files and keeps the real bytes on a separate server. The quotas for LFS storage and bandwidth are in the next section.</p>
 
-        <h2 id="over-100">What do I do with a file over 100 MB?</h2>
+        <h2 id="storage">What is GitHub’s storage limit? The Git LFS quota</h2>
+        <p>GitHub’s repository guidance is under 1&nbsp;GB, ideally, and under 5&nbsp;GB strongly recommended (<a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">About large files on GitHub</a>). Git LFS storage has its own quota: GitHub Free, Pro and Free for organizations include 10&nbsp;GiB of LFS storage and 10&nbsp;GiB of bandwidth. GitHub Team and GitHub Enterprise Cloud include 250&nbsp;GiB of each. Source: <a href="https://docs.github.com/en/billing/concepts/product-billing/git-lfs" target="_blank" rel="noopener">GitHub’s Git LFS billing page</a>, checked December 2026.</p>
+        <p>If you go over without a payment method on file, GitHub’s documentation says that for storage “You can still clone repositories with large assets” but “You will not be able to push new files back up.” Going over bandwidth means “Git LFS support is disabled on your account until the next month.” With a $0 budget, “You are not charged for overages, but Git LFS usage is blocked for the rest of the calendar month.” With a payment method, you pay for usage above the quota.</p>
+        <p>GitSync.md uploads LFS objects before the push and blocks a push that contains an untracked large file; see <a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a>.</p>
+
+        <h2 id="over-25">Can I upload a file bigger than 25 MB to GitHub?</h2>
+        <p>Yes. The 25&nbsp;MiB cap applies only to files added through the GitHub website. From the command line or a Git client you can push files up to 100&nbsp;MiB, with a warning above 50&nbsp;MiB (<a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">About large files on GitHub</a>). On a phone, <a href="/blog/upload-files-github-iphone">upload files to GitHub from your iPhone</a> shows how GitSync.md pushes instead of using the browser.</p>
+
+        <h2 id="over-100">How to get around GitHub’s 100 MB file limit</h2>
+        <p>Uploading from a phone? <a href="/blog/upload-files-github-iphone">Upload files to GitHub from your iPhone</a> compares the browser limit with the push limit.</p>
+        <p>A file over 100&nbsp;MiB that is already committed blocks every later push until it is removed from history; GitHub’s <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">large files page</a> links the steps for removing files from history.</p>
         <p><strong>Use Git LFS.</strong> Add a <code>filter=lfs</code> line for the file type to <code>.gitattributes</code> (the checker writes it, or build a whole file with the <a href="/tools/gitattributes-generator">.gitattributes generator</a>) before you commit the file. The file must be under the LFS maximum for your plan. LFS only applies to new commits: a file you already committed stays in history, and GitHub’s <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">large files documentation</a> covers removing files from a repository’s history.</p>
         <p><strong>Keep it out with <code>.gitignore</code>.</strong> If the file does not need to sync, list its exact path in <code>.gitignore</code>. The file stays on your device and is never pushed. The <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a> builds a full file for a vault, and <a href="/blog/obsidian-gitignore">the .gitignore guide</a> explains the rules.</p>
         <p><strong>Store it elsewhere.</strong> A recording or a disk image that nobody edits can live in a cloud drive or a file server, with a link in your note.</p>
@@ -283,13 +324,17 @@
         <p>Notes are tiny, but attachments are not: PDFs, pasted images, meeting recordings, audio memos and video clips quickly pass 50&nbsp;MiB each. A vault synced through GitHub keeps every one of them in history, and a phone has to download all of it. If you are setting this up, <a href="/blog/sync-obsidian-github">sync Obsidian with GitHub</a> shows how to create the repository, and <a href="/blog/obsidian-backup-git">backing up an Obsidian vault with Git</a> covers keeping the history sane. For the trade-offs against other sync options, see <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>. Run this checker before the first push, since removing a big file later means rewriting history.</p>
 
         <h2 id="gitsync">How does GitSync.md handle Git LFS on iPhone, iPad and Android?</h2>
-        <p>GitSync.md clones LFS repositories and fetches the LFS files for you. When you stage a large binary it asks “Use Git LFS?” and updates <code>.gitattributes</code>. It uploads LFS objects before the push, and it blocks a push that contains a large file not tracked by LFS. The details are in <a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a>. GitSync.md is free to download, with a $9.99 one-time unlock and no subscription.</p>
+        <p>GitSync.md clones LFS repositories and fetches the LFS files for you. When you stage a large binary it asks “Use Git LFS?” and updates <code>.gitattributes</code>. It uploads LFS objects before the push, and it blocks a push that contains a large file not tracked by LFS. The details are in <a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a>. GitSync.md is free to download, with a $19.99 one-time unlock and no subscription.</p>
         <div class="related-card">
           <h2 id="cta">Big vault on your phone? GitSync.md handles Git LFS on iPhone, iPad and Android</h2>
           <p><a href="/v/web-homepage-159" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
         </div>
 
         <h2 id="faq">Frequently asked questions</h2>
+        <h3>What is GitHub’s storage limit?</h3>
+        <p>GitHub Free, Pro and Free for organizations include 10 GiB of Git LFS storage and 10 GiB of bandwidth; Team and Enterprise Cloud include 250 GiB of each. Without a payment method, going over storage means you can still clone but cannot push new files, and going over bandwidth disables Git LFS until next month.</p>
+        <h3>Can I upload a file bigger than 25 MB to GitHub?</h3>
+        <p>Yes. The 25 MiB limit applies only to files added through the browser. From the command line or a Git client you can push files up to 100 MiB, and larger files need Git LFS.</p>
         <h3>What is GitHub’s file size limit?</h3>
         <p>GitHub shows a warning for files over 50 MiB and blocks files larger than 100 MiB. Files added through the browser can be no larger than 25 MiB. Git LFS can store larger files, up to 2 GB on Free and Pro, 4 GB on Team and 5 GB on Enterprise Cloud.</p>
         <h3>What is the max repository size on GitHub?</h3>
@@ -304,6 +349,7 @@
         <div class="related-card"><h2 id="next">Related guides</h2><ul>
           <li><a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a></li>
           <li><a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a></li>
+          <li><a href="/tools/filename-checker">Filename checker for Git repos and Obsidian vaults</a></li>
           <li><a href="/blog/obsidian-gitignore">Obsidian .gitignore guide</a></li>
           <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>
           <li><a href="/blog/obsidian-backup-git">Back up Obsidian with Git</a></li>
@@ -323,7 +369,7 @@
           <a class="store-badge store-badge-apple" href="/v/web-homepage-159" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Logseq sync options compared: Logseq Sync, iCloud, Git and Syncthing</title>
+<meta name="description" content="Logseq Sync, iCloud Drive, Git and Syncthing compared for file graphs and DB graphs on Mac, Windows, Linux, iPhone, iPad and Android: cost, conflicts, history and sources.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/compare/logseq-sync-options">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Logseq sync options compared: Logseq Sync, iCloud, Git and Syncthing">
+<meta property="og:description" content="Logseq Sync, iCloud Drive, Git and Syncthing compared for file graphs and DB graphs on Mac, Windows, Linux, iPhone, iPad and Android: cost, conflicts, history and sources.">
+<meta property="og:url" content="https://gitsync.md/compare/logseq-sync-options">
+<meta property="og:image" content="https://gitsync.md/social/compare/logseq-sync-options.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md comparison card: Logseq sync options compared: Logseq Sync, iCloud, Git and Syncthing">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Logseq sync options compared: Logseq Sync, iCloud, Git and Syncthing">
+<meta name="twitter:description" content="Logseq Sync, iCloud Drive, Git and Syncthing compared for file graphs and DB graphs on Mac, Windows, Linux, iPhone, iPad and Android: cost, conflicts, history and sources.">
+<meta name="twitter:image" content="https://gitsync.md/social/compare/logseq-sync-options.png">
+<meta name="twitter:image:alt" content="GitSync.md comparison card: Logseq sync options compared: Logseq Sync, iCloud, Git and Syncthing">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Logseq sync options compared: Logseq Sync, iCloud, Git and Syncthing",
+  "description": "Logseq Sync, iCloud Drive, Git and Syncthing compared for file graphs and DB graphs on Mac, Windows, Linux, iPhone, iPad and Android: cost, conflicts, history and sources.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "image": "https://gitsync.md/social/compare/logseq-sync-options.png",
+  "mainEntityOfPage": "https://gitsync.md/compare/logseq-sync-options"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<link rel="stylesheet" href="../comparison.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Logseq sync options",
+      "item": "https://gitsync.md/compare/logseq-sync-options"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Logseq Sync free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Logseq hasn't published a fixed price. Access is tied to supporting Logseq on Open Collective, where the page listed Backers at $5 USD per month and Sponsors at $15 USD per month on December 18, 2026. Check the page before paying."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sync Logseq with Git on iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for file graphs. Clone the repository with a Git client such as GitSync.md into On My iPhone → Logseq, then pull, edit and push by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use Google Drive or Dropbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We did not verify Google Drive or Dropbox as a Logseq sync route. On Android, a Logseq forum user reports that Logseq does not accept a Nextcloud (WebDAV) folder, and the Android guide says cloud folders such as Google Drive can't hold a Git repository. The Logseq team also warns about SQLite files in Dropbox and iCloud for DB graphs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Git work with Logseq DB graphs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. A Logseq team member advises sticking to Markdown or Org mode if you want Git or Syncthing, and GitSync.md does not claim DB-graph support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which is best for iPhone plus Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For file graphs, Git, because iCloud has no Android app and Syncthing has no official iOS app. GitSync.md is free to download with a $19.99 one-time unlock on each platform. For DB graphs, use Logseq's own sync."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Logseq sync options</li></ol></nav>
+      <h1>Logseq sync options compared (Logseq Sync, iCloud, Git, Syncthing)<span class="accent">.</span></h1>
+      <p class="subtitle">Which way to sync a Logseq graph across computer, iPhone, iPad and Android fits you, with sources checked December 18, 2026.</p>
+      <div class="meta-line"><time datetime="2026-12-18">Updated December 18, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>iPhone, Android, Mac, Windows, Linux</span></div>
+    </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#short-answer">Which to pick</a></li><li><a href="#graph-types">File vs DB graphs</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#ios-rule">iPhone folder rule</a></li><li><a href="#logseq-sync">Logseq Sync</a></li><li><a href="#icloud">iCloud Drive</a></li><li><a href="#git">Git</a></li><li><a href="#syncthing">Syncthing</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Git for your Logseq graph.</p>
+          <p class="aside-cta-price">Free download; cloning needs a $19.99 one-time unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-170" target="_blank" rel="noopener">Download on the App Store</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <p><strong>Logseq Sync is the official way to sync Logseq, but it is in beta and tied to supporting Logseq on Open Collective; iCloud Drive syncs only between Apple devices; Git is the free, cross-platform choice for file graphs (Markdown folders) and keeps a history of every change; Syncthing works between computers and, with third-party apps, Android.</strong> Git, iCloud and Syncthing sync files, so they apply to file graphs. DB graphs rely on Logseq's own sync.</p>
+
+        <div class="tldr" id="short-answer"><div class="tldr-title">Which should you pick?</div><ul>
+          <li><strong>All Apple devices:</strong> <a href="#icloud">iCloud Drive</a> keeps a file graph in <strong>iCloud Drive → Logseq</strong>. Or <a href="#logseq-sync">Logseq Sync</a> if you are a Logseq supporter.</li>
+          <li><strong>iPhone plus Android:</strong> <a href="#git">Git</a> with a Git client on each phone, such as GitSync.md. iCloud has no Android app.</li>
+          <li><strong>Free, with a history of every change:</strong> <a href="#git">Git</a>, for file graphs. A private GitHub repository is free.</li>
+          <li><strong>You use DB graphs:</strong> <a href="#logseq-sync">Logseq's own sync</a>. Git, iCloud and Syncthing are file tools.</li>
+          <li><strong>You want no account:</strong> <a href="#syncthing">Syncthing</a> between your own devices, mainly computers and Android.</li>
+        </ul></div>
+        <p><strong>Disclosure:</strong> GitSync.md’s developer publishes this page, and GitSync.md is the Git client it mentions. Facts about other products come from the sources linked where they are used, all checked December 18, 2026. Forum quotes are user or staff forum reports, not official documentation. This compares documented behaviour; it is not a speed or reliability test.</p>
+
+        <h2 id="graph-types">File graphs or DB graphs: what can each method carry?</h2>
+        <p>Logseq has two kinds of graph. A <strong>file graph</strong> is a folder of Markdown or Org files on disk. A <strong>DB graph</strong> is the database version. Logseq's <a href="https://github.com/logseq/logseq" target="_blank" rel="noopener">GitHub README</a> says the DB version is in beta, with its new mobile app and RTC (Real Time Collaboration, its sync method) in alpha, and warns that data loss is possible.</p>
+        <p>In the forum thread <a href="https://discuss.logseq.com/t/syncing-logseq-db/31285" target="_blank" rel="noopener">“Syncing Logseq DB”</a>, a Logseq team member advises that anyone who wants tools like Git or Syncthing should stick to Markdown or Org mode rather than DB mode, and warns that SQLite files can get corrupted in services like Dropbox and iCloud. That is a forum report, not official documentation. GitSync.md does not claim to support DB graphs.</p>
+
+        <h2 id="comparison">How do the four options compare?</h2>
+        <p>Scroll the table sideways on a narrow screen. “Not verified” means we found no primary source. Checked December 18, 2026.</p>
+        <div class="comparison-scroll" role="region" aria-label="Logseq sync options compared" tabindex="0"><table class="comparison-table comparison-table-wide">
+          <caption>Logseq Sync vs iCloud Drive vs Git vs Syncthing</caption>
+          <thead><tr><th scope="col">Criterion</th><th scope="col">Logseq Sync</th><th scope="col">iCloud Drive</th><th scope="col">Git</th><th scope="col">Syncthing</th></tr></thead><tbody>
+          <tr><th scope="row">Mac / Windows / Linux</th><td>Desktop app (<a href="https://blog.logseq.com/how-to-setup-and-use-logseq-sync/" target="_blank" rel="noopener">blog</a>)</td><td>Apple devices only; no Linux app</td><td>Yes, with Git or a Git GUI</td><td>Yes (<a href="https://docs.syncthing.net/users/faq.html" target="_blank" rel="noopener">FAQ</a> mentions Windows, Linux, Mac)</td></tr>
+          <tr><th scope="row">iPhone / iPad</th><td>Yes (blog)</td><td>Yes: graph in iCloud Drive → Logseq</td><td>Yes, with a Git client such as GitSync.md, in On My iPhone → Logseq</td><td>No official app; third-party apps only; reaching Logseq's folder is not verified</td></tr>
+          <tr><th scope="row">Android</th><td>Yes (blog)</td><td>No</td><td>Yes, with a Git client such as GitSync.md</td><td>Works; the official Android app is discontinued (see below)</td></tr>
+          <tr><th scope="row">Cost</th><td>No fixed price published; access tied to Open Collective support</td><td>Not verified; see Apple</td><td>Free private repositories on GitHub; GitSync.md free to download, $19.99 one-time unlock</td><td>Not verified; see the Syncthing site</td></tr>
+          <tr><th scope="row">Conflict handling</th><td>Not verified</td><td>Not verified</td><td>Git stops and shows the conflict; you resolve it</td><td>Not verified</td></tr>
+          <tr><th scope="row">Version history</th><td>Not verified</td><td>Not verified</td><td>Every commit, with diffs</td><td>Not verified</td></tr>
+          <tr><th scope="row">Works with DB graphs</th><td>DB graphs use Logseq's own sync (RTC, alpha)</td><td>No: SQLite files can corrupt, per a Logseq forum reply</td><td>No: use Markdown or Org, per the same reply</td><td>No: same forum reply</td></tr>
+          </tbody></table></div>
+        <p>Sources: <a href="https://blog.logseq.com/how-to-setup-and-use-logseq-sync/" target="_blank" rel="noopener">Logseq blog</a>, <a href="https://opencollective.com/logseq" target="_blank" rel="noopener">Logseq Open Collective</a>, <a href="https://github.com/logseq/logseq" target="_blank" rel="noopener">Logseq README</a>, <a href="https://discuss.logseq.com/t/syncing-logseq-db/31285" target="_blank" rel="noopener">Logseq forum</a>, <a href="https://docs.syncthing.net/users/faq.html" target="_blank" rel="noopener">Syncthing FAQ</a>, <a href="https://github.com/pricing" target="_blank" rel="noopener">GitHub pricing</a> and <a href="/pricing.md">GitSync.md pricing</a>. All checked December 18, 2026.</p>
+
+        <h2 id="ios-rule">Where must the graph live on iPhone?</h2>
+        <p>Logseq on iOS can only open graphs from <strong>On My iPhone → Logseq</strong> or <strong>iCloud Drive → Logseq</strong>. A Logseq staff reply in <a href="https://discuss.logseq.com/t/logseq-on-ios-says-please-choose-a-valid-directory-on-setup-graph/13521" target="_blank" rel="noopener">this forum thread</a> says other folders give “Please choose a valid directory”. This is a forum report, not official documentation. What it means for each method:</p>
+        <ul>
+          <li><strong>Logseq Sync:</strong> it manages the graph itself, so the folder rule does not get in the way.</li>
+          <li><strong>iCloud Drive:</strong> this is the folder Logseq accepts, so it fits.</li>
+          <li><strong>Git:</strong> clone into <strong>On My iPhone → Logseq</strong>. A Git working copy has a hidden <code>.git</code> folder and iCloud syncs files on its own schedule, so the local folder is the better choice (see the <a href="/blog/logseq-git-sync-iphone">iPhone guide</a>).</li>
+          <li><strong>Syncthing:</strong> a sync app must be able to write into one of those two folders. We could not verify that any iOS client can; treat it as unverified.</li>
+        </ul>
+
+        <h2 id="logseq-sync">Logseq Sync: what does it cost and who can use it?</h2>
+        <p>Logseq's blog post <a href="https://blog.logseq.com/how-to-setup-and-use-logseq-sync/" target="_blank" rel="noopener">“How to Set Up and Use Logseq Sync”</a> says to enable it under <strong>Settings → Features</strong> with the Sync toggle. It calls the feature a public beta, “still very much a beta”, says it does not support collaboration on one graph, and lists desktop, Android and iOS. It recommends setting up the first remote graph on desktop and keeping backups.</p>
+        <p><strong>Price:</strong> Logseq hasn't published a fixed price; access is tied to supporting Logseq on Open Collective. The blog post says it gave active Open Collective contributors access, with a monthly recurring donation of $5 or $15, and that a standard subscription is planned for the public launch with no price given. As of December 18, 2026, <a href="https://opencollective.com/logseq" target="_blank" rel="noopener">opencollective.com/logseq</a> lists Backers at $5 USD per month and Sponsors at $15 USD per month, and carries a July 13, 2026 update headlined “Logseq DB beta and RTC sync are ready for all active monthly backers”. Check those pages before you pay. The blog post is older than that update, so it may not describe the current setup.</p>
+        <p><strong>Suits:</strong> people who want the official route, use DB graphs, or do not want to manage files themselves.</p>
+
+        <h2 id="icloud">iCloud Drive: does it work for Logseq?</h2>
+        <p>iCloud Drive syncs between Apple devices only; there is no Android or Linux app for it. On iPhone, Logseq opens graphs in <strong>iCloud Drive → Logseq</strong>. It suits a file graph used only on Macs, iPhones and iPads. For the general trade-offs, see <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git</a>. Our iPhone guide cites a forum poster who calls Git “very buggy” on iCloud, which is a user report.</p>
+
+        <h2 id="git">Git: can you sync Logseq with Git on iPhone and Android?</h2>
+        <p>Yes, for file graphs. On a computer you use Git or a Git GUI. On iPhone, iPad and Android, GitSync.md clones, pulls, commits and pushes Git repositories over HTTPS (token) or SSH, and works with GitHub, GitLab, Codeberg and self-hosted servers. On iPhone you clone into <strong>On My iPhone → Logseq</strong>; on Android into a shared-storage folder such as <code>Documents/Logseq</code>, as the Android guide describes. The flow is manual: pull, edit, push. Conflicts show up as Git conflicts you resolve. GitHub offers free private repositories (<a href="https://github.com/pricing" target="_blank" rel="noopener">GitHub pricing</a>). Git does not carry DB graphs.</p>
+        <p><strong>Cost:</strong> GitSync.md is free to download, with a $19.99 one-time unlock on iPhone/iPad and on Android. No subscription.</p>
+        <p><strong>Pick Git? Follow the <a href="/blog/logseq-git-sync-iphone">iPhone</a> or <a href="/blog/logseq-git-sync-android">Android</a> guide.</strong> Related: <a href="/tools/ssh-key-generator">SSH key generator</a>, <a href="/blog/github-personal-access-token">create a GitHub personal access token</a>, <a href="/compare/best-git-client-ios">best Git clients for iPhone and iPad</a>, <a href="/compare/best-git-client-android">best Git clients for Android</a>, and the <a href="/tools/github-size-limit-checker">GitHub size limit checker</a> if your graph has large asset folders.</p>
+        <p><strong>Suits:</strong> people who want free sync across iPhone, iPad, Android and computers, and a full history.</p>
+
+        <h2 id="syncthing">Syncthing: does it work on iPhone and Android?</h2>
+        <p>Syncthing syncs folders directly between your own devices, with no account. Its <a href="https://docs.syncthing.net/users/faq.html" target="_blank" rel="noopener">FAQ</a> says there is no official iOS app and no plans by the team to officially support iOS in the foreseeable future, and mentions third-party iOS options. Its Android wrapper, <a href="https://github.com/syncthing/syncthing-android" target="_blank" rel="noopener">syncthing-android</a>, carries a notice that the app is discontinued, with its last release on GitHub and F-Droid with the December 2024 Syncthing version. We did not verify community forks, Möbius Sync, or whether any iOS client can reach Logseq's folder, so those limits are unverified. Conflict and history behaviour is also not verified here.</p>
+        <p><strong>Suits:</strong> computers, and Android users who accept a community app; not a verified route for iPhone.</p>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Is Logseq Sync free?</h3>
+        <p>Logseq hasn't published a fixed price. Access is tied to supporting Logseq on Open Collective, where the page listed Backers at $5 USD per month and Sponsors at $15 USD per month on December 18, 2026. Check the page before paying.</p>
+        <h3>Can I sync Logseq with Git on iPhone?</h3>
+        <p>Yes, for file graphs. Clone the repository with a Git client such as GitSync.md into On My iPhone → Logseq, then pull, edit and push by hand. See the <a href="/blog/logseq-git-sync-iphone">iPhone guide</a>.</p>
+        <h3>Can I use Google Drive or Dropbox?</h3>
+        <p>We did not verify Google Drive or Dropbox as a Logseq sync route. On Android, a Logseq forum user reports that Logseq does not accept a Nextcloud (WebDAV) folder, and the Android guide says cloud folders such as Google Drive can't hold a Git repository. The Logseq team also warns about SQLite files in Dropbox and iCloud for DB graphs.</p>
+        <h3>Does Git work with Logseq DB graphs?</h3>
+        <p>No. A Logseq team member advises sticking to Markdown or Org mode if you want Git or Syncthing, and GitSync.md does not claim DB-graph support.</p>
+        <h3>Which is best for iPhone plus Android?</h3>
+        <p>For file graphs, Git, because iCloud has no Android app and Syncthing has no official iOS app. GitSync.md is free to download with a $19.99 one-time unlock on each platform. For DB graphs, use Logseq's own sync.</p>
+
+        <div class="related-card"><h2>Related guides</h2>
+          <ul>
+            <li><a href="/blog/logseq-git-sync-iphone">Sync a Logseq graph with Git on iPhone</a></li>
+            <li><a href="/blog/logseq-git-sync-android">Sync a Logseq graph with Git on Android</a></li>
+            <li><a href="/compare/icloud-vs-git-obsidian">iCloud vs Git</a></li>
+            <li><a href="/compare/best-git-client-ios">Best Git clients for iPhone and iPad</a></li>
+            <li><a href="/compare/best-git-client-android">Best Git clients for Android</a></li>
+            <li><a href="/tools/github-size-limit-checker">GitHub size limit checker</a></li>
+          </ul>
+          <p><a href="/v/web-homepage-170" target="_blank" rel="noopener">Get GitSync.md for iPhone and iPad →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play →</a></p>
+        </div>
+
+  </article>
+
+    </div>
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-170" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

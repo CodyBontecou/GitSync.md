@@ -796,6 +796,7 @@ extension AppState {
             didSyncSuccessfully(repoID: repoID, countsTowardReview: false)
         case .updated(_, let newSHA), .updatedWithAttention(_, let newSHA, _):
             didSyncSuccessfully(repoID: repoID)
+            if !isDemoMode { AppMilestoneRecorder.shared.recordInForeground(.firstSync, "pull") }
             guard let repo = repo(id: repoID), let url = vaultURL(for: repoID) else { return }
             Task { @MainActor [weak self] in
                 let summary = await LocalGitService(localURL: url).commitRange(from: previousSHA, to: newSHA)
@@ -807,6 +808,7 @@ extension AppState {
             }
         case .upToDate:
             didSyncSuccessfully(repoID: repoID)
+            if !isDemoMode { AppMilestoneRecorder.shared.recordInForeground(.firstSync, "pull") }
         case .blockedByLocalChanges, .diverged, .remoteBranchMissing:
             // The network round trip worked, but nothing synced.
             didSyncSuccessfully(repoID: repoID, countsTowardReview: false)
@@ -818,6 +820,7 @@ extension AppState {
     /// Called by the sync paths after a push published commits.
     func didFinishPush(repoID: UUID, commitSHA: String, commits: Int) {
         didSyncSuccessfully(repoID: repoID)
+        if !isDemoMode { AppMilestoneRecorder.shared.recordInForeground(.firstSync, "push") }
         guard let repo = repo(id: repoID) else { return }
         let count = max(commits, 1)
         showToast(TideToastItem(
