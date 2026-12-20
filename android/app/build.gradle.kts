@@ -34,8 +34,8 @@ android {
         applicationId = "com.bontecou.syncmd"
         minSdk = 28
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.1.4"
+        versionCode = 16
+        versionName = "1.1.5"
         // Release CI (.github/workflows/android-play-release.yml) passes the Play version as
         // -Psyncmd.versionCode=<N> -Psyncmd.versionName=<X.Y.Z>; without them the values above apply.
         // Keep versionName above a plain string literal: scripts/check_changelog_versions.py reads it.
@@ -274,7 +274,7 @@ dependencies {
     androidTestImplementation(libs.jgit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.espresso.core)
-    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.4.1")
     androidTestImplementation(platform(composeBom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 }

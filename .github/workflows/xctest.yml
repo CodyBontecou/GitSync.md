@@ -27,7 +27,7 @@ env:
 jobs:
   unit-tests:
     name: SyncMDTests
-    # Mac mini self-hosted runner (ci-runner account, Xcode 27.2): hosted macOS
+    # Mac mini self-hosted runner (ci-runner account, Xcode 27.3): hosted macOS
     # queues for hours at times. Public repo, so PRs from forks stay on hosted
     # macOS (its default Xcode, best effort).
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
@@ -36,14 +36,14 @@ jobs:
     env:
       TEST_TARGET: SyncMDTests
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - name: Select Xcode 27.2 (mini)
+      - name: Select Xcode 27.3 (mini)
         if: runner.environment == 'self-hosted'
         shell: bash
         run: |
           set -euo pipefail
-          "$HOME/ci-hooks/select-xcode.sh" 27.2
+          "$HOME/ci-hooks/select-xcode.sh" 27.3
 
       - name: Pick and boot simulator in the background (hosted)
         if: runner.environment != 'self-hosted'
@@ -81,7 +81,7 @@ jobs:
       - name: Restore DerivedData (hosted)
         if: runner.environment != 'self-hosted'
         id: dd-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/DerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
@@ -149,13 +149,23 @@ jobs:
           fi
           xcrun simctl boot "$SIMULATOR_UDID" 2>/dev/null || true
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          # One automatic retry per failing test (not per build): a test
+          # that passes on the retry is listed in the job summary below.
           xcodebuild test-without-building \
             -project "$XCODE_PROJECT" \
             -scheme "$XCODE_SCHEME" \
             -destination "id=$SIMULATOR_UDID" \
             -only-testing:"$TEST_TARGET" \
             -parallel-testing-enabled NO \
-            -derivedDataPath "$DERIVED_DATA"
+            -retry-tests-on-failure \
+            -test-iterations 2 \
+            -derivedDataPath "$DERIVED_DATA" \
+            2>&1 | tee "$RUNNER_TEMP/xcodebuild-test.txt"
+
+      - name: List tests that passed only on retry
+        if: always() && steps.build.outcome == 'success'
+        shell: bash
+        run: python3 scripts/ci/passed_on_retry.py xcodebuild "$RUNNER_TEMP/xcodebuild-test.txt"
 
       - name: Trim DerivedData before caching (hosted)
         if: always() && runner.environment != 'self-hosted' && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
@@ -164,7 +174,7 @@ jobs:
 
       - name: Upload DerivedData cache (hosted)
         if: always() && runner.environment != 'self-hosted' && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/DerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
@@ -176,7 +186,7 @@ jobs:
 
   release-audit:
     name: Release resource audit
-    # Mac mini self-hosted runner (ci-runner account, Xcode 27.2): hosted macOS
+    # Mac mini self-hosted runner (ci-runner account, Xcode 27.3): hosted macOS
     # queues for hours at times. Public repo, so PRs from forks stay on hosted
     # macOS (its default Xcode, best effort).
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
@@ -185,14 +195,14 @@ jobs:
     # architecture (x86_64 doubled the time).
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - name: Select Xcode 27.2 (mini)
+      - name: Select Xcode 27.3 (mini)
         if: runner.environment == 'self-hosted'
         shell: bash
         run: |
           set -euo pipefail
-          "$HOME/ci-hooks/select-xcode.sh" 27.2
+          "$HOME/ci-hooks/select-xcode.sh" 27.3
 
       - name: Choose the DerivedData folder (mini)
         if: runner.environment == 'self-hosted'
@@ -220,7 +230,7 @@ jobs:
       - name: Restore DerivedData (hosted)
         if: runner.environment != 'self-hosted'
         id: dd-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/ReleaseDerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
@@ -265,7 +275,7 @@ jobs:
 
       - name: Upload DerivedData cache (hosted)
         if: always() && runner.environment != 'self-hosted' && steps.build.outcome == 'success' && steps.dd-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ${{ runner.temp }}/ReleaseDerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}

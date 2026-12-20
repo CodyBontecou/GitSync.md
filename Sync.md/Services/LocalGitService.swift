@@ -2332,6 +2332,9 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
 
         switch plan.action {
         case .upToDate:
+            if let resumed = await resumePendingLFSHydrationForUpToDatePull(commitSHA: plan.localCommitSHA, pat: pat) {
+                return resumed
+            }
             return LocalPullResult(updated: false, newCommitSHA: plan.localCommitSHA)
         case .blockedByLocalChanges:
             throw LocalGitError.pullBlockedByLocalChanges
@@ -2377,7 +2380,11 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
                     pullResult: nil
                 )
             }
-        case .upToDate, .blockedByLocalChanges, .diverged, .remoteBranchMissing:
+        case .upToDate:
+            // Up to date can still owe LFS content from an interrupted run.
+            let resumed = await resumePendingLFSHydrationForUpToDatePull(commitSHA: plan.localCommitSHA, pat: pat)
+            return PullExecutionResult(plan: plan, pullResult: resumed)
+        case .blockedByLocalChanges, .diverged, .remoteBranchMissing:
             return PullExecutionResult(plan: plan, pullResult: nil)
         }
     }
@@ -2787,6 +2794,11 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
 
         // Every later cancellation or hydration failure must return the new SHA
         // with attention instead of implying HEAD did not move.
+        if fastForward.result.updated {
+            // HEAD has moved: from here on, the changed files' LFS content is
+            // owed even if this run stops before downloading it (issue #353).
+            _ = GitLFSPendingHydration.merge(fastForward.changedPaths, into: localURL)
+        }
         if cancellationSignal.isCancelled || Task.isCancelled {
             return LocalPullResult(
                 updated: fastForward.result.updated,
@@ -5483,7 +5495,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             // Exact per-ref acceptance is authoritative publication success.
             return LocalPushResult(commitSHA: commitSHA)
             } catch {
-                if error is CancellationError { throw error }
+                if error.isCancellation { throw error }
                 let trustError: GitLFSSSHHostKeyTrustError?
                 if case LocalGitError.sshHostKeyTrustRequired(let value) = error {
                     trustError = value
@@ -5951,11 +5963,45 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         candidatePaths: [String]? = nil,
         beforeReplacement: (@Sendable (String) -> Void)? = nil
     ) async throws -> GitLFSHydrateResult {
-        try await GitLFSService(
+        // Record what still needs hydrating before any download starts. A run
+        // that is cancelled (background time running out) or fails leaves the
+        // record behind, and the next pull finishes the job even when HEAD is
+        // already current (issue #353).
+        let pending = GitLFSPendingHydration.merge(candidatePaths, into: localURL)
+        let result = try await GitLFSService(
             localURL: localURL,
             credentials: GitRemoteCredentials.fromTransportPayload(pat),
             beforeReplacement: beforeReplacement
-        ).hydrateWorktree(candidatePaths: candidatePaths)
+        ).hydrateWorktree(candidatePaths: pending.paths)
+        GitLFSPendingHydration.clear(pending, in: localURL)
+        return result
+    }
+
+    /// Finishes LFS hydration that an earlier clone or pull left unfinished,
+    /// or returns nil when nothing is pending.
+    private static func resumePendingLFSHydration(localURL: URL, pat: String) async throws -> GitLFSHydrateResult? {
+        guard GitLFSPendingHydration.load(from: localURL) != nil else { return nil }
+        return try await hydrateLFSIfNeeded(localURL: localURL, pat: pat, candidatePaths: [])
+    }
+
+    /// Runs pending hydration for a pull whose plan found nothing new to
+    /// fetch. Failures become attention on an unmoved HEAD rather than errors.
+    private func resumePendingLFSHydrationForUpToDatePull(commitSHA: String, pat: String) async -> LocalPullResult? {
+        do {
+            guard let result = try await Self.resumePendingLFSHydration(localURL: localURL, pat: pat) else { return nil }
+            if result.checkedOutCount > 0 {
+                await DebugLogger.shared.info("lfs", "Finished interrupted Git LFS hydration", detail: "\(result.checkedOutCount) files")
+            }
+            return LocalPullResult(updated: result.checkedOutCount > 0, newCommitSHA: commitSHA)
+        } catch is CancellationError {
+            return LocalPullResult(updated: false, newCommitSHA: commitSHA, attention: .cancelledAfterUpdate)
+        } catch LocalGitError.lfsHydrationBlockedByLocalChanges(let path) {
+            return LocalPullResult(updated: false, newCommitSHA: commitSHA, attention: .lfsHydrationBlockedByLocalChanges(path: path))
+        } catch LocalGitError.sshHostKeyTrustRequired(let error) {
+            return LocalPullResult(updated: false, newCommitSHA: commitSHA, attention: .lfsAuthenticationOrTrustRequired(message: error.localizedDescription))
+        } catch {
+            return LocalPullResult(updated: false, newCommitSHA: commitSHA, attention: .lfsHydrationFailed(message: error.localizedDescription))
+        }
     }
 
     /// Re-runs Git LFS hydration for the whole worktree. Used to retry after

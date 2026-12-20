@@ -182,6 +182,30 @@ actor RepositoryOperationCoordinator {
         return true
     }
 
+    /// Runs `operation` only when no operation holds or waits for the
+    /// repository, otherwise returns nil without queuing. For read-only probes
+    /// (such as the index-lock check) that must not observe the lock files a
+    /// running clone or sync legitimately holds. The lease is held meanwhile.
+    func withRepositoryIfIdle<T: Sendable>(
+        at url: URL,
+        operation: @Sendable () async throws -> T
+    ) async rethrows -> T? {
+        let key = Self.canonicalKey(for: url)
+        guard activeKeys.insert(key).inserted else { return nil }
+        do {
+            let result = try await operation()
+            release(key)
+            return result
+        } catch {
+            release(key)
+            throw error
+        }
+    }
+
+    func isBusy(at url: URL) -> Bool {
+        activeKeys.contains(Self.canonicalKey(for: url))
+    }
+
     nonisolated static func canonicalKey(for url: URL) -> String {
         url.standardizedFileURL.resolvingSymlinksInPath().path
     }
@@ -252,6 +276,15 @@ final class SerializedGitRepository: GitRepositoryProtocol, @unchecked Sendable 
     @discardableResult
     func recoverOwnStaleLocksIfIdle() async -> Bool {
         await coordinator.recoverOwnStaleLocksIfIdle(at: localURL)
+    }
+
+    /// `RepositoryOperationCoordinator.withRepositoryIfIdle`.
+    func withLeaseIfIdle<T: Sendable>(
+        _ operation: @escaping @Sendable (any GitRepositoryProtocol) async throws -> T
+    ) async throws -> T? {
+        try await coordinator.withRepositoryIfIdle(at: localURL) { [base] in
+            try await operation(base)
+        }
     }
 
     func withLease<T: Sendable>(

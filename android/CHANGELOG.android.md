@@ -17,6 +17,12 @@ shows a version only once it runs that versionName or newer, so notes can land b
 date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
 (scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
+## [1.1.5] - 2026-12-10
+
+### Changed
+- Pending checkout messages now show in your own language in all 25 supported languages, instead of English.
+- German text throughout the app has been refreshed with improved translations.
+
 ## [1.1.4] - 2026-11-21
 ### Added
 - After you've synced on a few different days, GitSync.md may ask for a quick rating right in the app.

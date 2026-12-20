@@ -6,10 +6,9 @@ on:
     paths:
       - "push-worker/**"
       - ".github/workflows/push-worker.yml"
-  pull_request:
-    paths:
-      - "push-worker/**"
-      - ".github/workflows/push-worker.yml"
+  # Pull requests run this through ci.yml (path filter + the ci-gate check).
+  workflow_call:
+  workflow_dispatch:
 
 concurrency:
   group: push-relay-${{ github.workflow }}-${{ github.ref }}
@@ -27,9 +26,9 @@ jobs:
         working-directory: push-worker
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
           cache: npm

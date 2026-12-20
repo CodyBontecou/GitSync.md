@@ -64,7 +64,7 @@ GitSync.md/
 │   │                           #  conflict editor, diff, file browser/editor, …)
 │   │   └── BrutalDesignSystem.swift # Design system (colors, typography, components)
 │   ├── Shortcuts/SyncShortcuts.swift # App Intents (pull / push / composed sync)
-│   ├── Analytics/              # Privacy-safe onboarding funnel events
+│   ├── Analytics/              # Anonymous setup counts (docs/analytics/app-milestones.md)
 │   ├── CHANGELOG.md            # What's New changelog (source of the in-app sheet)
 │   └── ReleaseNotes.swift      # Loads CHANGELOG.md for the What's New sheet
 │   └── Services/
@@ -96,7 +96,7 @@ GitSync.md/
 ├── oauth-server/               # Vercel serverless functions for GitHub OAuth
 │   └── api/auth/               # Login & callback endpoints
 ├── worker/                     # Cloudflare Workers
-│   ├── onboarding-analytics/   # Onboarding funnel ingestion (D1)
+│   ├── onboarding-analytics/   # Retired onboarding funnel ingestion (D1); old app versions only
 │   └── src/                    # Legacy paid-unlock receipt verifier (dormant)
 ├── push-worker/                # Optional relay: GitHub App webhook → alert + best-effort APNs wake
 │   └── src/                    # device/App linking, indexed routing, HMAC verification, APNs provider
