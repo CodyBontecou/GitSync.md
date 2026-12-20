@@ -70,9 +70,11 @@ struct AppSettingsView: View {
                             .padding(.top, 2)
 
                         accountCard
-                        patSignInButton
                             .padding(.horizontal, Tide.gutter)
                             .padding(.top, 18)
+
+                        patSignInButton
+                            .padding(.horizontal, Tide.gutter)
 
                         settingsSection(title: String(localized: "Sync")) {
                             // Background Sync stays behind the gitSyncAssistEnabled
