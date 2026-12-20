@@ -1494,8 +1494,7 @@ final class AppState {
         }
         guard !isSyncing else { return false }
         guard let vaultDir = vaultURLForOperation(for: repoID) else { return false }
-        let gitService = gitRepositoryFactory(vaultDir)
-        guard gitService.hasGitDirectory else {
+        guard gitRepositoryFactory(vaultDir).hasGitDirectory else {
             showError(message: LocalGitError.notCloned.localizedDescription)
             return false
         }
@@ -1509,8 +1508,13 @@ final class AppState {
             syncProgress = ""
         }
 
+        let credentials = authPayload(for: repo)
         do {
-            try await gitService.fetchRemote(pat: authPayload(for: repo))
+            let serialized = try serializedRepository(repoID: repoID)
+            try await serialized.withLease { repository in
+                guard repository.hasGitDirectory else { throw LocalGitError.notCloned }
+                try await repository.fetchRemote(pat: credentials)
+            }
         } catch {
             showError(error)
             return false
