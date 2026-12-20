@@ -4932,11 +4932,17 @@ final class AppState {
         }
     }
 
-    func signInWithPAT(token: String) async {
+    /// Signs in with a personal access token. Errors show the usual alert
+    /// unless `showsErrorAlert` is false (the token sheet shows them inline).
+    @discardableResult
+    func signInWithPAT(token: String, showsErrorAlert: Bool = true) async -> GitHubSignInResult {
         do {
             try await activateGitHubAccount(token: token)
+            return .signedIn
         } catch {
-            showError(message: String(localized: "Invalid token: \(error.localizedDescription)"))
+            let message = String(localized: "Invalid token: \(error.localizedDescription)")
+            if showsErrorAlert { showError(message: message) }
+            return .failed(message: message)
         }
     }
 

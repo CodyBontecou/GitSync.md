@@ -15,6 +15,7 @@ struct RepoListView: View {
     @State private var addRepoInitialURL: String = ""
     @State private var showSignOutConfirm = false
     @State private var showAppSettings = false
+    @State private var showPATSignIn = false
     @State private var settingsRepoID: UUID? = nil
     @State private var pendingGhostRemovalIdentifier: String? = nil
     @State private var showGhostRemovalConfirm = false
@@ -178,6 +179,11 @@ struct RepoListView: View {
                                     Label(String(localized: "Add GitHub Account"), systemImage: "person.badge.plus")
                                 }
                                 Button {
+                                    showPATSignIn = true
+                                } label: {
+                                    Label(String(localized: "Add Account with Token"), systemImage: "key")
+                                }
+                                Button {
                                     showAppSettings = true
                                 } label: {
                                     Label(String(localized: "App Settings"), systemImage: "gearshape")
@@ -212,6 +218,19 @@ struct RepoListView: View {
                             .accessibilityLabel(String(localized: "Sign in with GitHub"))
 
                             Button {
+                                showPATSignIn = true
+                            } label: {
+                                Image(systemName: "key")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundStyle(Tide.ink)
+                                    .frame(width: 44, height: 44)
+                                    .accessibilityHidden(true)
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(String(localized: "Use a Personal Access Token"))
+                            .accessibilityIdentifier("home.signInWithToken")
+
+                            Button {
                                 showAppSettings = true
                             } label: {
                                 Image(systemName: "gearshape")
@@ -231,6 +250,9 @@ struct RepoListView: View {
             .sheet(isPresented: $showAddRepo) { AddRepoView(initialURL: addRepoInitialURL) }
             .unlockGate($pendingUnlock, context: $unlockContext)
             .sheet(isPresented: $showAppSettings) { AppSettingsView() }
+            .sheet(isPresented: $showPATSignIn) {
+                PATSignInSheet { token in await state.signInWithPAT(token: token, showsErrorAlert: false) }
+            }
             .sheet(item: $settingsRepoID) { repoID in SettingsView(repoID: repoID) }
             .navigationDestination(for: UUID.self) { repoID in VaultView(repoID: repoID) }
             .navigationDestination(for: FileBrowserDestination.self) { destination in
