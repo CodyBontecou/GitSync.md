@@ -29,7 +29,7 @@ hilt = "2.57.2"
 material = "1.11.0"
 
 # JSON
-gson = "2.10.1"
+gson = "2.15.0"
 
 # Google Play Billing (one-time unlock)
 billing = "8.3.0"
@@ -39,16 +39,16 @@ playReview = "2.0.2"
 
 # JGit (pure-Java git — no system git binary required on device)
 jgit = "5.13.5.202508271544-r"
-jsch = "2.28.7"
-bouncycastle = "1.85.2"
+jsch = "2.28.9"
+bouncycastle = "1.87"
 
 # Browser (Custom Tabs for OAuth)
 androidx-browser = "1.8.0"
 
 # Testing
 junit = "4.13.2"
-truth = "1.4.2"
-mockito = "5.11.0"
+truth = "1.4.5"
+mockito = "5.25.0"
 mockito-kotlin = "5.1.0"
 
 [libraries]
