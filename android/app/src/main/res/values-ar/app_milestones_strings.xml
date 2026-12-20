@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">تساعد إحصاءات الإعداد المجهولة في تحسين GitSync.md. يمكنك إيقافها من الإعدادات.</string>
+    <string name="milestones_welcome_prompt">هل تشارك إحصاءات إعداد مجهولة للمساعدة في تحسين GitSync.md؟</string>
+    <string name="milestones_decline">لا، شكرًا</string>
+    <string name="milestones_allow">سماح</string>
+    <string name="milestones_settings_title">مشاركة إحصاءات الإعداد المجهولة</string>
+    <string name="milestones_settings_body">تحصي خطوات الإعداد التي تم الوصول إليها. بلا بيانات شخصية أو معرّفات.</string>
+</resources>

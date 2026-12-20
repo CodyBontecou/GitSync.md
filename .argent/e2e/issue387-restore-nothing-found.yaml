@@ -1,0 +1,45 @@
+# Issue #387: Restore Purchases reports what happened. Expects: on a freshly
+# installed app with no purchase, opening the unlock sheet and tapping Restore
+# Purchases shows "No earlier purchase found for this Apple Account." and the
+# sheet stays open (the app stays locked).
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR, English
+# locale, with no purchase on the simulator's Apple Account. Local only; no
+# accounts or personal data. The App Store failure message (airplane mode with
+# a real sandbox account) cannot be covered here: it needs a real sandbox
+# sign-in, which only the owner can do.
+# Side effects: `-UITestUnlockSheet` marks onboarding complete in the app's
+# user defaults, removes the app's saved vaults, sign-in and cached unlock, and
+# opens the unlock sheet on launch.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch straight into the unlock sheet. Expect the Restore button
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestUnlockSheet
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: unlock.restore
+      timeoutMs: 20000
+  - echo: Tap Restore Purchases. Expect the nothing-found message
+  # unlock.restore frame centre (SwiftUI ids are not tappable by selector here)
+  - tool: gesture-tap
+    args:
+      x: 0.423
+      y: 0.851
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: No earlier purchase found for this Apple Account.
+      timeoutMs: 30000

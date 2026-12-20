@@ -129,6 +129,12 @@ class HomeViewModel(
                     if (outcome.skipped && withContext(Dispatchers.IO) { runCatching { read(path) }.getOrNull() }?.let { it.upstream == null } == true)
                         outcome = outcome.copy(localOnly = true)
                     results[path] = outcome
+                    // Sync all is a foreground action the person started: a pull that completed
+                    // (updated or already current) and a push that went through count.
+                    val pulledOk = result.outcome == PullAllOutcome.UPDATED || result.outcome == PullAllOutcome.UP_TO_DATE
+                    com.bontecou.syncmd.milestones.Milestones.synced(path, listOfNotNull(
+                        com.bontecou.syncmd.milestones.MilestoneLabels.PULL.takeIf { pulledOk },
+                        com.bontecou.syncmd.milestones.MilestoneLabels.PUSH.takeIf { outcome.pushed }))
                     _syncAll.value = _syncAll.value.copy(done = results.size, current = null, results = results.toMap())
                 })
                 _syncAll.value = _syncAll.value.copy(finished = summary(results, names))

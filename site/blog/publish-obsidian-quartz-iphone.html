@@ -144,7 +144,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
-          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-125" target="_blank" rel="noopener">Download on the App Store</a>
         </div>
         </div>
@@ -187,7 +187,7 @@
         </div>
         <p>Quartz has several ways to keep notes out of the site. They are described on its <a href="https://quartz.jzhao.xyz/features/private-pages">Private Pages</a> docs page:</p>
         <ul>
-          <li><strong>Drafts.</strong> By default Quartz leaves out any note with <code>draft: true</code> in its frontmatter. Setting <code>configuration.drafts.publish: true</code> publishes drafts anyway, so leave that off.</li>
+          <li><strong>Drafts.</strong> By default Quartz leaves out any note with <code>draft: true</code> in its frontmatter (check a note with the <a href="/tools/frontmatter-validator">YAML frontmatter validator</a>). Setting <code>configuration.drafts.publish: true</code> publishes drafts anyway, so leave that off.</li>
           <li><strong>Publish only what you mark.</strong> The <code>ExplicitPublish</code> plugin is in the default <code>quartz.config.yaml</code> but disabled. Set <code>enabled: true</code> on its entry and only notes with <code>publish: true</code> in frontmatter are published. That is the safest choice for a vault with private notes.</li>
           <li><strong><code>ignorePatterns</code>.</strong> A list in <code>quartz.config.yaml</code> of <a href="https://github.com/mrmlnc/fast-glob#pattern-syntax">fast-glob</a> patterns that Quartz doesn't read at all, for example <code>**/private</code> for any file or folder named <code>private</code>.</li>
           <li><strong>Attachments.</strong> By default (<code>publishAssets: "all"</code>) every non-Markdown file in <code>content/</code> (images, PDFs, audio) is published, even if only an unpublished note uses it. Set <code>publishAssets: "referenced"</code> to publish only files that published pages link to or embed.</li>
@@ -362,6 +362,8 @@ This note was written on a phone. See also [[index]].</code></pre>
           <tr><th scope="row">Publishing from mobile</th><td>Commit and push with a Git client such as GitSync.md</td><td>Check Obsidian's Publish page for how it works in the mobile app</td></tr>
         </tbody></table></div>
 
+        <p>Comparing more than Quartz? <a href="/compare/obsidian-publish-alternatives">See all Obsidian Publish alternatives</a>.</p>
+
         <h2 id="faq">FAQ</h2>
         <h3>Do I need a computer?</h3>
         <p>Yes, once. Quartz setup needs Node.js 22 or later and a terminal. After that, writing and publishing happen from your phone.</p>
@@ -396,7 +398,7 @@ This note was written on a phone. See also [[index]].</code></pre>
           <a class="store-badge store-badge-apple" href="/v/web-homepage-125" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

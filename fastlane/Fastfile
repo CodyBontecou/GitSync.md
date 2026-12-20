@@ -9,6 +9,14 @@ platform :ios do
     export_compliance_uses_encryption: false
   }
 
+  # Owner rule: every App Store version gets a 7-day phased release, set when the
+  # version is submitted (it can't be added after release). SKIP_PHASED_RELEASE=1
+  # only for an urgent fix the owner agreed to release to everyone. After
+  # submitting, confirm with `asc versions phased-release view --version-id <ID>`
+  # (non-empty id). Normal App Store releases go through isobot's weekly release,
+  # which creates and verifies the phased release itself.
+  phased_release = ENV["SKIP_PHASED_RELEASE"] != "1"
+
   private_lane :asc_api_key do
     app_store_connect_api_key(
       key_id: ENV.fetch("ASC_KEY_ID"),
@@ -81,6 +89,7 @@ platform :ios do
       force: true,
       submit_for_review: true,
       automatic_release: false,
+      phased_release: phased_release,
       app_version: app_version,
       release_notes: {
         "en-US" => release_notes_text
@@ -108,6 +117,7 @@ platform :ios do
       force: true,
       submit_for_review: true,
       automatic_release: false,
+      phased_release: phased_release,
       app_version: app_version,
       release_notes: {
         "en-US" => release_notes_text

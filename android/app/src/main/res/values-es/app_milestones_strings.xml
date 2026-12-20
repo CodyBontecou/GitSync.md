@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">Los recuentos anónimos de configuración ayudan a mejorar GitSync.md. Desactívalos en Ajustes.</string>
+    <string name="milestones_welcome_prompt">¿Compartir recuentos anónimos de configuración para ayudar a mejorar GitSync.md?</string>
+    <string name="milestones_decline">No, gracias</string>
+    <string name="milestones_allow">Permitir</string>
+    <string name="milestones_settings_title">Compartir recuentos anónimos de configuración</string>
+    <string name="milestones_settings_body">Cuenta qué pasos de configuración se alcanzan. Sin datos personales ni identificadores.</string>
+</resources>

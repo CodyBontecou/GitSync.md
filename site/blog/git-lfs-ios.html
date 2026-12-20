@@ -141,7 +141,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
-          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-108" target="_blank" rel="noopener">Download on the App Store</a>
         </div>
         </div>
@@ -170,7 +170,8 @@
         <p>Suppose you add a 40&nbsp;MB video to a repo that isn't using LFS yet. When you stage it, GitSync.md notices it looks binary-and-large and asks:</p>
         <p><strong>"Use Git LFS? These files look binary or large and are safer in Git LFS. This will update and stage .gitattributes."</strong></p>
         <p>Confirm, and three things happen: the matching pattern (for example <code>*.mp4</code>, or an exact path for unusual files) is appended to <code>.gitattributes</code>, the real file is copied into the local LFS object store, and a pointer is staged in the index instead of the raw bytes. Your working copy keeps the playable video — the repository stays lean.</p>
-        <p>Nothing is tracked silently: the prompt is the gate, every time, for files over the size threshold or with known media extensions (PDF, video, audio, archives, images, design formats).</p>
+        <p>To write the same patterns yourself, use the <a href="/tools/gitattributes-generator">.gitattributes generator for notes and Markdown</a>.</p>
+<p>Nothing is tracked silently: the prompt is the gate, every time, for files over the size threshold or with known media extensions (PDF, video, audio, archives, images, design formats).</p>
 
         <h2 id="pushing">Pushing: uploads, locks, and guards</h2>
         <ul>
@@ -192,6 +193,7 @@
           <li>Only the repository root's <code>.gitattributes</code> is consulted (not <code>.git/info/attributes</code> or a global file).</li>
           <li>Hydration is a sweep after clone/pull, not partial-clone/on-demand — repos with huge media history may take a while on first clone.</li>
           <li>Only the <code>origin</code> remote's LFS endpoint is resolved.</li>
+          <li>Not sure which files need LFS? The <a href="/tools/github-size-limit-checker">GitHub file size limit checker</a> lists the files in a folder that GitHub will warn about or block, and writes the <code>.gitattributes</code> lines.</li>
         </ul>
 
         <h2 id="recap">Recap</h2>
@@ -217,7 +219,7 @@
           <a class="store-badge store-badge-apple" href="/v/web-homepage-108" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

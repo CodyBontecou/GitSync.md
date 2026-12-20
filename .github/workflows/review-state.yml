@@ -18,6 +18,9 @@ jobs:
   track-review-state:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # ASC_KEY_ID, ASC_ISSUER_ID, ASC_API_KEY_P8 and INTERNAL_RELEASE_API_TOKEN live in
+    # this environment (deployment branch main; repository_dispatch runs on main).
+    environment: app-store
     env:
       ASCV_ID: ${{ github.event.client_payload.appStoreVersionId }}
       REVIEW_STATE: ${{ github.event.client_payload.state }}
@@ -39,7 +42,7 @@ jobs:
           ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
         run: |
           if [[ -z "$ASC_KEY_ID_SECRET" || -z "$ASC_ISSUER_ID_SECRET" || -z "$ASC_API_KEY_P8" ]]; then
-            echo "::error::Missing ASC_KEY_ID, ASC_ISSUER_ID, or ASC_API_KEY_P8 repository secret"
+            echo "::error::Missing ASC_KEY_ID, ASC_ISSUER_ID, or ASC_API_KEY_P8 secret (app-store environment)"
             exit 1
           fi
           ASC_KEY_DIR="$RUNNER_TEMP/.asc-keys"
