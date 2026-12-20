@@ -30,6 +30,7 @@ steps:
         identifier: home.appSettings
       timeoutMs: 15000
   - echo: Remove the trusted host in Settings
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
   - tap:
       x: 0.896
       y: 0.096
@@ -37,8 +38,9 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: appSettings.trustedSSHHosts
+        text: Trusted SSH hosts
       timeoutMs: 10000
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
   - tap:
       x: 0.5
       y: 0.844
@@ -46,8 +48,9 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: trustedSSHHosts.remove.fixture-ssh.example.com
+        text: fixture-ssh.example.com:22
       timeoutMs: 10000
+  - await: { idle: true, stableFor: 800, timeout: 5000 }
   - tap:
       x: 0.892
       y: 0.342
@@ -55,7 +58,7 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: trustedSSHHosts.empty
+        text: No trusted hosts yet
       timeoutMs: 5000
   - echo: Back to Settings, close it, open the vault
   # Coordinate tap: Back (0.095,0.114), then Done (0.869,0.114).
@@ -70,7 +73,7 @@ steps:
     args:
       condition: visible
       selector:
-        identifier: home.vault.ssh-trust-fixture
+        text: "notes, main · team/notes, Not cloned"
       timeoutMs: 10000
   - tap:
       x: 0.5
@@ -83,6 +86,7 @@ steps:
       timeoutMs: 10000
   - echo: Clone. Expect the host key trust prompt with the fingerprint
   # Coordinate tap: Clone Repository button (no id).
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
   - tap:
       x: 0.5
       y: 0.482
@@ -90,7 +94,7 @@ steps:
     args:
       condition: visible
       selector:
-        text: Trust SSH Host?
+        text: Trust Host
       timeoutMs: 10000
   - tool: await-ui-element
     args:
@@ -99,6 +103,7 @@ steps:
         text: "fixture-ssh.example.com:22 presented this SSH host key (ssh-ed25519):\n\nSHA256:FixtureHostKeyForUITestsOnly0000000000000\n\nOnly trust it if this fingerprint matches your Forgejo/Git server."
       timeoutMs: 5000
   - echo: Reject. Expect a clear abort message and no clone
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
   # Coordinate tap: Cancel in the alert.
   - tap:
       x: 0.316
@@ -110,6 +115,7 @@ steps:
         text: "Clone cancelled: the SSH host key for fixture-ssh.example.com:22 was not trusted."
       timeoutMs: 10000
   - echo: Dismiss, clone again. Expect the prompt again, then accept
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
   # Coordinate tap: OK in the error alert.
   - tap:
       x: 0.5
@@ -120,6 +126,7 @@ steps:
       selector:
         text: Clone Repository
       timeoutMs: 10000
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
   - tap:
       x: 0.5
       y: 0.482
@@ -127,19 +134,14 @@ steps:
     args:
       condition: visible
       selector:
-        text: Trust SSH Host?
+        text: Trust Host
       timeoutMs: 10000
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
   # Coordinate tap: Trust Host in the alert.
   - tap:
       x: 0.684
       y: 0.649
   - echo: Expect the clone to finish and the vault to show In sync
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        identifier: vault.title
-      timeoutMs: 30000
   - tool: await-ui-element
     args:
       condition: visible

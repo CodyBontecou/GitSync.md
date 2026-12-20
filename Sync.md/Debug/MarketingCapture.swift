@@ -1263,6 +1263,11 @@ enum UITestSSHHostKeyFixture {
             }
             try? store.trust(algorithm: algorithm, fingerprint: fingerprint, host: host, port: port)
         }
+        // A working copy cloned by an earlier run would read as a different
+        // repository once the fixture remote is rebuilt below.
+        try? FileManager.default.removeItem(
+            at: AppState.appDocumentsDirectory.appendingPathComponent("ssh-trust-fixture", isDirectory: true)
+        )
         try? UITestGitFixtures.resetFixtureArea()
         _ = try? UITestGitFixtures.commitToBare(
             atPath: UITestGitFixtures.cloneBareRemotePath,
