@@ -8,7 +8,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@vercel/node": "^41.0.0",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "overrides": {
     "ajv": "^8.18.0",
