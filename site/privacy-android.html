@@ -54,7 +54,7 @@
   <header class="legal-header">
     <div class="legal-label">Legal · Android</div>
     <h1>Android Privacy Policy</h1>
-    <p class="effective">Effective date: October 26, 2026</p>
+    <p class="effective">Effective date: December 12, 2026</p>
   </header>
   <div class="legal-body">
     <h2>Scope and contact</h2>
@@ -74,8 +74,13 @@
     <p>The default clone location is a user-visible folder under <code>Android/media</code> when available, with app-specific external or internal storage as fallbacks. Files in user-visible storage can be accessed by file managers or other apps that have the necessary Android permissions. When you open files in another app, that app's privacy practices apply. Android storage permissions support these local file operations.</p>
     <p>GitHub API requests and the browser OAuth exchange use HTTPS. Protect your device and credentials, choose appropriate token scopes, and share repository folders only with apps you trust.</p>
 
+    <h2 id="app-setup-counts">Anonymous setup counts</h2>
+    <p>The app can send <strong>anonymous setup counts</strong> so we can see where new users stop during setup: which onboarding screens were reached, how sign-in and onboarding ended, the first clone, pull and push, and whether the one-time unlock screen was shown, tapped, bought, restored or cancelled. Each setup step is counted at most once per installation. A request contains only these fixed step names, the app version, the platform and whether sharing is on by default or because you allowed it.</p>
+    <p>Setup counts contain <strong>no</strong> installation, device, account or advertising identifier, no timestamps, prices, repository names or URLs, file or folder names, branch names, commit messages, GitHub usernames, credentials or file contents. Our first-party Cloudflare Worker on gitsync.md stores only a daily count per app version, platform, country (derived by Cloudflare from the connection), consent basis and step. It does not store your IP address or user agent. Counts are kept for 400 days and are used only to improve setup.</p>
+    <p>In the European Economic Area, the United Kingdom and Switzerland (or when the app can't tell), nothing is counted until you tap <strong>Allow</strong> on the welcome screen or turn the switch on in Settings. Elsewhere, sharing is on by default and the welcome screen says so. Turn it off at any time with <strong>Share anonymous setup counts</strong> in Settings; turning it off also deletes counts that haven't been sent yet. Debug builds never send counts. Because the counts aren't linked to you or your device, they can't be looked up or deleted for one person.</p>
+
     <h2>Ads, analytics, and purchases</h2>
-    <p>The Android app does not include advertising or an in-app analytics SDK, and does not sell personal data or use it for advertising or cross-app tracking. The paid app includes its features with a one-time Google Play purchase. Google handles payment processing and purchase administration; the app does not receive your payment-card details.</p>
+    <p>The Android app does not include advertising or a third-party analytics SDK; the only in-app analytics are the anonymous setup counts above. It does not sell personal data or use it for advertising or cross-app tracking. The paid app includes its features with a one-time Google Play purchase. Google handles payment processing and purchase administration; the app does not receive your payment-card details.</p>
     <p>Google Play and Android may separately process purchase, installation, diagnostic, or service information under your Google account and device settings. These platform services are governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 
     <h2>Retention, deletion, and your choices</h2>

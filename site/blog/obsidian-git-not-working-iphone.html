@@ -171,7 +171,7 @@
         <p>First identify which app failed. GitSync.md stores its native credentials in Keychain. Obsidian Git needs its own configured credentials when it performs operations inside Obsidian.</p>
         <ul>
           <li><strong>GitSync.md fails too:</strong> check the selected account, remote URL, repository access, and authentication method there. For SSH, check the key, passphrase, host, and port. Follow the <a href="/blog/self-hosted-git-ssh-ios#troubleshooting">SSH and HTTPS troubleshooting steps</a>.</li>
-          <li><strong>Only Obsidian Git fails:</strong> for a supported GitHub HTTPS vault, use <a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect</a> or <a href="/blog/obsidian-git-ios-setup#github-token">configure a GitHub Personal Access Token manually</a>.</li>
+          <li><strong>Only Obsidian Git fails:</strong> for a supported GitHub HTTPS vault, use <a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect</a> or <a href="/blog/obsidian-git-ios-setup#github-token">configure a GitHub Personal Access Token manually</a> (<a href="/blog/github-personal-access-token">how to create one, and what its errors mean</a>).</li>
           <li><strong>Connect worked before a token expired or account changed:</strong> authenticate the intended account in GitSync.md, then run <strong>GitSync.md Connect: Reconnect this vault (replace existing Git credentials)</strong> in Obsidian. Automatic connection preserves existing credentials; imported tokens do not refresh in the background.</li>
         </ul>
         <p>On Bitbucket Cloud, an old app password no longer works for Git. Create a scoped API token and see <a href="/blog/obsidian-bitbucket-sync">Sync Obsidian with Bitbucket using API tokens</a>.</p>

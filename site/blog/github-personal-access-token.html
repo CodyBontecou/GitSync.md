@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>How to Create a GitHub Personal Access Token (2026)</title>
+<meta name="description" content="Create a GitHub personal access token, fine-grained or classic, from a phone or computer, then use it to clone and push. Fixes for password and 403 errors.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/github-personal-access-token">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="How to Create a GitHub Personal Access Token (2026)">
+<meta property="og:description" content="Fine-grained or classic: create the token, use it to clone and push on a computer or phone, and fix the errors GitHub shows afterwards.">
+<meta property="og:url" content="https://gitsync.md/blog/github-personal-access-token">
+<meta property="og:image" content="https://gitsync.md/social/blog/github-personal-access-token.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: How to Create a GitHub Personal Access Token (2026)">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Create a GitHub Personal Access Token (2026)">
+<meta name="twitter:description" content="Fine-grained or classic: create the token, use it to clone and push on a computer or phone, and fix the errors GitHub shows afterwards.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/github-personal-access-token.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: How to Create a GitHub Personal Access Token (2026)">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Create a GitHub Personal Access Token (2026)",
+  "description": "Create a GitHub personal access token, fine-grained or classic, from a phone or computer, then use it to clone and push. Fixes for password and 403 errors.",
+  "image": [
+    "https://gitsync.md/social/blog/github-personal-access-token.png"
+  ],
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "mainEntityOfPage": "https://gitsync.md/blog/github-personal-access-token"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "GitHub personal access token",
+      "item": "https://gitsync.md/blog/github-personal-access-token"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does GitHub still use personal access tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GitHub stopped accepting account passwords for Git operations on August 13, 2021, and a personal access token (or another token-based method such as SSH or OAuth sign-in) is what you use instead. Tokens work for HTTPS Git operations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I get a GitHub personal access token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On github.com, click your profile picture, then Settings, then Developer settings. Under Personal access tokens choose Fine-grained tokens and click Generate new token. The same pages work in a phone browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the point of a personal access token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It lets a Git client or app authenticate to GitHub without your account password, and it can be limited to specific repositories and permissions (fine-grained) and given an expiration, so a leaked token does less damage and can be revoked on its own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find my existing token?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can't view it again: GitHub shows a token once, when it is created. If you lost it, generate a new token, update the app that used it, and delete the old one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long should a token last?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GitHub highly recommends adding an expiration. Pick the shortest time you are willing to re-enter the token; your organization or enterprise owner may enforce a maximum lifetime. GitHub also removes tokens that haven't been used in a year."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use one token for several repositories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. With a fine-grained token, choose Only select repositories and pick each one (a token can reach resources of one owner). A classic token with the repo scope reaches every repository your account can access, which is why fine-grained is the safer default."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+<div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title">
+        <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">GitHub personal access token</li></ol></nav>
+        <h1>How to create a GitHub personal access token<span class="accent">.</span></h1>
+        <p class="subtitle">On github.com open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token, choose only the repositories you need, give it Contents read and write, and copy the token straight away because GitHub shows it only once. Use fine-grained by default and classic only in the cases below.</p>
+        <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
+          <span>December 18, 2026</span>
+          <span>Guide</span>
+          <span>Computer, iPhone, iPad + Android</span>
+        </div>
+      </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <section class="side-note" aria-label="Article notes">
+        <h2>Last checked</h2>
+        <p>December 18, 2026, against <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">GitHub Docs: Managing your personal access tokens</a>. GitHub can change its menus, so if a label differs, follow the current docs.</p>
+      </section>
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline">
+        <div class="toc-title">What this covers</div>
+        <ol>
+          <li><a href="#quick-answer">Quick answer</a></li>
+          <li><a href="#which-type">Fine-grained or classic?</a></li>
+          <li><a href="#fine-grained">Create a fine-grained token</a></li>
+          <li><a href="#classic">Create a classic token</a></li>
+          <li><a href="#computer">Use it on a computer</a></li>
+          <li><a href="#phone">Use it on your phone</a></li>
+          <li><a href="#errors">Errors and fixes</a></li>
+          <li><a href="#alternatives">Token, sign-in or SSH?</a></li>
+          <li><a href="#safe">Keep it safe</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Skip tokens: sign in with GitHub in GitSync.md, or paste the token you just made.</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-169" target="_blank" rel="noopener">Download on the App Store</a>
+          <p class="aside-cta-price"><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Or get it on Google Play</a></p>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <h2 id="quick-answer">Quick answer: how do I create a GitHub personal access token?</h2>
+        <div class="tldr">
+          <div class="tldr-title">Five steps (last checked December 18, 2026)</div>
+          <ol>
+            <li>On github.com click your profile picture, then <strong>Settings</strong>, then <strong>Developer settings</strong>.</li>
+            <li>Under <strong>Personal access tokens</strong> click <strong>Fine-grained tokens</strong>, then <strong>Generate new token</strong>.</li>
+            <li>Set a <strong>Token name</strong> and an <strong>Expiration</strong>. Under <strong>Repository access</strong> choose <strong>Only select repositories</strong> and pick yours.</li>
+            <li>Under <strong>Permissions</strong> set <strong>Contents</strong> to read and write (Metadata read is added automatically), then click <strong>Generate token</strong>.</li>
+            <li>Copy the token now and paste it into your app or Git prompt.</li>
+          </ol>
+        </div>
+        <div class="callout warning"><span class="callout-label">Copy it now</span><p>GitHub shows the token once. If you leave the page without copying it you can't view it again; generate a new one. Steps from <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">GitHub Docs</a>.</p></div>
+        <p>Want to skip the clicking? The <a href="/tools/github-token-generator">GitHub token link builder</a> opens GitHub's new-token form with the name and permissions already filled in. You still choose the repository yourself.</p>
+        <p>These pages are on github.com, so they work in a phone browser as well as on a computer. GitHub's docs describe the steps once and don't give a separate mobile layout; if a menu sits somewhere else on a narrow screen, look for the same labels in the profile menu and the Settings sidebar.</p>
+
+        <h2 id="which-type">Fine-grained or classic: which token should I choose?</h2>
+        <p>Choose fine-grained unless one of the limitations below applies to you.</p>
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Fine-grained</th><th scope="col">Classic</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Repository scope</th><td>Only the repositories you select, under one owner</td><td>The <code>repo</code> scope covers every repository your account can access</td></tr>
+            <tr><th scope="row">Expiration</th><td>You choose one at creation; an owner may enforce a maximum</td><td>You choose a default option or a custom date</td></tr>
+            <tr><th scope="row">Organizations</th><td>The owner must allow fine-grained tokens, and approval may be required</td><td>If the organization uses SAML single sign-on, authorize the token for it</td></tr>
+            <tr><th scope="row">Use classic when</th><td colspan="2">You contribute to someone else's repository as an outside or repository collaborator, contribute to public repositories you're not a member of, or need to reach several organizations with one token</td></tr>
+          </tbody>
+        </table>
+        <p>Source: the fine-grained limitations list in <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">GitHub Docs</a>, which also names access to Packages, the Checks API and user-owned Projects as gaps. Sharing a vault with collaborators? See <a href="/blog/share-obsidian-vault-github#token-trap">the token trap for collaborators</a>.</p>
+
+        <h2 id="fine-grained">How do I create a fine-grained token step by step?</h2>
+        <ol>
+          <li>Verify your email address on GitHub if you haven't.</li>
+          <li>Click your profile picture (upper right), then <strong>Settings</strong>.</li>
+          <li>In the left sidebar click <strong>Developer settings</strong>.</li>
+          <li>Under <strong>Personal access tokens</strong> click <strong>Fine-grained tokens</strong>, then <strong>Generate new token</strong>.</li>
+          <li>Enter a <strong>Token name</strong> and choose an <strong>Expiration</strong>. Optionally add a <strong>Description</strong>.</li>
+          <li>Under <strong>Resource owner</strong> choose the account or organization that owns the repository. If it's an organization that requires approval, enter a justification.</li>
+          <li>Under <strong>Repository access</strong> choose the minimum you need. For one notes repo, pick <strong>Only select repositories</strong> and choose it in the <strong>Selected repositories</strong> list.</li>
+          <li>Under <strong>Permissions</strong> set <strong>Contents</strong> to read and write. That covers clone, pull and push. Metadata (read) is added automatically.</li>
+          <li>Click <strong>Generate token</strong> and copy the token.</li>
+        </ol>
+        <p>Using the Obsidian Git plugin? Its <a href="https://publish.obsidian.md/git-doc/Getting%20Started" target="_blank" rel="noopener">getting started docs</a> also list Commit statuses with write access; the link builder sets that for you. Permission names and what each one allows are in <a href="https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens" target="_blank" rel="noopener">GitHub Docs: Permissions required for fine-grained personal access tokens</a>.</p>
+        <p class="hint"><strong>Last checked:</strong> December 18, 2026 against <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">GitHub Docs</a>.</p>
+
+        <h2 id="classic">How do I create a classic token?</h2>
+        <p>Only when the table above says you need one.</p>
+        <ol>
+          <li>Open <strong>Settings → Developer settings</strong> as above.</li>
+          <li>Under <strong>Personal access tokens</strong> click <strong>Tokens (classic)</strong>.</li>
+          <li>Click <strong>Generate new token</strong>, then <strong>Generate new token (classic)</strong>.</li>
+          <li>Enter a descriptive name in <strong>Note</strong> and choose an <strong>Expiration</strong>.</li>
+          <li>Select scopes. To use the token from the command line with repositories, select <strong>repo</strong>.</li>
+          <li>Click <strong>Generate token</strong> and copy it. If you need an organization that uses SAML single sign-on, authorize the token for it.</li>
+        </ol>
+        <p class="hint"><strong>Last checked:</strong> December 18, 2026 against <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">GitHub Docs</a>.</p>
+
+        <h2 id="computer">How do I use the token to clone and push from a computer?</h2>
+        <p>Use an HTTPS remote. At the prompt, enter your GitHub username, then the token where it asks for a password:</p>
+<pre><code>$ git clone https://github.com/OWNER/REPO.git
+Username: YOUR-USERNAME
+Password: YOUR-PERSONAL-ACCESS-TOKEN</code></pre>
+        <p>GitHub's docs say the token goes in place of the password, that the username isn't used to authenticate you but leaving it out gives an invalid-credentials error, and that tokens work only for HTTPS Git operations, not SSH remotes (<a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">source</a>). Don't paste the token into a remote URL you might share or commit.</p>
+        <p>To avoid retyping, cache it with a credential helper; see <a href="https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git" target="_blank" rel="noopener">GitHub Docs: Caching your GitHub credentials in Git</a>. If Git doesn't ask for credentials, an old cached credential may be in use.</p>
+
+        <h2 id="phone">How do I use the token on my phone?</h2>
+        <ul>
+          <li><strong>In a Git app.</strong> GitSync.md for iPhone, iPad and Android supports GitHub OAuth or a personal access token for GitHub. Choose the token option when you add GitHub and paste the token. Step by step: <a href="/blog/clone-github-repository-iphone">clone a GitHub repository on iPhone</a>.</li>
+          <li><strong>In the Obsidian Git plugin.</strong> Paste it into the <strong>Password/Personal access token</strong> field. See <a href="/blog/obsidian-git-ios-setup#github-token">the iPhone setup guide</a>.</li>
+        </ul>
+        <p>Signing in to GitSync.md does not fill in the Obsidian Git plugin's credentials; they are separate, as that guide explains.</p>
+
+        <h2 id="errors">Which error am I seeing, and how do I fix it?</h2>
+        <table>
+          <thead><tr><th scope="col">Message</th><th scope="col">Usual cause</th><th scope="col">Fix</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Support for password authentication was removed</th><td>You typed your account password. GitHub stopped accepting passwords for Git operations on August 13, 2021 (<a href="https://github.blog/security/application-security/token-authentication-requirements-for-git-operations/" target="_blank" rel="noopener">GitHub blog</a>).</td><td>Use a personal access token as the password, or sign in with OAuth or use SSH.</td></tr>
+            <tr><th scope="row">403 or "Permission denied" on push</th><td>Contents is set to read only, or the repository wasn't selected for the token (<a href="https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens" target="_blank" rel="noopener">permissions reference</a>).</td><td>Edit the token: set Contents to read and write and add the repository. Or generate a new one.</td></tr>
+            <tr><th scope="row">"Repository not found" on a private repo</th><td>The token doesn't include that repository, the resource owner is wrong, or the owner or repo name is mistyped.</td><td>Check the remote URL, then the token's Resource owner and Selected repositories.</td></tr>
+            <tr><th scope="row">Token stopped working</th><td>It expired or was revoked. GitHub also removes tokens unused for a year (<a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">source</a>).</td><td>Generate a new token and replace it in every app and credential store that used the old one.</td></tr>
+          </tbody>
+        </table>
+        <p>On iPhone with Obsidian Git, see <a href="/blog/obsidian-git-not-working-iphone#authentication">Obsidian Git not working on iPhone</a>.</p>
+
+        <h2 id="alternatives">Do I need a token, or can I sign in with GitHub or use SSH?</h2>
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col">Good for</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Personal access token</th><td>Any app that asks for a token or password over HTTPS</td><td>You create, store and rotate it yourself</td></tr>
+            <tr><th scope="row">Sign in with GitHub (OAuth)</th><td>Apps that offer it; GitSync.md offers it for GitHub</td><td>No token to copy</td></tr>
+            <tr><th scope="row">SSH key</th><td>Clients that support SSH remotes</td><td>Tokens don't work over SSH. <a href="/tools/ssh-key-generator">Generate a key in your browser</a> and read <a href="/blog/self-hosted-git-ssh-ios">Git over SSH on iPhone</a>.</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="safe">How do I keep a token safe?</h2>
+        <ul>
+          <li>Set an expiration, as GitHub recommends, and use the minimum repositories and permissions.</li>
+          <li>Never put the token in a note, a screenshot or a committed file. If a plugin stores it in your vault, keep that folder out of Git with the <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a>.</li>
+          <li>If it leaks, delete the token on GitHub and create a replacement.</li>
+        </ul>
+
+        <h2 id="faq">FAQ</h2>
+        <h3>Does GitHub still use personal access tokens?</h3>
+        <p>Yes. GitHub stopped accepting account passwords for Git operations on August 13, 2021, and a personal access token (or another token-based method such as SSH or OAuth sign-in) is what you use instead. Tokens work for HTTPS Git operations.</p>
+        <h3>Where do I get a GitHub personal access token?</h3>
+        <p>On github.com, click your profile picture, then Settings, then Developer settings. Under Personal access tokens choose Fine-grained tokens and click Generate new token. The same pages work in a phone browser.</p>
+        <h3>What is the point of a personal access token?</h3>
+        <p>It lets a Git client or app authenticate to GitHub without your account password, and it can be limited to specific repositories and permissions (fine-grained) and given an expiration, so a leaked token does less damage and can be revoked on its own.</p>
+        <h3>Where do I find my existing token?</h3>
+        <p>You can't view it again: GitHub shows a token once, when it is created. If you lost it, generate a new token, update the app that used it, and delete the old one.</p>
+        <h3>How long should a token last?</h3>
+        <p>GitHub highly recommends adding an expiration. Pick the shortest time you are willing to re-enter the token; your organization or enterprise owner may enforce a maximum lifetime. GitHub also removes tokens that haven't been used in a year.</p>
+        <h3>Can I use one token for several repositories?</h3>
+        <p>Yes. With a fine-grained token, choose Only select repositories and pick each one (a token can reach resources of one owner). A classic token with the repo scope reaches every repository your account can access, which is why fine-grained is the safer default.</p>
+        
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">GitHub Docs: Managing your personal access tokens</a></li>
+          <li><a href="https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens" target="_blank" rel="noopener">GitHub Docs: Permissions required for fine-grained personal access tokens</a></li>
+          <li><a href="https://github.blog/security/application-security/token-authentication-requirements-for-git-operations/" target="_blank" rel="noopener">GitHub blog: Token authentication requirements for Git operations</a></li>
+          <li><a href="https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git" target="_blank" rel="noopener">GitHub Docs: Caching your GitHub credentials in Git</a></li>
+          <li><a href="https://publish.obsidian.md/git-doc/Getting%20Started" target="_blank" rel="noopener">Obsidian Git docs: Getting Started</a></li>
+        </ul>
+
+        <h2>Related guides</h2>
+        <div class="related-card">
+          <p>Ready to use the token?</p>
+          <a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone →</a>
+        </div>
+      </article>
+    </div>
+
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-169" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
