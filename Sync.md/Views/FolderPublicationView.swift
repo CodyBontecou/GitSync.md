@@ -14,7 +14,7 @@ struct FolderPublicationView: View {
     @State private var selectedID: UUID?
     /// Set while the unlock sheet is up; runs the push once unlocked.
     @State private var pendingUnlock: (() -> Void)? = nil
-    @State private var unlockContext: OnboardingAnalyticsPaywallContext = .publishFolder
+    @State private var unlockContext: UnlockSheetContext = .publishFolder
     @State private var selectedPaths: Set<String> = []
     @State private var authorName = ""
     @State private var authorEmail = ""

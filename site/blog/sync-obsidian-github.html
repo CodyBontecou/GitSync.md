@@ -8,16 +8,16 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-<title>Sync Obsidian with GitHub on Every Device — GitSync.md</title>
-<meta name="description" content="Sync an Obsidian vault with GitHub on Mac, Windows, iPhone and Android: create a private repo, configure Obsidian Git, add your phone and verify both ways.">
+<title>Obsidian GitHub Sync: How to Sync Your Vault on Every Device (2026) — GitSync.md</title>
+<meta name="description" content="Yes, Obsidian can sync with GitHub. Three ways (Obsidian Git, GitHub-API plugins, a phone Git app) compared by device, then the full setup.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cody Bontecou">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://gitsync.md/blog/sync-obsidian-github">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GitSync.md">
-<meta property="og:title" content="Sync Obsidian with GitHub on Every Device — GitSync.md">
-<meta property="og:description" content="Sync an Obsidian vault with GitHub on Mac, Windows, iPhone and Android: create a private repo, configure Obsidian Git, add your phone and verify both ways.">
+<meta property="og:title" content="Obsidian GitHub Sync: How to Sync Your Vault on Every Device (2026) — GitSync.md">
+<meta property="og:description" content="Yes, Obsidian can sync with GitHub. Three ways (Obsidian Git, GitHub-API plugins, a phone Git app) compared by device, then the full setup.">
 <meta property="og:url" content="https://gitsync.md/blog/sync-obsidian-github">
 <meta property="og:image" content="https://gitsync.md/social/blog/sync-obsidian-github.png">
 <meta property="og:image:width" content="1200">
@@ -25,23 +25,23 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="GitSync.md guide card: Sync Obsidian with GitHub on Every Device">
 <meta property="article:published_time" content="2026-11-19">
-<meta property="article:modified_time" content="2026-11-19">
+<meta property="article:modified_time" content="2026-12-20">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sync Obsidian with GitHub on Every Device — GitSync.md">
-<meta name="twitter:description" content="Sync an Obsidian vault with GitHub on Mac, Windows, iPhone and Android: create a private repo, configure Obsidian Git, add your phone and verify both ways.">
+<meta name="twitter:title" content="Obsidian GitHub Sync: How to Sync Your Vault on Every Device (2026) — GitSync.md">
+<meta name="twitter:description" content="Yes, Obsidian can sync with GitHub. Three ways (Obsidian Git, GitHub-API plugins, a phone Git app) compared by device, then the full setup.">
 <meta name="twitter:image" content="https://gitsync.md/social/blog/sync-obsidian-github.png">
 <meta name="twitter:image:alt" content="GitSync.md guide card: Sync Obsidian with GitHub on Every Device">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "How to Sync Obsidian with GitHub (Mac, Windows, iPhone & Android)",
-  "description": "Sync an Obsidian vault with GitHub on Mac, Windows, iPhone and Android: create a private repo, configure Obsidian Git, add your phone and verify both ways.",
+  "headline": "How to sync Obsidian with GitHub (Mac, Windows, Linux, iPhone and Android)",
+  "description": "Yes, Obsidian can sync with GitHub. Three ways (Obsidian Git, GitHub-API plugins, a phone Git app) compared by device, then the full setup.",
   "image": [
     "https://gitsync.md/social/blog/sync-obsidian-github.png"
   ],
   "datePublished": "2026-11-19",
-  "dateModified": "2026-11-19",
+  "dateModified": "2026-12-20",
   "author": {
     "@type": "Person",
     "name": "Cody Bontecou",
@@ -52,6 +52,86 @@
     "name": "Cody Bontecou"
   },
   "mainEntityOfPage": "https://gitsync.md/blog/sync-obsidian-github"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I sync Obsidian with GitHub?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can keep your vault in a private GitHub repository using the Obsidian Git plugin on a computer, a GitHub-API plugin, or a Git app on your phone. Obsidian has no built-in GitHub sync."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Obsidian Sync work with GitHub?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Obsidian Sync is Obsidian’s own paid service and is separate from Git. You choose one method per vault. See Obsidian Sync vs Git for the differences."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to know Git?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Desktop setup uses a few commands once. After that the plugin or app handles commit, pull and push, but conflicts still need a decision from you. See the conflict recovery guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What’s the best app to sync Obsidian with GitHub on iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two documented options are GitSync.md (free to download, $19.99 one-time unlock, made by this site’s publisher) and Working Copy (pushing needs Pro per its App Store listing). See the iPhone Git client comparison and the iPhone and iPad guide."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Git, the Obsidian Git plugin and a private GitHub repository are free. On phones, the plugin is free too. GitSync.md is free to download on iPhone, iPad and Android, with a one-time $19.99 unlock to add vaults and no subscription. Local store prices may vary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my vault private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A private repository is visible only to you and the people you invite. It isn’t end-to-end encrypted: GitHub stores the files in a form it can read, and HTTPS or SSH only protects them in transit. See Obsidian Sync vs Git if you need encryption."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Obsidian Git plugin work on mobile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with limits. On iPhone, iPad and Android it uses a JavaScript Git implementation without SSH, and its README calls mobile support experimental and warns about crashes on larger vaults. For small HTTPS vaults it can be enough."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use GitLab or a self-hosted server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Git works with any remote: use its URL in git remote add. On iPhone and iPad, GitSync.md accepts manually entered remotes over HTTPS or SSH. See self-hosted Git with SSH on iPhone. On Android, use Any Git host."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will plugins and themes sync?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if .obsidian/ is tracked. With the starter .gitignore above, themes, snippets, plugins and their settings sync, while window layouts stay on each device. If you ignore .obsidian/, configure each device separately. Review plugin settings before committing them, because some plugins store private data."
+      }
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,10 +187,10 @@
       <header class="article-hero">
         <div class="article-title">
         <nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Sync Obsidian with GitHub</li></ol></nav>
-        <h1>How to Sync Obsidian with GitHub (Mac, Windows, iPhone &amp; Android)<span class="accent">.</span></h1>
-        <p class="subtitle">To sync Obsidian with GitHub, put your vault folder in a private GitHub repository, then give every device a local copy of it. On a computer, Git and the Obsidian Git plugin commit, pull and push for you. On a phone, use a Git client that can reach the same folder Obsidian opens. You get full version history and no sync subscription.</p>
+        <h1>How to sync Obsidian with GitHub (Mac, Windows, Linux, iPhone and Android)<span class="accent">.</span></h1>
+        <p class="subtitle">Yes. Obsidian has no built-in GitHub sync, but your vault is a folder of Markdown files, so you can keep it in a private GitHub repository. On a computer, the <a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">Obsidian Git</a> community plugin commits, pulls and pushes for you. On a phone, use either a plugin (with mobile limits) or a Git app such as GitSync.md that writes into the folder Obsidian opens.</p>
         <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
-          <time datetime="2026-11-19">November 19, 2026</time>
+          <time datetime="2026-12-20">Updated December 20, 2026</time>
           <span>Guide</span>
           <span>Mac, Windows, Linux, iPhone, Android</span>
         </div>
@@ -119,12 +199,14 @@
       <aside class="guide-aside" aria-label="Guide sidebar">
         <section class="side-note" aria-label="Article notes">
         <h2>Details checked</h2>
-        <p>Checked on November 19, 2026:</p>
+        <p>Checked on December 20, 2026:</p>
         <ul>
           <li>Obsidian Git setting names and defaults, from the source of release 2.43.0</li>
           <li>the plugin’s mobile limits, from its README</li>
           <li>desktop sign-in steps, from the plugin’s documentation</li>
           <li>GitSync.md features, from our iPhone, Android and Windows guides</li>
+          <li>the three-method table: the <a href="https://github.com/Vinzent03/obsidian-git#mobile-support-experimental" target="_blank" rel="noopener">Obsidian Git README</a>, the <a href="https://community.obsidian.md/plugins/git-obsi-sync" target="_blank" rel="noopener">Git Sync listing</a>, the <a href="https://apps.apple.com/us/app/git-client-working-copy/id896694807" target="_blank" rel="noopener">Working Copy App Store listing</a>, and the <a href="https://apps.apple.com/us/app/id6758960270" target="_blank" rel="noopener">GitSync.md App Store listing</a> and <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play listing</a></li>
+          <li>Obsidian Sync is separate from Git, from Obsidian’s <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">sync help</a></li>
         </ul>
         <p>This page summarizes the device guides and links to them for the full steps. It has no new app screenshots.</p>
       </section>
@@ -132,6 +214,7 @@
         <nav class="toc-card" aria-label="Article outline">
         <div class="toc-title">What this covers</div>
         <ol>
+          <li><a href="#three-ways">Three ways to sync Obsidian with GitHub</a></li>
           <li><a href="#right-method">Is Git the right sync method?</a></li>
           <li><a href="#what-you-need">What you need</a></li>
           <li><a href="#create-repo">Step 1: Create a private repository</a></li>
@@ -146,7 +229,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git for the phone step.</p>
-          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription · Local store prices may vary</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription · Local store prices may vary</p>
           <a class="aside-cta-button" href="/v/web-homepage-119" target="_blank" rel="noopener">Download on the App Store</a>
           <p class="aside-cta-price">On Android? <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>.</p>
         </div>
@@ -164,7 +247,20 @@
           </ol>
         </div>
 
-        <p><strong>Jump to your device:</strong> <a href="#desktop-git">Mac, Windows or Linux</a> · <a href="#iphone">iPhone and iPad</a> · <a href="#android">Android</a></p>
+        <p><strong>Jump to your device:</strong> <a href="#desktop-git">Mac or Windows</a> · <a href="#desktop-git">Linux</a> · <a href="#iphone">iPhone and iPad</a> · <a href="#android">Android</a></p>
+
+        <p>For the full setup across devices, follow the steps below. This page covers how to <a href="/blog/sync-obsidian-github">sync Obsidian with GitHub on every device</a>; the <a href="/compare/obsidian-github-sync-plugins">plugin comparison</a> goes deeper on engines, and <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a> covers the phone.</p>
+        <h2 id="three-ways">What are the three ways to sync Obsidian with GitHub?</h2>
+        <p>Facts below come from each project’s own README or listing, checked December 20, 2026. GitSync.md is made by the publisher of this site. “Not documented” means the linked source doesn’t say.</p>
+        <div class="comparison-scroll" role="region" aria-label="Three ways to sync Obsidian with GitHub" tabindex="0"><table class="comparison-table">
+          <caption>Three ways to sync an Obsidian vault with GitHub</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">Works on</th><th scope="col">How it talks to GitHub</th><th scope="col">Main limits</th><th scope="col">Best for</th></tr></thead><tbody>
+          <tr><th scope="row"><a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">Obsidian Git plugin</a> (Vinzent)</th><td>Mac, Windows, Linux; iPhone, iPad and Android as “experimental”</td><td>Desktop uses the Git installed on your computer; mobile uses isomorphic-git (JavaScript)</td><td>Per the <a href="https://github.com/Vinzent03/obsidian-git#mobile-support-experimental" target="_blank" rel="noopener">README’s mobile section</a>: experimental, no SSH, limited repository size, possible crashes</td><td>Desktop; small HTTPS vaults on a phone</td></tr>
+          <tr><th scope="row">GitHub-API plugins such as <a href="https://community.obsidian.md/plugins/git-obsi-sync" target="_blank" rel="noopener">Git Sync (git-obsi-sync)</a> and <a href="https://community.obsidian.md/plugins/github-sync" target="_blank" rel="noopener">GitHub Sync</a></th><td>Git Sync: desktop, iOS and Android per its listing. GitHub Sync: desktop only per its listing</td><td>Git Sync: GitHub device-flow sign-in. GitHub Sync: your local Git installation</td><td>Git Sync is GitHub only per its listing; other limits not documented here. <a href="/compare/obsidian-github-sync-plugins">Full plugin comparison</a></td><td>Small vaults where you want everything inside Obsidian</td></tr>
+          <tr><th scope="row">A native Git app on the phone, plus Obsidian Git on the computer</th><td><a href="https://apps.apple.com/us/app/id6758960270" target="_blank" rel="noopener">GitSync.md</a>: iPhone, iPad and <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Android</a>. <a href="https://apps.apple.com/us/app/git-client-working-copy/id896694807" target="_blank" rel="noopener">Working Copy</a>: iPhone and iPad</td><td>GitSync.md: HTTPS or SSH. Working Copy: see its listing</td><td>GitSync.md: free to download, $19.99 one-time unlock. Working Copy: pushing needs Pro per its App Store listing. <a href="/compare/best-git-client-ios">Compared here</a></td><td>Larger vaults, SSH, or a phone plugin that crashes</td></tr>
+          </tbody></table></div>
+        <p><strong>Which should you pick?</strong> Desktop only: Obsidian Git. Small vault, HTTPS, and you want everything inside Obsidian: a plugin on the phone too. Larger vault, SSH, or crashes on mobile: a native Git app on the phone.</p>
+        <p><a href="/v/web-homepage-119" target="_blank" rel="noopener">Using a phone? Get GitSync.md for iPhone and iPad →</a> On Android, <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">get it on Google Play</a>.</p>
 
         <h2 id="right-method">Is Git the right sync method for you?</h2>
         <p>Git syncs snapshots that you commit, not every keystroke. Three trade-offs come with it:</p>
@@ -175,7 +271,7 @@
         </ul>
         <p>If you’re still choosing, compare <a href="/compare/obsidian-sync-vs-git">Obsidian Sync and Git</a> or <a href="/compare/icloud-vs-git-obsidian">iCloud and Git</a>, see <a href="/compare/obsidian-sync-alternatives">every Obsidian Sync alternative</a> side by side, including Syncthing and LiveSync, or price your own vault with the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync cost calculator</a>. If you want history, your own repository and no subscription, read on.</p>
 
-        <p><strong>Tip:</strong> GitHub shows Obsidian <code>[[wikilinks]]</code> as plain text, so anyone reading the repository there sees the brackets. <a href="/tools/wikilink-converter">Convert them to Markdown links with the wikilink converter</a>.</p>
+        <p><strong>Tip:</strong> GitHub shows Obsidian <code>[[wikilinks]]</code> as plain text, so anyone reading the repository there sees the brackets. <a href="/tools/wikilink-converter">Convert them to Markdown links with the wikilink converter</a>. For the full list of what else renders on GitHub, see the <a href="/blog/obsidian-markdown-cheat-sheet">Obsidian Markdown cheat sheet</a>.</p>
         <h2 id="what-you-need">What you need</h2>
         <ul>
           <li>A GitHub account. A private repository is free.</li>
@@ -278,7 +374,8 @@ git push -u origin main</code></pre>
           <li><strong>A native Git client.</strong> In GitSync.md, sign in with GitHub or paste a personal access token, set the save location to <strong>On My iPhone → Obsidian</strong>, and clone the vault repository. Then open that folder in Obsidian with <strong>Open folder as vault</strong>. GitSync.md uses libgit2 to pull, commit and push, over HTTPS or SSH, and stores credentials in the iOS Keychain. <a href="/blog/obsidian-git-iphone-ipad">Sync Obsidian with GitHub on iPhone and iPad</a> compares the options and has the full setup.</li>
         </ul>
         <p>You can also mix them: let GitSync.md clone the vault, and let the plugin do daily syncing inside Obsidian. For GitHub HTTPS vaults signed in with GitSync.md’s GitHub account, the free <a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect</a> plugin hands your sign-in to Obsidian Git, so you don’t copy a token between apps. Connect needs GitSync.md 2.8.0 or later, and it doesn’t change the plugin’s mobile limits.</p>
-        <p>GitSync.md needs iOS 17 or iPadOS 17 or later. It is free to download; cloning, linking or publishing a vault needs a one-time $9.99 unlock on the US App Store, and local prices may vary.</p>
+        <p>If you use Working Copy instead, see <a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a>.</p>
+        <p>GitSync.md needs iOS 17 or iPadOS 17 or later. It is free to download; cloning, linking or publishing a vault needs a one-time $19.99 unlock on the US App Store, and local prices may vary.</p>
         <p><a href="/v/web-homepage-119" target="_blank" rel="noopener">Get GitSync.md for iPhone and iPad →</a></p>
 
         <h3 id="android">Android</h3>
@@ -288,7 +385,7 @@ git push -u origin main</code></pre>
           <li><strong>Termux and a script:</strong> real command-line Git, but you maintain the packages, keys, scripts and any scheduling yourself.</li>
           <li><strong>A native Git client:</strong> GitSync.md clones into a device folder you choose, shows diffs and conflicts, and supports GitHub sign-in, tokens and SSH keys. It needs Android 9 or later and all-files access to manage Git folders outside its own storage.</li>
         </ul>
-        <p><a href="/blog/obsidian-git-android">The Android guide</a> compares the three routes and walks through storage access, the clone location and Background Sync. GitSync.md is free to download on Google Play, with a one-time $9.99 unlock after a free vault check; local prices may vary.</p>
+        <p><a href="/blog/obsidian-git-android">The Android guide</a> compares the three routes and walks through storage access, the clone location and Background Sync. GitSync.md is free to download on Google Play, with a one-time $19.99 unlock after a free vault check; local prices may vary.</p>
         <p><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get GitSync.md on Google Play →</a></p>
 
         <div class="callout">
@@ -329,8 +426,16 @@ git push -u origin main</code></pre>
         <p>Git keeps every version of every file, so big attachments make the repository slow to clone, especially on phones. Git LFS stores large files outside history, but every client you use has to support it. See <a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a> for how GitSync.md handles it.</p>
 
         <h2 id="faq">FAQ</h2>
+        <h3>Can I sync Obsidian with GitHub?</h3>
+        <p>Yes. You can keep your vault in a private GitHub repository using the Obsidian Git plugin on a computer, a GitHub-API plugin, or a Git app on your phone. Obsidian has no built-in GitHub sync.</p>
+        <h3>Does Obsidian Sync work with GitHub?</h3>
+        <p>No. Obsidian Sync is Obsidian’s own paid service and is separate from Git. You choose one method per vault. See <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a> for the differences.</p>
+        <h3>Do I need to know Git?</h3>
+        <p>Desktop setup uses a few commands once. After that the plugin or app handles commit, pull and push, but conflicts still need a decision from you. See the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a>.</p>
+        <h3>What’s the best app to sync Obsidian with GitHub on iPhone?</h3>
+        <p>Two documented options are GitSync.md (free to download, $19.99 one-time unlock, made by this site’s publisher) and Working Copy (pushing needs Pro per its App Store listing). See the <a href="/compare/best-git-client-ios">iPhone Git client comparison</a> and the <a href="/blog/obsidian-git-iphone-ipad">iPhone and iPad guide</a>.</p>
         <h3>Is it free?</h3>
-        <p>Git, the Obsidian Git plugin and a private GitHub repository are free. On phones, the plugin is free too. GitSync.md is free to download on iPhone, iPad and Android, with a one-time $9.99 unlock to add vaults and no subscription. Local store prices may vary.</p>
+        <p>Git, the Obsidian Git plugin and a private GitHub repository are free. On phones, the plugin is free too. GitSync.md is free to download on iPhone, iPad and Android, with a one-time $19.99 unlock to add vaults and no subscription. Local store prices may vary.</p>
         <h3>Is my vault private?</h3>
         <p>A private repository is visible only to you and the people you invite. It isn’t end-to-end encrypted: GitHub stores the files in a form it can read, and HTTPS or SSH only protects them in transit. See <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a> if you need encryption.</p>
         <h3>Does the Obsidian Git plugin work on mobile?</h3>
@@ -343,6 +448,7 @@ git push -u origin main</code></pre>
         <div class="related-card">
           <h2>Related guides</h2>
           <ul>
+            <li><a href="/blog/obsidian-markdown-cheat-sheet">Obsidian Markdown cheat sheet: what renders on GitHub</a></li>
             <li><a href="/blog/obsidian-backup-git">Back up an Obsidian vault with Git and restore old notes</a></li>
             <li><a href="/blog/obsidian-git-iphone-ipad">Sync Obsidian with Git on iPhone and iPad</a></li>
             <li><a href="/blog/obsidian-git-android">Sync an Obsidian vault with Git on Android</a></li>
@@ -369,7 +475,7 @@ git push -u origin main</code></pre>
           <a class="store-badge store-badge-apple" href="/v/web-homepage-119" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

@@ -23,6 +23,14 @@ import java.io.File
  *   saving it (`system` clears it), `changelog=ios` reads the iPhone app's CHANGELOG.md and video
  *   from debug assets so the media paths can be exercised. Writes only the app_guide and whats_new
  *   preferences; repositories and accounts are untouched.
+ *
+ * - `analytics` (anonymous setup counts, .argent/e2e/android-analytics-consent-*.yaml):
+ *   `syncmd://qa-fixture/analytics?region=opt-in|opt-out&reset=1&onboarding=1` (or extras
+ *   `syncmd.analyticsRegion`, `syncmd.analyticsReset`, `syncmd.onboarding`). `region` forces the
+ *   consent rule for this process instead of asking gitsync.md; `reset=1` clears the sharing
+ *   choice, the once-per-install set and the unsent queue; `onboarding=1` reopens the welcome
+ *   screen (app_guide `completed` = false). Debug builds never post: batches go to logcat
+ *   (tag AppMilestones). Repositories and accounts are untouched.
  */
 object QaFixtures {
     const val EXTRA = "syncmd.qaFixture"
@@ -62,6 +70,19 @@ object QaFixtures {
                     "system" -> com.bontecou.syncmd.ui.theme.AppAppearance.overrideForSession(null)
                 }
                 guideChanged.value += 1
+            }
+            "analytics" -> {
+                fun param(extra: String, query: String) = intent.getStringExtra(extra) ?: data?.getQueryParameter(query)
+                val region = com.bontecou.syncmd.milestones.RegionRule.fromWire(param("syncmd.analyticsRegion", "region"))
+                val reset = param("syncmd.analyticsReset", "reset") in setOf("1", "true")
+                val onboarding = param("syncmd.onboarding", "onboarding") in setOf("1", "true")
+                listOf("syncmd.analyticsRegion", "syncmd.analyticsReset", "syncmd.onboarding").forEach(intent::removeExtra)
+                com.bontecou.syncmd.milestones.Milestones.recorder?.qaOverride(region, reset)
+                if (onboarding) {
+                    check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                        .putBoolean("initialized", true).putBoolean("completed", false).putInt("page", 0).remove("pending").commit())
+                    guideChanged.value += 1
+                }
             }
             "stale-worktree" -> {
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedStaleWorktree(

@@ -78,6 +78,16 @@ struct RepositoryPullRunner: Sendable {
                         attention: .workingTreeNotUpdated(pending)
                     )
                 }
+                // An up-to-date pull may have finished LFS hydration that an
+                // earlier, interrupted run left behind (issue #353).
+                if plan.action == .upToDate, let resumed = execution.pullResult {
+                    if let attention = resumed.attention {
+                        return .updatedWithAttention(branch: plan.branch, commitSHA: plan.localCommitSHA, attention: attention)
+                    }
+                    if resumed.updated {
+                        return .updated(branch: plan.branch, commitSHA: plan.localCommitSHA)
+                    }
+                }
                 return plan.action == .upToDate
                     ? .upToDate(branch: plan.branch, commitSHA: plan.localCommitSHA)
                     : .blockedByLocalChanges(branch: plan.branch)
@@ -86,9 +96,7 @@ struct RepositoryPullRunner: Sendable {
             case .remoteBranchMissing:
                 return .remoteBranchMissing(branch: plan.branch)
             }
-        } catch is CancellationError {
-            return .cancelled
-        } catch let error as URLError where error.code == .cancelled {
+        } catch where error.isCancellation {
             return .cancelled
         } catch LocalGitError.sshHostKeyTrustRequired(let error) {
             return .authenticationOrTrustRequired(message: error.localizedDescription, trustError: error)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">ספירות הגדרה אנונימיות עוזרות לשפר את GitSync.md. אפשר לכבות בהגדרות.</string>
+    <string name="milestones_welcome_prompt">לשתף ספירות הגדרה אנונימיות כדי לעזור לשפר את GitSync.md?</string>
+    <string name="milestones_decline">לא, תודה</string>
+    <string name="milestones_allow">אישור</string>
+    <string name="milestones_settings_title">שיתוף ספירות הגדרה אנונימיות</string>
+    <string name="milestones_settings_body">סופר לאילו שלבי הגדרה מגיעים. ללא מידע אישי או מזהים.</string>
+</resources>

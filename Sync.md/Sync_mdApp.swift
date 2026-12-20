@@ -48,6 +48,11 @@ struct Sync_mdApp: App {
     @State private var foregroundSyncLifecycle: ForegroundSyncLifecycle
     @State private var pushRegistrationTask: Task<Void, Never>? = nil
     @Environment(\.scenePhase) private var scenePhase
+    #if DEBUG
+    // Restore Purchases e2e (.argent/e2e/issue387-restore-nothing-found.yaml):
+    // `-UITestUnlockSheet` skips onboarding and opens the unlock sheet.
+    @State private var showUITestUnlockSheet = ProcessInfo.processInfo.arguments.contains("-UITestUnlockSheet")
+    #endif
     @AppStorage(AppAppearance.storageKey) private var appearanceRaw = AppAppearance.system.rawValue
 
     init() {
@@ -67,6 +72,15 @@ struct Sync_mdApp: App {
             defaults.set(true, forKey: "hasCompletedOnboarding")
             defaults.set(ProcessInfo.processInfo.arguments[index + 1], forKey: AppReleaseNotes.latestSeenVersionKey)
             defaults.removeObject(forKey: WhatsNewMediaPreference.storageKey)
+        }
+        if ProcessInfo.processInfo.arguments.contains("-UITestUnlockSheet") {
+            let defaults = UserDefaults.standard
+            defaults.set(true, forKey: "hasSeenOnboarding")
+            defaults.set(true, forKey: "hasCompletedOnboarding")
+            // Fresh-install state: no vaults and no cached unlock, so Restore
+            // has nothing to find unless the Apple Account owns the purchase.
+            Self.resetPersistedAuthAndReposForUITest()
+            defaults.removeObject(forKey: "appUnlock.reason")
         }
         #endif
         #if DEBUG
@@ -95,6 +109,8 @@ struct Sync_mdApp: App {
             appState.startSyncStateServices(premiumRuntime: runtime)
         }
         PushSyncNotificationBridge.shared.connect(runtime: runtime)
+        // The retired onboarding funnel's installation ID and queue.
+        RetiredAnalyticsCleanup.run()
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
             SyncMDAppShortcutsProvider.updateAppShortcutParameters()
         }
@@ -115,6 +131,12 @@ struct Sync_mdApp: App {
                 .environment(appState)
                 .environment(premiumRuntime)
                 .environment(appUnlock)
+                #if DEBUG
+                .sheet(isPresented: $showUITestUnlockSheet) {
+                    UnlockSheet(context: .vaultCheck) {}
+                        .environment(appUnlock)
+                }
+                #endif
                 .preferredColorScheme(AppAppearance(rawValue: appearanceRaw)?.colorScheme)
                 .onChange(of: appearanceRaw, initial: true) { _, raw in
                     // preferredColorScheme(nil) does not always hand control back
@@ -184,6 +206,14 @@ struct Sync_mdApp: App {
                 }
         }
         .onChange(of: scenePhase) { _, newPhase in
+            // Anonymous setup counts (docs/analytics/app-milestones.md): the first
+            // foreground resolves the region and sends what an earlier launch left;
+            // going to the background sends the rest.
+            switch newPhase {
+            case .active: Task { await AppMilestoneRecorder.shared.start() }
+            case .background: Task { await AppMilestoneRecorder.shared.flush() }
+            default: break
+            }
             if newPhase == .active {
                 #if DEBUG
                 guard !MarketingCapture.usesSeededData || MarketingCapture.allowsFixtureStatusRefresh else { return }
