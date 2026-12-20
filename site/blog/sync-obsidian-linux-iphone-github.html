@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Sync Obsidian Between Linux &amp; iPhone with GitHub — GitSync.md</title>
+<meta name="description" content="Sync an Obsidian vault between Linux and iPhone with a private GitHub repository. Check Snap, Flatpak and AppImage, set up Git credentials, then clone with GitSync.md.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Cody Bontecou">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://gitsync.md/blog/sync-obsidian-linux-iphone-github">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GitSync.md">
+<meta property="og:title" content="Sync Obsidian Between Linux &amp; iPhone with GitHub — GitSync.md">
+<meta property="og:description" content="Sync an Obsidian vault between Linux and iPhone with a private GitHub repository. Check Snap, Flatpak and AppImage, set up Git credentials, then clone with GitSync.md.">
+<meta property="og:url" content="https://gitsync.md/blog/sync-obsidian-linux-iphone-github">
+<meta property="og:image" content="https://gitsync.md/social/blog/sync-obsidian-linux-iphone-github.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="GitSync.md guide card: Sync Obsidian Between Linux &amp; iPhone with GitHub">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:modified_time" content="2026-12-20">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sync Obsidian Between Linux &amp; iPhone with GitHub — GitSync.md">
+<meta name="twitter:description" content="Sync an Obsidian vault between Linux and iPhone with a private GitHub repository. Check Snap, Flatpak and AppImage, set up Git credentials, then clone with GitSync.md.">
+<meta name="twitter:image" content="https://gitsync.md/social/blog/sync-obsidian-linux-iphone-github.png">
+<meta name="twitter:image:alt" content="GitSync.md guide card: Sync Obsidian Between Linux &amp; iPhone with GitHub">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Sync Obsidian between Linux and iPhone with GitHub",
+  "description": "Sync an Obsidian vault between Linux and iPhone with a private GitHub repository. Check Snap, Flatpak and AppImage, set up Git credentials, then clone with GitSync.md.",
+  "datePublished": "2026-12-20",
+  "dateModified": "2026-12-20",
+  "author": {
+    "@type": "Person",
+    "name": "Cody Bontecou",
+    "url": "https://gitsync.md/about"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Cody Bontecou"
+  },
+  "image": "https://gitsync.md/screenshots/hero-repo-list.png",
+  "mainEntityOfPage": "https://gitsync.md/blog/sync-obsidian-linux-iphone-github"
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../content.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://gitsync.md/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://gitsync.md/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Linux and iPhone",
+      "item": "https://gitsync.md/blog/sync-obsidian-linux-iphone-github"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Can I use iCloud to sync Obsidian between Linux and iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Not in a way this guide can recommend. Obsidian's sync documentation lists iCloud as an option for Apple devices only, so a Linux computer has no iCloud route to the vault. Git, Syncthing or Obsidian Sync work on Linux instead."}},
+    {"@type": "Question", "name": "Does Obsidian Sync work on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Obsidian Sync is Obsidian's paid first-party sync service. This guide uses a private GitHub repository and GitSync.md instead, which needs no Obsidian Sync subscription."}},
+    {"@type": "Question", "name": "Can I use Syncthing instead of Git?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Syncthing is a different approach: it syncs files between devices without commits or history. GitSync.md has a separate guide to Syncthing and iPhone."}},
+    {"@type": "Question", "name": "What about Android?", "acceptedAnswer": {"@type": "Answer", "text": "The Linux steps are the same. On the phone, GitSync.md is also available for Android, and the repository you push from Linux can be cloned there."}}
+  ]
+}
+</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a5 5 0 0 1-5 5H6"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+</svg>
+
+<header class="site-header">
+  <nav class="shell navigation" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <div class="nav-links"><a href="/#app">The app</a><a href="/#workflow">How it works</a><a href="/blog/" class="is-active">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/#faq">FAQ</a></div>
+    <a class="button button-small" href="/#download">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="container guide-layout">
+      <header class="article-hero">
+        <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Linux and iPhone</li></ol></nav>
+      <h1>Sync Obsidian between Linux and iPhone with GitHub<span class="accent">.</span></h1>
+      <p class="subtitle">Linux-specific steps for Snap, Flatpak and AppImage installs, Git credentials and a private GitHub repository, then GitSync.md on the iPhone. Pull before editing and push before switching devices.</p>
+      <div class="meta-line"><time datetime="2026-12-20">December 20, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>Linux + iPhone</span></div>
+    </div>
+      </header>
+      <aside class="guide-aside" aria-label="Guide sidebar">
+        <div class="guide-aside-sticky">
+        <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#requirements">What you need</a></li><li><a href="#install-type">1. Check how Obsidian is installed</a></li><li><a href="#git">2. Install and configure Git</a></li><li><a href="#credentials">3. Set up credentials</a></li><li><a href="#push">4. Push the vault to GitHub</a></li><li><a href="#iphone">5. Clone on iPhone</a></li><li><a href="#verify">6. Verify both directions</a></li><li><a href="#daily">Daily workflow</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#questions">Common questions</a></li></ol></nav>
+        <div class="aside-cta aside-cta-wide">
+          <p class="aside-cta-title">Real Git on your iPhone.</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
+          <a class="aside-cta-button" href="/v/web-homepage-174" target="_blank" rel="noopener">Download on the App Store</a>
+        </div>
+        </div>
+      </aside>
+      <article class="article-body">
+        <p>To sync Obsidian between Linux and iPhone for free, put the vault in a private GitHub repository from Linux, then clone it on the iPhone into Obsidian’s “On My iPhone” folder with GitSync.md. You pull and push by hand, or let the Obsidian Git plugin do it on a timer on Linux.</p>
+        <div class="tldr"><div class="tldr-title">Short answer</div><ol>
+          <li>Install Obsidian as an AppImage, .deb or .rpm, not a Snap, so it can reach the Git on your system.</li>
+          <li>Install Git from your distribution, then sign in to GitHub with a personal access token and a credential helper, or with an SSH key.</li>
+          <li>Commit the vault and push it to a private GitHub repository.</li>
+          <li>Clone the repository on iPhone with GitSync.md, then pull before editing and push after.</li>
+        </ol>
+        <p>GitSync.md is published by this site’s developer. The iPhone side is a manual or best-effort workflow, not a live sync service.</p></div>
+
+        <h2 id="requirements">What you need</h2>
+        <ul>
+          <li>A Linux desktop or laptop (Ubuntu, Fedora, Arch and similar) with Obsidian and your vault.</li>
+          <li>A GitHub account.</li>
+          <li>An iPhone or iPad with Obsidian and GitSync.md. GitSync.md is free to download; cloning needs a one-time $19.99 unlock on the US App Store, with no subscription. Local prices vary.</li>
+          <li>About 15 minutes, and a backup copy of your vault before you start.</li>
+        </ul>
+        <p>This is the Linux-specific version of the <a href="/blog/sync-obsidian-github">sync Obsidian with GitHub overview</a>. If you use a Mac or Windows PC instead, follow <a href="/blog/sync-obsidian-mac-iphone-github">Mac and iPhone</a> or <a href="/blog/sync-obsidian-windows-iphone-github">Windows and iPhone</a>.</p>
+
+        <h2 id="install-type">1. How is Obsidian installed on your Linux system?</h2>
+        <p>Check this first, because it decides whether the Obsidian Git plugin can find Git. The plugin’s <a href="https://publish.obsidian.md/git-doc/Installation" target="_blank" rel="noopener">installation notes</a> say Obsidian installed as a Snap can’t reach Git, that Flatpak isn’t recommended, and that the AppImage works. A .deb or .rpm install runs outside those sandboxes. Run these commands to see which one you have:</p>
+        <pre tabindex="0" role="region" aria-label="Check how Obsidian is installed"><code>which obsidian
+snap list | grep obsidian
+flatpak list | grep -i obsidian</code></pre>
+        <p>If the Snap or Flatpak command prints a line, that is how Obsidian is installed. <code>snap</code> and <code>flatpak</code> only exist if those tools are installed, so an error such as “command not found” just means that route is not in use. An AppImage or a package from your package manager normally appears at a path from <code>which obsidian</code> or in your applications menu.</p>
+        <p>If you have the Snap or Flatpak, switch to the AppImage or the .deb or .rpm from <a href="https://obsidian.md/download" target="_blank" rel="noopener">Obsidian’s download page</a>. Your vault is a normal folder, so reinstalling Obsidian does not touch it. If you only use the terminal for Git and skip the plugin, the install type matters less. More plugin detail is in <a href="/blog/obsidian-git-plugin">the Obsidian Git plugin guide</a>.</p>
+
+        <h2 id="git">2. Install and configure Git</h2>
+        <p>Install Git from your distribution’s package manager. <a href="https://git-scm.com/download/linux" target="_blank" rel="noopener">Git’s Linux download page</a> lists the commands for each distribution family:</p>
+        <pre tabindex="0" role="region" aria-label="Install Git on Linux"><code># Debian, Ubuntu
+sudo apt install git
+
+# Fedora
+sudo dnf install git
+
+# Arch
+sudo pacman -S git</code></pre>
+        <p>Then set the name and email stored in your commits:</p>
+        <pre tabindex="0" role="region" aria-label="Set the Git identity"><code>git config --global user.name "YOUR_NAME"
+git config --global user.email "YOUR_COMMIT_EMAIL"</code></pre>
+        <p>Use the email you want in your public history, including a GitHub no-reply address if you prefer.</p>
+
+        <h2 id="credentials">3. How do I sign in to GitHub from Linux?</h2>
+        <p>Pick one of two options. Do not use your GitHub account password as a Git HTTPS password.</p>
+        <h3>Option A: HTTPS with a personal access token and libsecret</h3>
+        <p>Create a token by following <a href="/blog/github-personal-access-token">the personal access token guide</a> and GitHub’s documentation, limited to the one repository you will create below. Then store it with a credential helper so Git doesn’t ask every time. The Obsidian Git plugin’s <a href="https://publish.obsidian.md/git-doc/Authentication" target="_blank" rel="noopener">Authentication page</a> points to <code>libsecret</code> on Linux, and Git’s <a href="https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage" target="_blank" rel="noopener">credential storage chapter</a> explains how helpers work. Once the helper is installed, enable it with:</p>
+        <pre tabindex="0" role="region" aria-label="Enable the libsecret credential helper"><code>git config --global credential.helper libsecret</code></pre>
+        <p>How to get the libsecret helper installed differs between distributions. Check the Authentication page and Git’s documentation for your distribution rather than guessing a package name. When Git asks for a password during the first push below, paste the token.</p>
+        <h3>Option B: an SSH key</h3>
+        <p>Generate an Ed25519 key, then add the public key to GitHub as described in <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-your-ssh-agent" target="_blank" rel="noopener">GitHub’s SSH key instructions</a>. The <a href="/tools/ssh-key-generator">SSH key generator</a> shows the same steps.</p>
+        <pre tabindex="0" role="region" aria-label="Generate an SSH key"><code>ssh-keygen -t ed25519 -C "YOUR_COMMIT_EMAIL"
+cat ~/.ssh/id_ed25519.pub</code></pre>
+        <p>Copy the printed line into <strong>GitHub → Settings → SSH and GPG keys → New SSH key</strong>. If you pick SSH, use the SSH form of the repository address, <code>git@github.com:YOUR_ACCOUNT/YOUR_REPOSITORY.git</code>, in the next step. The iPhone clone uses GitSync.md’s own GitHub sign-in, so the choice here only affects Linux.</p>
+
+        <h2 id="push">4. Put the vault in Git and push it to a private repository</h2>
+        <p>Open a terminal in the vault folder. These commands are for a folder that is not already a Git repository, so run <code>git status</code> first.</p>
+        <pre tabindex="0" role="region" aria-label="Initialize the vault as a Git repository"><code>cd ~/path/to/MyVault
+git init -b main</code></pre>
+        <h3>Keep device state out of the first commit</h3>
+        <p>Create a <code>.gitignore</code> at the vault root. At a minimum, ignore the workspace files that change every time you open a note. For the trade-offs, see <a href="/blog/obsidian-gitignore">the Obsidian .gitignore guide</a>, which also covers plugin data, or build the file with the <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a>.</p>
+        <pre tabindex="0" role="region" aria-label="Starter ignore rules for an Obsidian vault"><code>.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.trash/</code></pre>
+        <p>Review what you are about to publish, then make the first commit:</p>
+        <pre tabindex="0" role="region" aria-label="Review and commit the vault"><code>git add .
+git status
+git diff --cached --stat
+git commit -m "Add vault notes"</code></pre>
+        <p>On GitHub, create a new <strong>private</strong> repository with README, license and .gitignore left off. See <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">GitHub’s instructions for creating a repository</a>. Then connect and push, using your own account and repository names:</p>
+        <pre tabindex="0" role="region" aria-label="Push the vault to GitHub"><code>git remote add origin https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git
+git push -u origin main</code></pre>
+        <p>Use the <code>git@github.com:…</code> address instead if you chose SSH. Open the repository on GitHub and confirm your notes arrived. Private visibility limits who can see the repository; it is not end-to-end encryption.</p>
+        <h3>Optional: the Obsidian Git plugin</h3>
+        <p>To commit, pull and push from inside Obsidian, install the Git plugin and set an auto commit-and-sync interval. Automatic sync is off until you set one. <a href="/blog/obsidian-git-plugin">The plugin guide</a> lists the settings. This only affects the Linux side.</p>
+
+        <h2 id="iphone">5. Clone the vault onto your iPhone</h2>
+        <ol>
+          <li>Install and open Obsidian on the iPhone. Create an empty vault with <strong>Store in iCloud</strong> off, so its folder appears under On My iPhone.</li>
+          <li>Open GitSync.md, sign in with GitHub, and choose <strong>On My iPhone → Obsidian</strong> as the save location.</li>
+          <li>Add your private vault repository and clone it. Open the cloned folder as a vault in Obsidian, and fully close and reopen Obsidian if it does not appear.</li>
+          <li>Check in GitSync.md that the branch is <code>main</code>, matching Linux.</li>
+        </ol>
+        <p>Folder selection is covered in more detail in <a href="/blog/obsidian-git-iphone-ipad">the iPhone and iPad setup guide</a> and <a href="/blog/clone-github-repository-iphone">cloning a GitHub repository on iPhone</a>.</p>
+        <p><a href="/v/web-homepage-174">Download GitSync.md on the App Store →</a></p>
+
+        <h2 id="verify">6. How do I check that sync works both ways?</h2>
+        <ol>
+          <li>On Linux, create a test note, then commit and push it (the commands below, or <strong>Git: Commit-and-sync</strong> in the plugin).</li>
+          <li>On iPhone, open the repository in GitSync.md and pull. Open the note in Obsidian and confirm the contents.</li>
+          <li>Edit the note on iPhone. In GitSync.md, review the diff, commit and push.</li>
+          <li>On Linux, run <code>git pull --ff-only</code> and confirm the edit appears in Obsidian.</li>
+        </ol>
+
+        <h2 id="daily">Daily workflow</h2>
+        <p>Pull before editing and push after. From the vault folder on Linux:</p>
+        <pre tabindex="0" role="region" aria-label="Daily Git commands on Linux"><code>git pull --ff-only
+
+# after editing
+git add .
+git commit -m "Update notes from Linux"
+git push</code></pre>
+        <p>The plugin’s timer can do the same on Linux while Obsidian is open. On iPhone, pull in GitSync.md, write in Obsidian, then commit and push before switching devices. GitSync.md’s optional Background Sync is best effort because iOS decides when it runs; see <a href="/blog/obsidian-git-background-sync-iphone">background sync on iPhone</a>. If two devices edit the same note, you may hit a conflict. <code>git pull --ff-only</code> stops instead of merging; the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict checklist</a> covers recovery.</p>
+
+        <h2 id="troubleshooting">Troubleshooting on Linux</h2>
+        <h3>“spawn git ENOENT” or Git not found in the plugin</h3>
+        <p>The plugin can’t find Git. This is the symptom of a Snap install, which can’t reach Git, or of a Flatpak install, which the plugin’s <a href="https://publish.obsidian.md/git-doc/Installation" target="_blank" rel="noopener">installation notes</a> don’t recommend. Switch to the AppImage, .deb or .rpm (step 1). If Git is installed and the plugin still can’t find it, <a href="/blog/obsidian-git-plugin">set the custom Git binary path</a> in the plugin’s Advanced settings; <code>which git</code> prints the path.</p>
+        <h3>Git keeps asking for a password</h3>
+        <p>No credential helper is storing the token. Revisit Option A, or switch to an SSH key.</p>
+        <h3>A file name works on Linux but not on iPhone</h3>
+        <p>Linux file names are case sensitive and allow characters such as <code>:</code> that other systems may reject. Run names through the <a href="/tools/filename-checker">file name checker</a> before relying on them across devices. Line endings are rarely a problem between Linux and iOS.</p>
+
+        <h2 id="questions">Common questions</h2>
+        <h3>Can I use iCloud to sync Obsidian between Linux and iPhone?</h3>
+        <p>Not in a way this guide can recommend. <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">Obsidian’s sync documentation</a> lists iCloud as an option for Apple devices only, so a Linux computer has no iCloud route to the vault. Git, Syncthing or Obsidian Sync work on Linux instead.</p>
+        <h3>Does Obsidian Sync work on Linux?</h3>
+        <p>Yes. Obsidian Sync is Obsidian’s paid first-party service, described in the same documentation. This guide uses a private GitHub repository and GitSync.md instead, which needs no Obsidian Sync subscription. For the trade-offs, see <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>.</p>
+        <h3>Can I use Syncthing instead of Git?</h3>
+        <p>Yes. Syncthing syncs files between devices without commits or history, which is a different trade-off. See <a href="/blog/obsidian-syncthing-iphone">Obsidian with Syncthing on iPhone</a>.</p>
+        <h3>What about Android?</h3>
+        <p>The Linux steps are the same. GitSync.md is also available for Android, and you can clone the same repository there; see <a href="/blog/sync-obsidian-iphone-android">syncing Obsidian between iPhone and Android</a> and <a href="/compare/best-git-client-android">the best Git client for Android</a>.</p>
+        <div class="related-card"><h2>Related guides</h2><ul>
+          <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>
+          <li>On a Mac? <a href="/blog/sync-obsidian-mac-iphone-github">Sync Obsidian between Mac and iPhone</a></li>
+          <li>On Windows? <a href="/blog/sync-obsidian-windows-iphone-github">Sync Obsidian between Windows and iPhone with GitHub</a></li>
+          <li><a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a></li>
+          <li><a href="/blog/obsidian-git-plugin">The Obsidian Git plugin, set up step by step</a></li>
+        </ul></div>
+
+  </article>
+    </div>
+  <section class="content-download" aria-labelledby="download-heading">
+    <div class="shell content-download-layout">
+      <div>
+        <p class="eyebrow"><span class="blue-square" aria-hidden="true"></span>Take your work with you.</p>
+        <h2 id="download-heading">REAL GIT.<br>WITHIN REACH.</h2>
+        <p class="content-download-description">Your files. Your commits. Your remote.<br>Get GitSync.md for iPhone, iPad, and Android.</p>
+      </div>
+      <div>
+        <div class="store-links" role="group" aria-label="Download GitSync.md">
+          <a class="store-badge store-badge-apple" href="/v/web-homepage-174" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
+          <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
+        </div>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <a class="brand" href="/" aria-label="GitSync.md home">gitsync<span class="brand-extension">.md</span></a>
+    <p>Independently built by <a href="https://codybontecou.com" target="_blank" rel="noopener">Cody Bontecou</a>.<br>© 2026 GitSync.md</p>
+    <div class="footer-links"><a href="https://github.com/CodyBontecou/GitSync.md" target="_blank" rel="noopener">Source</a><a href="/blog/">Guides</a><a href="/compare/obsidian-sync-vs-git">Compare</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+    <a class="back-top" href="#top" aria-label="Back to top">↑</a>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics -->
+<script>
+(function () {
+  var productionHosts = {
+    'instareply.isolated.tech': true,
+    'voxboard.isolated.tech': true,
+    'healthmd.isolated.tech': true,
+    'isome.isolated.tech': true,
+    'gitsyncmd.app': true,
+    'gitsync.md': true,
+    'timemd.isolated.tech': true,
+    'imghost.isolated.tech': true
+  };
+
+  if (!productionHosts[window.location.hostname]) {
+    return;
+  }
+
+  function loadCloudflareBeacon() {
+    if (document.querySelector('script[src="https://static.cloudflareinsights.com/beacon.min.js"]')) {
+      return;
+    }
+
+    var script = document.createElement('script');
+    script.defer = true;
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.setAttribute('data-cf-beacon', '{"token":"090f363070334cddad5c5cc1509b8807"}');
+    document.head.appendChild(script);
+  }
+
+  fetch('https://img-host.costream.workers.dev/analytics-gate', {
+    cache: 'no-store',
+    mode: 'cors',
+    credentials: 'omit'
+  })
+    .then(function (response) {
+      return response.ok ? response.json() : { track: false };
+    })
+    .then(function (gate) {
+      if (gate && gate.track) {
+        loadCloudflareBeacon();
+      }
+    })
+    .catch(function () {
+      // Fail closed so excluded IPs are not accidentally tracked.
+    });
+})();
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
