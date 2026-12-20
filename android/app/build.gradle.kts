@@ -274,7 +274,7 @@ dependencies {
     androidTestImplementation(libs.jgit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.espresso.core)
-    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.4.1")
     androidTestImplementation(platform(composeBom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
 }
