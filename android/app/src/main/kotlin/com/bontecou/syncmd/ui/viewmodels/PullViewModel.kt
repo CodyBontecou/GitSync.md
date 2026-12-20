@@ -184,6 +184,7 @@ class PullViewModel @Inject constructor(private val pullService: PullService) : 
                     showError(operationNotice)
                     // The Pull screen's button: a clean pull (no attention, not blocked by local edits) may prompt.
                     if (pull && failure == null && attention == null) com.bontecou.syncmd.review.ReviewPrompts.shared?.userSyncSucceeded(expected.path)
+                    if (pull && failure == null) com.bontecou.syncmd.milestones.Milestones.synced(expected.path, listOf(com.bontecou.syncmd.milestones.MilestoneLabels.PULL))
                 }
             } catch (cancelled: CancellationException) { throw cancelled
             } catch (error: Exception) {

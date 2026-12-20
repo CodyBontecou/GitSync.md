@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">สถิติการตั้งค่าแบบไม่ระบุตัวตนช่วยปรับปรุง GitSync.md ปิดได้ในการตั้งค่า</string>
+    <string name="milestones_welcome_prompt">แชร์สถิติการตั้งค่าแบบไม่ระบุตัวตนเพื่อช่วยปรับปรุง GitSync.md ไหม</string>
+    <string name="milestones_decline">ไม่ ขอบคุณ</string>
+    <string name="milestones_allow">อนุญาต</string>
+    <string name="milestones_settings_title">แชร์สถิติการตั้งค่าแบบไม่ระบุตัวตน</string>
+    <string name="milestones_settings_body">นับว่าผ่านขั้นตอนการตั้งค่าใดบ้าง ไม่มีข้อมูลส่วนบุคคลหรือตัวระบุ</string>
+</resources>

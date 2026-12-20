@@ -169,7 +169,7 @@ fun RemoteCloneScreen(settings: SettingsViewModel, onBack: () -> Unit, onSuccess
     LaunchedEffect(auth, otherKey) { if (auth == RemoteAuth.SSH && !otherKey) viewModel.ensureDeviceKey() }
     LaunchedEffect(copied) { if (copied) { delay(2000); copied = false } }
     val locked = state.busy || state.path != null || historyState.busy || testing
-    val gate = com.bontecou.syncmd.ui.util.rememberUnlockGate()
+    val gate = com.bontecou.syncmd.ui.util.rememberUnlockGate(com.bontecou.syncmd.milestones.PaywallContext.VAULT_CHECK)
     val unlocked by gate.isUnlocked.collectAsState()
     val price by gate.price.collectAsState()
     var checkTarget by remember { mutableStateOf<com.bontecou.syncmd.billing.VaultTarget?>(null) }

@@ -1,0 +1,69 @@
+# Anonymous setup counts on Android, opt-out region (docs/analytics/app-milestones.md, ## Android).
+#
+# Prerequisites: the DEBUG build of GitSync.md for Android (com.bontecou.syncmd.debug) installed on
+# an Android emulator or device, English locale. The debug-only fixture link
+# `syncmd://qa-fixture/analytics?region=opt-out&reset=1&onboarding=1` (debug/QaFixtures.kt, debug
+# manifest only) forces the opt-out region rule for this process (not saved), clears the sharing
+# choice, recorded set and queue, and reopens the welcome screen. The open-url steps are this state
+# setup, not navigation. Debug builds never post: milestones are only logged with logcat tag
+# AppMilestones (here with consent "default", e.g. onboarding_done demo).
+#
+# Covers: in an opt-out region the welcome screen shows the one-line notice and no prompt; Settings >
+# Privacy > Share anonymous setup counts is present (on by default); turning it off leaves the
+# welcome screen with neither notice nor prompt. Argent waits cannot read a switch's checked state,
+# so the off state is proven by reopening onboarding without reset.
+#
+# Side effects: in the debug app, opens the demo vault (filesDir/sample-workspace), marks onboarding
+# finished, then reopens onboarding; leaves sharing off and the app on the welcome screen.
+# Coordinate exceptions: none.
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Restart the GitSync.md debug build
+  - launch: com.bontecou.syncmd.debug
+  - echo: "Debug fixture (state setup): opt-out region, reset choice and recorded set,
+      reopen onboarding. Expect the welcome screen with the notice and no prompt"
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/analytics?region=opt-out&reset=1&onboarding=1
+  - await: { visible: { id: onboarding-github }, timeout: 15000 }
+  - await: { idle: true }
+  - await: { visible: { id: onboarding-analytics-notice }, timeout: 15000 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: onboarding-analytics-notice
+      expectedText: Anonymous setup counts help improve GitSync.md. Turn off in Settings.
+      textMatch: equals
+  - assert: { hidden: { id: onboarding-analytics-allow } }
+  - echo: Finish onboarding with the demo vault. Expect the demo vault to open
+  - tap: { id: onboarding-demo }
+  - await: { visible: { id: vault-title }, timeout: 15000 }
+  - await: { idle: true }
+  - echo: Back to the vault list. Expect the Settings button
+  - tap: { text: Back }
+  - await: { visible: { id: open-settings }, timeout: 10000 }
+  - await: { idle: true }
+  - echo: Open Settings and scroll to Privacy > Share anonymous setup counts (on by default)
+  - tap: { id: open-settings }
+  - await: { visible: { id: settings-title }, timeout: 10000 }
+  - await: { idle: true }
+  - scroll-to: { target: { id: settings-analytics-toggle } }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings-analytics-toggle
+      expectedText: Share anonymous setup counts
+  - echo: Turn the switch off (deletes the queue), then reopen onboarding without reset.
+      Expect neither notice nor prompt (choice = declined)
+  - tap: { id: settings-analytics-toggle }
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/analytics?region=opt-out&onboarding=1
+  - await: { visible: { id: onboarding-github }, timeout: 15000 }
+  - await: { idle: true }
+  - assert: { hidden: { id: onboarding-analytics-notice } }
+  - assert: { hidden: { id: onboarding-analytics-allow } }

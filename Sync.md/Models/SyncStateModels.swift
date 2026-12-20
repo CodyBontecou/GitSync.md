@@ -15,7 +15,7 @@ enum SyncActivityKind: String, Sendable, Equatable {
 
 struct SyncStep: Identifiable, Equatable, Sendable {
     enum Kind: String, Sendable {
-        case commit, lfsUpload, checkRemote, upload, update, download, checkout
+        case commit, lfsUpload, checkRemote, upload, update, download, checkout, lfsDownload
     }
     enum Status: Equatable, Sendable { case pending, active, done, failed }
 
@@ -193,6 +193,29 @@ struct SyncActivity: Equatable, Sendable {
             }
         case .lfsUploadFinished:
             setStep(.lfsUpload, status: .done)
+        case .lfsDownloadProgress(let objects, let totalObjects, let bytes, let totalBytes):
+            let size = ByteCountFormatter.string(fromByteCount: totalBytes, countStyle: .file)
+            let title = totalObjects == 1
+                ? String(localized: "Download 1 LFS file · \(size)")
+                : String(localized: "Download \(totalObjects) LFS files · \(size)")
+            let fraction = totalBytes > 0 ? min(1, Double(bytes) / Double(totalBytes)) : nil
+            let done = ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+            let detail = String(localized: "\(objects)/\(totalObjects) · \(done)")
+            if let index = steps.firstIndex(where: { $0.kind == .lfsDownload }) {
+                steps[index].title = title
+                steps[index].status = .active
+                steps[index].fraction = fraction
+                steps[index].detail = detail
+            } else {
+                // Downloads run after checkout, so earlier steps are finished.
+                for index in steps.indices where steps[index].status == .active {
+                    steps[index].status = .done
+                    steps[index].fraction = nil
+                }
+                steps.append(SyncStep(kind: .lfsDownload, title: title, detail: detail, status: .active, fraction: fraction))
+            }
+        case .lfsDownloadFinished:
+            setStep(.lfsDownload, status: .done)
         case .remoteChecked:
             skipCommitIfNothingCommitted()
             if steps.first(where: { $0.kind == .checkRemote })?.status != .done {

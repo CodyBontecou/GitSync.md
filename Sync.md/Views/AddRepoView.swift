@@ -41,7 +41,7 @@ struct AddRepoView: View {
     @State private var vaultCheck: VaultPreflight? = nil
     /// Action waiting on the one-time unlock.
     @State private var pendingUnlock: (() -> Void)? = nil
-    @State private var unlockContext: OnboardingAnalyticsPaywallContext = .discoverRepos
+    @State private var unlockContext: UnlockSheetContext = .discoverRepos
 
     // Local repo selection
     @State private var localRepoURL: URL? = nil
@@ -1078,7 +1078,7 @@ struct AddRepoView: View {
     }
 
     private func requireUnlock(
-        _ context: OnboardingAnalyticsPaywallContext,
+        _ context: UnlockSheetContext,
         _ action: @escaping () -> Void
     ) {
         if unlock.isUnlocked { action() } else {

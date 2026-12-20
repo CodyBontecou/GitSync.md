@@ -1,0 +1,125 @@
+# Opt-out region: the welcome screen shows the one-line notice, sharing is on by default, and the Settings switch turns it off.
+#
+# Prerequisites: DEBUG build of Sync.md (bontecou.Sync-md) installed on an iOS
+# simulator, English locale. Recorded on the pool sim Vox-iPhoneSE3 (iPhone SE
+# 3rd gen); the coordinate taps assume that screen size.
+# The launch args -SignedOutUITest (reset sign-in and onboarding) and
+# -UITEST_ANALYTICS_REGION opt-out (force the region rule, in-memory consent
+# store) are DEBUG-only. DEBUG builds never POST; milestones only go to
+# os.Logger (subsystem bontecou.Sync-md, category AppMilestones).
+# Side effects: resets the app's sign-in/onboarding state and finishes
+# onboarding without GitHub. No network calls, no repositories created.
+# Coordinate exceptions: SwiftUI accessibility ids are not in the e2e runner's
+# native tree on the iOS simulator, so waits stay raw `tool: await-ui-element`
+# steps and taps use frame centres from `describe` (same convention as
+# onboarding-demo-connect-and-free-discovery.yaml).
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch signed out with the region forced to opt-out. Expect the one-line notice, no prompt
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -SignedOutUITest
+          - -UITEST_ANALYTICS_REGION
+          - opt-out
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: onboarding.analytics.notice
+      timeoutMs: 15000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: onboarding.analytics.allow
+      timeoutMs: 3000
+  - echo: Tap SSH, token or another host. Expect the other-ways screen
+  # Coordinate tap: frame centre of onboarding.otherWays.
+  - tap:
+      x: 0.5
+      y: 0.798
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Continue without GitHub
+      timeoutMs: 10000
+  - echo: On other ways. Tap Continue without GitHub. Expect the save-location step
+  # Coordinate tap: frame centre of "Continue without GitHub" (button has no id).
+  - tap:
+      x: 0.5
+      y: 0.615
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Skip for Now
+      timeoutMs: 10000
+  - echo: On save location. Tap Skip for Now. Expect the empty Home
+  # Coordinate tap: frame centre of "Skip for Now" (button has no id).
+  - tap:
+      x: 0.5
+      y: 0.708
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.appSettings
+      timeoutMs: 10000
+  - echo: Empty Home. Open App Settings
+  # Coordinate tap: frame centre of home.appSettings (toolbar gear).
+  - tap:
+      x: 0.889
+      y: 0.063
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.pushNotifications
+      timeoutMs: 10000
+  - echo: Scroll Settings to the bottom (Privacy section)
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.85
+      toX: 0.5
+      toY: 0.15
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.85
+      toX: 0.5
+      toY: 0.15
+  - tool: gesture-swipe
+    args:
+      fromX: 0.5
+      fromY: 0.85
+      toX: 0.5
+      toY: 0.15
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
+  - echo: Expect Share anonymous setup counts ON (switch value 1)
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings.analytics.toggle
+      expectedText: identifiers. 1
+      timeoutMs: 5000
+  - echo: Turn sharing off. Expect switch value 0 (unsent queue deleted)
+  # Coordinate tap: the switch inside settings.analytics.toggle with Settings
+  # scrolled to the bottom (row frame 0.091,0.564,0.819,0.083 on iPhone SE 3rd gen).
+  - tap:
+      x: 0.83
+      y: 0.605
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: settings.analytics.toggle
+      expectedText: identifiers. 0
+      timeoutMs: 5000

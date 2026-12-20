@@ -135,7 +135,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
-          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-142" target="_blank" rel="noopener">Download on the App Store</a>
         </div>
         </div>
@@ -156,11 +156,13 @@
         <p>A Logseq <strong>file graph</strong> is a folder of Markdown (or Org-mode) files on disk, which is what Git tracks well. Logseq's newer <strong>DB graphs</strong> are a different format. Logseq's <a href="https://raw.githubusercontent.com/logseq/docs/master/db-version.md">DB version documentation</a> shows a DB graph stored as a SQLite file (<code>db.sqlite</code>) and describes a separate importer for converting Markdown files into one, and the <a href="https://github.com/logseq/logseq">Logseq README</a> says the DB version is in beta. As of November 30, 2026, a DB graph isn't a folder of Markdown pages, so the steps below don't apply to it. Check those two pages for the current status before you migrate.</p>
         <p>If you're unsure which you have: a file graph has <code>pages</code> and <code>journals</code> folders full of <code>.md</code> files. The desktop <code>.gitignore</code> and commit steps below only make sense for that layout.</p>
 
+        <p>Comparing Git with Logseq Sync, iCloud and Syncthing? See <a href="/compare/logseq-sync-options">Logseq sync options compared</a>.</p>
+
         <h2 id="need">What you need</h2>
         <ul>
           <li>A file graph that is already a Git repository with a remote: GitHub, GitLab, Codeberg, Bitbucket or a self-hosted server.</li>
           <li><a href="https://apps.apple.com/app/logseq/id1601013908">Logseq for iOS</a> from the App Store.</li>
-          <li>GitSync.md on an iPhone or iPad with iOS or iPadOS 17 or later. It's free to download; adding a vault needs a one-time $9.99 unlock on the US App Store, and local prices vary.</li>
+          <li>GitSync.md on an iPhone or iPad with iOS or iPadOS 17 or later. It's free to download; adding a vault needs a one-time $19.99 unlock on the US App Store, and local prices vary.</li>
           <li>A credential for the remote. For HTTPS, make a token (for GitHub, the <a href="/tools/github-token-generator">GitHub token generator</a> helps); for SSH, see the <a href="/blog/self-hosted-git-ssh-ios">SSH guide</a>. Provider notes: <a href="/blog/obsidian-gitlab-sync">GitLab</a>, <a href="/blog/obsidian-codeberg-sync">Codeberg</a>, <a href="/blog/obsidian-bitbucket-sync">Bitbucket</a>. They're written for Obsidian, but the account and token steps are the same.</li>
         </ul>
 
@@ -251,7 +253,7 @@ git push -u origin main</code></pre>
           <a class="store-badge store-badge-apple" href="/v/web-homepage-142" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

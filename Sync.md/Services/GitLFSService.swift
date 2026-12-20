@@ -447,9 +447,128 @@ struct GitLFSAutoTrackingPolicy: Sendable {
 
 protocol GitLFSHTTPTransport: AnyObject, Sendable {
     func response(for request: URLRequest, body: Data?) async throws -> (Data, HTTPURLResponse)
+    /// Streams a GET response body without holding it in memory.
+    /// `onResponse` runs once, before any body bytes, and may throw to reject
+    /// the response; `onChunk` then receives the body in order. Cancellation
+    /// is reported as `CancellationError`.
+    func streamResponse(
+        for request: URLRequest,
+        onResponse: @escaping @Sendable (HTTPURLResponse) throws -> Void,
+        onChunk: @escaping @Sendable (Data) throws -> Void
+    ) async throws
+}
+
+extension GitLFSHTTPTransport {
+    /// Fallback for transports without streaming (test doubles): the body is
+    /// read whole and delivered as one chunk.
+    func streamResponse(
+        for request: URLRequest,
+        onResponse: @escaping @Sendable (HTTPURLResponse) throws -> Void,
+        onChunk: @escaping @Sendable (Data) throws -> Void
+    ) async throws {
+        let (data, response) = try await response(for: request, body: nil)
+        try onResponse(response)
+        if !data.isEmpty { try onChunk(data) }
+    }
+}
+
+/// URLSession delegate that hands body bytes to the caller as they arrive, so
+/// a multi-gigabyte LFS object never sits in memory (issue #353).
+private final class GitLFSStreamingDelegate: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+    private let lock = NSLock()
+    private let onResponse: @Sendable (HTTPURLResponse) throws -> Void
+    private let onChunk: @Sendable (Data) throws -> Void
+    private var continuation: CheckedContinuation<Void, Error>?
+    private var callbackError: Error?
+
+    init(
+        onResponse: @escaping @Sendable (HTTPURLResponse) throws -> Void,
+        onChunk: @escaping @Sendable (Data) throws -> Void
+    ) {
+        self.onResponse = onResponse
+        self.onChunk = onChunk
+    }
+
+    func attach(_ continuation: CheckedContinuation<Void, Error>) {
+        lock.lock(); defer { lock.unlock() }
+        self.continuation = continuation
+    }
+
+    func urlSession(
+        _ session: URLSession,
+        dataTask: URLSessionDataTask,
+        didReceive response: URLResponse,
+        completionHandler: @escaping (URLSession.ResponseDisposition) -> Void
+    ) {
+        do {
+            guard let http = response as? HTTPURLResponse else {
+                throw LocalGitError.lfsFailed(String(localized: "Git LFS server returned a non-HTTP response."))
+            }
+            try onResponse(http)
+            completionHandler(.allow)
+        } catch {
+            record(error)
+            completionHandler(.cancel)
+        }
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        do {
+            try onChunk(data)
+        } catch {
+            record(error)
+            dataTask.cancel()
+        }
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        lock.lock()
+        let continuation = self.continuation
+        self.continuation = nil
+        let callbackError = self.callbackError
+        lock.unlock()
+        if let callbackError {
+            continuation?.resume(throwing: callbackError)
+        } else if let error = error as? URLError, error.code == .cancelled {
+            continuation?.resume(throwing: CancellationError())
+        } else if let error {
+            continuation?.resume(throwing: error)
+        } else {
+            continuation?.resume()
+        }
+    }
+
+    private func record(_ error: Error) {
+        lock.lock(); defer { lock.unlock() }
+        if callbackError == nil { callbackError = error }
+    }
 }
 
 extension URLSession: GitLFSHTTPTransport {
+    func streamResponse(
+        for request: URLRequest,
+        onResponse: @escaping @Sendable (HTTPURLResponse) throws -> Void,
+        onChunk: @escaping @Sendable (Data) throws -> Void
+    ) async throws {
+        try Task.checkCancellation()
+        let delegate = GitLFSStreamingDelegate(onResponse: onResponse, onChunk: onChunk)
+        let queue = OperationQueue()
+        queue.maxConcurrentOperationCount = 1
+        // A session per download: delegate callbacks belong to a session,
+        // and this keeps the shared session's configuration.
+        let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: queue)
+        defer { session.finishTasksAndInvalidate() }
+        let task = session.dataTask(with: request)
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                delegate.attach(continuation)
+                task.resume()
+            }
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
     func response(for request: URLRequest, body: Data?) async throws -> (Data, HTTPURLResponse) {
         let tuple: (Data, URLResponse)
         do {
@@ -643,6 +762,180 @@ private struct GitLFSAuthenticationHTTPError: Error {
             return base
         }
         return "\(base) \(responseMessage)"
+    }
+}
+
+// MARK: - Git LFS Download Helpers
+
+/// A download URL refused with a status that a fresh batch link can fix.
+struct GitLFSDownloadHTTPError: LocalizedError, Sendable {
+    let statusCode: Int
+    let oid: String
+
+    var isExpiredOrUnauthorized: Bool { [401, 403, 404, 410].contains(statusCode) }
+
+    var errorDescription: String? {
+        String(localized: "Download LFS object \(oid) failed with HTTP \(statusCode).")
+    }
+}
+
+/// Appends a streamed object body to its partial file and refuses more bytes
+/// than the pointer promises. Callbacks arrive on one serial delegate queue.
+final class GitLFSPartialObjectWriter: @unchecked Sendable {
+    private let lock = NSLock()
+    private let handle: FileHandle
+    private let expectedSize: Int64
+    private var written: Int64 = 0
+    private var started = false
+    private var closed = false
+
+    init(fileURL: URL, expectedSize: Int64) throws {
+        handle = try FileHandle(forWritingTo: fileURL)
+        self.expectedSize = expectedSize
+    }
+
+    /// Positions the file for the response: `offset` bytes are kept, anything
+    /// after them is dropped.
+    func start(at offset: Int64) throws {
+        lock.lock(); defer { lock.unlock() }
+        try handle.truncate(atOffset: UInt64(offset))
+        try handle.seek(toOffset: UInt64(offset))
+        written = offset
+        started = true
+    }
+
+    /// Returns how many bytes of the object are now on disk.
+    @discardableResult
+    func append(_ chunk: Data) throws -> Int64 {
+        lock.lock(); defer { lock.unlock() }
+        guard started, !closed else {
+            throw LocalGitError.lfsFailed(String(localized: "Git LFS download wrote before its response was checked."))
+        }
+        guard written + Int64(chunk.count) <= expectedSize else {
+            try handle.truncate(atOffset: 0)
+            written = 0
+            throw LocalGitError.lfsFailed(String(localized: "Git LFS server sent more bytes than the object's size."))
+        }
+        try handle.write(contentsOf: chunk)
+        written += Int64(chunk.count)
+        return written
+    }
+
+    func close() {
+        lock.lock(); defer { lock.unlock() }
+        guard !closed else { return }
+        closed = true
+        try? handle.synchronize()
+        try? handle.close()
+    }
+}
+
+/// Totals for one hydration's downloads, reported to whoever watches the
+/// repository (the foreground sync sheet shows them as an LFS step).
+final class GitLFSDownloadProgress: @unchecked Sendable {
+    private let lock = NSLock()
+    private let path: String
+    private let totalObjects: Int
+    private let totalBytes: Int64
+    private var finishedObjects = 0
+    private var finishedBytes: Int64 = 0
+    private var currentBytes: Int64 = 0
+
+    init(path: String, totalObjects: Int, totalBytes: Int64) {
+        self.path = path
+        self.totalObjects = totalObjects
+        self.totalBytes = totalBytes
+    }
+
+    func update(_ pointer: GitLFSPointer, bytesOnDisk: Int64) {
+        lock.lock()
+        currentBytes = min(bytesOnDisk, pointer.size)
+        lock.unlock()
+        report()
+    }
+
+    func finishObject(_ pointer: GitLFSPointer) {
+        lock.lock()
+        finishedObjects += 1
+        finishedBytes += pointer.size
+        currentBytes = 0
+        lock.unlock()
+        report()
+    }
+
+    func report() {
+        lock.lock()
+        let event = GitTransferEvent.lfsDownloadProgress(
+            completedObjects: finishedObjects,
+            totalObjects: totalObjects,
+            completedBytes: min(totalBytes, finishedBytes + currentBytes),
+            totalBytes: totalBytes
+        )
+        lock.unlock()
+        GitTransferProgressCenter.shared.report(path: path, event)
+    }
+}
+
+/// Paths whose Git LFS files a clone or pull has checked out as pointers but
+/// not yet replaced with their content. Kept in `.git` so that hydration
+/// interrupted by cancellation, a crash or the end of background time is
+/// finished by the next pull, even one that finds HEAD already current
+/// (issue #353). `paths == nil` means the whole working tree.
+struct GitLFSPendingHydration: Codable, Equatable, Sendable {
+    var paths: [String]?
+
+    private static let lock = NSLock()
+
+    private static func markerURL(_ localURL: URL) -> URL {
+        localURL.appendingPathComponent(".git/syncmd-lfs-pending.json")
+    }
+
+    static func load(from localURL: URL) -> GitLFSPendingHydration? {
+        lock.lock(); defer { lock.unlock() }
+        return loadLocked(localURL)
+    }
+
+    /// Adds `candidatePaths` (nil = everything) to the record and returns the
+    /// combined set to hydrate now. Nothing is written for an empty set.
+    static func merge(_ candidatePaths: [String]?, into localURL: URL) -> GitLFSPendingHydration {
+        lock.lock(); defer { lock.unlock() }
+        let existing = loadLocked(localURL)
+        let merged: GitLFSPendingHydration
+        if candidatePaths == nil || (existing != nil && existing?.paths == nil) {
+            merged = GitLFSPendingHydration(paths: nil)
+        } else {
+            let union = Set(candidatePaths ?? []).union(existing?.paths ?? [])
+            merged = GitLFSPendingHydration(paths: union.sorted())
+        }
+        if merged.paths?.isEmpty != true, let data = try? JSONEncoder().encode(merged) {
+            try? data.write(to: markerURL(localURL), options: .atomic)
+        }
+        return merged
+    }
+
+    /// Removes the record once `completed` has been hydrated, keeping any
+    /// paths that were added meanwhile.
+    static func clear(_ completed: GitLFSPendingHydration, in localURL: URL) {
+        lock.lock(); defer { lock.unlock() }
+        guard let current = loadLocked(localURL) else { return }
+        let remaining: [String]?
+        if completed.paths == nil {
+            remaining = []
+        } else if let currentPaths = current.paths {
+            remaining = Array(Set(currentPaths).subtracting(completed.paths ?? [])).sorted()
+        } else {
+            remaining = nil
+        }
+        if remaining?.isEmpty == true {
+            try? FileManager.default.removeItem(at: markerURL(localURL))
+        } else if let data = try? JSONEncoder().encode(GitLFSPendingHydration(paths: remaining)) {
+            try? data.write(to: markerURL(localURL), options: .atomic)
+        }
+    }
+
+    private static func loadLocked(_ localURL: URL) -> GitLFSPendingHydration? {
+        guard let data = try? Data(contentsOf: markerURL(localURL)) else { return nil }
+        return try? JSONDecoder().decode(GitLFSPendingHydration.self, from: data)
     }
 }
 
@@ -1039,36 +1332,135 @@ final class GitLFSService: @unchecked Sendable {
         }
     }
 
+    /// Downloads every missing object, smallest first so an interrupted run
+    /// still finishes as many files as it can. Each object streams to
+    /// `.git/lfs/incomplete/<oid>` and resumes from there with an HTTP Range
+    /// request, so a background run that runs out of time keeps its bytes
+    /// for the next run instead of starting over (issue #353).
     private func downloadObjects(_ pointers: [GitLFSPointer]) async throws {
-        for pointerBatch in batches(of: pointers) {
+        let ordered = pointers.sorted { ($0.size, $0.oid) < ($1.size, $1.oid) }
+        let progress = GitLFSDownloadProgress(
+            path: localURL.path,
+            totalObjects: ordered.count,
+            totalBytes: ordered.reduce(0) { $0 + $1.size }
+        )
+        progress.report()
+
+        for pointerBatch in batches(of: ordered) {
+            try Task.checkCancellation()
             let response = try await batch(operation: .download, pointers: pointerBatch)
 
             for pointer in pointerBatch {
-                guard let object = response.objects.first(where: { $0.oid == pointer.oid }) else {
-                    throw LocalGitError.lfsFailed(String(localized: "Git LFS download response omitted object \(pointer.oid)."))
+                try Task.checkCancellation()
+                let action = try downloadAction(for: pointer, in: response)
+                do {
+                    try await downloadObject(pointer, action: action, progress: progress)
+                } catch let error as GitLFSDownloadHTTPError where error.isExpiredOrUnauthorized {
+                    // Download links are signed and expire. A long download can
+                    // outlive the links handed out with its batch, so ask once
+                    // more for this object alone.
+                    let refreshed = try await batch(operation: .download, pointers: [pointer])
+                    try await downloadObject(pointer, action: try downloadAction(for: pointer, in: refreshed), progress: progress)
                 }
-                if let error = object.error {
-                    throw LocalGitError.lfsFailed(error.message ?? String(localized: "Git LFS download rejected object \(pointer.oid)."))
-                }
-                guard let download = object.actions?["download"] else {
-                    throw LocalGitError.lfsFailed(String(localized: "Git LFS server did not provide a download action for \(pointer.oid)."))
-                }
-
-                var request = try request(urlString: download.href, method: "GET")
-                for (key, value) in download.header ?? [:] {
-                    request.setValue(value, forHTTPHeaderField: key)
-                }
-
-                let (data, httpResponse) = try await transport.response(for: request, body: nil)
-                try validateHTTP(httpResponse, context: "Download LFS object \(pointer.oid)")
-                guard Int64(data.count) == pointer.size,
-                      GitLFSPointer.sha256Hex(for: data) == pointer.oid else {
-                    throw LocalGitError.lfsFailed(String(localized: "Downloaded LFS object \(pointer.oid) failed SHA-256/size verification."))
-                }
-
-                try storeObject(data: data, pointer: pointer)
+                progress.finishObject(pointer)
             }
         }
+        GitTransferProgressCenter.shared.report(path: localURL.path, .lfsDownloadFinished)
+    }
+
+    private func downloadAction(for pointer: GitLFSPointer, in response: BatchResponse) throws -> BatchAction {
+        guard let object = response.objects.first(where: { $0.oid == pointer.oid }) else {
+            throw LocalGitError.lfsFailed(String(localized: "Git LFS download response omitted object \(pointer.oid)."))
+        }
+        if let error = object.error {
+            throw LocalGitError.lfsFailed(error.message ?? String(localized: "Git LFS download rejected object \(pointer.oid)."))
+        }
+        guard let download = object.actions?["download"] else {
+            throw LocalGitError.lfsFailed(String(localized: "Git LFS server did not provide a download action for \(pointer.oid)."))
+        }
+        return download
+    }
+
+    private func downloadObject(
+        _ pointer: GitLFSPointer,
+        action: BatchAction,
+        progress: GitLFSDownloadProgress
+    ) async throws {
+        let objectURL = cachedObjectURL(for: pointer)
+        if fileManager.fileExists(atPath: objectURL.path) { return }
+
+        let partialURL = incompleteObjectURL(oid: pointer.oid)
+        try fileManager.createDirectory(at: partialURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if !fileManager.fileExists(atPath: partialURL.path) {
+            guard fileManager.createFile(atPath: partialURL.path, contents: nil) else {
+                throw LocalGitError.lfsFailed(String(localized: "Could not create a file for LFS object \(pointer.oid)."))
+            }
+        }
+        var offset = (try? fileManager.attributesOfItem(atPath: partialURL.path)[.size] as? NSNumber)?.int64Value ?? 0
+        if offset > pointer.size {
+            try FileHandle(forWritingTo: partialURL).truncate(atOffset: 0)
+            offset = 0
+        }
+
+        if offset < pointer.size {
+            var request = try request(urlString: action.href, method: "GET")
+            for (key, value) in action.header ?? [:] {
+                request.setValue(value, forHTTPHeaderField: key)
+            }
+            if offset > 0 {
+                request.setValue("bytes=\(offset)-", forHTTPHeaderField: "Range")
+            }
+
+            let writer = try GitLFSPartialObjectWriter(fileURL: partialURL, expectedSize: pointer.size)
+            defer { writer.close() }
+            let requestedOffset = offset
+            let oid = pointer.oid
+            try await transport.streamResponse(
+                for: request,
+                onResponse: { response in
+                    let status = response.statusCode
+                    if status == 206, Self.contentRangeStart(response) == requestedOffset {
+                        try writer.start(at: requestedOffset)
+                    } else if (200..<300).contains(status), status != 206 {
+                        // The server sent the whole object (no Range support).
+                        try writer.start(at: 0)
+                    } else if status == 206 {
+                        // A range we did not ask for: start over next time.
+                        try writer.start(at: 0)
+                        throw LocalGitError.lfsFailed(String(localized: "Git LFS server returned an unexpected byte range for \(oid)."))
+                    } else {
+                        throw GitLFSDownloadHTTPError(statusCode: status, oid: oid)
+                    }
+                },
+                onChunk: { chunk in
+                    let written = try writer.append(chunk)
+                    progress.update(pointer, bytesOnDisk: written)
+                }
+            )
+            writer.close()
+        }
+
+        let verified = try GitLFSPointer.sha256HexAndSize(forFileAt: partialURL)
+        guard verified.size == pointer.size, verified.oid == pointer.oid else {
+            try? fileManager.removeItem(at: partialURL)
+            throw LocalGitError.lfsFailed(String(localized: "Downloaded LFS object \(pointer.oid) failed SHA-256/size verification."))
+        }
+        try fileManager.createDirectory(at: objectURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if fileManager.fileExists(atPath: objectURL.path) {
+            try? fileManager.removeItem(at: partialURL)
+        } else {
+            try fileManager.moveItem(at: partialURL, to: objectURL)
+        }
+    }
+
+    /// First byte offset of a `Content-Range: bytes <start>-<end>/<size>` header.
+    private static func contentRangeStart(_ response: HTTPURLResponse) -> Int64? {
+        guard let value = response.value(forHTTPHeaderField: "Content-Range")?
+            .trimmingCharacters(in: .whitespaces),
+            value.lowercased().hasPrefix("bytes ") else { return nil }
+        let range = value.dropFirst("bytes ".count)
+        guard let dash = range.firstIndex(of: "-") else { return nil }
+        return Int64(range[range.startIndex..<dash].trimmingCharacters(in: .whitespaces))
     }
 
     private func batches(of pointers: [GitLFSPointer], size: Int = 100) -> [[GitLFSPointer]] {
@@ -1443,11 +1835,12 @@ final class GitLFSService: @unchecked Sendable {
             .appendingPathComponent(oid)
     }
 
-    private func storeObject(data: Data, pointer: GitLFSPointer) throws {
-        let objectURL = cachedObjectURL(for: pointer)
-        if fileManager.fileExists(atPath: objectURL.path) { return }
-        try fileManager.createDirectory(at: objectURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try data.write(to: objectURL, options: .atomic)
+    /// Where a partly downloaded object waits to be resumed (git-lfs keeps its
+    /// own partial downloads in the same folder).
+    private func incompleteObjectURL(oid: String) -> URL {
+        localURL
+            .appendingPathComponent(".git/lfs/incomplete", isDirectory: true)
+            .appendingPathComponent(oid)
     }
 
     private func relativePath(for fileURL: URL) -> String {

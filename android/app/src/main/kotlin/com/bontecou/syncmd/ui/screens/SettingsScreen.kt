@@ -87,6 +87,8 @@ private data class SettingsSummary(
     val debugEntries: Int = 0,
     val accounts: Int = 0,
     val showDebugInfo: Boolean = false,
+    /** Anonymous setup counts: on/off, or null while the region rule is unknown (switch disabled). */
+    val shareCounts: Boolean? = false,
 )
 
 private data class SettingsAccount(val displayName: String, val login: String?)
@@ -112,6 +114,7 @@ private class SettingsActions(
     val obsidian: () -> Unit = {},
     val help: () -> Unit = {},
     val debugInfo: (Boolean) -> Unit = {},
+    val shareCounts: (Boolean) -> Unit = {},
     val privacy: () -> Unit = {},
     val terms: () -> Unit = {},
 )
@@ -195,6 +198,7 @@ fun SettingsScreen(
             debugEntries = diagnostics.size,
             accounts = accounts.count { it.connected },
             showDebugInfo = appSettings.showDebugInfo,
+            shareCounts = com.bontecou.syncmd.ui.components.rememberMilestoneConsent()?.sharing,
         ),
         notice = notice,
         actions = SettingsActions(
@@ -223,6 +227,7 @@ fun SettingsScreen(
             obsidian = onObsidian,
             help = onHelp,
             debugInfo = { viewModel.updateSettings(appSettings.copy(showDebugInfo = it)) },
+            shareCounts = { com.bontecou.syncmd.milestones.Milestones.recorder?.setSharing(it) },
             privacy = { runCatching { uriHandler.openUri(PRIVACY_URL) }.onFailure { notice = R.string.help_open_failed } },
             terms = { runCatching { uriHandler.openUri(TERMS_URL) }.onFailure { notice = R.string.help_open_failed } },
         ),
@@ -297,6 +302,12 @@ private fun SettingsContent(account: SettingsAccount?, summary: SettingsSummary,
                     onClick = actions.debugLog, divider = true)
                 M3SettingsRow(stringResource(R.string.settings_m3_discord), Modifier.testTag("open-community"), icon = R.drawable.ic_m3_chat,
                     onClick = actions.discord, divider = true)
+            }
+            // Anonymous setup counts (docs/analytics/app-milestones.md). Off deletes the unsent queue.
+            M3Group(stringResource(R.string.settings_m3_privacy)) {
+                M3SettingsRow(stringResource(R.string.milestones_settings_title), Modifier.testTag(com.bontecou.syncmd.ui.components.MilestoneConsentTags.SETTINGS_TOGGLE),
+                    subtitle = stringResource(R.string.milestones_settings_body), icon = R.drawable.ic_m3_shield,
+                    checked = summary.shareCounts == true, onCheckedChange = actions.shareCounts, enabled = summary.shareCounts != null)
             }
             // Deeper settings pages the design moved off the main list (Accounts, SSH, LFS, Obsidian, Help & about).
             M3Group(stringResource(R.string.settings_m3_group_more)) {
