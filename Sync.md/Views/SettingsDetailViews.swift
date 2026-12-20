@@ -327,6 +327,7 @@ struct TrustedSSHHostsSettingsView: View {
             if groups.isEmpty {
                 SettingsDetailCard {
                     Text(String(localized: "No trusted hosts yet"))
+                        .accessibilityIdentifier("trustedSSHHosts.empty")
                         .font(TideFont.sans(15, relativeTo: .subheadline))
                         .foregroundStyle(Tide.inkMid)
                         .padding(18)
@@ -355,6 +356,7 @@ struct TrustedSSHHostsSettingsView: View {
                                 Image(systemName: "trash")
                             }
                             .accessibilityLabel(String(localized: "Remove \(group.host)"))
+                            .accessibilityIdentifier("trustedSSHHosts.remove.\(group.host)")
                         }
                         .padding(.horizontal, 18)
                         .padding(.vertical, 14)

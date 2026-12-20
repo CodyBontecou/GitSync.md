@@ -5585,6 +5585,52 @@ final class SyncMDTests: XCTestCase {
         XCTAssertNil(appState.pendingSSHHostKeyTrustRequest)
         XCTAssertEqual(repository.cloneRemoteURLs.count, 1)
         XCTAssertNil(trustStore.trustedFingerprints(forHost: "forgejo-cancel.example.com", port: 22).algorithms["ssh-ed25519"])
+        XCTAssertTrue(appState.showError)
+        XCTAssertEqual(appState.lastError, "Clone cancelled: the SSH host key for forgejo-cancel.example.com:22 was not trusted.")
+        XCTAssertTrue(DebugLogger.shared.entries.contains { $0.message == "SSH host key rejected by user" })
+    }
+
+    @MainActor
+    func testAppStateCloneChangedSSHHostKeyBlocksAndWarns() async throws {
+        let repoInfo = LocalRepoInfo(branch: "main", commitSHA: "7777777777777777777777777777777777777777", changeCount: 0)
+        let repository = FakeGitRepository(repoInfoResult: repoInfo)
+        let trustError = GitLFSSSHHostKeyTrustError.changedHostKey(
+            host: "forgejo-changed.example.com",
+            port: 22,
+            algorithm: "ssh-ed25519",
+            expectedFingerprint: "SHA256:old",
+            actualFingerprint: "SHA256:new"
+        )
+        repository.cloneResults = [.failure(LocalGitError.sshHostKeyTrustRequired(trustError))]
+        let repo = RepoConfig(
+            repoURL: "git@forgejo-changed.example.com:team/notes.git",
+            branch: "main",
+            authorName: "Test User",
+            authorEmail: "test@example.com",
+            vaultFolderName: "SyncMD-SSHHostKey-Changed-\(UUID().uuidString)",
+            authMethod: .sshKey,
+            authUsername: "git"
+        )
+        let trustURL = FileManager.default.temporaryDirectory.appendingPathComponent("SyncMD-Trust-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: trustURL) }
+        let trustStore = GitLFSSSHHostKeyFileTrustStore(fileURL: trustURL)
+        try trustStore.trust(algorithm: "ssh-ed25519", fingerprint: "SHA256:old", host: "forgejo-changed.example.com", port: 22)
+        let appState = AppState(
+            gitRepositoryFactory: { _ in repository },
+            sshHostKeyTrustStore: trustStore,
+            loadPersistedState: false
+        )
+        appState.repos = [repo]
+
+        await appState.clone(repoID: repo.id)
+
+        XCTAssertEqual(appState.pendingSSHHostKeyTrustRequest?.title, "SSH Host Key Changed")
+        XCTAssertTrue(appState.pendingSSHHostKeyTrustRequest?.message.contains("SHA256:old") == true)
+        XCTAssertTrue(DebugLogger.shared.entries.contains {
+            $0.level == .error && $0.message == "SSH host key changed; connection blocked"
+        })
+        // The old pin is untouched until the user explicitly trusts the new key.
+        XCTAssertEqual(trustStore.trustedFingerprints(forHost: "forgejo-changed.example.com", port: 22).algorithms["ssh-ed25519"], "SHA256:old")
     }
 
     @MainActor

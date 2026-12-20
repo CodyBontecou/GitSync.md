@@ -1,0 +1,154 @@
+# Issue #324: after a trusted SSH host is removed, the next SSH clone from it
+# shows the host key trust prompt again. Rejecting aborts the clone with a
+# clear message; accepting lets the clone succeed.
+#
+# Prerequisites: DEBUG build of Sync.md (bontecou.Sync-md) on an iOS simulator,
+# English locale, iPhone SE (3rd gen) layout (coordinate taps).
+# The DEBUG-only launch argument -UITestSSHHostKeyFixture seed trusts the fake
+# host fixture-ssh.example.com:22 and seeds one not-yet-cloned vault with an
+# ssh:// remote, skipping onboarding. There is no SSH server on a simulator:
+# only the network handshake is replaced, by a fixed presented host key. The
+# trust-store check, prompt, retry and the clone into the app's Documents
+# folder (from a local bare repository) are the real code paths.
+# Side effects: replaces the app's trusted SSH hosts and vault inventory.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Fresh seeded launch
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSSHHostKeyFixture
+          - seed
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.appSettings
+      timeoutMs: 15000
+  - echo: Remove the trusted host in Settings
+  - tap:
+      x: 0.896
+      y: 0.096
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: appSettings.trustedSSHHosts
+      timeoutMs: 10000
+  - tap:
+      x: 0.5
+      y: 0.844
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: trustedSSHHosts.remove.fixture-ssh.example.com
+      timeoutMs: 10000
+  - tap:
+      x: 0.892
+      y: 0.342
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: trustedSSHHosts.empty
+      timeoutMs: 5000
+  - echo: Back to Settings, close it, open the vault
+  # Coordinate tap: Back (0.095,0.114), then Done (0.869,0.114).
+  - tap:
+      x: 0.095
+      y: 0.114
+  - await: { idle: true, stableFor: 800, timeout: 5000 }
+  - tap:
+      x: 0.869
+      y: 0.114
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.ssh-trust-fixture
+      timeoutMs: 10000
+  - tap:
+      x: 0.5
+      y: 0.504
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Clone Repository
+      timeoutMs: 10000
+  - echo: Clone. Expect the host key trust prompt with the fingerprint
+  # Coordinate tap: Clone Repository button (no id).
+  - tap:
+      x: 0.5
+      y: 0.482
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Trust SSH Host?
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "fixture-ssh.example.com:22 presented this SSH host key (ssh-ed25519):\n\nSHA256:FixtureHostKeyForUITestsOnly0000000000000\n\nOnly trust it if this fingerprint matches your Forgejo/Git server."
+      timeoutMs: 5000
+  - echo: Reject. Expect a clear abort message and no clone
+  # Coordinate tap: Cancel in the alert.
+  - tap:
+      x: 0.316
+      y: 0.649
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Clone cancelled: the SSH host key for fixture-ssh.example.com:22 was not trusted."
+      timeoutMs: 10000
+  - echo: Dismiss, clone again. Expect the prompt again, then accept
+  # Coordinate tap: OK in the error alert.
+  - tap:
+      x: 0.5
+      y: 0.58
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Clone Repository
+      timeoutMs: 10000
+  - tap:
+      x: 0.5
+      y: 0.482
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Trust SSH Host?
+      timeoutMs: 10000
+  # Coordinate tap: Trust Host in the alert.
+  - tap:
+      x: 0.684
+      y: 0.649
+  - echo: Expect the clone to finish and the vault to show In sync
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.title
+      timeoutMs: 30000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Nothing waiting on this iPhone
+      timeoutMs: 15000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Not Cloned
+      timeoutMs: 5000
