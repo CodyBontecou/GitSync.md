@@ -111,6 +111,12 @@ class SiteChecks(unittest.TestCase):
         self.replace('robots.txt', 'Allow: /\n', 'Allow: /\nDisallow: /v/\n')
         self.assertEqual(self.check().returncode, 0, self.check().stderr)
 
+    def test_robots_disallowing_public_pages_fails(self):
+        self.replace('robots.txt', 'Allow: /\n', 'Disallow: /\n')
+        self.assertIn('robots.txt Disallow: / blocks public pages', self.check().stderr)
+        self.replace('robots.txt', 'Disallow: /\n', 'Disallow: /blog/\n')
+        self.assertIn('robots.txt Disallow: /blog/ blocks public pages', self.check().stderr)
+
     def test_orphaned_page_fails_even_when_in_sitemap(self):
         self.replace('index.html', '<a href="/blog/guide#steps">Read guide</a>', '')
         self.assertIn('orphaned indexable page', self.check().stderr)
