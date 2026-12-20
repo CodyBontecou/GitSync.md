@@ -1860,6 +1860,11 @@ final class AppState {
         guard case LocalGitError.sshHostKeyTrustRequired(let trustError) = error else {
             return false
         }
+        DebugLogger.shared.warning(
+            "security",
+            "SSH host key requires trust",
+            detail: trustError.localizedDescription
+        )
         pendingSSHHostKeyTrustRequest = SSHHostKeyTrustRequest(
             repoID: repoID,
             operation: operation,

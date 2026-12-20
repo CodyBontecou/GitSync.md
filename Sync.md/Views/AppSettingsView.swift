@@ -157,6 +157,19 @@ struct AppSettingsView: View {
                             AppSettingsSeparator()
 
                             NavigationLink {
+                                TrustedSSHHostsSettingsView()
+                            } label: {
+                                AppSettingsRow(
+                                    title: String(localized: "Trusted SSH hosts"),
+                                    accessory: .chevron
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("appSettings.trustedSSHHosts")
+
+                            AppSettingsSeparator()
+
+                            NavigationLink {
                                 DebugLogView()
                             } label: {
                                 AppSettingsRow(

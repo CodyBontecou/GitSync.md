@@ -286,6 +286,100 @@ struct PushNotificationsSettingsView: View {
     }
 }
 
+// MARK: - Trusted SSH hosts
+
+struct TrustedSSHHostsSettingsView: View {
+    private let store: GitLFSSSHHostKeyFileTrustStore
+    @State private var entries: [GitLFSSSHHostKeyFileTrustStore.TrustEntry]
+    @State private var errorMessage: String?
+
+    init(store: GitLFSSSHHostKeyFileTrustStore = .default) {
+        self.store = store
+        _entries = State(initialValue: store.userEntries())
+    }
+
+    private struct HostGroup: Identifiable {
+        let host: String
+        let port: Int
+        let entries: [GitLFSSSHHostKeyFileTrustStore.TrustEntry]
+        var id: String { "\(host):\(port)" }
+    }
+
+    private var groups: [HostGroup] {
+        var order: [String] = []
+        var buckets: [String: HostGroup] = [:]
+        for entry in entries {
+            let id = "\(entry.host):\(entry.port)"
+            if let existing = buckets[id] {
+                buckets[id] = HostGroup(host: existing.host, port: existing.port, entries: existing.entries + [entry])
+            } else {
+                order.append(id)
+                buckets[id] = HostGroup(host: entry.host, port: entry.port, entries: [entry])
+            }
+        }
+        return order.compactMap { buckets[$0] }
+    }
+
+    var body: some View {
+        SettingsDetailScaffold(title: String(localized: "Trusted SSH hosts")) {
+            SettingsDetailFootnote(String(localized: "SSH servers you chose to trust when cloning or syncing. If a trusted server's key ever changes, the connection is blocked until you review it. Removing a host makes the app ask again on the next connection."))
+
+            if groups.isEmpty {
+                SettingsDetailCard {
+                    Text(String(localized: "No trusted hosts yet"))
+                        .font(TideFont.sans(15, relativeTo: .subheadline))
+                        .foregroundStyle(Tide.inkMid)
+                        .padding(18)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            } else {
+                SettingsDetailCard {
+                    ForEach(Array(groups.enumerated()), id: \.element.id) { index, group in
+                        if index > 0 { AppSettingsSeparator() }
+                        HStack(alignment: .top, spacing: 12) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(verbatim: "\(group.host):\(group.port)")
+                                    .font(TideFont.sans(15, .semibold, relativeTo: .subheadline))
+                                    .foregroundStyle(Tide.ink)
+                                ForEach(group.entries, id: \.fingerprint) { entry in
+                                    Text(verbatim: "\(entry.algorithm ?? "legacy") \(entry.fingerprint)")
+                                        .font(TideFont.mono(11))
+                                        .foregroundStyle(Tide.inkFaint)
+                                        .textSelection(.enabled)
+                                }
+                            }
+                            Spacer(minLength: 8)
+                            Button(role: .destructive) {
+                                remove(group)
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                            .accessibilityLabel(String(localized: "Remove \(group.host)"))
+                        }
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 14)
+                    }
+                }
+            }
+
+            if let errorMessage {
+                SettingsDetailFootnote(errorMessage)
+            }
+        }
+    }
+
+    private func remove(_ group: HostGroup) {
+        do {
+            try store.removeTrust(host: group.host, port: group.port)
+            DebugLogger.shared.info("security", "Removed trusted SSH host", detail: group.id)
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+        entries = store.userEntries()
+    }
+}
+
 // MARK: - Shared scaffolding
 
 /// Paper background, big Tide title, scrolling stack of cards.

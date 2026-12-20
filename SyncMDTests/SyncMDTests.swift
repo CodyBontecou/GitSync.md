@@ -9283,6 +9283,22 @@ final class SyncMDTests: XCTestCase {
         }
     }
 
+    func testGitLFSSSHHostKeyTrustStoreRemoveTrustForgetsHostAndPersists() throws {
+        let trustURL = FileManager.default.temporaryDirectory.appendingPathComponent("SyncMD-Trust-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: trustURL) }
+        let store = GitLFSSSHHostKeyFileTrustStore(fileURL: trustURL)
+        try store.trust(algorithm: "ssh-ed25519", fingerprint: "SHA256:a", host: "git.example.com", port: 22)
+        try store.trust(algorithm: "ssh-rsa", fingerprint: "SHA256:b", host: "other.example.com", port: 22)
+        XCTAssertEqual(store.userEntries().count, 2)
+
+        try store.removeTrust(host: "Git.Example.com", port: 22)
+
+        XCTAssertEqual(store.userEntries().map(\.host), ["other.example.com"])
+        XCTAssertThrowsError(try store.validate(algorithm: "ssh-ed25519", fingerprint: "SHA256:a", host: "git.example.com", port: 22))
+        let reloaded = GitLFSSSHHostKeyFileTrustStore(fileURL: trustURL)
+        XCTAssertEqual(reloaded.userEntries().map(\.host), ["other.example.com"])
+    }
+
     func testGitLFSSSHHostKeyTrustStoreAcceptsPersistedTrustedHostKey() throws {
         let trustURL = FileManager.default.temporaryDirectory
             .appendingPathComponent("SyncMD-HostKeys-\(UUID().uuidString).json")
