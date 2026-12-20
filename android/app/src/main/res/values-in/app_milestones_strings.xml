@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anonymous setup counts (docs/analytics/app-milestones.md). Machine-drafted translation; human review pending. -->
+<resources>
+    <string name="milestones_welcome_notice">Hitungan penyiapan anonim membantu meningkatkan GitSync.md. Matikan di Setelan.</string>
+    <string name="milestones_welcome_prompt">Bagikan hitungan penyiapan anonim untuk membantu meningkatkan GitSync.md?</string>
+    <string name="milestones_decline">Tidak, terima kasih</string>
+    <string name="milestones_allow">Izinkan</string>
+    <string name="milestones_settings_title">Bagikan hitungan penyiapan anonim</string>
+    <string name="milestones_settings_body">Menghitung langkah penyiapan yang tercapai. Tanpa data pribadi atau pengenal.</string>
+</resources>

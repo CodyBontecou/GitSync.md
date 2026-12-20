@@ -225,7 +225,9 @@ struct RepositoryPushRunner: Sendable {
             if let afterSHA, !afterSHA.isEmpty, afterSHA != beforeSHA {
                 return .commitSavedNotPushed(
                     commitSHA: afterSHA,
-                    message: error.localizedDescription,
+                    message: error.isCancellation
+                        ? String(localized: "The commit was saved, but the push was cancelled.")
+                        : error.localizedDescription,
                     trustError: Self.trustError(from: error)
                 )
             }
@@ -299,7 +301,7 @@ struct RepositoryPushRunner: Sendable {
                 return .failed(message: local.localizedDescription)
             }
         }
-        if error is CancellationError { return .failed(message: String(localized: "Cancelled")) }
+        if error.isCancellation { return .failed(message: String(localized: "Cancelled")) }
         return .failed(message: error.localizedDescription)
     }
 
@@ -451,10 +453,13 @@ struct RepositoryReconciliationRunner: Sendable {
                 return .init(outcome: .failed, pull: pull, push: push, finalLocalCommitSHA: finalSHA, message: message)
             }
             }
-        } catch is CancellationError where allowsPull {
+        } catch where error.isCancellation && allowsPull {
             // Cancellation while queued for the composite lease happened before
             // any pull/push work. Preserve the same typed pull interruption.
             return .pullOnly(.cancelled)
+        } catch where error.isCancellation {
+            let message = String(localized: "Cancelled")
+            return .init(outcome: .failed, pull: nil, push: .failed(message: message), finalLocalCommitSHA: nil, message: message)
         } catch {
             return .init(
                 outcome: .failed,

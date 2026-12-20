@@ -8,7 +8,7 @@ struct RepoListView: View {
     @Environment(AppState.self) private var state
     @Environment(AppUnlock.self) private var unlock
     @State private var pendingUnlock: (() -> Void)? = nil
-    @State private var unlockContext: OnboardingAnalyticsPaywallContext = .discoverRepos
+    @State private var unlockContext: UnlockSheetContext = .discoverRepos
     @Environment(PremiumRuntime.self) private var premiumRuntime
     @ObservedObject private var repositoryHistory = RepositoryHistoryStore.shared
     @State private var showAddRepo = false
@@ -1511,7 +1511,7 @@ struct RepoListView: View {
     }
 
     private func requireUnlock(
-        _ context: OnboardingAnalyticsPaywallContext,
+        _ context: UnlockSheetContext,
         _ action: @escaping () -> Void
     ) {
         if unlock.isUnlocked { action() } else {

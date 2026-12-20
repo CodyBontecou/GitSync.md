@@ -157,7 +157,7 @@ extension AppState {
             }
             markRepositoryMutated(repoID: repoID)
         } catch {
-            showError(message: error.localizedDescription, category: "commit")
+            showError(error, category: "commit")
             detectChanges(repoID: repoID)
             return false
         }
@@ -212,7 +212,7 @@ extension AppState {
             DebugLogger.shared.info("commit", "Committed without pushing", detail: "SHA: \(sha)")
             return true
         } catch {
-            showError(message: error.localizedDescription, category: "commit")
+            showError(error, category: "commit")
             detectChanges(repoID: repoID)
             return false
         }
@@ -252,7 +252,7 @@ extension AppState {
                 markRepositoryMutated(repoID: repoID)
                 await loadStashes(repoID: repoID)
             } catch {
-                showError(message: error.localizedDescription, category: "revert")
+                showError(error, category: "revert")
                 detectChanges(repoID: repoID)
                 return
             }
@@ -280,7 +280,7 @@ extension AppState {
         do {
             return try await service.fileHistory(path: path, limit: limit)
         } catch {
-            showError(message: error.localizedDescription, category: "history")
+            showError(error, category: "history")
             return []
         }
     }
@@ -328,7 +328,7 @@ extension AppState {
             detectChanges(repoID: repoID)
             return result.checkedOutCount > 0
         } catch {
-            showError(message: error.localizedDescription, category: "lfs")
+            showError(error, category: "lfs")
             return false
         }
     }

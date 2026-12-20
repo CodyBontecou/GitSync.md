@@ -65,6 +65,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bontecou.syncmd.R
+import com.bontecou.syncmd.milestones.Milestone
+import com.bontecou.syncmd.milestones.MilestoneLabels
+import com.bontecou.syncmd.milestones.Milestones
 import com.bontecou.syncmd.storage.CloneStorage
 import com.bontecou.syncmd.ui.components.addVaultInitials
 import com.bontecou.syncmd.ui.theme.M3
@@ -112,10 +115,12 @@ fun LoginScreen(
     val isOpeningSample by settingsViewModel.isOpeningSample.collectAsState()
     val sampleError by settingsViewModel.sampleError.collectAsState()
     LaunchedEffect(error, isLoggedIn) { if (error != null || isLoggedIn) awaitingBrowser = false }
+    FirstRunSignInMilestones(addingAccount, isLoggedIn, error, showPatFlow, tokenSubmitting = showPatFlow && isLoading, awaitingBrowser = awaitingBrowser)
 
     when {
         !isLoggedIn && !showPatFlow -> {
-            BackHandler(awaitingBrowser) { awaitingBrowser = false }
+            val cancelBrowser = { awaitingBrowser = false; firstRunSignIn(addingAccount) { listOf(MilestoneLabels.GITHUB_CANCELLED) } }
+            BackHandler(awaitingBrowser) { cancelBrowser() }
             LoginWelcomeContent(
                 error = error,
                 signingIn = awaitingBrowser || isLoading,
@@ -123,7 +128,7 @@ fun LoginScreen(
                 isOpeningSample = isOpeningSample,
                 sampleError = sampleError,
                 onBack = when {
-                    awaitingBrowser -> ({ awaitingBrowser = false })
+                    awaitingBrowser -> cancelBrowser
                     addingAccount && onNavigateBack != null -> onNavigateBack
                     else -> null
                 },
@@ -139,7 +144,10 @@ fun LoginScreen(
                     }.onSuccess { awaitingBrowser = true }.onFailure { viewModel.browserLaunchFailed() }
                 },
                 onToken = { viewModel.clearError(); awaitingBrowser = false; showPatFlow = true },
-                onSample = { settingsViewModel.openSampleRepository(onContinueAfterLogin) },
+                onSample = {
+                    firstRunSignIn(addingAccount) { listOf(MilestoneLabels.DEMO) }
+                    settingsViewModel.openSampleRepository(onContinueAfterLogin)
+                },
             )
         }
         !isLoggedIn -> {
@@ -161,6 +169,43 @@ fun LoginScreen(
             location = runCatching { CloneStorage.defaultCloneBaseDir(context) }.getOrDefault(stringResource(R.string.account_choose_storage)),
             onContinue = onContinueAfterLogin,
         )
+    }
+}
+
+// ─── Anonymous setup counts ─────────────────────────────────────────────────
+
+/** Records [milestones] (and sends them) only for the sign-in opened from the welcome screen's GitHub button. */
+private fun firstRunSignIn(addingAccount: Boolean, milestones: () -> List<Milestone>) {
+    if (addingAccount || !Milestones.onboardingSignIn) return
+    Milestones.step(milestones())
+}
+
+/**
+ * docs/analytics/app-milestones.md: the token and save-location steps, and how the first-run
+ * sign-in ended. An attempt starts with the browser opening or a token being submitted; only
+ * an attempt's own result counts, so an account that was already signed in records nothing.
+ */
+@Composable
+private fun FirstRunSignInMilestones(addingAccount: Boolean, isLoggedIn: Boolean, error: String?, showPatFlow: Boolean,
+    tokenSubmitting: Boolean, awaitingBrowser: Boolean) {
+    var githubAttempt by rememberSaveable { mutableStateOf(false) }
+    var tokenAttempt by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(awaitingBrowser) { if (awaitingBrowser) { githubAttempt = true; tokenAttempt = false } }
+    LaunchedEffect(showPatFlow) { if (showPatFlow) { githubAttempt = false; firstRunSignIn(addingAccount) { listOf(MilestoneLabels.TOKEN_STEP) } } }
+    LaunchedEffect(tokenSubmitting) { if (tokenSubmitting) tokenAttempt = true }
+    LaunchedEffect(isLoggedIn) {
+        if (!isLoggedIn) return@LaunchedEffect
+        if (githubAttempt || tokenAttempt) firstRunSignIn(addingAccount) {
+            MilestoneLabels.signedIn(withToken = tokenAttempt) + MilestoneLabels.SAVE_LOCATION_STEP
+        }
+        githubAttempt = false; tokenAttempt = false
+    }
+    LaunchedEffect(error) {
+        if (error == null || isLoggedIn) return@LaunchedEffect
+        when {
+            showPatFlow && tokenAttempt -> { firstRunSignIn(addingAccount) { listOf(MilestoneLabels.signInFailed(withToken = true)) }; tokenAttempt = false }
+            githubAttempt -> { firstRunSignIn(addingAccount) { listOf(MilestoneLabels.signInFailed(withToken = false)) }; githubAttempt = false }
+        }
     }
 }
 

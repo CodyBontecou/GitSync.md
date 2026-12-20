@@ -98,7 +98,7 @@ extension AppState {
             )
             return result
         } catch {
-            showError(message: error.localizedDescription, category: "untrack")
+            showError(error, category: "untrack")
             detectChanges(repoID: repoID)
             return nil
         }

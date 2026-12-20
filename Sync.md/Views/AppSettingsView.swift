@@ -16,6 +16,7 @@ struct AppSettingsView: View {
     @State private var showRemoveGitTracking = false
     @State private var showSignOutConfirm = false
     @ObservedObject private var pushSyncStatusObject = PushSyncManager.shared
+    @ObservedObject private var milestones = AppMilestoneRecorder.shared
 
     private var appVersion: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -218,6 +219,10 @@ struct AppSettingsView: View {
                             .buttonStyle(.plain)
                         }
 
+                        settingsSection(title: String(localized: "Privacy")) {
+                            setupCountsRow
+                        }
+
                         settingsSection(title: String(localized: "Folder tools")) {
                             Button { showRemoveGitTracking = true } label: {
                                 AppSettingsRow(
@@ -407,6 +412,33 @@ struct AppSettingsView: View {
             .buttonStyle(.plain)
             .accessibilityHint(String(localized: "Choose a default location"))
         }
+    }
+
+    // MARK: - Privacy
+
+    /// Anonymous setup counts (docs/analytics/app-milestones.md). Off deletes
+    /// the unsent queue.
+    private var setupCountsRow: some View {
+        Toggle(isOn: Binding(
+            get: { milestones.isSharing },
+            set: { milestones.setSharing($0) }
+        )) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(String(localized: "Share anonymous setup counts"))
+                    .font(TideFont.body)
+                    .foregroundStyle(Tide.ink)
+                Text(String(localized: "Counts which setup steps are reached. No personal data or identifiers."))
+                    .font(TideFont.sans(12.5, relativeTo: .footnote))
+                    .foregroundStyle(Tide.inkMid)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .toggleStyle(.switch)
+        .tint(Tide.synced)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 14)
+        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+        .accessibilityIdentifier("settings.analytics.toggle")
     }
 
     // MARK: - Footer
