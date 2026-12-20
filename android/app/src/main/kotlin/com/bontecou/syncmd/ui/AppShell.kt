@@ -188,7 +188,7 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
     val guideState by guide.state.collectAsState()
     // DEBUG QA fixtures (debug/QaFixtures `whats-new`) rewrite the guide preferences; reload them.
     val guideFixture by com.bontecou.syncmd.debug.QaFixtures.guideChanged.collectAsState()
-    LaunchedEffect(guideFixture) { if (guideFixture > 0) guide.load() }
+    LaunchedEffect(guideFixture) { if (guideFixture > 0) guide.reloadFixture() }
     if (!guideState.ready) {
         // Tide loading gate: paper ground with the quiet three-dot pulse instead of a bar.
         Box(Modifier.fillMaxSize().background(com.bontecou.syncmd.ui.theme.Tide.colors.paper), contentAlignment = Alignment.Center) {
@@ -197,8 +197,20 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
         return
     }
     if (!guideState.progress.completed) {
-        com.bontecou.syncmd.ui.screens.OnboardingScreen(guideState.busy, guideState.error, onFinish = guide::complete)
+        // Anonymous setup counts: the welcome step, then the way in that was chosen.
+        LaunchedEffect(Unit) { com.bontecou.syncmd.milestones.Milestones.step(listOf(com.bontecou.syncmd.milestones.MilestoneLabels.WELCOME)) }
+        com.bontecou.syncmd.ui.screens.OnboardingScreen(guideState.busy, guideState.error, onFinish = { target ->
+            com.bontecou.syncmd.milestones.Milestones.onboardingSignIn = target == GuideTarget.LOGIN
+            com.bontecou.syncmd.milestones.Milestones.step(com.bontecou.syncmd.milestones.MilestoneLabels.onboardingChoice(target))
+            guide.complete(target)
+        })
         return
+    }
+    // The first-run sign-in counts only until the person leaves the sign-in screen it opened.
+    val currentRoute = navigationEntry?.destination?.route
+    LaunchedEffect(currentRoute, guideState.progress.pending) {
+        if (currentRoute != null && currentRoute != Routes.LOGIN && guideState.progress.pending == null)
+            com.bontecou.syncmd.milestones.Milestones.onboardingSignIn = false
     }
     LaunchedEffect(guideState.progress.pending) {
         val target = guideState.progress.pending ?: return@LaunchedEffect

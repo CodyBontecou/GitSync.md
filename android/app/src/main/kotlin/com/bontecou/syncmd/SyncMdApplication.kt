@@ -29,6 +29,7 @@ class SyncMdApplication : Application() {
             com.bontecou.syncmd.review.ReviewPromptPolicy(com.bontecou.syncmd.review.PrefsReviewPromptStore(this)),
             BuildConfig.VERSION_NAME))
         com.bontecou.syncmd.push.PushRuntime.ready.complete(Unit)
+        installMilestones()
         // Installs that already hold vaults when the paywall arrives stay unlocked.
         val savedCount = getSharedPreferences("sync_md_prefs", MODE_PRIVATE).all["repository_count"]
         appUnlock.start(hasExistingVaults = savedCount != null && savedCount != 0)
@@ -46,6 +47,24 @@ class SyncMdApplication : Application() {
             automationLocales = locales
             com.bontecou.syncmd.automation.AutomationLocaleJobs.enqueue(this, changed = true)
         }
+    }
+
+    /**
+     * Anonymous setup counts (docs/analytics/app-milestones.md). Debug builds only log the batch
+     * (logcat tag AppMilestones) and never post.
+     */
+    private fun installMilestones() {
+        val recorder = com.bontecou.syncmd.milestones.AppMilestones(
+            store = com.bontecou.syncmd.milestones.FileMilestoneStore(
+                java.io.File(noBackupFilesDir, com.bontecou.syncmd.milestones.FileMilestoneStore.FILE_NAME)),
+            region = com.bontecou.syncmd.milestones.HttpsRegionSource(),
+            sender = com.bontecou.syncmd.milestones.HttpsMilestoneSender(),
+            versionName = BuildConfig.VERSION_NAME,
+            logOnly = BuildConfig.DEBUG,
+            log = { android.util.Log.i(com.bontecou.syncmd.milestones.AppMilestones.LOG_TAG, "Not sent (debug build): $it") },
+        )
+        com.bontecou.syncmd.milestones.Milestones.install(recorder, java.io.File(filesDir, "sample-workspace"))
+        recorder.start(this)
     }
 
     private fun kotlinx.coroutines.CoroutineScope.launchStartupDiagnostics() = launch {

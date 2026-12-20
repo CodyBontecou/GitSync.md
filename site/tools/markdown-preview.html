@@ -248,7 +248,7 @@
         <nav class="toc-card" aria-label="Page outline"><div class="toc-title">On this page</div><ol><li><a href="#tool">The tool</a></li><li><a href="#changes">What changes on GitHub</a></li><li><a href="#syntax">Obsidian syntax GitHub doesn’t render</a></li><li><a href="#html">Convert Markdown to HTML</a></li><li><a href="#phone">Preview before you push</a></li><li><a href="#faq">FAQ</a></li><li><a href="#sources">Checked against</a></li></ol></nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Edit and push Markdown from your phone with GitSync.md.</p>
-          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-138" target="_blank" rel="noopener">Download on the App Store</a>
           <p class="aside-cta-price">On Android? <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>.</p>
         </div>
@@ -298,6 +298,7 @@
 
         <h2 id="syntax">Obsidian syntax that GitHub doesn’t render</h2>
         <p>GitHub renders <a href="https://github.github.com/gfm/" target="_blank" rel="noopener">GitHub Flavored Markdown</a>, plus a few extras its docs describe: alerts, task lists and footnotes. Obsidian adds its own syntax on top of Markdown. When a vault is pushed to GitHub, that extra syntax shows as typed.</p>
+        <p>For the whole syntax list, including tables, math and Mermaid, see the <a href="/blog/obsidian-markdown-cheat-sheet">Obsidian Markdown cheat sheet</a>.</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Obsidian syntax and what GitHub shows">
         <table>
           <thead><tr><th scope="col">Obsidian syntax</th><th scope="col">GitHub shows</th><th scope="col">Fix if you publish the vault</th></tr></thead>
@@ -308,7 +309,7 @@
             <tr><th scope="row"><code>==highlight==</code></th><td>The literal text with the equals signs.</td><td>Remove the equals signs, or switch to <code>**bold**</code> or <code>*italic*</code>. The GitHub Docs page on formatting syntax doesn’t list a highlight syntax.</td></tr>
             <tr><th scope="row"><code>%%comment%%</code></th><td>The comment text shows on the page.</td><td>Use <code>&lt;!-- comment --&gt;</code>. Obsidian’s Help recommends it for other apps, and GitHub Docs say it hides content from the rendered Markdown.</td></tr>
             <tr><th scope="row"><code>#tag</code></th><td>Plain text.</td><td>Nothing breaks and the text stays readable, but GitHub doesn’t style it as a tag.</td></tr>
-            <tr><th scope="row">Front matter (Properties)</th><td>A table of the keys and values at the top of the file.</td><td>Keep it if the table is fine for readers, or remove it from notes you publish.</td></tr>
+            <tr><th scope="row">Front matter (Properties)</th><td>A table of the keys and values at the top of the file.</td><td>Keep it if the table is fine for readers, or remove it from notes you publish. To check that the block parses, use the <a href="/tools/frontmatter-validator">YAML frontmatter validator</a>.</td></tr>
           </tbody>
         </table>
         </div>
@@ -319,7 +320,7 @@
 
         <h2 id="phone">Preview notes before you push from your phone</h2>
         <p>With GitSync.md, you edit and commit Markdown in a repository on your iPhone, iPad or Android phone, then push to GitHub, GitLab, Bitbucket, Gitea or Forgejo. Paste a note into this page first if you want to know how it will look on GitHub. The setup guides: <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>, <a href="/blog/share-obsidian-vault-github">share an Obsidian vault with others using GitHub</a> and <a href="/blog/publish-obsidian-quartz-iphone">publish an Obsidian vault as a website</a>. To fix a table, use the <a href="/tools/markdown-table-generator">Markdown table generator</a>; to compare two versions of a note, use the <a href="/tools/markdown-diff">Markdown diff</a>.</p>
-        <p>Edit and push Markdown from your phone with GitSync.md: <a href="/v/web-homepage-138" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>. iPhone + iPad and Android: free to download, $9.99 once to unlock.</p>
+        <p>Edit and push Markdown from your phone with GitSync.md: <a href="/v/web-homepage-138" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>. iPhone + iPad and Android: free to download, $19.99 once to unlock.</p>
 
         <p>Next step: <a href="/blog/edit-markdown-github-iphone">Edit Markdown files in a GitHub repo on iPhone</a> compares the ways to change a file and push it.</p>
 
@@ -327,7 +328,7 @@
         <h3>Does this upload my note?</h3>
         <p>No. The page has no external scripts and makes no network requests while you use it. Pasted text and opened files are read in your browser, nothing is saved, and the download is created locally. After the page has loaded, it keeps working offline.</p>
         <h3>Why do my wikilinks show as text on GitHub?</h3>
-        <p><code>[[Note]]</code> is Obsidian syntax. It isn’t part of the GitHub Flavored Markdown spec, so GitHub shows the brackets as typed. Obsidian’s Help describes the Markdown form, <code>[Text](Note%20Name.md)</code>, and the setting Files and links → “Use [[Wikilinks]]” that makes Obsidian write that form.</p>
+        <p><code>[[Note]]</code> is Obsidian syntax. It isn’t part of the GitHub Flavored Markdown spec, so GitHub shows the brackets as typed. Obsidian’s Help describes the Markdown form, <code>[Text](Note%20Name.md)</code>, and the setting Files and links → “Use [[Wikilinks]]” that makes Obsidian write that form. To fix existing links, use <a href="/tools/wikilink-converter">the wikilink converter</a>.</p>
         <h3>Does GitHub support Obsidian callouts?</h3>
         <p>Only five of them. GitHub Docs list the alert types <code>NOTE</code>, <code>TIP</code>, <code>IMPORTANT</code>, <code>WARNING</code> and <code>CAUTION</code>, written as <code>&gt; [!NOTE]</code>. Other Obsidian types such as <code>abstract</code> or <code>question</code>, fold markers and custom titles show as a plain block quote.</p>
         <h3>Can I convert Markdown to HTML offline?</h3>
@@ -347,6 +348,7 @@
         </ul>
 
         <div class="related-card"><h2 id="next">Related guides</h2><ul>
+          <li><a href="/blog/obsidian-markdown-cheat-sheet">Obsidian Markdown cheat sheet: what renders on GitHub</a></li>
           <li><a href="/tools/markdown-table-generator">Markdown table generator for GitHub and Obsidian</a></li>
           <li><a href="/tools/markdown-diff">Markdown diff: compare two versions of a note</a></li>
           <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>
@@ -373,7 +375,7 @@
           <a class="store-badge store-badge-apple" href="/v/web-homepage-135" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

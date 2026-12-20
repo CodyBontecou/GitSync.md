@@ -319,6 +319,7 @@ class SettingsViewModel @Inject constructor(@ApplicationContext private val cont
                 check(prefs.edit().remove(pendingKey).commit()) { text(com.bontecou.syncmd.R.string.vault_l10n_clone_finish_save_failed) }
             }
             clonePublications.registered(publication.id, entry.dateAdded)
+            if (existing == null) com.bontecou.syncmd.milestones.Milestones.record(com.bontecou.syncmd.milestones.MilestoneLabels.FIRST_CLONE)
     }
     private suspend fun recoverClonePublication(selected: com.bontecou.syncmd.services.repositories.ClonePublication) {
         RepositoryOperationCoordinator.withRepository(selected.completed.path) {
@@ -357,6 +358,7 @@ class SettingsViewModel @Inject constructor(@ApplicationContext private val cont
         val previous = _repositoryHistory.value.firstOrNull { canonical(it.repository.path) == canonical(historyPath) }
             ?: error(text(com.bontecou.syncmd.R.string.vault_l10n_history_changed_clone_kept))
         addNow(name, path, previous.repository.alias, CloneStorage.isManagedClonePath(context, path), previous.repository.path)
+        com.bontecou.syncmd.milestones.Milestones.record(com.bontecou.syncmd.milestones.MilestoneLabels.FIRST_CLONE)
         prepareObsidianConnection(path)
     }, onAdded)
 
@@ -682,6 +684,9 @@ class SettingsViewModel @Inject constructor(@ApplicationContext private val cont
         persist(_allRepositories.value + added, _repositoryHistory.value.filterNot { canonical(it.repository.path) in addedPaths },
             _selectedRepository.value.ifBlank { added.first().path })
         _operationMessage.value = context.resources.getQuantityString(com.bontecou.syncmd.R.plurals.repositories_added, added.size, added.size)
+        // Existing clones linked from repository discovery; the demo vault never counts.
+        if (added.any { !com.bontecou.syncmd.milestones.Milestones.isSample(it.path) })
+            com.bontecou.syncmd.milestones.Milestones.record(com.bontecou.syncmd.milestones.MilestoneLabels.FIRST_LINK)
     })
 
     fun prepareTrackingRemoval(path: String) = mutate({ _trackingPlan.value = tracking.prepare(path) })

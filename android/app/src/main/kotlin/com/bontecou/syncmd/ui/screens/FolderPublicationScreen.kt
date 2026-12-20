@@ -101,7 +101,7 @@ fun FolderPublicationScreen(onBack: () -> Unit, onManageAccounts: () -> Unit,
     val state by model.state.collectAsState()
     val upload by model.upload.collectAsState()
     // Publishing creates a new vault, so locked installs unlock first (as on iOS).
-    val unlockGate = com.bontecou.syncmd.ui.util.rememberUnlockGate()
+    val unlockGate = com.bontecou.syncmd.ui.util.rememberUnlockGate(com.bontecou.syncmd.milestones.PaywallContext.PUBLISH_FOLDER)
     val locked = state.busy || state.loadFailed
     val accounts by model.auth.accounts.collectAsState()
     val available = accounts.filter { it.connected && it.id.startsWith("github:") && !it.login.isNullOrBlank() }

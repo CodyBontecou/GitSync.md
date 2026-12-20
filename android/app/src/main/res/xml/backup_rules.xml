@@ -6,6 +6,9 @@
   unlocked after a reinstall; Google Play re-verifies the purchase on launch. We exclude the main app prefs to avoid restoring
   stale auth tokens, selected-repo paths, or repository lists that may no longer
   be valid on the reinstalled device.
+
+  Anonymous setup counts (noBackupFilesDir/app_milestones.json) live in no_backup, which Android never
+  backs up or transfers, so a reinstall or a new phone starts a new once-per-install set.
 -->
 <full-backup-content>
     <!-- Exclude auth tokens and volatile app state -->

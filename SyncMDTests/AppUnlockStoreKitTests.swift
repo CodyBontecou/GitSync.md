@@ -73,7 +73,7 @@ final class AppUnlockStoreKitTests: XCTestCase {
         let reinstall = AppUnlock(defaults: try freshDefaults("AppUnlockStoreKitTests.restore"))
         XCTAssertFalse(reinstall.isUnlocked)
         let restored = await reinstall.restore()
-        XCTAssertTrue(restored)
+        XCTAssertEqual(restored, .unlocked)
         XCTAssertEqual(reinstall.reason, .purchased)
     }
 
@@ -81,7 +81,14 @@ final class AppUnlockStoreKitTests: XCTestCase {
         try skipPurchaseTestsOnCI()
         let unlock = AppUnlock(defaults: try freshDefaults("AppUnlockStoreKitTests.none"))
         let restored = await unlock.restore()
-        XCTAssertFalse(restored)
+        XCTAssertEqual(restored, .nothingFound)
         XCTAssertFalse(unlock.isUnlocked)
+    }
+
+    func testRestoreFailureMessageDistinguishesCancelFromNetwork() {
+        let cancelled = AppUnlock.restoreFailureMessage(for: StoreKitError.userCancelled)
+        let other = AppUnlock.restoreFailureMessage(for: URLError(.notConnectedToInternet))
+        XCTAssertNotEqual(cancelled, other)
+        XCTAssertFalse(other.isEmpty)
     }
 }

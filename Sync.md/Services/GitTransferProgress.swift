@@ -13,6 +13,9 @@ enum GitTransferEvent: Sendable, Equatable {
     /// Git LFS objects are about to be uploaded before the push.
     case lfsUploadStarted(count: Int, bytes: Int64)
     case lfsUploadFinished
+    /// Git LFS objects downloading after a clone or pull (issue #353).
+    case lfsDownloadProgress(completedObjects: Int, totalObjects: Int, completedBytes: Int64, totalBytes: Int64)
+    case lfsDownloadFinished
     /// Push negotiation with the remote completed (the remote ref was read).
     case remoteChecked
     /// The remote acknowledged the pushed ref.
@@ -76,7 +79,7 @@ final class GitTransferProgressCenter: @unchecked Sendable {
 
     private static func isTransfer(_ event: GitTransferEvent) -> Bool {
         switch event {
-        case .fetchProgress, .pushProgress: return true
+        case .fetchProgress, .pushProgress, .lfsDownloadProgress: return true
         default: return false
         }
     }
@@ -88,6 +91,8 @@ final class GitTransferProgressCenter: @unchecked Sendable {
             return total > 0 && received >= total && indexed >= total
         case .pushProgress(let current, let total, _):
             return total > 0 && current >= total
+        case .lfsDownloadProgress(let objects, let totalObjects, let bytes, let totalBytes):
+            return objects == 0 && bytes == 0 || objects >= totalObjects || bytes >= totalBytes
         default:
             return false
         }
