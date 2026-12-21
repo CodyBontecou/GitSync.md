@@ -1,1 +1,1 @@
-استنسخ مستودعات GitHub ونفّذ commit وpull وpush على Android.
+عميل Git لملاحظات وخزائن Markdown: تحرير، فروقات، إيداع، سحب ودفع.

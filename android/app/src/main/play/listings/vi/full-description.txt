@@ -1,27 +1,34 @@
-GitSync.md mang quy trình Git thực thụ lên Android. Kết nối GitHub, clone repository vào bộ nhớ ứng dụng, xem lại thay đổi và đồng bộ code hoặc markdown an toàn ngay từ điện thoại.
+GitSync.md là ứng dụng khách Git dành cho ghi chú Markdown trên điện thoại, máy tính bảng và thiết bị gập chạy Android. Giữ bản sao làm việc cục bộ của vault ghi chú hoặc bất kỳ kho lưu trữ Git nào khác, chỉnh sửa tệp, xem lại diff và tự chọn những gì cần commit, pull và đẩy (push).
 
-DÀNH CHO REPO THỰC TẾ
-- Duyệt repository GitHub sau khi đăng nhập bằng OAuth hoặc personal access token
-- Clone dự án trực tiếp vào bộ nhớ ứng dụng Android
-- Thực hiện thao tác Git mà không cần git binary của hệ thống
+KIỂM TRA VAULT TRƯỚC
+Tải ứng dụng xuống và kiểm tra một kho lưu trữ trước khi mua. Bước kiểm tra xác minh kết nối và nhánh đã chọn. Với các kết nối GitHub được hỗ trợ, ứng dụng còn có thể kiểm tra quyền ghi, dung lượng kho lưu trữ, việc sử dụng Git LFS và thư mục Obsidian. Những mục kiểm tra không thể hoàn tất sẽ được nêu rõ trong ứng dụng.
 
-ĐỒNG BỘ AN TÂM
-- Xem branch, trạng thái sạch hoặc có thay đổi, file đã stage và file chưa được theo dõi
-- Pull an toàn sau khi kiểm tra trạng thái repository
-- Xem diff từng dòng trước khi hủy bỏ hoặc commit thay đổi
-- Commit và push thay đổi cục bộ lên remote
+Mua Full Access một lần qua Google Play để mở khóa tính năng clone, liên kết và xuất bản vault. Không có gói đăng ký. Google Play hiển thị giá hiện tại bằng đơn vị tiền tệ của bạn trước khi bạn xác nhận và hỗ trợ khôi phục các giao dịch mua đủ điều kiện.
 
-BỘ CÔNG CỤ GIT CỤC BỘ
-- Stage và unstage từng file
-- Tạo, chuyển, merge và xóa branch
-- Giải quyết xung đột bằng ours, theirs hoặc chọn thủ công
-- Xem lịch sử, tạo và khôi phục stash, quản lý tag
+LÀM VIỆC VỚI TỆP CỦA BẠN
+- Clone một kho lưu trữ hoặc liên kết bản sao làm việc Git cục bộ có sẵn
+- Dùng bộ nhớ của ứng dụng hoặc các thư mục được hỗ trợ trên thiết bị, với quyền truy cập bộ nhớ cần thiết
+- Duyệt, tạo, đổi tên và chỉnh sửa ghi chú Markdown cùng các tệp khác, có xem trước Markdown
+- Xem diff từng dòng và chuẩn bị hoặc bỏ chuẩn bị từng tệp
+- Commit cục bộ, pull thay đổi từ remote và đẩy các commit của bạn
 
-THIẾT KẾ CHO DI ĐỘNG
-- Giao diện Jetpack Compose nhanh
-- Chế độ tối và sáng
-- Vị trí clone trong bộ nhớ ứng dụng để tương thích với Android
-- Tải miễn phí, mua Full Access một lần trong ứng dụng qua Google Play
-- Không quảng cáo, không gói đăng ký
+KIỂM SOÁT LỊCH SỬ CỦA BẠN
+- Tạo, chuyển, gộp và xóa nhánh
+- Giải quyết xung đột bằng một trong hai phiên bản hoặc chỉnh sửa thủ công
+- Duyệt commit, xem lại stash và quản lý thẻ
+- Xem lại các thao tác không thể hoàn tác trước khi hủy bỏ thay đổi hoặc xóa stash
+- Xem lại endpoint, quá trình truyền và khóa Git LFS khi kho lưu trữ của bạn sử dụng chúng
 
-GitSync.md được xây dựng cho lập trình viên, người viết và bất kỳ ai quản lý file lưu trên GitHub trên Android. Với repository riêng tư, hãy đăng nhập bằng GitHub hoặc cung cấp personal access token. Token được lưu cục bộ trên thiết bị của bạn.
+ĐỒNG BỘ VAULT OBSIDIAN BẰNG GIT
+Clone vault Obsidian từ GitHub hoặc máy chủ Git khác, kèm toàn bộ lịch sử, vào một thư mục mà Obsidian trên Android có thể mở. Từ đó, plugin Obsidian Git có thể tiếp quản. Đăng nhập bằng GitHub, SSH hoặc token, không cần terminal hay tệp cấu hình. GitSync.md cũng có thể ngừng theo dõi các tệp workspace của Obsidian vốn thay đổi trên mỗi thiết bị. Cách này cũng áp dụng cho mọi thư mục ghi chú Markdown: đồng bộ giữa các thiết bị với hệ thống quản lý phiên bản dễ đọc. Mỗi thay đổi là một commit bạn có thể xem lại, nên bạn biết điều gì đã thay đổi và khi nào.
+
+KẾT NỐI THEO CÁCH CỦA BẠN
+Duyệt kho lưu trữ GitHub bằng OAuth hoặc token truy cập cá nhân. Kết nối các máy chủ Git được hỗ trợ khác qua URL bằng thông tin xác thực HTTPS hoặc khóa SSH. Thông tin xác thực được lưu trên thiết bị của bạn; việc tin cậy máy chủ SSH và quyền truy cập endpoint LFS riêng đều cần bạn xác nhận rõ ràng.
+
+ĐỒNG BỘ NỀN TÙY CHỌN
+Chọn các kho lưu trữ và nhánh được phép đồng bộ ở chế độ nền, kèm điều kiện Wi-Fi và sạc pin. Android quyết định thời điểm chạy tác vụ nền, và các hạn chế về pin hoặc mạng có thể làm chậm tác vụ. GitHub Push Sync yêu cầu GitSync.md GitHub App và một kết nối tương thích; các chỉnh sửa cục bộ hoặc lịch sử đã tách rời có thể cần được xem lại khi mở ứng dụng.
+
+THIẾT KẾ CHO ANDROID
+Giao diện sáng và tối, bố cục thích ứng cho điện thoại, máy tính bảng và thiết bị gập, cùng các thao tác Git cục bộ không cần tệp nhị phân Git của hệ thống. Các nhà cung cấp tài liệu đám mây không cung cấp thư mục hệ thống tệp có thể ghi sẽ không dùng được làm bản sao làm việc Git.
+
+GitSync.md là ứng dụng độc lập và không liên kết với GitHub hay Obsidian.

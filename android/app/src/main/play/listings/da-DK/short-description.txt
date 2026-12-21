@@ -1,1 +1,1 @@
-Clone, commit, pull og push GitHub-repos på Android.
+Git-klient til Markdown-noter og vaults: redigér, diff, commit, pull og push.

@@ -1,1 +1,1 @@
-GitHub-tárolók klónozása, commit, pull és push Androidon.
+Markdown-jegyzetek és széfek Git-kliense: szerkesztés, diff, commit, pull, push.

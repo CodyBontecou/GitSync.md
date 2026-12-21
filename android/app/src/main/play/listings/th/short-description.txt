@@ -1,1 +1,1 @@
-โคลน commit, pull และ push รีโพ GitHub บน Android
+ไคลเอนต์ Git สำหรับโน้ตและ vault Markdown: แก้ไข ดู diff, commit, pull และพุช
