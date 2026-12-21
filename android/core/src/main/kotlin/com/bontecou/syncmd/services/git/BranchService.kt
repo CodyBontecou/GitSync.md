@@ -62,6 +62,13 @@ class BranchService(private val branchRepository: BranchRepository) {
     }
 
     /**
+     * Check out a remote-only branch ("origin/<name>") as a local tracking branch
+     */
+    suspend fun checkoutRemoteBranch(repoPath: String, remoteBranch: String): Result<Unit> {
+        return branchRepository.checkoutRemoteBranch(repoPath, remoteBranch)
+    }
+
+    /**
      * Delete a branch
      */
     suspend fun deleteBranch(
