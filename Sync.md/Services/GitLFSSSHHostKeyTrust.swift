@@ -262,6 +262,35 @@ final class GitLFSSSHHostKeyFileTrustStore: GitLFSSSHHostKeyTrustStore, @uncheck
         lock.lock()
         algorithmPins[key, default: [:]][normalizedAlgorithm] = normalizedFingerprint
 
+        let entries = entriesLocked()
+        lock.unlock()
+
+        try persist(entries)
+    }
+
+    /// Every pin the user recorded (built-in seeds excluded), sorted for
+    /// stable display and persistence.
+    func userEntries() -> [TrustEntry] {
+        lock.lock()
+        defer { lock.unlock() }
+        return entriesLocked()
+    }
+
+    /// Forgets every pin recorded for a host, so the next connection prompts
+    /// again. Built-in well-known seeds are not user data and stay.
+    func removeTrust(host: String, port: Int) throws {
+        let key = TrustKey(host: Self.normalizeHost(host), port: port)
+        lock.lock()
+        algorithmPins[key] = nil
+        legacyPins[key] = nil
+        let entries = entriesLocked()
+        lock.unlock()
+
+        try persist(entries)
+    }
+
+    /// Caller must hold `lock`.
+    private func entriesLocked() -> [TrustEntry] {
         var entries: [TrustEntry] = []
         for (entryKey, algorithms) in algorithmPins {
             let sortedAlgorithms = algorithms.sorted { lhs, rhs in lhs.key < rhs.key }
@@ -302,9 +331,7 @@ final class GitLFSSSHHostKeyFileTrustStore: GitLFSSSHHostKeyTrustStore, @uncheck
             if lhs.algorithm != rhs.algorithm { return (lhs.algorithm ?? "") < (rhs.algorithm ?? "") }
             return lhs.fingerprint < rhs.fingerprint
         }
-        lock.unlock()
-
-        try persist(entries)
+        return entries
     }
 
     static func normalizeHost(_ host: String) -> String {

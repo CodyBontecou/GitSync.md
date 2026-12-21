@@ -1,0 +1,62 @@
+# Settings account area after adding the PAT row. Expects: the account card
+# ("Sign in with GitHub / Not signed in") is shown and the "Use a Personal
+# Access Token" row appears in Settings; tapping it opens the token sheet.
+# The card's gutter and top spacing (x 0.04, width 0.92, y 0.225 on an iPhone
+# SE 3rd gen) were read off `e2e-tree`; await-ui-element cannot assert frames,
+# so this test checks presence and behaviour, not pixel layout.
+# Prerequisites: DEBUG build of GitSync.md (bontecou.Sync-md) on an iOS
+# simulator, English locale.
+# Side effects: `-UITestSkipOnboarding` (DEBUG only) clears the app's sign-in
+# and saved vaults and marks onboarding done. No account or token is used.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch signed out with onboarding skipped. Expect the empty Home
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSkipOnboarding
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.appSettings
+      timeoutMs: 20000
+  - echo: Open App Settings. Expect the account card and the token row
+  # frame centre of home.appSettings (toolbar gear)
+  - tool: gesture-tap
+    args:
+      x: 0.896
+      y: 0.0975
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: settings.usePAT
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Not signed in
+      timeoutMs: 5000
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
+  - echo: Tap the token row. Expect the token sheet
+  # frame centre of settings.usePAT
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.339
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: patSignIn.token
+      timeoutMs: 10000
