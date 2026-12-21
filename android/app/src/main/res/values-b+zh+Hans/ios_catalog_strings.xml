@@ -190,7 +190,7 @@
     <string name="add_check_obsidian_git" formatted="false">"已配置 Obsidian Git 插件"</string>
     <string name="add_check_ok" formatted="false">"正常"</string>
     <string name="add_check_pick_another" formatted="false">"选择其他仓库"</string>
-    <string name="add_check_play_note" formatted="false">"通过 Google Play 一次性购买。无需订阅。"</string>
+    <string name="add_check_play_note" formatted="false">"通过 Google Play 一次性解锁。无需订阅。"</string>
     <string name="add_check_price_once">"%1$s 一次性"</string>
     <string name="add_check_size_files" formatted="false">"大小与文件"</string>
     <string name="add_check_stat_access" formatted="false">"访问权限"</string>
@@ -1760,7 +1760,7 @@
     <string name="settings_m3_language" formatted="false">"语言"</string>
     <string name="settings_m3_lfs_endpoints" formatted="false">"LFS 端点"</string>
     <string name="settings_m3_license" formatted="false">"许可证"</string>
-    <string name="settings_m3_license_subtitle" formatted="false">"通过 Google Play 一次性购买"</string>
+    <string name="settings_m3_license_subtitle" formatted="false">"通过 Google Play 一次性解锁"</string>
     <string name="settings_m3_move_action" formatted="false">"移动知识库"</string>
     <string name="settings_m3_move_cancel_meta" formatted="false">"将保险库保留在原来的文件夹中"</string>
     <string name="settings_m3_move_confirm_guidance" formatted="false">"在移动完成之前，将 Obsidian 和其他应用程序保持在两个文件夹之外。"</string>

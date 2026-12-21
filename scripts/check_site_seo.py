@@ -250,6 +250,14 @@ def main():
                          for f, page in pages.items() for raw in page.anchors)
     if campaign_links and not re.search(r'^Disallow:\s*/v/\s*$', robots, re.M):
         errors.append('robots.txt must disallow /v/ campaign redirects that pages link to')
+    # A staging "Disallow: /" shipped to production blocks every page ("Blocked by robots.txt").
+    # Only non-page paths may be disallowed; no indexable page may match a Disallow rule.
+    disallows = [m.strip() for m in re.findall(r'^Disallow:[ \t]*(\S*)', robots, re.M) if m.strip()]
+    for rule in disallows:
+        prefix = rule.split('*')[0].rstrip('$')
+        blocked = [u for u in canonicals if urlsplit(u).path.startswith(prefix)] if prefix else []
+        if prefix == '/' or blocked:
+            errors.append(f'robots.txt Disallow: {rule} blocks public pages (e.g. {(blocked or [ORIGIN + "/"])[0]})')
     not_found = pages.get(site / '404.html')
     if not_found is None or not_found.indexable:
         errors.append('404.html must exist and declare noindex')
