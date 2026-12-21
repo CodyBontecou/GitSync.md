@@ -242301,7 +242301,7 @@
       },
       {
         "name": "add_check_play_note",
-        "source": "通过 Google Play 一次性购买。无需订阅。"
+        "source": "通过 Google Play 一次性解锁。无需订阅。"
       },
       {
         "name": "add_check_price_once",
@@ -248581,7 +248581,7 @@
       },
       {
         "name": "settings_m3_license_subtitle",
-        "source": "通过 Google Play 一次性购买"
+        "source": "通过 Google Play 一次性解锁"
       },
       {
         "name": "settings_m3_move_action",

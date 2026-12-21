@@ -1494,8 +1494,7 @@ final class AppState {
         }
         guard !isSyncing else { return false }
         guard let vaultDir = vaultURLForOperation(for: repoID) else { return false }
-        let gitService = gitRepositoryFactory(vaultDir)
-        guard gitService.hasGitDirectory else {
+        guard gitRepositoryFactory(vaultDir).hasGitDirectory else {
             showError(message: LocalGitError.notCloned.localizedDescription)
             return false
         }
@@ -1509,8 +1508,13 @@ final class AppState {
             syncProgress = ""
         }
 
+        let credentials = authPayload(for: repo)
         do {
-            try await gitService.fetchRemote(pat: authPayload(for: repo))
+            let serialized = try serializedRepository(repoID: repoID)
+            try await serialized.withLease { repository in
+                guard repository.hasGitDirectory else { throw LocalGitError.notCloned }
+                try await repository.fetchRemote(pat: credentials)
+            }
         } catch {
             showError(error)
             return false
@@ -4932,11 +4936,17 @@ final class AppState {
         }
     }
 
-    func signInWithPAT(token: String) async {
+    /// Signs in with a personal access token. Errors show the usual alert
+    /// unless `showsErrorAlert` is false (the token sheet shows them inline).
+    @discardableResult
+    func signInWithPAT(token: String, showsErrorAlert: Bool = true) async -> GitHubSignInResult {
         do {
             try await activateGitHubAccount(token: token)
+            return .signedIn
         } catch {
-            showError(message: String(localized: "Invalid token: \(error.localizedDescription)"))
+            let message = String(localized: "Invalid token: \(error.localizedDescription)")
+            if showsErrorAlert { showError(message: message) }
+            return .failed(message: message)
         }
     }
 

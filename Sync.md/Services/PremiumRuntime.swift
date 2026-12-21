@@ -44,7 +44,7 @@ final class PremiumBackgroundProcessingExecution {
     }
 }
 
-/// Local Background Sync runtime. Background Sync is part of the paid-up-front
+/// Local Background Sync runtime. Background Sync is part of the
 /// app — there is no subscription, entitlement, or server component. Every
 /// sync trigger (foreground activation, scheduled background time, and an
 /// optional APNs wake) runs entirely within the app.
