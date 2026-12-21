@@ -1,1 +1,1 @@
-Klona, committa, pulla och pusha GitHub-repon på Android.
+Git för Markdown-anteckningar och valv: redigera, diffa, committa, hämta, pusha.

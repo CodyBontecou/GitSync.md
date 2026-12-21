@@ -1,1 +1,1 @@
-שכפול, commit,‏ pull ו-push למאגרי GitHub ב-Android.
+לקוח Git לפתקי Markdown ולכספות: עריכה, diff,‏ commit,‏ pull ו-push.

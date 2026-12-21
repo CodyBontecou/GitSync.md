@@ -1,1 +1,1 @@
-Клонуйте, комітьте, робіть pull і push репозиторіїв GitHub на Android.
+Git-клієнт для нотаток Markdown і сховищ: редагування, diff, коміт, pull і push.

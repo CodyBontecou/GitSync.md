@@ -1,1 +1,1 @@
-Clone, commit, pull và push repo GitHub ngay trên Android.
+Ứng dụng Git cho ghi chú Markdown và vault: sửa, xem diff, commit, pull và đẩy.

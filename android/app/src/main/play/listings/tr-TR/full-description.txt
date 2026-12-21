@@ -1,27 +1,34 @@
-GitSync.md gerçek Git iş akışlarını Android'e getirir. GitHub'ı bağlayın, depoları uygulama depolama alanına klonlayın, değişiklikleri inceleyin ve kodu ya da markdown dosyalarını telefonunuzdan güvenle senkronize edin.
+GitSync.md; Android telefonunuz, tabletiniz ve katlanabilir cihazınız için Markdown notlarına yönelik bir Git istemcisidir. Not kasanızın veya başka herhangi bir Git deposunun yerel çalışma kopyasını tutun, dosyaları düzenleyin, farkları (diff) inceleyin ve neyi commit edeceğinizi, pull ile alacağınızı ve push ile göndereceğinizi kendiniz seçin.
 
-GERÇEK DEPOLAR İÇİN TASARLANDI
-- OAuth veya kişisel erişim belirteciyle oturum açtıktan sonra GitHub depolarına göz atın
-- Projeleri doğrudan Android uygulama depolama alanına klonlayın
-- Sistemde git ikili dosyası gerektirmeden Git işlemleri çalıştırın
+ÖNCE KASANIZI KONTROL EDİN
+Uygulamayı indirin ve satın almadan önce bir depoyu kontrol edin. Kontrol, bağlantıyı ve seçilen dalı doğrular. Desteklenen GitHub bağlantılarında yazma erişimini, depo boyutunu, Git LFS kullanımını ve bir Obsidian klasörünü de inceleyebilir. Tamamlanamayan kontroller uygulamada belirtilir.
 
-GÜVENLE SENKRONİZE EDİN
-- Branch'i, temiz veya değişmiş durumu, stage'e alınmış ve izlenmeyen dosyaları görün
-- Depo durumunu kontrol ettikten sonra güvenle pull yapın
-- Değişiklikleri atmadan veya commit etmeden önce satır satır diff'leri inceleyin
-- Yerel değişiklikleri commit edip uzak depoya push edin
+Google Play üzerinden tek seferlik Full Access satın alımı, kasaları klonlama, bağlama ve yayınlama özelliklerinin kilidini açar. Abonelik yoktur. Google Play, onaylamadan önce güncel fiyatı kendi para biriminizde gösterir ve uygun satın alımların geri yüklenmesini destekler.
 
-YEREL GIT ARAÇ SETİ
-- Dosyaları tek tek stage'e alın veya stage'den çıkarın
-- Branch oluşturun, değiştirin, merge edin ve silin
-- Çakışmaları ours, theirs veya manuel seçimle çözün
-- Geçmişi görüntüleyin, stash oluşturup geri yükleyin ve tag'leri yönetin
+DOSYALARINIZLA ÇALIŞIN
+- Bir depoyu klonlayın veya mevcut bir yerel Git çalışma kopyasını bağlayın
+- Gerekli depolama erişimiyle uygulama depolamasını veya desteklenen cihaz klasörlerini kullanın
+- Markdown notlarına ve diğer dosyalara göz atın, bunları oluşturun, yeniden adlandırın ve Markdown önizlemesiyle düzenleyin
+- Farkları satır satır inceleyin, tek tek dosyaları hazırlayın veya hazırlığı geri alın
+- Yerel olarak commit edin, uzak değişiklikleri pull ile alın ve commit'lerinizi gönderin
 
-MOBİL İÇİN TASARLANDI
-- Hızlı Jetpack Compose arayüzü
-- Koyu ve açık mod
-- Android uyumluluğu için uygulama depolama alanına klonlama
-- Ücretsiz indirme, Google Play üzerinden tek seferlik Tam Erişim uygulama içi satın alımı
-- Reklam yok, abonelik yok
+GEÇMİŞİNİZİN KONTROLÜ SİZDE
+- Dal oluşturun, dallar arasında geçiş yapın, dalları birleştirin ve silin
+- Çakışmaları sürümlerden birini seçerek veya elle düzenleyerek çözün
+- Commit'lere göz atın, stash'leri inceleyin ve etiketleri yönetin
+- Çalışmanızı atmadan veya bir stash'i silmeden önce geri alınamaz işlemleri gözden geçirin
+- Deponuz kullanıyorsa Git LFS uç noktalarını, aktarımlarını ve kilitlerini inceleyin
 
-GitSync.md; geliştiriciler, yazarlar ve Android'de GitHub tabanlı dosyaları yöneten herkes için tasarlandı. Özel depolar için GitHub ile oturum açın veya kişisel erişim belirteci girin. Belirteçler cihazınızda yerel olarak saklanır.
+OBSIDIAN KASANIZI GIT İLE EŞİTLEYİN
+Obsidian kasanızı GitHub'dan veya başka bir Git sunucusundan tüm geçmişiyle birlikte Android'deki Obsidian'ın açabileceği bir klasöre klonlayın. Sonrasında Obsidian Git eklentisi devralabilir. Oturum açma GitHub, SSH veya bir token ile çalışır; terminal ya da yapılandırma dosyası gerekmez. GitSync.md, her cihazda değişen Obsidian çalışma alanı dosyalarının izlenmesini de durdurabilir. Aynısı Markdown notları içeren her klasör için geçerlidir: okuyabildiğiniz sürüm denetimiyle klasörü cihazlarınız arasında eşitleyin. Her değişiklik inceleyebileceğiniz bir commit'tir; böylece neyin ne zaman değiştiğini görebilirsiniz.
+
+İSTEDİĞİNİZ GİBİ BAĞLANIN
+GitHub depolarına OAuth veya kişisel erişim token'ı ile göz atın. Desteklenen diğer Git sunucularına HTTPS kimlik bilgileri veya SSH anahtarlarıyla URL üzerinden bağlanın. Kimlik bilgileri cihazınızda saklanır; SSH sunucusu güveni ve ayrı LFS uç noktası erişimi açıkça onayınıza sunulur.
+
+İSTEĞE BAĞLI ARKA PLAN EŞİTLEMESİ
+Arka planda eşitlenebilecek depoları ve dalları Wi-Fi ve şarj koşullarıyla birlikte seçin. Arka plan işlerinin ne zaman çalışacağını Android belirler; pil veya ağ kısıtlamaları bunları geciktirebilir. GitHub Push Sync, GitSync.md GitHub App'i ve uyumlu bir bağlantı gerektirir; yerel düzenlemeler veya ayrışmış geçmişler, uygulama açıkken inceleme gerektirebilir.
+
+ANDROID İÇİN TASARLANDI
+Açık ve koyu temalar, telefonlar, tabletler ve katlanabilir cihazlar için uyarlanabilir düzenler ve sistemde Git programı gerektirmeyen yerel Git işlemleri. Yazılabilir dosya sistemi klasörleri sunmayan bulut belge sağlayıcıları Git çalışma kopyası olarak kullanılamaz.
+
+GitSync.md bağımsız bir uygulamadır ve GitHub veya Obsidian ile bağlantılı değildir.
