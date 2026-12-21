@@ -184,8 +184,8 @@ def main() -> None:
         failures.append("live version changed from observed 2.5.1 READY_FOR_DISTRIBUTION")
     if report["app"]["proposedVersionExists"]:
         failures.append("proposed version 2.5.2 already exists")
-    if price.get("customerPrice") != "9.99" or price.get("isFree") is not False:
-        failures.append("paid-up-front pricing changed")
+    if float(price.get("customerPrice") or 0) != 0 or price.get("isFree") is not True:
+        failures.append("free pricing changed")
     if report["localizations"]["appInfoCount"] != 26:
         failures.append("App Info locale count changed")
     if report["localizations"]["liveVersionCount"] != 26:
