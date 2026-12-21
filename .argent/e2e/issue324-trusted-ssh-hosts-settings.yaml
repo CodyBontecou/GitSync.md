@@ -1,0 +1,115 @@
+# Issue #324: Settings > Trusted SSH hosts lists a saved SSH host with its
+# fingerprint, the trash button removes it, and it stays gone after a relaunch.
+#
+# Prerequisites: DEBUG build of Sync.md (bontecou.Sync-md) on an iOS simulator,
+# English locale, iPhone SE (3rd gen) layout (coordinate taps).
+# The DEBUG-only launch argument -UITestSSHHostKeyFixture seed clears the SSH
+# host-key trust store, trusts the fake host fixture-ssh.example.com:22 and
+# seeds one not-yet-cloned vault, skipping onboarding. `keep` leaves the trust
+# store as it is. No network, no credentials, no personal data.
+# Side effects: replaces the app's trusted SSH hosts and vault inventory.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Fresh seeded launch. Expect the fixture vault on Home
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSSHHostKeyFixture
+          - seed
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "notes, main · team/notes, Not cloned"
+      timeoutMs: 15000
+  - echo: Open App Settings, then Trusted SSH hosts
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
+  # Coordinate tap: home.appSettings (toolbar gear).
+  - tap:
+      x: 0.896
+      y: 0.096
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Trusted SSH hosts
+      timeoutMs: 10000
+  # Coordinate tap: appSettings.trustedSSHHosts row.
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
+  - tap:
+      x: 0.5
+      y: 0.844
+  - echo: Expect the saved host and its fingerprint
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: fixture-ssh.example.com:22
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: ssh-ed25519 SHA256:FixtureHostKeyForUITestsOnly0000000000000
+      timeoutMs: 5000
+  - echo: Tap the trash button. Expect the empty state
+  # Coordinate tap: trustedSSHHosts.remove.fixture-ssh.example.com.
+  - tap:
+      x: 0.892
+      y: 0.342
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: No trusted hosts yet
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: fixture-ssh.example.com:22
+      timeoutMs: 5000
+  - echo: Relaunch without reseeding. Expect the host to stay removed
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSSHHostKeyFixture
+          - keep
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.appSettings
+      timeoutMs: 15000
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
+  - tap:
+      x: 0.896
+      y: 0.096
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Trusted SSH hosts
+      timeoutMs: 10000
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
+  - tap:
+      x: 0.5
+      y: 0.844
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: No trusted hosts yet
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: fixture-ssh.example.com:22
+      timeoutMs: 3000
