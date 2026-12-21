@@ -4,8 +4,8 @@ import Security
 
 /// Maintains the device-local history of repositories that have been added to GitSync.md.
 ///
-/// The app now uses a paid-up-front model, so there is no in-app unlock state or
-/// repository quota. We still keep this Keychain-backed history so previously
+/// Unlock state lives in `AppUnlock`, not here, and there is no repository quota.
+/// We keep this Keychain-backed history so previously
 /// cloned remote repositories can be shown on the home screen after deletion or
 /// reinstall.
 @MainActor

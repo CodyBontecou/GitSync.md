@@ -178,8 +178,8 @@ def main() -> None:
         failures.append("App Info locale count changed")
     if screenshot_mismatches:
         failures.append("screenshot coverage mismatch")
-    if price.get("customerPrice") != "9.99" or price.get("isFree") is not False:
-        failures.append("paid-up-front pricing changed")
+    if float(price.get("customerPrice") or 0) != 0 or price.get("isFree") is not True:
+        failures.append("free pricing changed")
     if subscriptions:
         failures.append("subscription groups unexpectedly exist")
     if len(purchases) != 1:
