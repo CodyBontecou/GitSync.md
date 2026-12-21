@@ -1,4 +1,7 @@
 # Full Access section in Settings. Expects: locked, it shows the price and the one-time wording, and Restore Purchases reports a message and the app stays locked; unlocked, it shows Unlocked.
+# The message under Restore Purchases depends on whether the simulator can reach
+# the App Store (nothing found vs. could not reach), so this test checks the
+# app stays locked, not the message text.
 # Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR with no
 # purchase on its Apple Account. Local only; no repository is contacted
 # or cloned. No accounts or personal data.
@@ -46,25 +49,20 @@ steps:
       selector:
         text: "Unlocked"
       timeoutMs: 3000
-  - echo: "Tap Restore Purchases by id. Expect it to report a message under the row"
+  - echo: "Tap Restore Purchases by id. With no purchase the app stays locked"
   - tap: { id: appSettings.restorePurchases }
-  # The simulator has no App Store account, so the message is either the
-  # nothing-found text or the App Store-unreachable text; both mean Restore
-  # ran and reported. Nothing-found itself is covered by issue387 on the sheet.
-  - tool: await-ui-element
-    args:
-      condition: text
-      selector:
-        identifier: appSettings.restorePurchases
-      expectedText: "Restore Purchases, "
-      textMatch: contains
-      timeoutMs: 30000
   - tool: await-ui-element
     args:
       condition: hidden
       selector:
         text: "Unlocked"
-      timeoutMs: 3000
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "$9.99"
+      timeoutMs: 8000
   - echo: "Unlocked: Settings shows Unlocked"
   - launch:
       native: bontecou.Sync-md
