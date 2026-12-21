@@ -84,6 +84,40 @@ struct AppSettingsView: View {
                         patSignInButton
                             .padding(.horizontal, Tide.gutter)
 
+                        settingsSection(title: String(localized: "Full Access")) {
+                            AppSettingsRow(
+                                title: String(localized: "Full Access"),
+                                subtitle: fullAccessSubtitle,
+                                value: unlock.isUnlocked ? String(localized: "Unlocked") : unlock.displayPrice,
+                                valueIsMono: !unlock.isUnlocked
+                            )
+                            .accessibilityIdentifier("appSettings.fullAccess")
+
+                            AppSettingsSeparator()
+
+                            Button {
+                                restoreMessage = nil
+                                Task {
+                                    switch await unlock.restore() {
+                                    case .unlocked: break
+                                    case .nothingFound:
+                                        restoreMessage = String(localized: "No earlier purchase found for this Apple Account.")
+                                    case .failed(let text): restoreMessage = text
+                                    }
+                                }
+                            } label: {
+                                AppSettingsRow(
+                                    title: String(localized: "Restore Purchases"),
+                                    subtitle: restoreMessage,
+                                    accessory: .none
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(unlock.isRestoring || unlock.isPurchasing)
+                            .e2eIdentifier("appSettings.restorePurchases")
+                        }
+                        .task { await unlock.loadProduct() }
+
                         settingsSection(title: String(localized: "Sync")) {
                             // Background Sync stays behind the gitSyncAssistEnabled
                             // flag until the tier ships. Manual Git, Shortcuts,
@@ -132,40 +166,6 @@ struct AppSettingsView: View {
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("appSettings.shortcuts")
                         }
-
-                        settingsSection(title: String(localized: "Full Access")) {
-                            AppSettingsRow(
-                                title: String(localized: "Full Access"),
-                                subtitle: fullAccessSubtitle,
-                                value: unlock.isUnlocked ? String(localized: "Unlocked") : unlock.displayPrice,
-                                valueIsMono: !unlock.isUnlocked
-                            )
-                            .accessibilityIdentifier("appSettings.fullAccess")
-
-                            AppSettingsSeparator()
-
-                            Button {
-                                restoreMessage = nil
-                                Task {
-                                    switch await unlock.restore() {
-                                    case .unlocked: break
-                                    case .nothingFound:
-                                        restoreMessage = String(localized: "No earlier purchase found for this Apple Account.")
-                                    case .failed(let text): restoreMessage = text
-                                    }
-                                }
-                            } label: {
-                                AppSettingsRow(
-                                    title: String(localized: "Restore Purchases"),
-                                    subtitle: restoreMessage,
-                                    accessory: .none
-                                )
-                            }
-                            .buttonStyle(.plain)
-                            .disabled(unlock.isRestoring || unlock.isPurchasing)
-                            .accessibilityIdentifier("appSettings.restorePurchases")
-                        }
-                        .task { await unlock.loadProduct() }
 
                         settingsSection(title: String(localized: "New vaults")) {
                             saveLocationRows

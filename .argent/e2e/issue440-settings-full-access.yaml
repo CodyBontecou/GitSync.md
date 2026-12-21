@@ -1,0 +1,93 @@
+# Full Access section in Settings. Expects: locked, it shows the price and the one-time wording, and Restore Purchases reports a message and the app stays locked; unlocked, it shows Unlocked.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR with no
+# purchase on its Apple Account. Local only; no repository is contacted
+# or cloned. No accounts or personal data.
+# Side effects: `-UITestFullAccess` marks onboarding complete, removes the app's
+# saved vaults and sign-in, and pins the unlock state for this launch only.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: "Locked: open Settings"
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - locked
+          - -UITestOpen
+          - settings
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "appSettings.fullAccess"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "$9.99"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Cloning, linking and publishing need a one-time unlock. Pay once for all your repos and future clones. Not per clone, not a subscription."
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Unlocked"
+      timeoutMs: 3000
+  - echo: "Tap Restore Purchases by id. Expect it to report a message under the row"
+  - tap: { id: appSettings.restorePurchases }
+  # The simulator has no App Store account, so the message is either the
+  # nothing-found text or the App Store-unreachable text; both mean Restore
+  # ran and reported. Nothing-found itself is covered by issue387 on the sheet.
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: appSettings.restorePurchases
+      expectedText: "Restore Purchases, "
+      textMatch: contains
+      timeoutMs: 30000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Unlocked"
+      timeoutMs: 3000
+  - echo: "Unlocked: Settings shows Unlocked"
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - unlocked
+          - -UITestOpen
+          - settings
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "appSettings.fullAccess"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Unlocked"
+      timeoutMs: 20000

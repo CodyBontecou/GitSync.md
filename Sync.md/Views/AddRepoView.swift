@@ -148,6 +148,14 @@ struct AddRepoView: View {
                 }
             }
             .onAppear {
+                #if DEBUG
+                // Full Access e2e: `-UITestOpen addRepo` lands on the remote step.
+                if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-UITestOpen"),
+                   i + 1 < ProcessInfo.processInfo.arguments.count,
+                   ProcessInfo.processInfo.arguments[i + 1] == "addRepo" {
+                    showManualEntry = true
+                }
+                #endif
                 if deviceKey == nil { deviceKey = DeviceSSHKeyService.load() }
                 if authorName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     authorName = state.defaultAuthorName
