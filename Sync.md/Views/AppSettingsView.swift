@@ -8,6 +8,7 @@ struct AppSettingsView: View {
     @AppStorage(AppAppearance.storageKey) private var appearanceRaw = AppAppearance.system.rawValue
 
     @State private var showFolderPicker = false
+    @State private var showPATSignIn = false
     @State private var showClearConfirm = false
     @State private var showMailCompose = false
     @State private var showOnboarding = false
@@ -71,6 +72,9 @@ struct AppSettingsView: View {
                         accountCard
                             .padding(.horizontal, Tide.gutter)
                             .padding(.top, 18)
+
+                        patSignInButton
+                            .padding(.horizontal, Tide.gutter)
 
                         settingsSection(title: String(localized: "Sync")) {
                             // Background Sync stays behind the gitSyncAssistEnabled
@@ -269,6 +273,9 @@ struct AppSettingsView: View {
                 }
             }
             .sheet(isPresented: $showMailCompose) { MailComposeView() }
+            .sheet(isPresented: $showPATSignIn) {
+                PATSignInSheet { token in await state.signInWithPAT(token: token, showsErrorAlert: false) }
+            }
             .sheet(isPresented: $showPremiumSettings) { PremiumSettingsView() }
             .sheet(isPresented: $showRemoveGitTracking) { RemoveGitTrackingView() }
             .fullScreenCover(isPresented: $showOnboarding) { OnboardingView(isReplay: true) }
@@ -385,6 +392,21 @@ struct AppSettingsView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(String(localized: "Sign in with GitHub"))
         }
+    }
+
+    /// Token sign-in for the signed-out state and for adding another account.
+    private var patSignInButton: some View {
+        Button {
+            showPATSignIn = true
+        } label: {
+            Text(String(localized: "Use a Personal Access Token"))
+                .font(TideFont.sans(15, .medium, relativeTo: .subheadline))
+                .foregroundStyle(Tide.ink)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings.usePAT")
     }
 
     // MARK: - Default save location

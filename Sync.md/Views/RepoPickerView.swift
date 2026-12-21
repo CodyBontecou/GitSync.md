@@ -19,6 +19,7 @@ struct RepoPickerView: View {
     @Environment(AppUnlock.self) private var unlock
     @Environment(\.dismiss) private var dismiss
 
+    @State private var showPATSignIn = false
     @State private var searchText = ""
     @State private var tab: Tab = .yours
     @FocusState private var searchFocused: Bool
@@ -745,6 +746,25 @@ struct RepoPickerView: View {
                 }
             }
             .padding(.horizontal, Tide.gutter)
+
+            Button {
+                showPATSignIn = true
+            } label: {
+                Text(String(localized: "Use a Personal Access Token"))
+                    .font(TideFont.sans(15, .medium, relativeTo: .subheadline))
+                    .foregroundStyle(Tide.ink)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, Tide.gutter)
+            .sheet(isPresented: $showPATSignIn) {
+                PATSignInSheet { token in
+                    let result = await state.signInWithPAT(token: token, showsErrorAlert: false)
+                    if result == .signedIn { await state.refreshRepos() }
+                    return result
+                }
+            }
         }
     }
 }

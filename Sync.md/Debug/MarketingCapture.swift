@@ -224,6 +224,30 @@ final class MarketingCaptureCoordinator {
 @MainActor
 enum MarketingDemoSeeder {
 
+    /// `-UITestSignInExpired`: a sample vault (no real repository) whose GitHub
+    /// sign-in is expired, so Home shows "Sync is paused". Own temp inventory.
+    static func signInExpiredAppStateIfRequested() -> AppState? {
+        guard ProcessInfo.processInfo.arguments.contains("-UITestSignInExpired") else { return nil }
+        let inventoryURL = FileManager.default.temporaryDirectory.appendingPathComponent("pat-expired-qa/repos.json")
+        try? FileManager.default.removeItem(at: inventoryURL)
+        let repo = RepoConfig(
+            repoURL: "https://example.com/sample/notes.git",
+            branch: "main",
+            authorName: "Sample",
+            authorEmail: "sample@example.com",
+            vaultFolderName: "sample-notes"
+        )
+        do {
+            try RepoPersistenceStore().replaceAll([repo], at: inventoryURL)
+        } catch {
+            preconditionFailure("Could not seed sign-in expired fixture: \(error)")
+        }
+        let defaults = UserDefaults.standard
+        defaults.set([repo.id.uuidString], forKey: "syncStates.authExpiredRepoIDs.v1")
+        defaults.set(Date(), forKey: "syncStates.authExpiredAt.v1")
+        return AppState(reposFileURL: inventoryURL)
+    }
+
     /// Real native repository plus malformed persisted bookmark. Construction of
     /// the returned state exercises Foundation resolution and normal cold-load
     /// validation; resume deliberately keeps the renewed picker grant/inventory.
