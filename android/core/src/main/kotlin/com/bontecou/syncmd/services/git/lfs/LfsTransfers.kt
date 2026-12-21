@@ -68,7 +68,7 @@ internal class LfsTransfers(private val repository: Repository, private val remo
     fun download(pointers: Collection<LfsPointer>, ref: String? = repository.fullBranch, onBytes: (Long) -> Unit = {}): Int {
         val cache = LfsObjectStore(repository)
         var count = 0
-        batches(SshLfsOperation.DOWNLOAD, pointers, ref?.takeIf { it.startsWith("refs/") }, compareBy<LfsPointer>({ it.size }, { it.oid })) { item ->
+        batches(SshLfsOperation.DOWNLOAD, pointers, ref?.takeIf { it.startsWith("refs/") }, DOWNLOAD_ORDER) { item ->
             val action = item.actions["download"] ?: error("Git LFS server did not provide a download action")
             action.fresh(); http.download(action.href, action.headers, cache, item.pointer, onBytes); count++
         }
@@ -94,4 +94,8 @@ internal class LfsTransfers(private val repository: Repository, private val remo
     private fun sameScope(base: URI, action: URI): Boolean = action.scheme.equals(base.scheme, true) && action.host.equals(base.host, true) &&
         LfsUrls.port(action) == LfsUrls.port(base) &&
         (action.rawPath == base.rawPath || action.rawPath.startsWith(base.rawPath.trimEnd('/') + "/"))
+    companion object {
+        /** Smallest objects first so an interrupted run finishes as many files as it can. */
+        internal val DOWNLOAD_ORDER: Comparator<LfsPointer> = compareBy<LfsPointer>({ it.size }, { it.oid })
+    }
 }

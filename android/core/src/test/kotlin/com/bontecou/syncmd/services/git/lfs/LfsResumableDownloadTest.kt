@@ -84,4 +84,17 @@ class LfsResumableDownloadTest {
         assertThat(failure).isNotNull()
         assertThat(store.incomplete(expected).exists()).isFalse()
     }
+    @Test fun `downloads are ordered by size then oid`() {
+        fun id(c: Char) = c.toString().repeat(64)
+        val items = listOf(LfsPointer(id('b'), 5), LfsPointer(id('f'), 1), LfsPointer(id('a'), 5), LfsPointer(id('c'), 2))
+        assertThat(items.sortedWith(LfsTransfers.DOWNLOAD_ORDER).map { it.oid }).containsExactly(id('f'), id('c'), id('a'), id('b')).inOrder()
+    }
+    @Test fun `a 416 for a stale partial deletes it so the next run starts over`() = withStore { store ->
+        server.removeContext("/object")
+        server.createContext("/object") { it.sendResponseHeaders(416, -1); it.close() }
+        store.incomplete(expected).writeBytes(ByteArray(10))
+        val failure = runCatching { LfsHttp().download(url, emptyMap(), store, expected) }.exceptionOrNull()
+        assertThat(failure).isInstanceOf(LfsHttpStatusException::class.java)
+        assertThat(store.incomplete(expected).exists()).isFalse()
+    }
 }

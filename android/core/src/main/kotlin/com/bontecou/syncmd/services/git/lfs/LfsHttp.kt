@@ -124,7 +124,7 @@ class LfsHttp {
         if (offset > expected.size) { java.nio.file.Files.deleteIfExists(partial.toPath()); offset = 0 }
         if (offset == expected.size && offset > 0) { onBytes(offset); store.publish(partial, expected); return }
         val resume = offset
-        request(url, "GET", if (resume > 0) headers.filterKeys { !it.equals("Range", true) } + ("Range" to "bytes=$resume-") else headers, null, null,
+        try { request(url, "GET", if (resume > 0) headers.filterKeys { !it.equals("Range", true) } + ("Range" to "bytes=$resume-") else headers, null, null,
             { status, connection ->
                 if (resume > 0 && status == 206) {
                     val range = connection.getHeaderField("Content-Range")
@@ -146,6 +146,11 @@ class LfsHttp {
                 output.fd.sync()
             }
             if (total < expected.size) throw IOException("Git LFS download ended early. It will resume on the next run.")
+        }
+        } catch (failure: LfsHttpStatusException) {
+            // The stored partial no longer fits the server's object; start fresh on the next run.
+            if (failure.status == 416) java.nio.file.Files.deleteIfExists(partial.toPath())
+            throw failure
         }
         store.publish(partial, expected)
     }
