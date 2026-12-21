@@ -201,17 +201,29 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/syncmd-upload.jks"
 
-      - name: Check the bundle is signed
+      # Not `jarsigner -strict`: it fails every upload key, because Play upload certificates are self-signed
+      # ("jar verified, with signer errors", exit 4; 1.1.5 failed seven times on it). Instead: every entry verifies,
+      # and the signer is the registered upload certificate. jarsigner's JarInputStream "internal inconsistencies"
+      # note is expected for an AAB (AGP writes META-INF last) and is only a warning.
+      - name: Check the bundle is signed with the upload key
+        env:
+          UPLOAD_CERT_SHA256: BC:70:7E:B9:1C:57:2E:D6:5D:08:1A:94:D6:83:EC:41:F2:36:3D:6F:25:57:84:0A:C5:E3:1E:32:0C:F0:AB:A9
         run: |
           set -euo pipefail
           aab=app/build/outputs/bundle/release/app-release.aab
           test -s "$aab"
-          if ! jarsigner -verify -strict "$aab" > "$RUNNER_TEMP/jarsigner.txt" 2>&1 \
-            || ! grep -q '^jar verified' "$RUNNER_TEMP/jarsigner.txt"; then
+          if ! jarsigner -verify "$aab" > "$RUNNER_TEMP/jarsigner.txt" 2>&1 \
+            || ! grep -qx 'jar verified\.' "$RUNNER_TEMP/jarsigner.txt"; then
             cat "$RUNNER_TEMP/jarsigner.txt"
             echo "::error::$aab is not signed; check the android-release signing secrets."
             exit 1
           fi
+          signers=$(keytool -printcert -jarfile "$aab" | sed -n 's/^[[:space:]]*SHA256: //p' | sort -u)
+          if [ "$signers" != "$UPLOAD_CERT_SHA256" ]; then
+            echo "::error::$aab is signed by ${signers:-no certificate}, not the upload key $UPLOAD_CERT_SHA256."
+            exit 1
+          fi
+          echo "Signed by the upload key ($UPLOAD_CERT_SHA256)."
           echo "AAB_SHA256=$(sha256sum "$aab" | cut -d' ' -f1)" >> "$GITHUB_ENV"
 
       - name: Authenticate to Google Play (Workload Identity)
