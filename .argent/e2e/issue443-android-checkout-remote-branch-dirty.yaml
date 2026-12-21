@@ -26,15 +26,8 @@ steps:
   - tap: { id: "git-remote-branch-switch-origin/feature/remote-only" }
   - await: { visible: { id: git-cant-switch }, timeout: 10000 }
   - assert: { visible: { text: Can’t switch yet } }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: feature/remote-only
-        role: Text
-        after: { id: git-cant-switch }
-      timeoutMs: 5000
-  - assert: { hidden: { text: origin/feature/remote-only, in: { id: git-cant-switch } } }
+  - await: { visible: { text: feature/remote-only, within: { id: git-cant-switch } }, timeout: 5000 }
+  - assert: { hidden: { text: origin/feature/remote-only, within: { id: git-cant-switch } } }
   - echo: Dismiss with Stay on main. Nothing was created locally
   - tap: { text: Stay on main }
   - await: { hidden: { id: git-cant-switch }, timeout: 5000 }
