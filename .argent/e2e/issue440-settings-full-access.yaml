@@ -1,0 +1,91 @@
+# Full Access section in Settings. Expects: locked, it shows the price and the one-time wording, and Restore Purchases reports a message and the app stays locked; unlocked, it shows Unlocked.
+# The message under Restore Purchases depends on whether the simulator can reach
+# the App Store (nothing found vs. could not reach), so this test checks the
+# app stays locked, not the message text.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR with no
+# purchase on its Apple Account. Local only; no repository is contacted
+# or cloned. No accounts or personal data.
+# Side effects: `-UITestFullAccess` marks onboarding complete, removes the app's
+# saved vaults and sign-in, and pins the unlock state for this launch only.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: "Locked: open Settings"
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - locked
+          - -UITestOpen
+          - settings
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "appSettings.fullAccess"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "$9.99"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Cloning, linking and publishing need a one-time unlock. Pay once for all your repos and future clones. Not per clone, not a subscription."
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Unlocked"
+      timeoutMs: 3000
+  - echo: "Tap Restore Purchases by id. With no purchase the app stays locked"
+  - tap: { id: appSettings.restorePurchases }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Unlocked"
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "$9.99"
+      timeoutMs: 8000
+  - echo: "Unlocked: Settings shows Unlocked"
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - unlocked
+          - -UITestOpen
+          - settings
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "appSettings.fullAccess"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Unlocked"
+      timeoutMs: 20000
