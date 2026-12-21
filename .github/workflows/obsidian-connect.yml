@@ -13,7 +13,8 @@ jobs:
     # Mac mini self-hosted runner (ci-runner account): hosted macOS queues for hours at
     # times. Public repo, so PRs from forks stay on hosted macOS.
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-latest' }}
-    timeout-minutes: 15
+    # Counts time queued for the mini; the steps below catch real hangs.
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: obsidian-plugin
@@ -23,7 +24,9 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+        timeout-minutes: 10
       - run: npm run release:prepare
+        timeout-minutes: 10
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: gitsync-connect-release-candidate

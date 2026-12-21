@@ -227853,13 +227853,13 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "購入履歴の復元"
+            "value": "購入を復元"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "구매 내역 복원"
+            "value": "구입 복원"
           }
         },
         "nb": {
@@ -227931,13 +227931,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "恢复采购"
+            "value": "恢复购买"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "恢復採購"
+            "value": "恢復購買"
           }
         }
       },
@@ -345757,6 +345757,374 @@
           "stringUnit": {
             "state": "translated",
             "value": "新功能"
+          }
+        }
+      }
+    },
+    "Full Access": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整访问"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完整存取"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フルアクセス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 이용"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollzugriff"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso completo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès complet"
+          }
+        }
+      }
+    },
+    "Unlocked": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解鎖"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解除済み"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 해제됨"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigeschaltet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloqueado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloqué"
+          }
+        }
+      }
+    },
+    "Unlocked. A one-time purchase, not a subscription, for all your repos and future clones.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁。一次性购买，非订阅，适用于你所有的仓库和今后的克隆。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解鎖。一次性購買，非訂閱，適用於你所有的儲存庫和日後的複製。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解除済み。一度きりの購入で、サブスクリプションではなく、すべてのリポジトリと今後のクローンに適用されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 해제됨. 구독이 아닌 1회 구매이며 모든 저장소와 앞으로의 클론에 적용됩니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigeschaltet. Einmaliger Kauf, kein Abo, für alle Repos und künftige Klone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloqueado. Compra única, sin suscripción, para todos tus repos y futuros clones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloqué. Achat unique, sans abonnement, pour tous vos dépôts et futurs clones."
+          }
+        }
+      }
+    },
+    "Cloning, linking and publishing need a one-time unlock. Pay once for all your repos and future clones. Not per clone, not a subscription.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "克隆、关联和发布仓库需要一次性解锁。只需付费一次，即可用于所有仓库和今后的克隆。不是每次克隆收费，也不是订阅。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製、連結和發佈儲存庫需要一次性解鎖。只需付費一次，即可用於所有儲存庫和日後的複製。不是每次複製收費，也不是訂閱。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クローン、リンク、公開には一度きりの解除が必要です。一度の支払いで、すべてのリポジトリと今後のクローンに使えます。クローンごとの課金でもサブスクリプションでもありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클론, 연결, 게시에는 1회 잠금 해제가 필요합니다. 한 번만 결제하면 모든 저장소와 앞으로의 클론에 쓸 수 있습니다. 클론마다 결제되지 않으며 구독도 아닙니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klonen, Verknüpfen und Veröffentlichen erfordern eine einmalige Freischaltung. Einmal zahlen für alle Repos und künftige Klone. Nicht pro Klon, kein Abo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clonar, vincular y publicar requieren un desbloqueo único. Pagas una vez por todos tus repos y futuros clones. No es por clon ni una suscripción."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloner, lier et publier nécessitent un déblocage unique. Vous payez une fois pour tous vos dépôts et futurs clones. Pas par clone, pas d’abonnement."
+          }
+        }
+      }
+    },
+    "One-time purchase. It unlocks all your repos and every future clone. You are not charged per clone, and it is not a subscription.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性购买，解锁你所有的仓库和今后的每一次克隆。不会按克隆次数收费，也不是订阅。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性購買，解鎖你所有的儲存庫和日後的每一次複製。不會按複製次數收費，也不是訂閱。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一度きりの購入です。すべてのリポジトリと今後のすべてのクローンが使えるようになります。クローンごとの課金はなく、サブスクリプションでもありません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1회 구매입니다. 모든 저장소와 앞으로의 모든 클론이 잠금 해제됩니다. 클론마다 결제되지 않으며 구독이 아닙니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmaliger Kauf. Schaltet alle Repos und jeden künftigen Klon frei. Keine Gebühr pro Klon, kein Abo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compra única. Desbloquea todos tus repos y cada futuro clon. No se cobra por clon y no es una suscripción."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achat unique. Il débloque tous vos dépôts et chaque futur clone. Aucun frais par clone, pas d’abonnement."
+          }
+        }
+      }
+    },
+    "Cloning, linking and publishing need a one-time Full Access unlock. Pay once for all your repos and future clones. Not per clone, not a subscription. You see the price before you pay.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "克隆、关联和发布仓库需要一次性“完整访问”解锁。只需付费一次，即可用于所有仓库和今后的克隆。不是每次克隆收费，也不是订阅。付款前会先显示价格。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複製、連結和發佈儲存庫需要一次性「完整存取」解鎖。只需付費一次，即可用於所有儲存庫和日後的複製。不是每次複製收費，也不是訂閱。付款前會先顯示價格。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クローン、リンク、公開には一度きりの「フルアクセス」の解除が必要です。一度の支払いで、すべてのリポジトリと今後のクローンに使えます。クローンごとの課金でもサブスクリプションでもありません。支払い前に価格が表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클론, 연결, 게시에는 1회 전체 이용 잠금 해제가 필요합니다. 한 번만 결제하면 모든 저장소와 앞으로의 클론에 쓸 수 있습니다. 클론마다 결제되지 않으며 구독도 아닙니다. 결제 전에 가격이 표시됩니다."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klonen, Verknüpfen und Veröffentlichen erfordern eine einmalige Vollzugriff-Freischaltung. Einmal zahlen für alle Repos und künftige Klone. Nicht pro Klon, kein Abo. Den Preis sehen Sie vor dem Kauf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clonar, vincular y publicar requieren un desbloqueo único de Acceso completo. Pagas una vez por todos tus repos y futuros clones. No es por clon ni una suscripción. Verás el precio antes de pagar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloner, lier et publier nécessitent un déblocage unique de l’Accès complet. Vous payez une fois pour tous vos dépôts et futurs clones. Pas par clone, pas d’abonnement. Vous voyez le prix avant de payer."
+          }
+        }
+      }
+    },
+    "one time · no subscription": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性 · 非订阅"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一次性 · 非訂閱"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一度きり · サブスクなし"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1회 결제 · 구독 아님"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "einmalig · kein Abo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pago único · sin suscripción"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unique · sans abonnement"
+          }
+        }
+      }
+    },
+    "Restore purchase": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复购买"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢復購買"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "購入を復元"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구입 복원"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kauf wiederherstellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar compra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer l’achat"
           }
         }
       }
