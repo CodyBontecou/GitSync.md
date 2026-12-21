@@ -1,1 +1,1 @@
-Kloonaa, commitoi, pullaa ja pushaa GitHub-repoja Androidilla.
+Git Markdown-muistiinpanoille ja holveille: muokkaa, diff, commit, nouda, työnnä
