@@ -58,3 +58,7 @@ python3 scripts/qa_hygiene.py check --base origin/main
 ```
 
 `.github/workflows/qa-cleanup.yml` runs the monthly cleanup listing. `python3 scripts/qa_hygiene.py cleanup` prints the same list.
+
+## E2E selectors (iOS)
+
+Argent's e2e runner on the iOS simulator resolves `tap: { id: … }` and `scroll-to` against UIViews, and SwiftUI controls aren't UIViews. For any SwiftUI control an e2e test taps, use `.e2eIdentifier("…")` (`Sync.md/Views/E2EIdentifier.swift`) instead of `.accessibilityIdentifier("…")`: it sets the same identifier and, in DEBUG builds only, adds a hidden UIKit anchor the runner can find. Then tap it by id, not at a screen point. SwiftUI text is still not in the runner's tree, so check it with a raw `tool: await-ui-element`. `.argent/e2e/foreign-index-lock-remove.yaml` is the reference test.

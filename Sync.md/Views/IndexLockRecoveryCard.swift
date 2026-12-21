@@ -45,7 +45,7 @@ struct IndexLockRecoveryCard: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityIdentifier("gitIndexLock.remove")
+                    .e2eIdentifier("gitIndexLock.remove")
                     .disabled(state.isSyncing)
                 }
                 .padding(16)
