@@ -27,7 +27,7 @@ steps:
   - tap: { id: "git-remote-branch-switch-origin/feature/remote-only" }
   - await: { visible: { id: "git-branch-feature/remote-only" }, timeout: 15000 }
   - await: { hidden: { id: "git-remote-branch-origin/feature/remote-only" }, timeout: 10000 }
-  - assert: { hidden: { id: git-cant-switch } }
+  - assert: { hidden: { text: Can’t switch yet } }
   - echo: The new local branch is current and tracks origin
   - assert: { visible: { text: tracking origin/feature/remote-only } }
   - assert: { hidden: { id: "git-branch-switch-feature/remote-only" } }

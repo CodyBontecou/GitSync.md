@@ -24,12 +24,12 @@ steps:
   - await: { visible: { id: "git-remote-branch-origin/feature/remote-only" }, timeout: 10000 }
   - echo: Dirty tree. Tap Switch on the remote-only branch
   - tap: { id: "git-remote-branch-switch-origin/feature/remote-only" }
-  - await: { visible: { id: git-cant-switch }, timeout: 10000 }
-  - assert: { visible: { text: Can’t switch yet } }
-  - await: { visible: { text: feature/remote-only, within: { id: git-cant-switch } }, timeout: 5000 }
-  - assert: { hidden: { text: origin/feature/remote-only, within: { id: git-cant-switch } } }
+  - await: { visible: { text: Can’t switch yet }, timeout: 10000 }
+  - await:
+      visible: { text: Switching to feature/remote-only would replace the files on this phone. Your 1 uncommitted change needs a safe place first. }
+      timeout: 5000
   - echo: Dismiss with Stay on main. Nothing was created locally
   - tap: { text: Stay on main }
-  - await: { hidden: { id: git-cant-switch }, timeout: 5000 }
+  - await: { hidden: { text: Can’t switch yet }, timeout: 5000 }
   - assert: { hidden: { id: "git-branch-feature/remote-only" } }
   - assert: { visible: { id: "git-remote-branch-origin/feature/remote-only" } }
