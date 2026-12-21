@@ -73,6 +73,18 @@ struct Sync_mdApp: App {
             defaults.set(ProcessInfo.processInfo.arguments[index + 1], forKey: AppReleaseNotes.latestSeenVersionKey)
             defaults.removeObject(forKey: WhatsNewMediaPreference.storageKey)
         }
+        // PAT sign-in e2e (.argent/e2e/pat-sign-in-*.yaml): `-UITestSkipOnboarding`
+        // starts signed out on an empty Home; `-UITestSignInExpired` also seeds
+        // a sample vault whose GitHub sign-in is expired. Fresh state every run.
+        if ProcessInfo.processInfo.arguments.contains("-UITestSkipOnboarding")
+            || ProcessInfo.processInfo.arguments.contains("-UITestSignInExpired") {
+            Self.resetPersistedAuthAndReposForUITest()
+            let defaults = UserDefaults.standard
+            defaults.set(true, forKey: "hasSeenOnboarding")
+            defaults.set(true, forKey: "hasCompletedOnboarding")
+            defaults.removeObject(forKey: "syncStates.authExpiredRepoIDs.v1")
+            defaults.removeObject(forKey: "syncStates.authExpiredAt.v1")
+        }
         if ProcessInfo.processInfo.arguments.contains("-UITestUnlockSheet") {
             let defaults = UserDefaults.standard
             defaults.set(true, forKey: "hasSeenOnboarding")
@@ -84,7 +96,8 @@ struct Sync_mdApp: App {
         }
         #endif
         #if DEBUG
-        let appState = MarketingDemoSeeder.bookmarkRecoveryAppStateIfRequested()
+        let appState = MarketingDemoSeeder.signInExpiredAppStateIfRequested()
+            ?? MarketingDemoSeeder.bookmarkRecoveryAppStateIfRequested()
             ?? MarketingDemoSeeder.pullCancellationAppStateIfRequested()
             ?? MarketingDemoSeeder.externalRefreshAppStateIfRequested()
             ?? MarketingDemoSeeder.checkoutRaceAppStateIfRequested() ?? AppState()
