@@ -34,7 +34,8 @@
 | 2.5 | Per-repo credential methods: GitHub account / none / HTTPS token+username / SSH key | Core | `SettingsView` §8.2, `GitAuthMethod` |
 | 2.6 | SSH private key + optional passphrase + optional public key (per-repo, Keychain) | Core | `AddRepoView` §5.3 |
 | 2.7 | Keychain storage (device-only, after-first-unlock) for tokens/keys | Core | `KeychainService`, test `testKeychainCredentialsUseAfterFirstUnlockDeviceOnlyAccessibility` |
-| 2.8 | SSH host-key trust: TOFU + SHA256 pinning, unknown→prompt, changed→MITM warning, trust-and-retry across clone/pull/push/commit&push | Core | `GitLFSSSHHostKeyTrust`, tests |
+| 2.8 | SSH host-key trust: TOFU + SHA256 pinning, unknown→prompt, changed→MITM warning, trust-and-retry across clone/pull/push/commit&push; rejecting the prompt aborts with a "Clone cancelled"/"Sync stopped" message and logs it; changed keys and rejections are logged under `security` | Core | `GitLFSSSHHostKeyTrust`, `AppState.cancelPendingSSHHostKeyTrust`, tests |
+| 2.8a | Settings > App > Trusted SSH hosts: lists user-trusted hosts with algorithm and SHA256 fingerprint; trash button forgets every pin for a host so the next connection prompts again (built-in GitHub keys are not listed) | Core | `TrustedSSHHostsSettingsView`, `GitLFSSSHHostKeyFileTrustStore.removeTrust`, `.argent/e2e/issue324-*.yaml` |
 | 2.9 | Precise auth-failure messages (rejected token/key, missing credentials, incompatible method) | Core | `CredentialContext` |
 
 ## 3. Git operations

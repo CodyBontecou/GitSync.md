@@ -1,27 +1,34 @@
-GitSync.md przenosi prawdziwą pracę z Git na Androida. Połącz konto GitHub, klonuj repozytoria do pamięci aplikacji, przeglądaj zmiany i bezpiecznie synchronizuj kod lub pliki markdown z telefonu.
+GitSync.md to klient Git do notatek Markdown na telefonie, tablecie i składanym urządzeniu z Androidem. Przechowuj lokalną kopię roboczą sejfu z notatkami lub dowolnego innego repozytorium Git, edytuj pliki, przeglądaj różnice i sam decyduj, co zatwierdzić (commit), pobrać (pull) i wypchnąć (push).
 
-STWORZONY DO PRAWDZIWYCH REPOZYTORIÓW
-- Przeglądaj repozytoria GitHub po zalogowaniu przez OAuth lub osobisty token dostępu
-- Klonuj projekty bezpośrednio do pamięci aplikacji na Androidzie
-- Wykonuj operacje Git bez systemowego pliku binarnego git
+NAJPIERW SPRAWDŹ SWÓJ SEJF
+Pobierz aplikację i sprawdź repozytorium przed zakupem. Sprawdzenie weryfikuje łączność i wybraną gałąź. W przypadku obsługiwanych połączeń z GitHub może też zbadać uprawnienia do zapisu, rozmiar repozytorium, użycie Git LFS i folder Obsidian. Sprawdzenia, których nie da się ukończyć, są oznaczone w aplikacji.
 
-SYNCHRONIZUJ BEZ OBAW
-- Sprawdzaj gałąź, stan czysty lub zmodyfikowany, pliki w stage i pliki nieśledzone
-- Bezpiecznie wykonuj pull po sprawdzeniu stanu repozytorium
-- Przeglądaj diffy linia po linii przed odrzuceniem lub zacommitowaniem zmian
-- Commituj i pushuj lokalne zmiany z powrotem do zdalnego repozytorium
+Jednorazowy zakup Full Access w Google Play odblokowuje klonowanie, łączenie i publikowanie sejfów. Bez subskrypcji. Przed potwierdzeniem Google Play pokazuje aktualną cenę w Twojej walucie i umożliwia przywracanie kwalifikujących się zakupów.
 
-LOKALNY ZESTAW NARZĘDZI GIT
-- Dodawaj i usuwaj pojedyncze pliki ze stage
+PRACUJ ZE SWOIMI PLIKAMI
+- Sklonuj repozytorium lub połącz istniejącą lokalną kopię roboczą Git
+- Korzystaj z pamięci aplikacji lub obsługiwanych folderów urządzenia z wymaganym dostępem do pamięci
+- Przeglądaj, twórz, zmieniaj nazwy i edytuj notatki Markdown oraz inne pliki, z podglądem Markdown
+- Przeglądaj różnice wiersz po wierszu oraz przygotowuj pojedyncze pliki do commita lub cofaj ich przygotowanie
+- Twórz commity lokalnie, pobieraj zmiany zdalne i wypychaj swoje commity
+
+ZACHOWAJ KONTROLĘ NAD HISTORIĄ
 - Twórz, przełączaj, scalaj i usuwaj gałęzie
-- Rozwiązuj konflikty, wybierając wersję ours, theirs lub ręcznie
-- Przeglądaj historię, twórz i przywracaj stashe oraz zarządzaj tagami
+- Rozwiązuj konflikty, wybierając jedną z wersji lub edytując ręcznie
+- Przeglądaj commity i stashe oraz zarządzaj tagami
+- Sprawdzaj nieodwracalne operacje przed odrzuceniem pracy lub usunięciem stasha
+- Przeglądaj punkty końcowe, transfery i blokady Git LFS, gdy repozytorium z nich korzysta
 
-ZAPROJEKTOWANY Z MYŚLĄ O URZĄDZENIACH MOBILNYCH
-- Szybki interfejs w Jetpack Compose
-- Tryb ciemny i jasny
-- Klonowanie do pamięci aplikacji dla zgodności z Androidem
-- Bezpłatne pobranie z jednorazowym zakupem pełnego dostępu w aplikacji przez Google Play
-- Bez reklam i bez subskrypcji
+SYNCHRONIZUJ SEJF OBSIDIAN PRZEZ GIT
+Sklonuj swój sejf Obsidian z GitHub lub innego hosta Git, z pełną historią, do folderu, który Obsidian na Androidzie może otworzyć. Dalej może przejąć wtyczka Obsidian Git. Logowanie działa przez GitHub, SSH lub token, bez terminala i plików konfiguracyjnych. GitSync.md może też przestać śledzić pliki obszaru roboczego Obsidian, które zmieniają się na każdym urządzeniu. To samo działa dla dowolnego folderu z notatkami Markdown: synchronizuj go między urządzeniami z czytelną kontrolą wersji. Każda zmiana to commit, który możesz przejrzeć, więc widzisz, co się zmieniło i kiedy.
 
-GitSync.md jest stworzony dla programistów, autorów i wszystkich, którzy zarządzają plikami opartymi na GitHub na Androidzie. W przypadku prywatnych repozytoriów zaloguj się przez GitHub lub podaj osobisty token dostępu. Tokeny są przechowywane lokalnie na Twoim urządzeniu.
+ŁĄCZ SIĘ PO SWOJEMU
+Przeglądaj repozytoria GitHub przez OAuth lub osobisty token dostępu. Łącz się z innymi obsługiwanymi hostami Git przez adres URL, używając danych logowania HTTPS lub kluczy SSH. Dane logowania są przechowywane na urządzeniu; zaufanie do serwerów SSH i osobny dostęp do punktów końcowych LFS wymagają wyraźnego potwierdzenia.
+
+OPCJONALNA SYNCHRONIZACJA W TLE
+Wybierz repozytoria i gałęzie, które mogą synchronizować się w tle, z warunkami dotyczącymi Wi-Fi i ładowania. To Android decyduje, kiedy uruchamiane są zadania w tle, a ograniczenia baterii lub sieci mogą je opóźnić. GitHub Push Sync wymaga GitSync.md GitHub App i zgodnego połączenia; lokalne zmiany lub rozbieżne historie mogą wymagać przeglądu w otwartej aplikacji.
+
+STWORZONY DLA ANDROIDA
+Jasny i ciemny motyw, adaptacyjne układy dla telefonów, tabletów i urządzeń składanych oraz lokalne operacje Git bez systemowego pliku binarnego Git. Dostawców dokumentów w chmurze, którzy nie udostępniają zapisywalnych folderów systemu plików, nie można używać jako kopii roboczych Git.
+
+GitSync.md to niezależna aplikacja, niepowiązana z GitHub ani Obsidian.

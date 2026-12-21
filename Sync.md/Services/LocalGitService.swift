@@ -2076,6 +2076,13 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
     }
 
     func clone(remoteURL: String, pat: String, branch: String? = nil) async throws -> LocalCloneResult {
+        #if DEBUG
+        if let simulated = try await UITestSSHHostKeyFixture.cloneIfRequested(
+            remoteURL: remoteURL, localURL: localURL, branch: branch
+        ) {
+            return simulated
+        }
+        #endif
         let trimmedBranch = branch?.trimmingCharacters(in: .whitespacesAndNewlines)
         let selectedBranch = trimmedBranch?.isEmpty == false ? trimmedBranch : nil
         if let selectedBranch, let issue = GitBranchName.validationMessage(selectedBranch) {

@@ -1,27 +1,34 @@
-GitSync.md menghadirkan alur kerja Git sungguhan ke Android. Hubungkan GitHub, clone repositori ke penyimpanan aplikasi, periksa perubahan, dan sinkronkan kode atau markdown dengan aman dari ponsel Anda.
+GitSync.md adalah klien Git untuk catatan Markdown di ponsel, tablet, dan perangkat lipat Android Anda. Simpan salinan kerja lokal vault catatan Anda atau repositori Git lainnya, edit file, tinjau diff, dan pilih apa yang akan di-commit, di-pull, dan di-push.
 
-DIBUAT UNTUK REPO SUNGGUHAN
-- Jelajahi repositori GitHub setelah masuk dengan OAuth atau personal access token
-- Clone proyek langsung ke penyimpanan aplikasi Android
-- Jalankan operasi Git tanpa memerlukan binary git sistem
+PERIKSA VAULT ANDA DULU
+Unduh aplikasinya dan periksa repositori sebelum membeli. Pemeriksaan ini memverifikasi konektivitas dan cabang yang dipilih. Untuk koneksi GitHub yang didukung, pemeriksaan juga dapat mengecek akses tulis, ukuran repositori, penggunaan Git LFS, dan folder Obsidian. Pemeriksaan yang tidak dapat diselesaikan akan ditandai di aplikasi.
 
-SINKRONKAN DENGAN YAKIN
-- Lihat branch, status bersih atau berubah, file yang di-stage, dan file yang tidak dilacak
-- Pull dengan aman setelah memeriksa status repositori
-- Tinjau diff baris demi baris sebelum membuang atau meng-commit perubahan
-- Commit dan push perubahan lokal kembali ke remote Anda
+Pembelian Akses Penuh satu kali melalui Google Play membuka kloning, penautan, dan penerbitan vault. Tidak ada langganan. Google Play menampilkan harga terkini dalam mata uang Anda sebelum Anda mengonfirmasi dan mendukung pemulihan pembelian yang memenuhi syarat.
 
-TOOLKIT GIT LOKAL
-- Stage dan unstage file satu per satu
-- Buat, pindah, merge, dan hapus branch
-- Selesaikan konflik dengan pilihan ours, theirs, atau manual
-- Lihat riwayat, buat dan pulihkan stash, serta kelola tag
+BEKERJA DENGAN FILE ANDA
+- Clone repositori atau tautkan salinan kerja Git lokal yang sudah ada
+- Gunakan penyimpanan aplikasi atau folder perangkat yang didukung dengan akses penyimpanan yang diperlukan
+- Jelajahi, buat, ganti nama, dan edit catatan Markdown serta file lainnya, dengan pratinjau Markdown
+- Tinjau diff baris demi baris, lalu siapkan file satu per satu atau batalkan persiapannya
+- Commit secara lokal, pull perubahan remote, dan push commit Anda
 
-DIRANCANG UNTUK PERANGKAT SELULER
-- Antarmuka Jetpack Compose yang cepat
-- Mode gelap dan terang
-- Lokasi clone di penyimpanan aplikasi untuk kompatibilitas Android
-- Unduh gratis dengan pembelian dalam aplikasi Full Access sekali bayar melalui Google Play
-- Tanpa iklan dan tanpa langganan
+TETAP KENDALIKAN RIWAYAT ANDA
+- Buat, pindah, gabungkan, dan hapus cabang
+- Selesaikan konflik dengan memilih salah satu versi atau mengedit secara manual
+- Jelajahi commit, tinjau stash, dan kelola tag
+- Tinjau tindakan destruktif sebelum membuang pekerjaan atau menghapus stash
+- Tinjau endpoint, transfer, dan kunci Git LFS saat repositori Anda menggunakannya
 
-GitSync.md dibuat untuk developer, penulis, dan siapa pun yang mengelola file berbasis GitHub di Android. Untuk repositori privat, masuk dengan GitHub atau berikan personal access token. Token disimpan secara lokal di perangkat Anda.
+SINKRONKAN VAULT OBSIDIAN ANDA DENGAN GIT
+Clone vault Obsidian Anda dari GitHub atau host Git lain, lengkap dengan seluruh riwayatnya, ke folder yang dapat dibuka oleh Obsidian di Android. Dari sana, plugin Obsidian Git dapat mengambil alih. Login dapat dilakukan dengan GitHub, SSH, atau token, tanpa terminal atau file konfigurasi. GitSync.md juga dapat berhenti melacak file workspace Obsidian yang berubah di setiap perangkat. Hal yang sama berlaku untuk folder catatan Markdown apa pun: sinkronkan di antara perangkat Anda dengan kontrol versi yang dapat Anda baca. Setiap perubahan adalah commit yang dapat Anda tinjau, sehingga Anda dapat melihat apa yang berubah dan kapan.
+
+TERHUBUNG DENGAN CARA ANDA
+Jelajahi repositori GitHub dengan OAuth atau token akses pribadi. Hubungkan host Git lain yang didukung melalui URL menggunakan kredensial HTTPS atau kunci SSH. Kredensial disimpan di perangkat Anda; kepercayaan server SSH dan akses endpoint LFS terpisah ditinjau secara eksplisit.
+
+SINKRONISASI LATAR BELAKANG OPSIONAL
+Pilih repositori dan cabang yang boleh disinkronkan di latar belakang, dengan syarat Wi-Fi dan pengisian daya. Android menentukan kapan tugas latar belakang berjalan, dan pembatasan baterai atau jaringan dapat menundanya. GitHub Push Sync memerlukan GitHub App GitSync.md dan koneksi yang kompatibel; edit lokal atau riwayat yang telah menyimpang dapat memerlukan peninjauan di latar depan.
+
+DIBUAT UNTUK ANDROID
+Tema terang dan gelap, tata letak adaptif untuk ponsel, tablet, dan perangkat lipat, serta operasi Git lokal tanpa biner Git sistem. Penyedia dokumen cloud yang tidak menyediakan folder sistem file yang dapat ditulisi tidak dapat digunakan sebagai salinan kerja Git.
+
+GitSync.md adalah aplikasi independen dan tidak berafiliasi dengan GitHub atau Obsidian.
