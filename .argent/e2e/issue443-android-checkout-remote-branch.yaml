@@ -1,0 +1,33 @@
+# Issue #443, Android: Switch on a branch under "Only on origin" creates a local tracking
+# branch of that name and checks it out. The row leaves the remote list and appears under
+# "On this phone" with its upstream.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The
+# debug-only fixture link syncmd://qa-fixture/remote-only-branch (debug/QaFixtures.kt) rebuilds
+# the app's own sample repository (files/sample-workspace) with a clean tree and a branch
+# feature/remote-only that exists only on its on-device remote, marks onboarding finished and
+# opens the sample vault. The open-url step is this state setup, not navigation.
+# Side effects: replaces the debug app's sample workspace and leaves it on feature/remote-only.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/remote-only-branch
+  - await: { visible: { id: vault-tab-git }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault-tab-git }
+  - await: { visible: { id: git-open-branches }, timeout: 10000 }
+  - tap: { id: git-open-branches }
+  - await: { visible: { id: git-branches-screen }, timeout: 10000 }
+  - await: { visible: { id: "git-remote-branch-origin/feature/remote-only" }, timeout: 10000 }
+  - assert: { hidden: { id: "git-branch-feature/remote-only" } }
+  - echo: Clean tree. Tap Switch on the remote-only branch
+  - tap: { id: "git-remote-branch-switch-origin/feature/remote-only" }
+  - await: { visible: { id: "git-branch-feature/remote-only" }, timeout: 15000 }
+  - await: { hidden: { id: "git-remote-branch-origin/feature/remote-only" }, timeout: 10000 }
+  - assert: { hidden: { id: git-cant-switch } }
+  - echo: The new local branch is current and tracks origin
+  - assert: { visible: { text: tracking origin/feature/remote-only } }
+  - assert: { hidden: { id: "git-branch-switch-feature/remote-only" } }
