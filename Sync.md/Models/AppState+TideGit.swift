@@ -270,6 +270,61 @@ extension AppState {
         }
     }
 
+    // MARK: - Reset
+
+    /// Moves the current branch to `oid` (`git reset --soft|--mixed|--hard`),
+    /// or to the remote-tracking branch when `oid` is nil. A hard reset first
+    /// stashes uncommitted work when `stashFirst` is set; the stash runs
+    /// against the live working copy, not the cached status.
+    @discardableResult
+    func resetBranch(repoID: UUID, to oid: String?, mode: GitResetMode, stashFirst: Bool) async -> Bool {
+        guard let repo = repo(id: repoID), repo.isCloned, !isDemoMode else { return false }
+        isSyncing = true
+        syncingRepoID = repoID
+        syncProgress = String(localized: "Resetting branch...")
+        defer { isSyncing = false; syncingRepoID = nil }
+        do {
+            let repository = try serializedRepository(repoID: repoID)
+            markRepositoryMutated(repoID: repoID)
+            try await repository.withLease { git in
+                if mode == .hard, stashFirst {
+                    do {
+                        _ = try await git.saveStash(
+                            message: String(localized: "Before reset · \(Date().formatted(date: .abbreviated, time: .shortened))"),
+                            authorName: repo.authorName,
+                            authorEmail: repo.authorEmail,
+                            includeUntracked: true
+                        )
+                    } catch LocalGitError.stashNothingToSave {
+                        // Nothing uncommitted to keep.
+                    }
+                }
+                if let oid {
+                    try await git.resetCurrentBranch(to: oid, mode: mode)
+                } else {
+                    try await git.resetToRemote()
+                }
+            }
+            markRepositoryMutated(repoID: repoID)
+            clearCommitHistoryCache(for: repoID)
+            await loadStashes(repoID: repoID)
+            await loadBranches(repoID: repoID)
+            detectChanges(repoID: repoID)
+            await loadCommitHistory(repoID: repoID, pageSize: 30, reset: true)
+            return true
+        } catch {
+            showError(error, category: "reset")
+            detectChanges(repoID: repoID)
+            return false
+        }
+    }
+
+    /// Commits a reset to `oid` would drop, and whether any are already pushed.
+    func resetPreview(repoID: UUID, to oid: String) async -> LocalGitService.ResetPreview? {
+        guard let repository = try? serializedRepository(repoID: repoID) else { return nil }
+        return try? await repository.withLease { try await $0.resetPreview(to: oid) }
+    }
+
     // MARK: - File history & commit lookup
 
     func fileHistory(repoID: UUID, path: String, limit: Int = 50) async -> [GitCommitSummary] {

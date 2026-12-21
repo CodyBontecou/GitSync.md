@@ -30,3 +30,15 @@ struct GitCommitDetail: Codable, Sendable, Equatable {
     let parentOIDs: [String]
     let changedFiles: [GitCommitFileChange]
 }
+
+/// How far `git reset` goes when it moves the current branch.
+enum GitResetMode: String, Sendable, CaseIterable, Identifiable {
+    /// Move the branch only; the undone commits' changes stay staged.
+    case soft
+    /// Move the branch and unstage; the changes stay in the files.
+    case mixed
+    /// Move the branch and make the files match; uncommitted work is lost.
+    case hard
+
+    var id: String { rawValue }
+}

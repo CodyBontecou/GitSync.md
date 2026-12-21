@@ -2524,3 +2524,7 @@ Post-build workspace check: three theme inputs (`BrutalDesignSystem.kt`, `Theme.
   - declarations on the free listing
   - unpublishing `md.gitsync.md`
   - Play links on the website and the FCM relay package restriction
+
+## Pending: reset branch (iOS 3.0.x, issue #439)
+
+iOS can reset the current branch to a chosen commit (soft, mixed or hard) and reset to the remote-tracking branch. Android uses JGit, a separate Git layer, so it has no reset yet. It needs the same three modes, a reset-to-remote action shown when diverged, a hard-reset confirmation with a stash offer, and a warning when pushed commits are dropped.
