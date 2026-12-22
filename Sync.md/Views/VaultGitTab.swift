@@ -1207,6 +1207,7 @@ struct CommitDetailSheet: View {
                     }
                     Button { showReset = true } label: {
                         TideValueRow(title: String(localized: "Reset branch to here…"), value: "", showsChevron: false)
+                            .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .disabled(state.isSyncing)
