@@ -1,0 +1,30 @@
+# What's New version rows show the changelog date formatted for the device locale, after the
+# LocalConfiguration change in ui/screens/WhatsNewSheet.kt (Kotlin 2.5 migration, PR #316).
+#
+# Prerequisites: the DEBUG build of GitSync.md for Android (com.bontecou.syncmd.debug) installed on
+# an Android emulator or device with an en-US locale. The debug-only fixture link
+# `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=light` (debug/QaFixtures.kt, debug manifest
+# only) marks onboarding finished and pretends the last seen version was 1.1.2, so the sheet opens
+# with the unseen versions from android/CHANGELOG.android.md. The open-url step is state setup.
+#
+# Covers: the sheet opens without a crash, the 1.1.4 row exists and its date reads "Nov 21, 2026"
+# (the 2026-11-21 entry, medium date style in the device locale).
+#
+# Side effects: rewrites the app_guide preferences in the debug app (onboarding completed, seen-notes
+# keys); repositories and accounts are untouched; the appearance override ends with the process.
+# Coordinate exceptions: none.
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Restart the GitSync.md debug build
+  - launch: com.bontecou.syncmd.debug
+  - echo: "Debug fixture (state setup): last seen 1.1.2. Expect the What's New sheet"
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/whats-new?from=1.1.2&appearance=light
+  - await: { visible: { id: whatsNew.title }, timeout: 15000 }
+  - await: { idle: true }
+  - await: { visible: { id: whatsNew.version.1.1.4 } }
+  - echo: Expect the 1.1.4 row to carry its date in the device locale
+  - await: { visible: { text: "Nov 21, 2026" } }
