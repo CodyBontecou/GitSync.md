@@ -43,6 +43,8 @@ steps:
       condition: visible
       selector: { identifier: commit.resetBranch }
       timeoutMs: 8000
+  # A tap while the sheet is still presenting is swallowed.
+  - await: { idle: true }
   - tap: { id: commit.resetBranch }
   - tool: await-ui-element
     args:
