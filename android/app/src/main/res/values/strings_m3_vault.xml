@@ -70,6 +70,7 @@
     <string name="vault_m3_pulled">Up to date with %1$s</string>
     <string name="vault_m3_branch_pushed">Pushed your commits to the new branch %1$s</string>
     <string name="vault_m3_merge_conflicts">Pulling found conflicts. Resolve them, then push.</string>
+    <string name="vault_m3_undo">Undo</string>
     <string name="vault_m3_dismiss">Dismiss</string>
 
     <!-- Notification -->

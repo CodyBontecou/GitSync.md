@@ -59,7 +59,8 @@ data class SyncStep(val id: SyncStepId, val state: SyncStepState = SyncStepState
 /** How a sync ended. */
 sealed interface VaultSyncResult {
     /** [attention]: the pull finished but left something to look at (e.g. LFS files not downloaded). */
-    data class Done(val message: UiText, val attention: Boolean = false, val queued: Boolean = false) : VaultSyncResult
+    data class Done(val message: UiText, val attention: Boolean = false, val queued: Boolean = false,
+        /** Offline commit: what Undo resets. */ val undo: UndoCommit? = null) : VaultSyncResult
     /** The remote refused the push: show the inline Push rejected state. */
     data class Rejected(val divergence: RemoteDivergence?, val gitLine: String) : VaultSyncResult
     /** Pull needs the local changes committed first (the existing resolve flow). */
@@ -135,9 +136,10 @@ class VaultSyncRunner @Inject constructor(
         begin(SyncStepId.COMMIT)
         val author = authors.resolve(path)
         diffService.commit(path, message, author.first, author.second).getOrThrow()
-        val sha = historyService.getLatestCommit(path).getOrNull()?.shortHash
+        val latest = historyService.getLatestCommit(path).getOrNull()
+        val sha = latest?.shortHash
         done(SyncStepId.COMMIT, sha)
-        if (!online()) return@start queued(path, QueuedOp.PUSH, sha)
+        if (!online()) return@start queued(path, QueuedOp.PUSH, sha, latest)
         pushSteps()
     }
 
@@ -263,6 +265,18 @@ class VaultSyncRunner @Inject constructor(
         VaultSyncResult.Done(UiText.res(R.string.vault_m3_branch_pushed, name))
     }
 
+    /** Undo on an offline commit's result: reset the commit and drop its queue entry. */
+    fun undo(path: String, undo: UndoCommit) {
+        if (isRunning(path)) return
+        scope.launch {
+            OfflineCommitUndo(historyService, queue).undo(path, undo)
+                .onSuccess { dismiss(path) }
+                .onFailure { failure ->
+                    _runs.update { all -> all[path]?.let { all + (path to it.copy(result = VaultSyncResult.Failed(failure.gitOpsText(R.string.gitops_action_failed)))) } ?: all }
+                }
+        }
+    }
+
     fun cancel(path: String) { jobs[path]?.cancel() }
 
     /** Clears a finished run's result (banners, the rejected state). */
@@ -312,7 +326,8 @@ class VaultSyncRunner @Inject constructor(
         }
 
         /** Offline: remember the operation for when the connection returns. */
-        fun queued(path: String, op: QueuedOp, sha: String? = null): VaultSyncResult {
+        fun queued(path: String, op: QueuedOp, sha: String? = null, commit: com.bontecou.syncmd.data.models.Commit? = null): VaultSyncResult {
+            val earlier = queue.get(path)
             queue.enqueue(path, op)
             runCatching { OfflineQueueJobs.schedule(context) }
             val vault = java.io.File(path).name
@@ -321,7 +336,8 @@ class VaultSyncRunner @Inject constructor(
                 op == QueuedOp.PUSH && run().kind == VaultSyncKind.COMMIT_PUSH -> UiText.res(R.string.vault_m3_committed_queued_no_sha, vault)
                 else -> UiText.res(R.string.vault_m3_offline_queued, vault)
             }
-            return VaultSyncResult.Done(message, queued = true)
+            val undo = commit?.parentHashes?.firstOrNull()?.let { UndoCommit(commit.hash, it, clearsQueue = earlier == null) }
+            return VaultSyncResult.Done(message, queued = true, undo = undo)
         }
 
         suspend fun pushSteps(): VaultSyncResult {
