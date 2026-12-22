@@ -1211,8 +1211,8 @@ struct CommitDetailSheet: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(state.isSyncing)
-                    .padding(.top, 18)
                     .e2eIdentifier("commit.resetBranch")
+                    .padding(.top, 18)
                 } else {
                     ProgressView().tint(Tide.ink).frame(maxWidth: .infinity, minHeight: 120)
                 }
