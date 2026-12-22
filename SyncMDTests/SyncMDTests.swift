@@ -16193,3 +16193,32 @@ final class GitLFSResumableDownloadTests: XCTestCase {
         XCTAssertEqual(info.commitSHA, remoteSHA)
     }
 }
+
+
+final class NewFileTemplateTests: XCTestCase {
+    func testFillsPlaceholdersWithPOSIXLocale() {
+        var c = DateComponents(); c.year = 2026; c.month = 3; c.day = 7; c.hour = 9; c.minute = 5
+        let now = Calendar(identifier: .gregorian).date(from: c)!
+        let out = NewFileSheet.fillTemplate("# {{title}}\n{{date}} {{time}} {{title}}", title: "standup", now: now)
+        XCTAssertEqual(out, "# standup\n2026-03-07 09:05 standup")
+    }
+
+    func testLoadsOnlyEligibleTemplatesSortedByName() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("tpl-\(UUID().uuidString)")
+        let folder = root.appendingPathComponent("Templates")
+        try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+        try "b".write(to: folder.appendingPathComponent("Zed.md"), atomically: true, encoding: .utf8)
+        try "a".write(to: folder.appendingPathComponent("alpha.MD"), atomically: true, encoding: .utf8)
+        try "x".write(to: folder.appendingPathComponent("notes.txt"), atomically: true, encoding: .utf8)
+        try String(repeating: "x", count: NewFileSheet.maxTemplateBytes + 1)
+            .write(to: folder.appendingPathComponent("big.md"), atomically: true, encoding: .utf8)
+        try fm.createSymbolicLink(at: folder.appendingPathComponent("link.md"), withDestinationURL: folder.appendingPathComponent("Zed.md"))
+        try fm.createDirectory(at: folder.appendingPathComponent("dir.md"), withIntermediateDirectories: false)
+        let found = NewFileSheet.readTemplates(vaultRoot: root)
+        XCTAssertEqual(found.map(\.name), ["alpha", "Zed"])
+        XCTAssertEqual(found.map(\.content), ["a", "b"])
+        XCTAssertEqual(NewFileSheet.readTemplates(vaultRoot: folder), [])
+    }
+}

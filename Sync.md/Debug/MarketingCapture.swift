@@ -596,6 +596,12 @@ enum MarketingDemoSeeder {
                 try "# \(name)\n".write(to: url, atomically: true, encoding: .utf8)
                 try fileManager.setAttributes([.modificationDate: Date(timeIntervalSince1970: time)], ofItemAtPath: url.path)
             }
+            if ProcessInfo.processInfo.arguments.contains("-UITestTemplates") {
+                let templates = vaultDirectory.appendingPathComponent("templates", isDirectory: true)
+                try fileManager.createDirectory(at: templates, withIntermediateDirectories: true)
+                try "# {{title}}\n\nDate: {{date}} {{time}}\n\n## Agenda\n"
+                    .write(to: templates.appendingPathComponent("meeting.md"), atomically: true, encoding: .utf8)
+            }
             try "# Meeting Notes\n\nSample notes for the GitSync.md screenshot demo.\n"
                 .write(
                     to: notesDirectory.appendingPathComponent("meeting-notes.md"),

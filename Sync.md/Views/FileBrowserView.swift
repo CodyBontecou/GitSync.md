@@ -302,7 +302,7 @@ struct FileBrowserListing: View {
         }
         .sheet(isPresented: $showNewFile) {
             if let currentURL {
-                NewFileSheet(directoryURL: currentURL, folderLabel: folderLabel, vaultName: vaultName, accessIssue: {
+                NewFileSheet(directoryURL: currentURL, folderLabel: folderLabel, vaultName: vaultName, vaultRootURL: vaultURL, accessIssue: {
                     self.currentURL?.standardizedFileURL == currentURL.standardizedFileURL
                         ? nil : AppState.VaultAccessError.unavailableFolder.localizedDescription
                 }) { url, isFolder in
