@@ -229,6 +229,7 @@ fun FilesScreen(
                 state.entries.isEmpty() && !state.isLoading && state.error == null -> FilesEmptyState()
                 state.entries.isEmpty() && state.isLoading -> Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) { M3Spinner(size = 24.dp, color = c.onVar) }
             }
+            val firstFileIndex = state.entries.indexOfFirst { !it.isDirectory }
             LazyColumn(
                 Modifier.fillMaxSize().testTag("files-list"),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 112.dp),
@@ -242,6 +243,7 @@ fun FilesScreen(
                         enabled = !state.isMutating,
                         menuOpen = actionsFor == entry.path,
                         fetching = entry.path in state.fetching,
+                        firstFile = index == firstFileIndex,
                         onOpen = { if (entry.isDirectory) onOpenDirectory(entry.path) else onOpenFile(entry.path) },
                         onLongPress = { actionsFor = entry.path },
                         onDismissMenu = { actionsFor = null },
@@ -345,6 +347,7 @@ private fun FileRow(
     onRename: () -> Unit,
     onHistory: () -> Unit,
     onDelete: () -> Unit,
+    firstFile: Boolean = false,
 ) {
     val c = M3.colors
     val pointer = insight?.lfsPointer
@@ -357,7 +360,7 @@ private fun FileRow(
         else -> stringResource(R.string.files_m3_meta, fileAgeLabel(insight.lastModified), fileSizeLabel(entry.size))
     }
     val actionsLabel = stringResource(R.string.files_m3_actions_for, entry.name)
-    Box(Modifier.fillMaxWidth().m3GroupedItem(index, count, c.cLow)) {
+    Box(Modifier.fillMaxWidth().m3GroupedItem(index, count, c.cLow).then(if (firstFile) Modifier.testTag("files-first-file-${entry.path}") else Modifier)) {
         Row(
             Modifier
                 .fillMaxWidth()
