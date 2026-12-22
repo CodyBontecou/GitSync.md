@@ -1,11 +1,13 @@
 ---
-status: active
+status: merged
 covers: [pr#472, issue#324]
 tested: 60dd6fa97b8e99eb0162982487d8261a233b80fe
 updated: 2026-12-22
 ---
 
 # SSH host-key trust prompt after Check & clone
+
+Merged in 21f63484c9ca5c65e4ee756906b9c18e6d9ad32e (#472).
 
 A user reported (via #324 and email) that after paying for Full Access the clone failed with an SSH key message that "flashes by" and no way to accept the fingerprint.
 
