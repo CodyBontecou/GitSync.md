@@ -193,6 +193,7 @@ struct AddRepoView: View {
                 }
             }
             .unlockGate($pendingUnlock, context: $unlockContext)
+            .sshHostKeyTrustAlert()
             // Follow the account's identity (sign-in, account switch) unless
             // the user typed their own value: replace empty or prefilled text.
             .onChange(of: state.defaultAuthorName) { oldValue, newValue in
