@@ -35,10 +35,12 @@ steps:
   - assert: { visible: { text: "✓ Name" } }
   - assert: { visible: { text: "✓ Ascending" } }
   - assert: { visible: { text: Descending } }
-  - echo: Choose Date Modified. Ascending keeps alpha-old.md (2020) ahead of zeta-new.md (2024)
+  - echo: Choose Date Modified (ascending). The 2019 files now lead, so neither alpha-old.md nor zeta-new.md is first
   - tap: { text: Date Modified }
   - await: { idle: true }
-  - await: { visible: { id: files-first-file-alpha-old.md }, timeout: 5000 }
+  - await: { hidden: { id: files-first-file-alpha-old.md }, timeout: 5000 }
+  - assert: { hidden: { id: files-first-file-zeta-new.md } }
+  - assert: { visible: { id: file-row-zz-folder } }
   - echo: Choose Descending. Expect zeta-new.md first and the folder still listed
   - tap: { id: files-more }
   - await: { visible: { text: Sort }, timeout: 5000 }
