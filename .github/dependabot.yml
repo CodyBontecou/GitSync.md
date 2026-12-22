@@ -44,6 +44,15 @@ updates:
     groups:
       swift-minor-patch:
         update-types: [minor, patch]
+    # Transitive pins of Citadel (0.12.x): it requires swift-nio-ssh
+    # 0.3.4..<0.4.0, which requires swift-crypto <4. Bumps past those can't
+    # resolve: Xcode silently re-resolves them (seen with #300 and #428).
+    # Drop these once Citadel widens its ranges.
+    ignore:
+      - dependency-name: "github.com/apple/swift-crypto"
+        versions: [">= 4.0.0"]
+      - dependency-name: "github.com/wellz26/swift-nio-ssh"
+        versions: [">= 0.4.0"]
 
   - package-ecosystem: npm
     directories:
