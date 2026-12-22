@@ -142,4 +142,36 @@ final class ResetBranchTests: XCTestCase {
         try? await service.resetCurrentBranch(to: first, mode: .hard)
         XCTAssertEqual(try head(), third)
     }
+
+    func testHardResetDropsStagedNewFileButKeepsUntrackedFile() async throws {
+        try "staged\n".write(to: root.appendingPathComponent("c.md"), atomically: true, encoding: .utf8)
+        try await service.stage(path: "c.md")
+        try "loose\n".write(to: root.appendingPathComponent("loose.md"), atomically: true, encoding: .utf8)
+        try await service.resetCurrentBranch(to: third, mode: .hard)
+        XCTAssertNil(text("c.md"))
+        XCTAssertEqual(text("loose.md"), "loose\n")
+        XCTAssertEqual(try head(), third)
+    }
+
+    func testResetToCurrentCommitDropsNothing() async throws {
+        let preview = try await service.resetPreview(to: third)
+        XCTAssertEqual(preview.droppedCommitCount, 0)
+        try await service.resetCurrentBranch(to: third, mode: .mixed)
+        XCTAssertEqual(try head(), third)
+        XCTAssertEqual(text("a.md"), "three\n")
+    }
+
+    func testResetRefusedOnDetachedHead() async throws {
+        var repo: OpaquePointer?
+        defer { git_repository_free(repo) }
+        XCTAssertEqual(git_repository_open(&repo, root.path), 0)
+        var oid = git_oid()
+        XCTAssertEqual(git_oid_fromstr(&oid, second), 0)
+        XCTAssertEqual(git_repository_set_head_detached(repo, &oid), 0)
+        do {
+            try await service.resetCurrentBranch(to: first, mode: .hard)
+            XCTFail("Expected refusal")
+        } catch LocalGitError.detachedHead {}
+        XCTAssertEqual(try head(), second)
+    }
 }
