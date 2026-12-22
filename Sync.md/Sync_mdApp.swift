@@ -85,14 +85,20 @@ struct Sync_mdApp: App {
             defaults.removeObject(forKey: "syncStates.authExpiredRepoIDs.v1")
             defaults.removeObject(forKey: "syncStates.authExpiredAt.v1")
         }
-        if ProcessInfo.processInfo.arguments.contains("-UITestUnlockSheet") {
+        // Full Access e2e tests (.argent/e2e/issue440-*.yaml): fresh,
+        // onboarded app; the unlock state itself comes from AppUnlock.
+        if ProcessInfo.processInfo.arguments.contains("-UITestUnlockSheet")
+            || ProcessInfo.processInfo.arguments.contains("-UITestFullAccess") {
             let defaults = UserDefaults.standard
-            defaults.set(true, forKey: "hasSeenOnboarding")
-            defaults.set(true, forKey: "hasCompletedOnboarding")
             // Fresh-install state: no vaults and no cached unlock, so Restore
             // has nothing to find unless the Apple Account owns the purchase.
             Self.resetPersistedAuthAndReposForUITest()
             defaults.removeObject(forKey: "appUnlock.reason")
+            // After the reset, which clears the onboarding flags.
+            defaults.set(true, forKey: "hasSeenOnboarding")
+            defaults.set(true, forKey: "hasCompletedOnboarding")
+            // A fresh sim would otherwise show What's New over the screen under test.
+            AppReleaseNotes.markCurrentVersionAsSeen(defaults: defaults)
         }
         #endif
         #if DEBUG

@@ -148,6 +148,14 @@ struct AddRepoView: View {
                 }
             }
             .onAppear {
+                #if DEBUG
+                // Full Access e2e: `-UITestOpen addRepo` lands on the remote step.
+                if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-UITestOpen"),
+                   i + 1 < ProcessInfo.processInfo.arguments.count,
+                   ProcessInfo.processInfo.arguments[i + 1] == "addRepo" {
+                    showManualEntry = true
+                }
+                #endif
                 if deviceKey == nil { deviceKey = DeviceSSHKeyService.load() }
                 if authorName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     authorName = state.defaultAuthorName
@@ -211,7 +219,17 @@ struct AddRepoView: View {
                 AddVaultBottomBar { resumePublicationCard(pending) }
             }
         case .remote:
-            AddVaultBottomBar { addButton }
+            AddVaultBottomBar {
+                addButton
+                if !unlock.isUnlocked {
+                    Text(String(localized: "Cloning, linking and publishing need a one-time Full Access unlock. Pay once for all your repos and future clones. Not per clone, not a subscription. You see the price before you pay."))
+                        .font(TideFont.sans(12.5, relativeTo: .footnote))
+                        .foregroundStyle(Tide.inkMid)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("addRepository.oneTimeNote")
+                }
+            }
         case .local:
             AddVaultBottomBar { addLocalRepoButton }
         }

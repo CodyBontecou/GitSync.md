@@ -1,0 +1,96 @@
+# Full Access note in the add-repo remote step. Expects: locked, the one-time note shows under the Check your vault button (also at an accessibility Dynamic Type size); unlocked, the note is gone and the button reads Check & clone.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR with no
+# purchase on its Apple Account. Local only; no repository is contacted
+# or cloned. No accounts or personal data.
+# Side effects: `-UITestFullAccess` marks onboarding complete, removes the app's
+# saved vaults and sign-in, and pins the unlock state for this launch only.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: "Locked: open the add-repo remote step"
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - locked
+          - -UITestOpen
+          - addRepo
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "addRepository.addAndClone"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "addRepository.oneTimeNote"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Check your vault"
+      timeoutMs: 20000
+  - echo: "Locked at accessibility Dynamic Type: the note is still visible"
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - locked
+          - -UITestOpen
+          - addRepo
+          - -UIPreferredContentSizeCategoryName
+          - UICTContentSizeCategoryAccessibilityXL
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "addRepository.oneTimeNote"
+      timeoutMs: 20000
+  - echo: "Unlocked: the note is hidden and the button says Check & clone"
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - unlocked
+          - -UITestOpen
+          - addRepo
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "addRepository.addAndClone"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Check & clone"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: "addRepository.oneTimeNote"
+      timeoutMs: 5000

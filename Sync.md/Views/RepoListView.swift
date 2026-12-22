@@ -283,6 +283,12 @@ struct RepoListView: View {
             }
             #if DEBUG
             .onAppear {
+                // Full Access e2e: `-UITestOpen settings|addRepo` opens that sheet.
+                let args = ProcessInfo.processInfo.arguments
+                if let i = args.firstIndex(of: "-UITestOpen"), i + 1 < args.count {
+                    if args[i + 1] == "settings" { showAppSettings = true }
+                    if args[i + 1] == "addRepo" { showAddRepo = true }
+                }
                 guard MarketingCapture.isActive,
                       !MarketingCaptureCoordinator.shared.hasStarted else { return }
                 MarketingCaptureCoordinator.shared.hasStarted = true
