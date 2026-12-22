@@ -22,11 +22,12 @@ steps:
   - await: { idle: true }
   - echo: Offline with one uncommitted edit. Commit & push
   - tap: { id: vault-commit }
-  - await: { visible: { id: commit-sheet-push }, timeout: 10000 }
-  - tap: { id: commit-sheet-push }
+  - await: { visible: { text: "Suggested from the diff" }, timeout: 10000 }
+  - tap: { text: "Update README" }
+  - tap: { text: "Commit & push" }
   - await: { visible: { id: vault-sync-done }, timeout: 20000 }
   - assert: { visible: { text: "Committed · syncs when online" } }
-  - echo: Back online. No tap: the queue replays after about 2 s and the push lands
+  - echo: Back online. No tap, the queue replays after about 2 s and the push lands
   - tool: open-url
     args:
       url: syncmd://qa-fixture/network?state=online

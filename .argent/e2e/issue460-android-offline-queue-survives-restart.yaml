@@ -1,9 +1,10 @@
 # Issue #460, Android: offline Pull and Push show "You're offline · <vault> · syncs when you're
 # back online"; the two different operations merge into one queued SYNC; the queue survives the
-# app being relaunched and is replayed when the connection returns.
+# app being killed and relaunched and is replayed when the connection returns.
 # Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale; the
 # debug-only fixture links in debug/QaFixtures.kt are the state setup (see
 # issue460-android-offline-commit-replay.yaml). remote-only-branch-dirty is the sample repository with one uncommitted edit.
+# The kill-process fixture simulates the system killing the app.
 # Side effects: replaces the debug app's sample workspace; commits and pushes in it (on-device remote only).
 version: 1
 requires:
@@ -25,10 +26,15 @@ steps:
   - tap: { id: vault-sync-dismiss }
   - echo: Offline Commit & push queues a PUSH; with the PULL it merges into one SYNC
   - tap: { id: vault-commit }
-  - await: { visible: { id: commit-sheet-push }, timeout: 10000 }
-  - tap: { id: commit-sheet-push }
+  - await: { visible: { text: "Suggested from the diff" }, timeout: 10000 }
+  - tap: { text: "Update README" }
+  - tap: { text: "Commit & push" }
   - await: { visible: { id: vault-sync-done }, timeout: 20000 }
   - assert: { visible: { text: "Committed · syncs when online" } }
-  - echo: Relaunch the app while still queued; the queue is saved, so it replays once online
+  - echo: Kill the app while the vault is still queued, then relaunch it
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/kill-process
   - launch: com.bontecou.syncmd.debug
-  - await: { visible: { text: "Pushed to origin/main" }, timeout: 30000 }
+  - echo: The saved queue replays by itself once the app is online. The vault ends in sync
+  - await: { visible: { text: "In sync" }, timeout: 40000 }
