@@ -26,4 +26,5 @@
         <exclude domain="sharedpref" path="lfs_endpoint_approvals.xml" />
     <exclude domain="sharedpref" path="repository_locations.xml" />
         <exclude domain="sharedpref" path="github_session.xml" />
+        <exclude domain="sharedpref" path="sync_md_offline_queue.xml" />
 </full-backup-content>
