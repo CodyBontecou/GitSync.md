@@ -85,6 +85,7 @@ struct ResetBranchModal: View {
                 }
                 .tint(Tide.synced)
                 .padding(.top, 10)
+                .e2eIdentifier("reset.stashToggle")
             }
 
             VStack(spacing: 8) {
@@ -95,7 +96,7 @@ struct ResetBranchModal: View {
                         BPrimaryButton(title: confirmTitle, isLoading: working, action: confirm)
                     }
                 }
-                .accessibilityIdentifier("reset.confirm")
+                .e2eIdentifier("reset.confirm")
                 BGhostButton(title: String(localized: "Cancel"), role: .cancel, action: onCancel)
                     .frame(maxWidth: .infinity)
                     .disabled(working)
@@ -151,6 +152,6 @@ struct ResetBranchModal: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(mode == option ? .isSelected : [])
-        .accessibilityIdentifier("reset.mode.\(option.rawValue)")
+        .e2eIdentifier("reset.mode.\(option.rawValue)")
     }
 }

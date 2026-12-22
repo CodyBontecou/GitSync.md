@@ -52,6 +52,7 @@ struct VaultGitTab: View {
                 NavigationLink { VaultStashesScreen(repoID: repoID) } label: {
                     TideValueRow(title: String(localized: "Stashes"), value: "\(state.stashesByRepo[repoID]?.count ?? 0)")
                 }
+                .e2eIdentifier("gitTab.stashes")
                 TideRowDivider()
                 NavigationLink { VaultTagsScreen(repoID: repoID) } label: {
                     TideValueRow(title: String(localized: "Tags"), value: "\(state.tagsByRepo[repoID]?.count ?? 0)")
@@ -258,7 +259,7 @@ struct VaultGitTab: View {
                     .buttonStyle(.plain)
                     .disabled(state.isSyncing)
                     .accessibilityHint(String(localized: "Discard local commits and changes so this branch matches the remote"))
-                    .accessibilityIdentifier("gitTab.resetToRemote")
+                    .e2eIdentifier("gitTab.resetToRemote")
                 }
             }
         }
@@ -796,6 +797,7 @@ struct VaultStashesScreen: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.message.isEmpty ? String(localized: "Stash \(entry.index)") : entry.message)
+                    .accessibilityIdentifier("stash.message.\(entry.index)")
                     .font(TideFont.body)
                     .foregroundStyle(Tide.ink)
                     .lineLimit(2)
@@ -1209,20 +1211,10 @@ struct CommitDetailSheet: View {
                     .buttonStyle(.plain)
                     .disabled(state.isSyncing)
                     .padding(.top, 18)
-                    .accessibilityIdentifier("commit.resetBranch")
+                    .e2eIdentifier("commit.resetBranch")
                 } else {
                     ProgressView().tint(Tide.ink).frame(maxWidth: .infinity, minHeight: 120)
                 }
-            }
-            .fullScreenCover(isPresented: $showReset) {
-                ResetBranchModal(
-                    repoID: repoID,
-                    targetOID: commit.oid,
-                    targetLabel: commit.shortOID,
-                    onFinished: { showReset = false; dismiss() },
-                    onCancel: { showReset = false }
-                )
-                .presentationBackground(.clear)
             }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -1232,6 +1224,17 @@ struct CommitDetailSheet: View {
                 }
             }
             .task { await state.loadCommitDetail(repoID: repoID, oid: commit.oid) }
+        }
+        .overlay {
+            if showReset {
+                ResetBranchModal(
+                    repoID: repoID,
+                    targetOID: commit.oid,
+                    targetLabel: commit.shortOID,
+                    onFinished: { showReset = false; dismiss() },
+                    onCancel: { showReset = false }
+                )
+            }
         }
     }
 

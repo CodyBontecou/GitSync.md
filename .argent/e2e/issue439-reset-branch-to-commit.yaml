@@ -1,0 +1,86 @@
+# Reset branch to a chosen commit (issue #439). The vault is one local commit
+# ("Local note") ahead of "Base state" with an uncommitted edit. In History, open
+# "Base state" and choose "Reset branch to here…": the modal shows the three
+# modes; Hard shows the loss warning and the stash toggle. Confirming closes
+# both sheets, leaves a "Before reset" stash and removes "Local note" from
+# History. The Git tab shows no "Reset to <remote>" button while the branch is
+# only ahead (not diverged).
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). Never run on a real phone: `-UITestGitToolsFixture ahead-dirty`
+# replaces the app's vault list. Local file:// remote under
+# /tmp/syncmd-uitest-fixtures; no network, accounts or personal data.
+# Side effects: resets the fixture area and Documents/git-tools-fixture.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, ahead-dirty]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.tab.git } }
+  - echo: Ahead only, so the Git tab offers no reset to remote
+  - tap: { id: vault.tab.git }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: gitTab.stashes }
+      timeoutMs: 8000
+  - assert: { hidden: { id: gitTab.resetToRemote } }
+  - tap: { id: vault.tab.history }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: history.commit.Local-note }
+      timeoutMs: 8000
+  - echo: Open the Base state commit and start a reset
+  - tap: { id: history.commit.Base-state }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: commit.resetBranch }
+      timeoutMs: 8000
+  - tap: { id: commit.resetBranch }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: reset.mode.hard }
+      timeoutMs: 8000
+  - assert: { visible: { id: reset.mode.soft } }
+  - assert: { visible: { id: reset.mode.mixed } }
+  - assert: { hidden: { id: reset.stashToggle } }
+  - echo: Hard shows the loss warning and the stash toggle
+  - tap: { id: reset.mode.hard }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: reset.stashToggle }
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { text: Reset and discard everything }
+      timeoutMs: 5000
+  - await: { idle: true }
+  - tap: { id: reset.confirm }
+  - echo: Both sheets close and the local commit is gone
+  - await: { hidden: { id: reset.confirm }, timeout: 20000 }
+  - await: { hidden: { id: commit.resetBranch }, timeout: 10000 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: history.commit.Base-state }
+      timeoutMs: 10000
+  - assert: { hidden: { id: history.commit.Local-note } }
+  - echo: A "Before reset" stash was saved
+  - tap: { id: vault.tab.git }
+  - tap: { id: gitTab.stashes }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector: { identifier: stash.message.0 }
+      expectedText: Before reset
+      timeoutMs: 8000
