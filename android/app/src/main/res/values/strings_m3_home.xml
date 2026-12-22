@@ -87,6 +87,7 @@
     <string name="m3home_offline_accent">We’ll catch up.</string>
     <string name="m3home_offline_meta">no connection · last checked %1$s</string>
     <string name="m3home_offline_meta_never">no connection</string>
+    <string name="m3home_offline_queued_op">Queued · syncs when online</string>
     <string name="m3home_offline_queued">↑%1$d queued</string>
     <string name="m3home_offline_last_known">last known: in sync</string>
     <string name="m3home_offline_last_known_behind">last known: ↓%1$d</string>
