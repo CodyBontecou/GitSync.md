@@ -88,6 +88,20 @@ jobs:
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
           restore-keys: ${{ steps.dd-key.outputs.prefix }}
 
+      - name: Resolve pinned Swift packages
+        # Check out exactly what Package.resolved pins, fetching revisions a
+        # reused DerivedData doesn't have yet (the build below skips fetches).
+        # Fails if the resolved file doesn't match the project.
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -derivedDataPath "$DERIVED_DATA" \
+            -disableAutomaticPackageResolution
+
       - name: Build for testing
         id: build
         timeout-minutes: 50
@@ -240,6 +254,20 @@ jobs:
           path: ${{ runner.temp }}/ReleaseDerivedData
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
           restore-keys: ${{ steps.dd-key.outputs.prefix }}
+
+      - name: Resolve pinned Swift packages
+        # Check out exactly what Package.resolved pins, fetching revisions a
+        # reused DerivedData doesn't have yet (the build below skips fetches).
+        # Fails if the resolved file doesn't match the project.
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -derivedDataPath "$DERIVED_DATA" \
+            -disableAutomaticPackageResolution
 
       - name: Build Release app
         id: build
