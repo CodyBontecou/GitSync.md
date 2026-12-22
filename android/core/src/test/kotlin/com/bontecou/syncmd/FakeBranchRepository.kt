@@ -177,6 +177,17 @@ class FakeBranchRepository : BranchRepository {
         }
     }
     
+    override suspend fun checkoutRemoteBranch(repoPath: String, remoteBranch: String): Result<Unit> {
+        val name = remoteBranch.substringAfter('/')
+        if (!branches.containsKey(repoPath)) initializeRepo(repoPath)
+        if (dirtyState[repoPath] == true) return Result.failure(DirtyRepoException("Cannot switch branch with uncommitted changes"))
+        val branchSet = branches[repoPath] ?: return Result.failure(Exception("Branch not found: $remoteBranch"))
+        branchSet.add(name)
+        trackingBranches.getOrPut(repoPath) { mutableMapOf() }.putIfAbsent(name, remoteBranch)
+        currentBranches[repoPath] = name
+        return Result.success(Unit)
+    }
+
     override suspend fun deleteBranch(repoPath: String, name: String, force: Boolean): Result<Unit> {
         return try {
             if (!branches.containsKey(repoPath)) {
