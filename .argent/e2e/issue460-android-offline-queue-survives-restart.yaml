@@ -1,0 +1,34 @@
+# Issue #460, Android: offline Pull and Push show "You're offline · <vault> · syncs when you're
+# back online"; the two different operations merge into one queued SYNC; the queue survives the
+# app being relaunched and is replayed when the connection returns.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale; the
+# debug-only fixture links in debug/QaFixtures.kt are the state setup (see
+# issue460-android-offline-commit-replay.yaml). remote-only-branch-dirty is the sample repository with one uncommitted edit.
+# Side effects: replaces the debug app's sample workspace; commits and pushes in it (on-device remote only).
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/network?state=offline
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/remote-only-branch-dirty
+  - await: { visible: { id: vault-pull }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Offline Pull is queued, not attempted
+  - tap: { id: vault-pull }
+  - await: { visible: { id: vault-sync-done }, timeout: 20000 }
+  - assert: { visible: { text: "syncs when you're back online" } }
+  - tap: { id: vault-sync-dismiss }
+  - echo: Offline Commit & push queues a PUSH; with the PULL it merges into one SYNC
+  - tap: { id: vault-commit }
+  - await: { visible: { id: commit-sheet-push }, timeout: 10000 }
+  - tap: { id: commit-sheet-push }
+  - await: { visible: { id: vault-sync-done }, timeout: 20000 }
+  - assert: { visible: { text: "Committed · syncs when online" } }
+  - echo: Relaunch the app while still queued; the queue is saved, so it replays once online
+  - launch: com.bontecou.syncmd.debug
+  - await: { visible: { text: "Pushed to origin/main" }, timeout: 30000 }

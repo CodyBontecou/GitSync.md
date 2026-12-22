@@ -59,7 +59,7 @@ class OfflineReplay(
 
     internal fun watch(scope: CoroutineScope, onlineFlow: kotlinx.coroutines.flow.Flow<Boolean>) {
         scope.launch {
-            var wasOnline = online()
+            var wasOnline = false // starting online with a saved queue replays too (the process may have been killed offline)
             onlineFlow.collectLatest { now ->
                 val back = !wasOnline && now
                 wasOnline = now

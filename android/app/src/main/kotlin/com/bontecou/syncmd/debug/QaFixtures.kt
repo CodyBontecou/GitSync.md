@@ -97,6 +97,10 @@ object QaFixtures {
                     File(context.filesDir, "sample-workspace"), File(context.cacheDir, "qa-fixture-peer"), scenario.endsWith("dirty"))
                 openSample.value = true
             }
+            "network" -> {
+                // Offline-queue QA (.argent/e2e/issue460-*.yaml): hold the app offline or release it.
+                com.bontecou.syncmd.services.ConnectivityMonitor.qaForceOffline(data?.getQueryParameter("state") == "offline")
+            }
             "stale-worktree" -> {
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedStaleWorktree(
                     File(context.filesDir, "sample-workspace"), File(context.cacheDir, "qa-fixture-peer"))
