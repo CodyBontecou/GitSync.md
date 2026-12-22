@@ -104,6 +104,7 @@ jobs:
             -only-testing:"$TEST_TARGET" \
             -derivedDataPath "$DERIVED_DATA" \
             -skipPackageUpdates \
+            -disableAutomaticPackageResolution \
             -skipPackagePluginValidation \
             -skipMacroValidation \
             ARCHS=arm64 \
@@ -254,6 +255,7 @@ jobs:
             -destination "generic/platform=iOS Simulator" \
             -derivedDataPath "$DERIVED_DATA" \
             -skipPackageUpdates \
+            -disableAutomaticPackageResolution \
             -skipPackagePluginValidation \
             -skipMacroValidation \
             ARCHS=arm64 \

@@ -67,6 +67,7 @@ jobs:
             -only-testing:"$TEST_TARGET" \
             -derivedDataPath "$DERIVED_DATA" \
             -skipPackageUpdates \
+            -disableAutomaticPackageResolution \
             -skipPackagePluginValidation \
             -skipMacroValidation \
             ARCHS=arm64 \
