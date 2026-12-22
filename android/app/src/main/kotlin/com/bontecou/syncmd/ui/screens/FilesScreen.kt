@@ -79,6 +79,7 @@ import com.bontecou.syncmd.ui.components.openFileInOtherApp
 import com.bontecou.syncmd.ui.theme.M3
 import com.bontecou.syncmd.ui.theme.M3Dialog
 import com.bontecou.syncmd.ui.theme.M3DialogAction
+import com.bontecou.syncmd.services.files.FileSortField
 import com.bontecou.syncmd.ui.theme.M3DropdownMenu
 import com.bontecou.syncmd.ui.theme.M3Fab
 import com.bontecou.syncmd.ui.theme.M3FilterChip
@@ -152,6 +153,9 @@ fun FilesScreen(
     // Seed the folder's view model before it first lists, so `.obsidian/` keeps the choice (issue #65).
     val showHidden = com.bontecou.syncmd.storage.FileBrowserPreferences.showHidden(context).collectAsState().value ?: false
     LaunchedEffect(showHidden) { viewModel.setShowHidden(showHidden) }
+    val sort = com.bontecou.syncmd.storage.FileBrowserPreferences.sort(context).collectAsState().value ?: com.bontecou.syncmd.services.files.FileSort.DEFAULT
+    LaunchedEffect(sort) { viewModel.setSort(sort) }
+    var sortMenu by remember { mutableStateOf(false) }
     LaunchedEffect(repositoryPath, directory) { viewModel.open(repositoryPath, directory) }
     com.bontecou.syncmd.ui.util.RepositoryUpdatesEffect(repositoryPath) { viewModel.open(repositoryPath, directory) }
     LaunchedEffect(state.fetchFailed) { if (state.fetchFailed) { snackbar.showSnackbar(fetchFailed); viewModel.clearError() } }
@@ -180,8 +184,27 @@ fun FilesScreen(
                             M3MenuItem(stringResource(if (state.showHidden) R.string.files_hide_hidden else R.string.files_show_hidden),
                                 { overflow = false; com.bontecou.syncmd.storage.FileBrowserPreferences.setShowHidden(context, !state.showHidden) }, Modifier.testTag("files-hidden-toggle"),
                                 icon = R.drawable.ic_m3_visibility, enabled = !state.isMutating)
+                            M3MenuItem(stringResource(R.string.files_sort), { overflow = false; sortMenu = true }, Modifier.testTag("files-sort"),
+                                icon = R.drawable.ic_m3_more_vert)
                             M3MenuItem(stringResource(R.string.ui_refresh_0e916101), { overflow = false; viewModel.refresh() },
                                 icon = R.drawable.ic_m3_refresh, enabled = !state.isLoading && !state.isMutating)
+                        }
+                        M3DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+                            listOf(
+                                FileSortField.NAME to R.string.files_sort_name,
+                                FileSortField.CREATED to R.string.files_sort_created,
+                                FileSortField.MODIFIED to R.string.files_sort_modified,
+                            ).forEach { (field, label) ->
+                                val selected = sort.field == field
+                                M3MenuItem((if (selected) "✓ " else "") + stringResource(label),
+                                    { sortMenu = false; com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, sort.copy(field = field)) },
+                                    Modifier.testTag("files-sort-${field.name.lowercase()}"))
+                            }
+                            listOf(true to R.string.files_sort_ascending, false to R.string.files_sort_descending).forEach { (asc, label) ->
+                                M3MenuItem((if (sort.ascending == asc) "✓ " else "") + stringResource(label),
+                                    { sortMenu = false; com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, sort.copy(ascending = asc)) },
+                                    Modifier.testTag(if (asc) "files-sort-asc" else "files-sort-desc"))
+                            }
                         }
                     }
                 },
