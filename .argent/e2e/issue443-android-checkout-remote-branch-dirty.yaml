@@ -1,0 +1,35 @@
+# Issue #443, Android: with uncommitted changes, Switch on a branch under "Only on origin"
+# opens the "Can't switch yet" dialog naming the branch without the origin/ prefix, and
+# creates no local branch.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The
+# debug-only fixture link syncmd://qa-fixture/remote-only-branch-dirty (debug/QaFixtures.kt)
+# rebuilds the app's own sample repository with an uncommitted README.md edit and a branch
+# feature/remote-only that exists only on its on-device remote, marks onboarding finished and
+# opens the sample vault. The open-url step is this state setup, not navigation.
+# Side effects: replaces the debug app's sample workspace; leaves the edit uncommitted on main.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/remote-only-branch-dirty
+  - await: { visible: { id: vault-tab-git }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault-tab-git }
+  - await: { visible: { id: git-open-branches }, timeout: 10000 }
+  - tap: { id: git-open-branches }
+  - await: { visible: { id: git-branches-screen }, timeout: 10000 }
+  - await: { visible: { id: "git-remote-branch-origin/feature/remote-only" }, timeout: 10000 }
+  - echo: Dirty tree. Tap Switch on the remote-only branch
+  - tap: { id: "git-remote-branch-switch-origin/feature/remote-only" }
+  - await: { visible: { text: Can’t switch yet }, timeout: 10000 }
+  - await:
+      visible: { text: Switching to feature/remote-only would replace the files on this phone. Your 1 uncommitted change needs a safe place first. }
+      timeout: 5000
+  - echo: Dismiss with Stay on main. Nothing was created locally
+  - tap: { text: Stay on main }
+  - await: { hidden: { text: Can’t switch yet }, timeout: 5000 }
+  - assert: { hidden: { id: "git-branch-feature/remote-only" } }
+  - assert: { visible: { id: "git-remote-branch-origin/feature/remote-only" } }
