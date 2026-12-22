@@ -170,6 +170,7 @@ struct RepoPickerView: View {
                 await probeObsidianFolders()
             }
             .onAppear { isVisible = true }
+            .sshHostKeyTrustAlert()
             .fullScreenCover(item: $vaultCheck) { check in
                 VaultCheckView(
                     preflight: check,

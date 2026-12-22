@@ -85,3 +85,4 @@ docs/qa/**/*.log.gz
 # Python
 __pycache__/
 *.pyc
+.argent/e2e-fixtures/
