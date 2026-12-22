@@ -37,4 +37,4 @@ steps:
       url: syncmd://qa-fixture/kill-process
   - launch: com.bontecou.syncmd.debug
   - echo: The saved queue replays by itself once the app is online. The vault ends in sync
-  - await: { visible: { text: "In sync" }, timeout: 40000 }
+  - await: { visible: { text: "1 vault in sync." }, timeout: 40000 }
