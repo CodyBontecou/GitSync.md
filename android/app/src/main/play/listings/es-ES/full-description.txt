@@ -1,27 +1,34 @@
-GitSync.md lleva flujos de trabajo Git reales a Android. Conecta GitHub, clona repositorios en el almacenamiento de la app, revisa los cambios y sincroniza código o markdown de forma segura desde tu móvil.
+GitSync.md es un cliente Git para notas Markdown en tu teléfono, tablet o plegable Android. Mantén una copia de trabajo local de tu bóveda de notas o de cualquier otro repositorio Git, edita archivos, revisa diffs y decide qué incluir en cada commit y qué traer con pull o enviar con push.
 
-HECHO PARA REPOS REALES
-- Explora repositorios de GitHub tras iniciar sesión con OAuth o un token de acceso personal
-- Clona proyectos directamente en el almacenamiento de la app de Android
-- Ejecuta operaciones Git sin necesidad de un binario git del sistema
+REVISA PRIMERO TU BÓVEDA
+Descarga la app y revisa un repositorio antes de comprar. La comprobación verifica la conectividad y la rama seleccionada. En las conexiones de GitHub compatibles, también puede examinar el acceso de escritura, el tamaño del repositorio, el uso de Git LFS y una carpeta de Obsidian. Las comprobaciones que no se pueden completar se indican en la app.
 
-SINCRONIZA CON CONFIANZA
-- Consulta la rama, el estado limpio o con cambios, los archivos en stage y los no rastreados
-- Haz pull de forma segura tras comprobar el estado del repositorio
-- Revisa los diffs línea a línea antes de descartar cambios o hacer commit
-- Haz commit y push de tus cambios locales a tu remoto
+Una compra única de Acceso completo a través de Google Play desbloquea la clonación, la vinculación y la publicación de bóvedas. No hay suscripción. Google Play muestra el precio actual en tu moneda antes de que confirmes y permite restaurar las compras aptas.
 
-KIT DE HERRAMIENTAS GIT LOCAL
-- Añade y quita archivos individuales del stage
+TRABAJA CON TUS ARCHIVOS
+- Clona un repositorio o vincula una copia de trabajo Git local existente
+- Usa el almacenamiento de la app o carpetas compatibles del dispositivo con el acceso al almacenamiento necesario
+- Explora, crea, renombra y edita notas Markdown y otros archivos, con vista previa de Markdown
+- Revisa diffs línea por línea y prepara o deshaz la preparación de archivos concretos
+- Haz commit en local, haz pull de los cambios remotos y haz push de tus commits
+
+MANTÉN EL CONTROL DE TU HISTORIAL
 - Crea, cambia, fusiona y elimina ramas
-- Resuelve conflictos con «ours», «theirs» o elección manual
-- Consulta el historial, crea y recupera stashes, y gestiona etiquetas
+- Resuelve conflictos con cualquiera de las dos versiones o con una edición manual
+- Explora commits, revisa stashes y gestiona etiquetas
+- Revisa las acciones destructivas antes de descartar trabajo o eliminar un stash
+- Revisa endpoints, transferencias y bloqueos de Git LFS cuando tu repositorio los use
 
-DISEÑADO PARA MÓVIL
-- Interfaz rápida con Jetpack Compose
-- Modo oscuro y claro
-- Ubicación de clonado en el almacenamiento de la app para compatibilidad con Android
-- Descarga gratuita con una única compra integrada de Acceso completo a través de Google Play
-- Sin anuncios ni suscripciones
+SINCRONIZA TU BÓVEDA DE OBSIDIAN CON GIT
+Clona tu bóveda de Obsidian desde GitHub u otro host Git, con todo su historial, en una carpeta que Obsidian para Android pueda abrir. A partir de ahí, el plugin Obsidian Git puede tomar el relevo. El inicio de sesión funciona con GitHub, SSH o un token, sin terminal ni archivos de configuración. GitSync.md también puede dejar de seguir los archivos del espacio de trabajo de Obsidian que cambian en cada dispositivo. Lo mismo sirve para cualquier carpeta de notas Markdown: sincronízala entre tus dispositivos con un control de versiones que puedes leer. Cada cambio es un commit que puedes revisar, para que veas qué cambió y cuándo.
 
-GitSync.md está pensado para desarrolladores, escritores y cualquiera que gestione archivos alojados en GitHub desde Android. Para repositorios privados, inicia sesión con GitHub o proporciona un token de acceso personal. Los tokens se guardan localmente en tu dispositivo.
+CONÉCTATE COMO QUIERAS
+Explora repositorios de GitHub con OAuth o un token de acceso personal. Conecta otros hosts Git compatibles por URL con credenciales HTTPS o claves SSH. Las credenciales se guardan en tu dispositivo; la confianza en servidores SSH y el acceso independiente a endpoints LFS se revisan de forma explícita.
+
+SINCRONIZACIÓN EN SEGUNDO PLANO OPCIONAL
+Elige los repositorios y las ramas que pueden sincronizarse en segundo plano, con condiciones de Wi-Fi y carga. Android decide cuándo se ejecutan las tareas en segundo plano, y las restricciones de batería o de red pueden retrasarlas. GitHub Push Sync requiere la GitHub App de GitSync.md y una conexión compatible; las ediciones locales o los historiales divergentes pueden requerir una revisión en primer plano.
+
+DISEÑADA PARA ANDROID
+Temas claro y oscuro, diseños adaptables para teléfonos, tablets y plegables, y operaciones Git locales sin un binario de Git del sistema. Los proveedores de documentos en la nube que no ofrecen carpetas del sistema de archivos con permiso de escritura no se pueden usar como copias de trabajo Git.
+
+GitSync.md es una app independiente y no está afiliada a GitHub ni a Obsidian.

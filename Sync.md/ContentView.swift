@@ -53,28 +53,7 @@ struct ContentView: View {
                 hasExistingAppData: hasExistingAppDataForReleaseNotes
             )
         }
-        .alert(
-            state.pendingSSHHostKeyTrustRequest?.title ?? String(localized: "Trust SSH Host?"),
-            isPresented: Binding(
-                get: { state.pendingSSHHostKeyTrustRequest != nil },
-                set: { _ in
-                    // Do not clear the pending trust request from the alert's
-                    // dismissal write-back. SwiftUI dismisses the alert before
-                    // running the button action, so clearing here can make the
-                    // “Trust Host” action a no-op. The explicit Cancel button
-                    // handles rejection.
-                }
-            )
-        ) {
-            Button(String(localized: "Cancel"), role: .cancel) {
-                state.cancelPendingSSHHostKeyTrust()
-            }
-            Button(state.pendingSSHHostKeyTrustRequest?.confirmButtonTitle ?? String(localized: "Trust Host")) {
-                Task { await state.trustPendingSSHHostKeyAndRetry() }
-            }
-        } message: {
-            Text(state.pendingSSHHostKeyTrustRequest?.message ?? "")
-        }
+        .sshHostKeyTrustAlert(isRoot: true)
         .appErrorAlert(isRoot: true)
         .alert(
             String(localized: "Automatic sync paused"),

@@ -1,0 +1,21 @@
+# e2e results, fix build (60dd6fa97b8e99eb0162982487d8261a233b80fe), iPhone 18 Pro simulator iOS 27.3
+round 1 issue324-trusted-ssh-hosts-settings: PASS 19 passed, 0 failed, 0 errored, 0 skipped (17.3s)
+round 1 issue324-ssh-clone-host-key-prompt: PASS 27 passed, 0 failed, 0 errored, 0 skipped (18.1s)
+round 1 ssh-trust-prompt-after-addrepo-clone: PASS 20 passed, 0 failed, 0 errored, 0 skipped, 1 warning (40.6s)
+round 1 ssh-trust-accept-clones-after-addrepo: PASS 23 passed, 0 failed, 0 errored, 2 skipped, 2 warnings (47.1s)
+round 2 issue324-trusted-ssh-hosts-settings: PASS 19 passed, 0 failed, 0 errored, 0 skipped (18.0s)
+round 2 issue324-ssh-clone-host-key-prompt: PASS 27 passed, 0 failed, 0 errored, 0 skipped (18.7s)
+round 2 ssh-trust-prompt-after-addrepo-clone: PASS 18 passed, 0 failed, 0 errored, 2 skipped, 1 warning (43.6s)
+round 2 ssh-trust-accept-clones-after-addrepo: PASS 23 passed, 0 failed, 0 errored, 2 skipped, 2 warnings (49.3s)
+
+# Same tests against main's app code (baseline)
+ssh-trust-prompt-after-addrepo-clone: FAIL 14 passed, 1 failed, 0 errored, 5 skipped, 1 warning (57.0s)
+  ✗ 17 await visible "Trust SSH Host?" (20.1s) — no element matched selector text="Trust SSH Host?"
+ssh-trust-accept-clones-after-addrepo: FAIL 18 passed, 1 failed, 0 errored, 6 skipped, 2 warnings (58.4s)
+  ✗ 21 await visible "Trust SSH Host?" (20.1s) — no element matched selector text="Trust SSH Host?"
+issue324-trusted-ssh-hosts-settings: FAIL 4 passed, 1 failed, 0 errored, 16 skipped (16.6s)
+  ✗  5 tool await-ui-element (10.0s) — await-ui-element condition not met: no element matched the selector bef
+issue324-ssh-clone-host-key-prompt: FAIL 4 passed, 1 failed, 0 errored, 29 skipped (16.7s)
+  ✗  5 tool await-ui-element (10.0s) — await-ui-element condition not met: no element matched the selector bef
+
+# Unit tests: 21 SSH host-key tests (SyncMDTests) — Executed 21 tests, with 0 failures

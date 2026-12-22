@@ -15,6 +15,10 @@ import java.io.File
  *
  * The sample vault is then opened, like the Guide's "Try a sample" does.
  *
+ * - `remote-only-branch` / `remote-only-branch-dirty` (issue #443, .argent/e2e/issue443-*.yaml): the
+ *   sample vault with branch `feature/remote-only` on the remote only; `-dirty` also leaves an
+ *   uncommitted README.md edit. Marks onboarding finished and opens the sample vault.
+ *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
  *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
@@ -83,6 +87,15 @@ object QaFixtures {
                         .putBoolean("initialized", true).putBoolean("completed", false).putInt("page", 0).remove("pending").commit())
                     guideChanged.value += 1
                 }
+            }
+            "remote-only-branch", "remote-only-branch-dirty" -> {
+                // Issue #443: sample vault with a remote-only branch (dirty: plus an uncommitted edit).
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(
+                    File(context.filesDir, "sample-workspace"), File(context.cacheDir, "qa-fixture-peer"), scenario.endsWith("dirty"))
+                openSample.value = true
             }
             "stale-worktree" -> {
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedStaleWorktree(

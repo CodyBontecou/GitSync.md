@@ -53,4 +53,29 @@ object SampleQaFixtures {
             }.update()
         }
     }
+
+    /**
+     * Issue #443: the sample repository plus a branch `feature/remote-only` that exists only on the
+     * remote (another device pushed it; this clone fetched it). With [dirty] the worktree also has an
+     * uncommitted edit, which must block switching to it.
+     */
+    fun seedRemoteOnlyBranch(workspace: File, peerDir: File, dirty: Boolean) {
+        seedStaleWorktree(workspace, peerDir)
+        val remote = File(workspace, "sample-remote.git")
+        val working = File(workspace, "sample-repository")
+        Git.open(working).use { git ->
+            git.reset().setMode(org.eclipse.jgit.api.ResetCommand.ResetType.HARD).call()
+        }
+        Git.cloneRepository().setURI(remote.toURI().toString()).setDirectory(peerDir).call().use { peer ->
+            peer.checkout().setCreateBranch(true).setName("feature/remote-only").call()
+            File(peerDir, "remote-only.md").writeText("# Remote only\n")
+            peer.add().addFilepattern(".").call()
+            peer.commit().setMessage("Start the remote-only branch").setAuthor("Desktop", "desktop@example.invalid")
+                .setCommitter("Desktop", "desktop@example.invalid").call()
+            peer.push().setRefSpecs(RefSpec("refs/heads/feature/remote-only:refs/heads/feature/remote-only")).call()
+        }
+        peerDir.deleteRecursively()
+        Git.open(working).use { it.fetch().setRemote("origin").call() }
+        if (dirty) File(working, "README.md").appendText("\nUncommitted edit.\n")
+    }
 }

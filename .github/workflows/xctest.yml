@@ -32,7 +32,8 @@ jobs:
     # macOS (its default Xcode, best effort).
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
     # On the mini the job may first wait for a CI slot and a simulator slot.
-    timeout-minutes: 60
+    # Counts time queued for the mini; steps below catch real hangs.
+    timeout-minutes: 120
     env:
       TEST_TARGET: SyncMDTests
     steps:
@@ -87,8 +88,23 @@ jobs:
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
           restore-keys: ${{ steps.dd-key.outputs.prefix }}
 
+      - name: Resolve pinned Swift packages
+        # Check out exactly what Package.resolved pins, fetching revisions a
+        # reused DerivedData doesn't have yet (the build below skips fetches).
+        # Fails if the resolved file doesn't match the project.
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -derivedDataPath "$DERIVED_DATA" \
+            -disableAutomaticPackageResolution
+
       - name: Build for testing
         id: build
+        timeout-minutes: 50
         shell: bash
         run: |
           set -euo pipefail
@@ -102,6 +118,7 @@ jobs:
             -only-testing:"$TEST_TARGET" \
             -derivedDataPath "$DERIVED_DATA" \
             -skipPackageUpdates \
+            -disableAutomaticPackageResolution \
             -skipPackagePluginValidation \
             -skipMacroValidation \
             ARCHS=arm64 \
@@ -118,6 +135,7 @@ jobs:
           "$HOME/ci-hooks/sim-slot.sh" acquire "gitsync-${{ github.run_id }}-${{ github.run_attempt }}-unit-tests" 30
 
       - name: Run unit XCTest suite
+        timeout-minutes: 50
         shell: bash
         env:
           MINI_SIMULATOR_UDID: ${{ steps.sim.outputs.udid }}
@@ -193,7 +211,8 @@ jobs:
     # Runs beside the unit tests (on the mini, after them: one runner).
     # arm64 only: the audit checks bundle resources, which don't differ by
     # architecture (x86_64 doubled the time).
-    timeout-minutes: 60
+    # Counts time queued for the mini; the build step below catches real hangs.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
@@ -236,8 +255,23 @@ jobs:
           key: ${{ steps.dd-key.outputs.prefix }}${{ hashFiles(env.PACKAGE_RESOLVED) }}
           restore-keys: ${{ steps.dd-key.outputs.prefix }}
 
+      - name: Resolve pinned Swift packages
+        # Check out exactly what Package.resolved pins, fetching revisions a
+        # reused DerivedData doesn't have yet (the build below skips fetches).
+        # Fails if the resolved file doesn't match the project.
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -derivedDataPath "$DERIVED_DATA" \
+            -disableAutomaticPackageResolution
+
       - name: Build Release app
         id: build
+        timeout-minutes: 50
         shell: bash
         run: |
           set -euo pipefail
@@ -249,6 +283,7 @@ jobs:
             -destination "generic/platform=iOS Simulator" \
             -derivedDataPath "$DERIVED_DATA" \
             -skipPackageUpdates \
+            -disableAutomaticPackageResolution \
             -skipPackagePluginValidation \
             -skipMacroValidation \
             ARCHS=arm64 \

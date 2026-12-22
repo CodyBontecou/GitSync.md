@@ -51,8 +51,16 @@ enum MarketingCapture {
             || isBookmarkRecoveryFixture
     }
 
+    /// Issue #324 SSH host-key trust slice: `seed` clears and seeds the trust
+    /// store and inventory, `keep` leaves the persisted trust store alone so a
+    /// relaunch can prove removals persist. See `UITestSSHHostKeyFixture`.
+    static var sshHostKeyFixtureMode: String? {
+        value(for: "-UITestSSHHostKeyFixture")
+    }
+
     static var usesSeededData: Bool {
-        isActive || isFileBrowserUITestActive
+        sshHostKeyFixtureMode != nil
+            || isActive || isFileBrowserUITestActive
             || isUITestCloneFixtureActive || isUITestConflictFixtureActive
             || gitToolsUITestScenario != nil
     }
@@ -322,6 +330,10 @@ enum MarketingDemoSeeder {
         }
         if MarketingCapture.isUITestConflictFixtureActive {
             seedUITestConflictFixture(into: state)
+            return
+        }
+        if let mode = MarketingCapture.sshHostKeyFixtureMode {
+            UITestSSHHostKeyFixture.seed(into: state, mode: mode)
             return
         }
 
@@ -1251,6 +1263,84 @@ enum UITestGitFixtures {
         var treeID = git_oid()
         try check(git_treebuilder_write(&treeID, builder), "write tree")
         return treeID
+    }
+}
+
+// MARK: - SSH host-key trust fixture (issue #324)
+
+/// There is no SSH server on the simulator, so the clone below swaps only the
+/// network handshake for a fixed, presented host key. The trust store check,
+/// the thrown `sshHostKeyTrustRequired`, the prompt, the retry and the
+/// settings screen are the real production code.
+enum UITestSSHHostKeyFixture {
+    static let host = "fixture-ssh.example.com"
+    static let port = 22
+    static let algorithm = "ssh-ed25519"
+    static let fingerprint = "SHA256:FixtureHostKeyForUITestsOnly0000000000000"
+    static let remoteURL = "ssh://git@fixture-ssh.example.com/team/notes.git"
+
+    @MainActor static func seed(into state: AppState, mode: String) {
+        if mode == "seed" {
+            let store = GitLFSSSHHostKeyFileTrustStore.default
+            for entry in store.userEntries() {
+                try? store.removeTrust(host: entry.host, port: entry.port)
+            }
+            try? store.trust(algorithm: algorithm, fingerprint: fingerprint, host: host, port: port)
+        }
+        // A working copy cloned by an earlier run would read as a different
+        // repository once the fixture remote is rebuilt below.
+        try? FileManager.default.removeItem(
+            at: AppState.appDocumentsDirectory.appendingPathComponent("ssh-trust-fixture", isDirectory: true)
+        )
+        try? UITestGitFixtures.resetFixtureArea()
+        _ = try? UITestGitFixtures.commitToBare(
+            atPath: UITestGitFixtures.cloneBareRemotePath,
+            files: ["README.md": Data("# SSH trust fixture\n".utf8)],
+            message: "Base commit for SSH trust UI test"
+        )
+        state.isSignedIn = false
+        state.hasCompletedOnboarding = true
+        state.hasSeenOnboarding = true
+        state.gitHubUsername = ""
+        state.gitHubDisplayName = ""
+        state.gitHubAvatarURL = ""
+        state.defaultAuthorName = "Sample Developer"
+        state.defaultAuthorEmail = "developer@example.com"
+        state.isDemoMode = false
+        state.repos = [
+            RepoConfig(
+                repoURL: remoteURL,
+                branch: "main",
+                authorName: "Sample Developer",
+                authorEmail: "developer@example.com",
+                vaultFolderName: "ssh-trust-fixture",
+                authMethod: .sshKey,
+                authUsername: "git"
+            )
+        ]
+    }
+
+    /// Returns nil for any remote that is not the fixture host.
+    static func cloneIfRequested(
+        remoteURL: String,
+        localURL: URL,
+        branch: String?
+    ) async throws -> LocalCloneResult? {
+        guard MarketingCapture.sshHostKeyFixtureMode != nil,
+              let remote = GitRemoteURL.parse(remoteURL), remote.isSSH,
+              remote.host == host else { return nil }
+        do {
+            try GitLFSSSHHostKeyFileTrustStore.default.validate(
+                algorithm: algorithm, fingerprint: fingerprint, host: host, port: remote.sshPort ?? port
+            )
+        } catch let error as GitLFSSSHHostKeyTrustError {
+            throw LocalGitError.sshHostKeyTrustRequired(error)
+        }
+        return try await LocalGitService(localURL: localURL).clone(
+            remoteURL: UITestGitFixtures.cloneRemoteFileURL,
+            pat: GitRemoteCredentials.none.transportPayload,
+            branch: branch
+        )
     }
 }
 #endif

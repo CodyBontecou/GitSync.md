@@ -50,6 +50,18 @@ final class AppUnlock {
     /// Localized one-time price, or a fallback while the product loads.
     var displayPrice: String { product?.displayPrice ?? "$9.99" }
 
+    /// `true`/`false` when a DEBUG build was launched with
+    /// `-UITestFullAccess unlocked|locked`; always nil in release builds.
+    private static var uiTestFullAccess: Bool? {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        guard let i = args.firstIndex(of: "-UITestFullAccess"), i + 1 < args.count else { return nil }
+        return args[i + 1] == "unlocked"
+        #else
+        return nil
+        #endif
+    }
+
     private static let cacheKey = "appUnlock.reason"
     private let defaults: UserDefaults
     private var updatesTask: Task<Void, Never>?
@@ -58,6 +70,10 @@ final class AppUnlock {
         self.defaults = defaults
         if !FeatureFlags.hardPaywallEnabled {
             reason = .paywallDisabled
+        } else if let forced = Self.uiTestFullAccess {
+            // DEBUG-only: `-UITestFullAccess locked|unlocked` pins the state
+            // for the Full Access e2e tests, ignoring any cached unlock.
+            reason = forced ? .paywallDisabled : nil
         } else if let raw = defaults.string(forKey: Self.cacheKey) {
             // Last known answer, so an offline launch does not flash a paywall.
             reason = Reason(rawValue: raw)

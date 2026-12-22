@@ -1,0 +1,55 @@
+# One-time note on the unlock sheet. Expects: the unlock.oneTimeNote line shows under the price row in English and in zh-Hans (translated, fully visible).
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR with no
+# purchase on its Apple Account. Local only; no repository is contacted
+# or cloned. No accounts or personal data.
+# Side effects: `-UITestFullAccess` marks onboarding complete, removes the app's
+# saved vaults and sign-in, and pins the unlock state for this launch only.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestUnlockSheet
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "unlock.oneTimeNote"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "One-time purchase. It unlocks all your repos and every future clone. You are not charged per clone, and it is not a subscription."
+      timeoutMs: 20000
+  - echo: "zh-Hans: the note reads in Chinese"
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestUnlockSheet
+          - -AppleLanguages
+          - (zh-Hans)
+          - -AppleLocale
+          - zh_CN
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "unlock.oneTimeNote"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "一次性购买，解锁你所有的仓库和今后的每一次克隆。不会按克隆次数收费，也不是订阅。"
+      timeoutMs: 20000

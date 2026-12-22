@@ -1,1 +1,1 @@
-Android에서 GitHub 저장소를 클론, 커밋, 풀, 푸시하세요.
+Markdown 노트와 보관함을 위한 Git 클라이언트: 편집, diff, 커밋, pull, 푸시.

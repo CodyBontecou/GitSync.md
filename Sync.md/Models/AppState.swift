@@ -248,6 +248,8 @@ final class AppState {
     var errorAlertPresenters: [UUID] = []
     var pendingLFSAutoTrackingConfirmation: LFSAutoTrackingConfirmationRequest? = nil
     var pendingSSHHostKeyTrustRequest: SSHHostKeyTrustRequest? = nil
+    /// Visible modal hosts of the SSH host-key trust prompt, topmost last.
+    var sshHostKeyTrustPresenters: [UUID] = []
 
     // MARK: - Security-Scoped URLs (runtime only)
 
@@ -1864,6 +1866,20 @@ final class AppState {
         guard case LocalGitError.sshHostKeyTrustRequired(let trustError) = error else {
             return false
         }
+        switch trustError {
+        case .unknownHostKey:
+            DebugLogger.shared.warning(
+                "security",
+                "SSH host key requires trust",
+                detail: trustError.localizedDescription
+            )
+        case .changedHostKey:
+            DebugLogger.shared.error(
+                "security",
+                "SSH host key changed; connection blocked",
+                detail: trustError.localizedDescription
+            )
+        }
         pendingSSHHostKeyTrustRequest = SSHHostKeyTrustRequest(
             repoID: repoID,
             operation: operation,
@@ -1940,7 +1956,23 @@ final class AppState {
     }
 
     func cancelPendingSSHHostKeyTrust() {
+        guard let request = pendingSSHHostKeyTrustRequest else { return }
         pendingSSHHostKeyTrustRequest = nil
+        let hostPort = "\(request.host):\(request.port)"
+        DebugLogger.shared.warning(
+            "security",
+            "SSH host key rejected by user",
+            detail: "\(hostPort) \(request.algorithm) \(request.fingerprintToTrust)"
+        )
+        let message: String
+        switch request.operation {
+        case .clone:
+            message = String(localized: "Clone cancelled: the SSH host key for \(hostPort) was not trusted.")
+        default:
+            message = String(localized: "Sync stopped: the SSH host key for \(hostPort) was not trusted.")
+        }
+        syncProgress = message
+        showError(message: message, category: "security")
     }
 
     func loadStashes(repoID: UUID) async {

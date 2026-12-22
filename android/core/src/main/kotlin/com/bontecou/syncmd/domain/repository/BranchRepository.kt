@@ -37,6 +37,13 @@ interface BranchRepository {
     suspend fun switchBranch(repoPath: String, name: String): Result<Unit>
 
     /**
+     * Check out a branch that exists only on the remote (`origin/<name>`): reuse the local branch
+     * of the same name, or create it at the remote tip tracking that upstream, then switch to it.
+     * Same clean-tree protection as [switchBranch].
+     */
+    suspend fun checkoutRemoteBranch(repoPath: String, remoteBranch: String): Result<Unit>
+
+    /**
      * Delete a branch
      * Fails if trying to delete the current branch
      */

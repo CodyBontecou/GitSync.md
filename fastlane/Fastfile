@@ -103,6 +103,10 @@ platform :ios do
     build_app(
       project: "Sync.md.xcodeproj",
       scheme: "Sync.md",
+      # Build with the versions pinned in Package.resolved. Without this, a
+      # resolved file the project can't satisfy is silently re-resolved and
+      # the release ships packages nobody reviewed.
+      disable_package_automatic_updates: true,
       export_method: "app-store",
       export_options: {
         teamID: "67KC823C9A",

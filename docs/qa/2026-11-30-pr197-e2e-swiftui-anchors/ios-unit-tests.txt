@@ -1,0 +1,6 @@
+xcodebuild test -project Sync.md.xcodeproj -scheme Sync.md -destination 'id=<iPhone 18 Pro pool simulator>' -only-testing:SyncMDTests
+Build: Debug, e2e-anchor-swiftui at e1c8d9b27cba73c4622406c48df9123e09719080 (tested as the uncommitted tree, committed unchanged)
+Run: 2026-11-30.
+
+	 Executed 618 tests, with 0 failures (0 unexpected) in 49.301 (49.444) seconds
+** TEST SUCCEEDED **
