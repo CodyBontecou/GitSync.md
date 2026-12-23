@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">فرز</string>
+    <string name="files_sort_name">الاسم</string>
+    <string name="files_sort_created">تاريخ الإنشاء</string>
+    <string name="files_sort_modified">تاريخ التعديل</string>
+    <string name="files_sort_ascending">تصاعدي</string>
+    <string name="files_sort_descending">تنازلي</string>
+    <string name="m3home_offline_queued_op">في قائمة الانتظار · تتم المزامنة عند الاتصال</string>
+    <string name="vault_m3_committed_queued">تم إنشاء commit · تتم المزامنة عند الاتصال · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">تم إنشاء commit · تتم المزامنة عند الاتصال · %1$s</string>
+    <string name="vault_m3_offline_queued">أنت غير متصل · %1$s · تتم المزامنة عند عودة الاتصال</string>
+    <string name="vault_m3_undo">تراجع</string>
+</resources>
