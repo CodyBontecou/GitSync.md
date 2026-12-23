@@ -2234,7 +2234,7 @@
     <string name="ui_path_62fa5a5b" formatted="false">"เส้นทาง"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"HTTP ปกติส่งข้อมูลรับรองโดยไม่เข้ารหัส."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"แพลตฟอร์ม"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"พร้อมฐานรอง\nที่เก็บ"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull พร้อม rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"การส่งถูกปฏิเสธ"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Push แล้ว"</string>
     <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": การปรับฐานข้อมูลเสร็จสิ้นอย่างประสบความสำเร็จ"</string>

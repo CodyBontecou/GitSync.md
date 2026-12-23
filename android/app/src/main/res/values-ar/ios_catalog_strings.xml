@@ -163,7 +163,7 @@
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"لا يوجد"</string>
     <string name="add_auth_saved" formatted="false">"تم الحفظ"</string>
-    <string name="add_auth_ssh" formatted="false">"SSH – المفتاح\nفشلت عملية التحقق من شهادة TLS الخاصة بـ"</string>
+    <string name="add_auth_ssh" formatted="false">"مفتاح SSH"</string>
     <string name="add_auth_token" formatted="false">": الرمز"</string>
     <string name="add_check_access_ro" formatted="false">"للقراءة فقط"</string>
     <string name="add_check_access_rw" formatted="false">"قراءة · كتابة"</string>
@@ -675,7 +675,7 @@
     <string name="files_m3_delete" formatted="false">"حذف"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"يمكن حذف المجلدات الفارغة فقط هنا."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"هل تريد حذف المجلد؟"</string>
-    <string name="files_m3_fetch" formatted="false">"جلب\nفلتر"</string>
+    <string name="files_m3_fetch" formatted="false">"جلب"</string>
     <string name="files_m3_fetch_cd">"جلب %1$s من جهاز التحكم عن بعد"</string>
     <string name="files_m3_fetch_failed" formatted="false">"تعذر جلب هذا الملف من جهاز التحكم عن بعد. تحقق من اتصالك وتسجيل الدخول، ثم حاول مرة أخرى."</string>
     <string name="files_m3_fetched">"تم الجلب %1$s."</string>
@@ -700,16 +700,16 @@
     <string name="folder_picker_unavailable" formatted="false">"لا يتوفر منتقي مجلدات على هذا الجهاز"</string>
     <string name="folder_settings_unavailable" formatted="false">"إعدادات التخزين في Android غير متاحة. لا تزال مساحة تخزين التطبيق متاحة."</string>
     <string name="folder_unusable" formatted="false">"تعذر استخدام هذا المجلد"</string>
-    <string name="git_fetch" formatted="false">"جلب\nفلتر"</string>
+    <string name="git_fetch" formatted="false">"جلب"</string>
     <string name="git_m3_abort" formatted="false">"إلغاء"</string>
     <string name="git_m3_abort_merge" formatted="false">"إلغاء merge"</string>
     <string name="git_m3_abort_merge_body">"يعيد %1$s إلى حيث كان قبل الدمج. يتم التخلص من اللقطات التي تم إجراؤها حتى الآن."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"هل تريد إلغاء هذا الدمج؟"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"إلغاء إعادة التأسيس…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub تسجيل الدخول\nيستخدم تسجيل الدخول"</string>
+    <string name="git_m3_access_github" formatted="false">"تسجيل الدخول إلى GitHub"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"المجلد المحلي"</string>
-    <string name="git_m3_access_ssh" formatted="false">"SSH – المفتاح\nفشلت عملية التحقق من شهادة TLS الخاصة بـ"</string>
+    <string name="git_m3_access_ssh" formatted="false">"مفتاح SSH"</string>
     <string name="git_m3_age_days">"%1$dd"</string>
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
@@ -880,7 +880,7 @@
     <string name="git_m3_ready_to_push" formatted="false">"جاهز لـ push"</string>
     <string name="git_m3_ready_to_push_body">"يؤدي الضغط إلى إرسال التزامات %1$d الخاصة بك. لا شيء على جهاز التحكم عن بعد يتغير حتى يقبلها."</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"جهاز التحكم عن بعد لم يشاهد التزاماتك بعد."</string>
-    <string name="git_m3_rebase" formatted="false">"إعادة القاعدة\nتم إحباط"</string>
+    <string name="git_m3_rebase" formatted="false">"إعادة القاعدة"</string>
     <string name="git_m3_rebase_abort_body">"يعيد %1$s إلى %2$s. يتم التخلص من التعديلات واختيارات التعارض التي تم إجراؤها أثناء عملية إعادة القاعدة هذه."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"إلغاء إعادة التأسيس هذه؟"</string>
     <string name="git_m3_rebase_aborted" formatted="false">"أُلغيت إعادة التأسيس"</string>
@@ -1266,7 +1266,7 @@
     <string name="m3home_cred_github" formatted="false">"GitHub الحساب"</string>
     <string name="m3home_cred_local" formatted="false">"على هذا الهاتف"</string>
     <string name="m3home_cred_public" formatted="false">"عامة"</string>
-    <string name="m3home_cred_ssh" formatted="false">"SSH – المفتاح\nفشلت عملية التحقق من شهادة TLS الخاصة بـ"</string>
+    <string name="m3home_cred_ssh" formatted="false">"مفتاح SSH"</string>
     <string name="m3home_cred_token" formatted="false">"رمز"</string>
     <string name="m3home_empty_rail_description" formatted="false">"الهاتف وGitHub، لا يوجد شيء للمزامنة حتى الآن"</string>
     <string name="m3home_empty_rail_nothing" formatted="false">"لا شيء للمزامنة"</string>
@@ -1311,7 +1311,7 @@
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"الهاتف"</string>
     <string name="m3home_rail_remote" formatted="false">"Remote"</string>
-    <string name="m3home_remove" formatted="false">"إزالة من GitSync.md\nهل تريد إزالة"</string>
+    <string name="m3home_remove" formatted="false">"إزالة من GitSync.md"</string>
     <string name="m3home_row_actions" formatted="false">"إجراءات المخزن"</string>
     <string name="m3home_session_dismiss" formatted="false">"إغلاق"</string>
     <string name="m3home_settings" formatted="false">"الإعدادات"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"اختر النسخة التي تريد الاحتفاظ بها، أو عدّل النتيجة يدويًا."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"أُعيدت تسميته بطريقتين مختلفتين."</string>
     <string name="tide_merge_conflict_result" formatted="false">"النتيجة"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"هذا ما يتم تنظيمه\nالرمز المميز أو كلمة المرور"</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"هذا ما سيتم تجهيزه"</string>
     <string name="tide_merge_diff_added" formatted="false">"مضاف"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"لا يمكن عرض المحتوى الثنائي كنص."</string>
     <string name="tide_merge_diff_changed" formatted="false">"تم التغيير"</string>
@@ -2124,7 +2124,7 @@
     <string name="ui_app_settings_da645334" formatted="false">"إعدادات التطبيق"</string>
     <string name="ui_apply_tracking_choice_47a2e187" formatted="false">"تطبيق خيار التتبع"</string>
     <string name="ui_attention_1_fa1ea5dc" formatted="false">"انتبه 1"</string>
-    <string name="ui_authentication_66880d2d" formatted="false">"المصادقة\nتغيير"</string>
+    <string name="ui_authentication_66880d2d" formatted="false">"المصادقة"</string>
     <string name="ui_back_639807a2" formatted="false">"العودة"</string>
     <string name="ui_back_aceb696a" formatted="false">"→ العودة"</string>
     <string name="ui_back_f645ed02" formatted="false">"→  العودة"</string>
@@ -2190,7 +2190,7 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"الجلب ومراجعة إعادة التأسيس"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"فشلت عملية الملف"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"إنهاء استرداد النقل"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub تسجيل الدخول\nيستخدم تسجيل الدخول"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"تسجيل الدخول إلى GitHub"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"يحتاج GitSync.md إلى الوصول إلى التخزين المشترك لإدارة نسخ عمل Git الفعلية في مجلدات الجهاز. اختر المجلدات التي تريد استخدامها بعد تفعيل الوصول في إعدادات Android."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"ارجع واختر مستودعًا."</string>
     <string name="ui_hash_a9106914" formatted="false">"التجزئة"</string>

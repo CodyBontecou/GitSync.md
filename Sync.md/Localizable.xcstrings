@@ -35530,7 +35530,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "المصادقة\nتغيير"
+            "value": "المصادقة"
           }
         },
         "da": {
@@ -50521,7 +50521,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Branche\nConfiguration de"
+            "value": "Branches"
           }
         },
         "he": {
@@ -65714,7 +65714,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cloné\nFermé"
+            "value": "Cloné"
           }
         },
         "he": {
@@ -91757,7 +91757,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Supprimer\nSupprimer &quot;"
+            "value": "Supprimer"
           }
         },
         "he": {
@@ -104331,7 +104331,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kesalahan\nFilter"
+            "value": "Kesalahan"
           }
         },
         "it": {
@@ -109246,7 +109246,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "جلب\nفلتر"
+            "value": "جلب"
           }
         },
         "da": {
@@ -113870,7 +113870,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder\nDOŁĄCZ"
+            "value": "Folder"
           }
         },
         "pt-BR": {
@@ -127395,7 +127395,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub تسجيل الدخول\nيستخدم تسجيل الدخول"
+            "value": "تسجيل الدخول إلى GitHub"
           }
         },
         "da": {
@@ -127425,7 +127425,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub sign-in\nDétails sur"
+            "value": "Connexion GitHub"
           }
         },
         "he": {
@@ -127443,7 +127443,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub bejelentkezés\nA"
+            "value": "GitHub-bejelentkezés"
           }
         },
         "id": {
@@ -127455,7 +127455,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub Accedi\nIl sistema"
+            "value": "Accesso a GitHub"
           }
         },
         "ja": {
@@ -127479,25 +127479,25 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub Inloggen\nMet"
+            "value": "GitHub-aanmelding"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub – logowanie\nWersja"
+            "value": "Logowanie do GitHub"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub – Entrar\nO"
+            "value": "Login no GitHub"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub вход\nВ"
+            "value": "Вход в GitHub"
           }
         },
         "sv": {
@@ -127521,7 +127521,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub – вход\nУ"
+            "value": "Вхід у GitHub"
           }
         },
         "vi": {
@@ -135773,7 +135773,7 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Informasi\nJalur"
+            "value": "Info"
           }
         },
         "it": {
@@ -158971,7 +158971,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nouveau fichier\nNouveau nom"
+            "value": "Nouveau fichier"
           }
         },
         "he": {
@@ -200619,7 +200619,7 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "พร้อมฐานรอง\nที่เก็บ"
+            "value": "Pull พร้อม rebase"
           }
         },
         "tr": {
@@ -210133,7 +210133,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إعادة القاعدة\nتم إحباط"
+            "value": "إعادة القاعدة"
           }
         },
         "da": {
@@ -217702,7 +217702,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إزالة من GitSync.md\nهل تريد إزالة"
+            "value": "إزالة من GitSync.md"
           }
         },
         "da": {
@@ -233830,7 +233830,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH – المفتاح\nفشلت عملية التحقق من شهادة TLS الخاصة بـ"
+            "value": "مفتاح SSH"
           }
         },
         "da": {
@@ -233848,7 +233848,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH "
+            "value": "Clave SSH"
           }
         },
         "fi": {
@@ -233860,7 +233860,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH "
+            "value": "Clé SSH"
           }
         },
         "he": {
@@ -233890,7 +233890,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH "
+            "value": "Chiave SSH"
           }
         },
         "ja": {
@@ -233914,25 +233914,25 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH sleutel\nDe verificatie van het TLS-certificaat voor"
+            "value": "SSH-sleutel"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH Proces weryfikacji certyfikatu TLS dla"
+            "value": "Klucz SSH"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH "
+            "value": "Chave SSH"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH "
+            "value": "SSH-ключ"
           }
         },
         "sv": {
@@ -233962,7 +233962,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "SSH "
+            "value": "Khóa SSH"
           }
         },
         "zh-Hans": {
@@ -326151,7 +326151,7 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هذا ما يتم تنظيمه\nالرمز المميز أو كلمة المرور"
+            "value": "هذا ما سيتم تجهيزه"
           }
         },
         "da": {

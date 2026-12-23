@@ -163,7 +163,7 @@
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Nessuna"</string>
     <string name="add_auth_saved" formatted="false">"salvato"</string>
-    <string name="add_auth_ssh" formatted="false">"SSH "</string>
+    <string name="add_auth_ssh" formatted="false">"Chiave SSH"</string>
     <string name="add_auth_token" formatted="false">"Token"</string>
     <string name="add_check_access_ro" formatted="false">"sola lettura"</string>
     <string name="add_check_access_rw" formatted="false">"lettura · scrittura"</string>
@@ -706,10 +706,10 @@
     <string name="git_m3_abort_merge_body">"Rimette %1$s dove era prima della fusione. Le selezioni fatte finora vengono scartate."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"Abortire questa fusione?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Interrompi rebase…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub Accedi\nIl sistema"</string>
+    <string name="git_m3_access_github" formatted="false">"Accesso a GitHub"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"cartella locale"</string>
-    <string name="git_m3_access_ssh" formatted="false">"SSH "</string>
+    <string name="git_m3_access_ssh" formatted="false">"Chiave SSH"</string>
     <string name="git_m3_age_days">"%1$dd"</string>
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
@@ -1266,7 +1266,7 @@
     <string name="m3home_cred_github" formatted="false">"GitHub Conto"</string>
     <string name="m3home_cred_local" formatted="false">"su questo telefono"</string>
     <string name="m3home_cred_public" formatted="false">"pubblico"</string>
-    <string name="m3home_cred_ssh" formatted="false">"SSH "</string>
+    <string name="m3home_cred_ssh" formatted="false">"Chiave SSH"</string>
     <string name="m3home_cred_token" formatted="false">"token"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Telefono e GitHub, nulla da sincronizzare ancora"</string>
     <string name="m3home_empty_rail_nothing" formatted="false">"niente da sincronizzare"</string>
@@ -2190,7 +2190,7 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Recupera e controlla il rebase"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"Operazione sul file non riuscita"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Completa il ripristino dello spostamento"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub Accedi\nIl sistema"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"Accesso a GitHub"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md richiede l’accesso all’archiviazione condivisa per gestire copie di lavoro Git reali nelle cartelle del dispositivo. Scegli le cartelle da usare dopo aver abilitato l’accesso nelle impostazioni Android."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Torna indietro e seleziona un repository."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
