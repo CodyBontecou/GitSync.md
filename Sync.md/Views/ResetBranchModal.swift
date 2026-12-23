@@ -100,6 +100,7 @@ struct ResetBranchModal: View {
                 BGhostButton(title: String(localized: "Cancel"), role: .cancel, action: onCancel)
                     .frame(maxWidth: .infinity)
                     .disabled(working)
+                    .e2eIdentifier("reset.cancel")
             }
             .padding(.top, 18)
         }
