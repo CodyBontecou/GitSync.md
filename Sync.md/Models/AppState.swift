@@ -248,6 +248,8 @@ final class AppState {
     var errorAlertPresenters: [UUID] = []
     var pendingLFSAutoTrackingConfirmation: LFSAutoTrackingConfirmationRequest? = nil
     var pendingSSHHostKeyTrustRequest: SSHHostKeyTrustRequest? = nil
+    /// Visible modal hosts of the SSH host-key trust prompt, topmost last.
+    var sshHostKeyTrustPresenters: [UUID] = []
 
     // MARK: - Security-Scoped URLs (runtime only)
 

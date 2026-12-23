@@ -69,6 +69,7 @@ struct VaultCheckView: View {
                 clone()
             }
         }
+        .sshHostKeyTrustAlert()
     }
 
     // MARK: - Copy
