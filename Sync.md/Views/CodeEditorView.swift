@@ -42,7 +42,10 @@ struct CodeEditorView: UIViewRepresentable {
 
         #if DEBUG
         // The e2e runner reads a view's label, not a text view's value.
-        if ProcessInfo.processInfo.arguments.contains("-UITestNow") { uiView.accessibilityLabel = text }
+        if ProcessInfo.processInfo.arguments.contains("-UITestNow") {
+            uiView.accessibilityIdentifier = "editor.text"
+            uiView.accessibilityLabel = text
+        }
         #endif
 
         if let gutter = uiView as? GutterTextView {
