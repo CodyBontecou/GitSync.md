@@ -249,6 +249,10 @@ xcode-build-server config -project Sync.md.xcodeproj -scheme Sync.md
 
 The generated `buildServer.json` is gitignored. Build in Xcode once afterwards so the LSP picks up the compiler index.
 
+## Support GitSync.md
+
+GitSync.md is open source. If it's useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/CodyBontecou) or [Ko-fi](https://ko-fi.com/codybontecou).
+
 ## License
 
 [MIT](LICENSE) — Cody Bontecou
