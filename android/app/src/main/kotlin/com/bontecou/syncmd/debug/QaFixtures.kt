@@ -19,6 +19,11 @@ import java.io.File
  *   sample vault with branch `feature/remote-only` on the remote only; `-dirty` also leaves an
  *   uncommitted README.md edit. Marks onboarding finished and opens the sample vault.
  *
+ * - `file-sort` (issue #444, .argent/e2e/issue444-android-file-sort.yaml): the sample vault with a
+ *   clean tree, a `zz-folder`, and every file given a fixed modified time (`alpha-old.md` 2020,
+ *   `zeta-new.md` 2024, the rest 2019); clears the saved file sort. Marks onboarding finished and
+ *   opens the sample vault.
+ *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
  *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
@@ -95,6 +100,33 @@ object QaFixtures {
                 guideChanged.value += 1
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(
                     File(context.filesDir, "sample-workspace"), File(context.cacheDir, "qa-fixture-peer"), scenario.endsWith("dirty"))
+                openSample.value = true
+            }
+            "network" -> {
+                // Offline-queue QA (.argent/e2e/issue460-*.yaml): hold the app offline or release it.
+                com.bontecou.syncmd.services.ConnectivityMonitor.qaForceOffline(data?.getQueryParameter("state") == "offline")
+            }
+            "kill-process" -> {
+                // Simulates the system killing the app (the offline queue must survive it).
+                android.os.Process.killProcess(android.os.Process.myPid())
+            }
+            "file-sort" -> {
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
+                val vault = File(workspace, "sample-repository")
+                File(vault, "zz-folder").mkdirs()
+                File(vault, "alpha-old.md").writeText("# Alpha\n")
+                File(vault, "zeta-new.md").writeText("# Zeta\n")
+                fun stamp(file: File, year: Int) {
+                    file.setLastModified(java.time.LocalDate.of(year, 6, 1).atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli())
+                }
+                vault.listFiles()?.filter { it.isFile }?.forEach { stamp(it, 2019) }
+                stamp(File(vault, "alpha-old.md"), 2020)
+                stamp(File(vault, "zeta-new.md"), 2024)
+                com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, com.bontecou.syncmd.services.files.FileSort.DEFAULT)
                 openSample.value = true
             }
             "stale-worktree" -> {

@@ -135,6 +135,7 @@ fun ReposScreen(
     val preferences by home.preferences.collectAll()
     val online by home.online.collectAsState()
     val syncAll by home.syncAll.collectAsState()
+    val queue by hiltViewModel<com.bontecou.syncmd.ui.viewmodels.OfflineQueueViewModel>().entries.collectAsState()
     val expiredRecord by (home.signInStatus?.expired ?: remember { kotlinx.coroutines.flow.MutableStateFlow(null) }).collectAsState()
     val expired = expiredRecord?.takeIf { home.signInStatus?.expiredFor(token) != null }
 
@@ -143,7 +144,7 @@ fun ReposScreen(
         key(repo.path) {
             val status by rememberVaultSyncStatus(repo.path)
             val credential by produceState<RepositoryCredentialStore.Summary?>(null, repo.path, expired) { value = home.credential(repo.path) }
-            HomeVault(repo, preferences[repo.path] ?: VaultPreference(), status, credential, syncAll.results[repo.path], syncAll.current == repo.path)
+            HomeVault(repo, preferences[repo.path] ?: VaultPreference(), status, credential, syncAll.results[repo.path], syncAll.current == repo.path, queue[repo.path])
         }
     }
     val mode = when {
@@ -225,6 +226,8 @@ internal data class HomeVault(
     val credential: RepositoryCredentialStore.Summary? = null,
     val lastSync: HomeViewModel.Outcome? = null,
     val syncing: Boolean = false,
+    /** What this vault is waiting to do once the phone is back online. */
+    val queued: com.bontecou.syncmd.sync.QueuedOp? = null,
 ) {
     val name: String get() = preference.displayName ?: repo.displayIdentity().name
     val pinned: Boolean get() = preference.pinned
@@ -430,7 +433,9 @@ private fun badgeFor(vault: HomeVault, offline: Boolean = false): Badge {
         vault.status == VaultStatusState.Loading -> Badge(stringResource(R.string.m3home_badge_checking), M3Tone.Muted)
         s == null -> Badge(stringResource(R.string.m3home_badge_unreadable), M3Tone.Warn)
         offline -> when {
-            s.ahead > 0 -> Badge(stringResource(R.string.m3home_offline_queued, s.ahead), M3Tone.Muted)
+            vault.queued != null && s.ahead > 0 -> Badge(stringResource(R.string.m3home_offline_queued, s.ahead), M3Tone.Muted)
+            vault.queued != null -> Badge(stringResource(R.string.m3home_offline_queued_op), M3Tone.Muted)
+            s.ahead > 0 -> Badge(stringResource(R.string.m3home_badge_to_push, s.ahead), M3Tone.Muted)
             s.behind > 0 -> Badge(stringResource(R.string.m3home_offline_last_known_behind, s.behind), M3Tone.Muted)
             s.changes > 0 -> Badge(pluralStringResource(R.plurals.m3home_badge_edited, s.changes, s.changes), M3Tone.Muted)
             else -> Badge(stringResource(R.string.m3home_offline_last_known), M3Tone.Muted)
@@ -468,7 +473,6 @@ private fun PinnedCard(vault: HomeVault, offline: Boolean, onClick: () -> Unit, 
     var confirmRemove by remember { mutableStateOf(false) }
     val s = vault.loaded
     val badge = when {
-        s != null && offline && s.ahead > 0 -> stringResource(R.string.m3home_offline_queued, s.ahead)
         else -> badgeFor(vault, offline).text
     }
     val unpinLabel = stringResource(R.string.m3home_unpin)
