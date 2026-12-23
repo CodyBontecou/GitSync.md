@@ -9,6 +9,13 @@ release straight under `## [X.Y.Z]`. The app shows a version only once it runs t
 so notes can land before the release. The date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when
 convenient. CI (scripts/check_changelog_versions.py) requires an entry for the current version.
 
+## [3.0.8] - 2026-12-23
+
+### Added
+- On Android, you can now commit, push, pull and sync while offline, and GitSync.md finishes the job when your connection returns, even if the app is closed.
+- On Android, you can undo a commit you made offline right from its confirmation message.
+- On Android, you can now sort the file browser by date created or date modified.
+
 ## [3.0.7] - 2026-12-16
 
 ### Fixed
