@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">מיון</string>
+    <string name="files_sort_name">שם</string>
+    <string name="files_sort_created">תאריך יצירה</string>
+    <string name="files_sort_modified">תאריך שינוי</string>
+    <string name="files_sort_ascending">סדר עולה</string>
+    <string name="files_sort_descending">סדר יורד</string>
+    <string name="m3home_offline_queued_op">בתור · יסונכרן כשיהיה חיבור</string>
+    <string name="vault_m3_committed_queued">בוצע commit · יסונכרן כשיהיה חיבור · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">בוצע commit · יסונכרן כשיהיה חיבור · %1$s</string>
+    <string name="vault_m3_offline_queued">אין חיבור לאינטרנט · %1$s · יסונכרן כשהחיבור יחזור</string>
+    <string name="vault_m3_undo">ביטול הפעולה</string>
+</resources>
