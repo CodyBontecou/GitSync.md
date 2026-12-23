@@ -25,7 +25,7 @@ steps:
   - assert: { visible: { text: Demo mode } }
   - assert: { visible: { id: home-demo-exit } }
   - assert: { visible: { text: Ready for your own notes? } }
-  - assert: { visible: { text: Leave the demo to connect your vault with GitHub, a token or SSH. } }
+  - assert: { visible: { text: "Leave the demo to connect your vault with GitHub, a token or SSH." } }
   - echo: Use my own repo opens Add a vault with GitHub, token/SSH and custom remote choices
   - tap: { id: home-demo-use-own }
   - await: { visible: { id: add-vault-screen }, timeout: 10000 }
