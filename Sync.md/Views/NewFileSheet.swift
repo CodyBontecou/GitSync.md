@@ -10,6 +10,9 @@ struct NewFileSheet: View {
     /// "ideas/" — git path of the folder, for the headline.
     let folderLabel: String
     let vaultName: String
+    /// Vault root (the security-scoped working copy) whose top-level
+    /// `templates/` folder supplies note templates, as on Android.
+    var vaultRootURL: URL? = nil
     /// Recheck the grant at confirmation, including sheets already open when
     /// access was lost or the working-copy location changed.
     var accessIssue: () -> String? = { nil }
@@ -21,15 +24,32 @@ struct NewFileSheet: View {
         var id: Self { self }
     }
 
-    enum Template: String, CaseIterable, Identifiable {
+    /// A note from the vault's `templates/` folder.
+    struct VaultTemplate: Hashable, Identifiable {
+        let name: String
+        let content: String
+        var id: String { name }
+    }
+
+    enum Template: Hashable, Identifiable {
         case blank, idea, today
-        var id: Self { self }
+        case vault(VaultTemplate)
+
+        var id: String {
+            switch self {
+            case .blank: "blank"
+            case .idea: "idea"
+            case .today: "today"
+            case .vault(let template): "vault:" + template.name
+            }
+        }
 
         var title: String {
             switch self {
             case .blank: String(localized: "Blank")
             case .idea: String(localized: "Template · idea")
             case .today: String(localized: "Today's date")
+            case .vault(let template): template.name
             }
         }
     }
@@ -37,9 +57,19 @@ struct NewFileSheet: View {
     @State private var kind: Kind = .note
     @State private var name = ""
     @State private var template: Template = .blank
+    /// nil until the vault's templates/ folder has been read.
+    @State private var vaultTemplates: [VaultTemplate]?
     @State private var error: String?
     @State private var isCreating = false
     @FocusState private var focused: Bool
+
+    /// Chips after "Blank": the vault's templates, or the built-in idea one
+    /// when the folder is missing or has none.
+    private var templateOptions: [Template] {
+        let vault = vaultTemplates ?? []
+        let middle: [Template] = vault.isEmpty ? [.idea] : vault.map { .vault($0) }
+        return [.blank] + middle + [.today]
+    }
 
     private var trimmed: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
 
@@ -122,7 +152,7 @@ struct NewFileSheet: View {
 
             if kind == .note {
                 HStack(spacing: 6) {
-                    ForEach(Template.allCases) { option in
+                    ForEach(templateOptions) { option in
                         templateChip(option)
                     }
                 }
@@ -150,6 +180,10 @@ struct NewFileSheet: View {
         .presentationCornerRadius(30)
         .presentationBackground(Tide.paper)
         .onAppear { focused = true }
+        .task(id: vaultRootURL) {
+            guard let root = vaultRootURL else { vaultTemplates = []; return }
+            vaultTemplates = await Self.loadTemplates(vaultRoot: root)
+        }
         .onChange(of: name) { error = nil }
         .onChange(of: kind) { error = nil }
         .onChange(of: template) {
@@ -199,6 +233,7 @@ struct NewFileSheet: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+        .e2eIdentifier("newfile.template.\(option.id)")
     }
 
     // MARK: - Create
@@ -249,6 +284,8 @@ struct NewFileSheet: View {
             - [ ]
 
             """
+        case .vault(let vault):
+            return fillTemplate(vault.content, title: title, now: now)
         case .today:
             let formatter = DateFormatter()
             formatter.setLocalizedDateFormatFromTemplate("EEEEMMMd")
@@ -262,5 +299,55 @@ struct NewFileSheet: View {
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter.string(from: date)
+    }
+
+    /// Largest template file read, matching Android.
+    static let maxTemplateBytes = 64 * 1024
+    static let maxTemplates = 12
+
+    /// Fills Obsidian-style {{title}}, {{date}} (yyyy-MM-dd) and {{time}}
+    /// (HH:mm) placeholders, using the POSIX locale like Android.
+    static func fillTemplate(_ template: String, title: String, now: Date = Date()) -> String {
+        let time = DateFormatter()
+        time.calendar = Calendar(identifier: .gregorian)
+        time.locale = Locale(identifier: "en_US_POSIX")
+        time.dateFormat = "HH:mm"
+        return template
+            .replacingOccurrences(of: "{{title}}", with: title)
+            .replacingOccurrences(of: "{{date}}", with: isoDay(now))
+            .replacingOccurrences(of: "{{time}}", with: time.string(from: now))
+    }
+
+    /// Reads `templates/*.md` (case-insensitive folder name, regular files
+    /// only, no symlinks, 64 KB or less, sorted by lowercased name, at most
+    /// 12) off the main actor, inside the vault's security scope.
+    nonisolated static func loadTemplates(vaultRoot: URL) async -> [VaultTemplate] {
+        await Task.detached(priority: .userInitiated) { readTemplates(vaultRoot: vaultRoot) }.value
+    }
+
+    nonisolated static func readTemplates(vaultRoot: URL) -> [VaultTemplate] {
+        let scoped = vaultRoot.startAccessingSecurityScopedResource()
+        defer { if scoped { vaultRoot.stopAccessingSecurityScopedResource() } }
+        let fm = FileManager.default
+        let keys: [URLResourceKey] = [.isDirectoryKey, .isRegularFileKey, .isSymbolicLinkKey, .fileSizeKey]
+        guard let top = try? fm.contentsOfDirectory(at: vaultRoot, includingPropertiesForKeys: keys),
+              let folder = top.first(where: {
+                  $0.lastPathComponent.caseInsensitiveCompare("templates") == .orderedSame
+                      && (try? $0.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey]))?.isDirectory == true
+              }),
+              let entries = try? fm.contentsOfDirectory(at: folder, includingPropertiesForKeys: keys)
+        else { return [] }
+        let files = entries.filter { url in
+            guard url.pathExtension.lowercased() == "md",
+                  let values = try? url.resourceValues(forKeys: Set(keys)),
+                  values.isSymbolicLink != true, values.isRegularFile == true,
+                  let size = values.fileSize, size <= maxTemplateBytes else { return false }
+            return true
+        }
+        .sorted { $0.lastPathComponent.lowercased() < $1.lastPathComponent.lowercased() }
+        return files.prefix(maxTemplates).compactMap { url in
+            guard let text = try? String(contentsOf: url, encoding: .utf8) else { return nil }
+            return VaultTemplate(name: url.deletingPathExtension().lastPathComponent, content: text)
+        }
     }
 }
