@@ -129,6 +129,27 @@ object QaFixtures {
                 com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, com.bontecou.syncmd.services.files.FileSort.DEFAULT)
                 openSample.value = true
             }
+            "demo-home" -> {
+                // Issue #461: Home with the on-device sample as the only vault (second=1 adds a real
+                // second vault, an app-owned local repository, to the catalog first). The sample opens
+                // so the catalog reloads; the test goes back to Home.
+                val second = data?.getQueryParameter("second") in setOf("1", "true")
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val prefs = context.getSharedPreferences("sync_md_prefs", Context.MODE_PRIVATE)
+                if (second) {
+                    val other = com.bontecou.syncmd.services.git.SampleRepository.openOrCreate(File(context.filesDir, "qa-second-workspace")).canonicalPath
+                    val count = prefs.getInt("repository_count", 0)
+                    val known = (0 until count).any { prefs.getString("repo_${it}_path", null) == other }
+                    if (!known) check(prefs.edit().putInt("repository_count", count + 1)
+                        .putString("repo_${count}_name", "Second vault").putString("repo_${count}_path", other)
+                        .putString("repo_${count}_alias", "").putLong("repo_${count}_date", System.currentTimeMillis()).commit())
+                } else {
+                    check(prefs.edit().putInt("repository_count", 0).commit())
+                }
+                openSample.value = true
+            }
             "stale-worktree" -> {
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedStaleWorktree(
                     File(context.filesDir, "sample-workspace"), File(context.cacheDir, "qa-fixture-peer"))
