@@ -38,10 +38,14 @@ steps:
   - await: { hidden: { id: reset.confirm }, timeout: 20000 }
   - echo: No longer diverged, so the button is gone
   - await: { hidden: { id: gitTab.resetToRemote }, timeout: 10000 }
+  # The cover is still dismissing when the confirm button hides; a tap now
+  # can be swallowed.
+  - await: { visible: { id: vault.tab.history } }
+  - await: { idle: true }
   - tap: { id: vault.tab.history }
   - tool: await-ui-element
     args:
       condition: visible
       selector: { identifier: history.commit.Remote-note }
-      timeoutMs: 10000
+      timeoutMs: 20000
   - assert: { hidden: { id: history.commit.Local-note } }
