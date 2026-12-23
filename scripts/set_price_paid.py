@@ -3,7 +3,7 @@
 Set the GitSync.md app price via the App Store Connect REST API.
 
 Usage:
-    python3 scripts/set_price_paid.py              # defaults to 19.99 USD
+    python3 scripts/set_price_paid.py              # defaults to 9.99 USD
     PRICE=14.99 python3 scripts/set_price_paid.py
 
 Credentials are read from the same .p8 key used by fastlane.
@@ -30,7 +30,7 @@ ISSUER_ID = "6c3b3640-c6bf-40a9-b6e5-57cda2c7776e"
 KEY_PATH = Path("/Users/codybontecou/.private_keys/AuthKey_T7KGDK4Y4V.p8")
 BASE_URL = "https://api.appstoreconnect.apple.com"
 BASE_TERRITORY = "USA"
-TARGET_PRICE = Decimal(os.environ.get("PRICE", "19.99"))
+TARGET_PRICE = Decimal(os.environ.get("PRICE", "9.99"))
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
