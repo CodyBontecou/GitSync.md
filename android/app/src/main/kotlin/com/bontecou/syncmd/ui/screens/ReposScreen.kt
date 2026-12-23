@@ -147,6 +147,8 @@ fun ReposScreen(
             HomeVault(repo, preferences[repo.path] ?: VaultPreference(), status, credential, syncAll.results[repo.path], syncAll.current == repo.path, queue[repo.path])
         }
     }
+    // Demo mode: the on-device sample is the only vault (the check AppMilestones uses for the sample).
+    val demo = allRepos.size == 1 && com.bontecou.syncmd.milestones.Milestones.isSample(allRepos.single().path)
     val mode = when {
         vaults.isEmpty() -> HomeMode.Empty
         expired != null -> HomeMode.Auth
@@ -183,6 +185,7 @@ fun ReposScreen(
     ReposHomeContent(
         mode = mode,
         vaults = vaults,
+        demo = demo,
         isLoggedIn = isLoggedIn,
         signedInLogin = user?.login,
         expiredAt = expired?.at,
@@ -272,6 +275,7 @@ internal fun ReposHomeContent(
     onRenewSignIn: () -> Unit = onSignIn,
     onDismissSignInIssue: () -> Unit = {},
     onOpenAddVault: (() -> Unit)? = null,
+    demo: Boolean = false,
 ) {
     val c = M3.colors
     val now = rememberMinuteClock()
@@ -296,6 +300,7 @@ internal fun ReposHomeContent(
             ) {
                 Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(top = 8.dp)) {
                     if (signInIssue != null) SessionIssue(signInIssue, onSignIn, onDismissSignInIssue)
+                    if (demo && mode != HomeMode.Empty) DemoCard(onOpenAddVault ?: onAddRepo)
                     when (mode) {
                         HomeMode.Empty -> HomeEmptyState(isLoggedIn, signedInLogin, onAddRepo, onCloneFromUrl, onManageRepositories, onPublishFolder)
                         HomeMode.Auth -> AuthState(vaults, expiredAt, expiredAccount, now, onRenewSignIn, onRepoSelected, onRepoRemoved, onTogglePin)
@@ -646,6 +651,20 @@ private fun SessionIssue(message: String, onSignIn: () -> Unit, onDismiss: () ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             M3TextButton(stringResource(R.string.m3home_auth_sign_in), onSignIn)
             M3TextButton(stringResource(R.string.m3home_session_dismiss), onDismiss)
+        }
+    }
+}
+
+/** Shown while the on-device sample is the only vault: a "Demo mode · Exit" row and a card pointing to a real repo. */
+@Composable
+private fun DemoCard(onConnect: () -> Unit) {
+    Column(Modifier.m3Gutter().padding(bottom = 12.dp).testTag("home-demo-card"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            M3SectionLabel(stringResource(R.string.m3home_demo_mode), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp))
+            M3TextButton(stringResource(R.string.m3home_demo_exit), onConnect, Modifier.testTag("home-demo-exit"))
+        }
+        M3Note(stringResource(R.string.m3home_demo_detail), title = stringResource(R.string.m3home_demo_title), icon = R.drawable.ic_m3_add) {
+            M3Button(stringResource(R.string.m3home_demo_use_own), onConnect, Modifier.testTag("home-demo-use-own"))
         }
     }
 }
