@@ -424,6 +424,7 @@ struct FileBrowserListing: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(String(localized: "Create New File"))
+            .e2eIdentifier("files.new")
         }
     }
 
