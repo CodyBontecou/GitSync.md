@@ -31824,7 +31824,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein aktives Abo für Hintergrund-Sync ist erforderlich, bevor die Hintergrundsynchronisierung aktiviert werden kann."
+            "value": "Ein aktives Abo für Hintergrundsynchronisierung ist erforderlich, bevor die Hintergrundsynchronisierung aktiviert werden kann."
           }
         },
         "es": {
@@ -31979,7 +31979,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zum Aktivieren von Hintergrund-Sync ist ein aktives Abo erforderlich."
+            "value": "Zum Aktivieren von Hintergrundsynchronisierung ist ein aktives Abo erforderlich."
           }
         },
         "es": {
@@ -41760,7 +41760,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync"
+            "value": "Hintergrundsynchronisierung"
           }
         },
         "es": {
@@ -41914,7 +41914,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync und Push-Mitteilungen"
+            "value": "Hintergrundsynchronisierung und Push-Mitteilungen"
           }
         },
         "es": {
@@ -42068,7 +42068,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync versucht reine Pull-Aktualisierungen, sobald iOS Hintergrundzeit gewährt. Eine einmalige Aktivierung für diese Installation gilt für alle aktuellen und künftigen geklonten oder verwalteten Repositorys, sofern du sie nicht in den Repository-Einstellungen ausschließt. GitHub-Repositorys, die über verknüpfte GitHub-App-Installationen abgedeckt sind, erhalten Wake-Hinweise nach Möglichkeit; andere oder nicht aufgelöste Repositorys synchronisieren nur bei geöffneter App. Pulls erfolgen ausschließlich als saubere Fast-Forwards. Lokale Änderungen, Abweichungen, ein falscher Branch oder fehlende Authentifizierung und Vertrauensstellung stoppen die Aktualisierung."
+            "value": "Hintergrundsynchronisierung versucht reine Pull-Aktualisierungen, sobald iOS Hintergrundzeit gewährt. Eine einmalige Aktivierung für diese Installation gilt für alle aktuellen und künftigen geklonten oder verwalteten Repositorys, sofern du sie nicht in den Repository-Einstellungen ausschließt. GitHub-Repositorys, die über verknüpfte GitHub-App-Installationen abgedeckt sind, erhalten Wake-Hinweise nach Möglichkeit; andere oder nicht aufgelöste Repositorys synchronisieren nur bei geöffneter App. Pulls erfolgen ausschließlich als saubere Fast-Forwards. Lokale Änderungen, Abweichungen, ein falscher Branch oder fehlende Authentifizierung und Vertrauensstellung stoppen die Aktualisierung."
           }
         },
         "es": {
@@ -42212,7 +42212,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync versucht, sichere Pulls für aktuelle und künftige verwaltete Repositorys auszuführen. Eine separate, standardmäßig deaktivierte Option kann lokale Änderungen direkt bei deinem konfigurierten Git-Anbieter veröffentlichen. GitHub-Ereignisse und die iOS-Hintergrundverarbeitung wecken die App nach Möglichkeit auf. Da iOS den Zeitpunkt steuert, ist die Ausführung weder garantiert noch in Echtzeit."
+            "value": "Hintergrundsynchronisierung versucht, sichere Pulls für aktuelle und künftige verwaltete Repositorys auszuführen. Eine separate, standardmäßig deaktivierte Option kann lokale Änderungen direkt bei deinem konfigurierten Git-Anbieter veröffentlichen. GitHub-Ereignisse und die iOS-Hintergrundverarbeitung wecken die App nach Möglichkeit auf. Da iOS den Zeitpunkt steuert, ist die Ausführung weder garantiert noch in Echtzeit."
           }
         }
       }
@@ -42223,7 +42223,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync versucht, sichere Pulls auszuführen, wenn iOS Hintergrundzeit gewährt. Eine appweite Aktivierung gilt für alle aktuellen und künftigen geklonten oder verwalteten Repositorys, sofern du sie nicht in den Repository-Einstellungen ausschließt. Über die GitHub App verknüpfte Repositorys erhalten nach Möglichkeit Ereignishinweise. Andere Repositorys erhalten keine Ereignishinweise, können aber abgeglichen werden, während die App geöffnet ist oder während der von iOS gesteuerten Hintergrundverarbeitung, sofern das automatische Veröffentlichen separat aktiviert ist. Pulls bleiben saubere Fast-Forwards, und bei einem unsicheren Zustand stoppt der Vorgang zur Prüfung."
+            "value": "Hintergrundsynchronisierung versucht, sichere Pulls auszuführen, wenn iOS Hintergrundzeit gewährt. Eine appweite Aktivierung gilt für alle aktuellen und künftigen geklonten oder verwalteten Repositorys, sofern du sie nicht in den Repository-Einstellungen ausschließt. Über die GitHub App verknüpfte Repositorys erhalten nach Möglichkeit Ereignishinweise. Andere Repositorys erhalten keine Ereignishinweise, können aber abgeglichen werden, während die App geöffnet ist oder während der von iOS gesteuerten Hintergrundverarbeitung, sofern das automatische Veröffentlichen separat aktiviert ist. Pulls bleiben saubere Fast-Forwards, und bei einem unsicheren Zustand stoppt der Vorgang zur Prüfung."
           }
         }
       }
@@ -42234,7 +42234,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync versucht, sichere Pulls auszuführen, während die App geschlossen ist, und kann nach ausdrücklicher Zustimmung separat lokale Änderungen committen und pushen. GitHub-Ereignisse und die iOS-Hintergrundverarbeitung wecken die App nach Möglichkeit auf. Der Zeitpunkt ist weder garantiert noch in Echtzeit. Optionales Abo. Alle manuellen Funktionen bleiben enthalten."
+            "value": "Hintergrundsynchronisierung versucht, sichere Pulls auszuführen, während die App geschlossen ist, und kann nach ausdrücklicher Zustimmung separat lokale Änderungen committen und pushen. GitHub-Ereignisse und die iOS-Hintergrundverarbeitung wecken die App nach Möglichkeit auf. Der Zeitpunkt ist weder garantiert noch in Echtzeit. Optionales Abo. Alle manuellen Funktionen bleiben enthalten."
           }
         }
       }
@@ -42256,7 +42256,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync kann bei geschlossener App sichere Fast-Forward-Updates pullen, sobald iOS Hintergrundaktivitäten zulässt. Push-Ereignisse auf GitHub liefern Wake-Hinweise nach Möglichkeit. Optionales Abo, alle manuellen Funktionen bleiben inklusive."
+            "value": "Hintergrundsynchronisierung kann bei geschlossener App sichere Fast-Forward-Updates pullen, sobald iOS Hintergrundaktivitäten zulässt. Push-Ereignisse auf GitHub liefern Wake-Hinweise nach Möglichkeit. Optionales Abo, alle manuellen Funktionen bleiben inklusive."
           }
         },
         "es": {
@@ -42411,7 +42411,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync konnte diesen Kauf nicht mit der aktuellen Installation verknüpfen."
+            "value": "Hintergrundsynchronisierung konnte diesen Kauf nicht mit der aktuellen Installation verknüpfen."
           }
         },
         "es": {
@@ -42566,7 +42566,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync konnte das Relay nicht erreichen: %@"
+            "value": "Hintergrundsynchronisierung konnte das Relay nicht erreichen: %@"
           }
         },
         "es": {
@@ -42721,7 +42721,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync aktiviert Aufwecksignale nach Möglichkeit für aktuelle und künftige geklonte oder verwaltete Repositorys, sofern du sie nicht in den Repository-Einstellungen ausschließt. Automatischer Pull ist anfangs aktiviert und automatisches Veröffentlichen deaktiviert; du kannst beide Aktionen danach unabhängig voneinander steuern. Auch im reinen Push-Modus wird der Remote-Status geprüft und gestoppt, statt Remote-Änderungen zu pullen oder zu überschreiben. iOS kann jeden Versuch verzögern oder unterdrücken."
+            "value": "Hintergrundsynchronisierung aktiviert Aufwecksignale nach Möglichkeit für aktuelle und künftige geklonte oder verwaltete Repositorys, sofern du sie nicht in den Repository-Einstellungen ausschließt. Automatischer Pull ist anfangs aktiviert und automatisches Veröffentlichen deaktiviert; du kannst beide Aktionen danach unabhängig voneinander steuern. Auch im reinen Push-Modus wird der Remote-Status geprüft und gestoppt, statt Remote-Änderungen zu pullen oder zu überschreiben. iOS kann jeden Versuch verzögern oder unterdrücken."
           }
         },
         "es": {
@@ -42865,7 +42865,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync aktiviert nach Möglichkeit das Aufwecken der App für aktuelle und künftige geklonte oder verwaltete Repositorys, sofern du einzelne nicht in den Repository-Einstellungen ausschließt. Du kannst automatische Fast-Forward-Pulls, automatisches Committen und Pushen oder beides unabhängig voneinander aktivieren. Der Modus „Nur pushen“ prüft weiterhin den Remote-Zustand und stoppt, statt zu pullen oder Änderungen auf dem Remote zu überschreiben. iOS kann jeden Versuch verzögern oder unterdrücken."
+            "value": "Hintergrundsynchronisierung aktiviert nach Möglichkeit das Aufwecken der App für aktuelle und künftige geklonte oder verwaltete Repositorys, sofern du einzelne nicht in den Repository-Einstellungen ausschließt. Du kannst automatische Fast-Forward-Pulls, automatisches Committen und Pushen oder beides unabhängig voneinander aktivieren. Der Modus „Nur pushen“ prüft weiterhin den Remote-Zustand und stoppt, statt zu pullen oder Änderungen auf dem Remote zu überschreiben. iOS kann jeden Versuch verzögern oder unterdrücken."
           }
         }
       }
@@ -42887,7 +42887,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync hat den Branch „%@“ erwartet, aber „%@“ ist ausgecheckt."
+            "value": "Hintergrundsynchronisierung hat den Branch „%@“ erwartet, aber „%@“ ist ausgecheckt."
           }
         },
         "es": {
@@ -43041,7 +43041,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist fehlgeschlagen."
+            "value": "Hintergrundsynchronisierung ist fehlgeschlagen."
           }
         },
         "es": {
@@ -43195,7 +43195,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mit Hintergrund-Sync kannst du automatische Pulls und Pushes unabhängig steuern. Das Veröffentlichen erfordert eine separate Zustimmung, und der Nur-Push-Modus aktualisiert niemals den Worktree. GitHub-Ereignisse und iOS-Hintergrundprozesse lösen Synchronisierungen nach Möglichkeit aus; der Zeitpunkt ist weder garantiert noch in Echtzeit. Optionales Abonnement; alle manuellen Funktionen bleiben enthalten."
+            "value": "Mit Hintergrundsynchronisierung kannst du automatische Pulls und Pushes unabhängig steuern. Das Veröffentlichen erfordert eine separate Zustimmung, und der Nur-Push-Modus aktualisiert niemals den Worktree. GitHub-Ereignisse und iOS-Hintergrundprozesse lösen Synchronisierungen nach Möglichkeit aus; der Zeitpunkt ist weder garantiert noch in Echtzeit. Optionales Abonnement; alle manuellen Funktionen bleiben enthalten."
           }
         },
         "es": {
@@ -43350,7 +43350,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist verfügbar"
+            "value": "Hintergrundsynchronisierung ist verfügbar"
           }
         },
         "es": {
@@ -43505,7 +43505,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist enthalten"
+            "value": "Hintergrundsynchronisierung ist enthalten"
           }
         },
         "es": {
@@ -43659,7 +43659,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist deaktiviert. Manuelles Git, Kurzbefehle, Callbacks und lokale Repository-Funktionen bleiben unverändert."
+            "value": "Hintergrundsynchronisierung ist deaktiviert. Manuelles Git, Kurzbefehle, Callbacks und lokale Repository-Funktionen bleiben unverändert."
           }
         },
         "es": {
@@ -43814,7 +43814,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist deaktiviert. Deine Auswahl wurde gespeichert und gilt, sobald du die Funktion unter „App-Einstellungen → Hintergrund-Sync“ wieder aktivierst."
+            "value": "Hintergrundsynchronisierung ist deaktiviert. Deine Auswahl wurde gespeichert und gilt, sobald du die Funktion unter „App-Einstellungen → Hintergrundsynchronisierung“ wieder aktivierst."
           }
         },
         "es": {
@@ -43968,7 +43968,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist eine optionale Nur-Pull-Synchronisierung für alle aktuellen und zukünftigen geklonten oder verwalteten Repositorys dieser Installation, sofern du sie nicht ausschließt. GitHub-Repositorys, die über eine verknüpfte GitHub-App abgedeckt sind, können im Hintergrund Aufweckimpulse nach Möglichkeit erhalten; andere oder nicht aufgelöste Repositorys synchronisieren nur bei geöffneter App. Da iOS die Hintergrundausführung steuert, sind Updates weder garantiert noch in Echtzeit."
+            "value": "Hintergrundsynchronisierung ist eine optionale Nur-Pull-Synchronisierung für alle aktuellen und zukünftigen geklonten oder verwalteten Repositorys dieser Installation, sofern du sie nicht ausschließt. GitHub-Repositorys, die über eine verknüpfte GitHub-App abgedeckt sind, können im Hintergrund Aufweckimpulse nach Möglichkeit erhalten; andere oder nicht aufgelöste Repositorys synchronisieren nur bei geöffneter App. Da iOS die Hintergrundausführung steuert, sind Updates weder garantiert noch in Echtzeit."
           }
         },
         "es": {
@@ -44123,7 +44123,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist nicht verfügbar, da das Relay in diesem Build nicht konfiguriert ist."
+            "value": "Hintergrundsynchronisierung ist nicht verfügbar, da das Relay in diesem Build nicht konfiguriert ist."
           }
         },
         "es": {
@@ -44267,7 +44267,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync führt saubere Fast-Forward-Pulls nach dem Fail-Closed-Prinzip aus. Nach separater, standardmäßig deaktivierter Zustimmung können lokale Änderungen vorgemerkt, committet und gepusht werden. Es werden niemals Rebases, Merges oder Force-Pushes ausgeführt, Branches gewechselt oder Konflikte gelöst. Bei einem unsicheren Remote-Zustand oder bei Konflikten stoppt der Vorgang."
+            "value": "Hintergrundsynchronisierung führt saubere Fast-Forward-Pulls nach dem Fail-Closed-Prinzip aus. Nach separater, standardmäßig deaktivierter Zustimmung können lokale Änderungen vorgemerkt, committet und gepusht werden. Es werden niemals Rebases, Merges oder Force-Pushes ausgeführt, Branches gewechselt oder Konflikte gelöst. Bei einem unsicheren Remote-Zustand oder bei Konflikten stoppt der Vorgang."
           }
         }
       }
@@ -44289,7 +44289,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync erfordert Aufmerksamkeit"
+            "value": "Hintergrundsynchronisierung erfordert Aufmerksamkeit"
           }
         },
         "es": {
@@ -44443,7 +44443,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync erfordert Aufmerksamkeit."
+            "value": "Hintergrundsynchronisierung erfordert Aufmerksamkeit."
           }
         },
         "es": {
@@ -44597,7 +44597,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mit Hintergrund-Sync kannst du automatische Pulls und Pushes jetzt unabhängig steuern. Das Veröffentlichen bleibt standardmäßig deaktiviert; der Nur-Push-Modus prüft den Remote-Status, ohne den Worktree zu aktualisieren, und stoppt bei unsicheren Zuständen oder Konflikten zur Überprüfung."
+            "value": "Mit Hintergrundsynchronisierung kannst du automatische Pulls und Pushes jetzt unabhängig steuern. Das Veröffentlichen bleibt standardmäßig deaktiviert; der Nur-Push-Modus prüft den Remote-Status, ohne den Worktree zu aktualisieren, und stoppt bei unsicheren Zuständen oder Konflikten zur Überprüfung."
           }
         },
         "es": {
@@ -44752,7 +44752,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync führt nur saubere Fast-Forward-Pulls auf dem konfigurierten Branch jedes Repositorys aus. Es werden niemals Änderungen vorgemerkt (Stage), committet, gerebased, gemergt, Konflikte gelöst oder Pushes (inkl. Force-Push) ausgeführt. Lokale Änderungen, abweichende Stände, der falsche Branch sowie fehlende Authentifizierung oder Vertrauensstellung stoppen die Hintergrundaktualisierung."
+            "value": "Hintergrundsynchronisierung führt nur saubere Fast-Forward-Pulls auf dem konfigurierten Branch jedes Repositorys aus. Es werden niemals Änderungen vorgemerkt (Stage), committet, gerebased, gemergt, Konflikte gelöst oder Pushes (inkl. Force-Push) ausgeführt. Lokale Änderungen, abweichende Stände, der falsche Branch sowie fehlende Authentifizierung oder Vertrauensstellung stoppen die Hintergrundaktualisierung."
           }
         },
         "es": {
@@ -44907,7 +44907,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync führt nur saubere Fast-Forward-Pulls aus. Es führt niemals Commits, Rebases, Merges, Force-Pushes oder Pushes aus und stoppt bei lokalen Änderungen, abweichenden Ständen oder erforderlicher Authentifizierung."
+            "value": "Hintergrundsynchronisierung führt nur saubere Fast-Forward-Pulls aus. Es führt niemals Commits, Rebases, Merges, Force-Pushes oder Pushes aus und stoppt bei lokalen Änderungen, abweichenden Ständen oder erforderlicher Authentifizierung."
           }
         },
         "es": {
@@ -45062,7 +45062,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ermöglicht Hintergrundaktualisierungen nach Möglichkeit für aktuelle und zukünftige verwaltete Repositorys. Automatische Pulls und Pushes lassen sich getrennt steuern; das Veröffentlichen bleibt standardmäßig deaktiviert. GitHub-Ereignisse und iOS-Hintergrundprozesse bieten Ausführungsmöglichkeiten, aber da iOS den Zeitpunkt steuert, erfolgen Vorgänge weder garantiert noch in Echtzeit."
+            "value": "Hintergrundsynchronisierung ermöglicht Hintergrundaktualisierungen nach Möglichkeit für aktuelle und zukünftige verwaltete Repositorys. Automatische Pulls und Pushes lassen sich getrennt steuern; das Veröffentlichen bleibt standardmäßig deaktiviert. GitHub-Ereignisse und iOS-Hintergrundprozesse bieten Ausführungsmöglichkeiten, aber da iOS den Zeitpunkt steuert, erfolgen Vorgänge weder garantiert noch in Echtzeit."
           }
         },
         "es": {
@@ -45217,7 +45217,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Relay-Daten von Hintergrund-Sync wurden für diese Installation dauerhaft gelöscht. Wende dich an den Support, wenn du Hintergrund-Sync wieder nutzen möchtest."
+            "value": "Die Relay-Daten von Hintergrundsynchronisierung wurden für diese Installation dauerhaft gelöscht. Wende dich an den Support, wenn du Hintergrundsynchronisierung wieder nutzen möchtest."
           }
         },
         "es": {
@@ -45372,7 +45372,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Hintergrund-Sync-Relay ist nicht konfiguriert."
+            "value": "Das Hintergrundsynchronisierung-Relay ist nicht konfiguriert."
           }
         },
         "es": {
@@ -45527,7 +45527,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync läuft"
+            "value": "Hintergrundsynchronisierung läuft"
           }
         },
         "en": {
@@ -45687,7 +45687,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durchläufe von Hintergrund-Sync werden hier angezeigt."
+            "value": "Durchläufe von Hintergrundsynchronisierung werden hier angezeigt."
           }
         },
         "es": {
@@ -45841,7 +45841,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync läuft direkt in der App und nutzt deine vorhandenen Git-Zugangsdaten auf diesem Gerät. Repository-URLs, Inhalte, lokale Pfade und Zugangsdaten werden wie bei einem normalen Fetch oder Push nur an deinen Git-Host gesendet. Geplanter Hintergrund-Sync nutzt keinen eigenen Server oder separaten Datenspeicher. Wenn du separat Push-Sync aktivierst und die GitSync.md GitHub-App verbindest, speichert deren Relay Repository-Namen, verifizierte GitHub-Installations- bzw. Konto-IDs sowie APNs-Registrierungsdaten und leitet Branch- und Commit-Hinweise nur flüchtig weiter; es erhält niemals lokale Dateiinhalte, Zugangsdaten oder Pfade."
+            "value": "Hintergrundsynchronisierung läuft direkt in der App und nutzt deine vorhandenen Git-Zugangsdaten auf diesem Gerät. Repository-URLs, Inhalte, lokale Pfade und Zugangsdaten werden wie bei einem normalen Fetch oder Push nur an deinen Git-Host gesendet. Geplanter Hintergrundsynchronisierung nutzt keinen eigenen Server oder separaten Datenspeicher. Wenn du separat Push-Sync aktivierst und die GitSync.md GitHub-App verbindest, speichert deren Relay Repository-Namen, verifizierte GitHub-Installations- bzw. Konto-IDs sowie APNs-Registrierungsdaten und leitet Branch- und Commit-Hinweise nur flüchtig weiter; es erhält niemals lokale Dateiinhalte, Zugangsdaten oder Pfade."
           }
         },
         "es": {
@@ -45995,7 +45995,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist für diesen Ordner zunächst deaktiviert. Aktiviere „In Hintergrund-Sync einbeziehen“ in den Repository-Einstellungen, sobald du bereit bist."
+            "value": "Hintergrundsynchronisierung ist für diesen Ordner zunächst deaktiviert. Aktiviere „In Hintergrundsynchronisierung einbeziehen“ in den Repository-Einstellungen, sobald du bereit bist."
           }
         },
         "es": {
@@ -46149,7 +46149,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ist für diesen Ordner zunächst deaktiviert. Nutze die Repository-Steuerung, um spätere Änderungen zu committen und zu pushen."
+            "value": "Hintergrundsynchronisierung ist für diesen Ordner zunächst deaktiviert. Nutze die Repository-Steuerung, um spätere Änderungen zu committen und zu pushen."
           }
         },
         "es": {
@@ -46303,7 +46303,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Status von Hintergrund-Sync"
+            "value": "Status von Hintergrundsynchronisierung"
           }
         },
         "es": {
@@ -46457,7 +46457,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync für %@ gestoppt"
+            "value": "Hintergrundsynchronisierung für %@ gestoppt"
           }
         },
         "es": {
@@ -46611,7 +46611,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optional mit Hintergrund-Sync"
+            "value": "Optional mit Hintergrundsynchronisierung"
           }
         },
         "es": {
@@ -46766,7 +46766,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync: %lld Repositorys"
+            "value": "Hintergrundsynchronisierung: %lld Repositorys"
           }
         },
         "en": {
@@ -65233,7 +65233,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Klone dieses Repository, um es in Hintergrund-Sync einzubeziehen."
+            "value": "Klone dieses Repository, um es in Hintergrundsynchronisierung einzubeziehen."
           }
         },
         "es": {
@@ -75494,7 +75494,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verbinde die GitHub-App von GitSync.md einmalig pro persönlichem Konto oder pro Organisation; ein Konto- oder Organisationsinhaber muss die Verbindung genehmigen. Wähle alle Repositorys aus, um zukünftige Repositorys automatisch einzubeziehen, oder wähle bestimmte Repositorys aus. GitHub gewährt Lesezugriff auf „Contents“, damit Push-Ereignisse gesendet werden können; das Relay nutzt diese Berechtigung nicht zum Lesen von Dateien. Bei Organisationen wird zusätzlich Lesezugriff auf „Members“ gewährt, damit das Relay prüfen kann, ob die verbindende Person Inhaber ist. Wenn jemand nach %@ pusht, zeigt GitSync.md eine Mitteilung an und bittet iOS, den konfigurierten Branch abzugleichen, sofern Hintergrund-Sync und automatischer Pull aktiviert sind. iOS kann den Hintergrundversuch unterdrücken; ein Tippen auf die Mitteilung führt einen expliziten Pull aus. Das Relay speichert Repository-Namen, GitHub-Installations- und Konto-IDs sowie APNs-Registrierungsdaten für bis zu 90 Tage nach der letzten Registrierung; beim Deaktivieren wird die sofortige Löschung angefordert. Während des Verbindens wird ein kurzlebiges GitHub-Token ausschließlich zur Inhaberprüfung verwendet, anschließend sofort widerrufen und niemals gespeichert. Das signierte GitHub-Ereignis durchläuft das Relay nur flüchtig; Commit-Nachrichten, Details zu geänderten Dateien und Absenderdaten werden weder protokolliert noch gespeichert oder an APNs gesendet. Das Relay erhält niemals lokale Pfade oder Git-Zugangsdaten und speichert niemals Dateiinhalte. Durch das Entfernen einer Verbindung oder das Deaktivieren von Push-Sync wird die Weiterleitung für dieses Gerät aufgehoben, die GitHub-App bleibt jedoch installiert, bis du sie über „Auf GitHub verwalten“ deinstallierst."
+            "value": "Verbinde die GitHub-App von GitSync.md einmalig pro persönlichem Konto oder pro Organisation; ein Konto- oder Organisationsinhaber muss die Verbindung genehmigen. Wähle alle Repositorys aus, um zukünftige Repositorys automatisch einzubeziehen, oder wähle bestimmte Repositorys aus. GitHub gewährt Lesezugriff auf „Contents“, damit Push-Ereignisse gesendet werden können; das Relay nutzt diese Berechtigung nicht zum Lesen von Dateien. Bei Organisationen wird zusätzlich Lesezugriff auf „Members“ gewährt, damit das Relay prüfen kann, ob die verbindende Person Inhaber ist. Wenn jemand nach %@ pusht, zeigt GitSync.md eine Mitteilung an und bittet iOS, den konfigurierten Branch abzugleichen, sofern Hintergrundsynchronisierung und automatischer Pull aktiviert sind. iOS kann den Hintergrundversuch unterdrücken; ein Tippen auf die Mitteilung führt einen expliziten Pull aus. Das Relay speichert Repository-Namen, GitHub-Installations- und Konto-IDs sowie APNs-Registrierungsdaten für bis zu 90 Tage nach der letzten Registrierung; beim Deaktivieren wird die sofortige Löschung angefordert. Während des Verbindens wird ein kurzlebiges GitHub-Token ausschließlich zur Inhaberprüfung verwendet, anschließend sofort widerrufen und niemals gespeichert. Das signierte GitHub-Ereignis durchläuft das Relay nur flüchtig; Commit-Nachrichten, Details zu geänderten Dateien und Absenderdaten werden weder protokolliert noch gespeichert oder an APNs gesendet. Das Relay erhält niemals lokale Pfade oder Git-Zugangsdaten und speichert niemals Dateiinhalte. Durch das Entfernen einer Verbindung oder das Deaktivieren von Push-Sync wird die Weiterleitung für dieses Gerät aufgehoben, die GitHub-App bleibt jedoch installiert, bis du sie über „Auf GitHub verwalten“ deinstallierst."
           }
         },
         "es": {
@@ -84927,7 +84927,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Autorisierung zum Löschen der Relay-Daten konnte nicht sicher gespeichert werden. Hintergrund-Sync bleibt deaktiviert. Versuche es erneut oder wende dich an den Support."
+            "value": "Die Autorisierung zum Löschen der Relay-Daten konnte nicht sicher gespeichert werden. Hintergrundsynchronisierung bleibt deaktiviert. Versuche es erneut oder wende dich an den Support."
           }
         },
         "es": {
@@ -92201,7 +92201,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Relay-Daten für Hintergrund-Sync löschen?"
+            "value": "Relay-Daten für Hintergrundsynchronisierung löschen?"
           }
         },
         "es": {
@@ -95292,7 +95292,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Löschung steht aus. Hintergrund-Sync und in Konflikt stehende Relay-Optionen bleiben deaktiviert, bis die authentifizierte Entfernung abgeschlossen ist."
+            "value": "Die Löschung steht aus. Hintergrundsynchronisierung und in Konflikt stehende Relay-Optionen bleiben deaktiviert, bis die authentifizierte Entfernung abgeschlossen ist."
           }
         },
         "es": {
@@ -98241,7 +98241,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync-Banner schließen"
+            "value": "Hintergrundsynchronisierung-Banner schließen"
           }
         },
         "es": {
@@ -102425,7 +102425,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync aktivieren"
+            "value": "Hintergrundsynchronisierung aktivieren"
           }
         },
         "es": {
@@ -102579,7 +102579,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync für alle Repositorys aktivieren?"
+            "value": "Hintergrundsynchronisierung für alle Repositorys aktivieren?"
           }
         },
         "es": {
@@ -105986,7 +105986,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Von Hintergrund-Sync ausgeschlossen."
+            "value": "Von Hintergrundsynchronisierung ausgeschlossen."
           }
         },
         "es": {
@@ -130490,7 +130490,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die globale Einwilligung gilt erst, nachdem du Hintergrund-Sync bestätigt hast. Die App sendet niemals Repository-Namen, URLs, Inhalte, lokale Pfade oder Git-Anmeldedaten an Relay-APIs. Beim Verknüpfen der GitHub-App sendet der Browser einen kurzlebigen OAuth-Code; das Relay nutzt ein zweckgebundenes, temporäres GitHub-App-Benutzertoken ausschließlich zur Prüfung der Inhaberberechtigung (persönlich oder Organisation), speichert nur die numerische ID des autorisierenden Benutzers, speichert oder protokolliert keinerlei Anmeldedaten und widerruft das Token nach Möglichkeit sofort wieder. Signierte GitHub-Webhook-Payloads können von GitHub bereitgestellte Metadaten zu Repository, Commit, Pfad und Autor enthalten; das Relay extrahiert lediglich die numerische Repository-ID sowie Branch- und Zustellungsdaten und speichert oder protokolliert weder Namen, URLs, Commit-Nachrichten, geänderte Pfade, Autoren, Inhalte noch Anmeldedaten. APNs-Payloads enthalten ausschließlich opake IDs."
+            "value": "Die globale Einwilligung gilt erst, nachdem du Hintergrundsynchronisierung bestätigt hast. Die App sendet niemals Repository-Namen, URLs, Inhalte, lokale Pfade oder Git-Anmeldedaten an Relay-APIs. Beim Verknüpfen der GitHub-App sendet der Browser einen kurzlebigen OAuth-Code; das Relay nutzt ein zweckgebundenes, temporäres GitHub-App-Benutzertoken ausschließlich zur Prüfung der Inhaberberechtigung (persönlich oder Organisation), speichert nur die numerische ID des autorisierenden Benutzers, speichert oder protokolliert keinerlei Anmeldedaten und widerruft das Token nach Möglichkeit sofort wieder. Signierte GitHub-Webhook-Payloads können von GitHub bereitgestellte Metadaten zu Repository, Commit, Pfad und Autor enthalten; das Relay extrahiert lediglich die numerische Repository-ID sowie Branch- und Zustellungsdaten und speichert oder protokolliert weder Namen, URLs, Commit-Nachrichten, geänderte Pfade, Autoren, Inhalte noch Anmeldedaten. APNs-Payloads enthalten ausschließlich opake IDs."
           }
         },
         "es": {
@@ -133111,7 +133111,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "So funktioniert Hintergrund-Sync"
+            "value": "So funktioniert Hintergrundsynchronisierung"
           }
         },
         "es": {
@@ -134344,7 +134344,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Hintergrund-Sync einbeziehen"
+            "value": "In Hintergrundsynchronisierung einbeziehen"
           }
         },
         "es": {
@@ -134806,7 +134806,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Hintergrund-Sync einbezogen"
+            "value": "In Hintergrundsynchronisierung einbezogen"
           }
         },
         "es": {
@@ -144075,7 +144075,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mehr zu Hintergrund-Sync"
+            "value": "Mehr zu Hintergrundsynchronisierung"
           }
         },
         "es": {
@@ -151198,7 +151198,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abrechnung und Hintergrundsynchronisierung kannst du jederzeit unter App-Einstellungen → Hintergrund-Sync verwalten."
+            "value": "Abrechnung und Hintergrundsynchronisierung kannst du jederzeit unter App-Einstellungen → Hintergrundsynchronisierung verwalten."
           }
         },
         "es": {
@@ -151507,7 +151507,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Manuelles Git, Kurzbefehle, Callbacks und lokale Repository-Funktionen bleiben inklusive, Hintergrund-Sync ist völlig optional."
+            "value": "Manuelles Git, Kurzbefehle, Callbacks und lokale Repository-Funktionen bleiben inklusive, Hintergrundsynchronisierung ist völlig optional."
           }
         },
         "es": {
@@ -181563,7 +181563,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Öffnet einen privaten E-Mail-Entwurf mit den anonymen Onboarding- und Hintergrund-Sync-Kennungen dieser Installation. Prüfe ihn vor dem Senden und veröffentliche diese Kennungen niemals."
+            "value": "Öffnet einen privaten E-Mail-Entwurf mit den anonymen Onboarding- und Hintergrundsynchronisierung-Kennungen dieser Installation. Prüfe ihn vor dem Senden und veröffentliche diese Kennungen niemals."
           }
         },
         "es": {
@@ -214307,7 +214307,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Relay-Daten für diese Installation wurden dauerhaft gelöscht. Wende dich an den Support, bevor du Hintergrund-Sync erneut verwendest."
+            "value": "Die Relay-Daten für diese Installation wurden dauerhaft gelöscht. Wende dich an den Support, bevor du Hintergrundsynchronisierung erneut verwendest."
           }
         },
         "es": {
@@ -214617,7 +214617,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Relay-Daten werden gelöscht. Hintergrund-Sync ist bis zum Abschluss der Löschung nicht verfügbar."
+            "value": "Die Relay-Daten werden gelöscht. Hintergrundsynchronisierung ist bis zum Abschluss der Löschung nicht verfügbar."
           }
         },
         "es": {
@@ -214927,7 +214927,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Relay-Löschung steht aus, aber ihr Status konnte nicht dauerhaft gespeichert werden. Hintergrund-Sync bleibt deaktiviert. Versuche es erneut oder wende dich an den Support."
+            "value": "Die Relay-Löschung steht aus, aber ihr Status konnte nicht dauerhaft gespeichert werden. Hintergrundsynchronisierung bleibt deaktiviert. Versuche es erneut oder wende dich an den Support."
           }
         },
         "es": {
@@ -231527,7 +231527,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Durchläufe erscheinen hier, sobald Hintergrund-Sync aktiviert ist."
+            "value": "Durchläufe erscheinen hier, sobald Hintergrundsynchronisierung aktiviert ist."
           }
         },
         "es": {
@@ -259915,7 +259915,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tippe auf ein Abo, um Hintergrund-Sync hinzuzufügen. Die Funktion läuft nur, wenn iOS Hintergrundzeit gewährt, und arbeitet nicht in Echtzeit. Verlängert sich automatisch bis zur Kündigung in den App Store-Einstellungen. Manuelles Git bleibt enthalten."
+            "value": "Tippe auf ein Abo, um Hintergrundsynchronisierung hinzuzufügen. Die Funktion läuft nur, wenn iOS Hintergrundzeit gewährt, und arbeitet nicht in Echtzeit. Verlängert sich automatisch bis zur Kündigung in den App Store-Einstellungen. Manuelles Git bleibt enthalten."
           }
         },
         "es": {
@@ -260386,7 +260386,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Endgültige Aktion: Anders als beim Deaktivieren von Hintergrund-Sync wird beim Löschen die Relay-Identität dieser Installation dauerhaft entfernt."
+            "value": "Endgültige Aktion: Anders als beim Deaktivieren von Hintergrundsynchronisierung wird beim Löschen die Relay-Identität dieser Installation dauerhaft entfernt."
           }
         },
         "es": {
@@ -271045,7 +271045,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Hintergrund-Sync-Relay-Identität dieser Installation wurde dauerhaft deaktiviert. Wende dich an den Support, um Hintergrund-Sync wieder zu nutzen."
+            "value": "Die Hintergrundsynchronisierung-Relay-Identität dieser Installation wurde dauerhaft deaktiviert. Wende dich an den Support, um Hintergrundsynchronisierung wieder zu nutzen."
           }
         },
         "es": {
@@ -271354,7 +271354,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Damit wird die Hintergrund-Sync-Relay-Identität dieser Installation dauerhaft stillgelegt sowie die Geräteregistrierung und Repository-Registrierungen entfernt. Hintergrund-Sync kann für diese Installation ohne Support nicht erneut aktiviert werden. Lokale Repositorys werden nicht gelöscht und das Apple-Abonnement wird nicht gekündigt. Wenn du die Hintergrundsynchronisierung beenden möchtest, ohne Relay-Daten zu löschen, deaktiviere stattdessen „Hintergrund-Sync aktivieren“."
+            "value": "Damit wird die Hintergrundsynchronisierung-Relay-Identität dieser Installation dauerhaft stillgelegt sowie die Geräteregistrierung und Repository-Registrierungen entfernt. Hintergrundsynchronisierung kann für diese Installation ohne Support nicht erneut aktiviert werden. Lokale Repositorys werden nicht gelöscht und das Apple-Abonnement wird nicht gekündigt. Wenn du die Hintergrundsynchronisierung beenden möchtest, ohne Relay-Daten zu löschen, deaktiviere stattdessen „Hintergrundsynchronisierung aktivieren“."
           }
         },
         "es": {
@@ -271509,7 +271509,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Damit wird die Hintergrund-Sync-Relay-Identität dieser Installation dauerhaft stillgelegt sowie die Geräteregistrierung und Repository-Registrierungen entfernt. Hintergrund-Sync kann für diese Installation ohne Support nicht erneut aktiviert werden. Lokale Repositorys werden nicht gelöscht und das Apple-Abonnement wird nicht gekündigt. Wenn du die Hintergrundsynchronisierung beenden möchtest, ohne Relay-Daten zu löschen, deaktiviere stattdessen „Alle Repositorys im Hintergrund synchronisieren“."
+            "value": "Damit wird die Hintergrundsynchronisierung-Relay-Identität dieser Installation dauerhaft stillgelegt sowie die Geräteregistrierung und Repository-Registrierungen entfernt. Hintergrundsynchronisierung kann für diese Installation ohne Support nicht erneut aktiviert werden. Lokale Repositorys werden nicht gelöscht und das Apple-Abonnement wird nicht gekündigt. Wenn du die Hintergrundsynchronisierung beenden möchtest, ohne Relay-Daten zu löschen, deaktiviere stattdessen „Alle Repositorys im Hintergrund synchronisieren“."
           }
         },
         "es": {
@@ -275369,7 +275369,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ein- oder ausschalten."
+            "value": "Hintergrundsynchronisierung ein- oder ausschalten."
           }
         },
         "es": {
@@ -275523,7 +275523,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync einschalten"
+            "value": "Hintergrundsynchronisierung einschalten"
           }
         },
         "es": {
@@ -275677,7 +275677,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Deaktivieren von „Hintergrund-Sync aktivieren“ verhindert neue automatische Vorgänge und bricht laufende Vorgänge ab. Wird eine der beiden Aktionen deaktiviert, wird ihr Abbruch angefordert, bevor sie fortgesetzt werden kann. Bereits abgeschlossene Git-Aktualisierungen oder Veröffentlichungen können nicht rückgängig gemacht werden."
+            "value": "Das Deaktivieren von „Hintergrundsynchronisierung aktivieren“ verhindert neue automatische Vorgänge und bricht laufende Vorgänge ab. Wird eine der beiden Aktionen deaktiviert, wird ihr Abbruch angefordert, bevor sie fortgesetzt werden kann. Bereits abgeschlossene Git-Aktualisierungen oder Veröffentlichungen können nicht rückgängig gemacht werden."
           }
         },
         "es": {
@@ -275831,7 +275831,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Das Deaktivieren von „Hintergrund-Sync aktivieren“ verhindert neue automatische Vorgänge, bricht laufende Vorgänge ab und versucht, dieses Gerät von Hintergrund-Aufwecksignalen abzumelden. Wird eine der beiden Aktionen deaktiviert, wird ihr Abbruch angefordert, bevor sie fortgesetzt werden kann. Bereits abgeschlossene Git-Aktualisierungen oder Veröffentlichungen können nicht rückgängig gemacht werden. Nach einem Netzwerkfehler können Remote-Geräteeinträge oder Zustellversuche bis zu einer späteren Bereinigung, dem Verlust der Berechtigung oder der endgültigen Löschung bestehen bleiben."
+            "value": "Das Deaktivieren von „Hintergrundsynchronisierung aktivieren“ verhindert neue automatische Vorgänge, bricht laufende Vorgänge ab und versucht, dieses Gerät von Hintergrund-Aufwecksignalen abzumelden. Wird eine der beiden Aktionen deaktiviert, wird ihr Abbruch angefordert, bevor sie fortgesetzt werden kann. Bereits abgeschlossene Git-Aktualisierungen oder Veröffentlichungen können nicht rückgängig gemacht werden. Nach einem Netzwerkfehler können Remote-Geräteeinträge oder Zustellversuche bis zu einer späteren Bereinigung, dem Verlust der Berechtigung oder der endgültigen Löschung bestehen bleiben."
           }
         },
         "es": {
@@ -278801,7 +278801,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync freischalten"
+            "value": "Hintergrundsynchronisierung freischalten"
           }
         },
         "es": {
@@ -293069,7 +293069,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Abo für Hintergrund-Sync ist auf diesem Gerät aktiv."
+            "value": "Dein Abo für Hintergrundsynchronisierung ist auf diesem Gerät aktiv."
           }
         },
         "es": {
@@ -341442,7 +341442,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hintergrund-Sync ausschalten"
+            "value": "Hintergrundsynchronisierung ausschalten"
           }
         },
         "es": {
@@ -341596,7 +341596,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitSync.md wurde während der letzten automatischen Synchronisierung unerwartet beendet, daher ist die automatische Synchronisierung pausiert. Führe selbst einen Pull für einen Vault aus, um zu sehen, was schiefgelaufen ist, und setze dann die automatische Synchronisierung fort oder schalte Hintergrund-Sync aus."
+            "value": "GitSync.md wurde während der letzten automatischen Synchronisierung unerwartet beendet, daher ist die automatische Synchronisierung pausiert. Führe selbst einen Pull für einen Vault aus, um zu sehen, was schiefgelaufen ist, und setze dann die automatische Synchronisierung fort oder schalte Hintergrundsynchronisierung aus."
           }
         },
         "es": {
