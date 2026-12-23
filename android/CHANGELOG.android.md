@@ -17,6 +17,18 @@ shows a version only once it runs that versionName or newer, so notes can land b
 date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
 (scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
+## [1.1.6] - 2026-12-23
+
+### Added
+- Commit & push, Push, Pull and Sync now wait in a queue when you're offline and run automatically once your connection returns.
+- Queued syncs still go through even if the app is closed when your connection comes back.
+- Undo an offline commit right from the result message, as long as it's still your latest commit.
+- Sort files in the file browser by name, date created or date modified from the More menu.
+
+### Changed
+- The queued badge on Home now shows how many syncs are waiting while you're offline.
+- Offline messages now tell you clearly what happened and that it will sync when you're back online.
+
 ## [1.1.5] - 2026-12-10
 
 ### Changed
