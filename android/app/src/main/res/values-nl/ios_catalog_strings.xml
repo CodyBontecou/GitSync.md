@@ -107,7 +107,7 @@
     <string name="adaptive_branch_local_only">"%1$s · geen remote"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Annuleren"</string>
-    <string name="adaptive_commit_message" formatted="false">"Verplichtingsbericht"</string>
+    <string name="adaptive_commit_message" formatted="false">"Commitbericht"</string>
     <string name="adaptive_commit_only" formatted="false">"Alleen commit"</string>
     <string name="adaptive_commit_this_file" formatted="false">"Dit bestand committen"</string>
     <string name="adaptive_conflict" formatted="false">"conflict"</string>
@@ -140,7 +140,7 @@
     <string name="add_access_enable" formatted="false">"Toegang inschakelen"</string>
     <string name="add_access_note" formatted="false">"Niet nu? Je kunt de app-opslag blijven gebruiken."</string>
     <string name="add_access_title" formatted="false">"Toegang tot lokale mappen toestaan"</string>
-    <string name="add_accounts_add" formatted="false">"Toevoegen GitHub Rekening"</string>
+    <string name="add_accounts_add" formatted="false">"GitHub-account toevoegen"</string>
     <string name="add_accounts_browsing" formatted="false">"Bladeren met dit account"</string>
     <string name="add_accounts_cancel" formatted="false">"Annuleren"</string>
     <string name="add_accounts_empty_body" formatted="false">"Lokale repositories blijven beschikbaar."</string>
@@ -154,15 +154,15 @@
     <string name="add_accounts_use" formatted="false">"Gebruiken om te bladeren"</string>
     <string name="add_added" formatted="false">"Toegevoegd"</string>
     <string name="add_ago_days">"%1$d d geleden"</string>
-    <string name="add_ago_hours">"%1$dvoor \'h\' dagen"</string>
+    <string name="add_ago_hours">"%1$d u geleden"</string>
     <string name="add_ago_minutes">"%1$dm geleden"</string>
-    <string name="add_ago_months">"%1$d geleden"</string>
+    <string name="add_ago_months">"%1$d mnd geleden"</string>
     <string name="add_ago_now" formatted="false">"nu"</string>
     <string name="add_ago_weeks">"%1$d w geleden"</string>
     <string name="add_ago_years">"%1$d j geleden"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Geen"</string>
-    <string name="add_auth_saved" formatted="false">"is opgeslagen"</string>
+    <string name="add_auth_saved" formatted="false">"Opgeslagen"</string>
     <string name="add_auth_ssh" formatted="false">"SSH-sleutel"</string>
     <string name="add_auth_token" formatted="false">"Token"</string>
     <string name="add_check_access_ro" formatted="false">"alleen lezen"</string>
@@ -211,7 +211,7 @@
     <string name="add_clone_cancel" formatted="false">"Annuleren"</string>
     <string name="add_clone_checkout" formatted="false">"Bestanden uitchecken"</string>
     <string name="add_clone_choose_folder" formatted="false">"Andere map kiezen"</string>
-    <string name="add_clone_cloned" formatted="false">"geklonerd"</string>
+    <string name="add_clone_cloned" formatted="false">"Gekloond"</string>
     <string name="add_clone_continue" formatted="false">"Doorgaan"</string>
     <string name="add_clone_finishing" formatted="false">"Afronden"</string>
     <string name="add_clone_finishing_body">"%1$s toevoegen aan je kluizen en de Git LFS-bestanden controleren."</string>
@@ -230,7 +230,7 @@
     <string name="add_clone_saved_default" formatted="false">"Opgeslagen standaard gebruiken"</string>
     <string name="add_clone_start" formatted="false">"Repository klonen"</string>
     <string name="add_clone_title_cloning" formatted="false">"Repository klonen"</string>
-    <string name="add_clone_title_done" formatted="false">"geklonerd"</string>
+    <string name="add_clone_title_done" formatted="false">"Gekloond"</string>
     <string name="add_clone_title_failed" formatted="false">"Klonen mislukt"</string>
     <string name="add_clone_title_ready" formatted="false">"Repository klonen"</string>
     <string name="add_clone_to">"→ %1$s"</string>
@@ -258,7 +258,7 @@
     <string name="add_local_added" formatted="false">"Toegevoegde repositories"</string>
     <string name="add_local_already" formatted="false">"Al toegevoegd"</string>
     <string name="add_local_clean" formatted="false">"schoon"</string>
-    <string name="add_local_clone_instead" formatted="false">"Kopieer in plaats daarvan van GitHub"</string>
+    <string name="add_local_clone_instead" formatted="false">"In plaats daarvan van GitHub klonen"</string>
     <string name="add_local_destination">"Bestemming: %1$s"</string>
     <string name="add_local_detached" formatted="false">"Losgekoppelde HEAD of nog geen eerste commit"</string>
     <string name="add_local_dirty" formatted="false">"Lokale wijzigingen"</string>
@@ -275,7 +275,7 @@
     <string name="add_local_previous" formatted="false">"Eerder toegevoegd"</string>
     <string name="add_local_scan_app" formatted="false">"Appmappen scannen"</string>
     <string name="add_local_scan_app_label" formatted="false">"app-mappen"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"Mappen GitSync.md worden al opgeslagen"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"Mappen die GitSync.md al opslaat"</string>
     <string name="add_local_scan_device" formatted="false">"Een apparaatmap scannen"</string>
     <string name="add_local_scan_device_sub" formatted="false">"Kies een map, zoals Documenten of Obsidian"</string>
     <string name="add_local_scanning">"Scannen van %1$s"</string>
@@ -303,7 +303,7 @@
     <string name="add_picker_search" formatted="false">"Repository\'s zoeken"</string>
     <string name="add_picker_starred_failed" formatted="false">"Kon je favoriete repos niet laden."</string>
     <string name="add_picker_title" formatted="false">"Kies een repo"</string>
-    <string name="add_publish_account" formatted="false">"GitHub Rekening"</string>
+    <string name="add_publish_account" formatted="false">"GitHub-account"</string>
     <string name="add_publish_author_email" formatted="false">"E-mailadres auteur"</string>
     <string name="add_publish_author_name" formatted="false">"Auteursnaam"</string>
     <string name="add_publish_cancel" formatted="false">"Annuleren"</string>
@@ -368,7 +368,7 @@
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, uw eigen server."</string>
-    <string name="add_remote_label" formatted="false">"Afstandsserver-URL"</string>
+    <string name="add_remote_label" formatted="false">"Remote-URL"</string>
     <string name="add_remote_name_invalid" formatted="false">"Gebruik een naam zonder / of \\, en niet “.” of “..”."</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
@@ -413,10 +413,10 @@
     <string name="add_token_sign_in" formatted="false">"Inloggen"</string>
     <string name="add_token_title" formatted="false">"Persoonlijk toegangstoken"</string>
     <string name="add_token_user" formatted="false">"Gebruikersnaam"</string>
-    <string name="add_unlock_rail">"%1$s · %2$s · aangevinkt, klaar om te klonen"</string>
+    <string name="add_unlock_rail">"%1$s · %2$s · gecontroleerd, klaar om te klonen"</string>
     <string name="add_unlock_rail_cd">"%1$s, aangevinkt en klaar om te klonen van GitHub naar Obsidian"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
-    <string name="add_unlock_rail_plain">"%1$s · aangevinkt, klaar om te klonen"</string>
+    <string name="add_unlock_rail_plain">"%1$s · gecontroleerd, klaar om te klonen"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
     <string name="add_url_hint" formatted="false">"HTTPS, SSH, git:// of owner/repo. Zelf gehost? Tik op de sleutel."</string>
     <string name="add_url_key" formatted="false">"Inlogopties voor andere hosts"</string>
@@ -449,7 +449,7 @@
     <string name="background_reload" formatted="false">"Opnieuw laden"</string>
     <string name="background_reset" formatted="false">"Achtergrondsynchronisatie resetten"</string>
     <string name="background_reset_detail" formatted="false">"Onleesbare instellingen voor achtergrondsynchronisatie kunnen geen werk toestaan. Resetten verwijdert alleen het opgeslagen beleid en de status en zet beide automatische modi uit. Repositorybestanden, accounts en andere synchronisatiefuncties blijven behouden. Controleer elke repository voordat je die opnieuw opneemt."</string>
-    <string name="background_run" formatted="false">"Nu controleren"</string>
+    <string name="background_run" formatted="false">"Nu uitvoeren"</string>
     <string name="background_running" formatted="false">"Repositories controleren…"</string>
     <string name="background_stop" formatted="false">"Controle stoppen"</string>
     <string name="background_stopped" formatted="false">"Controle gestopt"</string>
@@ -629,7 +629,7 @@
     <string name="editor_m3_md_task" formatted="false">"Taak"</string>
     <string name="editor_m3_not_saved" formatted="false">"Niet opgeslagen"</string>
     <string name="editor_m3_save_now" formatted="false">"Nu opslaan"</string>
-    <string name="editor_m3_saved" formatted="false">"is opgeslagen"</string>
+    <string name="editor_m3_saved" formatted="false">"Opgeslagen"</string>
     <string name="editor_m3_saved_changed">"Opgeslagen · %1$s"</string>
     <string name="editor_m3_saving" formatted="false">"Opslaan ..."</string>
     <string name="editor_m3_subtitle">"%1$s / %2$s"</string>
@@ -665,9 +665,9 @@
     <string name="files_hide_hidden" formatted="false">"Verborgen bestanden verbergen"</string>
     <string name="files_m3_actions_for">"Acties voor %1$s"</string>
     <string name="files_m3_age_days">"%1$d d geleden"</string>
-    <string name="files_m3_age_hours">"%1$dvoor \'h\' dagen"</string>
+    <string name="files_m3_age_hours">"%1$d u geleden"</string>
     <string name="files_m3_age_minutes">"%1$dm geleden"</string>
-    <string name="files_m3_age_months">"%1$d geleden"</string>
+    <string name="files_m3_age_months">"%1$d mnd geleden"</string>
     <string name="files_m3_age_now" formatted="false">"nu"</string>
     <string name="files_m3_age_weeks">"%1$d w geleden"</string>
     <string name="files_m3_age_years">"%1$d j geleden"</string>
@@ -714,7 +714,7 @@
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"%1$d d geleden"</string>
-    <string name="git_m3_ago_hours">"%1$dvoor \'h\' dagen"</string>
+    <string name="git_m3_ago_hours">"%1$d u geleden"</string>
     <string name="git_m3_ago_minutes">"%1$dm geleden"</string>
     <string name="git_m3_ago_now" formatted="false">"nu"</string>
     <string name="git_m3_ahead">"%1$d voor"</string>
@@ -738,7 +738,7 @@
     <string name="git_m3_branches_stashes_tags" formatted="false">"Branches, stashes en tags"</string>
     <string name="git_m3_cancel" formatted="false">"Annuleren"</string>
     <string name="git_m3_cant_switch_note" formatted="false">"Niet-getrackte bestanden die door de andere branch zouden worden overschreven blokkeren ook de switch. Er is nog niets veranderd."</string>
-    <string name="git_m3_cant_switch_title" formatted="false">"Nog niet kunnen overschakelen"</string>
+    <string name="git_m3_cant_switch_title" formatted="false">"Wisselen kan nog niet"</string>
     <string name="git_m3_check_changes" formatted="false">"Controleren op wijzigingen"</string>
     <string name="git_m3_commit_as" formatted="false">"Committen als"</string>
     <string name="git_m3_commit_first" formatted="false">"Eerst committen"</string>
@@ -749,7 +749,7 @@
     <string name="git_m3_connection" formatted="false">"Verbinding"</string>
     <string name="git_m3_continue_retry_first" formatted="false">"Doorgaan met rebase · probeer eerst opnieuw"</string>
     <string name="git_m3_create" formatted="false">"Aanmaken"</string>
-    <string name="git_m3_create_tag" formatted="false">"Label aanmaken"</string>
+    <string name="git_m3_create_tag" formatted="false">"Tag aanmaken"</string>
     <string name="git_m3_current" formatted="false">"Huidig"</string>
     <string name="git_m3_current_branch" formatted="false">"Huidige branch"</string>
     <string name="git_m3_delete" formatted="false">"Verwijderen"</string>
@@ -855,7 +855,7 @@
     <string name="git_m3_not_tracked">"%1$s · niet gevolgd"</string>
     <string name="git_m3_notes_attachments_any" formatted="false">"Jouw notities en bijlagen"</string>
     <string name="git_m3_nothing_new">"niets wat %1$s niet heeft"</string>
-    <string name="git_m3_nothing_to_stash" formatted="false">"Niets om op te bergen."</string>
+    <string name="git_m3_nothing_to_stash" formatted="false">"Niets om te stashen."</string>
     <string name="git_m3_nothing_to_stash_body" formatted="false">"Geen lokale wijzigingen op deze telefoon. Bewerk een notitie en kom terug om het apart te zetten."</string>
     <string name="git_m3_ok" formatted="false">"OK"</string>
     <string name="git_m3_on_this_phone" formatted="false">"Op deze telefoon"</string>
@@ -872,11 +872,11 @@
     <string name="git_m3_pull_n">"Ophalen ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Alleen fast-forward"</string>
     <string name="git_m3_pull_sub_blocked" formatted="false">"Alleen fast-forward. Nu niet mogelijk: beide zijden zijn veranderd"</string>
-    <string name="git_m3_pulls_from">"%1$s haalt op van en duwt naar"</string>
+    <string name="git_m3_pulls_from">"%1$s pullt van en pusht naar"</string>
     <string name="git_m3_push" formatted="false">"Pushen"</string>
-    <string name="git_m3_push_n">"Duwen ↑%1$d"</string>
-    <string name="git_m3_push_tag_cd">"Duw %1$s naar GitHub"</string>
-    <string name="git_m3_push_to">"duwen naar %1$s"</string>
+    <string name="git_m3_push_n">"Pushen ↑%1$d"</string>
+    <string name="git_m3_push_tag_cd">"%1$s naar GitHub pushen"</string>
+    <string name="git_m3_push_to">"pushen naar %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Klaar om te pushen"</string>
     <string name="git_m3_ready_to_push_body">"Push verstuurt je %1$d commits. Niets op de remote verandert totdat het ze accepteert."</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"De remote heeft je commits nog niet gezien."</string>
@@ -903,7 +903,7 @@
     <string name="git_m3_rebase_sub" formatted="false">"Speel je commits opnieuw af bovenop · hervat een rebase"</string>
     <string name="git_m3_rebase_theirs">"Nieuw op %1$s · %2$d"</string>
     <string name="git_m3_rebase_yours">"Je commits om opnieuw af te spelen · %1$d"</string>
-    <string name="git_m3_refresh_branches" formatted="false">"Vernieuw takken"</string>
+    <string name="git_m3_refresh_branches" formatted="false">"Branches vernieuwen"</string>
     <string name="git_m3_remote" formatted="false">"Remote"</string>
     <string name="git_m3_remote_access">"ophalen en pushen · %1$s"</string>
     <string name="git_m3_remote_pill" formatted="false">"remote"</string>
@@ -933,14 +933,14 @@
     <string name="git_m3_return_to_git" formatted="false">"Terug naar Git"</string>
     <string name="git_m3_review_folder" formatted="false">"Herstelde map controleren"</string>
     <string name="git_m3_reviewed_plan" formatted="false">"Gecontroleerd plan"</string>
-    <string name="git_m3_saved" formatted="false">"is opgeslagen"</string>
+    <string name="git_m3_saved" formatted="false">"Opgeslagen"</string>
     <string name="git_m3_saved_in" formatted="false">"Bewaard in"</string>
     <string name="git_m3_set_aside" formatted="false">"Opzij gezet"</string>
     <string name="git_m3_set_upstream" formatted="false">"Upstream instellen"</string>
     <string name="git_m3_show_more">"Toon %1$d meer"</string>
     <string name="git_m3_skip_commit" formatted="false">"Commit overslaan"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"Commit overslaan…"</string>
-    <string name="git_m3_staged" formatted="false">"klaargezet"</string>
+    <string name="git_m3_staged" formatted="false">"gestaged"</string>
     <string name="git_m3_starts_from">"begint vanaf %1$s op %2$s · je blijft op %2$s"</string>
     <string name="git_m3_stash_changes" formatted="false">"Wijzigingen stashen"</string>
     <string name="git_m3_stash_explain">"Stashen legt ze weg en zet je bestanden terug naar %1$s. Haal ze op elk moment terug."</string>
@@ -1178,7 +1178,7 @@
     <string name="lfs_m3_keep_body" formatted="false">"Voeg expliciete reguliere-Git-regels toe. De inhoud gaat in je commits. Bestanden groter dan 100 MiB hebben nog steeds LFS nodig."</string>
     <string name="lfs_m3_keep_git" formatted="false">"Bewaar in reguliere Git"</string>
     <string name="lfs_m3_keep_title" formatted="false">"Deze in reguliere Git bewaren?"</string>
-    <string name="lfs_m3_list_read_only" formatted="false">"Alleen-lezen lijst"</string>
+    <string name="lfs_m3_list_read_only" formatted="false">"Alleen-lezen tonen"</string>
     <string name="lfs_m3_lock_a_file" formatted="false">"Vergrendel een bestand"</string>
     <string name="lfs_m3_lockable_caption" formatted="false">"Alleen bestanden die als vergrendelbaar gemarkeerd zijn in .gitattributes verschijnen hier."</string>
     <string name="lfs_m3_locked" formatted="false">"vergrendeld"</string>
@@ -1263,7 +1263,7 @@
     <string name="m3home_badge_to_pull">"↓%1$d te pullen"</string>
     <string name="m3home_badge_to_push">"↑%1$d te pushen"</string>
     <string name="m3home_badge_unreadable" formatted="false">"Kan niet lezen"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub Rekening"</string>
+    <string name="m3home_cred_github" formatted="false">"GitHub-account"</string>
     <string name="m3home_cred_local" formatted="false">"op deze telefoon"</string>
     <string name="m3home_cred_public" formatted="false">"openbaar"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH-sleutel"</string>
@@ -1300,7 +1300,7 @@
     <string name="m3home_onboarding_body" formatted="false">"Kloon een repository, schrijf in Obsidian of een andere app en synchroniseer met één tik."</string>
     <string name="m3home_onboarding_demo" formatted="false">"Kijk rond met een demo kluis"</string>
     <string name="m3home_onboarding_github" formatted="false">"Doorgaan met GitHub"</string>
-    <string name="m3home_onboarding_headline" formatted="false">"Je notities.\nEigenlijke git."</string>
+    <string name="m3home_onboarding_headline" formatted="false">"Je notities.\nEchte git."</string>
     <string name="m3home_onboarding_other" formatted="false">"SSH, token of andere host"</string>
     <string name="m3home_onboarding_rail" formatted="false">"Notities op uw telefoon en commits op GitHub komen samen in één synchronisatiepunt"</string>
     <string name="m3home_onboarding_save_error" formatted="false">"Kon je keuze niet opslaan. Probeer opnieuw."</string>
@@ -1334,7 +1334,7 @@
     <string name="m3home_syncing" formatted="false">"synchroniseert"</string>
     <string name="m3home_syncing_meta">"%1$d van %2$d"</string>
     <string name="m3home_time_days">"%1$d d geleden"</string>
-    <string name="m3home_time_hours">"%1$dvoor \'h\' dagen"</string>
+    <string name="m3home_time_hours">"%1$d u geleden"</string>
     <string name="m3home_time_minutes_long">"%1$d min geleden"</string>
     <string name="m3home_time_minutes_short">"%1$dm geleden"</string>
     <string name="m3home_time_now" formatted="false">"nu"</string>
@@ -1376,7 +1376,7 @@
     <string name="newfile_m3_note" formatted="false">"Notitie"</string>
     <string name="newfile_m3_template">"Sjabloon · %1$s"</string>
     <string name="newfile_m3_title_folder" formatted="false">"Nieuwe map"</string>
-    <string name="newfile_m3_title_note" formatted="false">"Nieuwe noot"</string>
+    <string name="newfile_m3_title_note" formatted="false">"Nieuwe notitie"</string>
     <string name="newfile_m3_today" formatted="false">"Datum van vandaag"</string>
     <string name="newfile_m3_too_long" formatted="false">"Die naam is te lang. Gebruik een kortere."</string>
     <string name="notes_acknowledge" formatted="false">"Begrepen"</string>
@@ -1421,7 +1421,7 @@
     <string name="paywall_pill_ready" formatted="false">"klaar"</string>
     <string name="paywall_pill_unreachable" formatted="false">"onbereikbaar"</string>
     <string name="paywall_point_again_body" formatted="false">"Nieuwe telefoon, nieuwe kluis, een lastige merge. Elke kluis, elke update."</string>
-    <string name="paywall_point_again_title" formatted="false">"Er wanneer je het weer nodig hebt"</string>
+    <string name="paywall_point_again_title" formatted="false">"Staat klaar als je het weer nodig hebt"</string>
     <string name="paywall_point_clone_body" formatted="false">"Volledige geschiedenis, dus de Git-plug-in werkt vanaf dag één."</string>
     <string name="paywall_point_clone_title" formatted="false">"Direct in Obsidian gekloond"</string>
     <string name="paywall_point_signin_body" formatted="false">"GitHub, SSH of een token. Geen terminal, geen configuratiebestanden."</string>
@@ -1444,7 +1444,7 @@
     <string name="paywall_unreachable_auth" formatted="false">"De remote heeft deze inloggegevens geweigerd. Controleer de inlogmethode en controleer opnieuw."</string>
     <string name="paywall_unreachable_network" formatted="false">"GitSync.md kon de remote niet bereiken. Controleer het adres en je verbinding en controleer opnieuw."</string>
     <string name="paywall_unreachable_not_found" formatted="false">"Er staat geen repository op dit adres. Controleer de URL en controleer opnieuw."</string>
-    <string name="publication_accounts" formatted="false">"GitHub Rekening"</string>
+    <string name="publication_accounts" formatted="false">"GitHub-account"</string>
     <string name="publication_adopt" formatted="false">"Repository gebruiken"</string>
     <string name="publication_adopt_title" formatted="false">"Deze repository gebruiken?"</string>
     <string name="publication_adopt_warning">"GitHub heeft %1$s/%2$s (%3$s), repository-ID %4$d. Een overeenkomende naam bewijst niet dat deze poging de repository heeft gemaakt. Deze lege repository gebruiken voor je opgeslagen commit?\n\n%5$s"</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"GitHub-app al geïnstalleerd?"</string>
     <string name="push_existing_account" formatted="false">"GitHub-gebruikersnaam of organisatie"</string>
     <string name="push_existing_connect" formatted="false">"Bestaande installatie verbinden"</string>
-    <string name="push_failed" formatted="false">"Push-synchronisatie kon deze actie niet voltooien. Controleer meldingen, netwerkverbinding en GitHub-toegang en vernieuw de verbinding. Lokale bestanden zijn behouden."</string>
+    <string name="push_failed" formatted="false">"Push Sync kon deze actie niet voltooien. Controleer meldingen, netwerkverbinding en GitHub-toegang en vernieuw de verbinding. Lokale bestanden zijn behouden."</string>
     <string name="push_link" formatted="false">"GitHub verbinden"</string>
     <string name="push_manage_github" formatted="false">"Beheren op GitHub"</string>
     <string name="push_no_connections" formatted="false">"Verbind een GitHub-account of organisatie om te kiezen welke repository’s updates mogen verzenden."</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"Deze link kon niet worden geopend. Controleer de browser of de Android-instellingen en probeer het opnieuw."</string>
     <string name="push_open_settings" formatted="false">"Meldingsinstellingen openen"</string>
     <string name="push_owner" formatted="false">"Meld je aan als eigenaar van het persoonlijke account of de organisatie om deze installatie te verbinden."</string>
-    <string name="push_permission" formatted="false">"Sta meldingen toe in de Android-instellingen voordat je push-synchronisatie inschakelt."</string>
+    <string name="push_permission" formatted="false">"Sta meldingen toe in de Android-instellingen voordat je Push Sync inschakelt."</string>
     <string name="push_refresh" formatted="false">"Verbinding vernieuwen"</string>
     <string name="push_registered" formatted="false">"Apparaat geregistreerd voor meldingen."</string>
     <string name="push_registration_pending" formatted="false">"Registratie voor meldingen is in behandeling. Vernieuw de verbinding zodra je online bent."</string>
     <string name="push_result">"Gecontroleerd: %1$d · Bijgewerkt: %2$d · Te beoordelen: %3$d"</string>
     <string name="push_result_current" formatted="false">"Al bijgewerkt"</string>
     <string name="push_result_review" formatted="false">"Moet vóór bijwerken worden beoordeeld"</string>
-    <string name="push_scope" formatted="false">"Verbind de GitHub-app van GitSync.md om repository-updates te ontvangen. Overeenkomende werkkopieën zonder lokale wijzigingen kunnen op de achtergrond ophalen en via fast-forward bijwerken. Tik op een melding om opnieuw te controleren. Push-synchronisatie maakt nooit commits, uploadt geen wijzigingen en wisselt niet van branch; lokale wijzigingen en uiteenlopende geschiedenissen moet je zelf beoordelen."</string>
+    <string name="push_scope" formatted="false">"Verbind de GitHub-app van GitSync.md om repository-updates te ontvangen. Overeenkomende werkkopieën zonder lokale wijzigingen kunnen op de achtergrond ophalen en via fast-forward bijwerken. Tik op een melding om opnieuw te controleren. Push Sync maakt nooit commits, uploadt geen wijzigingen en wisselt niet van branch; lokale wijzigingen en uiteenlopende geschiedenissen moet je zelf beoordelen."</string>
     <string name="push_selected_repositories" formatted="false">"Geselecteerde repository’s"</string>
     <string name="push_stopped" formatted="false">"Deze controle is gestopt. Werk dat al aan Git is doorgegeven, kan voltooid zijn; controleer de repository voordat je het opnieuw probeert."</string>
     <string name="push_suspended" formatted="false">"GitHub-toegang is opgeschort"</string>
-    <string name="push_title" formatted="false">"Push-synchronisatie"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"Pushmeldingen zijn niet beschikbaar in deze build."</string>
     <string name="push_unlink" formatted="false">"Verbinding verwijderen"</string>
-    <string name="push_unlink_scope" formatted="false">"De routering voor push-synchronisatie voor deze GitHub-installatie op dit apparaat verwijderen? Hiermee verwijder je de GitHub-app niet. Gebruik Beheren op GitHub om de toegang tot repository’s te wijzigen of de app te verwijderen."</string>
+    <string name="push_unlink_scope" formatted="false">"De routering voor Push Sync voor deze GitHub-installatie op dit apparaat verwijderen? Hiermee verwijder je de GitHub-app niet. Gebruik Beheren op GitHub om de toegang tot repository’s te wijzigen of de app te verwijderen."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"Lokale verwijdering accepteren"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"Verwijdering door upstream accepteren"</string>
     <string name="rebase_checkout_review_required" formatted="false">"Het herstel van de checkout is gewijzigd of onleesbaar. Controleer je lokale werk voordat je een Git-tool gebruikt of de rebase afbreekt."</string>
@@ -1581,7 +1581,7 @@
     <string name="remote_merge_in_flight" formatted="false">"Git-actie afronden…"</string>
     <string name="remote_merge_incoming_oid">"Inkomende commit: %1$s"</string>
     <string name="remote_merge_local_oid">"Lokale commit: %1$s"</string>
-    <string name="remote_merge_title" formatted="false">"Samenvoegen met extern"</string>
+    <string name="remote_merge_title" formatted="false">"Samenvoegen met remote"</string>
     <string name="remote_merge_upstream">"Van upstream: %1$s"</string>
     <string name="remote_normalized_target">"Repositoryadres: %1$s"</string>
     <string name="repository_actions_behind" formatted="false">"Haal binnenkomende commits op voordat je pusht."</string>
@@ -1652,7 +1652,7 @@
     <string name="resolve_local_commit_merge" formatted="false">"Commit &amp; merge"</string>
     <string name="resolve_local_committing" formatted="false">"Lokale wijzigingen committen…"</string>
     <string name="resolve_local_default_message" formatted="false">"Lokale wijzigingen van GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"Verplichtingsbericht"</string>
+    <string name="resolve_local_message_label" formatted="false">"Commitbericht"</string>
     <string name="resolve_local_superseded" formatted="false">"De geselecteerde repository is gewijzigd. Controleer de lokale wijzigingen opnieuw."</string>
     <string name="resolve_local_title" formatted="false">"Lokale bewerkingen blokkeren deze pull"</string>
     <string name="settings_folder_unavailable" formatted="false">"Toegang tot de map vereist aandacht"</string>
@@ -1675,8 +1675,8 @@
     <string name="settings_m3_author_override" formatted="false">"Overschrijven"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"Update vanuit GitSync.md"</string>
     <string name="settings_m3_author_preview_meta">"%1$s &lt;%2$s&gt; · nu"</string>
-    <string name="settings_m3_author_preview_title" formatted="false">"Je volgende commit zal lezen"</string>
-    <string name="settings_m3_author_reading" formatted="false">"Deze kluis leest de Git configuratie…"</string>
+    <string name="settings_m3_author_preview_title" formatted="false">"Je volgende commit vermeldt"</string>
+    <string name="settings_m3_author_reading" formatted="false">"Git-configuratie van deze kluis lezen…"</string>
     <string name="settings_m3_author_save" formatted="false">"Auteur opslaan"</string>
     <string name="settings_m3_author_save_note" formatted="false">"Opslaan sluit deze pagina. Er wordt niets gecommit."</string>
     <string name="settings_m3_author_saved_global" formatted="false">"Opgeslagen voor alle kluizen"</string>
@@ -1690,7 +1690,7 @@
     <string name="settings_m3_background_on">"aan · %1$d kluizen"</string>
     <string name="settings_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="settings_m3_bg_attention_short" formatted="false">"Moet worden beoordeeld"</string>
-    <string name="settings_m3_bg_charging" formatted="false">"Laden"</string>
+    <string name="settings_m3_bg_charging" formatted="false">"Opladen"</string>
     <string name="settings_m3_bg_cond_any" formatted="false">"bij elke verbinding"</string>
     <string name="settings_m3_bg_cond_both" formatted="false">"alleen op Wi-Fi tijdens het opladen"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"alleen tijdens het opladen"</string>
@@ -1704,10 +1704,10 @@
     <string name="settings_m3_bg_never" formatted="false">"Het zal nooit"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Nog geen uitvoeringen. Android start de eerste controle binnen ongeveer 15 minuten."</string>
     <string name="settings_m3_bg_nudge" formatted="false">"Krijg een seintje wanneer GitHub verandert"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"Aanmelden. De ophaalactie kan meteen beginnen."</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"Opt-in. De pull kan meteen starten."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"Alleen wanneer"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Alleen fast-forward"</string>
-    <string name="settings_m3_bg_push_sub" formatted="false">"Stoppen als de externe eerst is verplaatst"</string>
+    <string name="settings_m3_bg_push_sub" formatted="false">"Stopt als de remote eerder is veranderd"</string>
     <string name="settings_m3_bg_recent" formatted="false">"Recente runs"</string>
     <string name="settings_m3_bg_run_failed">"%1$s kon niet synchroniseren"</string>
     <string name="settings_m3_bg_run_local_edits">"%1$s overgeslagen: lokale aanpassingen"</string>
@@ -1773,7 +1773,7 @@
     <string name="settings_m3_move_into" formatted="false">"Naar"</string>
     <string name="settings_m3_move_intro" formatted="false">"Verplaatst de hele kluis: bestanden, Git-geschiedenis en voorbereide wijzigingen. Het account en de commit-auteur verplaatsen mee."</string>
     <string name="settings_m3_move_moving_button" formatted="false">"Verplaatsen… houd GitSync.md open"</string>
-    <string name="settings_m3_move_progress" formatted="false">"Beursinstellingen verplaatsen en opslaan…"</string>
+    <string name="settings_m3_move_progress" formatted="false">"Verplaatsen en kluisinstellingen opslaan…"</string>
     <string name="settings_m3_move_title" formatted="false">"Kluis verplaatsen"</string>
     <string name="settings_m3_move_will_move_to" formatted="false">"Zal verplaatsen naar"</string>
     <string name="settings_m3_never_force" formatted="false">"Force-push"</string>
@@ -1805,7 +1805,7 @@
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git en GitSync.md Connect, in Obsidian › Instellingen."</string>
     <string name="settings_m3_obsidian_req2_title" formatted="false">"Zet twee community-plugins aan"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"Met een GitHub account geselecteerd in de kluisverbinding."</string>
-    <string name="settings_m3_obsidian_req3_title" formatted="false">"Gebruik een HTTPS GitHub externe"</string>
+    <string name="settings_m3_obsidian_req3_title" formatted="false">"Gebruik een GitHub-remote via HTTPS"</string>
     <string name="settings_m3_obsidian_req4_body" formatted="false">"Voorbereiden geeft alleen inloggegevens door, geen bestanden of geschiedenis."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"Niets in de kluis verandert"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian werd niet geopend. Zet GitSync.md Connect aan in Obsidian, en probeer daarna opnieuw te openen."</string>
@@ -1846,11 +1846,11 @@
     <string name="settings_m3_push_handoff_body" formatted="false">"Een browsertabblad geopend. Kies het account en welke repositories de app kan zien, en kom vervolgens terug. Dit scherm controleert opnieuw wanneer je terugkomt."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"Voltooi op GitHub"</string>
     <string name="settings_m3_push_intro" formatted="false">"Verbind de GitSync.md GitHub App en een push naar GitHub en dit activeert dit telefoon binnen enkele seconden. Schone kluizen halen op en versnellen automatisch. Tik op de melding om opnieuw te controleren."</string>
-    <string name="settings_m3_push_never" formatted="false">"Push-synchronisatie nooit"</string>
+    <string name="settings_m3_push_never" formatted="false">"Push Sync nooit"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"Commits"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Lokale wijzigingen en gesplitste geschiedenis wachten op je in de kluis."</string>
-    <string name="settings_m3_push_never_merge" formatted="false">"Merge gesplitste geschiedenis"</string>
-    <string name="settings_m3_push_never_switch" formatted="false">"Wissel van takken"</string>
+    <string name="settings_m3_push_never_merge" formatted="false">"Voegt gesplitste geschiedenissen samen"</string>
+    <string name="settings_m3_push_never_switch" formatted="false">"Wisselt van branch"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"Upload wijzigingen"</string>
     <string name="settings_m3_push_no_connections" formatted="false">"Verbind een GitHub account of organisatie om te kiezen welke repositories updates kunnen versturen."</string>
     <string name="settings_m3_push_open_vault" formatted="false">"Open kluis"</string>
@@ -1871,7 +1871,7 @@
     <string name="settings_m3_sc_authorized" formatted="false">"Geautoriseerd"</string>
     <string name="settings_m3_sc_background_sub" formatted="false">"Resultaten komen hier en in een melding terecht"</string>
     <string name="settings_m3_sc_branch">"Branch %1$s"</string>
-    <string name="settings_m3_sc_branch_reviewed">"Tak %1$s · beoordeeld %2$s"</string>
+    <string name="settings_m3_sc_branch_reviewed">"Branch %1$s · gecontroleerd %2$s"</string>
     <string name="settings_m3_sc_clear" formatted="false">"Wissen"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Wis opgeslagen resultaten"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Alleen ophalen en fast-forward"</string>
@@ -2019,7 +2019,7 @@
     <string name="ssh_trust_error_recovery" formatted="false">"Het herstel van SSH-vertrouwen kon niet worden opgeslagen. Controleer het SSH-serververtrouwen in Instellingen voordat je het opnieuw probeert."</string>
     <string name="ssh_trust_error_remove" formatted="false">"SSH-serververtrouwen kon niet worden verwijderd. Controleer de huidige serververmelding voordat je het opnieuw probeert."</string>
     <string name="ssh_trust_error_reset" formatted="false">"SSH-serververtrouwen kon niet worden gewist. Controleer de opgeslagen vermeldingen voordat je het opnieuw probeert."</string>
-    <string name="staged" formatted="false">"klaargezet"</string>
+    <string name="staged" formatted="false">"gestaged"</string>
     <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"Nieuwe klonen gebruiken de appopslag"</string>
     <string name="storage_default_saved" formatted="false">"Standaardlocatie voor klonen opgeslagen"</string>
@@ -2093,10 +2093,10 @@
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
     <string name="tile_m3_pull_all" formatted="false">"Alles pullen"</string>
-    <string name="tile_m3_pull_off" formatted="false">"Ophalen"</string>
-    <string name="tile_m3_pull_on" formatted="false">"Binnenhalen"</string>
-    <string name="tile_m3_push_off" formatted="false">"Uitschakelen"</string>
-    <string name="tile_m3_push_on" formatted="false">"Inschakelen"</string>
+    <string name="tile_m3_pull_off" formatted="false">"Pull uit"</string>
+    <string name="tile_m3_pull_on" formatted="false">"Pull aan"</string>
+    <string name="tile_m3_push_off" formatted="false">"Push uit"</string>
+    <string name="tile_m3_push_on" formatted="false">"Push aan"</string>
     <string name="tracking_metadata_size">"Git-metadata: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"Git-geschiedenis definitief verwijderen?"</string>
     <string name="tracking_removed_backup">"Git-tracking verwijderd. Gecontroleerde back-up: %1$s"</string>
@@ -2194,7 +2194,7 @@
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md heeft toegang tot gedeelde opslag nodig om echte Git-werkkopieën in apparaatmappen te beheren. Kies de gewenste mappen nadat je toegang hebt ingeschakeld in de Android-instellingen."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Ga terug en selecteer een repository."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
-    <string name="ui_health_md_f72119f5" formatted="false">"gezondheid-md"</string>
+    <string name="ui_health_md_f72119f5" formatted="false">"health-md"</string>
     <string name="ui_https_ssh_git_or_file_e79ef5ea" formatted="false">"HTTPS, SSH, git:// of file://."</string>
     <string name="ui_i_understand_that_another_owner_may_still_b4a12b2d" formatted="false">"Ik begrijp dat een andere eigenaar dit bestand mogelijk nog bewerkt."</string>
     <string name="ui_include_the_ssh_username_in_the_address_gi_beb09b5a" formatted="false">"Neem de SSH-gebruikersnaam op in het adres: git@host:team/repo.git of ssh://git@host:2222/team/repo.git."</string>
@@ -2230,11 +2230,11 @@
     <string name="ui_open_in_files_e1d250d0" formatted="false">"Openen in bestanden"</string>
     <string name="ui_opening_file_de0df916" formatted="false">"Bestand openen…"</string>
     <string name="ui_owner_1_s_599ca9ce">"Eigenaar: %1$s"</string>
-    <string name="ui_parents_1_s_914efbd0">"Ouders (%1$s)"</string>
+    <string name="ui_parents_1_s_914efbd0">"Bovenliggende commits (%1$s)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"Pad"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"Gewone HTTP verzendt inloggegevens onversleuteld."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"Platform"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Draaien met rebase"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pullen met rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push werd geweigerd"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Gepusht"</string>
     <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase is voltooid"</string>
@@ -2273,7 +2273,7 @@
     <string name="ui_repository_operation_failed_f1152917" formatted="false">"Repositorybewerking mislukt"</string>
     <string name="ui_repository_url_c83db013" formatted="false">"Repository-URL"</string>
     <string name="ui_resolve_1_s_94accfee">"%1$s oplossen"</string>
-    <string name="ui_resolve_and_stage_ebded3a7" formatted="false">"Oplossen en klaarzetten"</string>
+    <string name="ui_resolve_and_stage_ebded3a7" formatted="false">"Oplossen en stagen"</string>
     <string name="ui_resolved_content_69213720" formatted="false">"Opgeloste inhoud"</string>
     <string name="ui_resolved_contents_55ceff37" formatted="false">"Opgeloste inhoud"</string>
     <string name="ui_resolving_1_s_5e8ada92">"Oplossen: %1$s"</string>
@@ -2293,7 +2293,7 @@
     <string name="ui_share_backup_archive_ee4ba873" formatted="false">"Back-uparchief delen"</string>
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"Sommige diagnostiek kon niet worden gelezen of opgeslagen. Bestaande gegevens zijn behouden. Wis het logboek om opnieuw te beginnen met registreren."</string>
     <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH Privé sleutel"</string>
-    <string name="ui_stage_de838855" formatted="false">"Klaarzetten"</string>
+    <string name="ui_stage_de838855" formatted="false">"Stagen"</string>
     <string name="ui_stay_on_main_915a176c" formatted="false">"Blijf op main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"De actieve bestemming blijft bestaan. GitSync.md controleert of het bewaarde origineel geen latere wijzigingen bevat voordat de bestanden en Git-geschiedenis permanent worden verwijderd."</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"De map kan rechtstreeks op dit opslagvolume worden verplaatst."</string>
@@ -2305,7 +2305,7 @@
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"Dit verwijdert de vergrendeling van een andere verbinding. Stem dit af met de eigenaar voordat je doorgaat."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"Deze repository gebruikt openbare toegang totdat je opnieuw authenticatie kiest. Je aangemelde GitHub-account wordt hiervoor niet gebruikt. De fetch- en pushadressen blijven ongewijzigd."</string>
     <string name="ui_unable_to_open_file_2787a028" formatted="false">"Kan bestand niet openen"</string>
-    <string name="ui_unstage_033f86f9" formatted="false">"Terugzetten"</string>
+    <string name="ui_unstage_033f86f9" formatted="false">"Unstagen"</string>
     <string name="ui_update_the_address_or_authentication_for_t_f11e4ba2" formatted="false">"Werk het adres of de authenticatie van deze werkkopie bij. Lokale bestanden, commits en gestagede wijzigingen blijven behouden."</string>
     <string name="ui_upstream_94adc696" formatted="false">"Upstream"</string>
     <string name="ui_upstream_deleted_this_file_40765116" formatted="false">"Upstream heeft dit bestand verwijderd."</string>
@@ -2428,9 +2428,9 @@
     <string name="vault_m3_effect_delete" formatted="false">"nieuw bestand verwijderen"</string>
     <string name="vault_m3_effect_restore" formatted="false">"herstellen"</string>
     <string name="vault_m3_effect_revert" formatted="false">"Ongedaan maken"</string>
-    <string name="vault_m3_effect_unstage" formatted="false">"Terugzetten"</string>
+    <string name="vault_m3_effect_unstage" formatted="false">"Unstagen"</string>
     <string name="vault_m3_fetched_ago">"opgehaald %1$s"</string>
-    <string name="vault_m3_hours_ago">"%1$dvoor \'h\' dagen"</string>
+    <string name="vault_m3_hours_ago">"%1$d u geleden"</string>
     <string name="vault_m3_included" formatted="false">"Opgenomen"</string>
     <string name="vault_m3_just_now" formatted="false">"nu"</string>
     <string name="vault_m3_keep_them" formatted="false">"Behouden"</string>
@@ -2464,11 +2464,11 @@
     <string name="vault_m3_remote_generic" formatted="false">"de remote"</string>
     <string name="vault_m3_remote_is_here">"%1$s is er"</string>
     <string name="vault_m3_remote_no_new" formatted="false">"De remote heeft geen nieuwe commits"</string>
-    <string name="vault_m3_remote_not_checked" formatted="false">"Externe nog niet gecontroleerd"</string>
+    <string name="vault_m3_remote_not_checked" formatted="false">"Remote nog niet gecontroleerd"</string>
     <string name="vault_m3_review_first" formatted="false">"Eerst controleren"</string>
     <string name="vault_m3_seconds">"%1$ds"</string>
     <string name="vault_m3_stash_first" formatted="false">"Eerst voor de zekerheid een kopie stashen"</string>
-    <string name="vault_m3_step_branch">"Maak tak %1$s aan"</string>
+    <string name="vault_m3_step_branch">"Branch %1$s aanmaken"</string>
     <string name="vault_m3_step_check">"%1$s controleren op nieuwe commits"</string>
     <string name="vault_m3_step_download">"Downloaden van %1$s"</string>
     <string name="vault_m3_step_merge">"%1$s mergen"</string>
@@ -2484,7 +2484,7 @@
     <string name="vault_m3_sync_cancelled" formatted="false">"Synchronisatie geannuleerd. Alles wat al is gecommit blijft op deze telefoon."</string>
     <string name="vault_m3_sync_failed" formatted="false">"Synchronisatie gestopt"</string>
     <string name="vault_m3_tap_for_diff" formatted="false">"tik op een bestand om het verschil te zien"</string>
-    <string name="vault_m3_time_left">"~%1$s vertrokken"</string>
+    <string name="vault_m3_time_left">"~%1$s resterend"</string>
     <string name="vault_m3_today" formatted="false">"Vandaag"</string>
     <string name="vault_m3_upload_progress" formatted="false">"Upload voortgang"</string>
     <string name="vault_m3_vault_settings" formatted="false">"Kluisinstellingen"</string>
@@ -2497,7 +2497,7 @@
     <string name="vault_url_copied" formatted="false">"Gekopieerd!"</string>
     <string name="widget_m3_choose_vault" formatted="false">"Kies een kluis"</string>
     <string name="widget_m3_days_ago">"%1$d d geleden"</string>
-    <string name="widget_m3_hours_ago">"%1$dvoor \'h\' dagen"</string>
+    <string name="widget_m3_hours_ago">"%1$d u geleden"</string>
     <string name="widget_m3_in_sync" formatted="false">"Gesynchroniseerd"</string>
     <string name="widget_m3_list_description" formatted="false">"Je kluizen met wat elk moet pushen, en een Alles ophalen-knop."</string>
     <string name="widget_m3_list_name" formatted="false">"Kluizen"</string>

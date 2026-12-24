@@ -104,14 +104,14 @@
     <string name="adaptive_badge_checking" formatted="false">"…"</string>
     <string name="adaptive_badge_edited">"%1$d تم التعديل"</string>
     <string name="adaptive_badge_in_sync" formatted="false">"✓"</string>
-    <string name="adaptive_branch_local_only">"%1$s · لا يوجد جهاز تحكم عن بعد"</string>
+    <string name="adaptive_branch_local_only">"%1$s · لا يوجد مستودع بعيد"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"إلغاء"</string>
-    <string name="adaptive_commit_message" formatted="false">"رسالة الالتزام"</string>
-    <string name="adaptive_commit_only" formatted="false">"الالتزام فقط"</string>
-    <string name="adaptive_commit_this_file" formatted="false">"تنفيذ هذا الملف"</string>
+    <string name="adaptive_commit_message" formatted="false">"رسالة الـ commit"</string>
+    <string name="adaptive_commit_only" formatted="false">"commit فقط"</string>
+    <string name="adaptive_commit_this_file" formatted="false">"commit لهذا الملف"</string>
     <string name="adaptive_conflict" formatted="false">"تعارض"</string>
-    <string name="adaptive_conflict_position">"تعارض %1$d لـ %2$d · %3$s"</string>
+    <string name="adaptive_conflict_position">"تعارض %1$d من %2$d · %3$s"</string>
     <string name="adaptive_cover_unfold" formatted="false">"قم بالفتح لقراءة الفرق بجانب قائمة التغيير."</string>
     <string name="adaptive_discard_all" formatted="false">"تجاهل"</string>
     <string name="adaptive_edited" formatted="false">"تم التعديل"</string>
@@ -125,8 +125,8 @@
     <string name="adaptive_push" formatted="false">"دفع"</string>
     <string name="adaptive_rejected" formatted="false">"تم تشغيل جهاز التحكم عن بعد. اسحب التزاماتك أولاً، ثم ادفع التزاماتك."</string>
     <string name="adaptive_review_first" formatted="false">"راجع أولًا"</string>
-    <string name="adaptive_split_auto_commit" formatted="false">"الالتزام التلقائي عند التوقف لمدة دقيقتين"</string>
-    <string name="adaptive_split_committed">"↑%1$d ملتزم"</string>
+    <string name="adaptive_split_auto_commit" formatted="false">"commit تلقائي عند التوقف لمدة دقيقتين"</string>
+    <string name="adaptive_split_committed">"↑%1$d في commit"</string>
     <string name="adaptive_split_typing" formatted="false">"جارٍ الكتابة…"</string>
     <string name="adaptive_split_watching">"يراقب %1$s"</string>
     <string name="adaptive_sync_all" formatted="false">"مزامنة الكل"</string>
@@ -154,12 +154,12 @@
     <string name="add_accounts_use" formatted="false">"استخدام للتصفح"</string>
     <string name="add_added" formatted="false">"مضاف"</string>
     <string name="add_ago_days">"قبل %1$d ي"</string>
-    <string name="add_ago_hours">"%1$dh منذ"</string>
-    <string name="add_ago_minutes">"%1$dm منذ"</string>
-    <string name="add_ago_months">"%1$dقبل شهر"</string>
+    <string name="add_ago_hours">"قبل %1$d س"</string>
+    <string name="add_ago_minutes">"قبل %1$d د"</string>
+    <string name="add_ago_months">"قبل %1$d شهر"</string>
     <string name="add_ago_now" formatted="false">"الآن"</string>
-    <string name="add_ago_weeks">"%1$dw منذ"</string>
-    <string name="add_ago_years">"%1$dy مضت"</string>
+    <string name="add_ago_weeks">"قبل %1$d أسبوع"</string>
+    <string name="add_ago_years">"قبل %1$d سنة"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"لا يوجد"</string>
     <string name="add_auth_saved" formatted="false">"تم الحفظ"</string>
@@ -209,7 +209,7 @@
     <string name="add_clone_busy" formatted="false">"جارٍ استنساخ المستودع"</string>
     <string name="add_clone_bytes">"%1$s · %2$s"</string>
     <string name="add_clone_cancel" formatted="false">"إلغاء"</string>
-    <string name="add_clone_checkout" formatted="false">"فحص الملفات"</string>
+    <string name="add_clone_checkout" formatted="false">"جارٍ تنفيذ checkout للملفات"</string>
     <string name="add_clone_choose_folder" formatted="false">"اختيار مجلد آخر"</string>
     <string name="add_clone_cloned" formatted="false">"مستنسخ"</string>
     <string name="add_clone_continue" formatted="false">"متابعة"</string>
@@ -260,7 +260,7 @@
     <string name="add_local_clean" formatted="false">"نظيف"</string>
     <string name="add_local_clone_instead" formatted="false">"استنساخ من GitHub بدلاً من ذلك"</string>
     <string name="add_local_destination">"الوجهة: ⁨%1$s⁩"</string>
-    <string name="add_local_detached" formatted="false">"HEAD منفصل أو بلا التزام أول"</string>
+    <string name="add_local_detached" formatted="false">"HEAD منفصل أو بلا commit أول"</string>
     <string name="add_local_dirty" formatted="false">"التغييرات المحلية"</string>
     <string name="add_local_discovered" formatted="false">"المستودعات المكتشفة"</string>
     <string name="add_local_files_deleted" formatted="false">"حُذفت الملفات المحلية"</string>
@@ -275,10 +275,10 @@
     <string name="add_local_previous" formatted="false">"المضافة سابقًا"</string>
     <string name="add_local_scan_app" formatted="false">"فحص مجلدات التطبيق"</string>
     <string name="add_local_scan_app_label" formatted="false">"مجلدات التطبيق"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"المجلدات GitSync.md مخزنة بالفعل"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"المجلدات التي يخزّنها GitSync.md بالفعل"</string>
     <string name="add_local_scan_device" formatted="false">"فحص مجلد على الجهاز"</string>
     <string name="add_local_scan_device_sub" formatted="false">"اختر مجلدًا، مثل المستندات أو Obsidian"</string>
-    <string name="add_local_scanning">"المسح %1$s"</string>
+    <string name="add_local_scanning">"جارٍ فحص %1$s"</string>
     <string name="add_local_staged">"النسخة المرحلية: ⁦%1$s⁩"</string>
     <string name="add_local_title" formatted="false">"المستودعات المحلية"</string>
     <string name="add_local_tracking_removed" formatted="false">"تمت إزالة التتبع Git · تم الاحتفاظ بالملفات"</string>
@@ -298,12 +298,12 @@
     <string name="add_owner_starred" formatted="false">"المميزة بنجمة"</string>
     <string name="add_owner_yours" formatted="false">"نسختي"</string>
     <string name="add_picker_accounts" formatted="false">"حسابات GitHub"</string>
-    <string name="add_picker_empty_owner" formatted="false">"لا توجد اتفاقيات إعادة شراء هنا حتى الآن."</string>
+    <string name="add_picker_empty_owner" formatted="false">"لا توجد مستودعات هنا بعد."</string>
     <string name="add_picker_refresh" formatted="false">"تحديث"</string>
     <string name="add_picker_search" formatted="false">"البحث في المستودعات"</string>
     <string name="add_picker_starred_failed" formatted="false">"تعذر تحميل المستودعات المميزة بنجمة."</string>
     <string name="add_picker_title" formatted="false">"اختر مستودعًا"</string>
-    <string name="add_publish_account" formatted="false">"GitHub الحساب"</string>
+    <string name="add_publish_account" formatted="false">"حساب GitHub"</string>
     <string name="add_publish_author_email" formatted="false">"بريد المؤلف"</string>
     <string name="add_publish_author_name" formatted="false">"اسم المؤلف"</string>
     <string name="add_publish_cancel" formatted="false">"إلغاء"</string>
@@ -312,7 +312,7 @@
     <string name="add_publish_confirm" formatted="false">"نشر"</string>
     <string name="add_publish_confirm_body">"هذا يجعل %1$s بمثابة %2$s الريبو ويقوم بتحميل الالتزام الأول المحفوظ. أبقِ التطبيق مفتوحًا. تتحقق إعادة المحاولة من هذه الوجهة ولا تقوم أبدًا بأي التزام ثانٍ."</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
-    <string name="add_publish_confirm_title" formatted="false">"نشر هذا الالتزام المحفوظ؟"</string>
+    <string name="add_publish_confirm_title" formatted="false">"نشر هذا الـ commit المحفوظ؟"</string>
     <string name="add_publish_continue" formatted="false">"متابعة النشر المحفوظ"</string>
     <string name="add_publish_creating" formatted="false">"إنشاء المستودع..."</string>
     <string name="add_publish_discard" formatted="false">"تجاهل المراجعة المحفوظة"</string>
@@ -326,18 +326,18 @@
     <string name="add_publish_keep_note" formatted="false">"يظل التقدم محفوظًا عند المغادرة. إذا قام Android بإزالة الوصول، فأعد توصيل نفس المجلد."</string>
     <string name="add_publish_limits" formatted="false">"تظل ملفاتك في مكانها. ما يصل إلى 10 ميجابايت للملف و10000 ملف و256 ميجابايت إجمالاً. Git يتخطى المجلدات الفارغة."</string>
     <string name="add_publish_manage_accounts" formatted="false">"إدارة الحسابات"</string>
-    <string name="add_publish_message" formatted="false">"رسالة الالتزام الأول"</string>
+    <string name="add_publish_message" formatted="false">"رسالة الـ commit الأول"</string>
     <string name="add_publish_no_account" formatted="false">"قم بتسجيل الدخول إلى GitHub للنشر."</string>
     <string name="add_publish_open" formatted="false">"فتح المستودع"</string>
     <string name="add_publish_original" formatted="false">"المجلد الأصلي"</string>
     <string name="add_publish_phase_created" formatted="false">"أُنشئ المستودع؛ الرفع قيد الانتظار"</string>
     <string name="add_publish_phase_done" formatted="false">"تم النشر"</string>
     <string name="add_publish_phase_prepared" formatted="false">"تم تجهيز commit محلي"</string>
-    <string name="add_publish_phase_published" formatted="false">"نُشر الالتزام؛ الإعداد قيد الانتظار"</string>
+    <string name="add_publish_phase_published" formatted="false">"نُشر الـ commit؛ الإعداد قيد الانتظار"</string>
     <string name="add_publish_phase_review" formatted="false">"مراجعة الملفات والوجهة"</string>
     <string name="add_publish_phase_unknown" formatted="false">"يحتاج إنشاء المستودع إلى مراجعة"</string>
-    <string name="add_publish_prepare" formatted="false">"إعداد التزام محلي"</string>
-    <string name="add_publish_preparing" formatted="false">"إعداد الالتزام المحلي…"</string>
+    <string name="add_publish_prepare" formatted="false">"إعداد commit محلي"</string>
+    <string name="add_publish_preparing" formatted="false">"إعداد الـ commit المحلي…"</string>
     <string name="add_publish_private" formatted="false">"مستودع خاص"</string>
     <string name="add_publish_private_off" formatted="false">"يمكن لأي شخص قراءة الملفات المحددة والسجل."</string>
     <string name="add_publish_private_on" formatted="false">"لا يمكن قراءته إلا لمن تمنحه حق الوصول."</string>
@@ -353,18 +353,18 @@
     <string name="add_publish_reload" formatted="false">"إعادة تحميل التقدم المحفوظ"</string>
     <string name="add_publish_repo_name" formatted="false">"اسم المستودع"</string>
     <string name="add_publish_save_review" formatted="false">"حفظ المراجعة"</string>
-    <string name="add_publish_saved_commit">"الالتزام المحفوظ: ⁦%1$s⁩"</string>
+    <string name="add_publish_saved_commit">"الـ commit المحفوظ: ⁦%1$s⁩"</string>
     <string name="add_publish_saved_progress" formatted="false">"التقدم المحفوظ"</string>
     <string name="add_publish_selected">"المحدد: %1$d · %2$s"</string>
     <string name="add_publish_step">"الخطوة %1$d من ٣"</string>
     <string name="add_publish_stop" formatted="false">"إيقاف"</string>
     <string name="add_publish_title" formatted="false">"نشر مجلد"</string>
     <string name="add_publish_unknown_note" formatted="false">"قد يكون GitHub قد أنشأ المستودع بالفعل. تحقق من الوجهة الأصلية. لا يتم إنشاء مستودع ثانٍ إلا إذا اخترت استخدام واحد فارغ مطابق."</string>
-    <string name="add_publish_uploading" formatted="false">"جارٍ رفع الالتزام المحفوظ…"</string>
+    <string name="add_publish_uploading" formatted="false">"جارٍ رفع الـ commit المحفوظ…"</string>
     <string name="add_rail_github" formatted="false">"GitHub"</string>
     <string name="add_rail_phone" formatted="false">"هذا الهاتف"</string>
     <string name="add_remote_file" formatted="false">"محلي"</string>
-    <string name="add_remote_git" formatted="false">"بوابة: //"</string>
+    <string name="add_remote_git" formatted="false">"git://"</string>
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab وGitea وCodeberg وخادمك الخاص."</string>
@@ -389,7 +389,7 @@
     <string name="add_signin_rail" formatted="false">"يجتمع هذا الهاتف وGitHub في نقطة مزامنة واحدة"</string>
     <string name="add_signin_sample" formatted="false">"جرّب مستودعًا تجريبيًا"</string>
     <string name="add_signin_sample_busy" formatted="false">"جارٍ فتح المثال…"</string>
-    <string name="add_signin_sample_hint" formatted="false">"حقيقي Git، غير متصل. لا حاجة لحساب."</string>
+    <string name="add_signin_sample_hint" formatted="false">"Git حقيقي دون اتصال. لا حاجة لحساب."</string>
     <string name="add_signin_token" formatted="false">"رمز الوصول الشخصي"</string>
     <string name="add_signin_waiting" formatted="false">"انتهى عند GitHub في علامة تبويب المتصفح. سوف تعود على الفور."</string>
     <string name="add_ssh_import_failed" formatted="false">"تعذر قراءة ملف المفتاح هذا."</string>
@@ -447,9 +447,9 @@
     <string name="background_push_detail" formatted="false">"يمكن لـ GitSync.md إضافة التغييرات المحلية إلى الفهرس وإنشاء التزامات بهوية مؤلف كل مستودع ورفعها للمستودعات المدرجة إلى فرعها الذي تمت مراجعته. لا ينفّذ أبدًا دفعًا إجباريًا ولا يدمج السجلات المتباعدة ولا يبدّل الفروع. يؤدي إيقافه إلى منع الخطوات المستقبلية؛ وتبقى الالتزامات وعمليات الرفع المكتملة."</string>
     <string name="background_queued" formatted="false">"طُلب الفحص. في انتظار Android واتصال."</string>
     <string name="background_reload" formatted="false">"إعادة تحميل"</string>
-    <string name="background_reset" formatted="false">"إعادة ضبط مزامنة الخلفية"</string>
+    <string name="background_reset" formatted="false">"إعادة ضبط إعدادات Background Sync"</string>
     <string name="background_reset_detail" formatted="false">"لا تسمح إعدادات مزامنة الخلفية غير المقروءة بتنفيذ عمل. تزيل إعادة الضبط سياساتها وحالاتها المحفوظة فقط وتوقف كلا الوضعين التلقائيين. تبقى ملفات المستودعات والحسابات وميزات المزامنة الأخرى. راجع كل مستودع قبل إدراجه مجددًا."</string>
-    <string name="background_run" formatted="false">"افحص الآن"</string>
+    <string name="background_run" formatted="false">"شغّل الآن"</string>
     <string name="background_running" formatted="false">"جارٍ فحص المستودعات…"</string>
     <string name="background_stop" formatted="false">"إيقاف الفحص"</string>
     <string name="background_stopped" formatted="false">"توقف الفحص"</string>
@@ -501,7 +501,7 @@
     <string name="callback_preparing" formatted="false">"جارٍ مراجعة المستودع المحلي…"</string>
     <string name="callback_result_branch">"الفرع: %1$s"</string>
     <string name="callback_result_changes">"الملفات المتغيرة: %1$s"</string>
-    <string name="callback_result_commit">"الالتزام: %1$s"</string>
+    <string name="callback_result_commit">"Commit: %1$s"</string>
     <string name="callback_result_pulled" formatted="false">"تم سحب التغييرات البعيدة."</string>
     <string name="callback_result_saved" formatted="false">"حُفظ التزامك محليًا. لم يتم تأكيد رفعه."</string>
     <string name="callback_result_skipped" formatted="false">"لم تكن هناك تغييرات محلية تحتاج إلى رفع."</string>
@@ -531,7 +531,7 @@
     <string name="clone_recovery_unavailable" formatted="false">"استرداد الاستنساخ غير متاح. تحقق من تخزين التطبيق وحاول مجددًا."</string>
     <string name="clone_recovery_unreadable" formatted="false">"تفاصيل استرداد الاستنساخ غير قابلة للقراءة"</string>
     <string name="clone_registration_failed" formatted="false">"تعذرت إضافة المستودع المستنسخ. حُفظت ملفاته. أعد محاولة إضافته، أو أعد ربط مجلده من المستودعات المحلية."</string>
-    <string name="commit_screen" formatted="false">"إيداع"</string>
+    <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"اختر اسم الملف الذي تريد الاحتفاظ به"</string>
     <string name="conflict_current_deleted" formatted="false">"حذف الفرع الحالي هذا الملف. اختيار «خاصتنا» يزيله."</string>
     <string name="conflict_filename_cleanup" formatted="false">"ستُزال أسماء الملفات الأخرى في هذا التعارض عند حله وإضافته إلى منطقة التجهيز."</string>
@@ -584,7 +584,7 @@
     <string name="diagnostics_warnings" formatted="false">"تحذيرات"</string>
     <string name="dialogs_error_branch_exists">"الفرع «⁨%1$s⁩» موجود بالفعل.\n\nاختر اسمًا مختلفًا."</string>
     <string name="dialogs_error_cannot_delete_current_branch" formatted="false">"لا يمكن حذف الفرع الحالي.\n\nانتقل إلى فرع آخر أولًا."</string>
-    <string name="dialogs_error_commit_failed">"فشل الإيداع: %1$s"</string>
+    <string name="dialogs_error_commit_failed">"فشل commit: %1$s"</string>
     <string name="dialogs_error_dirty_work_tree" formatted="false">"لا يمكن تنفيذ هذه العملية مع وجود تغييرات غير مودعة.\n\nأنشئ إيداعًا لتغييراتك أو احفظها في stash أولًا."</string>
     <string name="dialogs_error_invalid_branch_name" formatted="false">"اسم الفرع غير صالح.\n\nاستخدم أحرفًا وأرقامًا وشرطات وشرطات سفلية."</string>
     <string name="dialogs_error_invalid_repository" formatted="false">"لا يبدو أن هذا مستودع Git صالح.\n\nتأكد من أن المسار يشير إلى مجلد .git أو إلى مجلد عمل."</string>
@@ -601,17 +601,17 @@
     <string name="diff_m3_changes" formatted="false">"التغييرات"</string>
     <string name="diff_m3_deleted" formatted="false">"تم حذف هذا الملف. تجاهل يستعيده من الالتزام الأخير."</string>
     <string name="diff_m3_discard" formatted="false">"تجاهل"</string>
-    <string name="diff_m3_hunk">"%1$s · الخط %2$d"</string>
+    <string name="diff_m3_hunk">"%1$s · السطر %2$d"</string>
     <string name="diff_m3_hunk_line">"السطر %1$d"</string>
     <string name="diff_m3_load_failed" formatted="false">"تعذر قراءة تغييرات هذا الملف."</string>
     <string name="diff_m3_next" formatted="false">"الملف التالي"</string>
-    <string name="diff_m3_no_changes" formatted="false">"لا توجد تغييرات منذ الالتزام الأخير."</string>
+    <string name="diff_m3_no_changes" formatted="false">"لا توجد تغييرات منذ آخر commit."</string>
     <string name="diff_m3_position">"%1$s · %2$d من %3$d"</string>
     <string name="diff_m3_preview" formatted="false">"معاينة"</string>
     <string name="diff_m3_previous" formatted="false">"الملف السابق"</string>
     <string name="diff_m3_stats_a11y">"أُضيف %1$d أسطر، وأُزيل %2$d"</string>
-    <string name="diff_m3_vs_last_commit">"مقابل الالتزام الأخير %1$s"</string>
-    <string name="diff_m3_vs_nothing" formatted="false">"ملف جديد · لم يتم الالتزام بعد"</string>
+    <string name="diff_m3_vs_last_commit">"مقابل آخر commit %1$s"</string>
+    <string name="diff_m3_vs_nothing" formatted="false">"ملف جديد · لا توجد commit بعد"</string>
     <string name="diff_m3_whole_file" formatted="false">"الملف كاملًا"</string>
     <string name="discard_clear_staging" formatted="false">"إلغاء التجهيز"</string>
     <string name="discard_review_all" formatted="false">"سيتم تجاهل التغييرات المتتبعة والملفات الجديدة المدرجة أدناه نهائيًا. سيتم الاحتفاظ بالملفات المتجاهلة."</string>
@@ -619,8 +619,8 @@
     <string name="discard_review_operation" formatted="false">"سيؤدي هذا أيضًا إلى إلغاء عملية Git النشطة."</string>
     <string name="discard_review_unborn" formatted="false">"لا يوجد التزام بعد. يؤدي هذا إلى إلغاء تجهيز الملفات المدرجة مع الاحتفاظ بمحتوياتها."</string>
     <string name="discovery_scanned">"تم فحص ⁨%1$s⁩. اختر نسخ العمل التي تريد إضافتها."</string>
-    <string name="editor_m3_commit" formatted="false">"إيداع"</string>
-    <string name="editor_m3_markdown" formatted="false">"تخفيض السعر"</string>
+    <string name="editor_m3_commit" formatted="false">"Commit"</string>
+    <string name="editor_m3_markdown" formatted="false">"Markdown"</string>
     <string name="editor_m3_md_bold" formatted="false">"غامق"</string>
     <string name="editor_m3_md_code" formatted="false">"الكود"</string>
     <string name="editor_m3_md_heading" formatted="false">"عنوان"</string>
@@ -631,7 +631,7 @@
     <string name="editor_m3_save_now" formatted="false">"احفظ الآن"</string>
     <string name="editor_m3_saved" formatted="false">"تم الحفظ"</string>
     <string name="editor_m3_saved_changed">"تم الحفظ · %1$s"</string>
-    <string name="editor_m3_saving" formatted="false">"توفير…"</string>
+    <string name="editor_m3_saving" formatted="false">"جارٍ الحفظ…"</string>
     <string name="editor_m3_subtitle">"%1$s / %2$s"</string>
     <string name="editor_m3_vault_ahead">"%1$s ↑%2$d"</string>
     <string name="file_clone_failure" formatted="false">"تعذر استنساخ المستودع المحلي. تحقق من مجلد المصدر وإذن الوصول إلى التخزين والفرع. تم الاحتفاظ بالمجلدات الموجودة."</string>
@@ -656,27 +656,27 @@
     <string name="file_renamed" formatted="false">"تمت إعادة التسمية"</string>
     <string name="file_save_title" formatted="false">"حفظ التغييرات؟"</string>
     <string name="file_saved" formatted="false">"تم الحفظ"</string>
-    <string name="filehistory_m3_commits" formatted="false">"الالتزامات"</string>
-    <string name="filehistory_m3_empty" formatted="false">"لم تتضمن أي التزامات هذا الملف حتى الآن."</string>
+    <string name="filehistory_m3_commits" formatted="false">"عمليات commit"</string>
+    <string name="filehistory_m3_empty" formatted="false">"لا توجد commit تتضمن هذا الملف بعد."</string>
     <string name="filehistory_m3_load_failed" formatted="false">"تعذر قراءة سجل هذا الملف."</string>
     <string name="filehistory_m3_meta">"%1$s · %2$s · %3$s"</string>
-    <string name="filehistory_m3_subtitle">"التاريخ · %1$s"</string>
+    <string name="filehistory_m3_subtitle">"السجل · %1$s"</string>
     <string name="files_folder" formatted="false">"مجلد"</string>
     <string name="files_hide_hidden" formatted="false">"إخفاء الملفات المخفية"</string>
     <string name="files_m3_actions_for">"إجراءات لـ %1$s"</string>
     <string name="files_m3_age_days">"قبل %1$d ي"</string>
-    <string name="files_m3_age_hours">"%1$dh منذ"</string>
-    <string name="files_m3_age_minutes">"%1$dm منذ"</string>
-    <string name="files_m3_age_months">"%1$dقبل شهر"</string>
+    <string name="files_m3_age_hours">"قبل %1$d س"</string>
+    <string name="files_m3_age_minutes">"قبل %1$d د"</string>
+    <string name="files_m3_age_months">"قبل %1$d شهر"</string>
     <string name="files_m3_age_now" formatted="false">"الآن"</string>
-    <string name="files_m3_age_weeks">"%1$dw منذ"</string>
-    <string name="files_m3_age_years">"%1$dy مضت"</string>
+    <string name="files_m3_age_weeks">"قبل %1$d أسبوع"</string>
+    <string name="files_m3_age_years">"قبل %1$d سنة"</string>
     <string name="files_m3_check_for_changes" formatted="false">"تحقق من التغييرات"</string>
     <string name="files_m3_delete" formatted="false">"حذف"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"يمكن حذف المجلدات الفارغة فقط هنا."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"هل تريد حذف المجلد؟"</string>
     <string name="files_m3_fetch" formatted="false">"جلب"</string>
-    <string name="files_m3_fetch_cd">"جلب %1$s من جهاز التحكم عن بعد"</string>
+    <string name="files_m3_fetch_cd">"جلب %1$s من المستودع البعيد"</string>
     <string name="files_m3_fetch_failed" formatted="false">"تعذر جلب هذا الملف من جهاز التحكم عن بعد. تحقق من اتصالك وتسجيل الدخول، ثم حاول مرة أخرى."</string>
     <string name="files_m3_fetched">"تم الجلب %1$s."</string>
     <string name="files_m3_folder_path" formatted="false">"مسار المجلد"</string>
@@ -714,15 +714,15 @@
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"قبل %1$d ي"</string>
-    <string name="git_m3_ago_hours">"%1$dh منذ"</string>
-    <string name="git_m3_ago_minutes">"%1$dm منذ"</string>
+    <string name="git_m3_ago_hours">"قبل %1$d س"</string>
+    <string name="git_m3_ago_minutes">"قبل %1$d د"</string>
     <string name="git_m3_ago_now" formatted="false">"الآن"</string>
     <string name="git_m3_ahead">"%1$d متقدم"</string>
     <string name="git_m3_annotated" formatted="false">"مشروح"</string>
-    <string name="git_m3_applied_toast">"مطبق %1$s. لا يزال المخبأ محفوظًا."</string>
+    <string name="git_m3_applied_toast">"تم تطبيق %1$s. لا يزال stash محفوظًا."</string>
     <string name="git_m3_apply" formatted="false">"تطبيق"</string>
     <string name="git_m3_apply_help" formatted="false">"يعيد التغييرات ويحتفظ بالمخبأ."</string>
-    <string name="git_m3_back_to_remote" formatted="false">"العودة إلى جهاز التحكم عن بعد"</string>
+    <string name="git_m3_back_to_remote" formatted="false">"العودة إلى المستودع البعيد"</string>
     <string name="git_m3_backup_at">"النسخة الاحتياطية: %1$s"</string>
     <string name="git_m3_behind">"%1$d متأخر"</string>
     <string name="git_m3_binary_side" formatted="false">"لا يمكن عرض هذا الملف كنص. اختر نسخة كاملة."</string>
@@ -733,7 +733,7 @@
     <string name="git_m3_both_moved_headline" formatted="false">"تغيّر remote أثناء كتابتك."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"عدّل الجانبان هذا الملف."</string>
     <string name="git_m3_branch_name" formatted="false">"اسم الفرع"</string>
-    <string name="git_m3_branch_placeholder" formatted="false">"على سبيل المثال. مشروع / الشتاء"</string>
+    <string name="git_m3_branch_placeholder" formatted="false">"مثال: draft/winter"</string>
     <string name="git_m3_branches" formatted="false">"الفروع"</string>
     <string name="git_m3_branches_stashes_tags" formatted="false">"الفروع والمخابئ والعلامات"</string>
     <string name="git_m3_cancel" formatted="false">"إلغاء"</string>
@@ -741,15 +741,15 @@
     <string name="git_m3_cant_switch_title" formatted="false">"لا يمكن التبديل بعد"</string>
     <string name="git_m3_check_changes" formatted="false">"تحقق من التغييرات"</string>
     <string name="git_m3_commit_as" formatted="false">"Commit باسم"</string>
-    <string name="git_m3_commit_first" formatted="false">"الالتزام أولاً"</string>
-    <string name="git_m3_commit_history" formatted="false">"ارتكاب التاريخ"</string>
-    <string name="git_m3_commit_of">"الالتزام %1$d بـ %2$d"</string>
+    <string name="git_m3_commit_first" formatted="false">"نفّذ commit أولًا"</string>
+    <string name="git_m3_commit_history" formatted="false">"سجل commit"</string>
+    <string name="git_m3_commit_of">"commit %1$d من %2$d"</string>
     <string name="git_m3_conflict_body" formatted="false">"اختر النسخة التي تحتفظ بها، أو احتفظ بكليهما ورتّب لاحقًا."</string>
-    <string name="git_m3_conflict_progress">"تعارض %1$d لـ %2$d · %3$s"</string>
+    <string name="git_m3_conflict_progress">"تعارض %1$d من %2$d · %3$s"</string>
     <string name="git_m3_connection" formatted="false">"الاتصال"</string>
-    <string name="git_m3_continue_retry_first" formatted="false">"تابع إعادة المحاولة · أعد المحاولة أولاً"</string>
+    <string name="git_m3_continue_retry_first" formatted="false">"متابعة إعادة التأسيس · أعد المحاولة أولًا"</string>
     <string name="git_m3_create" formatted="false">"إنشاء"</string>
-    <string name="git_m3_create_tag" formatted="false">"إنشاء علامة"</string>
+    <string name="git_m3_create_tag" formatted="false">"إنشاء وسم"</string>
     <string name="git_m3_current" formatted="false">"الحالي"</string>
     <string name="git_m3_current_branch" formatted="false">"الفرع الحالي"</string>
     <string name="git_m3_delete" formatted="false">"حذف"</string>
@@ -757,7 +757,7 @@
     <string name="git_m3_delete_branch_cd">"حذف الفرع %1$s"</string>
     <string name="git_m3_delete_branch_title" formatted="false">"هل تريد حذف الفرع؟"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"يزيل المجلد من هذا الهاتف"</string>
-    <string name="git_m3_delete_force" formatted="false">"القوة"</string>
+    <string name="git_m3_delete_force" formatted="false">"فرض"</string>
     <string name="git_m3_delete_force_help" formatted="false">"القوة تحذف الفرع حتى لو لم يتم دمج التزاماته مطلقًا. يمكن أن تضيع."</string>
     <string name="git_m3_delete_normal" formatted="false">"عادي"</string>
     <string name="git_m3_delete_normal_help" formatted="false">"يحذف الفرع فقط إذا كانت التزاماته مدمجة بالفعل."</string>
@@ -772,9 +772,9 @@
     <string name="git_m3_discard" formatted="false">"تجاهل التغييرات"</string>
     <string name="git_m3_disconnected" formatted="false">"غير متصل"</string>
     <string name="git_m3_drop" formatted="false">"حذف"</string>
-    <string name="git_m3_drop_cd">"إسقاط %1$s"</string>
-    <string name="git_m3_drop_help" formatted="false">"يحذف المخزن بدون تطبيقه."</string>
-    <string name="git_m3_dropped_toast">"تم إسقاط %1$s."</string>
+    <string name="git_m3_drop_cd">"حذف %1$s"</string>
+    <string name="git_m3_drop_help" formatted="false">"يحذف stash دون تطبيقه."</string>
+    <string name="git_m3_dropped_toast">"تم حذف %1$s."</string>
     <string name="git_m3_edit_by_hand" formatted="false">"تعديل يدوي"</string>
     <string name="git_m3_edit_connection" formatted="false">"تعديل الاتصال"</string>
     <string name="git_m3_edited_ago">"عُدّل %1$s"</string>
@@ -783,7 +783,7 @@
     <string name="git_m3_fetch_and_push">"الجلب والدفع: %1$s"</string>
     <string name="git_m3_fetch_hint" formatted="false">"لرؤية الفروع الجديدة المدفوعة من أجهزتك الأخرى."</string>
     <string name="git_m3_fetch_review_again" formatted="false">"قم بالجلب والمراجعة مرة أخرى"</string>
-    <string name="git_m3_fetch_sub" formatted="false">"تحقق من GitHub للالتزامات الجديدة"</string>
+    <string name="git_m3_fetch_sub" formatted="false">"تحقق من GitHub بحثًا عن commit جديدة"</string>
     <string name="git_m3_fetched">"تم fetch %1$s"</string>
     <string name="git_m3_finishing_merge" formatted="false">"جارٍ الانتهاء من الدمج..."</string>
     <string name="git_m3_folder_location" formatted="false">"المجلد وموقعه"</string>
@@ -795,28 +795,28 @@
     <string name="git_m3_hand_edited_ready" formatted="false">"تم تحريره يدويًا. استخدم الملف الذي تم تحريره، أو اختر جانبًا لاستبداله."</string>
     <string name="git_m3_how" formatted="false">"كيف"</string>
     <string name="git_m3_in_sync" formatted="false">"متزامن"</string>
-    <string name="git_m3_in_sync_headline" formatted="false">"هذا الهاتف يطابق جهاز التحكم عن بعد."</string>
-    <string name="git_m3_in_the_way" formatted="false">"في الطريق"</string>
-    <string name="git_m3_in_this_vault" formatted="false">"في هذا القبو"</string>
-    <string name="git_m3_its_remotes" formatted="false">"أجهزة التحكم عن بعد الخاصة بها"</string>
+    <string name="git_m3_in_sync_headline" formatted="false">"هذا الهاتف يطابق المستودع البعيد."</string>
+    <string name="git_m3_in_the_way" formatted="false">"يعترض المسار"</string>
+    <string name="git_m3_in_this_vault" formatted="false">"في هذه الخزنة"</string>
+    <string name="git_m3_its_remotes" formatted="false">"مستودعاته البعيدة"</string>
     <string name="git_m3_keep_backup" formatted="false">"احتفظ بنسخة احتياطية تم التحقق منها"</string>
     <string name="git_m3_keep_backup_sub" formatted="false">"نسخة وملف ZIP للمجلد .git"</string>
     <string name="git_m3_keep_both" formatted="false">"الاحتفاظ بكليهما"</string>
     <string name="git_m3_kept_edit" formatted="false">"تم حلها يدويًا."</string>
-    <string name="git_m3_kept_local" formatted="false">"الاحتفاظ بالالتزام المحلي المُعاد تشغيله."</string>
-    <string name="git_m3_kept_upstream" formatted="false">"احتفظ بالنسخة الأولية."</string>
+    <string name="git_m3_kept_local" formatted="false">"تم الاحتفاظ بالـ commit المحلي المُعاد تطبيقه."</string>
+    <string name="git_m3_kept_upstream" formatted="false">"تم الاحتفاظ بنسخة الفرع المتتبَّع."</string>
     <string name="git_m3_lfs" formatted="false">"ملفات كبيرة (LFS)"</string>
     <string name="git_m3_lfs_none" formatted="false">"غير مستخدم"</string>
     <string name="git_m3_lfs_value">"%1$s · %2$d مقفل"</string>
     <string name="git_m3_light" formatted="false">"خفيف"</string>
     <string name="git_m3_local_only" formatted="false">"محلي فقط"</string>
-    <string name="git_m3_manage_vault" formatted="false">"إدارة المخزن"</string>
+    <string name="git_m3_manage_vault" formatted="false">"إدارة الخزنة"</string>
     <string name="git_m3_marker_end" formatted="false">"نهاية كلا الإصدارين"</string>
     <string name="git_m3_marker_ours" formatted="false">"إصدار هذا الهاتف"</string>
     <string name="git_m3_marker_theirs">"إصدار %1$s"</string>
     <string name="git_m3_merge" formatted="false">"دمج"</string>
     <string name="git_m3_merge_and_push" formatted="false">"دمج ورفع"</string>
-    <string name="git_m3_merge_author">"دمج المؤلف: %1$s"</string>
+    <string name="git_m3_merge_author">"مؤلف الدمج: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"التزاماتك تحتفظ بمعرفاتها. نظرًا لأن كلا الجانبين تحركا، فإن هذا يؤدي إلى التزام الدمج. قد تحتاج الملفات التي تم تحريرها على كلا الجانبين إلى الاختيار."</string>
     <string name="git_m3_merge_current_body" formatted="false">"كلا الجانبين متطابقان. لا يوجد شيء للدمج."</string>
     <string name="git_m3_merge_ff_body" formatted="false">"تم نقل جهاز التحكم عن بعد فقط، لذلك يؤدي هذا إلى إعادة توجيه فرعك بسرعة. لا شيء جديد ملتزم به."</string>
@@ -839,56 +839,56 @@
     <string name="git_m3_move_sub" formatted="false">"اختر مجلدًا جديدًا"</string>
     <string name="git_m3_never_fetched" formatted="false">"لم يتم جلبه بعد"</string>
     <string name="git_m3_new_branch" formatted="false">"فرع جديد"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"جديد على جهاز التحكم عن بعد"</string>
+    <string name="git_m3_new_on_remote" formatted="false">"جديد في المستودع البعيد"</string>
     <string name="git_m3_new_on_remote_body">"اسحب التقديم السريع %1$s للمطابقة. لم يتم فقدان أي شيء على هذا الهاتف."</string>
-    <string name="git_m3_new_on_remote_headline" formatted="false">"يتضمن المستودع البعيد التزامات ليست لديك."</string>
-    <string name="git_m3_new_tag" formatted="false">"علامة جديدة"</string>
+    <string name="git_m3_new_on_remote_headline" formatted="false">"يتضمن المستودع البعيد commit ليست لديك."</string>
+    <string name="git_m3_new_tag" formatted="false">"وسم جديد"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"بدون نسخة احتياطية، سيتم حذف سجل Git لهذا الهاتف نهائيًا. تعتبر الالتزامات الموجودة بالفعل على GitHub آمنة."</string>
     <string name="git_m3_no_conflicts" formatted="false">"لم يتبق أي تعارض."</string>
-    <string name="git_m3_no_stashes" formatted="false">"لم يتم حفظ أي مخابئ."</string>
-    <string name="git_m3_no_upstream" formatted="false">"محلي فقط · لا يوجد منبع"</string>
+    <string name="git_m3_no_stashes" formatted="false">"لا يوجد stash محفوظ."</string>
+    <string name="git_m3_no_upstream" formatted="false">"محلي فقط · لا يوجد فرع متتبَّع"</string>
     <string name="git_m3_no_upstream_body" formatted="false">"اختر المنبع، لذا اسحب وادفع لتعرف إلى أين تذهب."</string>
     <string name="git_m3_no_upstream_headline" formatted="false">"هذا الفرع لا يتتبع فرعًا بعيدًا حتى الآن."</string>
-    <string name="git_m3_no_upstream_kicker" formatted="false">"لا يوجد منبع"</string>
+    <string name="git_m3_no_upstream_kicker" formatted="false">"لا يوجد فرع متتبَّع"</string>
     <string name="git_m3_none" formatted="false">"لا يوجد"</string>
     <string name="git_m3_not_set" formatted="false">"غير مُعيّن"</string>
     <string name="git_m3_not_tracked">"%1$s · لم يتم تعقبه"</string>
     <string name="git_m3_notes_attachments_any" formatted="false">"ملاحظاتك ومرفقاتك"</string>
-    <string name="git_m3_nothing_new">"لا يوجد شيء %1$s"</string>
+    <string name="git_m3_nothing_new">"لا شيء يفتقر إليه %1$s"</string>
     <string name="git_m3_nothing_to_stash" formatted="false">"لا يوجد شيء لتخبئته."</string>
     <string name="git_m3_nothing_to_stash_body" formatted="false">"لا توجد تغييرات محلية على هذا الهاتف. تحرير ملاحظة والعودة لوضعها جانبا."</string>
     <string name="git_m3_ok" formatted="false">"حسنًا"</string>
     <string name="git_m3_on_this_phone" formatted="false">"على هذا الهاتف"</string>
     <string name="git_m3_only_on">"فقط على %1$s"</string>
     <string name="git_m3_open" formatted="false">"فتح"</string>
-    <string name="git_m3_open_rebase" formatted="false">"إعادة فتح القاعدة"</string>
-    <string name="git_m3_open_sub" formatted="false">"العودة إلى القبو"</string>
+    <string name="git_m3_open_rebase" formatted="false">"فتح إعادة التأسيس"</string>
+    <string name="git_m3_open_sub" formatted="false">"العودة إلى الخزنة"</string>
     <string name="git_m3_plain_folder">"%1$s أصبح مجلدًا عاديًا الآن."</string>
     <string name="git_m3_plain_folder_body" formatted="false">"ملاحظاتك حيث كانت. لم يعد GitSync.md يقوم بمزامنة هذا المجلد."</string>
     <string name="git_m3_pop" formatted="false">"استخراج"</string>
     <string name="git_m3_pop_help" formatted="false">"يعيد التغييرات ويزيل المخزن."</string>
-    <string name="git_m3_popped_toast">"برزت %1$s. لقد عادت تغييراتك."</string>
+    <string name="git_m3_popped_toast">"تم تنفيذ pop لـ %1$s. عادت تغييراتك."</string>
     <string name="git_m3_previously_added" formatted="false">"المضافة سابقًا"</string>
     <string name="git_m3_pull_n">"اسحب ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"تقديم سريع فقط"</string>
     <string name="git_m3_pull_sub_blocked" formatted="false">"التقديم السريع فقط. لا أستطيع الآن: تحرك كلا الجانبين"</string>
     <string name="git_m3_pulls_from">"%1$s يسحب من ويدفع إلى"</string>
     <string name="git_m3_push" formatted="false">"دفع"</string>
-    <string name="git_m3_push_n">"اضغط على ↑%1$d"</string>
-    <string name="git_m3_push_tag_cd">"اضغط على %1$s إلى GitHub"</string>
-    <string name="git_m3_push_to">"اضغط على %1$s"</string>
+    <string name="git_m3_push_n">"دفع ↑%1$d"</string>
+    <string name="git_m3_push_tag_cd">"دفع %1$s إلى GitHub"</string>
+    <string name="git_m3_push_to">"دفع إلى %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"جاهز لـ push"</string>
     <string name="git_m3_ready_to_push_body">"يؤدي الضغط إلى إرسال التزامات %1$d الخاصة بك. لا شيء على جهاز التحكم عن بعد يتغير حتى يقبلها."</string>
-    <string name="git_m3_ready_to_push_headline" formatted="false">"جهاز التحكم عن بعد لم يشاهد التزاماتك بعد."</string>
-    <string name="git_m3_rebase" formatted="false">"إعادة القاعدة"</string>
+    <string name="git_m3_ready_to_push_headline" formatted="false">"المستودع البعيد لم يرَ عمليات commit الخاصة بك بعد."</string>
+    <string name="git_m3_rebase" formatted="false">"إعادة التأسيس"</string>
     <string name="git_m3_rebase_abort_body">"يعيد %1$s إلى %2$s. يتم التخلص من التعديلات واختيارات التعارض التي تم إجراؤها أثناء عملية إعادة القاعدة هذه."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"إلغاء إعادة التأسيس هذه؟"</string>
     <string name="git_m3_rebase_aborted" formatted="false">"أُلغيت إعادة التأسيس"</string>
     <string name="git_m3_rebase_aborted_headline" formatted="false">"العودة إلى نقطة البداية."</string>
-    <string name="git_m3_rebase_begin_title" formatted="false">"إعادة كتابة الالتزامات المحلية؟"</string>
+    <string name="git_m3_rebase_begin_title" formatted="false">"إعادة كتابة عمليات commit المحلية؟"</string>
     <string name="git_m3_rebase_blocked_body" formatted="false">"سيتم استبدال الملفات غير الموجودة في Git بواسطة الالتزام التالي. انقلها إلى مكان آمن، ثم قم بالتحديث، ثم أعد المحاولة. يتم الاحتفاظ بالالتزامات التي تم إعادتها بالفعل."</string>
     <string name="git_m3_rebase_blocked_headline" formatted="false">"تنتظر إعادة التأسيس إتمام عملية انتقال محظورة."</string>
-    <string name="git_m3_rebase_conflicts">"تم حل التعارضات · %1$d لـ %2$d"</string>
+    <string name="git_m3_rebase_conflicts">"التعارضات · تم حل %1$d من %2$d"</string>
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"توقفت إعادة التأسيس عند ملفات عدّلها الطرفان."</string>
     <string name="git_m3_rebase_done_headline" formatted="false">"انتهت إعادة التأسيس."</string>
     <string name="git_m3_rebase_in_progress" formatted="false">"إعادة التأسيس قيد التنفيذ"</string>
@@ -897,25 +897,25 @@
     <string name="git_m3_rebase_review_body">"يعيد تشغيل التزاماتك أعلى %1$s. معرفاتهم يمكن أن تتغير. التزامات الدمج تحافظ على شكلها. لا شيء يتم دفعه."</string>
     <string name="git_m3_rebase_sides_note">"في النسخة الجديدة، %1$s هو \"ملكنا\" لـ Git و%2$s الخاص بك هو \"ملكهم\"."</string>
     <string name="git_m3_rebase_skip_body">"يسقط %1$s من الإعادة. تحقق من تغييراته أولاً. يمكن أن يؤدي هذا إلى إزالة عملك من السجل الجديد."</string>
-    <string name="git_m3_rebase_skip_title" formatted="false">"تخطي هذا الالتزام المحلي؟"</string>
-    <string name="git_m3_rebase_step">"تم التوقف عند الالتزام %1$d لـ %2$d."</string>
-    <string name="git_m3_rebase_stopped" formatted="false">"النسخة الجديدة في انتظارك."</string>
+    <string name="git_m3_rebase_skip_title" formatted="false">"تخطي هذا الـ commit المحلي؟"</string>
+    <string name="git_m3_rebase_step">"تم التوقف عند commit %1$d من %2$d."</string>
+    <string name="git_m3_rebase_stopped" formatted="false">"إعادة التأسيس في انتظارك."</string>
     <string name="git_m3_rebase_sub" formatted="false">"أعد تنفيذ التزاماتك في الأعلى · استأنف إعادة القاعدة"</string>
     <string name="git_m3_rebase_theirs">"جديد في %1$s · %2$d"</string>
-    <string name="git_m3_rebase_yours">"التزامك بإعادة التشغيل · %1$d"</string>
+    <string name="git_m3_rebase_yours">"عمليات commit لإعادة تطبيقها · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"تحديث الفروع"</string>
     <string name="git_m3_remote" formatted="false">"Remote"</string>
     <string name="git_m3_remote_access">"الجلب والدفع · %1$s"</string>
     <string name="git_m3_remote_pill" formatted="false">"remote"</string>
-    <string name="git_m3_remote_reading" formatted="false">"قراءة جهاز التحكم عن بعد لهذا القبو..."</string>
+    <string name="git_m3_remote_reading" formatted="false">"جارٍ قراءة المستودع البعيد لهذه الخزنة…"</string>
     <string name="git_m3_remove" formatted="false">"إزالة"</string>
     <string name="git_m3_remove_from_app" formatted="false">"إزالة من التطبيق"</string>
     <string name="git_m3_remove_from_app_body" formatted="false">"يظل المجلد وتاريخه Git على هذا الهاتف. إضافته مرة أخرى في أي وقت."</string>
     <string name="git_m3_remove_from_app_sub" formatted="false">"يحتفظ بالملفات وGit. إضافته مرة أخرى في أي وقت."</string>
     <string name="git_m3_remove_from_app_title">"هل تريد إزالة %1$s من التطبيق؟"</string>
     <string name="git_m3_remove_tracking_sub" formatted="false">"يحتفظ بملفاتك. يأخذ Git من هذا المجلد."</string>
-    <string name="git_m3_replayed_commit" formatted="false">"إعادة الالتزام"</string>
-    <string name="git_m3_replayed_label">"إعادة الالتزام المحلي · %1$s"</string>
+    <string name="git_m3_replayed_commit" formatted="false">"commit مُعاد تطبيقه"</string>
+    <string name="git_m3_replayed_label">"commit محلي مُعاد تطبيقه · %1$s"</string>
     <string name="git_m3_resolve" formatted="false">"الحل"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"حل التعارض"</string>
     <string name="git_m3_result_current" formatted="false">"لا يوجد شيء جديد للدمج."</string>
@@ -923,36 +923,36 @@
     <string name="git_m3_result_local_only" formatted="false">"النتيجة على هذا الهاتف فقط. ادفع عندما تكون جاهزًا."</string>
     <string name="git_m3_result_merged" formatted="false">"تم تضمين تغييرات الطرف الآخر."</string>
     <string name="git_m3_result_merged_kicker" formatted="false">"تم الدمج"</string>
-    <string name="git_m3_result_push_confirmed" formatted="false">"أقر GitHub بهذا الالتزام."</string>
+    <string name="git_m3_result_push_confirmed" formatted="false">"أقرّ GitHub باستلام هذا الـ commit."</string>
     <string name="git_m3_result_push_unconfirmed" formatted="false">"جهاز التحكم عن بعد لم يؤكد الدفع. تؤدي إعادة المحاولة إلى إرسال نفس الالتزام دون الدمج مرة أخرى."</string>
-    <string name="git_m3_result_saved_locally" formatted="false">"حُفظ التزام الدمج محليًا."</string>
+    <string name="git_m3_result_saved_locally" formatted="false">"حُفظ commit الدمج محليًا."</string>
     <string name="git_m3_result_unconfirmed" formatted="false">"تم الحفظ هنا. لم ينته الدفع."</string>
-    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"تم الدمج · لم يتم الضغط عليه"</string>
-    <string name="git_m3_retry_blocked" formatted="false">"إعادة محاولة الالتزام المحظور"</string>
-    <string name="git_m3_retry_push" formatted="false">"إعادة محاولة رفع الالتزام المحفوظ"</string>
+    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"تم الدمج · لم يتم الدفع"</string>
+    <string name="git_m3_retry_blocked" formatted="false">"إعادة محاولة الـ commit المحظور"</string>
+    <string name="git_m3_retry_push" formatted="false">"إعادة محاولة دفع الـ commit المحفوظ"</string>
     <string name="git_m3_return_to_git" formatted="false">"العودة إلى Git"</string>
     <string name="git_m3_review_folder" formatted="false">"مراجعة المجلد المستعاد"</string>
     <string name="git_m3_reviewed_plan" formatted="false">"الخطة التي تمت مراجعتها"</string>
     <string name="git_m3_saved" formatted="false">"تم الحفظ"</string>
     <string name="git_m3_saved_in" formatted="false">"محفوظ في"</string>
     <string name="git_m3_set_aside" formatted="false">"ضعه جانبًا"</string>
-    <string name="git_m3_set_upstream" formatted="false">"إعداد المنبع"</string>
+    <string name="git_m3_set_upstream" formatted="false">"تعيين الفرع المتتبَّع"</string>
     <string name="git_m3_show_more">"عرض %1$d المزيد"</string>
-    <string name="git_m3_skip_commit" formatted="false">"تخطي الالتزام"</string>
-    <string name="git_m3_skip_commit_ask" formatted="false">"تخطي الالتزام..."</string>
-    <string name="git_m3_staged" formatted="false">"مرحّل"</string>
+    <string name="git_m3_skip_commit" formatted="false">"تخطي الـ commit"</string>
+    <string name="git_m3_skip_commit_ask" formatted="false">"تخطي الـ commit..."</string>
+    <string name="git_m3_staged" formatted="false">"مجهّز"</string>
     <string name="git_m3_starts_from">"يبدأ من %1$s في %2$s · تبقى في %2$s"</string>
-    <string name="git_m3_stash_changes" formatted="false">"التغييرات المخزنة"</string>
+    <string name="git_m3_stash_changes" formatted="false">"تنفيذ stash للتغييرات"</string>
     <string name="git_m3_stash_explain">"يؤدي التخزين إلى وضعها بعيدًا وإعادة تعيين ملفاتك إلى %1$s. إعادتهم في أي وقت."</string>
     <string name="git_m3_stash_local_note" formatted="false">"تبقى الخبايا على هذا الهاتف. لم يتم دفعهم أبدًا إلى GitHub."</string>
     <string name="git_m3_stash_on">"على %1$s"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"ما الذي كنت فيه؟"</string>
-    <string name="git_m3_stashed_older" formatted="false">"أصبح الإصدار الأقدم الآن مخبأً@{1}."</string>
+    <string name="git_m3_stashed_older" formatted="false">"أصبح الأقدم الآن stash@{1}."</string>
     <string name="git_m3_stashes" formatted="false">"Stash"</string>
     <string name="git_m3_stay_on">"تابع %1$s"</string>
     <string name="git_m3_stays_on_disk" formatted="false">"يبقى على القرص"</string>
     <string name="git_m3_stop_tracking" formatted="false">"إيقاف التتبع…"</string>
-    <string name="git_m3_strategy_always" formatted="false">"استخدام التزام دمج دائمًا"</string>
+    <string name="git_m3_strategy_always" formatted="false">"استخدام commit دمج دائمًا"</string>
     <string name="git_m3_strategy_always_help">"إنشاء التزام دمج حتى عندما يكون بإمكان %1$s المضي قدمًا."</string>
     <string name="git_m3_strategy_ff" formatted="false">"تقديم سريع فقط"</string>
     <string name="git_m3_strategy_ff_help">"يتم الدمج فقط عندما يكون %1$s متقدمًا مباشرة على %2$s. يحافظ على التاريخ في خط مستقيم."</string>
@@ -961,13 +961,13 @@
     <string name="git_m3_subtitle">"%1$s · %2$s"</string>
     <string name="git_m3_switch" formatted="false">"تبديل"</string>
     <string name="git_m3_tag_kind_help" formatted="false">"مع رسالة يتم التعليق عليها. اتركه فارغًا لعلامة خفيفة."</string>
-    <string name="git_m3_tag_name" formatted="false">"اسم العلامة"</string>
+    <string name="git_m3_tag_name" formatted="false">"اسم الوسم"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"أدخل اسمًا صالحًا لوسم Git."</string>
-    <string name="git_m3_tag_pushed">"تم الضغط عليه %1$s."</string>
+    <string name="git_m3_tag_pushed">"تم دفع %1$s."</string>
     <string name="git_m3_tag_target">"في %1$s · الأحدث في %2$s"</string>
     <string name="git_m3_tags" formatted="false">"الوسوم"</string>
     <string name="git_m3_tags_note" formatted="false">"الالتزام والدفع لا يرسل العلامات. ادفع كل واحد عندما تريده على GitHub. حذف يزيل العلامة من هذا الهاتف فقط."</string>
-    <string name="git_m3_the_named_remote">"جهاز التحكم عن بعد %1$s"</string>
+    <string name="git_m3_the_named_remote">"المستودع البعيد %1$s"</string>
     <string name="git_m3_the_remote" formatted="false">"remote"</string>
     <string name="git_m3_this_phone" formatted="false">"هذا الهاتف"</string>
     <string name="git_m3_tracking">"تتبع %1$s"</string>
@@ -980,7 +980,7 @@
     <string name="git_m3_tracking_removed_kept" formatted="false">"أُزيل تتبع Git · بقيت ملفات العمل"</string>
     <string name="git_m3_tracking_review_body" formatted="false">"تظل ملفاتك في مكانها. تم أخذ نسخة Git من سجلهم من هذا المجلد."</string>
     <string name="git_m3_tracking_stale" formatted="false">"تم تغيير المجلد منذ أن قمت بمراجعته. إلغاء ومراجعة مرة أخرى."</string>
-    <string name="git_m3_uncommitted_plain_any" formatted="false">"التعديلات غير الملتزم بها، كملفات عادية"</string>
+    <string name="git_m3_uncommitted_plain_any" formatted="false">"تعديلات بلا commit، كملفات عادية"</string>
     <string name="git_m3_unresolved" formatted="false">"غير محلول"</string>
     <string name="git_m3_update" formatted="false">"تحديث"</string>
     <string name="git_m3_upstream_body">"اختر المكان الذي يسحب منه %1$s ويدفع إليه. تظل الملفات والالتزامات والاتصالات المحفوظة كما هي."</string>
@@ -1073,7 +1073,7 @@
     <string name="help_email_copied" formatted="false">"تم نسخ البريد الإلكتروني للدعم"</string>
     <string name="help_feedback" formatted="false">"إرسال ملاحظات"</string>
     <string name="help_open_failed" formatted="false">"لم يتمكن أي تطبيق من فتح هذا الرابط. يمكنك نسخ البريد الإلكتروني للدعم بدلاً من ذلك."</string>
-    <string name="help_title" formatted="false">"معلومات"</string>
+    <string name="help_title" formatted="false">"المساعدة"</string>
     <string name="history_screen" formatted="false">"السجل"</string>
     <string name="http_transport_warning" formatted="false">"HTTP غير مشفر. يمكن قراءة بيانات المستودع وأي اسم مستخدم أو رمز تدخله أثناء النقل. استخدم HTTPS عند توفره."</string>
     <string name="l10n_a11y_pair">"%1$s, %2$s"</string>
@@ -1082,16 +1082,16 @@
     <string name="l10n_clone_preview_error" formatted="false">"فشلت المصادقة. قم بتسجيل الدخول مرة أخرى ثم أعد المحاولة."</string>
     <string name="l10n_count">"%1$d"</string>
     <string name="l10n_meta_pair">"%1$s · %2$s"</string>
-    <string name="l10n_not_vault_file" formatted="false">"ليس ملفًا في هذا القبو"</string>
+    <string name="l10n_not_vault_file" formatted="false">"ليس ملفًا في هذه الخزنة"</string>
     <string name="l10n_push_local_branch" formatted="false">"قم بالتبديل إلى فرع محلي قبل الدفع"</string>
     <string name="l10n_removed_count">"−%1$d"</string>
     <string name="l10n_save_conditions" formatted="false">"تعذر حفظ شروط Background Sync"</string>
     <string name="l10n_save_default_author" formatted="false">"تعذر حفظ المؤلف الافتراضي"</string>
     <string name="l10n_save_ssh_key" formatted="false">"تعذر حفظ مفتاح SSH لهذا الهاتف"</string>
     <string name="l10n_save_theme" formatted="false">"تعذر حفظ السمة"</string>
-    <string name="l10n_save_vault_preferences" formatted="false">"لا يمكن حفظ تفضيلات المخزن"</string>
-    <string name="l10n_unsupported_vault_preference" formatted="false">"تفضيلات المخزن غير المدعومة"</string>
-    <string name="l10n_vault_settings_failed" formatted="false">"تعذر تحديث إعدادات المخزن"</string>
+    <string name="l10n_save_vault_preferences" formatted="false">"تعذّر حفظ تفضيلات الخزنة"</string>
+    <string name="l10n_unsupported_vault_preference" formatted="false">"تفضيلات الخزنة غير المدعومة"</string>
+    <string name="l10n_vault_settings_failed" formatted="false">"تعذر تحديث إعدادات الخزنة"</string>
     <string name="language_settings_legacy" formatted="false">"قبل Android 13، يتبع هذا التطبيق لغة الجهاز."</string>
     <string name="language_settings_title" formatted="false">"اللغة"</string>
     <string name="language_settings_unavailable" formatted="false">"تعذّر فتح إعدادات اللغة."</string>
@@ -1142,7 +1142,7 @@
     <string name="lfs_m3_attention" formatted="false">"يحتاج Git LFS إلى انتباهك"</string>
     <string name="lfs_m3_auth_new" formatted="false">"اسم مستخدم ورمز منفصلان"</string>
     <string name="lfs_m3_auth_reuse" formatted="false">"استخدام بيانات اعتماد نقطة النهاية المحفوظة"</string>
-    <string name="lfs_m3_branch_remote">"%1$s · جهاز التحكم عن بعد %2$s"</string>
+    <string name="lfs_m3_branch_remote">"%1$s · المستودع البعيد %2$s"</string>
     <string name="lfs_m3_cache_missing" formatted="false">"غير مخزّن مؤقتًا"</string>
     <string name="lfs_m3_cache_verified" formatted="false">"ذاكرة تخزين مؤقت متحقق منها"</string>
     <string name="lfs_m3_cancel" formatted="false">"إلغاء"</string>
@@ -1176,8 +1176,8 @@
     <string name="lfs_m3_force_warning" formatted="false">"يؤدي هذا إلى إزالة القفل الموجود بواسطة اتصال آخر. تحقق مع صاحبها أولا."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP غير مشفر. يمكن قراءة بيانات المستودع وأي اسم مستخدم أو رمز مميز أثناء النقل. استخدم HTTPS عندما تستطيع."</string>
     <string name="lfs_m3_keep_body" formatted="false">"يضيف قواعد Git العادية الصريحة. تدخل المحتويات في التزاماتك. لا تزال الملفات التي يزيد حجمها عن 100 ميجابايت بحاجة إلى LFS."</string>
-    <string name="lfs_m3_keep_git" formatted="false">"احتفظ بشكل منتظم Git"</string>
-    <string name="lfs_m3_keep_title" formatted="false">"هل احتفظ بها بشكل منتظم Git؟"</string>
+    <string name="lfs_m3_keep_git" formatted="false">"الإبقاء في Git العادي"</string>
+    <string name="lfs_m3_keep_title" formatted="false">"هل تريد إبقاء هذه في Git العادي؟"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"قائمة للقراءة فقط"</string>
     <string name="lfs_m3_lock_a_file" formatted="false">"قفل ملف"</string>
     <string name="lfs_m3_lockable_caption" formatted="false">"تظهر هنا فقط الملفات التي تم وضع علامة \"قابلة للقفل\" عليها في .gitattributes."</string>
@@ -1187,7 +1187,7 @@
     <string name="lfs_m3_locks_intro" formatted="false">"تحقق من الملكية قبل تغيير القفل. الأقفال مباشرة على الخادم؛ ملفاتك والتزاماتك تبقى في مكانها."</string>
     <string name="lfs_m3_match_extensions" formatted="false">"تطابق الامتدادات..."</string>
     <string name="lfs_m3_needs_choice" formatted="false">"يحتاج إلى خيار التتبع"</string>
-    <string name="lfs_m3_no_lockable" formatted="false">"لا توجد ملفات قابلة للقفل."</string>
+    <string name="lfs_m3_no_lockable" formatted="false">"لا توجد ملفات قابلة للقفل وغير مقفلة."</string>
     <string name="lfs_m3_no_tracked" formatted="false">"لم يتم تخزين أي ملفات في LFS على هذا الفرع حتى الآن."</string>
     <string name="lfs_m3_not_shared" formatted="false">"لا تتم مشاركة تسجيل دخولك GitHub مع هذا الخادم. يتم تشفير بيانات الاعتماد المنفصلة على هذا الهاتف. قم بإدارتها في الإعدادات › نقاط نهاية LFS."</string>
     <string name="lfs_m3_ok" formatted="false">"حسنًا"</string>
@@ -1196,7 +1196,7 @@
     <string name="lfs_m3_public_access" formatted="false">"وصول عام"</string>
     <string name="lfs_m3_refresh_required" formatted="false">"نجح ذلك، ولكن لم يتم تحميل حالة LFS الجديدة. أعد التحميل قبل أن تفعل أي شيء آخر."</string>
     <string name="lfs_m3_release_body" formatted="false">"يمكن للآخرين قفله وتحريره مرة أخرى. يظل ملفك المحلي والتزاماتك كما هي."</string>
-    <string name="lfs_m3_release_review" formatted="false">"الإصدار..."</string>
+    <string name="lfs_m3_release_review" formatted="false">"تحرير…"</string>
     <string name="lfs_m3_reload" formatted="false">"إعادة تحميل حالة LFS"</string>
     <string name="lfs_m3_reset_all" formatted="false">"إعادة تعيين كل اعتمادات نقاط نهاية LFS"</string>
     <string name="lfs_m3_reset_body" formatted="false">"يزيل كل موافقة مخصصة على نقطة النهاية وبيانات الاعتماد المحفوظة الخاصة بها على هذا الهاتف. ستحتاج كل نقطة نهاية واتجاه إلى مراجعة جديدة."</string>
@@ -1212,7 +1212,7 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"إلغاء اعتماد الرفع"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"قائمة للقراءة فقط · لم يتم التحقق من الملكية"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"تم التحقق من الملكية من خلال هذا الاتصال"</string>
-    <string name="lfs_m3_secret" formatted="false">"تم تحديث"</string>
+    <string name="lfs_m3_secret" formatted="false">"رمز أو كلمة مرور"</string>
     <string name="lfs_m3_separate_credentials" formatted="false">"بيانات اعتماد مشفرة منفصلة"</string>
     <string name="lfs_m3_server">"خادم LFS %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"تفويض من SSH"</string>
@@ -1234,7 +1234,7 @@
     <string name="lfs_m3_unsupported" formatted="false">"هذا الخادم لا يدعم أقفال Git LFS."</string>
     <string name="lfs_m3_upload_body" formatted="false">"يريد هذا المستودع إرسال محتويات الملف إلى خادم LFS منفصل."</string>
     <string name="lfs_m3_upload_title" formatted="false">"السماح بعمليات رفع LFS؟"</string>
-    <string name="lfs_m3_uploads" formatted="false">"التحميلات"</string>
+    <string name="lfs_m3_uploads" formatted="false">"عمليات الرفع"</string>
     <string name="lfs_m3_username" formatted="false">"اسم مستخدم نقطة نهاية LFS"</string>
     <string name="lfs_tracking_updated" formatted="false">"تم تحديث قواعد التتبع. راجع .gitattributes والملفات المحددة وأضفها إلى منطقة التجهيز، ثم أنشئ التزامًا."</string>
     <string name="m3_editor_preview" formatted="false">"معاينة"</string>
@@ -1263,7 +1263,7 @@
     <string name="m3home_badge_to_pull">"↓%1$d لـ pull"</string>
     <string name="m3home_badge_to_push">"↑%1$d لـ push"</string>
     <string name="m3home_badge_unreadable" formatted="false">"لا أستطيع القراءة"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub الحساب"</string>
+    <string name="m3home_cred_github" formatted="false">"حساب GitHub"</string>
     <string name="m3home_cred_local" formatted="false">"على هذا الهاتف"</string>
     <string name="m3home_cred_public" formatted="false">"عامة"</string>
     <string name="m3home_cred_ssh" formatted="false">"مفتاح SSH"</string>
@@ -1291,16 +1291,16 @@
     <string name="m3home_offline_fab" formatted="false">"تتم المزامنة عند الاتصال"</string>
     <string name="m3home_offline_headline" formatted="false">"واصل الكتابة."</string>
     <string name="m3home_offline_last_known" formatted="false">"آخر حالة معروفة: متزامن"</string>
-    <string name="m3home_offline_last_known_behind">"آخر شهرة: ↓%1$d"</string>
+    <string name="m3home_offline_last_known_behind">"آخر حالة معروفة: ↓%1$d"</string>
     <string name="m3home_offline_meta">"لا اتصال · آخر فحص %1$s"</string>
     <string name="m3home_offline_meta_never" formatted="false">"لا يوجد اتصال"</string>
     <string name="m3home_offline_queued">"↑%1$d في قائمة الانتظار"</string>
     <string name="m3home_offline_row_meta">"%1$s · تمت المزامنة %2$s"</string>
     <string name="m3home_onboarding_accent" formatted="false">"دائمًا متوافق."</string>
     <string name="m3home_onboarding_body" formatted="false">"استنسخ أي مستودع، واكتب في Obsidian أو أي تطبيق آخر، وزامن بنقرة واحدة."</string>
-    <string name="m3home_onboarding_demo" formatted="false">"انظر حولك باستخدام قبو تجريبي"</string>
+    <string name="m3home_onboarding_demo" formatted="false">"استكشف باستخدام خزنة تجريبية"</string>
     <string name="m3home_onboarding_github" formatted="false">"المتابعة باستخدام GitHub"</string>
-    <string name="m3home_onboarding_headline" formatted="false">"ملاحظاتك.\nReal git."</string>
+    <string name="m3home_onboarding_headline" formatted="false">"ملاحظاتك.\nGit حقيقي."</string>
     <string name="m3home_onboarding_other" formatted="false">"SSH أو رمز أو مضيف آخر"</string>
     <string name="m3home_onboarding_rail" formatted="false">"ملاحظات على هاتفك وعمليات commit على GitHub تلتقي عند نقطة مزامنة واحدة"</string>
     <string name="m3home_onboarding_save_error" formatted="false">"تعذر حفظ اختيارك. حاول ثانية."</string>
@@ -1312,14 +1312,14 @@
     <string name="m3home_rail_phone" formatted="false">"الهاتف"</string>
     <string name="m3home_rail_remote" formatted="false">"Remote"</string>
     <string name="m3home_remove" formatted="false">"إزالة من GitSync.md"</string>
-    <string name="m3home_row_actions" formatted="false">"إجراءات المخزن"</string>
+    <string name="m3home_row_actions" formatted="false">"إجراءات الخزنة"</string>
     <string name="m3home_session_dismiss" formatted="false">"إغلاق"</string>
     <string name="m3home_settings" formatted="false">"الإعدادات"</string>
     <string name="m3home_settings_signed_in">"الإعدادات، تم تسجيل الدخول باسم %1$s"</string>
     <string name="m3home_start_github" formatted="false">"استنساخ من GitHub"</string>
     <string name="m3home_start_github_detail" formatted="false">"اختر أحد مستودعاتك"</string>
     <string name="m3home_start_local" formatted="false">"ابحث عن النسخ على هذا الهاتف"</string>
-    <string name="m3home_start_local_detail" formatted="false">"Obsidian، MGit، تيرموكس..."</string>
+    <string name="m3home_start_local_detail" formatted="false">"Obsidian، MGit، Termux…"</string>
     <string name="m3home_start_publish" formatted="false">"نشر مجلد"</string>
     <string name="m3home_start_publish_detail" formatted="false">"يحوّل مجلدًا إلى مستودع جديد"</string>
     <string name="m3home_start_url" formatted="false">"الصق عنوان URL"</string>
@@ -1334,9 +1334,9 @@
     <string name="m3home_syncing" formatted="false">"جارٍ المزامنة"</string>
     <string name="m3home_syncing_meta">"%1$d من %2$d"</string>
     <string name="m3home_time_days">"قبل %1$d ي"</string>
-    <string name="m3home_time_hours">"%1$dh منذ"</string>
+    <string name="m3home_time_hours">"قبل %1$d س"</string>
     <string name="m3home_time_minutes_long">"قبل %1$d د"</string>
-    <string name="m3home_time_minutes_short">"%1$dm منذ"</string>
+    <string name="m3home_time_minutes_short">"قبل %1$d د"</string>
     <string name="m3home_time_now" formatted="false">"الآن"</string>
     <string name="m3home_time_yesterday" formatted="false">"أمس"</string>
     <string name="m3home_unpin" formatted="false">"إلغاء التثبيت"</string>
@@ -1387,7 +1387,7 @@
     <string name="notes_version">"Android ⁦%1$s⁩ · الإصدار البنائي %2$d"</string>
     <string name="notes_workflow_body" formatted="false">"تصفّح الملفات وحرّرها، وراجع فروق التغييرات المجهّزة وغير المجهّزة، وأنشئ التزامات محلية، وارفع الالتزامات الموجودة، واعمل مع الفروع والسجل والوسوم وإعادة التأسيس."</string>
     <string name="notes_workflow_title" formatted="false">"سير عمل المستودع"</string>
-    <string name="notification_m3_open_obsidian" formatted="false">"مفتوح في Obsidian"</string>
+    <string name="notification_m3_open_obsidian" formatted="false">"فتح في Obsidian"</string>
     <string name="notification_m3_pulled" formatted="false">"تم سحب التغييرات الجديدة في الخلفية."</string>
     <string name="notification_m3_see_changes" formatted="false">"راجع التغييرات"</string>
     <string name="notification_m3_updated">"تم تحديث %1$s"</string>
@@ -1444,7 +1444,7 @@
     <string name="paywall_unreachable_auth" formatted="false">"رفض المستودع البعيد بيانات الاعتماد هذه. تحقق من طريقة تسجيل الدخول، ثم افحص مجددًا."</string>
     <string name="paywall_unreachable_network" formatted="false">"تعذّر على GitSync.md الوصول إلى المستودع البعيد. تحقق من العنوان واتصالك، ثم افحص مجددًا."</string>
     <string name="paywall_unreachable_not_found" formatted="false">"لا يوجد مستودع على هذا العنوان. تحقق من عنوان URL، ثم افحص مجددًا."</string>
-    <string name="publication_accounts" formatted="false">"GitHub الحساب"</string>
+    <string name="publication_accounts" formatted="false">"حساب GitHub"</string>
     <string name="publication_adopt" formatted="false">"استخدام المستودع"</string>
     <string name="publication_adopt_title" formatted="false">"هل تريد استخدام هذا المستودع؟"</string>
     <string name="publication_adopt_warning">"لدى GitHub المستودع ⁦%1$s/%2$s⁩ (%3$s)، بمعرّف %4$d. لا يثبت تطابق الاسم أن هذه المحاولة أنشأته. هل تريد استخدام هذا المستودع الفارغ لالتزامك المحفوظ؟\n\n⁦%5$s⁩"</string>
@@ -1477,31 +1477,31 @@
     <string name="publication_work_save" formatted="false">"جارٍ حفظ مراجعتك…"</string>
     <string name="pull_all_attention" formatted="false">"اكتمل الجلب؛ يلزم تنزيل بعض محتويات LFS. افتح Git LFS لإعادة المحاولة."</string>
     <string name="pull_all_back" formatted="false">"العودة"</string>
-    <string name="pull_all_background_attention" formatted="false">"يتطلب جلب الكل انتباهك. اضغط لمراجعة الملخّص المحفوظ."</string>
-    <string name="pull_all_background_busy" formatted="false">"جلب الكل يعمل بالفعل. افتح جلب الكل لإيقافه أو مراجعة التقدّم."</string>
-    <string name="pull_all_background_complete" formatted="false">"اكتمل جلب الكل. راجع الملخّص المحفوظ."</string>
+    <string name="pull_all_background_attention" formatted="false">"يتطلب سحب الكل انتباهك. اضغط لمراجعة الملخّص المحفوظ."</string>
+    <string name="pull_all_background_busy" formatted="false">"سحب الكل يعمل بالفعل. افتح سحب الكل لإيقافه أو مراجعة التقدّم."</string>
+    <string name="pull_all_background_complete" formatted="false">"اكتمل سحب الكل. راجع الملخّص المحفوظ."</string>
     <string name="pull_all_background_counts">"محدَّث: %1$d · مُحدَّث مسبقًا: %2$d · LFS يحتاج مراجعة: %3$d · محظور: %4$d · فاشل: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"جلب الكل يعمل دون فتح التطبيق. اختر إيقاف لمنع بدء المستودعات المتبقية."</string>
-    <string name="pull_all_background_title" formatted="false">"جلب الكل في الخلفية"</string>
+    <string name="pull_all_background_running" formatted="false">"سحب الكل يعمل دون فتح التطبيق. اختر إيقاف لمنع بدء المستودعات المتبقية."</string>
+    <string name="pull_all_background_title" formatted="false">"سحب الكل في الخلفية"</string>
     <string name="pull_all_current" formatted="false">"لا توجد تغييرات واردة"</string>
     <string name="pull_all_empty" formatted="false">"لا توجد مستودعات محلية لجلب التحديثات منها. استنسخ مستودعًا أو استورده أولًا."</string>
-    <string name="pull_all_failed" formatted="false">"تعذّر بدء جلب الكل. راجع إعدادات المستودعات وأعد المحاولة."</string>
+    <string name="pull_all_failed" formatted="false">"تعذّر بدء سحب الكل. راجع إعدادات المستودعات وأعد المحاولة."</string>
     <string name="pull_all_progress">"المستودعات المفحوصة: %1$d / %2$d"</string>
     <string name="pull_all_stop" formatted="false">"إيقاف جلب الكل"</string>
     <string name="pull_all_stopping" formatted="false">"سيُوقَف بعد العملية الحالية…"</string>
-    <string name="pull_all_title" formatted="false">"جلب الكل"</string>
+    <string name="pull_all_title" formatted="false">"سحب الكل"</string>
     <string name="pull_all_widget_description" formatted="false">"اجلب التحديثات ونفّذ fast-forward لكل المستودعات المحلية دون فتح GitSync.md."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"الجلب وfast-forward فقط"</string>
     <string name="pull_screen" formatted="false">"سحب"</string>
-    <string name="pullall_m3_again" formatted="false">"جلب الكل مجددًا"</string>
+    <string name="pullall_m3_again" formatted="false">"سحب الكل مجددًا"</string>
     <string name="pullall_m3_attention_blocked" formatted="false">"أبقى دون تغيير. قم بتنفيذ التغييرات المحلية أو تخزينها أولاً."</string>
     <string name="pullall_m3_attention_failed" formatted="false">"لا يمكن السحب بأمان. تحقق من الاتصال والوصول إلى المجلد."</string>
     <string name="pullall_m3_attention_lfs" formatted="false">"منسحب. لا تزال بعض ملفات Git LFS بحاجة إلى التنزيل."</string>
-    <string name="pullall_m3_background" formatted="false">"جلب الكل في الخلفية"</string>
+    <string name="pullall_m3_background" formatted="false">"سحب الكل في الخلفية"</string>
     <string name="pullall_m3_blocked" formatted="false">"أبقى دون تغيير. قم بإجراء التغييرات المحلية أو تخزينها، أو قم بإنهاء عملية فتح Git، ثم أعد المحاولة."</string>
     <string name="pullall_m3_clear" formatted="false">"مسح ملخّص الخلفية"</string>
     <string name="pullall_m3_clear_body" formatted="false">"يؤدي هذا إلى حذف ملخص الخلفية الأخير. تظل خزائنك وإعداداتك كما هي. لن يتم استئناف العمل المتقطع من تلقاء نفسه."</string>
-    <string name="pullall_m3_clear_confirm" formatted="false">"ملخص واضح"</string>
+    <string name="pullall_m3_clear_confirm" formatted="false">"مسح الملخص"</string>
     <string name="pullall_m3_clear_title" formatted="false">"مسح ملخص الخلفية؟"</string>
     <string name="pullall_m3_complete" formatted="false">"اكتمل جلب الكل. راجع الملخّص المحفوظ."</string>
     <string name="pullall_m3_control_failed" formatted="false">"هذا لم يتغير. أعد فتح هذه الشاشة وحاول مرة أخرى."</string>
@@ -1514,19 +1514,19 @@
     <string name="pullall_m3_item_failed" formatted="false">"لا يمكن السحب بأمان. تحقق من الاتصال والوصول إلى المجلد، ثم انظر إلى Git لمعرفة التباعد."</string>
     <string name="pullall_m3_lfs" formatted="false">"منسحب. لا تزال بعض ملفات Git LFS بحاجة إلى التنزيل. افتح Git LFS لإعادة المحاولة."</string>
     <string name="pullall_m3_not_run" formatted="false">"لم يُشغَّل"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"سحب كل التقدم"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"تقدم سحب الكل"</string>
     <string name="pullall_m3_pulling" formatted="false">"جارٍ pull…"</string>
     <string name="pullall_m3_running" formatted="false">"سحب الكل قيد التشغيل دون فتح التطبيق. يتوقف الباقي عند النقر فوق \"إيقاف\"."</string>
     <string name="pullall_m3_scope" formatted="false">"جلب كل مخزن على هذا الهاتف وتقديمه سريعًا. قم بسحب جميع المراحل أو الالتزامات أو الدفع بالتغييرات التي قمت بها."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"الاختصار"</string>
-    <string name="pullall_m3_source_tile" formatted="false">"البلاط"</string>
-    <string name="pullall_m3_source_widget" formatted="false">"القطعة"</string>
+    <string name="pullall_m3_source_tile" formatted="false">"المربّع"</string>
+    <string name="pullall_m3_source_widget" formatted="false">"الأداة"</string>
     <string name="pullall_m3_start" formatted="false">"اسحب الكل"</string>
     <string name="pullall_m3_start_failed" formatted="false">"تعذر بدء تشغيل الكل. تحقق من إعدادات المخزن وحاول مرة أخرى."</string>
     <string name="pullall_m3_stop" formatted="false">"إيقاف جلب الكل"</string>
     <string name="pullall_m3_stopped" formatted="false">"متوقف. ربما يكون المخزن الذي تم سحبه بالفعل قد انتهى، لذا تحقق من حالته قبل إعادة المحاولة. الباقي لم يبدأ."</string>
-    <string name="pullall_m3_stopping" formatted="false">"التوقف بعد هذا القبو..."</string>
-    <string name="pullall_m3_surfaces" formatted="false">"لوحة الأدوات والإعدادات السريعة"</string>
+    <string name="pullall_m3_stopping" formatted="false">"التوقف بعد هذه الخزنة..."</string>
+    <string name="pullall_m3_surfaces" formatted="false">"الأداة ومربّع الإعدادات السريعة"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nسحب الكل"</string>
     <string name="pullall_m3_title" formatted="false">"اسحب الكل"</string>
     <string name="pullall_m3_unreadable" formatted="false">"لا يمكن قراءة ملخص الخلفية المحفوظ وتم الاحتفاظ به. امسحها قبل البدء في تشغيل خلفية أخرى."</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"هل سبق أن ثبّت تطبيق GitHub؟"</string>
     <string name="push_existing_account" formatted="false">"اسم مستخدم GitHub أو المؤسسة"</string>
     <string name="push_existing_connect" formatted="false">"ربط تثبيت موجود"</string>
-    <string name="push_failed" formatted="false">"تعذّر على المزامنة عبر الإشعارات إكمال هذا الإجراء. تحقّق من الإشعارات والاتصال والوصول إلى GitHub، ثم حدّث الاتصال. تم الاحتفاظ بالملفات المحلية."</string>
+    <string name="push_failed" formatted="false">"تعذّر على Push Sync إكمال هذا الإجراء. تحقّق من الإشعارات والاتصال والوصول إلى GitHub، ثم حدّث الاتصال. تم الاحتفاظ بالملفات المحلية."</string>
     <string name="push_link" formatted="false">"ربط GitHub"</string>
     <string name="push_manage_github" formatted="false">"إدارة على GitHub"</string>
     <string name="push_no_connections" formatted="false">"اربط حسابًا أو مؤسسة على GitHub لاختيار المستودعات التي يمكنها إرسال التحديثات."</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"تعذّر فتح هذا الرابط. تحقّق من المتصفح أو إعدادات Android ثم أعد المحاولة."</string>
     <string name="push_open_settings" formatted="false">"فتح إعدادات الإشعارات"</string>
     <string name="push_owner" formatted="false">"سجّل الدخول بصفتك مالك الحساب الشخصي أو أحد مالكي المؤسسة لربط هذا التثبيت."</string>
-    <string name="push_permission" formatted="false">"اسمح بالإشعارات في إعدادات Android قبل تفعيل المزامنة عبر الإشعارات."</string>
+    <string name="push_permission" formatted="false">"اسمح بالإشعارات في إعدادات Android قبل تفعيل Push Sync."</string>
     <string name="push_refresh" formatted="false">"تحديث الاتصال"</string>
     <string name="push_registered" formatted="false">"تم تسجيل الجهاز للإشعارات."</string>
     <string name="push_registration_pending" formatted="false">"تسجيل الإشعارات قيد الانتظار. حدّث الاتصال عند الاتصال بالشبكة."</string>
     <string name="push_result">"تم الفحص: %1$d · تم التحديث: %2$d · تحتاج إلى مراجعة: %3$d"</string>
     <string name="push_result_current" formatted="false">"محدّث بالفعل"</string>
     <string name="push_result_review" formatted="false">"تحتاج إلى مراجعة قبل التحديث"</string>
-    <string name="push_scope" formatted="false">"اربط تطبيق GitSync.md على GitHub لتلقّي تحديثات المستودعات. يمكن لنسخ العمل المطابقة والخالية من التغييرات المحلية جلب التحديثات والتقدّم السريع في الخلفية. اضغط على إشعار للتحقق مجددًا. المزامنة عبر الإشعارات لا تنشئ التزامات ولا ترفع تغييرات ولا تبدّل الفروع؛ تتطلب التغييرات المحلية والسجلات المتباعدة مراجعتك."</string>
+    <string name="push_scope" formatted="false">"اربط تطبيق GitSync.md على GitHub لتلقّي تحديثات المستودعات. يمكن لنسخ العمل المطابقة والخالية من التغييرات المحلية جلب التحديثات والتقدّم السريع في الخلفية. اضغط على إشعار للتحقق مجددًا. Push Sync لا تنشئ التزامات ولا ترفع تغييرات ولا تبدّل الفروع؛ تتطلب التغييرات المحلية والسجلات المتباعدة مراجعتك."</string>
     <string name="push_selected_repositories" formatted="false">"المستودعات المحددة"</string>
     <string name="push_stopped" formatted="false">"توقف هذا التحقق. ربما اكتملت العمليات التي أُرسلت إلى Git؛ راجع المستودع قبل إعادة المحاولة."</string>
     <string name="push_suspended" formatted="false">"تم تعليق الوصول إلى GitHub"</string>
-    <string name="push_title" formatted="false">"المزامنة عبر الإشعارات"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"الإشعارات الفورية غير متاحة في هذا الإصدار."</string>
     <string name="push_unlink" formatted="false">"إزالة الاتصال"</string>
-    <string name="push_unlink_scope" formatted="false">"هل تريد إزالة توجيه المزامنة عبر الإشعارات لهذا التثبيت على GitHub من هذا الجهاز؟ لن يُزال تطبيق GitHub. استخدم «إدارة على GitHub» لتغيير وصوله إلى المستودعات أو إزالته."</string>
+    <string name="push_unlink_scope" formatted="false">"هل تريد إزالة توجيه Push Sync لهذا التثبيت على GitHub من هذا الجهاز؟ لن يُزال تطبيق GitHub. استخدم «إدارة على GitHub» لتغيير وصوله إلى المستودعات أو إزالته."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"قبول الحذف المحلي"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"قبول حذف الفرع المتتبَّع"</string>
     <string name="rebase_checkout_review_required" formatted="false">"تغيّرت بيانات استعادة استخراج الملفات أو تعذّرت قراءتها. راجع عملك المحلي قبل استخدام أداة Git أو إلغاء إعادة التأسيس."</string>
@@ -1573,35 +1573,35 @@
     <string name="rebase_problem_local_changes" formatted="false">"ثبّت جميع التغييرات المحلية أو احفظها مؤقتًا قبل إعادة التأسيس."</string>
     <string name="rebase_problem_upstream" formatted="false">"اضبط فرع تتبّع بعيدًا قبل إعادة التأسيس."</string>
     <string name="rebase_skip_body" formatted="false">"يستبعد الالتزام الحالي من إعادة التطبيق. راجع تغييراته قبل تخطيه؛ فقد يؤدي ذلك إلى إزالة عمل محلي من السجل الناتج."</string>
-    <string name="rebase_use_local" formatted="false">"استخدام الالتزام المحلي"</string>
+    <string name="rebase_use_local" formatted="false">"استخدام الـ commit المحلي"</string>
     <string name="rebase_use_upstream" formatted="false">"استخدام الفرع المتتبَّع"</string>
     <string name="remote_address_formats" formatted="false">"استخدم HTTP/HTTPS، SSH، git://, file://, أو المالك/الريبو."</string>
     <string name="remote_merge_counts">"التزامات محلية: %1$d · التزامات واردة: %2$d"</string>
     <string name="remote_merge_destination">"إلى الفرع المحلي: ⁦%1$s⁩"</string>
     <string name="remote_merge_in_flight" formatted="false">"جارٍ إكمال إجراء Git…"</string>
-    <string name="remote_merge_incoming_oid">"الالتزام الوارد: ⁦%1$s⁩"</string>
-    <string name="remote_merge_local_oid">"الالتزام المحلي: ⁦%1$s⁩"</string>
+    <string name="remote_merge_incoming_oid">"الـ commit الوارد: ⁦%1$s⁩"</string>
+    <string name="remote_merge_local_oid">"الـ commit المحلي: ⁦%1$s⁩"</string>
     <string name="remote_merge_title" formatted="false">"دمج مع المستودع البعيد"</string>
-    <string name="remote_merge_upstream">"من المنبع: ⁦%1$s⁩"</string>
+    <string name="remote_merge_upstream">"من الفرع المتتبَّع: ⁦%1$s⁩"</string>
     <string name="remote_normalized_target">"عنوان المستودع: %1$s"</string>
-    <string name="repository_actions_behind" formatted="false">"اسحب الإيداعات الواردة قبل الدفع."</string>
+    <string name="repository_actions_behind" formatted="false">"اسحب عمليات commit الواردة قبل الدفع."</string>
     <string name="repository_actions_blocked" formatted="false">"الإجراء يحتاج إلى انتباه"</string>
-    <string name="repository_actions_branch">"الفرع: ⁨%1$s⁩\nالإيداع الذي تمت مراجعته: ⁨%2$s⁩"</string>
+    <string name="repository_actions_branch">"الفرع: ⁨%1$s⁩\nالـ commit الذي تمت مراجعته: ⁨%2$s⁩"</string>
     <string name="repository_actions_cancel" formatted="false">"إلغاء"</string>
     <string name="repository_actions_changes">"المسارات المتغيرة: %1$d"</string>
     <string name="repository_actions_confirm" formatted="false">"تشغيل مرة واحدة"</string>
     <string name="repository_actions_destination">"الفرع المتتبَّع: ⁨%1$s / %2$s⁩"</string>
-    <string name="repository_actions_destination_none" formatted="false">"المنبع: لا شيء"</string>
+    <string name="repository_actions_destination_none" formatted="false">"الفرع المتتبَّع: لا شيء"</string>
     <string name="repository_actions_dirty" formatted="false">"تمنع التغييرات المحلية سحب الإيداعات الواردة. أنشئ إيداعًا لها أو احفظها في stash أولًا."</string>
     <string name="repository_actions_diverged" formatted="false">"تباعد السجلان المحلي والبعيد. اختر دمجًا أو إعادة تأسيس صراحةً في أدوات التحكم في Git."</string>
     <string name="repository_actions_failed" formatted="false">"تعذر إكمال الإجراء. تحقق من الاتصال والحساب والثقة والوصول إلى المجلد، ثم راجع الحالة الحالية قبل إعادة المحاولة."</string>
     <string name="repository_actions_local_saved" formatted="false">"تم حفظ الإيداع المحلي؛ لم يتم تأكيد الرفع. راجع الحالة الحالية ثم أعد المحاولة لرفع هذا الإيداع."</string>
-    <string name="repository_actions_message" formatted="false">"رسالة الإيداع"</string>
-    <string name="repository_actions_no_changes" formatted="false">"لا توجد إيداعات لرفعها"</string>
+    <string name="repository_actions_message" formatted="false">"رسالة الـ commit"</string>
+    <string name="repository_actions_no_changes" formatted="false">"لا توجد commit لرفعها"</string>
     <string name="repository_actions_pull" formatted="false">"سحب المستودع"</string>
     <string name="repository_actions_pulled" formatted="false">"تم سحب التغييرات الواردة"</string>
     <string name="repository_actions_push" formatted="false">"دفع المستودع"</string>
-    <string name="repository_actions_pushed" formatted="false">"تم رفع الإيداع"</string>
+    <string name="repository_actions_pushed" formatted="false">"تم رفع الـ commit"</string>
     <string name="repository_actions_reload" formatted="false">"إعادة تحميل المستودعات"</string>
     <string name="repository_actions_remote_missing" formatted="false">"الفرع المتتبَّع المضبوط غير موجود على الخادم. راجع أدوات التحكم في Git."</string>
     <string name="repository_actions_scope" formatted="false">"اختر مستودعًا محليًا وراجع فرعه الحالي قبل تشغيل إجراء."</string>
@@ -1619,7 +1619,7 @@
     <string name="repository_actions_write_scope" formatted="false">"يضيف الدفع والمزامنة جميع التغييرات الحالية غير المتجاهَلة إلى منطقة التجهيز، وينشئان إيداعًا عند الحاجة، ثم يرفعان الإيداعات المعلّقة. تجلب المزامنة التغييرات أولًا وتُجري تقديمًا سريعًا عندما يكون ذلك آمنًا. تؤدي التعارضات وتباعد السجل والحالة البعيدة غير الآمنة إلى إيقاف الإجراء. إذا فشل الرفع، يُحتفظ بأي إيداع محلي جديد لإعادة المحاولة."</string>
     <string name="repository_add_none_new" formatted="false">"اختر مستودعًا واحدًا على الأقل لم تتم إضافته"</string>
     <string name="repository_clone_deleted" formatted="false">"تم حذف النسخة المحلية"</string>
-    <string name="repository_discovery_branch_unknown" formatted="false">"HEAD منفصل أو بلا التزام أول"</string>
+    <string name="repository_discovery_branch_unknown" formatted="false">"HEAD منفصل أو بلا commit أول"</string>
     <string name="repository_discovery_clean" formatted="false">"لا تغييرات"</string>
     <string name="repository_discovery_dirty" formatted="false">"تغييرات محلية"</string>
     <string name="repository_history_files_deleted" formatted="false">"حُذفت الملفات المحلية"</string>
@@ -1628,7 +1628,7 @@
     <string name="repository_history_unavailable" formatted="false">"سجل المستودع غير متاح"</string>
     <string name="repository_imported_files_kept" formatted="false">"يتم الاحتفاظ بملفات المستودعات المستوردة على هذا الجهاز"</string>
     <string name="repository_metadata_unavailable" formatted="false">"بيانات المستودع الوصفية غير متاحة"</string>
-    <string name="repository_no_commits" formatted="false">"لا توجد التزامات"</string>
+    <string name="repository_no_commits" formatted="false">"لا توجد عمليات commit"</string>
     <string name="repository_no_longer_added" formatted="false">"لم يعد المستودع مضافًا"</string>
     <string name="repository_removed_files_kept" formatted="false">"تمت إزالة المستودع من التطبيق. تم الاحتفاظ بالملفات المحلية."</string>
     <string name="repository_restore_backup_first" formatted="false">"استعد النسخة الاحتياطية لبيانات Git الوصفية قبل إعادة توصيل هذا المجلد"</string>
@@ -1649,23 +1649,23 @@
     <string name="repository_sync_not_recorded" formatted="false">"لم يُسجَّل"</string>
     <string name="resolve_local_action" formatted="false">"الحل"</string>
     <string name="resolve_local_body" formatted="false">"سنقوم بإجراء تغييراتك المحلية، ثم ندمجها مع جهاز التحكم عن بعد. إذا كانت هناك تعارضات، فيمكنك حلها في الشاشة التالية."</string>
-    <string name="resolve_local_commit_merge" formatted="false">"الالتزام والدمج"</string>
-    <string name="resolve_local_committing" formatted="false">"جارٍ إيداع التغييرات المحلية…"</string>
+    <string name="resolve_local_commit_merge" formatted="false">"commit وmerge"</string>
+    <string name="resolve_local_committing" formatted="false">"جارٍ تنفيذ commit للتغييرات المحلية…"</string>
     <string name="resolve_local_default_message" formatted="false">"التغييرات المحلية من GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"رسالة الالتزام"</string>
+    <string name="resolve_local_message_label" formatted="false">"رسالة الـ commit"</string>
     <string name="resolve_local_superseded" formatted="false">"تغيّر المستودع المحدد. راجع التغييرات المحلية مرة أخرى."</string>
     <string name="resolve_local_title" formatted="false">"عمليات التحرير المحلية تمنع هذا السحب"</string>
     <string name="settings_folder_unavailable" formatted="false">"يتطلب الوصول إلى المجلد انتباهك"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"حسابات GitHub"</string>
     <string name="settings_m3_app_storage" formatted="false">"تخزين التطبيق"</string>
-    <string name="settings_m3_author_account_meta">"%1$s · لم يتم حفظ أي شيء في هذا القبو حتى الآن"</string>
+    <string name="settings_m3_author_account_meta">"%1$s · لم يتم حفظ أي شيء في هذه الخزنة حتى الآن"</string>
     <string name="settings_m3_author_account_meta_global">"%1$s · لم يتم حفظ الإعدادات الافتراضية حتى الآن"</string>
     <string name="settings_m3_author_changed" formatted="false">"تم تغيير هذا المؤلف خارج GitSync.md، ربما بواسطة Git على جهاز Mac الخاص بك. أعد التحميل لترى ما يقوله الآن."</string>
     <string name="settings_m3_author_default" formatted="false">"الافتراضي"</string>
     <string name="settings_m3_author_email" formatted="false">"بريد المؤلف"</string>
     <string name="settings_m3_author_from_account" formatted="false">"من حسابك GitHub"</string>
-    <string name="settings_m3_author_global_subtitle" formatted="false">"كل قبو بدون مؤلفه الخاص"</string>
+    <string name="settings_m3_author_global_subtitle" formatted="false">"كل خزنة بدون مؤلفها الخاص"</string>
     <string name="settings_m3_author_help_changed" formatted="false">"أعد التحميل قبل الحفظ، وإلا ستستبدل المؤلف الأحدث."</string>
     <string name="settings_m3_author_help_match" formatted="false">"قم بمطابقة البريد الإلكتروني الذي يستخدمه Git على جهاز Mac الخاص بك حتى يظهر كلاهما باسمك."</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"عنوان GitHub الخاص، لذا يظل بريدك الإلكتروني الحقيقي مخفيًا."</string>
@@ -1675,14 +1675,14 @@
     <string name="settings_m3_author_override" formatted="false">"تجاوز"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"تحديث من GitSync.md"</string>
     <string name="settings_m3_author_preview_meta">"%1$s &lt;%2$s&gt; · الآن"</string>
-    <string name="settings_m3_author_preview_title" formatted="false">"سيتم قراءة التزامك التالي"</string>
-    <string name="settings_m3_author_reading" formatted="false">"قراءة تكوين Git لهذا المخزن..."</string>
+    <string name="settings_m3_author_preview_title" formatted="false">"سيكون نص الـ commit التالي"</string>
+    <string name="settings_m3_author_reading" formatted="false">"جارٍ قراءة إعدادات Git لهذه الخزنة..."</string>
     <string name="settings_m3_author_save" formatted="false">"حفظ المؤلف"</string>
     <string name="settings_m3_author_save_note" formatted="false">"يؤدي الحفظ إلى إغلاق هذه الصفحة. لم يتم الالتزام بأي شيء."</string>
     <string name="settings_m3_author_saved_global" formatted="false">"محفوظ لجميع الخزائن"</string>
     <string name="settings_m3_author_saved_global_meta">"على هذا الهاتف · يتجاوز %1$s"</string>
-    <string name="settings_m3_author_saved_vault" formatted="false">"تم الحفظ في هذا القبو"</string>
-    <string name="settings_m3_author_saved_vault_meta">".git/التكوين · يتجاوز %1$s"</string>
+    <string name="settings_m3_author_saved_vault" formatted="false">"تم الحفظ في هذه الخزنة"</string>
+    <string name="settings_m3_author_saved_vault_meta">".git/config · يتجاوز %1$s"</string>
     <string name="settings_m3_author_scope" formatted="false">"يتغير هذا القبو فقط. تحتفظ خزائنك الأخرى بمؤلفها الخاص، أو تستخدم حساب GitHub الذي تتم مزامنته معه."</string>
     <string name="settings_m3_author_scope_global" formatted="false">"الخزائن التي تحتوي على مؤلف محفوظ في .git/config الخاصة بها، احتفظ بها. لا يزال بإمكانك تغيير قبو واحد في إعدادات Vault الخاصة به."</string>
     <string name="settings_m3_author_use_account" formatted="false">"استخدم حسابي GitHub بدلاً من ذلك"</string>
@@ -1695,7 +1695,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"فقط على شبكة Wi-Fi أثناء الشحن"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"فقط أثناء الشحن"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"فقط على شبكة Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"يعمل على تشغيل %1$s، مثل كل قبو مضمن."</string>
+    <string name="settings_m3_bg_conditions_apply">"يعمل %1$s، مثل كل خزنة مضمّنة."</string>
     <string name="settings_m3_bg_connect" formatted="false">"اتصال"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"تعذرت المزامنة"</string>
     <string name="settings_m3_bg_include_cd">"تضمين %1$s في Background Sync"</string>
@@ -1704,12 +1704,12 @@
     <string name="settings_m3_bg_never" formatted="false">"لن يقوم أبدًا"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"لم يتم تشغيله بعد. Android يبدأ الفحص الأول خلال 15 دقيقة تقريبًا."</string>
     <string name="settings_m3_bg_nudge" formatted="false">"احصل على تنبيه عندما يتغير GitHub"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"الاشتراك. يمكن أن يبدأ السحب على الفور."</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"اختياري. يمكن أن يبدأ السحب فورًا."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"فقط متى"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"تقديم سريع فقط"</string>
-    <string name="settings_m3_bg_push_sub" formatted="false">"يتوقف إذا تحرك جهاز التحكم عن بعد أولاً"</string>
+    <string name="settings_m3_bg_push_sub" formatted="false">"يتوقف إذا تغيّر المستودع البعيد أولًا"</string>
     <string name="settings_m3_bg_recent" formatted="false">"العمليات الأخيرة"</string>
-    <string name="settings_m3_bg_run_failed">"%1$s تعذرت المزامنة"</string>
+    <string name="settings_m3_bg_run_failed">"تعذرت مزامنة %1$s"</string>
     <string name="settings_m3_bg_run_local_edits">"%1$s تم تخطيه: التعديلات المحلية"</string>
     <string name="settings_m3_bg_run_offline">"%1$s في انتظار الاتصال"</string>
     <string name="settings_m3_bg_run_power">"%1$s في انتظار الشحن"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"التطبيق"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"واضح"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"مسح"</string>
     <string name="settings_m3_debug_copy" formatted="false">"نسخ الإدخالات المرئية"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"خطأ"</string>
@@ -1734,7 +1734,7 @@
     <string name="settings_m3_debug_info" formatted="false">"عرض معلومات التصحيح"</string>
     <string name="settings_m3_debug_info_tag" formatted="false">"معلومات"</string>
     <string name="settings_m3_debug_log" formatted="false">"سجل تصحيح الأخطاء"</string>
-    <string name="settings_m3_debug_removed_vault" formatted="false">"تمت إزالة القبو"</string>
+    <string name="settings_m3_debug_removed_vault" formatted="false">"تمت إزالة الخزنة"</string>
     <string name="settings_m3_debug_share" formatted="false">"مشاركة التشخيصات"</string>
     <string name="settings_m3_debug_warn" formatted="false">"تحذير"</string>
     <string name="settings_m3_discord" formatted="false">"انضم إلى Discord"</string>
@@ -1762,18 +1762,18 @@
     <string name="settings_m3_license" formatted="false">"الترخيص"</string>
     <string name="settings_m3_license_subtitle" formatted="false">"شراء لمرة واحدة عبر Google Play"</string>
     <string name="settings_m3_move_action" formatted="false">"نقل الخزنة"</string>
-    <string name="settings_m3_move_cancel_meta" formatted="false">"يترك المخزن في مجلده القديم"</string>
+    <string name="settings_m3_move_cancel_meta" formatted="false">"يترك الخزنة في مجلدها القديم"</string>
     <string name="settings_m3_move_confirm_guidance" formatted="false">"احتفظ بـ Obsidian والتطبيقات الأخرى خارج كلا المجلدين حتى تنتهي عملية النقل."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"يظل الأصل كنسخة استرداد."</string>
-    <string name="settings_m3_move_confirm_title" formatted="false">"هل تريد نقل هذا القبو؟"</string>
+    <string name="settings_m3_move_confirm_title" formatted="false">"هل تريد نقل هذه الخزنة؟"</string>
     <string name="settings_m3_move_copy_note" formatted="false">"هذا ينتقل إلى وحدة تخزين أخرى، لذا يقوم GitSync.md بنسخ كل ملف والتحقق منه، ثم يحتفظ بالأصل تحت نسخ الاسترداد المنقولة حتى تقوم بإزالته."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"يستأنف من حيث توقف"</string>
     <string name="settings_m3_move_from" formatted="false">"من"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"تمت مقاطعة الحركة. كل نسخة نجدها يتم الاحتفاظ بها حتى تنتهي منها."</string>
     <string name="settings_m3_move_into" formatted="false">"داخل"</string>
     <string name="settings_m3_move_intro" formatted="false">"ينقل المخزن بأكمله: الملفات وتاريخ Git والتغييرات المرحلية. حسابه وارتكاب المؤلف التحرك معه."</string>
-    <string name="settings_m3_move_moving_button" formatted="false">"جاري التحرك... أبقِ GitSync.md مفتوحًا"</string>
-    <string name="settings_m3_move_progress" formatted="false">"نقل إعدادات المخزن وحفظها..."</string>
+    <string name="settings_m3_move_moving_button" formatted="false">"جارٍ النقل… أبقِ GitSync.md مفتوحًا"</string>
+    <string name="settings_m3_move_progress" formatted="false">"جارٍ النقل وحفظ إعدادات الخزنة…"</string>
     <string name="settings_m3_move_title" formatted="false">"نقل الخزنة"</string>
     <string name="settings_m3_move_will_move_to" formatted="false">"سيتم الانتقال إلى"</string>
     <string name="settings_m3_never_force" formatted="false">"Force-push"</string>
@@ -1786,7 +1786,7 @@
     <string name="settings_m3_obsidian" formatted="false">"اتصالات Obsidian"</string>
     <string name="settings_m3_obsidian_add_vault" formatted="false">"إضافة خزنة"</string>
     <string name="settings_m3_obsidian_before" formatted="false">"قبل أن تبدأ"</string>
-    <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: قم بتوصيل هذا المخزن"</string>
+    <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: اربط هذه الخزنة"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"متصل"</string>
     <string name="settings_m3_obsidian_empty" formatted="false">"أضف مخزنًا أو استنسخه في مجلد الجهاز أولاً. لا يمكن فتح الخزائن الموجودة في مساحة تخزين التطبيقات بواسطة Obsidian."</string>
     <string name="settings_m3_obsidian_error" formatted="false">"Obsidian تعذر الاتصال. تحقق من الوصول إلى المجلد، وجهاز التحكم عن بعد GitHub HTTPS وحساب المخزن، ثم قم بإعداد اتصال جديد."</string>
@@ -1805,7 +1805,7 @@
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git وGitSync.md Connect، في Obsidian ›الإعدادات."</string>
     <string name="settings_m3_obsidian_req2_title" formatted="false">"قم بتشغيل اثنين من المكونات الإضافية للمجتمع"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"مع حساب GitHub الذي تم اختياره في اتصال المخزن."</string>
-    <string name="settings_m3_obsidian_req3_title" formatted="false">"استخدم جهاز التحكم عن بعد HTTPS GitHub"</string>
+    <string name="settings_m3_obsidian_req3_title" formatted="false">"استخدم مستودع GitHub بعيدًا عبر HTTPS"</string>
     <string name="settings_m3_obsidian_req4_body" formatted="false">"إعداد تسليم بيانات الاعتماد فقط، وليس الملفات أو المحفوظات."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"لا شيء يتغير في الخزنة"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian لم يتم فتحه. قم بتشغيل GitSync.md Connect في Obsidian، ثم حاول العودة مرة أخرى."</string>
@@ -1830,7 +1830,7 @@
     <string name="settings_m3_push_connect_again" formatted="false">"قم بتوصيل GitHub مرة أخرى"</string>
     <string name="settings_m3_push_connect_sub" formatted="false">"قم بتثبيت تطبيق GitSync.md واختيار المستودعات"</string>
     <string name="settings_m3_push_connected" formatted="false">"متصل"</string>
-    <string name="settings_m3_push_connection" formatted="false">"GitHub اتصال"</string>
+    <string name="settings_m3_push_connection" formatted="false">"اتصال GitHub"</string>
     <string name="settings_m3_push_err_cancelled" formatted="false">"تم إلغاء الاتصال GitHub. لم يتغير شيء. قم بالاتصال مرة أخرى عندما تكون جاهزًا."</string>
     <string name="settings_m3_push_err_cancelled_title" formatted="false">"العودة من GitHub"</string>
     <string name="settings_m3_push_err_not_selected" formatted="false">"لا يوجد قبو على هذا الهاتف يتطابق مع GitHub الريبو والفرع. أضف الريبو إلى وصول التطبيق على GitHub، أو تحقق من اتصال المخزن وفرعه."</string>
@@ -1839,21 +1839,21 @@
     <string name="settings_m3_push_example_cd" formatted="false">"مثال للإشعار"</string>
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · تحديثات المستودع · الآن"</string>
     <string name="settings_m3_push_example_note" formatted="false">"خاص على شاشة القفل. إذا كان القبو نظيفًا، فقد تم سحبه بالفعل بحلول الوقت الذي ترى فيه هذا."</string>
-    <string name="settings_m3_push_example_repo" formatted="false">"المالك/القبو"</string>
-    <string name="settings_m3_push_example_title" formatted="false">"تبدو الدفعة هكذا"</string>
+    <string name="settings_m3_push_example_repo" formatted="false">"المالك/الخزنة"</string>
+    <string name="settings_m3_push_example_title" formatted="false">"يبدو التنبيه هكذا"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"قم بتسجيل الدخول بصفتك مالك الحساب، أو مالك المؤسسة. يحتفظ التطبيق بإمكانية الوصول إلى المستودع الحالي."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"تم فتح علامة تبويب المتصفح. اختر الحساب والمستودعات التي يمكن للتطبيق رؤيتها، ثم قم بالعودة. يتم فحص هذه الشاشة مرة أخرى عند العودة."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"الانتهاء في GitHub"</string>
     <string name="settings_m3_push_intro" formatted="false">"قم بتوصيل GitSync.md GitHub App واضغط على GitHub لدفع هذا الهاتف في غضون ثوانٍ. يتم جلب الخزائن النظيفة وتقديمها بسرعة من تلقاء نفسها. اضغط على الإشعار للتحقق مرة أخرى."</string>
-    <string name="settings_m3_push_never" formatted="false">"اضغط على المزامنة أبدًا"</string>
-    <string name="settings_m3_push_never_commit" formatted="false">"الالتزامات"</string>
+    <string name="settings_m3_push_never" formatted="false">"ما لا يفعله Push Sync أبدًا"</string>
+    <string name="settings_m3_push_never_commit" formatted="false">"عمليات commit"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"التغييرات المحلية وتاريخ الانقسامات في انتظارك في الخزنة."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"يدمج التواريخ المقسمة"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"تبديل الفروع"</string>
-    <string name="settings_m3_push_never_upload" formatted="false">"تحميل التغييرات"</string>
+    <string name="settings_m3_push_never_upload" formatted="false">"يرفع التغييرات"</string>
     <string name="settings_m3_push_no_connections" formatted="false">"قم بتوصيل حساب أو مؤسسة GitHub لاختيار المستودعات التي يمكنها إرسال التحديثات."</string>
-    <string name="settings_m3_push_open_vault" formatted="false">"قبو مفتوح"</string>
+    <string name="settings_m3_push_open_vault" formatted="false">"فتح الخزنة"</string>
     <string name="settings_m3_push_permission" formatted="false">"اسمح بإشعارات GitSync.md في إعدادات Android، ثم قم بتشغيل Push Sync."</string>
     <string name="settings_m3_push_registered" formatted="false">"هذا الهاتف مسجل للإشعارات"</string>
     <string name="settings_m3_push_remove" formatted="false">"إزالة"</string>
@@ -1862,7 +1862,7 @@
     <string name="settings_m3_push_result_updated" formatted="false">"تم التحديث من GitHub"</string>
     <string name="settings_m3_push_stop" formatted="false">"إيقاف الإجراء"</string>
     <string name="settings_m3_push_suspended" formatted="false">"معلق"</string>
-    <string name="settings_m3_push_sync" formatted="false">"دفع المزامنة من GitHub"</string>
+    <string name="settings_m3_push_sync" formatted="false">"Push Sync من GitHub"</string>
     <string name="settings_m3_push_this_phone" formatted="false">"هذا الهاتف"</string>
     <string name="settings_m3_push_title" formatted="false">"Push Sync"</string>
     <string name="settings_m3_push_waiting" formatted="false">"في انتظار GitHub"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"تظهر النتائج هنا وفي إشعار"</string>
     <string name="settings_m3_sc_branch">"الفرع %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"الفرع %1$s · تمت المراجعة %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"واضح"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"مسح"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"مسح النتائج المحفوظة"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"الجلب وfast-forward فقط"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1883,8 +1883,8 @@
     <string name="settings_m3_sc_new_title" formatted="false">"اختصار جديد لخزنة واحدة"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"لا توجد روابط معتمدة. يمكن لتطبيقات مثل Obsidian أو الاختصارات أن تطلب واحدًا."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"لا توجد اختصارات للمشغل حتى الآن. اختر قبوًا وإجراءً أعلاه."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"فتح وسحب الكل"</string>
-    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"اسحب كل قبو الآن وشاهد كل نتيجة"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"فتح «سحب الكل»"</string>
+    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"اسحب كل خزنة الآن وشاهد كل نتيجة"</string>
     <string name="settings_m3_sc_pin_consent">"تقوم كل نقرة بتشغيل هذا مرة واحدة، دون السؤال مرة أخرى. ويظل مرتبطًا بـ %1$s والفرع %2$s وهذا الحساب. إذا تغير أي من هذه العناصر، فسيتوقف الاختصار وتقوم بإنشاء اختصار جديد. قم بإلغائها هنا في أي وقت."</string>
     <string name="settings_m3_sc_pin_writes">"يلتزم بـ \"%1$s\" ويحمل كل تغيير في كل نقرة."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"مثبّت"</string>
@@ -1895,7 +1895,7 @@
     <string name="settings_m3_sc_pull_all_title" formatted="false">"اسحب الكل، دون فتح التطبيق"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"الجلب وfast-forward فقط"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit وpush"</string>
-    <string name="settings_m3_sc_push_sub" formatted="false">"تنفيذ كل تغيير، ثم تحميله"</string>
+    <string name="settings_m3_sc_push_sub" formatted="false">"ينفّذ commit لكل تغيير ثم يرفعه"</string>
     <string name="settings_m3_sc_refresh" formatted="false">"تحديث"</string>
     <string name="settings_m3_sc_requested" formatted="false">"تم طلب الاختصار. قم بالموافقة عليه في المشغل الخاص بك، ثم اضغط على \"تحديث\" أدناه للتحقق منه."</string>
     <string name="settings_m3_sc_returns_to">"يعود إلى %1$s"</string>
@@ -1911,14 +1911,14 @@
     <string name="settings_m3_sc_status" formatted="false">"قراءة الحالة"</string>
     <string name="settings_m3_sc_status_sub" formatted="false">"لا توجد شبكة. يظهر ما تغير."</string>
     <string name="settings_m3_sc_sync" formatted="false">"مزامنة"</string>
-    <string name="settings_m3_sc_sync_sub" formatted="false">"اسحب أولاً، ثم التزم وادفع"</string>
+    <string name="settings_m3_sc_sync_sub" formatted="false">"اسحب أولًا، ثم نفّذ commit وpush"</string>
     <string name="settings_m3_sc_tile_how" formatted="false">"اسحب للأسفل الإعدادات السريعة &gt; تحرير &gt; اسحب الكل."</string>
-    <string name="settings_m3_sc_tile_lead" formatted="false">"البلاط:"</string>
-    <string name="settings_m3_sc_title" formatted="false">"القطعة والاختصارات"</string>
-    <string name="settings_m3_sc_upstream">"المنبع %1$s / %2$s"</string>
+    <string name="settings_m3_sc_tile_lead" formatted="false">"المربّع:"</string>
+    <string name="settings_m3_sc_title" formatted="false">"الأداة والاختصارات"</string>
+    <string name="settings_m3_sc_upstream">"الفرع المتتبَّع %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"في انتظار المشغل"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"اضغط لفترة طويلة على شاشتك الرئيسية › الأدوات › GitSync.md."</string>
-    <string name="settings_m3_sc_widget_lead" formatted="false">"القطعة:"</string>
+    <string name="settings_m3_sc_widget_lead" formatted="false">"الأداة:"</string>
     <string name="settings_m3_sc_writes" formatted="false">"ينظم كل تغيير، وينفذه إذا لزم الأمر، ثم يقوم بالتحميل. تؤدي التعارضات أو السجل المقسم أو جهاز التحكم عن بعد الذي تم نقله أولاً إلى إيقافه، ويؤدي التحميل الفاشل إلى الحفاظ على الالتزام الجديد."</string>
     <string name="settings_m3_shortcuts" formatted="false">"اختصارات عناصر واجهة المستخدم والمشغل"</string>
     <string name="settings_m3_sign_out" formatted="false">"تسجيل الخروج"</string>
@@ -1926,7 +1926,7 @@
     <string name="settings_m3_storage_hint" formatted="false">"تخزين الهاتف وبطاقات SD تعمل. لا يمكن للمجلدات السحابية مثل Google Drive الاحتفاظ بمستودع Git."</string>
     <string name="settings_m3_storage_intro" formatted="false">"اختر المجلد الذي تدخل فيه النسخ الجديدة. الخزائن التي لديك بالفعل تبقى في مكانها."</string>
     <string name="settings_m3_storage_move_title" formatted="false">"انقل الخزنة التي لديك بالفعل"</string>
-    <string name="settings_m3_system_default" formatted="false">"النظام الافتراضي"</string>
+    <string name="settings_m3_system_default" formatted="false">"الافتراضي للنظام"</string>
     <string name="settings_m3_terms" formatted="false">"الشروط"</string>
     <string name="settings_m3_theme" formatted="false">"الموضوع"</string>
     <string name="settings_m3_theme_dark" formatted="false">"داكن"</string>
@@ -1936,7 +1936,7 @@
     <string name="settings_m3_upgrade_body" formatted="false">"افتح Obsidian في الصباح وستجد كل شيء جاهزًا."</string>
     <string name="settings_m3_upgrade_illustration" formatted="false">"سحب الهاتف المقفل ودفعه باستخدام GitHub طوال الليل"</string>
     <string name="settings_m3_upgrade_last_run">"%1$s · تم سحبه %2$d · تم دفعه %3$d"</string>
-    <string name="settings_m3_upgrade_locked_phone" formatted="false">"هاتف مغلق"</string>
+    <string name="settings_m3_upgrade_locked_phone" formatted="false">"هاتف مقفل"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"متضمن مع GitSync.md. Android يقرر متى يتم تشغيل العمل في الخلفية؛ إنه أفضل جهد. يمكن أن يؤدي توفير طاقة البطارية إلى تأخيرها."</string>
     <string name="settings_m3_upgrade_pull" formatted="false">"Pull في الخلفية"</string>
     <string name="settings_m3_upgrade_push" formatted="false">"نفّذ أيضًا commit وpush لتعديلاتي"</string>
@@ -1945,9 +1945,9 @@
     <string name="settings_m3_vault_check_ok" formatted="false">"حسنًا"</string>
     <string name="settings_m3_vault_delete_action" formatted="false">"حذف"</string>
     <string name="settings_m3_vault_delete_body" formatted="false">"يحذف هذا المجلد وملفاته وتاريخ Git الخاص به من هذا الهاتف. سيتم فقدان أي شيء لم يتم دفعه إلى GitHub."</string>
-    <string name="settings_m3_vault_delete_title" formatted="false">"هل ترغب في إزالة المخزن وحذف الملفات؟"</string>
+    <string name="settings_m3_vault_delete_title" formatted="false">"هل تريد إزالة الخزنة وحذف الملفات؟"</string>
     <string name="settings_m3_vault_display_name" formatted="false">"اسم العرض"</string>
-    <string name="settings_m3_vault_display_name_hint" formatted="false">"اتركه فارغًا لاستخدام اسم القبو."</string>
+    <string name="settings_m3_vault_display_name_hint" formatted="false">"اتركه فارغًا لاستخدام اسم الخزنة."</string>
     <string name="settings_m3_vault_errors" formatted="false">"أخطاء · 7 أيام"</string>
     <string name="settings_m3_vault_files" formatted="false">"ملفات"</string>
     <string name="settings_m3_vault_folder" formatted="false">"المجلد"</string>
@@ -1956,20 +1956,20 @@
     <string name="settings_m3_vault_health_attention" formatted="false">"يحتاج إلى مراجعة"</string>
     <string name="settings_m3_vault_health_good" formatted="false">"جيد"</string>
     <string name="settings_m3_vault_include" formatted="false">"تضمين في Background Sync"</string>
-    <string name="settings_m3_vault_include_review" formatted="false">"يقوم بمراجعة الفرع والبعيد أولاً"</string>
+    <string name="settings_m3_vault_include_review" formatted="false">"يراجع الفرع والمستودع البعيد أولًا"</string>
     <string name="settings_m3_vault_include_sub">"الفرع الوحيد %1$s، التتبع %2$s/%3$s"</string>
     <string name="settings_m3_vault_include_title" formatted="false">"هل تريد تضمينه في Background Sync؟"</string>
-    <string name="settings_m3_vault_last_check">"آخر فحص للخلفية %1$s · %2$s"</string>
+    <string name="settings_m3_vault_last_check">"آخر فحص في الخلفية %1$s · %2$s"</string>
     <string name="settings_m3_vault_lfs" formatted="false">"LFS"</string>
     <string name="settings_m3_vault_no_check" formatted="false">"لم يتم فحص الخلفية بعد"</string>
     <string name="settings_m3_vault_pin" formatted="false">"تثبيت أعلى الصفحة الرئيسية"</string>
-    <string name="settings_m3_vault_remove" formatted="false">"إزالة المخزن..."</string>
+    <string name="settings_m3_vault_remove" formatted="false">"إزالة الخزنة…"</string>
     <string name="settings_m3_vault_remove_action" formatted="false">"إزالة"</string>
-    <string name="settings_m3_vault_remove_delete" formatted="false">"إزالة المخزن وحذف الملفات..."</string>
+    <string name="settings_m3_vault_remove_delete" formatted="false">"إزالة الخزنة وحذف الملفات…"</string>
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md يتوقف عن إظهاره. لا تتم إدارة المجلد بواسطة GitSync.md، لذا تظل ملفاته وسجله Git في مكانهما."</string>
-    <string name="settings_m3_vault_remove_title" formatted="false">"هل تريد إزالة هذا القبو؟"</string>
+    <string name="settings_m3_vault_remove_title" formatted="false">"هل تريد إزالة هذه الخزنة؟"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"إضافة اختصار إلى الشاشة الرئيسية"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"اسحب أو التزم وادفع بنقرة واحدة"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"اسحب أو نفّذ commit وpush بنقرة واحدة"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"إيقاف التتبع — الاحتفاظ بالملفات"</string>
     <string name="settings_m3_vault_title" formatted="false">"إعدادات الخزنة"</string>
     <string name="settings_m3_whats_new" formatted="false">"ما الجديد"</string>
@@ -1983,7 +1983,7 @@
     <string name="shortcut_background_option" formatted="false">"التشغيل دون فتح GitSync.md"</string>
     <string name="shortcut_background_running" formatted="false">"إجراء الاختصار قيد التشغيل"</string>
     <string name="shortcut_m3_add_vault" formatted="false">"إضافة خزنة"</string>
-    <string name="shortcut_m3_commit_push">"%1$s: الالتزام والدفع"</string>
+    <string name="shortcut_m3_commit_push">"%1$s: commit وpush"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit وpush"</string>
     <string name="shortcut_m3_pull">"%1$s: اسحب"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"سحب"</string>
@@ -2019,12 +2019,12 @@
     <string name="ssh_trust_error_recovery" formatted="false">"تعذر حفظ استعادة ثقة SSH. راجع ثقة خوادم SSH في الإعدادات قبل إعادة المحاولة."</string>
     <string name="ssh_trust_error_remove" formatted="false">"تعذرت إزالة الثقة بخادم SSH. راجع سجل الخادم الحالي قبل إعادة المحاولة."</string>
     <string name="ssh_trust_error_reset" formatted="false">"تعذر مسح الثقة بخوادم SSH. راجع السجلات المحفوظة قبل إعادة المحاولة."</string>
-    <string name="staged" formatted="false">"مرحّل"</string>
-    <string name="stash_screen" formatted="false">"تخزين مؤقت"</string>
+    <string name="staged" formatted="false">"مجهّز"</string>
+    <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"ستستخدم النسخ المستنسخة الجديدة مساحة تخزين التطبيق"</string>
     <string name="storage_default_saved" formatted="false">"تم حفظ موقع الاستنساخ الافتراضي"</string>
     <string name="tide_git_branch_operation" formatted="false">"عملية فرع"</string>
-    <string name="tide_git_committing" formatted="false">"جارٍ إنشاء الالتزام…"</string>
+    <string name="tide_git_committing" formatted="false">"جارٍ تنفيذ commit…"</string>
     <string name="tide_git_git_operation" formatted="false">"عملية Git"</string>
     <string name="tide_home_state_checking" formatted="false">"جارٍ الفحص…"</string>
     <string name="tide_home_state_unreadable" formatted="false">"يحتاج إلى مراجعة"</string>
@@ -2072,7 +2072,7 @@
     <string name="tide_vault_eyebrow_empty" formatted="false">"مستودع فارغ"</string>
     <string name="tide_vault_eyebrow_in_sync" formatted="false">"متزامن"</string>
     <string name="tide_vault_eyebrow_new_on_remote" formatted="false">"جديد في المستودع البعيد"</string>
-    <string name="tide_vault_eyebrow_ready_to_commit" formatted="false">"جاهز لإنشاء التزام"</string>
+    <string name="tide_vault_eyebrow_ready_to_commit" formatted="false">"جاهز لتنفيذ commit"</string>
     <string name="tide_vault_eyebrow_ready_to_push" formatted="false">"جاهز للدفع"</string>
     <string name="tide_vault_eyebrow_unreadable" formatted="false">"تعذّرت القراءة"</string>
     <string name="tide_vault_files_section" formatted="false">"الملفات"</string>
@@ -2086,17 +2086,17 @@
     <string name="tide_vault_no_changes_title" formatted="false">"لا تغييرات على هذا الهاتف"</string>
     <string name="tide_vault_reading" formatted="false">"جارٍ قراءة هذه الخزنة…"</string>
     <string name="tide_vault_resolve" formatted="false">"الحل"</string>
-    <string name="tide_vault_sub_ahead" formatted="false">"تم إنشاء الالتزامات ولم تُدفع بعد"</string>
-    <string name="tide_vault_sub_empty" formatted="false">"أضف ملاحظة، ثم أنشئ التزامًا بها من هنا."</string>
+    <string name="tide_vault_sub_ahead" formatted="false">"تم تنفيذ commit ولم يتم push بعد"</string>
+    <string name="tide_vault_sub_empty" formatted="false">"أضف ملاحظة، ثم نفّذ commit لها من هنا."</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"لا شيء ينتظر على هذا الهاتف"</string>
     <string name="tide_vault_yours">"المحلي: ⁦↑%1$d⁩"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
     <string name="tile_m3_pull_all" formatted="false">"اسحب الكل"</string>
-    <string name="tile_m3_pull_off" formatted="false">"اسحب"</string>
-    <string name="tile_m3_pull_on" formatted="false">"اسحب"</string>
-    <string name="tile_m3_push_off" formatted="false">"ادفع للخارج"</string>
-    <string name="tile_m3_push_on" formatted="false">"اضغط على"</string>
+    <string name="tile_m3_pull_off" formatted="false">"السحب متوقف"</string>
+    <string name="tile_m3_pull_on" formatted="false">"السحب مفعّل"</string>
+    <string name="tile_m3_push_off" formatted="false">"الدفع متوقف"</string>
+    <string name="tile_m3_push_on" formatted="false">"الدفع مفعّل"</string>
     <string name="tracking_metadata_size">"بيانات Git الوصفية: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"إزالة سجل Git نهائيًا؟"</string>
     <string name="tracking_removed_backup">"تمت إزالة تتبع Git. نسخة احتياطية تم التحقق منها: ⁨%1$s⁩"</string>
@@ -2108,9 +2108,9 @@
     <string name="ui_1_s_lines_2_s_bytes_c30a0cd1">"الأسطر: ⁨%1$s⁩، البايتات: ⁨%2$s⁩"</string>
     <string name="ui_1_s_local_commits_2_s_upstream_commits_77dc6fa8">"%1$s التزامات محلية · %2$s التزامات في الفرع المتتبَّع"</string>
     <string name="ui_1_vault_c39776f1" formatted="false">"خزنة واحدة"</string>
-    <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"تم إرسال 2 من 3 التزامات"</string>
+    <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"تم إرسال 2 من 3 commit"</string>
     <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"لم يتم تنفيذ 3 تغييرات بعد. قم بتنفيذها أو تخزينها قبل تبديل الفروع."</string>
-    <string name="ui_3_held_f454ab2b" formatted="false">"↑3 عقد"</string>
+    <string name="ui_3_held_f454ab2b" formatted="false">"↑3 محجوزة"</string>
     <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 للدفع"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 متزامنة · تم التحقق منذ دقيقتين"</string>
     <string name="ui_abort_rebase_fd5cfc32" formatted="false">"إلغاء إعادة التأسيس…"</string>
@@ -2151,12 +2151,12 @@
     <string name="ui_clone_again_review_the_previous_branch_and_33cba147" formatted="false">"استنساخ مجددًا · راجع الفرع والاتصال السابقين قبل البدء."</string>
     <string name="ui_clone_storage_47cafc8a" formatted="false">"تخزين النسخ المستنسخة"</string>
     <string name="ui_cloning_and_preparing_the_working_copy_6fe864ff" formatted="false">"الاستنساخ وإعداد نسخة العمل"</string>
-    <string name="ui_commit_3_files_959a8528" formatted="false">"تنفيذ 3 ملفات"</string>
-    <string name="ui_commit_author_e9376b3a" formatted="false">"مؤلف الالتزام"</string>
-    <string name="ui_commit_message_a4b361b7" formatted="false">"رسالة الإيداع…"</string>
-    <string name="ui_commit_sha_d0bc6028" formatted="false">"SHA الإيداع"</string>
+    <string name="ui_commit_3_files_959a8528" formatted="false">"commit لـ 3 ملفات"</string>
+    <string name="ui_commit_author_e9376b3a" formatted="false">"مؤلف الـ commit"</string>
+    <string name="ui_commit_message_a4b361b7" formatted="false">"رسالة الـ commit…"</string>
+    <string name="ui_commit_sha_d0bc6028" formatted="false">"SHA الخاص بـ commit"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"تأكيد"</string>
-    <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"الصراع 1 من 2 · الأفكار/"</string>
+    <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"التعارض 1 من 2 · ideas/"</string>
     <string name="ui_continue_rebase_7a14e965" formatted="false">"مواصلة إعادة التأسيس"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"أنشئ ملفًا أو مجلدًا باستخدام «جديد»."</string>
     <string name="ui_current_default_d914f86e" formatted="false">"المجلد الافتراضي الحالي"</string>
@@ -2170,7 +2170,7 @@
     <string name="ui_delete_local_files_20424441" formatted="false">"حذف الملفات المحلية"</string>
     <string name="ui_destination_1_s_0df94639">"الوجهة: ⁨%1$s⁩"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"المجلد الأصل للوجهة"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"معاق"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"معطّل"</string>
     <string name="ui_discard_3_95e06aed" formatted="false">"تجاهل 3"</string>
     <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"هل تريد تجاهل 3 تغييرات؟"</string>
     <string name="ui_discard_changes_85bcf416" formatted="false">"هل تريد تجاهل التغييرات؟"</string>
@@ -2178,7 +2178,7 @@
     <string name="ui_discard_eb1a70e3" formatted="false">"تجاهل"</string>
     <string name="ui_discard_resolution_draft_47c16148" formatted="false">"تجاهل مسودة الحل؟"</string>
     <string name="ui_dismiss_48845bff" formatted="false">"إغلاق"</string>
-    <string name="ui_edit_commit_author_443f376d" formatted="false">"تعديل مؤلف الالتزام"</string>
+    <string name="ui_edit_commit_author_443f376d" formatted="false">"تعديل مؤلف الـ commit"</string>
     <string name="ui_edit_connection_047f9f95" formatted="false">"تعديل الاتصال"</string>
     <string name="ui_edit_resolution_9a6cda88" formatted="false">"تعديل الحل"</string>
     <string name="ui_edit_the_content_here_to_manually_resolve_1985871d" formatted="false">"عدّل المحتوى هنا لحلّ التعارض يدويًا"</string>
@@ -2194,7 +2194,7 @@
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"يحتاج GitSync.md إلى الوصول إلى التخزين المشترك لإدارة نسخ عمل Git الفعلية في مجلدات الجهاز. اختر المجلدات التي تريد استخدامها بعد تفعيل الوصول في إعدادات Android."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"ارجع واختر مستودعًا."</string>
     <string name="ui_hash_a9106914" formatted="false">"التجزئة"</string>
-    <string name="ui_health_md_f72119f5" formatted="false">"الصحة-MD"</string>
+    <string name="ui_health_md_f72119f5" formatted="false">"health-md"</string>
     <string name="ui_https_ssh_git_or_file_e79ef5ea" formatted="false">"HTTPS، SSH، git:// أو file://."</string>
     <string name="ui_i_understand_that_another_owner_may_still_b4a12b2d" formatted="false">"أفهم أن مالكًا آخر قد لا يزال يعدّل هذا الملف."</string>
     <string name="ui_include_the_ssh_username_in_the_address_gi_beb09b5a" formatted="false">"ضمّن اسم مستخدم SSH في العنوان: git@host:team/repo.git أو ssh://git@host:2222/team/repo.git."</string>
@@ -2218,11 +2218,11 @@
     <string name="ui_new_file_44dedd0f" formatted="false">"ملف جديد"</string>
     <string name="ui_new_token_or_password_fc54aafe" formatted="false">"رمز أو كلمة مرور جديدة"</string>
     <string name="ui_no_changes_to_display_11be6ffc" formatted="false">"لا تغييرات لعرضها"</string>
-    <string name="ui_no_commits_found_64ccb533" formatted="false">"لم يتم العثور على أي إيداعات"</string>
+    <string name="ui_no_commits_found_64ccb533" formatted="false">"لم يتم العثور على أي commit"</string>
     <string name="ui_no_connected_accounts_local_repositories_r_cf41e629" formatted="false">"لا توجد حسابات متصلة. تبقى المستودعات المحلية متاحة."</string>
     <string name="ui_no_local_changes_56319dc5" formatted="false">"لا تغييرات محلية"</string>
     <string name="ui_no_repository_555da78f" formatted="false">"لا يوجد مستودع"</string>
-    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"لم يتم العثور على أي تغييرات مخبأة"</string>
+    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"لم يتم العثور على أي stash"</string>
     <string name="ui_no_tags_in_this_repository_3b060f73" formatted="false">"لا وسوم في هذا المستودع"</string>
     <string name="ui_ok_565339bc" formatted="false">"حسنًا"</string>
     <string name="ui_open_ed077f3d" formatted="false">"فتح"</string>
@@ -2230,7 +2230,7 @@
     <string name="ui_open_in_files_e1d250d0" formatted="false">"فتح في الملفات"</string>
     <string name="ui_opening_file_de0df916" formatted="false">"جارٍ فتح الملف…"</string>
     <string name="ui_owner_1_s_599ca9ce">"المالك: %1$s"</string>
-    <string name="ui_parents_1_s_914efbd0">"الآباء (⁨%1$s⁩)"</string>
+    <string name="ui_parents_1_s_914efbd0">"عمليات commit الأصلية (⁨%1$s⁩)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"المسار"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"يرسل HTTP العادي بيانات الاعتماد غير مشفرة."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"المنصة"</string>
@@ -2254,7 +2254,7 @@
     <string name="ui_remove_c3812fc4" formatted="false">"إزالة"</string>
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"إزالة بيانات الاعتماد"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"إزالة من التطبيق"</string>
-    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"من GitSync.md؟"</string>
+    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"إزالة من GitSync.md؟"</string>
     <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"إزالة تتبع Git؟"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"إزالة تتبع Git"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"إزالة نسخة الاسترداد"</string>
@@ -2265,7 +2265,7 @@
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"إزالة التتبع"</string>
     <string name="ui_rename_3064d79a" formatted="false">"إعادة تسمية"</string>
     <string name="ui_rename_file_e3526ab6" formatted="false">"إعادة تسمية الملف"</string>
-    <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"الالتزام المحلي المُعاد تطبيقه"</string>
+    <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"الـ commit المحلي المُعاد تطبيقه"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"يُعيد تطبيق الالتزامات المحلية على الفرع المتتبَّع المُعدّ. قد تتغير معرّفات الالتزامات المحلية. تُحفَظ بنية الدمج الحالية. لا يُدفَع أي شيء."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"مسار المستودع"</string>
     <string name="ui_repositories_assigned_to_this_account_will_ecd1d245" formatted="false">"ستحتاج المستودعات المعيّنة لهذا الحساب إلى تسجيل الدخول مجددًا أو اختيار حساب آخر في اتصال المستودع. تبقى ملفاتك والتزاماتك المحلية في مكانها."</string>
@@ -2281,7 +2281,7 @@
     <string name="ui_retained_original_1_s_61bc9b73">"النسخة الأصلية المحتفظ بها: ⁨%1$s⁩"</string>
     <string name="ui_retry_942087cc" formatted="false">"إعادة المحاولة"</string>
     <string name="ui_return_to_repositories_c97a4463" formatted="false">"العودة إلى المستودعات"</string>
-    <string name="ui_revert_commit_a2d355f7" formatted="false">"عكس الالتزام"</string>
+    <string name="ui_revert_commit_a2d355f7" formatted="false">"عكس الـ commit (revert)"</string>
     <string name="ui_review_destination_59808b00" formatted="false">"مراجعة الوجهة"</string>
     <string name="ui_review_restored_folder_66729a70" formatted="false">"مراجعة المجلد المستعاد"</string>
     <string name="ui_save_1509f561" formatted="false">"حفظ"</string>
@@ -2294,7 +2294,7 @@
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"تعذرت قراءة بعض التشخيصات أو حفظها. تم الاحتفاظ بالبيانات الحالية. امسح السجل لبدء التسجيل من جديد."</string>
     <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH مفتاح خاص"</string>
     <string name="ui_stage_de838855" formatted="false">"تجهيز"</string>
-    <string name="ui_stay_on_main_915a176c" formatted="false">"ابق على المسار الرئيسي"</string>
+    <string name="ui_stay_on_main_915a176c" formatted="false">"البقاء على main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"تبقى الوجهة النشطة في مكانها. يتحقق GitSync.md من أن الأصل المحتفظ به لا يتضمن تعديلات لاحقة قبل حذف ملفاته وسجل Git نهائيًا."</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"يمكن نقل المجلد مباشرة على وحدة التخزين هذه."</string>
     <string name="ui_the_previous_github_account_is_disconnecte_628a1f8c" formatted="false">"حساب GitHub السابق غير متصل. اختر حسابًا متصلًا أو طريقة مصادقة أخرى."</string>
@@ -2407,16 +2407,16 @@
     <string name="vault_l10n_tracking_review_changed" formatted="false">"تغيّرت مراجعة إيقاف التتبع. راجع المستودع وخيار النسخ الاحتياطي مرة أخرى."</string>
     <string name="vault_l10n_volume_unavailable" formatted="false">"وحدة التخزين هذه غير متاحة"</string>
     <string name="vault_l10n_volume_unavailable_reconnect" formatted="false">"وحدة التخزين هذه غير متاحة. أعد توصيلها واختر المجلد مرة أخرى."</string>
-    <string name="vault_m3_as_author">"مثل %1$s · %2$s"</string>
+    <string name="vault_m3_as_author">"باسم %1$s · %2$s"</string>
     <string name="vault_m3_branch_pushed">"دفع التزاماتك إلى الفرع الجديد %1$s"</string>
     <string name="vault_m3_cancel" formatted="false">"إلغاء"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"تحقق من التغييرات"</string>
     <string name="vault_m3_checking" formatted="false">"جارٍ التحقق…"</string>
-    <string name="vault_m3_checking_remote">"التحقق من %1$s للالتزامات الجديدة"</string>
+    <string name="vault_m3_checking_remote">"جارٍ التحقق من وجود commit جديدة في %1$s"</string>
     <string name="vault_m3_chip_theirs">"↓%1$d من %2$s · %3$s"</string>
-    <string name="vault_m3_chip_theirs_plain">"↓%1$d من جهاز التحكم عن بعد"</string>
+    <string name="vault_m3_chip_theirs_plain">"↓%1$d من المستودع البعيد"</string>
     <string name="vault_m3_chip_yours">"↑%1$d لي"</string>
-    <string name="vault_m3_commit_locally" formatted="false">"إنشاء التزام محليًا"</string>
+    <string name="vault_m3_commit_locally" formatted="false">"commit محليًا"</string>
     <string name="vault_m3_commit_push" formatted="false">"Commit وpush"</string>
     <string name="vault_m3_commits_sent">"أُرسل %1$d من %2$d commit"</string>
     <string name="vault_m3_committing" formatted="false">"جارٍ تنفيذ commit…"</string>
@@ -2430,7 +2430,7 @@
     <string name="vault_m3_effect_revert" formatted="false">"تراجع"</string>
     <string name="vault_m3_effect_unstage" formatted="false">"إلغاء التجهيز"</string>
     <string name="vault_m3_fetched_ago">"تم fetch %1$s"</string>
-    <string name="vault_m3_hours_ago">"%1$dh منذ"</string>
+    <string name="vault_m3_hours_ago">"قبل %1$d س"</string>
     <string name="vault_m3_included" formatted="false">"مضمّن"</string>
     <string name="vault_m3_just_now" formatted="false">"الآن"</string>
     <string name="vault_m3_keep_them" formatted="false">"الاحتفاظ بها"</string>
@@ -2440,11 +2440,11 @@
     <string name="vault_m3_merge_conflicts" formatted="false">"تم العثور على تعارضات أثناء السحب. حلها ثم ادفع."</string>
     <string name="vault_m3_message" formatted="false">"الرسالة"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
-    <string name="vault_m3_minutes_ago">"%1$dm منذ"</string>
+    <string name="vault_m3_minutes_ago">"قبل %1$d د"</string>
     <string name="vault_m3_no_overlap_body" formatted="false">"تعديلاتك وتعديلاتهم تخص ملفات مختلفة، لذا يُفترض أن يتم merge بشكل نظيف."</string>
     <string name="vault_m3_no_overlap_title" formatted="false">"لم يُعثر على تداخل"</string>
     <string name="vault_m3_no_upstream" formatted="false">"لا يوجد فرع upstream"</string>
-    <string name="vault_m3_notify_channel" formatted="false">"مزامنة المخزن"</string>
+    <string name="vault_m3_notify_channel" formatted="false">"مزامنة الخزنة"</string>
     <string name="vault_m3_notify_title">"%1$s · %2$s"</string>
     <string name="vault_m3_objects_received">"استُلم %1$d من %2$d كائن"</string>
     <string name="vault_m3_objects_sent">"أُرسل %1$d من %2$d كائن"</string>
@@ -2452,7 +2452,7 @@
     <string name="vault_m3_overlap_body" formatted="false">"قام كلا الجانبين بتحرير نفس الملفات. قد يتوقف السحب عند حدوث تعارض عليك حله."</string>
     <string name="vault_m3_preparing" formatted="false">"جارٍ التجهيز…"</string>
     <string name="vault_m3_pull" formatted="false">"سحب"</string>
-    <string name="vault_m3_pull_then_push" formatted="false">"اسحبها، ثم ادفعها"</string>
+    <string name="vault_m3_pull_then_push" formatted="false">"اسحب تغييراتهم ثم ادفع"</string>
     <string name="vault_m3_pulled">"محدث مع %1$s"</string>
     <string name="vault_m3_pulling" formatted="false">"جارٍ pull…"</string>
     <string name="vault_m3_push" formatted="false">"دفع"</string>
@@ -2463,8 +2463,8 @@
     <string name="vault_m3_rejected_kicker" formatted="false">"لم ينجح push"</string>
     <string name="vault_m3_remote_generic" formatted="false">"remote"</string>
     <string name="vault_m3_remote_is_here">"%1$s متوفر الآن"</string>
-    <string name="vault_m3_remote_no_new" formatted="false">"لا التزامات جديدة في المستودع البعيد"</string>
-    <string name="vault_m3_remote_not_checked" formatted="false">"لم يتم التحقق من جهاز التحكم عن بعد بعد"</string>
+    <string name="vault_m3_remote_no_new" formatted="false">"لا توجد commit جديدة في المستودع البعيد"</string>
+    <string name="vault_m3_remote_not_checked" formatted="false">"لم يتم التحقق من المستودع البعيد بعد"</string>
     <string name="vault_m3_review_first" formatted="false">"راجع أولًا"</string>
     <string name="vault_m3_seconds">"%1$ds"</string>
     <string name="vault_m3_stash_first" formatted="false">"احفظ نسخة في stash أولًا، احتياطًا"</string>
@@ -2474,7 +2474,7 @@
     <string name="vault_m3_step_merge">"Merge لـ %1$s"</string>
     <string name="vault_m3_step_none" formatted="false">"لا شيء"</string>
     <string name="vault_m3_step_update" formatted="false">"تحديث الملفات"</string>
-    <string name="vault_m3_step_upload">"التحميل إلى %1$s"</string>
+    <string name="vault_m3_step_upload">"الرفع إلى %1$s"</string>
     <string name="vault_m3_steps" formatted="false">"الخطوات"</string>
     <string name="vault_m3_suggest_add">"أضف %1$s"</string>
     <string name="vault_m3_suggest_backup">"نسخة احتياطية للخزنة: %1$s"</string>
@@ -2484,9 +2484,9 @@
     <string name="vault_m3_sync_cancelled" formatted="false">"تم إلغاء المزامنة. أي شيء تم الالتزام به بالفعل يبقى على هذا الهاتف."</string>
     <string name="vault_m3_sync_failed" formatted="false">"توقفت المزامنة"</string>
     <string name="vault_m3_tap_for_diff" formatted="false">"اضغط على الملف لرؤية الفرق"</string>
-    <string name="vault_m3_time_left">"~%1$s يسار"</string>
+    <string name="vault_m3_time_left">"تبقّى ~%1$s"</string>
     <string name="vault_m3_today" formatted="false">"اليوم"</string>
-    <string name="vault_m3_upload_progress" formatted="false">"تقدم التحميل"</string>
+    <string name="vault_m3_upload_progress" formatted="false">"تقدم الرفع"</string>
     <string name="vault_m3_vault_settings" formatted="false">"إعدادات الخزنة"</string>
     <string name="vault_m3_who_both" formatted="false">"كلاهما"</string>
     <string name="vault_m3_who_theirs" formatted="false">"نسختهم"</string>
@@ -2495,20 +2495,20 @@
     <string name="vault_open_in_files_failed" formatted="false">"تعذّر فتح هذا المجلد في تطبيق الملفات."</string>
     <string name="vault_repository_fallback" formatted="false">"المستودع"</string>
     <string name="vault_url_copied" formatted="false">"تم النسخ!"</string>
-    <string name="widget_m3_choose_vault" formatted="false">"اختر قبوًا"</string>
+    <string name="widget_m3_choose_vault" formatted="false">"اختر خزنة"</string>
     <string name="widget_m3_days_ago">"قبل %1$d ي"</string>
-    <string name="widget_m3_hours_ago">"%1$dh منذ"</string>
+    <string name="widget_m3_hours_ago">"قبل %1$d س"</string>
     <string name="widget_m3_in_sync" formatted="false">"متزامن"</string>
     <string name="widget_m3_list_description" formatted="false">"الخزائن الخاصة بك مع ما يجب على كل منها الضغط عليه، وزر سحب الكل."</string>
     <string name="widget_m3_list_name" formatted="false">"الخزائن"</string>
-    <string name="widget_m3_minutes_ago">"%1$dm منذ"</string>
+    <string name="widget_m3_minutes_ago">"قبل %1$d د"</string>
     <string name="widget_m3_no_vaults" formatted="false">"لا توجد خزائن حتى الآن. افتح GitSync.md لإضافة واحد."</string>
     <string name="widget_m3_now" formatted="false">"الآن"</string>
     <string name="widget_m3_pull_all_repositories" formatted="false">"سحب كافة المستودعات"</string>
     <string name="widget_m3_vault_description" formatted="false">"قبو واحد وعدد التغييرات التي يتعين عليه دفعها."</string>
-    <string name="widget_m3_vault_missing" formatted="false">"هذا القبو لم يعد موجودًا على هذا الهاتف بعد الآن."</string>
+    <string name="widget_m3_vault_missing" formatted="false">"هذه الخزنة لم تعد موجودة على هذا الهاتف."</string>
     <string name="widget_m3_vault_name" formatted="false">"الخزنة"</string>
-    <string name="widget_m3_vault_widget" formatted="false">"أداة Vault"</string>
+    <string name="widget_m3_vault_widget" formatted="false">"أداة الخزنة"</string>
     <plurals name="account_updated_days">
         <item quantity="zero">"منذ %1$d ي"</item>
         <item quantity="one">"منذ %1$d ي"</item>

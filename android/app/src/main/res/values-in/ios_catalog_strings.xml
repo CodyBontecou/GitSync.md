@@ -107,7 +107,7 @@
     <string name="adaptive_branch_local_only">"%1$s · tidak ada remote"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Batal"</string>
-    <string name="adaptive_commit_message" formatted="false">"Pesan komitmen"</string>
+    <string name="adaptive_commit_message" formatted="false">"Pesan commit"</string>
     <string name="adaptive_commit_only" formatted="false">"Hanya commit"</string>
     <string name="adaptive_commit_this_file" formatted="false">"Commit file ini"</string>
     <string name="adaptive_conflict" formatted="false">"konflik"</string>
@@ -121,8 +121,8 @@
     <string name="adaptive_no_changes" formatted="false">"Tidak ada perubahan di perangkat ini. Edit catatan dan akan muncul di sini."</string>
     <string name="adaptive_position">"%1$d dari %2$d"</string>
     <string name="adaptive_pull" formatted="false">"Pull"</string>
-    <string name="adaptive_pull_then_push" formatted="false">"Tarik, lalu dorong"</string>
-    <string name="adaptive_push" formatted="false">"Dorong"</string>
+    <string name="adaptive_pull_then_push" formatted="false">"Pull, lalu push"</string>
+    <string name="adaptive_push" formatted="false">"Push"</string>
     <string name="adaptive_rejected" formatted="false">"Remote telah bergerak. Tarik commmit-nya terlebih dahulu, lalu dorong milikmu."</string>
     <string name="adaptive_review_first" formatted="false">"Tinjau dulu"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Commit otomatis ketika saya berhenti selama 2 menit"</string>
@@ -130,7 +130,7 @@
     <string name="adaptive_split_typing" formatted="false">"mengetik…"</string>
     <string name="adaptive_split_watching">"memantau %1$s"</string>
     <string name="adaptive_sync_all" formatted="false">"Sinkronkan semua"</string>
-    <string name="adaptive_sync_all_to_push">"Sinkronkan semua, %1$d untuk dorong"</string>
+    <string name="adaptive_sync_all_to_push">"Sinkronkan semua, %1$d untuk di-push"</string>
     <string name="adaptive_this_tablet" formatted="false">"Tablet ini"</string>
     <string name="adaptive_vaults" formatted="false">"Vault"</string>
     <string name="adaptive_view" formatted="false">"Lihat"</string>
@@ -140,7 +140,7 @@
     <string name="add_access_enable" formatted="false">"Aktifkan akses"</string>
     <string name="add_access_note" formatted="false">"Tidak sekarang? Anda bisa terus menggunakan penyimpanan aplikasi."</string>
     <string name="add_access_title" formatted="false">"Izinkan akses folder lokal"</string>
-    <string name="add_accounts_add" formatted="false">"Tambahkan GitHub Akun"</string>
+    <string name="add_accounts_add" formatted="false">"Tambahkan Akun GitHub"</string>
     <string name="add_accounts_browsing" formatted="false">"Menjelajah dengan akun ini"</string>
     <string name="add_accounts_cancel" formatted="false">"Batal"</string>
     <string name="add_accounts_empty_body" formatted="false">"Repositori lokal tetap tersedia."</string>
@@ -154,16 +154,16 @@
     <string name="add_accounts_use" formatted="false">"Gunakan untuk menjelajah"</string>
     <string name="add_added" formatted="false">"Ditambahkan"</string>
     <string name="add_ago_days">"%1$d hr lalu"</string>
-    <string name="add_ago_hours">"%1$dh yang lalu"</string>
-    <string name="add_ago_minutes">"%1$dm lalu"</string>
-    <string name="add_ago_months">"%1$d yang lalu"</string>
+    <string name="add_ago_hours">"%1$d jam lalu"</string>
+    <string name="add_ago_minutes">"%1$d mnt lalu"</string>
+    <string name="add_ago_months">"%1$d bulan lalu"</string>
     <string name="add_ago_now" formatted="false">"baru saja"</string>
     <string name="add_ago_weeks">"%1$d minggu lalu"</string>
     <string name="add_ago_years">"%1$d tahun lalu"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Tidak ada"</string>
     <string name="add_auth_saved" formatted="false">"telah disimpan"</string>
-    <string name="add_auth_ssh" formatted="false">"SSH Verifikasi sertifikat TLS"</string>
+    <string name="add_auth_ssh" formatted="false">"Kunci SSH"</string>
     <string name="add_auth_token" formatted="false">"Token"</string>
     <string name="add_check_access_ro" formatted="false">"hanya baca"</string>
     <string name="add_check_access_rw" formatted="false">"baca · tulis"</string>
@@ -173,7 +173,7 @@
     <string name="add_check_app_missing">"GitHub App dari GitSync.md belum ada di %1$s. Tambahkan di GitHub dengan repo ini, lalu kembali."</string>
     <string name="add_check_checking" formatted="false">"Memeriksa…"</string>
     <string name="add_check_clone" formatted="false">"Klon vault"</string>
-    <string name="add_check_clone_obsidian" formatted="false">"Gandakan ke Obsidian"</string>
+    <string name="add_check_clone_obsidian" formatted="false">"Clone ke Obsidian"</string>
     <string name="add_check_clones_to" formatted="false">"Clone Ke"</string>
     <string name="add_check_head_blocked" formatted="false">"Ada satu hal yang perlu diperbaiki terlebih dahulu."</string>
     <string name="add_check_head_checking" formatted="false">"Memeriksa\nvault Anda."</string>
@@ -209,7 +209,7 @@
     <string name="add_clone_busy" formatted="false">"Meng-clone Repositori"</string>
     <string name="add_clone_bytes">"%1$s · %2$s"</string>
     <string name="add_clone_cancel" formatted="false">"Batal"</string>
-    <string name="add_clone_checkout" formatted="false">"Memeriksa file"</string>
+    <string name="add_clone_checkout" formatted="false">"Men-checkout file"</string>
     <string name="add_clone_choose_folder" formatted="false">"Pilih folder lain"</string>
     <string name="add_clone_cloned" formatted="false">"telah dikloning"</string>
     <string name="add_clone_continue" formatted="false">"Lanjutkan"</string>
@@ -275,7 +275,7 @@
     <string name="add_local_previous" formatted="false">"Pernah ditambahkan"</string>
     <string name="add_local_scan_app" formatted="false">"Pindai folder aplikasi"</string>
     <string name="add_local_scan_app_label" formatted="false">"folder aplikasi"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"Folder GitSync.md sudah menyimpan"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"Folder yang sudah disimpan GitSync.md"</string>
     <string name="add_local_scan_device" formatted="false">"Pindai folder perangkat"</string>
     <string name="add_local_scan_device_sub" formatted="false">"Pilih folder, seperti Dokumen atau Obsidian"</string>
     <string name="add_local_scanning">"Memindai %1$s"</string>
@@ -303,7 +303,7 @@
     <string name="add_picker_search" formatted="false">"Cari repositori"</string>
     <string name="add_picker_starred_failed" formatted="false">"Tidak dapat memuat repos yang ditandai bintang."</string>
     <string name="add_picker_title" formatted="false">"Pilih repo"</string>
-    <string name="add_publish_account" formatted="false">"GitHub Akun"</string>
+    <string name="add_publish_account" formatted="false">"Akun GitHub"</string>
     <string name="add_publish_author_email" formatted="false">"Email Penulis"</string>
     <string name="add_publish_author_name" formatted="false">"Nama Penulis"</string>
     <string name="add_publish_cancel" formatted="false">"Batal"</string>
@@ -368,7 +368,7 @@
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, server Anda sendiri."</string>
-    <string name="add_remote_label" formatted="false">"URL Jarak Jauh"</string>
+    <string name="add_remote_label" formatted="false">"URL Remote"</string>
     <string name="add_remote_name_invalid" formatted="false">"Gunakan nama tanpa / atau \\, dan bukan “.” atau “..”."</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
@@ -413,10 +413,10 @@
     <string name="add_token_sign_in" formatted="false">"Masuk"</string>
     <string name="add_token_title" formatted="false">"Token akses pribadi"</string>
     <string name="add_token_user" formatted="false">"Nama Pengguna"</string>
-    <string name="add_unlock_rail">"%1$s · %2$s · dicentang, siap untuk dikloning"</string>
+    <string name="add_unlock_rail">"%1$s · %2$s · diperiksa, siap untuk dikloning"</string>
     <string name="add_unlock_rail_cd">"%1$s, dicentang dan siap untuk dikloning dari GitHub ke Obsidian"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
-    <string name="add_unlock_rail_plain">"%1$s · dicentang, siap untuk dikloning"</string>
+    <string name="add_unlock_rail_plain">"%1$s · diperiksa, siap untuk dikloning"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
     <string name="add_url_hint" formatted="false">"HTTPS, SSH, git:// atau owner/repo. Self-hosted? Ketuk ikon kunci."</string>
     <string name="add_url_key" formatted="false">"Opsi masuk untuk host lain"</string>
@@ -441,15 +441,15 @@
     <string name="background_forget" formatted="false">"Hapus kebijakan tersimpan"</string>
     <string name="background_include" formatted="false">"Sertakan repositori ini"</string>
     <string name="background_never" formatted="false">"Belum diperiksa"</string>
-    <string name="background_pull" formatted="false">"Tarik perubahan remote secara otomatis"</string>
+    <string name="background_pull" formatted="false">"Pull perubahan remote secara otomatis"</string>
     <string name="background_push" formatted="false">"Commit dan push perubahan lokal secara otomatis"</string>
     <string name="background_push_confirm" formatted="false">"Izinkan publikasi otomatis?"</string>
     <string name="background_push_detail" formatted="false">"GitSync.md dapat memasukkan perubahan lokal ke staging, membuat commit dengan identitas penulis tiap repositori, dan mengunggahnya untuk repositori yang disertakan pada branch yang telah ditinjau. Aplikasi tidak pernah melakukan force-push, menggabungkan riwayat yang menyimpang, atau beralih branch. Menonaktifkannya menghentikan langkah berikutnya; commit dan unggahan yang selesai tetap ada."</string>
     <string name="background_queued" formatted="false">"Pemeriksaan diminta. Menunggu Android dan koneksi."</string>
     <string name="background_reload" formatted="false">"Muat ulang"</string>
-    <string name="background_reset" formatted="false">"Reset sinkronisasi latar belakang"</string>
+    <string name="background_reset" formatted="false">"Reset pengaturan Background Sync"</string>
     <string name="background_reset_detail" formatted="false">"Pengaturan sinkronisasi latar belakang yang tidak terbaca tidak dapat mengizinkan pekerjaan. Reset hanya menghapus kebijakan dan status tersimpannya serta menonaktifkan kedua mode otomatis. File repositori, akun, dan fitur sinkronisasi lain tetap disimpan. Tinjau setiap repositori sebelum menyertakannya lagi."</string>
-    <string name="background_run" formatted="false">"Periksa sekarang"</string>
+    <string name="background_run" formatted="false">"Jalankan sekarang"</string>
     <string name="background_running" formatted="false">"Memeriksa repositori…"</string>
     <string name="background_stop" formatted="false">"Hentikan pemeriksaan"</string>
     <string name="background_stopped" formatted="false">"Pemeriksaan dihentikan"</string>
@@ -502,7 +502,7 @@
     <string name="callback_result_branch">"Cabang: %1$s"</string>
     <string name="callback_result_changes">"File yang berubah: %1$s"</string>
     <string name="callback_result_commit">"Commit: %1$s"</string>
-    <string name="callback_result_pulled" formatted="false">"Perubahan jarak jauh telah ditarik."</string>
+    <string name="callback_result_pulled" formatted="false">"Perubahan remote telah di-pull."</string>
     <string name="callback_result_saved" formatted="false">"Commit Anda disimpan secara lokal. Unggahannya belum dikonfirmasi."</string>
     <string name="callback_result_skipped" formatted="false">"Tidak ada perubahan lokal yang perlu diunggah."</string>
     <string name="callback_return" formatted="false">"Kembalikan hasil ke aplikasi pemanggil"</string>
@@ -540,14 +540,14 @@
     <string name="connection_endpoint_count">"%1$d koneksi yang terikat ke endpoint disimpan. Mengedit origin mempertahankan koneksi lainnya; memilih akses publik menghapus semua kredensial tersimpan."</string>
     <string name="connection_keep_public_recovered" formatted="false">"Pertahankan akses publik · kredensial yang dipulihkan tetap tidak aktif"</string>
     <string name="connection_keep_saved" formatted="false">"Pertahankan kredensial tersimpan"</string>
-    <string name="connection_migration_fetch" formatted="false">"Alamat pengambilan"</string>
+    <string name="connection_migration_fetch" formatted="false">"Alamat fetch"</string>
     <string name="connection_migration_push" formatted="false">"Alamat pengiriman"</string>
     <string name="connection_new_basic" formatted="false">"Nama pengguna dan token baru"</string>
     <string name="connection_public_access" formatted="false">"Akses publik · tanpa kredensial"</string>
     <string name="connection_url_credentials_body" formatted="false">"Pindahkan kredensial HTTPS yang didukung ke penyimpanan terenkripsi dan hapus dari URL jarak jauh Git. Alamat pengambilan dan pengiriman yang terpisah tetap dipertahankan."</string>
     <string name="connection_url_credentials_migrate" formatted="false">"Pindahkan kredensial URL ke penyimpanan aman"</string>
     <string name="connection_url_credentials_preserve" formatted="false">"Kredensial aman yang sudah ada dan pilihan akses publik yang dibuat secara eksplisit diutamakan. Nama pengguna dan token dalam URL tidak pernah ditampilkan di sini."</string>
-    <string name="connection_url_credentials_title" formatted="false">"Kredensial dalam URL jarak jauh"</string>
+    <string name="connection_url_credentials_title" formatted="false">"Kredensial dalam URL remote"</string>
     <string name="connection_use_alternative" formatted="false">"Gunakan kredensial tersimpan alternatif"</string>
     <string name="diagnostics_action_failed" formatted="false">"Diagnostik tidak dapat menyelesaikan tindakan ini. Catatan yang ada dipertahankan."</string>
     <string name="diagnostics_all" formatted="false">"Semua"</string>
@@ -613,7 +613,7 @@
     <string name="diff_m3_vs_last_commit">"vs commit terakhir %1$s"</string>
     <string name="diff_m3_vs_nothing" formatted="false">"file baru · belum ada commit"</string>
     <string name="diff_m3_whole_file" formatted="false">"Seluruh file"</string>
-    <string name="discard_clear_staging" formatted="false">"Hapus penyiapan"</string>
+    <string name="discard_clear_staging" formatted="false">"Kosongkan staging"</string>
     <string name="discard_review_all" formatted="false">"Perubahan terlacak dan berkas baru yang tercantum di bawah akan dibuang secara permanen. Berkas yang diabaikan tetap disimpan."</string>
     <string name="discard_review_empty" formatted="false">"Tidak ada perubahan untuk dibuang."</string>
     <string name="discard_review_operation" formatted="false">"Ini juga membatalkan operasi Git yang aktif."</string>
@@ -665,9 +665,9 @@
     <string name="files_hide_hidden" formatted="false">"Sembunyikan berkas tersembunyi"</string>
     <string name="files_m3_actions_for">"Tindakan untuk %1$s"</string>
     <string name="files_m3_age_days">"%1$d hr lalu"</string>
-    <string name="files_m3_age_hours">"%1$dh yang lalu"</string>
-    <string name="files_m3_age_minutes">"%1$dm lalu"</string>
-    <string name="files_m3_age_months">"%1$d yang lalu"</string>
+    <string name="files_m3_age_hours">"%1$d jam lalu"</string>
+    <string name="files_m3_age_minutes">"%1$d mnt lalu"</string>
+    <string name="files_m3_age_months">"%1$d bulan lalu"</string>
     <string name="files_m3_age_now" formatted="false">"baru saja"</string>
     <string name="files_m3_age_weeks">"%1$d minggu lalu"</string>
     <string name="files_m3_age_years">"%1$d tahun lalu"</string>
@@ -676,7 +676,7 @@
     <string name="files_m3_delete_folder_body" formatted="false">"Hanya folder kosong yang bisa dihapus di sini."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Hapus folder?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
-    <string name="files_m3_fetch_cd">"Ambil %1$s dari jarak jauh"</string>
+    <string name="files_m3_fetch_cd">"Ambil %1$s dari remote"</string>
     <string name="files_m3_fetch_failed" formatted="false">"Tidak bisa mengambil file ini dari jarak jauh. Periksa koneksi dan masuk, lalu coba lagi."</string>
     <string name="files_m3_fetched">"%1$s berhasil diambil."</string>
     <string name="files_m3_folder_path" formatted="false">"Jalur folder"</string>
@@ -689,7 +689,7 @@
     <string name="files_m3_open_in" formatted="false">"Buka di…"</string>
     <string name="files_m3_open_in_chooser">"Buka %1$s di…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"Tidak ada aplikasi di ponsel ini yang bisa membuka file ini."</string>
-    <string name="files_m3_rename" formatted="false">"Renam"</string>
+    <string name="files_m3_rename" formatted="false">"Ganti nama"</string>
     <string name="files_m3_rename_field" formatted="false">"Nama"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -709,17 +709,17 @@
     <string name="git_m3_access_github" formatted="false">"GitHub – Masuk"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"folder lokal"</string>
-    <string name="git_m3_access_ssh" formatted="false">"SSH Verifikasi sertifikat TLS"</string>
+    <string name="git_m3_access_ssh" formatted="false">"Kunci SSH"</string>
     <string name="git_m3_age_days">"%1$dd"</string>
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"%1$d hr lalu"</string>
-    <string name="git_m3_ago_hours">"%1$dh yang lalu"</string>
-    <string name="git_m3_ago_minutes">"%1$dm lalu"</string>
+    <string name="git_m3_ago_hours">"%1$d jam lalu"</string>
+    <string name="git_m3_ago_minutes">"%1$d mnt lalu"</string>
     <string name="git_m3_ago_now" formatted="false">"baru saja"</string>
     <string name="git_m3_ahead">"%1$d di depan"</string>
     <string name="git_m3_annotated" formatted="false">"beranotasi"</string>
-    <string name="git_m3_applied_toast">"Telah diterapkan %1$s. Simpanan masih tersimpan."</string>
+    <string name="git_m3_applied_toast">"Telah diterapkan %1$s. Stash masih tersimpan."</string>
     <string name="git_m3_apply" formatted="false">"Terapkan"</string>
     <string name="git_m3_apply_help" formatted="false">"Mengembalikan perubahan dan tetap menyimpan stash."</string>
     <string name="git_m3_back_to_remote" formatted="false">"Kembali ke Remote"</string>
@@ -747,7 +747,7 @@
     <string name="git_m3_conflict_body" formatted="false">"Pilih versi yang disimpan, atau simpan keduanya dan rapikan nanti."</string>
     <string name="git_m3_conflict_progress">"Konflik %1$d dari %2$d · %3$s"</string>
     <string name="git_m3_connection" formatted="false">"Koneksi"</string>
-    <string name="git_m3_continue_retry_first" formatted="false">"Lanjutkan rebase · coba lagi pertama"</string>
+    <string name="git_m3_continue_retry_first" formatted="false">"Lanjutkan rebase · coba lagi dulu"</string>
     <string name="git_m3_create" formatted="false">"Buat"</string>
     <string name="git_m3_create_tag" formatted="false">"Buat tag"</string>
     <string name="git_m3_current" formatted="false">"Saat ini"</string>
@@ -772,15 +772,15 @@
     <string name="git_m3_discard" formatted="false">"Buang perubahan"</string>
     <string name="git_m3_disconnected" formatted="false">"Terputus"</string>
     <string name="git_m3_drop" formatted="false">"Hapus"</string>
-    <string name="git_m3_drop_cd">"Jatuhkan %1$s"</string>
+    <string name="git_m3_drop_cd">"Hapus %1$s"</string>
     <string name="git_m3_drop_help" formatted="false">"Menghapus stash tanpa menerapkannya."</string>
-    <string name="git_m3_dropped_toast">"%1$s telah dijatuhkan."</string>
+    <string name="git_m3_dropped_toast">"%1$s telah dihapus."</string>
     <string name="git_m3_edit_by_hand" formatted="false">"Edit manual"</string>
     <string name="git_m3_edit_connection" formatted="false">"Edit koneksi"</string>
     <string name="git_m3_edited_ago">"diedit %1$s"</string>
     <string name="git_m3_edited_here_deleted_there" formatted="false">"Ponsel ini mengeditnya. Sisi lain menghapusnya."</string>
     <string name="git_m3_fetch_again" formatted="false">"Ambil lagi"</string>
-    <string name="git_m3_fetch_and_push">"Ambil dan dorong: %1$s"</string>
+    <string name="git_m3_fetch_and_push">"Fetch dan push: %1$s"</string>
     <string name="git_m3_fetch_hint" formatted="false">"untuk melihat cabang baru yang didorong dari perangkat Anda yang lain."</string>
     <string name="git_m3_fetch_review_again" formatted="false">"Ambil dan tinjau lagi"</string>
     <string name="git_m3_fetch_sub" formatted="false">"Periksa GitHub untuk komit baru"</string>
@@ -796,15 +796,15 @@
     <string name="git_m3_how" formatted="false">"Bagaimana"</string>
     <string name="git_m3_in_sync" formatted="false">"Tersinkron"</string>
     <string name="git_m3_in_sync_headline" formatted="false">"Ponsel ini cocok dengan remote."</string>
-    <string name="git_m3_in_the_way" formatted="false">"Di jalan"</string>
+    <string name="git_m3_in_the_way" formatted="false">"Menghalangi"</string>
     <string name="git_m3_in_this_vault" formatted="false">"Di brankas ini"</string>
     <string name="git_m3_its_remotes" formatted="false">"Remote-nya"</string>
     <string name="git_m3_keep_backup" formatted="false">"Simpan cadangan yang terverifikasi"</string>
     <string name="git_m3_keep_backup_sub" formatted="false">"salinan dan ZIP dari folder .git"</string>
     <string name="git_m3_keep_both" formatted="false">"Simpan keduanya"</string>
     <string name="git_m3_kept_edit" formatted="false">"Diselesaikan secara manual."</string>
-    <string name="git_m3_kept_local" formatted="false">"Menjaga commit lokal yang diputar ulang."</string>
-    <string name="git_m3_kept_upstream" formatted="false">"Menjaga versi hulu."</string>
+    <string name="git_m3_kept_local" formatted="false">"Commit lokal yang diterapkan ulang dipertahankan."</string>
+    <string name="git_m3_kept_upstream" formatted="false">"Versi upstream dipertahankan."</string>
     <string name="git_m3_lfs" formatted="false">"File besar (LFS)"</string>
     <string name="git_m3_lfs_none" formatted="false">"tidak digunakan"</string>
     <string name="git_m3_lfs_value">"%1$s · %2$d terkunci"</string>
@@ -815,7 +815,7 @@
     <string name="git_m3_marker_ours" formatted="false">"Versi ponsel ini"</string>
     <string name="git_m3_marker_theirs">"Versi %1$s"</string>
     <string name="git_m3_merge" formatted="false">"Gabungkan"</string>
-    <string name="git_m3_merge_and_push" formatted="false">"Gabungkan dan kirim"</string>
+    <string name="git_m3_merge_and_push" formatted="false">"Merge dan push"</string>
     <string name="git_m3_merge_author">"Penulis merge: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"Commit Anda tetap memiliki ID mereka. Karena kedua sisi bergerak, ini membuat commit merge. File yang diedit di kedua sisi mungkin memerlukan Anda untuk memilih."</string>
     <string name="git_m3_merge_current_body" formatted="false">"Kedua sisi cocok. Tidak ada yang perlu digabungkan."</string>
@@ -828,13 +828,13 @@
     <string name="git_m3_merge_pause_note" formatted="false">"Jika kedua cabang mengubah berkas yang sama, penggabungan berhenti sehingga Anda bisa memilih apa yang disimpan di Git."</string>
     <string name="git_m3_merge_push_body">"Memperbarui %1$s dengan %2$s, lalu mendorong ke %3$s. Konflik menghentikan dorongan. Jika remote tidak mengonfirmasi, penggabungan tetap di ponsel ini dan Anda bisa mencoba lagi."</string>
     <string name="git_m3_merge_push_only_body" formatted="false">"Tidak ada yang baru di remote. Menggabungkan dan mendorong mengirimkan komit Anda."</string>
-    <string name="git_m3_merge_push_title" formatted="false">"Gabungkan dan dorong?"</string>
+    <string name="git_m3_merge_push_title" formatted="false">"Merge dan push?"</string>
     <string name="git_m3_merge_ready" formatted="false">"Semua konflik diselesaikan. Selesaikan penggabungan."</string>
     <string name="git_m3_merge_reviewing" formatted="false">"Mengambil dan meninjau apa yang ada di remote…"</string>
     <string name="git_m3_merge_sub" formatted="false">"Ambil, tinjau, lalu gabungkan"</string>
     <string name="git_m3_merging">"%1$s · menggabungkan %2$s"</string>
     <string name="git_m3_message_optional" formatted="false">"Pesan (opsional)"</string>
-    <string name="git_m3_more_files">"%1$d lebih"</string>
+    <string name="git_m3_more_files">"%1$d lagi"</string>
     <string name="git_m3_move_repository" formatted="false">"Pindahkan repositori"</string>
     <string name="git_m3_move_sub" formatted="false">"Pilih folder baru"</string>
     <string name="git_m3_never_fetched" formatted="false">"belum diambil"</string>
@@ -854,8 +854,8 @@
     <string name="git_m3_not_set" formatted="false">"Belum diatur"</string>
     <string name="git_m3_not_tracked">"%1$s · tidak terlacak"</string>
     <string name="git_m3_notes_attachments_any" formatted="false">"Catatan dan lampiran Anda"</string>
-    <string name="git_m3_nothing_new">"tidak ada yang %1$s miliki"</string>
-    <string name="git_m3_nothing_to_stash" formatted="false">"Tidak ada yang disimpan sementara."</string>
+    <string name="git_m3_nothing_new">"tidak ada yang belum dimiliki %1$s"</string>
+    <string name="git_m3_nothing_to_stash" formatted="false">"Tidak ada yang bisa di-stash."</string>
     <string name="git_m3_nothing_to_stash_body" formatted="false">"Tidak ada perubahan lokal di ponsel ini. Edit sebuah catatan dan kembali lagi untuk menyimpannya sementara."</string>
     <string name="git_m3_ok" formatted="false">"OK"</string>
     <string name="git_m3_on_this_phone" formatted="false">"Di ponsel ini"</string>
@@ -867,16 +867,16 @@
     <string name="git_m3_plain_folder_body" formatted="false">"Catatan Anda tetap di tempatnya. GitSync.md tidak lagi menyinkronkan folder ini."</string>
     <string name="git_m3_pop" formatted="false">"Keluarkan"</string>
     <string name="git_m3_pop_help" formatted="false">"Mengembalikan perubahan dan menghapus simpanan sementara."</string>
-    <string name="git_m3_popped_toast">"Melompat %1$s. Perubahan Anda kembali."</string>
+    <string name="git_m3_popped_toast">"%1$s di-pop. Perubahan Anda kembali."</string>
     <string name="git_m3_previously_added" formatted="false">"Pernah ditambahkan"</string>
-    <string name="git_m3_pull_n">"Tarik ↓%1$d"</string>
+    <string name="git_m3_pull_n">"Pull ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Hanya fast-forward"</string>
     <string name="git_m3_pull_sub_blocked" formatted="false">"Hanya maju cepat. Tidak bisa sekarang: kedua sisi bergerak"</string>
-    <string name="git_m3_pulls_from">"%1$s menarik dari dan mendorong ke"</string>
-    <string name="git_m3_push" formatted="false">"Dorong"</string>
+    <string name="git_m3_pulls_from">"%1$s melakukan pull dari dan push ke"</string>
+    <string name="git_m3_push" formatted="false">"Push"</string>
     <string name="git_m3_push_n">"Dorong ↑%1$d"</string>
-    <string name="git_m3_push_tag_cd">"Dorong %1$s ke GitHub"</string>
-    <string name="git_m3_push_to">"dorong ke %1$s"</string>
+    <string name="git_m3_push_tag_cd">"Push %1$s ke GitHub"</string>
+    <string name="git_m3_push_to">"push ke %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Siap di-push"</string>
     <string name="git_m3_ready_to_push_body">"Dorong mengirimkan %1$d commit Anda. Tidak ada yang berubah di remote sampai diterima."</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"Remote belum melihat commit Anda."</string>
@@ -905,7 +905,7 @@
     <string name="git_m3_rebase_yours">"Commit Anda untuk diputar ulang · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"Segarkan cabang"</string>
     <string name="git_m3_remote" formatted="false">"Remote"</string>
-    <string name="git_m3_remote_access">"ambil dan dorong · %1$s"</string>
+    <string name="git_m3_remote_access">"fetch dan push · %1$s"</string>
     <string name="git_m3_remote_pill" formatted="false">"remote"</string>
     <string name="git_m3_remote_reading" formatted="false">"Membaca remote dari brankas ini…"</string>
     <string name="git_m3_remove" formatted="false">"Hapus"</string>
@@ -926,8 +926,8 @@
     <string name="git_m3_result_push_confirmed" formatted="false">"GitHub mengakui commit ini."</string>
     <string name="git_m3_result_push_unconfirmed" formatted="false">"Remote tidak mengonfirmasi dorongan. Coba lagi mengirim commit yang sama tanpa menggabungkan lagi."</string>
     <string name="git_m3_result_saved_locally" formatted="false">"Commit gabungan disimpan secara lokal."</string>
-    <string name="git_m3_result_unconfirmed" formatted="false">"Disimpan di sini. Dorongan tidak selesai."</string>
-    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Digabung · belum didorong"</string>
+    <string name="git_m3_result_unconfirmed" formatted="false">"Disimpan di sini. Push tidak selesai."</string>
+    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Di-merge · belum di-push"</string>
     <string name="git_m3_retry_blocked" formatted="false">"Coba lagi commit yang terhalang"</string>
     <string name="git_m3_retry_push" formatted="false">"Coba kirim commit tersimpan lagi"</string>
     <string name="git_m3_return_to_git" formatted="false">"Kembali ke Git"</string>
@@ -940,9 +940,9 @@
     <string name="git_m3_show_more">"Tampilkan %1$d lagi"</string>
     <string name="git_m3_skip_commit" formatted="false">"Lewati commit"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"Lewati commit…"</string>
-    <string name="git_m3_staged" formatted="false">"disiapkan"</string>
+    <string name="git_m3_staged" formatted="false">"di-stage"</string>
     <string name="git_m3_starts_from">"mulai dari %1$s pada %2$s · kamu tetap di %2$s"</string>
-    <string name="git_m3_stash_changes" formatted="false">"Simpan perubahan"</string>
+    <string name="git_m3_stash_changes" formatted="false">"Stash perubahan"</string>
     <string name="git_m3_stash_explain">"Menyimpan perubahan menyimpannya dan mengatur ulang file kamu ke %1$s. Bisa dibawa kembali kapan saja."</string>
     <string name="git_m3_stash_local_note" formatted="false">"Simpanan tetap di ponsel ini. Mereka tidak pernah didorong ke GitHub."</string>
     <string name="git_m3_stash_on">"Di %1$s"</string>
@@ -963,7 +963,7 @@
     <string name="git_m3_tag_kind_help" formatted="false">"Dengan pesan, itu diberi anotasi. Biarkan kosong untuk tag ringan."</string>
     <string name="git_m3_tag_name" formatted="false">"Nama tag"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"Masukkan nama tag Git yang valid."</string>
-    <string name="git_m3_tag_pushed">"%1$s telah didorong."</string>
+    <string name="git_m3_tag_pushed">"%1$s telah di-push."</string>
     <string name="git_m3_tag_target">"pada %1$s · terbaru di %2$s"</string>
     <string name="git_m3_tags" formatted="false">"Tag"</string>
     <string name="git_m3_tags_note" formatted="false">"Commit &amp; push tidak mengirim tag. Dorong setiap tag ketika Anda menginginkannya di GitHub. Hapus hanya menghapus tag dari ponsel ini."</string>
@@ -1083,7 +1083,7 @@
     <string name="l10n_count">"%1$d"</string>
     <string name="l10n_meta_pair">"%1$s · %2$s"</string>
     <string name="l10n_not_vault_file" formatted="false">"Bukan file di brankas ini"</string>
-    <string name="l10n_push_local_branch" formatted="false">"Beralih ke cabang lokal sebelum mendorong"</string>
+    <string name="l10n_push_local_branch" formatted="false">"Beralih ke branch lokal sebelum melakukan push"</string>
     <string name="l10n_removed_count">"−%1$d"</string>
     <string name="l10n_save_conditions" formatted="false">"Tidak dapat menyimpan kondisi Background Sync"</string>
     <string name="l10n_save_default_author" formatted="false">"Tidak dapat menyimpan penulis default"</string>
@@ -1263,10 +1263,10 @@
     <string name="m3home_badge_to_pull">"↓%1$d untuk di-pull"</string>
     <string name="m3home_badge_to_push">"↑%1$d untuk di-push"</string>
     <string name="m3home_badge_unreadable" formatted="false">"Tidak bisa dibaca"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub Akun"</string>
+    <string name="m3home_cred_github" formatted="false">"Akun GitHub"</string>
     <string name="m3home_cred_local" formatted="false">"di ponsel ini"</string>
     <string name="m3home_cred_public" formatted="false">"publik"</string>
-    <string name="m3home_cred_ssh" formatted="false">"SSH Verifikasi sertifikat TLS"</string>
+    <string name="m3home_cred_ssh" formatted="false">"Kunci SSH"</string>
     <string name="m3home_cred_token" formatted="false">"token"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Ponsel dan GitHub, belum ada yang perlu disinkronkan"</string>
     <string name="m3home_empty_rail_nothing" formatted="false">"tidak ada yang perlu disinkronkan"</string>
@@ -1328,15 +1328,15 @@
     <string name="m3home_sync_all" formatted="false">"Sinkronkan semua"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
     <string name="m3home_sync_busy" formatted="false">"Tarik semua sudah berjalan. Coba lagi ketika selesai."</string>
-    <string name="m3home_sync_done">"Tersinkronisasi · ditarik %1$d · didorong %2$d"</string>
+    <string name="m3home_sync_done">"Tersinkronisasi · di-pull %1$d · di-push %2$d"</string>
     <string name="m3home_sync_failed">"Tidak bisa menyinkronkan %1$s"</string>
     <string name="m3home_sync_start_failed" formatted="false">"Sinkronisasi semua tidak bisa dimulai. Periksa daftar brankas Anda di Pengaturan."</string>
     <string name="m3home_syncing" formatted="false">"menyinkronkan"</string>
     <string name="m3home_syncing_meta">"%1$d dari %2$d"</string>
     <string name="m3home_time_days">"%1$d hr lalu"</string>
-    <string name="m3home_time_hours">"%1$dh yang lalu"</string>
+    <string name="m3home_time_hours">"%1$d jam lalu"</string>
     <string name="m3home_time_minutes_long">"%1$d mnt lalu"</string>
-    <string name="m3home_time_minutes_short">"%1$dm lalu"</string>
+    <string name="m3home_time_minutes_short">"%1$d mnt lalu"</string>
     <string name="m3home_time_now" formatted="false">"baru saja"</string>
     <string name="m3home_time_yesterday" formatted="false">"kemarin"</string>
     <string name="m3home_unpin" formatted="false">"Lepas sematan"</string>
@@ -1444,7 +1444,7 @@
     <string name="paywall_unreachable_auth" formatted="false">"Remote menolak kredensial ini. Periksa metode masuk, lalu periksa lagi."</string>
     <string name="paywall_unreachable_network" formatted="false">"GitSync.md tidak dapat menjangkau remote. Periksa alamat dan koneksi Anda, lalu periksa lagi."</string>
     <string name="paywall_unreachable_not_found" formatted="false">"Tidak ada repositori di alamat ini. Periksa URL, lalu periksa lagi."</string>
-    <string name="publication_accounts" formatted="false">"GitHub Akun"</string>
+    <string name="publication_accounts" formatted="false">"Akun GitHub"</string>
     <string name="publication_adopt" formatted="false">"Gunakan Repositori"</string>
     <string name="publication_adopt_title" formatted="false">"Gunakan repositori ini?"</string>
     <string name="publication_adopt_warning">"GitHub memiliki %1$s/%2$s (%3$s), ID repositori %4$d. Nama yang cocok tidak membuktikan bahwa percobaan ini membuatnya. Gunakan repositori kosong ini untuk commit tersimpan Anda?\n\n%5$s"</string>
@@ -1477,27 +1477,27 @@
     <string name="publication_work_save" formatted="false">"Menyimpan tinjauan Anda…"</string>
     <string name="pull_all_attention" formatted="false">"Pull selesai; sebagian konten LFS perlu diunduh. Buka Git LFS untuk mencoba lagi."</string>
     <string name="pull_all_back" formatted="false">"Kembali"</string>
-    <string name="pull_all_background_attention" formatted="false">"Tarik semua memerlukan perhatian. Ketuk untuk meninjau ringkasan tersimpan."</string>
-    <string name="pull_all_background_busy" formatted="false">"Tarik semua sudah berjalan. Buka Tarik semua untuk menghentikan atau meninjau progres."</string>
-    <string name="pull_all_background_complete" formatted="false">"Tarik semua selesai. Tinjau ringkasan tersimpan."</string>
+    <string name="pull_all_background_attention" formatted="false">"Pull semua memerlukan perhatian. Ketuk untuk meninjau ringkasan tersimpan."</string>
+    <string name="pull_all_background_busy" formatted="false">"Pull semua sudah berjalan. Buka Pull semua untuk menghentikan atau meninjau progres."</string>
+    <string name="pull_all_background_complete" formatted="false">"Pull semua selesai. Tinjau ringkasan tersimpan."</string>
     <string name="pull_all_background_counts">"Diperbarui: %1$d · Terkini: %2$d · Perhatian LFS: %3$d · Terblokir: %4$d · Gagal: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"Tarik semua berjalan tanpa membuka aplikasi. Pilih Hentikan agar repositori yang tersisa tidak dimulai."</string>
-    <string name="pull_all_background_title" formatted="false">"Tarik semua di latar belakang"</string>
+    <string name="pull_all_background_running" formatted="false">"Pull semua berjalan tanpa membuka aplikasi. Pilih Hentikan agar repositori yang tersisa tidak dimulai."</string>
+    <string name="pull_all_background_title" formatted="false">"Pull semua di latar belakang"</string>
     <string name="pull_all_current" formatted="false">"Tidak ada perubahan masuk"</string>
     <string name="pull_all_empty" formatted="false">"Tidak ada repositori lokal untuk ditarik. Kloning atau impor repositori terlebih dahulu."</string>
-    <string name="pull_all_failed" formatted="false">"Tarik semua tidak dapat dimulai. Periksa setelan repositori dan coba lagi."</string>
+    <string name="pull_all_failed" formatted="false">"Pull semua tidak dapat dimulai. Periksa setelan repositori dan coba lagi."</string>
     <string name="pull_all_progress">"Repositori diperiksa: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Hentikan penarikan semua"</string>
+    <string name="pull_all_stop" formatted="false">"Hentikan pull semua"</string>
     <string name="pull_all_stopping" formatted="false">"Menghentikan setelah operasi saat ini…"</string>
-    <string name="pull_all_title" formatted="false">"Tarik semua"</string>
+    <string name="pull_all_title" formatted="false">"Pull semua"</string>
     <string name="pull_all_widget_description" formatted="false">"Ambil pembaruan dan lakukan fast-forward pada semua repositori lokal tanpa membuka GitSync.md."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Hanya pengambilan dan fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
-    <string name="pullall_m3_again" formatted="false">"Tarik semua lagi"</string>
+    <string name="pullall_m3_again" formatted="false">"Pull semua lagi"</string>
     <string name="pullall_m3_attention_blocked" formatted="false">"Tetap tidak berubah. Commit atau simpan perubahan lokal terlebih dahulu."</string>
     <string name="pullall_m3_attention_failed" formatted="false">"Tidak bisa menarik dengan aman. Periksa koneksi dan akses folder."</string>
     <string name="pullall_m3_attention_lfs" formatted="false">"Telah ditarik. Beberapa file Git LFS masih perlu diunduh."</string>
-    <string name="pullall_m3_background" formatted="false">"Tarik semua di latar belakang"</string>
+    <string name="pullall_m3_background" formatted="false">"Pull semua di latar belakang"</string>
     <string name="pullall_m3_blocked" formatted="false">"Tetap tidak berubah. Commit atau simpan perubahan lokal, atau selesaikan operasi Git yang terbuka, lalu coba lagi."</string>
     <string name="pullall_m3_clear" formatted="false">"Hapus ringkasan latar belakang"</string>
     <string name="pullall_m3_clear_body" formatted="false">"Ini menghapus ringkasan latar belakang terbaru. Brankas dan pengaturan Anda tetap seperti semula. Pekerjaan yang terhenti tidak akan dimulai ulang secara otomatis."</string>
@@ -1514,7 +1514,7 @@
     <string name="pullall_m3_item_failed" formatted="false">"Tidak bisa menarik dengan aman. Periksa koneksi dan akses folder, lalu lihat Git untuk perbedaan."</string>
     <string name="pullall_m3_lfs" formatted="false">"Telah ditarik. Beberapa file Git LFS masih perlu diunduh. Buka Git LFS untuk mencoba lagi."</string>
     <string name="pullall_m3_not_run" formatted="false">"Tidak dijalankan"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Progres tarik semua"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Progres pull semua"</string>
     <string name="pullall_m3_pulling" formatted="false">"Melakukan pull…"</string>
     <string name="pullall_m3_running" formatted="false">"Tarik semua sedang berjalan tanpa membuka aplikasi. Sisanya berhenti ketika Anda mengetuk Berhenti."</string>
     <string name="pullall_m3_scope" formatted="false">"Ambil dan percepat setiap penyimpanan di ponsel ini. Tarik semua tahap, comit, atau dorong perubahan Anda yang belum pernah dilakukan."</string>
@@ -1523,11 +1523,11 @@
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
     <string name="pullall_m3_start" formatted="false">"Pull semua"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Tarik semua tidak dapat dimulai. Periksa pengaturan penyimpanan Anda dan coba lagi."</string>
-    <string name="pullall_m3_stop" formatted="false">"Hentikan penarikan semua"</string>
+    <string name="pullall_m3_stop" formatted="false">"Hentikan pull semua"</string>
     <string name="pullall_m3_stopped" formatted="false">"Berhenti. Penyimpanan yang sedang ditarik mungkin telah selesai, jadi periksa statusnya sebelum mencoba lagi. Sisanya belum dimulai."</string>
-    <string name="pullall_m3_stopping" formatted="false">"Berhenti setelah penyimpanan ini…"</string>
+    <string name="pullall_m3_stopping" formatted="false">"Berhenti setelah vault ini…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget dan ubin Pengaturan Cepat"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nTarik semua"</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nPull semua"</string>
     <string name="pullall_m3_title" formatted="false">"Pull semua"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Ringkasan latar belakang yang disimpan tidak dapat dibaca dan tetap disimpan. Hapus sebelum memulai proses latar belakang lain."</string>
     <string name="pullall_m3_updated" formatted="false">"Diperbarui dari remote"</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"Sudah memasang Aplikasi GitHub?"</string>
     <string name="push_existing_account" formatted="false">"Nama pengguna atau organisasi GitHub"</string>
     <string name="push_existing_connect" formatted="false">"Hubungkan instalasi yang ada"</string>
-    <string name="push_failed" formatted="false">"Sinkronisasi melalui notifikasi tidak dapat menyelesaikan tindakan ini. Periksa notifikasi, koneksi jaringan, dan akses GitHub, lalu segarkan koneksi. File lokal dipertahankan."</string>
+    <string name="push_failed" formatted="false">"Push Sync tidak dapat menyelesaikan tindakan ini. Periksa notifikasi, koneksi jaringan, dan akses GitHub, lalu segarkan koneksi. File lokal dipertahankan."</string>
     <string name="push_link" formatted="false">"Hubungkan GitHub"</string>
     <string name="push_manage_github" formatted="false">"Kelola di GitHub"</string>
     <string name="push_no_connections" formatted="false">"Hubungkan akun atau organisasi GitHub untuk memilih repositori yang boleh mengirim pembaruan."</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"Tautan ini tidak dapat dibuka. Periksa browser atau pengaturan Android dan coba lagi."</string>
     <string name="push_open_settings" formatted="false">"Buka pengaturan notifikasi"</string>
     <string name="push_owner" formatted="false">"Masuk sebagai pemilik akun pribadi atau pemilik organisasi untuk menghubungkan instalasi tersebut."</string>
-    <string name="push_permission" formatted="false">"Izinkan notifikasi di Pengaturan Android sebelum mengaktifkan sinkronisasi melalui notifikasi."</string>
+    <string name="push_permission" formatted="false">"Izinkan notifikasi di Pengaturan Android sebelum mengaktifkan Push Sync."</string>
     <string name="push_refresh" formatted="false">"Segarkan koneksi"</string>
     <string name="push_registered" formatted="false">"Perangkat terdaftar untuk notifikasi."</string>
     <string name="push_registration_pending" formatted="false">"Pendaftaran notifikasi tertunda. Segarkan koneksi saat terhubung ke jaringan."</string>
     <string name="push_result">"Diperiksa: %1$d · Diperbarui: %2$d · Perlu ditinjau: %3$d"</string>
     <string name="push_result_current" formatted="false">"Sudah terkini"</string>
     <string name="push_result_review" formatted="false">"Perlu ditinjau sebelum dapat diperbarui"</string>
-    <string name="push_scope" formatted="false">"Hubungkan aplikasi GitHub milik GitSync.md untuk menerima pembaruan repositori. Salinan kerja yang cocok tanpa perubahan lokal dapat mengambil pembaruan dan melakukan fast-forward di latar belakang. Ketuk notifikasi untuk memeriksa lagi. Sinkronisasi melalui notifikasi tidak pernah membuat commit, mengunggah perubahan, atau mengganti cabang; perubahan lokal dan riwayat yang menyimpang perlu Anda tinjau."</string>
+    <string name="push_scope" formatted="false">"Hubungkan aplikasi GitHub milik GitSync.md untuk menerima pembaruan repositori. Salinan kerja yang cocok tanpa perubahan lokal dapat mengambil pembaruan dan melakukan fast-forward di latar belakang. Ketuk notifikasi untuk memeriksa lagi. Push Sync tidak pernah membuat commit, mengunggah perubahan, atau mengganti cabang; perubahan lokal dan riwayat yang menyimpang perlu Anda tinjau."</string>
     <string name="push_selected_repositories" formatted="false">"Repositori yang dipilih"</string>
     <string name="push_stopped" formatted="false">"Pemeriksaan ini dihentikan. Pekerjaan yang sudah dikirim ke Git mungkin telah selesai; tinjau repositori sebelum mencoba lagi."</string>
     <string name="push_suspended" formatted="false">"Akses GitHub ditangguhkan"</string>
-    <string name="push_title" formatted="false">"Sinkronisasi melalui notifikasi"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"Notifikasi push tidak tersedia dalam build ini."</string>
     <string name="push_unlink" formatted="false">"Hapus koneksi"</string>
-    <string name="push_unlink_scope" formatted="false">"Hapus perutean sinkronisasi melalui notifikasi untuk instalasi GitHub ini di perangkat ini? Tindakan ini tidak menghapus instalasi aplikasi GitHub. Gunakan Kelola di GitHub untuk mengubah akses repositorinya atau menghapus instalasinya."</string>
+    <string name="push_unlink_scope" formatted="false">"Hapus perutean Push Sync untuk instalasi GitHub ini di perangkat ini? Tindakan ini tidak menghapus instalasi aplikasi GitHub. Gunakan Kelola di GitHub untuk mengubah akses repositorinya atau menghapus instalasinya."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"Terima penghapusan lokal"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"Terima penghapusan upstream"</string>
     <string name="rebase_checkout_review_required" formatted="false">"Pemulihan checkout berubah atau tidak dapat dibaca. Tinjau pekerjaan lokal sebelum menggunakan alat Git atau membatalkan rebase."</string>
@@ -1581,26 +1581,26 @@
     <string name="remote_merge_in_flight" formatted="false">"Menyelesaikan tindakan Git…"</string>
     <string name="remote_merge_incoming_oid">"Commit masuk: %1$s"</string>
     <string name="remote_merge_local_oid">"Commit lokal: %1$s"</string>
-    <string name="remote_merge_title" formatted="false">"Gabungkan dengan jarak jauh"</string>
+    <string name="remote_merge_title" formatted="false">"Merge dengan remote"</string>
     <string name="remote_merge_upstream">"Dari upstream: %1$s"</string>
     <string name="remote_normalized_target">"Alamat repositori: %1$s"</string>
-    <string name="repository_actions_behind" formatted="false">"Tarik commit masuk sebelum melakukan push."</string>
+    <string name="repository_actions_behind" formatted="false">"Pull commit masuk sebelum melakukan push."</string>
     <string name="repository_actions_blocked" formatted="false">"Tindakan memerlukan perhatian"</string>
     <string name="repository_actions_branch">"Branch: %1$s\nCommit yang ditinjau: %2$s"</string>
     <string name="repository_actions_cancel" formatted="false">"Batal"</string>
     <string name="repository_actions_changes">"Jalur yang berubah: %1$d"</string>
     <string name="repository_actions_confirm" formatted="false">"Jalankan sekali"</string>
     <string name="repository_actions_destination">"Upstream: %1$s / %2$s"</string>
-    <string name="repository_actions_destination_none" formatted="false">"Hulu: tidak ada"</string>
+    <string name="repository_actions_destination_none" formatted="false">"Upstream: tidak ada"</string>
     <string name="repository_actions_dirty" formatted="false">"Perubahan lokal mencegah penarikan commit masuk. Commit atau stash perubahan tersebut terlebih dahulu."</string>
     <string name="repository_actions_diverged" formatted="false">"Riwayat lokal dan remote telah menyimpang. Pilih merge atau rebase secara eksplisit di kontrol Git."</string>
     <string name="repository_actions_failed" formatted="false">"Tidak dapat menyelesaikan tindakan. Periksa koneksi, akun, kepercayaan, dan akses folder, lalu tinjau status saat ini sebelum mencoba lagi."</string>
     <string name="repository_actions_local_saved" formatted="false">"Commit lokal disimpan; unggahan belum dikonfirmasi. Tinjau status saat ini dan coba lagi untuk mengunggah commit tersebut."</string>
     <string name="repository_actions_message" formatted="false">"Pesan commit"</string>
     <string name="repository_actions_no_changes" formatted="false">"Tidak ada commit untuk diunggah"</string>
-    <string name="repository_actions_pull" formatted="false">"Tarik repositori"</string>
-    <string name="repository_actions_pulled" formatted="false">"Perubahan masuk telah ditarik"</string>
-    <string name="repository_actions_push" formatted="false">"Kirim repositori"</string>
+    <string name="repository_actions_pull" formatted="false">"Pull repositori"</string>
+    <string name="repository_actions_pulled" formatted="false">"Perubahan masuk telah di-pull"</string>
+    <string name="repository_actions_push" formatted="false">"Push repositori"</string>
     <string name="repository_actions_pushed" formatted="false">"Commit diunggah"</string>
     <string name="repository_actions_reload" formatted="false">"Muat ulang repositori"</string>
     <string name="repository_actions_remote_missing" formatted="false">"Branch upstream yang dikonfigurasi tidak ada di server. Tinjau kontrol Git."</string>
@@ -1611,7 +1611,7 @@
     <string name="repository_actions_stop" formatted="false">"Hentikan tindakan"</string>
     <string name="repository_actions_stopped" formatted="false">"Dihentikan. Operasi Git mungkin sudah selesai atau telah mengunggah. Tinjau status saat ini sebelum mencoba lagi; commit dan file yang disimpan tetap dipertahankan."</string>
     <string name="repository_actions_sync" formatted="false">"Sinkronkan repositori"</string>
-    <string name="repository_actions_synced" formatted="false">"Perubahan ditarik dan dikirim"</string>
+    <string name="repository_actions_synced" formatted="false">"Sudah di-pull dan di-push"</string>
     <string name="repository_actions_title" formatted="false">"Tindakan repositori"</string>
     <string name="repository_actions_unconfigured" formatted="false">"Konfigurasikan branch upstream remote di kontrol Git sebelum menjalankan tindakan ini."</string>
     <string name="repository_actions_unsafe" formatted="false">"Beralih ke branch lokal dan selesaikan operasi Git atau konflik yang aktif terlebih dahulu."</string>
@@ -1652,17 +1652,17 @@
     <string name="resolve_local_commit_merge" formatted="false">"Commit &amp; merge"</string>
     <string name="resolve_local_committing" formatted="false">"Meng-commit perubahan lokal…"</string>
     <string name="resolve_local_default_message" formatted="false">"Perubahan lokal dari GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"Pesan komitmen"</string>
+    <string name="resolve_local_message_label" formatted="false">"Pesan commit"</string>
     <string name="resolve_local_superseded" formatted="false">"Repositori yang dipilih berubah. Tinjau kembali perubahan lokal."</string>
     <string name="resolve_local_title" formatted="false">"Editan lokal menghalangi pull ini"</string>
     <string name="settings_folder_unavailable" formatted="false">"Akses folder memerlukan perhatian"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"Akun GitHub"</string>
     <string name="settings_m3_app_storage" formatted="false">"Penyimpanan aplikasi"</string>
-    <string name="settings_m3_author_account_meta">"%1$s · belum ada yang disimpan di laci ini"</string>
+    <string name="settings_m3_author_account_meta">"%1$s · belum ada yang disimpan di vault ini"</string>
     <string name="settings_m3_author_account_meta_global">"%1$s · belum ada default yang disimpan"</string>
     <string name="settings_m3_author_changed" formatted="false">"Penulis ini diubah di luar GitSync.md, mungkin oleh Git di Mac Anda. Muat ulang untuk melihat apa yang dikatakannya sekarang."</string>
-    <string name="settings_m3_author_default" formatted="false">"Nilai Defaun"</string>
+    <string name="settings_m3_author_default" formatted="false">"DEFAULT"</string>
     <string name="settings_m3_author_email" formatted="false">"Email Penulis"</string>
     <string name="settings_m3_author_from_account" formatted="false">"Dari akun GitHub Anda"</string>
     <string name="settings_m3_author_global_subtitle" formatted="false">"Setiap laci tanpa penulisnya sendiri"</string>
@@ -1675,7 +1675,7 @@
     <string name="settings_m3_author_override" formatted="false">"Timpa"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"Pembaruan dari GitSync.md"</string>
     <string name="settings_m3_author_preview_meta">"%1$s &lt;%2$s&gt; · sekarang"</string>
-    <string name="settings_m3_author_preview_title" formatted="false">"Komit berikutnya Anda akan membaca"</string>
+    <string name="settings_m3_author_preview_title" formatted="false">"Commit berikutnya akan berbunyi"</string>
     <string name="settings_m3_author_reading" formatted="false">"Membaca konfigurasi Git vault ini…"</string>
     <string name="settings_m3_author_save" formatted="false">"Simpan penulis"</string>
     <string name="settings_m3_author_save_note" formatted="false">"Menyimpan menutup halaman ini. Tidak ada yang dikomit."</string>
@@ -1704,16 +1704,16 @@
     <string name="settings_m3_bg_never" formatted="false">"Tidak akan pernah"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Belum ada jalankan. Android memulai pemeriksaan pertama dalam sekitar 15 menit."</string>
     <string name="settings_m3_bg_nudge" formatted="false">"Dapatkan pemberitahuan saat GitHub berubah"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"Ikut. Penarikan bisa dimulai segera."</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"Opsional. Pull bisa langsung dimulai."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"Hanya saat"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Hanya fast-forward"</string>
-    <string name="settings_m3_bg_push_sub" formatted="false">"Berhenti jika jarak jauh bergerak lebih dulu"</string>
+    <string name="settings_m3_bg_push_sub" formatted="false">"Berhenti jika remote berubah lebih dulu"</string>
     <string name="settings_m3_bg_recent" formatted="false">"Proses terbaru"</string>
     <string name="settings_m3_bg_run_failed">"%1$s tidak bisa sinkron"</string>
     <string name="settings_m3_bg_run_local_edits">"%1$s dilewati: suntingan lokal"</string>
     <string name="settings_m3_bg_run_offline">"%1$s menunggu koneksi"</string>
     <string name="settings_m3_bg_run_power">"%1$s menunggu pengisian daya"</string>
-    <string name="settings_m3_bg_run_pushed" formatted="false">"↑ didorong"</string>
+    <string name="settings_m3_bg_run_pushed" formatted="false">"↑ di-push"</string>
     <string name="settings_m3_bg_run_review">"%1$s perlu ditinjau"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s dilewati: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s menunggu Wi-Fi"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"App"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"Bersih"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Hapus"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Salin entri yang terlihat"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"EROR"</string>
@@ -1816,7 +1816,7 @@
     <string name="settings_m3_off" formatted="false">"nonaktif"</string>
     <string name="settings_m3_on" formatted="false">"aktif"</string>
     <string name="settings_m3_perk_nudge_body" formatted="false">"Push GitHub mendorong aplikasi dalam hitungan detik."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Tarik instan dengan Push Sync"</string>
+    <string name="settings_m3_perk_nudge_title" formatted="false">"Pull instan dengan Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Hanya fast-forward. Hal yang tidak biasa menunggu Anda."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull di latar belakang"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Nonaktif secara default. Anda memilih vault mana yang dipublikasikan."</string>
@@ -1840,13 +1840,13 @@
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · Pembaruan repositori · sekarang"</string>
     <string name="settings_m3_push_example_note" formatted="false">"Pribadi di layar kunci. Jika vault sudah bersih, itu sudah ditarik saat Anda melihat ini."</string>
     <string name="settings_m3_push_example_repo" formatted="false">"pemilik/vault"</string>
-    <string name="settings_m3_push_example_title" formatted="false">"Dorongan terlihat seperti ini"</string>
+    <string name="settings_m3_push_example_title" formatted="false">"Pengingat terlihat seperti ini"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"Masuk sebagai pemilik akun, atau pemilik organisasi. Aplikasi mempertahankan akses repositori saat ini."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"Sebuah tab browser terbuka. Pilih akun dan repositori mana yang dapat dilihat aplikasi, lalu kembali. Layar ini memeriksa lagi saat Anda kembali."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"Selesaikan di GitHub"</string>
     <string name="settings_m3_push_intro" formatted="false">"Hubungkan GitSync.md GitHub App dan sebuah push ke GitHub mendorong telepon ini dalam hitungan detik. Brankas bersih mengambil dan memajukan sendiri. Ketuk notifikasi untuk memeriksa lagi."</string>
-    <string name="settings_m3_push_never" formatted="false">"Sinkronisasi Push tidak pernah"</string>
+    <string name="settings_m3_push_never" formatted="false">"Push Sync tidak pernah"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"Komit"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Perubahan lokal dan riwayat terpisah menunggu Anda di brankas."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"Menggabungkan riwayat terpisah"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"Hasil mendarat di sini dan dalam notifikasi"</string>
     <string name="settings_m3_sc_branch">"Branch %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"Cabang %1$s · ditinjau %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"Bersih"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Hapus"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Bersihkan hasil yang tersimpan"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Hanya pengambilan dan fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1883,16 +1883,16 @@
     <string name="settings_m3_sc_new_title" formatted="false">"Pintasan baru untuk satu brankas"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Tidak ada tautan yang diberi otorisasi. Aplikasi seperti Obsidian atau Shortcuts dapat memintanya."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"Belum ada pintasan peluncur. Pilih brankas dan tindakan di atas."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Buka Tarik Semua"</string>
-    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Tarik setiap brankas sekarang dan lihat setiap hasil"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"Buka Pull semua"</string>
+    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Pull setiap vault sekarang dan lihat setiap hasil"</string>
     <string name="settings_m3_sc_pin_consent">"Setiap ketukan menjalankan ini sekali, tanpa bertanya lagi. Ini tetap terikat pada %1$s, cabang %2$s, dan akun ini. Jika salah satu dari itu berubah, pintasan berhenti dan Anda membuat yang baru. Cabut kapan saja di sini."</string>
     <string name="settings_m3_sc_pin_writes">"Commit dengan “%1$s” dan unggah setiap perubahan setiap ketukan."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Disematkan"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"Pull semua"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"Setiap ketukan menarik setiap brankas sekali. Tidak ada yang dikomit atau diunggah. Hasil menunggu di Tarik Semua."</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"Setiap ketukan menarik setiap brankas sekali. Tidak ada yang dikomit atau diunggah. Hasil menunggu di Pull semua."</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull semua repositori"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Tarik Semua, tanpa membuka aplikasi"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Pull semua, tanpa membuka aplikasi"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Hanya pengambilan dan fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit &amp; push"</string>
     <string name="settings_m3_sc_push_sub" formatted="false">"Mengkomit setiap perubahan, kemudian mengunggah"</string>
@@ -1903,7 +1903,7 @@
     <string name="settings_m3_sc_revoke" formatted="false">"Cabut"</string>
     <string name="settings_m3_sc_revoke_body" formatted="false">"Menghentikan aksi Git. Ikonnya mungkin tetap ada di layar beranda Anda, berwarna abu-abu, hingga Anda menghapusnya. Pintasan baru perlu disetujui lagi."</string>
     <string name="settings_m3_sc_revoke_link" formatted="false">"Cabut izin tautan"</string>
-    <string name="settings_m3_sc_revoke_title" formatted="false">"Batalkan pintasan ini?"</string>
+    <string name="settings_m3_sc_revoke_title" formatted="false">"Cabut pintasan ini?"</string>
     <string name="settings_m3_sc_revoked" formatted="false">"Izin dicabut"</string>
     <string name="settings_m3_sc_run_once" formatted="false">"Jalankan sekali sekarang"</string>
     <string name="settings_m3_sc_runs_closed" formatted="false">"Berjalan tanpa membuka GitSync.md"</string>
@@ -1911,11 +1911,11 @@
     <string name="settings_m3_sc_status" formatted="false">"Baca status"</string>
     <string name="settings_m3_sc_status_sub" formatted="false">"Tidak ada jaringan. Menunjukkan apa yang berubah."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Sinkronkan"</string>
-    <string name="settings_m3_sc_sync_sub" formatted="false">"Tarik dulu, lalu komit &amp; dorong"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"tarik turun Pengaturan Cepat › Edit › seret masuk Tarik Semua."</string>
-    <string name="settings_m3_sc_tile_lead" formatted="false">"Ubahan:"</string>
+    <string name="settings_m3_sc_sync_sub" formatted="false">"Pull dulu, lalu commit &amp; push"</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"tarik turun Pengaturan Cepat › Edit › seret masuk Pull semua."</string>
+    <string name="settings_m3_sc_tile_lead" formatted="false">"Ubin:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widget &amp; pintasan"</string>
-    <string name="settings_m3_sc_upstream">"Hulu %1$s / %2$s"</string>
+    <string name="settings_m3_sc_upstream">"Upstream %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Menunggu peluncur"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"tekan lama layar beranda Anda › Widget › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Widget:"</string>
@@ -1935,7 +1935,7 @@
     <string name="settings_m3_unlocked" formatted="false">"Terbuka"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"Buka Obsidian di pagi hari dan semuanya sudah ada."</string>
     <string name="settings_m3_upgrade_illustration" formatted="false">"Telepon terkunci menarik dan mendorong dengan GitHub semalaman"</string>
-    <string name="settings_m3_upgrade_last_run">"%1$s · ditarik %2$d · didorong %3$d"</string>
+    <string name="settings_m3_upgrade_last_run">"%1$s · di-pull %2$d · di-push %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"telepon terkunci"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"Termasuk dengan GitSync.md. Android menentukan kapan pekerjaan latar belakang berjalan; ini hanya upaya terbaik. Penghemat baterai dapat menunda pekerjaan tersebut."</string>
     <string name="settings_m3_upgrade_pull" formatted="false">"Pull di latar belakang"</string>
@@ -1948,7 +1948,7 @@
     <string name="settings_m3_vault_delete_title" formatted="false">"Hapus brankas &amp; hapus file?"</string>
     <string name="settings_m3_vault_display_name" formatted="false">"Nama tampilan"</string>
     <string name="settings_m3_vault_display_name_hint" formatted="false">"Biarkan kosong untuk menggunakan nama brankas itu sendiri."</string>
-    <string name="settings_m3_vault_errors" formatted="false">"error · 7h"</string>
+    <string name="settings_m3_vault_errors" formatted="false">"error · 7 hr"</string>
     <string name="settings_m3_vault_files" formatted="false">"file"</string>
     <string name="settings_m3_vault_folder" formatted="false">"Folder"</string>
     <string name="settings_m3_vault_group" formatted="false">"Vault ini"</string>
@@ -1956,7 +1956,7 @@
     <string name="settings_m3_vault_health_attention" formatted="false">"Perlu diperiksa"</string>
     <string name="settings_m3_vault_health_good" formatted="false">"bagus"</string>
     <string name="settings_m3_vault_include" formatted="false">"Sertakan dalam Background Sync"</string>
-    <string name="settings_m3_vault_include_review" formatted="false">"Meninjau cabang dan jarak jauh terlebih dahulu"</string>
+    <string name="settings_m3_vault_include_review" formatted="false">"Meninjau branch dan remote terlebih dahulu"</string>
     <string name="settings_m3_vault_include_sub">"Hanya cabang %1$s, mengikuti %2$s/%3$s"</string>
     <string name="settings_m3_vault_include_title" formatted="false">"Sertakan di Background Sync?"</string>
     <string name="settings_m3_vault_last_check">"pemeriksaan latar belakang terakhir %1$s · %2$s"</string>
@@ -1969,7 +1969,7 @@
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md berhenti menampilkannya. Folder ini tidak dikelola oleh GitSync.md, jadi file dan riwayat Git tetap berada di tempatnya."</string>
     <string name="settings_m3_vault_remove_title" formatted="false">"Hapus brankas ini?"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"Tambahkan pintasan ke layar utama"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Tarik atau komit &amp; dorong dalam satu ketukan"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Pull atau commit &amp; push dalam satu ketukan"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"Berhenti melacak — simpan file"</string>
     <string name="settings_m3_vault_title" formatted="false">"Pengaturan vault"</string>
     <string name="settings_m3_whats_new" formatted="false">"Yang baru"</string>
@@ -1983,9 +1983,9 @@
     <string name="shortcut_background_option" formatted="false">"Jalankan tanpa membuka GitSync.md"</string>
     <string name="shortcut_background_running" formatted="false">"Tindakan pintasan berjalan"</string>
     <string name="shortcut_m3_add_vault" formatted="false">"Tambah vault"</string>
-    <string name="shortcut_m3_commit_push">"%1$s: Komit &amp; dorong"</string>
+    <string name="shortcut_m3_commit_push">"%1$s: Commit &amp; push"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit &amp; push"</string>
-    <string name="shortcut_m3_pull">"%1$s: Tarik"</string>
+    <string name="shortcut_m3_pull">"%1$s: Pull"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
     <string name="shortcut_results_clear_scope" formatted="false">"Hapus hasil eksekusi pintasan dan callback yang disimpan. Otorisasinya tidak berubah. Tindakan yang terputus tidak akan dijalankan ulang otomatis."</string>
     <string name="shortcut_results_unavailable" formatted="false">"Hasil pintasan tersimpan tidak dapat dibaca. Otorisasi tetap terpisah."</string>
@@ -2019,8 +2019,8 @@
     <string name="ssh_trust_error_recovery" formatted="false">"Pemulihan kepercayaan SSH tidak dapat disimpan. Tinjau kepercayaan server SSH di Pengaturan sebelum mencoba lagi."</string>
     <string name="ssh_trust_error_remove" formatted="false">"Kepercayaan server SSH tidak dapat dihapus. Tinjau entri server saat ini sebelum mencoba lagi."</string>
     <string name="ssh_trust_error_reset" formatted="false">"Kepercayaan server SSH tidak dapat dibersihkan. Tinjau entri tersimpan sebelum mencoba lagi."</string>
-    <string name="staged" formatted="false">"disiapkan"</string>
-    <string name="stash_screen" formatted="false">"Simpanan"</string>
+    <string name="staged" formatted="false">"di-stage"</string>
+    <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"Klon baru akan menggunakan penyimpanan aplikasi"</string>
     <string name="storage_default_saved" formatted="false">"Lokasi klon default disimpan"</string>
     <string name="tide_git_branch_operation" formatted="false">"Operasi branch"</string>
@@ -2050,7 +2050,7 @@
     <string name="tide_merge_rebase_ready_headline" formatted="false">"Tinjau langkah ini sebelum melanjutkan."</string>
     <string name="tide_merge_side_deleted" formatted="false">"dihapus"</string>
     <string name="tide_merge_theirs" formatted="false">"Milik mereka"</string>
-    <string name="tide_merge_theirs_count">"↓%1$d dari jarak jauh"</string>
+    <string name="tide_merge_theirs_count">"↓%1$d dari remote"</string>
     <string name="tide_merge_theirs_filename" formatted="false">"Milik mereka"</string>
     <string name="tide_merge_upstream_loading" formatted="false">"Membaca pengaturan branch…"</string>
     <string name="tide_merge_upstream_section" formatted="false">"Pelacakan"</string>
@@ -2071,14 +2071,14 @@
     <string name="tide_vault_eyebrow_conflict" formatted="false">"Konflik"</string>
     <string name="tide_vault_eyebrow_empty" formatted="false">"Repositori kosong"</string>
     <string name="tide_vault_eyebrow_in_sync" formatted="false">"Tersinkron"</string>
-    <string name="tide_vault_eyebrow_new_on_remote" formatted="false">"Baru di jarak jauh"</string>
+    <string name="tide_vault_eyebrow_new_on_remote" formatted="false">"Baru di remote"</string>
     <string name="tide_vault_eyebrow_ready_to_commit" formatted="false">"Siap untuk commit"</string>
     <string name="tide_vault_eyebrow_ready_to_push" formatted="false">"Siap untuk push"</string>
     <string name="tide_vault_eyebrow_unreadable" formatted="false">"Tidak dapat membaca"</string>
     <string name="tide_vault_files_section" formatted="false">"File"</string>
-    <string name="tide_vault_from_remote">"↓%1$d dari jarak jauh"</string>
+    <string name="tide_vault_from_remote">"↓%1$d dari remote"</string>
     <string name="tide_vault_git" formatted="false">"Git"</string>
-    <string name="tide_vault_headline_behind">"Baru di jarak jauh: %1$d"</string>
+    <string name="tide_vault_headline_behind">"Baru di remote: %1$d"</string>
     <string name="tide_vault_headline_unreadable" formatted="false">"Tidak dapat membaca vault ini."</string>
     <string name="tide_vault_more" formatted="false">"Opsi vault lainnya"</string>
     <string name="tide_vault_moved_on" formatted="false">"Repositori jarak jauh berubah saat Anda menulis."</string>
@@ -2093,10 +2093,10 @@
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
     <string name="tile_m3_pull_all" formatted="false">"Pull semua"</string>
-    <string name="tile_m3_pull_off" formatted="false">"Tarik keluar"</string>
-    <string name="tile_m3_pull_on" formatted="false">"Tarik masuk"</string>
-    <string name="tile_m3_push_off" formatted="false">"Dorong keluar"</string>
-    <string name="tile_m3_push_on" formatted="false">"Dorong masuk"</string>
+    <string name="tile_m3_pull_off" formatted="false">"Pull nonaktif"</string>
+    <string name="tile_m3_pull_on" formatted="false">"Pull aktif"</string>
+    <string name="tile_m3_push_off" formatted="false">"Push nonaktif"</string>
+    <string name="tile_m3_push_on" formatted="false">"Push aktif"</string>
     <string name="tracking_metadata_size">"Metadata Git: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"Hapus riwayat Git secara permanen?"</string>
     <string name="tracking_removed_backup">"Pelacakan Git dihapus. Cadangan terverifikasi: %1$s"</string>
@@ -2111,7 +2111,7 @@
     <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"2 dari 3 commit telah dikirim"</string>
     <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 perubahan belum di-commit. Commit atau simpan terlebih dahulu sebelum Anda beralih cabang."</string>
     <string name="ui_3_held_f454ab2b" formatted="false">"↑3 ditahan"</string>
-    <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 untuk didorong"</string>
+    <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 untuk di-push"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 sinkron · diperiksa 2 menit lalu"</string>
     <string name="ui_abort_rebase_fd5cfc32" formatted="false">"Batalkan rebase…"</string>
     <string name="ui_about_4efca0d1" formatted="false">"Tentang"</string>
@@ -2170,7 +2170,7 @@
     <string name="ui_delete_local_files_20424441" formatted="false">"Hapus File Lokal"</string>
     <string name="ui_destination_1_s_0df94639">"Tujuan: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"Folder induk tujuan"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"Tidak dapat digunakan"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"Nonaktif"</string>
     <string name="ui_discard_3_95e06aed" formatted="false">"Buang 3"</string>
     <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"Buang 3 perubahan?"</string>
     <string name="ui_discard_changes_85bcf416" formatted="false">"Buang perubahan?"</string>
@@ -2194,7 +2194,7 @@
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md memerlukan akses penyimpanan bersama untuk mengelola salinan kerja Git asli di folder perangkat. Pilih folder yang ingin digunakan setelah mengaktifkan akses di Setelan Android."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Kembali dan pilih repositori."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
-    <string name="ui_health_md_f72119f5" formatted="false">"kesehatan-md"</string>
+    <string name="ui_health_md_f72119f5" formatted="false">"health-md"</string>
     <string name="ui_https_ssh_git_or_file_e79ef5ea" formatted="false">"HTTPS, SSH, git:// atau file://."</string>
     <string name="ui_i_understand_that_another_owner_may_still_b4a12b2d" formatted="false">"Saya memahami bahwa pemilik lain mungkin masih mengedit file ini."</string>
     <string name="ui_include_the_ssh_username_in_the_address_gi_beb09b5a" formatted="false">"Sertakan nama pengguna SSH dalam alamat: git@host:team/repo.git atau ssh://git@host:2222/team/repo.git."</string>
@@ -2227,7 +2227,7 @@
     <string name="ui_ok_565339bc" formatted="false">"OK"</string>
     <string name="ui_open_ed077f3d" formatted="false">"Buka"</string>
     <string name="ui_open_git_lfs_f7aff155" formatted="false">"Buka Git LFS"</string>
-    <string name="ui_open_in_files_e1d250d0" formatted="false">"Buka dalam Berkas"</string>
+    <string name="ui_open_in_files_e1d250d0" formatted="false">"Buka di File"</string>
     <string name="ui_opening_file_de0df916" formatted="false">"Membuka berkas…"</string>
     <string name="ui_owner_1_s_599ca9ce">"Pemilik: %1$s"</string>
     <string name="ui_parents_1_s_914efbd0">"Induk (%1$s)"</string>
@@ -2263,7 +2263,7 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Hapus kredensial tersimpan?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Hapus sumber asli yang dipertahankan?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"Hapus pelacakan"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"Renam"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"Ganti nama"</string>
     <string name="ui_rename_file_e3526ab6" formatted="false">"Ubah Nama File"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Commit lokal yang diterapkan ulang"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Menerapkan ulang commit lokal pada upstream yang dikonfigurasi. ID commit lokal dapat berubah. Struktur merge yang ada dipertahankan. Tidak ada yang di-push."</string>
@@ -2293,7 +2293,7 @@
     <string name="ui_share_backup_archive_ee4ba873" formatted="false">"Bagikan arsip cadangan"</string>
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"Sebagian diagnostik tidak dapat dibaca atau disimpan. Data yang ada dipertahankan. Hapus log untuk memulai pencatatan lagi."</string>
     <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH Kunci Privat"</string>
-    <string name="ui_stage_de838855" formatted="false">"Siapkan"</string>
+    <string name="ui_stage_de838855" formatted="false">"Stage"</string>
     <string name="ui_stay_on_main_915a176c" formatted="false">"Tetap di main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"Tujuan aktif tetap berada di tempatnya. GitSync.md memeriksa bahwa sumber asli yang dipertahankan tidak memiliki suntingan setelahnya sebelum menghapus berkas dan riwayat Git-nya secara permanen."</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"Folder dapat dipindahkan langsung di volume penyimpanan ini."</string>
@@ -2305,7 +2305,7 @@
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"Ini menghapus kunci koneksi lain. Koordinasikan dengan pemiliknya sebelum melanjutkan."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"Repositori ini akan menggunakan akses publik sampai Anda memilih autentikasi lagi. Akun GitHub yang Anda masuki tidak akan digunakan untuk repositori ini. Alamat fetch dan push tetap sama."</string>
     <string name="ui_unable_to_open_file_2787a028" formatted="false">"Tidak dapat membuka berkas"</string>
-    <string name="ui_unstage_033f86f9" formatted="false">"Batalkan persiapan"</string>
+    <string name="ui_unstage_033f86f9" formatted="false">"Unstage"</string>
     <string name="ui_update_the_address_or_authentication_for_t_f11e4ba2" formatted="false">"Perbarui alamat atau autentikasi salinan kerja ini. Berkas lokal, commit, dan perubahan di staging tetap di tempatnya."</string>
     <string name="ui_upstream_94adc696" formatted="false">"Upstream"</string>
     <string name="ui_upstream_deleted_this_file_40765116" formatted="false">"Upstream menghapus file ini."</string>
@@ -2428,9 +2428,9 @@
     <string name="vault_m3_effect_delete" formatted="false">"hapus file baru"</string>
     <string name="vault_m3_effect_restore" formatted="false">"pulihkan"</string>
     <string name="vault_m3_effect_revert" formatted="false">"Kembalikan"</string>
-    <string name="vault_m3_effect_unstage" formatted="false">"Batalkan persiapan"</string>
+    <string name="vault_m3_effect_unstage" formatted="false">"Unstage"</string>
     <string name="vault_m3_fetched_ago">"di-fetch %1$s"</string>
-    <string name="vault_m3_hours_ago">"%1$dh yang lalu"</string>
+    <string name="vault_m3_hours_ago">"%1$d jam lalu"</string>
     <string name="vault_m3_included" formatted="false">"Disertakan"</string>
     <string name="vault_m3_just_now" formatted="false">"baru saja"</string>
     <string name="vault_m3_keep_them" formatted="false">"Simpan"</string>
@@ -2440,7 +2440,7 @@
     <string name="vault_m3_merge_conflicts" formatted="false">"Menarik menemukan konflik. Selesaikan, lalu dorong."</string>
     <string name="vault_m3_message" formatted="false">"Pesan"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
-    <string name="vault_m3_minutes_ago">"%1$dm lalu"</string>
+    <string name="vault_m3_minutes_ago">"%1$d mnt lalu"</string>
     <string name="vault_m3_no_overlap_body" formatted="false">"Editan Anda dan milik mereka menyentuh file berbeda, jadi seharusnya merge dengan bersih."</string>
     <string name="vault_m3_no_overlap_title" formatted="false">"Tidak ada tumpang tindih"</string>
     <string name="vault_m3_no_upstream" formatted="false">"Tidak ada branch upstream"</string>
@@ -2452,10 +2452,10 @@
     <string name="vault_m3_overlap_body" formatted="false">"Kedua pihak mengedit file yang sama. Penarikan mungkin berhenti pada konflik agar Anda menyelesaikannya."</string>
     <string name="vault_m3_preparing" formatted="false">"Menyiapkan…"</string>
     <string name="vault_m3_pull" formatted="false">"Pull"</string>
-    <string name="vault_m3_pull_then_push" formatted="false">"Tarik milik mereka, lalu dorong"</string>
+    <string name="vault_m3_pull_then_push" formatted="false">"Pull milik mereka, lalu push"</string>
     <string name="vault_m3_pulled">"Tersinkronisasi dengan %1$s"</string>
     <string name="vault_m3_pulling" formatted="false">"Melakukan pull…"</string>
-    <string name="vault_m3_push" formatted="false">"Dorong"</string>
+    <string name="vault_m3_push" formatted="false">"Push"</string>
     <string name="vault_m3_push_branch" formatted="false">"Push ke branch"</string>
     <string name="vault_m3_push_right_after" formatted="false">"Push sesudahnya"</string>
     <string name="vault_m3_pushed_to">"Di-push ke %1$s"</string>
@@ -2463,7 +2463,7 @@
     <string name="vault_m3_rejected_kicker" formatted="false">"Push tidak berhasil"</string>
     <string name="vault_m3_remote_generic" formatted="false">"remote"</string>
     <string name="vault_m3_remote_is_here">"%1$s sudah hadir"</string>
-    <string name="vault_m3_remote_no_new" formatted="false">"Tidak ada commit baru di jarak jauh"</string>
+    <string name="vault_m3_remote_no_new" formatted="false">"Tidak ada commit baru di remote"</string>
     <string name="vault_m3_remote_not_checked" formatted="false">"Remote belum diperiksa"</string>
     <string name="vault_m3_review_first" formatted="false">"Tinjau dulu"</string>
     <string name="vault_m3_seconds">"%1$ds"</string>
@@ -2497,11 +2497,11 @@
     <string name="vault_url_copied" formatted="false">"Disalin!"</string>
     <string name="widget_m3_choose_vault" formatted="false">"Pilih brankas"</string>
     <string name="widget_m3_days_ago">"%1$d hr lalu"</string>
-    <string name="widget_m3_hours_ago">"%1$dh yang lalu"</string>
+    <string name="widget_m3_hours_ago">"%1$d jam lalu"</string>
     <string name="widget_m3_in_sync" formatted="false">"Tersinkron"</string>
     <string name="widget_m3_list_description" formatted="false">"Brankas Anda dengan apa yang masing-masing harus didorong, dan tombol Tarik semua."</string>
     <string name="widget_m3_list_name" formatted="false">"Vault"</string>
-    <string name="widget_m3_minutes_ago">"%1$dm lalu"</string>
+    <string name="widget_m3_minutes_ago">"%1$d mnt lalu"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Belum ada brankas. Buka GitSync.md untuk menambahkan satu."</string>
     <string name="widget_m3_now" formatted="false">"sekarang"</string>
     <string name="widget_m3_pull_all_repositories" formatted="false">"Pull semua repositori"</string>

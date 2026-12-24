@@ -104,12 +104,12 @@
     <string name="adaptive_badge_checking" formatted="false">"…"</string>
     <string name="adaptive_badge_edited">"%1$d editado"</string>
     <string name="adaptive_badge_in_sync" formatted="false">"✓"</string>
-    <string name="adaptive_branch_local_only">"%1$s · sin control remoto"</string>
+    <string name="adaptive_branch_local_only">"%1$s · sin remoto"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Cancelar"</string>
-    <string name="adaptive_commit_message" formatted="false">"Mensaje de confirmación"</string>
-    <string name="adaptive_commit_only" formatted="false">"solo confirmar"</string>
-    <string name="adaptive_commit_this_file" formatted="false">"Confirmar este archivo"</string>
+    <string name="adaptive_commit_message" formatted="false">"Mensaje del commit"</string>
+    <string name="adaptive_commit_only" formatted="false">"Solo commit"</string>
+    <string name="adaptive_commit_this_file" formatted="false">"Hacer commit de este archivo"</string>
     <string name="adaptive_conflict" formatted="false">"conflicto"</string>
     <string name="adaptive_conflict_position">"Conflicto %1$d de %2$d · %3$s"</string>
     <string name="adaptive_cover_unfold" formatted="false">"Desplegar para leer la diferencia al lado de la lista de cambios."</string>
@@ -121,12 +121,12 @@
     <string name="adaptive_no_changes" formatted="false">"No hay cambios en este dispositivo. Edite una nota y aparecerá aquí."</string>
     <string name="adaptive_position">"%1$d de %2$d"</string>
     <string name="adaptive_pull" formatted="false">"Pull"</string>
-    <string name="adaptive_pull_then_push" formatted="false">"Tirar y luego empujar"</string>
+    <string name="adaptive_pull_then_push" formatted="false">"Pull y luego push"</string>
     <string name="adaptive_push" formatted="false">"Enviar"</string>
     <string name="adaptive_rejected" formatted="false">"El control remoto siguió adelante. Primero, realice sus confirmaciones y luego presione la suya."</string>
     <string name="adaptive_review_first" formatted="false">"Revisar primero"</string>
-    <string name="adaptive_split_auto_commit" formatted="false">"Confirmación automática cuando hago una pausa de 2 minutos"</string>
-    <string name="adaptive_split_committed">"↑%1$d comprometido"</string>
+    <string name="adaptive_split_auto_commit" formatted="false">"Commit automático tras 2 minutos de pausa"</string>
+    <string name="adaptive_split_committed">"↑%1$d con commit"</string>
     <string name="adaptive_split_typing" formatted="false">"escribiendo…"</string>
     <string name="adaptive_split_watching">"vigilando %1$s"</string>
     <string name="adaptive_sync_all" formatted="false">"Sincronizar todo"</string>
@@ -156,15 +156,15 @@
     <string name="add_ago_days">"hace %1$d d"</string>
     <string name="add_ago_hours">"Hace %1$dh"</string>
     <string name="add_ago_minutes">"Hace %1$dm"</string>
-    <string name="add_ago_months">"%1$dmo hace"</string>
+    <string name="add_ago_months">"Hace %1$d meses"</string>
     <string name="add_ago_now" formatted="false">"hace un momento"</string>
-    <string name="add_ago_weeks">"%1$dw hace"</string>
-    <string name="add_ago_years">"Hace %1$dy"</string>
+    <string name="add_ago_weeks">"Hace %1$d sem."</string>
+    <string name="add_ago_years">"Hace %1$d años"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Ninguno"</string>
     <string name="add_auth_saved" formatted="false">"Guardado"</string>
     <string name="add_auth_ssh" formatted="false">"Clave SSH"</string>
-    <string name="add_auth_token" formatted="false">"Ficha"</string>
+    <string name="add_auth_token" formatted="false">"Token"</string>
     <string name="add_check_access_ro" formatted="false">"solo lectura"</string>
     <string name="add_check_access_rw" formatted="false">"lectura · escritura"</string>
     <string name="add_check_add_on_github" formatted="false">"Agregar repositorio en GitHub"</string>
@@ -209,7 +209,7 @@
     <string name="add_clone_busy" formatted="false">"Clonando repositorio"</string>
     <string name="add_clone_bytes">"%1$s · %2$s"</string>
     <string name="add_clone_cancel" formatted="false">"Cancelar"</string>
-    <string name="add_clone_checkout" formatted="false">"Comprobando archivos"</string>
+    <string name="add_clone_checkout" formatted="false">"Haciendo checkout de archivos"</string>
     <string name="add_clone_choose_folder" formatted="false">"Elegir otra carpeta"</string>
     <string name="add_clone_cloned" formatted="false">"Clonado"</string>
     <string name="add_clone_continue" formatted="false">"Continuar"</string>
@@ -278,10 +278,10 @@
     <string name="add_local_scan_app_sub" formatted="false">"Carpetas GitSync.md ya almacenadas"</string>
     <string name="add_local_scan_device" formatted="false">"Explorar una carpeta del dispositivo"</string>
     <string name="add_local_scan_device_sub" formatted="false">"Elija una carpeta, como Documentos o Obsidian"</string>
-    <string name="add_local_scanning">"Escaneo %1$s"</string>
+    <string name="add_local_scanning">"Escaneando %1$s"</string>
     <string name="add_local_staged">"Copia temporal: %1$s"</string>
     <string name="add_local_title" formatted="false">"Repositorios locales"</string>
-    <string name="add_local_tracking_removed" formatted="false">"Git seguimiento eliminado · archivos conservados"</string>
+    <string name="add_local_tracking_removed" formatted="false">"Seguimiento de Git eliminado · archivos conservados"</string>
     <string name="add_local_truncated" formatted="false">"La exploración alcanzó el límite de profundidad o carpetas. Algunas carpetas no se exploraron."</string>
     <string name="add_location_body" formatted="false">"elija una carpeta diferente al clonar o establezca una predeterminada en Configuración."</string>
     <string name="add_location_head" formatted="false">"Guardado predeterminado"</string>
@@ -303,7 +303,7 @@
     <string name="add_picker_search" formatted="false">"Buscar repositorios"</string>
     <string name="add_picker_starred_failed" formatted="false">"No se pudieron cargar los repositorios destacados."</string>
     <string name="add_picker_title" formatted="false">"Elige un repo"</string>
-    <string name="add_publish_account" formatted="false">"GitHub Cuenta"</string>
+    <string name="add_publish_account" formatted="false">"Cuenta de GitHub"</string>
     <string name="add_publish_author_email" formatted="false">"Correo del autor"</string>
     <string name="add_publish_author_name" formatted="false">"Nombre del autor"</string>
     <string name="add_publish_cancel" formatted="false">"Cancelar"</string>
@@ -337,7 +337,7 @@
     <string name="add_publish_phase_review" formatted="false">"Revisar archivos y destino"</string>
     <string name="add_publish_phase_unknown" formatted="false">"La creación del repositorio necesita revisión"</string>
     <string name="add_publish_prepare" formatted="false">"Preparar commit local"</string>
-    <string name="add_publish_preparing" formatted="false">"Preparando el compromiso local…"</string>
+    <string name="add_publish_preparing" formatted="false">"Preparando el commit local…"</string>
     <string name="add_publish_private" formatted="false">"Repositorio privado"</string>
     <string name="add_publish_private_off" formatted="false">"Cualquiera puede leer los archivos seleccionados y el historial."</string>
     <string name="add_publish_private_on" formatted="false">"Solo pueden leerlo las personas a las que des acceso."</string>
@@ -364,7 +364,7 @@
     <string name="add_rail_github" formatted="false">"GitHub"</string>
     <string name="add_rail_phone" formatted="false">"este teléfono"</string>
     <string name="add_remote_file" formatted="false">"local"</string>
-    <string name="add_remote_git" formatted="false">"git: //"</string>
+    <string name="add_remote_git" formatted="false">"git://"</string>
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, tu propio servidor."</string>
@@ -389,7 +389,7 @@
     <string name="add_signin_rail" formatted="false">"Este teléfono y GitHub se reúnen en un punto de sincronización"</string>
     <string name="add_signin_sample" formatted="false">"Probar repositorio de ejemplo"</string>
     <string name="add_signin_sample_busy" formatted="false">"Abriendo ejemplo…"</string>
-    <string name="add_signin_sample_hint" formatted="false">"Real Git, fuera de línea. No se necesita cuenta."</string>
+    <string name="add_signin_sample_hint" formatted="false">"Git de verdad, sin conexión. No se necesita cuenta."</string>
     <string name="add_signin_token" formatted="false">"Token de acceso personal"</string>
     <string name="add_signin_waiting" formatted="false">"Finalice en GitHub en la pestaña del navegador. Volverás enseguida."</string>
     <string name="add_ssh_import_failed" formatted="false">"No se pudo leer ese archivo de clave."</string>
@@ -406,17 +406,17 @@
     <string name="add_token_create" formatted="false">"Crear un token en GitHub"</string>
     <string name="add_token_hide" formatted="false">"Ocultar"</string>
     <string name="add_token_hint" formatted="false">"El token está cifrado en este teléfono y se envía únicamente a este host."</string>
-    <string name="add_token_label" formatted="false">"Ficha"</string>
+    <string name="add_token_label" formatted="false">"Token"</string>
     <string name="add_token_scopes" formatted="false">"Ámbitos: repo y user:email. El token está cifrado en este teléfono."</string>
-    <string name="add_token_secret" formatted="false">"Ficha"</string>
+    <string name="add_token_secret" formatted="false">"Token"</string>
     <string name="add_token_show" formatted="false">"Mostrar"</string>
     <string name="add_token_sign_in" formatted="false">"Iniciar sesión"</string>
     <string name="add_token_title" formatted="false">"Token de acceso personal"</string>
     <string name="add_token_user" formatted="false">"Usuario"</string>
-    <string name="add_unlock_rail">"%1$s · %2$s · marcado, listo para clonar"</string>
+    <string name="add_unlock_rail">"%1$s · %2$s · comprobado, listo para clonar"</string>
     <string name="add_unlock_rail_cd">"%1$s, marcado y listo para clonar de GitHub a Obsidian"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
-    <string name="add_unlock_rail_plain">"%1$s · marcado, listo para clonar"</string>
+    <string name="add_unlock_rail_plain">"%1$s · comprobado, listo para clonar"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
     <string name="add_url_hint" formatted="false">"HTTPS, SSH, git:// u owner/repo. ¿Autoalojado? Toca la llave."</string>
     <string name="add_url_key" formatted="false">"Opciones de inicio de sesión para otros hosts"</string>
@@ -449,7 +449,7 @@
     <string name="background_reload" formatted="false">"Volver a cargar"</string>
     <string name="background_reset" formatted="false">"Restablecer sincronización en segundo plano"</string>
     <string name="background_reset_detail" formatted="false">"Los ajustes ilegibles de sincronización en segundo plano no pueden autorizar trabajo. Restablecer solo elimina sus políticas y estados guardados y desactiva ambos modos automáticos. Los archivos de los repositorios, las cuentas y otras funciones de sincronización se conservan. Revisa cada repositorio antes de incluirlo de nuevo."</string>
-    <string name="background_run" formatted="false">"Comprobar ahora"</string>
+    <string name="background_run" formatted="false">"Ejecutar ahora"</string>
     <string name="background_running" formatted="false">"Comprobando repositorios…"</string>
     <string name="background_stop" formatted="false">"Detener comprobación"</string>
     <string name="background_stopped" formatted="false">"Comprobación detenida"</string>
@@ -479,7 +479,7 @@
     <string name="callback_copy_authorized" formatted="false">"Autorizar y copiar enlace"</string>
     <string name="callback_create_link" formatted="false">"Crear enlace de automatización autorizado"</string>
     <string name="callback_delivery_failed" formatted="false">"Ninguna aplicación pudo abrir el destino de retorno. Tu resultado se conserva aquí. Puedes intentar volver de nuevo sin repetir la acción de Git."</string>
-    <string name="callback_destinations" formatted="false">"Destinos de devolución"</string>
+    <string name="callback_destinations" formatted="false">"Destinos de retorno"</string>
     <string name="callback_error" formatted="false">"La solicitud requiere atención"</string>
     <string name="callback_error_destination">"Si hay un error: %1$s"</string>
     <string name="callback_expired" formatted="false">"No hay ninguna solicitud activa. Después de reiniciar GitSync.md, abre un nuevo enlace de callback para revisarlo otra vez."</string>
@@ -605,13 +605,13 @@
     <string name="diff_m3_hunk_line">"línea %1$d"</string>
     <string name="diff_m3_load_failed" formatted="false">"No se pudieron leer los cambios de este archivo."</string>
     <string name="diff_m3_next" formatted="false">"Siguiente archivo"</string>
-    <string name="diff_m3_no_changes" formatted="false">"No hay cambios desde la última confirmación."</string>
+    <string name="diff_m3_no_changes" formatted="false">"No hay cambios desde el último commit."</string>
     <string name="diff_m3_position">"%1$s · %2$d de %3$d"</string>
     <string name="diff_m3_preview" formatted="false">"Vista previa"</string>
     <string name="diff_m3_previous" formatted="false">"Archivo anterior"</string>
     <string name="diff_m3_stats_a11y">"%1$d líneas añadidas, %2$d eliminadas"</string>
-    <string name="diff_m3_vs_last_commit">"frente a la última confirmación %1$s"</string>
-    <string name="diff_m3_vs_nothing" formatted="false">"nuevo archivo · aún no hay confirmaciones"</string>
+    <string name="diff_m3_vs_last_commit">"frente al último commit %1$s"</string>
+    <string name="diff_m3_vs_nothing" formatted="false">"nuevo archivo · aún no hay commits"</string>
     <string name="diff_m3_whole_file" formatted="false">"Archivo completo"</string>
     <string name="discard_clear_staging" formatted="false">"Quitar de preparación"</string>
     <string name="discard_review_all" formatted="false">"Los cambios de archivos seguidos y los archivos nuevos indicados abajo se descartarán permanentemente. Se conservan los archivos ignorados."</string>
@@ -620,7 +620,7 @@
     <string name="discard_review_unborn" formatted="false">"Aún no hay ningún commit. Esto quita los archivos indicados del área de preparación y conserva su contenido."</string>
     <string name="discovery_scanned">"Se analizó %1$s. Elige las copias de trabajo que quieres añadir."</string>
     <string name="editor_m3_commit" formatted="false">"Commit"</string>
-    <string name="editor_m3_markdown" formatted="false">"Rebaja"</string>
+    <string name="editor_m3_markdown" formatted="false">"Markdown"</string>
     <string name="editor_m3_md_bold" formatted="false">"Negrita"</string>
     <string name="editor_m3_md_code" formatted="false">"Código"</string>
     <string name="editor_m3_md_heading" formatted="false">"Encabezado"</string>
@@ -628,7 +628,7 @@
     <string name="editor_m3_md_link" formatted="false">"Enlace"</string>
     <string name="editor_m3_md_task" formatted="false">"Tarea"</string>
     <string name="editor_m3_not_saved" formatted="false">"No guardado"</string>
-    <string name="editor_m3_save_now" formatted="false">"Ahorra ahora"</string>
+    <string name="editor_m3_save_now" formatted="false">"Guardar ahora"</string>
     <string name="editor_m3_saved" formatted="false">"Guardado"</string>
     <string name="editor_m3_saved_changed">"Guardado · %1$s"</string>
     <string name="editor_m3_saving" formatted="false">"Guardando…"</string>
@@ -656,27 +656,27 @@
     <string name="file_renamed" formatted="false">"Nombre cambiado"</string>
     <string name="file_save_title" formatted="false">"¿Guardar los cambios?"</string>
     <string name="file_saved" formatted="false">"Guardado"</string>
-    <string name="filehistory_m3_commits" formatted="false">"confirmaciones"</string>
-    <string name="filehistory_m3_empty" formatted="false">"Ninguna confirmación incluye este archivo todavía."</string>
+    <string name="filehistory_m3_commits" formatted="false">"Commits"</string>
+    <string name="filehistory_m3_empty" formatted="false">"Ningún commit incluye este archivo todavía."</string>
     <string name="filehistory_m3_load_failed" formatted="false">"No se pudo leer el historial de este archivo."</string>
     <string name="filehistory_m3_meta">"%1$s · %2$s · %3$s"</string>
-    <string name="filehistory_m3_subtitle">"Historia · %1$s"</string>
+    <string name="filehistory_m3_subtitle">"Historial · %1$s"</string>
     <string name="files_folder" formatted="false">"Carpeta"</string>
     <string name="files_hide_hidden" formatted="false">"Ocultar archivos ocultos"</string>
     <string name="files_m3_actions_for">"Acciones para %1$s"</string>
     <string name="files_m3_age_days">"hace %1$d d"</string>
     <string name="files_m3_age_hours">"Hace %1$dh"</string>
     <string name="files_m3_age_minutes">"Hace %1$dm"</string>
-    <string name="files_m3_age_months">"%1$dmo hace"</string>
+    <string name="files_m3_age_months">"Hace %1$d meses"</string>
     <string name="files_m3_age_now" formatted="false">"hace un momento"</string>
-    <string name="files_m3_age_weeks">"%1$dw hace"</string>
-    <string name="files_m3_age_years">"Hace %1$dy"</string>
+    <string name="files_m3_age_weeks">"Hace %1$d sem."</string>
+    <string name="files_m3_age_years">"Hace %1$d años"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Buscar cambios"</string>
     <string name="files_m3_delete" formatted="false">"Eliminar"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"Aquí solo se pueden eliminar carpetas vacías."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"¿Eliminar carpeta?"</string>
     <string name="files_m3_fetch" formatted="false">"Recuperar"</string>
-    <string name="files_m3_fetch_cd">"Obtener %1$s del control remoto"</string>
+    <string name="files_m3_fetch_cd">"Obtener %1$s del remoto"</string>
     <string name="files_m3_fetch_failed" formatted="false">"No se pudo recuperar este archivo desde el control remoto. Verifique su conexión e inicie sesión, luego inténtelo nuevamente."</string>
     <string name="files_m3_fetched">"Obtenido %1$s."</string>
     <string name="files_m3_folder_path" formatted="false">"Ruta de la carpeta"</string>
@@ -706,7 +706,7 @@
     <string name="git_m3_abort_merge_body">"Devuelve %1$s a donde estaba antes de la fusión. Las selecciones realizadas hasta el momento se desechan."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"¿Cancelar esta fusión?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Cancelar rebase…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub iniciar sesión"</string>
+    <string name="git_m3_access_github" formatted="false">"Inicio de sesión de GitHub"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"carpeta local"</string>
     <string name="git_m3_access_ssh" formatted="false">"Clave SSH"</string>
@@ -719,10 +719,10 @@
     <string name="git_m3_ago_now" formatted="false">"hace un momento"</string>
     <string name="git_m3_ahead">"%1$d por delante"</string>
     <string name="git_m3_annotated" formatted="false">"anotada"</string>
-    <string name="git_m3_applied_toast">"Aplicado %1$s. El alijo todavía está guardado."</string>
+    <string name="git_m3_applied_toast">"Se aplicó %1$s. El stash sigue guardado."</string>
     <string name="git_m3_apply" formatted="false">"Aplicar"</string>
     <string name="git_m3_apply_help" formatted="false">"recupera los cambios y mantiene el alijo."</string>
-    <string name="git_m3_back_to_remote" formatted="false">"Volver al control remoto"</string>
+    <string name="git_m3_back_to_remote" formatted="false">"Volver al remoto"</string>
     <string name="git_m3_backup_at">"Copia de seguridad: %1$s"</string>
     <string name="git_m3_behind">"%1$d por detrás"</string>
     <string name="git_m3_binary_side" formatted="false">"Este archivo no se puede mostrar como texto. Elija una versión completa."</string>
@@ -735,15 +735,15 @@
     <string name="git_m3_branch_name" formatted="false">"Nombre de la rama"</string>
     <string name="git_m3_branch_placeholder" formatted="false">"p.ej. borrador/invierno"</string>
     <string name="git_m3_branches" formatted="false">"Ramas"</string>
-    <string name="git_m3_branches_stashes_tags" formatted="false">"Ramas, alijos y etiquetas"</string>
+    <string name="git_m3_branches_stashes_tags" formatted="false">"Ramas, stashes y etiquetas"</string>
     <string name="git_m3_cancel" formatted="false">"Cancelar"</string>
     <string name="git_m3_cant_switch_note" formatted="false">"Los archivos sin seguimiento que la otra rama sobrescribiría también bloquean el cambio. Nada ha cambiado todavía."</string>
     <string name="git_m3_cant_switch_title" formatted="false">"No se puede cambiar todavía"</string>
     <string name="git_m3_check_changes" formatted="false">"Buscar cambios"</string>
     <string name="git_m3_commit_as" formatted="false">"Commit como"</string>
-    <string name="git_m3_commit_first" formatted="false">"Confirmar primero"</string>
-    <string name="git_m3_commit_history" formatted="false">"Historial de confirmaciones"</string>
-    <string name="git_m3_commit_of">"confirmar %1$d de %2$d"</string>
+    <string name="git_m3_commit_first" formatted="false">"Primero hacer commit"</string>
+    <string name="git_m3_commit_history" formatted="false">"Historial de commits"</string>
+    <string name="git_m3_commit_of">"commit %1$d de %2$d"</string>
     <string name="git_m3_conflict_body" formatted="false">"Elige la versión que se queda, o conserva ambas y ordénalo después."</string>
     <string name="git_m3_conflict_progress">"Conflicto %1$d de %2$d · %3$s"</string>
     <string name="git_m3_connection" formatted="false">"Conexión"</string>
@@ -757,7 +757,7 @@
     <string name="git_m3_delete_branch_cd">"Eliminar rama %1$s"</string>
     <string name="git_m3_delete_branch_title" formatted="false">"¿Eliminar la rama?"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"Elimina la carpeta de este teléfono"</string>
-    <string name="git_m3_delete_force" formatted="false">"Fuerza"</string>
+    <string name="git_m3_delete_force" formatted="false">"Forzar"</string>
     <string name="git_m3_delete_force_help" formatted="false">"Fuerza la eliminación de la rama incluso si sus confirmaciones nunca se fusionaron. Se pueden perder."</string>
     <string name="git_m3_delete_normal" formatted="false">"Normal"</string>
     <string name="git_m3_delete_normal_help" formatted="false">"solo elimina la rama si sus confirmaciones ya están fusionadas."</string>
@@ -767,13 +767,13 @@
     <string name="git_m3_delete_tag_title">"¿Eliminar \"%1$s\"?"</string>
     <string name="git_m3_deleted_here_edited_there" formatted="false">"Este teléfono lo eliminó. El otro lado lo editó."</string>
     <string name="git_m3_deleted_on_phone" formatted="false">"Eliminado en este teléfono."</string>
-    <string name="git_m3_deleted_on_remote">"Eliminado el %1$s."</string>
-    <string name="git_m3_detached">"Independiente en %1$s"</string>
+    <string name="git_m3_deleted_on_remote">"Eliminado en %1$s."</string>
+    <string name="git_m3_detached">"Desconectado en %1$s"</string>
     <string name="git_m3_discard" formatted="false">"Descartar cambios"</string>
     <string name="git_m3_disconnected" formatted="false">"Desconectado"</string>
     <string name="git_m3_drop" formatted="false">"Eliminar"</string>
     <string name="git_m3_drop_cd">"Eliminar %1$s"</string>
-    <string name="git_m3_drop_help" formatted="false">"Elimina el alijo sin aplicarlo."</string>
+    <string name="git_m3_drop_help" formatted="false">"Elimina el stash sin aplicarlo."</string>
     <string name="git_m3_dropped_toast">"Se eliminó %1$s."</string>
     <string name="git_m3_edit_by_hand" formatted="false">"Editar a mano"</string>
     <string name="git_m3_edit_connection" formatted="false">"Editar conexión"</string>
@@ -783,7 +783,7 @@
     <string name="git_m3_fetch_and_push">"Recuperar y enviar: %1$s"</string>
     <string name="git_m3_fetch_hint" formatted="false">"para ver nuevas ramas enviadas desde sus otros dispositivos."</string>
     <string name="git_m3_fetch_review_again" formatted="false">"Recuperar y revisar nuevamente"</string>
-    <string name="git_m3_fetch_sub" formatted="false">"Verifique GitHub para ver si hay nuevas confirmaciones"</string>
+    <string name="git_m3_fetch_sub" formatted="false">"Buscar commits nuevos en GitHub"</string>
     <string name="git_m3_fetched">"obtenido %1$s"</string>
     <string name="git_m3_finishing_merge" formatted="false">"Finalizando la fusión…"</string>
     <string name="git_m3_folder_location" formatted="false">"La carpeta y su ubicación."</string>
@@ -795,16 +795,16 @@
     <string name="git_m3_hand_edited_ready" formatted="false">"Editado a mano. Utilice su archivo editado o elija una cara para reemplazarlo."</string>
     <string name="git_m3_how" formatted="false">"Cómo"</string>
     <string name="git_m3_in_sync" formatted="false">"Sincronizado"</string>
-    <string name="git_m3_in_sync_headline" formatted="false">"Este teléfono coincide con el control remoto."</string>
-    <string name="git_m3_in_the_way" formatted="false">"En el camino"</string>
+    <string name="git_m3_in_sync_headline" formatted="false">"Este teléfono coincide con el remoto."</string>
+    <string name="git_m3_in_the_way" formatted="false">"Estorbando"</string>
     <string name="git_m3_in_this_vault" formatted="false">"En esta bóveda"</string>
-    <string name="git_m3_its_remotes" formatted="false">"Sus controles remotos"</string>
+    <string name="git_m3_its_remotes" formatted="false">"Sus remotos"</string>
     <string name="git_m3_keep_backup" formatted="false">"Mantenga una copia de seguridad verificada"</string>
     <string name="git_m3_keep_backup_sub" formatted="false">"copia y ZIP de la carpeta .git"</string>
     <string name="git_m3_keep_both" formatted="false">"Conservar ambos"</string>
     <string name="git_m3_kept_edit" formatted="false">"Resuelto a mano."</string>
-    <string name="git_m3_kept_local" formatted="false">"Se mantuvo la confirmación local reproducida."</string>
-    <string name="git_m3_kept_upstream" formatted="false">"Se mantuvo la versión ascendente."</string>
+    <string name="git_m3_kept_local" formatted="false">"Se mantuvo el commit local reaplicado."</string>
+    <string name="git_m3_kept_upstream" formatted="false">"Se mantuvo la versión upstream."</string>
     <string name="git_m3_lfs" formatted="false">"Archivos grandes (LFS)"</string>
     <string name="git_m3_lfs_none" formatted="false">"sin usar"</string>
     <string name="git_m3_lfs_value">"%1$s · %2$d bloqueado"</string>
@@ -816,12 +816,12 @@
     <string name="git_m3_marker_theirs">"versión de %1$s"</string>
     <string name="git_m3_merge" formatted="false">"Fusionar"</string>
     <string name="git_m3_merge_and_push" formatted="false">"Fusionar y subir"</string>
-    <string name="git_m3_merge_author">"Fusionar autor: %1$s"</string>
+    <string name="git_m3_merge_author">"Autor de la fusión: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"Sus confirmaciones mantienen sus ID. Debido a que ambas partes se movieron, esto genera un compromiso de fusión. Es posible que sea necesario seleccionar los archivos editados en ambas caras."</string>
     <string name="git_m3_merge_current_body" formatted="false">"Ambos lados coinciden. No hay nada que fusionar."</string>
     <string name="git_m3_merge_ff_body" formatted="false">"Solo se movió el control remoto, por lo que esto avanza rápidamente su rama. No se compromete nada nuevo."</string>
     <string name="git_m3_merge_in_progress" formatted="false">"Fusión en curso"</string>
-    <string name="git_m3_merge_into">"Fusionarse en %1$s"</string>
+    <string name="git_m3_merge_into">"Fusionar en %1$s"</string>
     <string name="git_m3_merge_locally" formatted="false">"Fusionar localmente"</string>
     <string name="git_m3_merge_message">"Fusionar %1$s"</string>
     <string name="git_m3_merge_named">"Fusionar %1$s"</string>
@@ -831,25 +831,25 @@
     <string name="git_m3_merge_push_title" formatted="false">"¿Fusionar y enviar?"</string>
     <string name="git_m3_merge_ready" formatted="false">"Todos los conflictos resueltos. Termina la fusión."</string>
     <string name="git_m3_merge_reviewing" formatted="false">"Obteniendo y revisando lo que tiene el control remoto..."</string>
-    <string name="git_m3_merge_sub" formatted="false">"buscar, revisar y luego fusionar"</string>
+    <string name="git_m3_merge_sub" formatted="false">"Obtener, revisar y luego fusionar"</string>
     <string name="git_m3_merging">"%1$s · fusionando %2$s"</string>
     <string name="git_m3_message_optional" formatted="false">"Mensaje (opcional)"</string>
     <string name="git_m3_more_files">"%1$d más"</string>
     <string name="git_m3_move_repository" formatted="false">"Mover repositorio"</string>
     <string name="git_m3_move_sub" formatted="false">"Elija una nueva carpeta"</string>
     <string name="git_m3_never_fetched" formatted="false">"aún no recuperado"</string>
-    <string name="git_m3_new_branch" formatted="false">"Nueva sucursal"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"Nuevo en el control remoto"</string>
+    <string name="git_m3_new_branch" formatted="false">"Nueva rama"</string>
+    <string name="git_m3_new_on_remote" formatted="false">"Nuevo en el remoto"</string>
     <string name="git_m3_new_on_remote_body">"Avance rápido %1$s para que coincida. No se pierde nada en este teléfono."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"El remoto tiene commits que tú no tienes."</string>
     <string name="git_m3_new_tag" formatted="false">"Nueva etiqueta"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"Sin una copia de seguridad, el historial Git de este teléfono se elimina definitivamente. Las confirmaciones que ya están en GitHub son seguras."</string>
     <string name="git_m3_no_conflicts" formatted="false">"No quedan conflictos."</string>
-    <string name="git_m3_no_stashes" formatted="false">"No se guardaron alijos."</string>
-    <string name="git_m3_no_upstream" formatted="false">"solo local · no ascendente"</string>
+    <string name="git_m3_no_stashes" formatted="false">"No hay stashes guardados."</string>
+    <string name="git_m3_no_upstream" formatted="false">"solo local · sin upstream"</string>
     <string name="git_m3_no_upstream_body" formatted="false">"Elija un río arriba para saber a dónde ir."</string>
     <string name="git_m3_no_upstream_headline" formatted="false">"Esta sucursal aún no rastrea una sucursal remota."</string>
-    <string name="git_m3_no_upstream_kicker" formatted="false">"Sin flujo ascendente"</string>
+    <string name="git_m3_no_upstream_kicker" formatted="false">"Sin upstream"</string>
     <string name="git_m3_none" formatted="false">"Ninguno"</string>
     <string name="git_m3_not_set" formatted="false">"Sin definir"</string>
     <string name="git_m3_not_tracked">"%1$s · no rastreado"</string>
@@ -861,25 +861,25 @@
     <string name="git_m3_on_this_phone" formatted="false">"En este teléfono"</string>
     <string name="git_m3_only_on">"Sólo en %1$s"</string>
     <string name="git_m3_open" formatted="false">"Abrir"</string>
-    <string name="git_m3_open_rebase" formatted="false">"Rebase abierto"</string>
+    <string name="git_m3_open_rebase" formatted="false">"Abrir rebase"</string>
     <string name="git_m3_open_sub" formatted="false">"Regreso a la bóveda"</string>
     <string name="git_m3_plain_folder">"%1$s ahora es una carpeta simple."</string>
     <string name="git_m3_plain_folder_body" formatted="false">"Tus notas están donde estaban. GitSync.md ya no sincroniza esta carpeta."</string>
-    <string name="git_m3_pop" formatted="false">"Extraer"</string>
+    <string name="git_m3_pop" formatted="false">"Pop"</string>
     <string name="git_m3_pop_help" formatted="false">"recupera los cambios y elimina el alijo."</string>
-    <string name="git_m3_popped_toast">"apareció %1$s. Tus cambios han vuelto."</string>
+    <string name="git_m3_popped_toast">"Se restauró %1$s. Tus cambios han vuelto."</string>
     <string name="git_m3_previously_added" formatted="false">"Añadidos anteriormente"</string>
-    <string name="git_m3_pull_n">"Tirar ↓%1$d"</string>
+    <string name="git_m3_pull_n">"Extraer ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Solo avance rápido"</string>
     <string name="git_m3_pull_sub_blocked" formatted="false">"Solo avance rápido. No puedo ahora: ambas partes se movieron"</string>
-    <string name="git_m3_pulls_from">"%1$s tira y empuja hacia"</string>
+    <string name="git_m3_pulls_from">"%1$s hace pull y push con"</string>
     <string name="git_m3_push" formatted="false">"Enviar"</string>
-    <string name="git_m3_push_n">"Pulsar ↑%1$d"</string>
-    <string name="git_m3_push_tag_cd">"Empuje %1$s a GitHub"</string>
-    <string name="git_m3_push_to">"empujar a %1$s"</string>
+    <string name="git_m3_push_n">"Push ↑%1$d"</string>
+    <string name="git_m3_push_tag_cd">"Hacer push de %1$s a GitHub"</string>
+    <string name="git_m3_push_to">"push a %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Listo para push"</string>
     <string name="git_m3_ready_to_push_body">"Push envía sus confirmaciones %1$d. Nada en el control remoto cambia hasta que los acepta."</string>
-    <string name="git_m3_ready_to_push_headline" formatted="false">"El control remoto aún no ha visto tus confirmaciones."</string>
+    <string name="git_m3_ready_to_push_headline" formatted="false">"El remoto aún no ha visto tus commits."</string>
     <string name="git_m3_rebase" formatted="false">"Rebase"</string>
     <string name="git_m3_rebase_abort_body">"Vuelve a poner %1$s en %2$s. Las ediciones y selecciones de conflictos realizadas durante esta rebase se descartan."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"¿Abortar este rebase?"</string>
@@ -898,24 +898,24 @@
     <string name="git_m3_rebase_sides_note">"En una rebase, %1$s es “nuestro” de Git y su %2$s es “de ellos”."</string>
     <string name="git_m3_rebase_skip_body">"Elimina %1$s de la repetición. Primero verifique sus cambios. Esto puede eliminar su trabajo del nuevo historial."</string>
     <string name="git_m3_rebase_skip_title" formatted="false">"¿Omitir este commit local?"</string>
-    <string name="git_m3_rebase_step">"Detenido en la confirmación %1$d de %2$d."</string>
+    <string name="git_m3_rebase_step">"Detenido en el commit %1$d de %2$d."</string>
     <string name="git_m3_rebase_stopped" formatted="false">"La rebase te está esperando."</string>
     <string name="git_m3_rebase_sub" formatted="false">"reproduce tus confirmaciones en la parte superior · reanuda una rebase"</string>
     <string name="git_m3_rebase_theirs">"Nuevo en %1$s · %2$d"</string>
-    <string name="git_m3_rebase_yours">"Tus confirmaciones para reproducir · %1$d"</string>
+    <string name="git_m3_rebase_yours">"Tus commits por reaplicar · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"Actualizar ramas"</string>
     <string name="git_m3_remote" formatted="false">"Remoto"</string>
-    <string name="git_m3_remote_access">"buscar y empujar · %1$s"</string>
+    <string name="git_m3_remote_access">"fetch y push · %1$s"</string>
     <string name="git_m3_remote_pill" formatted="false">"remoto"</string>
-    <string name="git_m3_remote_reading" formatted="false">"Leyendo el control remoto de esta bóveda..."</string>
+    <string name="git_m3_remote_reading" formatted="false">"Leyendo el remoto de esta bóveda..."</string>
     <string name="git_m3_remove" formatted="false">"Eliminar"</string>
     <string name="git_m3_remove_from_app" formatted="false">"Quitar de la app"</string>
     <string name="git_m3_remove_from_app_body" formatted="false">"La carpeta y su historial Git permanecen en este teléfono. Vuelve a agregarlo en cualquier momento."</string>
     <string name="git_m3_remove_from_app_sub" formatted="false">"Mantiene archivos y Git. Vuelve a agregarlo en cualquier momento."</string>
     <string name="git_m3_remove_from_app_title">"¿Eliminar %1$s de la aplicación?"</string>
     <string name="git_m3_remove_tracking_sub" formatted="false">"Mantiene sus archivos. Elimina Git de esta carpeta."</string>
-    <string name="git_m3_replayed_commit" formatted="false">"confirmación reproducida"</string>
-    <string name="git_m3_replayed_label">"Confirmación local reproducida · %1$s"</string>
+    <string name="git_m3_replayed_commit" formatted="false">"commit reaplicado"</string>
+    <string name="git_m3_replayed_label">"Commit local reaplicado · %1$s"</string>
     <string name="git_m3_resolve" formatted="false">"Resolver"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"Resolver conflicto"</string>
     <string name="git_m3_result_current" formatted="false">"No hay nada nuevo que fusionar."</string>
@@ -923,11 +923,11 @@
     <string name="git_m3_result_local_only" formatted="false">"El resultado está solo en este teléfono. Empuja cuando estés listo."</string>
     <string name="git_m3_result_merged" formatted="false">"Los cambios del otro lado están incluidos."</string>
     <string name="git_m3_result_merged_kicker" formatted="false">"Fusionado"</string>
-    <string name="git_m3_result_push_confirmed" formatted="false">"GitHub reconoció esta confirmación."</string>
+    <string name="git_m3_result_push_confirmed" formatted="false">"GitHub reconoció este commit."</string>
     <string name="git_m3_result_push_unconfirmed" formatted="false">"El control remoto no confirmó el envío. Reintentar envía la misma confirmación sin volver a fusionarse."</string>
     <string name="git_m3_result_saved_locally" formatted="false">"Commit de fusión guardado localmente."</string>
-    <string name="git_m3_result_unconfirmed" formatted="false">"Guardado aquí. El empujón no terminó."</string>
-    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Fusionado · no empujado"</string>
+    <string name="git_m3_result_unconfirmed" formatted="false">"Guardado aquí. El push no terminó."</string>
+    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Fusionado · no enviado"</string>
     <string name="git_m3_retry_blocked" formatted="false">"Reintentar commit bloqueado"</string>
     <string name="git_m3_retry_push" formatted="false">"Reintentar subida del commit guardado"</string>
     <string name="git_m3_return_to_git" formatted="false">"Volver a Git"</string>
@@ -935,19 +935,19 @@
     <string name="git_m3_reviewed_plan" formatted="false">"Plan revisado"</string>
     <string name="git_m3_saved" formatted="false">"Guardado"</string>
     <string name="git_m3_saved_in" formatted="false">"Guardado en"</string>
-    <string name="git_m3_set_aside" formatted="false">"Reservar"</string>
-    <string name="git_m3_set_upstream" formatted="false">"Configurar en sentido ascendente"</string>
+    <string name="git_m3_set_aside" formatted="false">"Apartado"</string>
+    <string name="git_m3_set_upstream" formatted="false">"Definir upstream"</string>
     <string name="git_m3_show_more">"Mostrar %1$d más"</string>
-    <string name="git_m3_skip_commit" formatted="false">"Omitir confirmación"</string>
-    <string name="git_m3_skip_commit_ask" formatted="false">"Omitir confirmación…"</string>
+    <string name="git_m3_skip_commit" formatted="false">"Omitir commit"</string>
+    <string name="git_m3_skip_commit_ask" formatted="false">"Omitir commit…"</string>
     <string name="git_m3_staged" formatted="false">"preparado"</string>
     <string name="git_m3_starts_from">"comienza desde %1$s el %2$s · permaneces en %2$s"</string>
-    <string name="git_m3_stash_changes" formatted="false">"Cambios en el alijo"</string>
+    <string name="git_m3_stash_changes" formatted="false">"Guardar cambios en el stash"</string>
     <string name="git_m3_stash_explain">"El almacenamiento oculto los guarda y restablece sus archivos a %1$s. Tráelos de vuelta en cualquier momento."</string>
     <string name="git_m3_stash_local_note" formatted="false">"Los alijos permanecen en este teléfono. Nunca se les empuja a GitHub."</string>
-    <string name="git_m3_stash_on">"El %1$s"</string>
-    <string name="git_m3_stash_placeholder" formatted="false">"¿En qué estabas en medio?"</string>
-    <string name="git_m3_stashed_older" formatted="false">"El más antiguo ahora está escondido@{1}."</string>
+    <string name="git_m3_stash_on">"En %1$s"</string>
+    <string name="git_m3_stash_placeholder" formatted="false">"¿Qué estabas haciendo?"</string>
+    <string name="git_m3_stashed_older" formatted="false">"El más antiguo ahora es stash@{1}."</string>
     <string name="git_m3_stashes" formatted="false">"Stashes"</string>
     <string name="git_m3_stay_on">"Permanecer en %1$s"</string>
     <string name="git_m3_stays_on_disk" formatted="false">"Permanece en el disco"</string>
@@ -963,11 +963,11 @@
     <string name="git_m3_tag_kind_help" formatted="false">"Con mensaje se anota. Déjelo vacío para una etiqueta ligera."</string>
     <string name="git_m3_tag_name" formatted="false">"Nombre de etiqueta"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"Introduce un nombre de etiqueta de Git válido."</string>
-    <string name="git_m3_tag_pushed">"Empujado %1$s."</string>
-    <string name="git_m3_tag_target">"el %1$s · último el %2$s"</string>
+    <string name="git_m3_tag_pushed">"Push de %1$s realizado."</string>
+    <string name="git_m3_tag_target">"en %1$s · último en %2$s"</string>
     <string name="git_m3_tags" formatted="false">"Etiquetas"</string>
     <string name="git_m3_tags_note" formatted="false">"Confirmar y enviar no envía etiquetas. Empuje cada uno cuando lo desee en GitHub. Eliminar elimina una etiqueta solo de este teléfono."</string>
-    <string name="git_m3_the_named_remote">"El control remoto %1$s"</string>
+    <string name="git_m3_the_named_remote">"El remoto %1$s"</string>
     <string name="git_m3_the_remote" formatted="false">"el remoto"</string>
     <string name="git_m3_this_phone" formatted="false">"este teléfono"</string>
     <string name="git_m3_tracking">"seguimiento %1$s"</string>
@@ -1082,8 +1082,8 @@
     <string name="l10n_clone_preview_error" formatted="false">"Error de autenticación. Inicie sesión nuevamente y vuelva a intentarlo."</string>
     <string name="l10n_count">"%1$d"</string>
     <string name="l10n_meta_pair">"%1$s · %2$s"</string>
-    <string name="l10n_not_vault_file" formatted="false">"No hay un archivo en este almacén"</string>
-    <string name="l10n_push_local_branch" formatted="false">"Cambie a una sucursal local antes de presionar"</string>
+    <string name="l10n_not_vault_file" formatted="false">"No es un archivo de esta bóveda"</string>
+    <string name="l10n_push_local_branch" formatted="false">"Cambia a una rama local antes de hacer push"</string>
     <string name="l10n_removed_count">"−%1$d"</string>
     <string name="l10n_save_conditions" formatted="false">"No se pudieron guardar las condiciones Background Sync"</string>
     <string name="l10n_save_default_author" formatted="false">"No se pudo guardar el autor predeterminado"</string>
@@ -1091,7 +1091,7 @@
     <string name="l10n_save_theme" formatted="false">"No se pudo guardar el tema"</string>
     <string name="l10n_save_vault_preferences" formatted="false">"No se pudieron guardar las preferencias de la bóveda"</string>
     <string name="l10n_unsupported_vault_preference" formatted="false">"Preferencia de bóveda no compatible"</string>
-    <string name="l10n_vault_settings_failed" formatted="false">"No se pudo actualizar la configuración del almacén"</string>
+    <string name="l10n_vault_settings_failed" formatted="false">"No se pudo actualizar la configuración de la bóveda"</string>
     <string name="language_settings_legacy" formatted="false">"Antes de Android 13, esta aplicación usa el idioma del dispositivo."</string>
     <string name="language_settings_title" formatted="false">"Idioma"</string>
     <string name="language_settings_unavailable" formatted="false">"No se pudo abrir la configuración de idioma."</string>
@@ -1185,9 +1185,9 @@
     <string name="lfs_m3_locked_on_server" formatted="false">"Bloqueado en el servidor"</string>
     <string name="lfs_m3_locks_empty" formatted="false">"No hay nada bloqueado en esta rama."</string>
     <string name="lfs_m3_locks_intro" formatted="false">"Verifique la propiedad antes de cambiar una cerradura. Los bloqueos viven en el servidor; sus archivos y confirmaciones permanecen quietos."</string>
-    <string name="lfs_m3_match_extensions" formatted="false">"Extensiones de coincidencia…"</string>
+    <string name="lfs_m3_match_extensions" formatted="false">"Hacer coincidir extensiones…"</string>
     <string name="lfs_m3_needs_choice" formatted="false">"Necesita una opción de seguimiento"</string>
-    <string name="lfs_m3_no_lockable" formatted="false">"No hay archivos bloqueados desbloqueados."</string>
+    <string name="lfs_m3_no_lockable" formatted="false">"No hay archivos bloqueables desbloqueados."</string>
     <string name="lfs_m3_no_tracked" formatted="false">"Aún no hay archivos almacenados en LFS en esta rama."</string>
     <string name="lfs_m3_not_shared" formatted="false">"Su inicio de sesión GitHub no se comparte con este servidor. Las credenciales independientes están cifradas en este teléfono. Gestionarlos en Configuración › Puntos finales LFS."</string>
     <string name="lfs_m3_ok" formatted="false">"OK"</string>
@@ -1196,7 +1196,7 @@
     <string name="lfs_m3_public_access" formatted="false">"Acceso público"</string>
     <string name="lfs_m3_refresh_required" formatted="false">"Eso funcionó, pero el nuevo estado LFS no se cargó. Vuelva a cargar antes de hacer cualquier otra cosa."</string>
     <string name="lfs_m3_release_body" formatted="false">"Otros pueden bloquearlo y editarlo nuevamente. Su archivo local y sus confirmaciones permanecen como están."</string>
-    <string name="lfs_m3_release_review" formatted="false">"Lanzamiento…"</string>
+    <string name="lfs_m3_release_review" formatted="false">"Liberar…"</string>
     <string name="lfs_m3_reload" formatted="false">"Recargar estado de LFS"</string>
     <string name="lfs_m3_reset_all" formatted="false">"Restablecer todos los permisos LFS"</string>
     <string name="lfs_m3_reset_body" formatted="false">"elimina todas las aprobaciones de puntos finales personalizados y sus credenciales guardadas en este teléfono. Cada punto final y dirección necesitará una nueva revisión."</string>
@@ -1224,10 +1224,10 @@
     <string name="lfs_m3_stored_locked">"%1$s · %2$d bloqueado"</string>
     <string name="lfs_m3_subtitle">"%1$s · %2$s · Git LFS"</string>
     <string name="lfs_m3_tab_files" formatted="false">"Archivos"</string>
-    <string name="lfs_m3_tab_locks" formatted="false">"Cerraduras"</string>
+    <string name="lfs_m3_tab_locks" formatted="false">"Bloqueos"</string>
     <string name="lfs_m3_title" formatted="false">"Archivos grandes"</string>
     <string name="lfs_m3_track_body" formatted="false">"Agrega reglas LFS de ruta exacta para los archivos siguientes. Los límites de almacenamiento y ancho de banda dependen de su host Git. Organice los cambios y luego comprométase."</string>
-    <string name="lfs_m3_track_title" formatted="false">"¿Utiliza LFS para estos archivos?"</string>
+    <string name="lfs_m3_track_title" formatted="false">"¿Usar LFS para estos archivos?"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"Archivos con seguimiento"</string>
     <string name="lfs_m3_tracking_caption" formatted="false">"Sólo cambia .gitattributes. Sus archivos permanecen quietos hasta que los coloque en escena."</string>
     <string name="lfs_m3_tracking_updated" formatted="false">"Reglas de seguimiento actualizadas. Prepare .gitattributes y los archivos, luego confirme."</string>
@@ -1262,8 +1262,8 @@
     <string name="m3home_badge_syncing" formatted="false">"sincronizando"</string>
     <string name="m3home_badge_to_pull">"↓%1$d para recibir"</string>
     <string name="m3home_badge_to_push">"↑%1$d para enviar"</string>
-    <string name="m3home_badge_unreadable" formatted="false">"No puedo leer"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub Cuenta"</string>
+    <string name="m3home_badge_unreadable" formatted="false">"No se puede leer"</string>
+    <string name="m3home_cred_github" formatted="false">"Cuenta de GitHub"</string>
     <string name="m3home_cred_local" formatted="false">"en este teléfono"</string>
     <string name="m3home_cred_public" formatted="false">"público"</string>
     <string name="m3home_cred_ssh" formatted="false">"Clave SSH"</string>
@@ -1277,9 +1277,9 @@
     <string name="m3home_filter_empty_attention" formatted="false">"Nada te necesita. Cada bóveda está sincronizada."</string>
     <string name="m3home_filter_empty_pinned" formatted="false">"Aún no hay bóvedas fijadas. Mantenga presionada una bóveda y elija Fijar arriba."</string>
     <string name="m3home_filter_pinned" formatted="false">"Fijadas"</string>
-    <string name="m3home_headline_ready_accent" formatted="false">"en sincronización."</string>
+    <string name="m3home_headline_ready_accent" formatted="false">"sincronizado."</string>
     <string name="m3home_how_title" formatted="false">"Cómo funciona"</string>
-    <string name="m3home_meta_checked">"%1$s revisado"</string>
+    <string name="m3home_meta_checked">"revisado %1$s"</string>
     <string name="m3home_meta_checking">"comprobando %1$d"</string>
     <string name="m3home_meta_in_sync">"%1$d sincronizados"</string>
     <string name="m3home_meta_lfs">"%1$s LFS"</string>
@@ -1300,13 +1300,13 @@
     <string name="m3home_onboarding_body" formatted="false">"Clona cualquier repositorio, escribe en Obsidian o en otra app y sincroniza con un toque."</string>
     <string name="m3home_onboarding_demo" formatted="false">"Mire a su alrededor con una bóveda de demostración"</string>
     <string name="m3home_onboarding_github" formatted="false">"Continuar con GitHub"</string>
-    <string name="m3home_onboarding_headline" formatted="false">"Tus notas.\nReal git."</string>
+    <string name="m3home_onboarding_headline" formatted="false">"Tus notas.\nGit de verdad."</string>
     <string name="m3home_onboarding_other" formatted="false">"SSH, token u otro host"</string>
     <string name="m3home_onboarding_rail" formatted="false">"Las notas de tu teléfono y los commits de GitHub se encuentran en un punto de sincronización"</string>
     <string name="m3home_onboarding_save_error" formatted="false">"No se pudo guardar su elección. Intentar otra vez."</string>
     <string name="m3home_onboarding_this_phone" formatted="false">"este teléfono"</string>
     <string name="m3home_pin" formatted="false">"Fijar arriba"</string>
-    <string name="m3home_pin_failed" formatted="false">"No se pudo guardar el PIN. Intentar otra vez."</string>
+    <string name="m3home_pin_failed" formatted="false">"No se pudo guardar el elemento fijado. Inténtalo de nuevo."</string>
     <string name="m3home_pinned" formatted="false">"Fijadas"</string>
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"Teléfono"</string>
@@ -1328,7 +1328,7 @@
     <string name="m3home_sync_all" formatted="false">"Sincronizar todo"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
     <string name="m3home_sync_busy" formatted="false">"Pull all ya está en ejecución. Inténtalo de nuevo cuando termine."</string>
-    <string name="m3home_sync_done">"Sincronizado · extraído %1$d · empujado %2$d"</string>
+    <string name="m3home_sync_done">"Sincronizado · recibidos %1$d · enviados %2$d"</string>
     <string name="m3home_sync_failed">"No se pudo sincronizar %1$s"</string>
     <string name="m3home_sync_start_failed" formatted="false">"No se pudo iniciar la sincronización. Consulte su lista de bóveda en Configuración."</string>
     <string name="m3home_syncing" formatted="false">"sincronizando"</string>
@@ -1387,8 +1387,8 @@
     <string name="notes_version">"Android %1$s · compilación %2$d"</string>
     <string name="notes_workflow_body" formatted="false">"Explora y edita archivos, revisa diferencias preparadas y sin preparar, crea commits locales, sube commits existentes y trabaja con ramas, historial, etiquetas y rebase."</string>
     <string name="notes_workflow_title" formatted="false">"Flujo de trabajo del repositorio"</string>
-    <string name="notification_m3_open_obsidian" formatted="false">"Abierto en Obsidian"</string>
-    <string name="notification_m3_pulled" formatted="false">"Nuevos cambios realizados en segundo plano."</string>
+    <string name="notification_m3_open_obsidian" formatted="false">"Abrir en Obsidian"</string>
+    <string name="notification_m3_pulled" formatted="false">"Se extrajeron cambios nuevos en segundo plano."</string>
     <string name="notification_m3_see_changes" formatted="false">"Ver cambios"</string>
     <string name="notification_m3_updated">"%1$s se actualizó"</string>
     <string name="obsidian_forgotten" formatted="false">"Las transferencias futuras están desactivadas. Prepara una nueva conexión para volver a conectar esta carpeta."</string>
@@ -1444,7 +1444,7 @@
     <string name="paywall_unreachable_auth" formatted="false">"El remoto rechazó estas credenciales. Revisa el método de inicio de sesión y vuelve a comprobarlo."</string>
     <string name="paywall_unreachable_network" formatted="false">"GitSync.md no pudo conectar con el remoto. Revisa la dirección y tu conexión, y vuelve a comprobarlo."</string>
     <string name="paywall_unreachable_not_found" formatted="false">"No hay ningún repositorio en esta dirección. Revisa la URL y vuelve a comprobarlo."</string>
-    <string name="publication_accounts" formatted="false">"GitHub Cuenta"</string>
+    <string name="publication_accounts" formatted="false">"Cuenta de GitHub"</string>
     <string name="publication_adopt" formatted="false">"Usar repositorio"</string>
     <string name="publication_adopt_title" formatted="false">"¿Usar este repositorio?"</string>
     <string name="publication_adopt_warning">"GitHub tiene %1$s/%2$s (%3$s), identificador de repositorio %4$d. Un nombre coincidente no demuestra que este intento lo creara. ¿Usar este repositorio vacío para tu commit guardado?\n\n%5$s"</string>
@@ -1477,32 +1477,32 @@
     <string name="publication_work_save" formatted="false">"Guardando tu revisión…"</string>
     <string name="pull_all_attention" formatted="false">"La obtención terminó; es necesario descargar algunos contenidos LFS. Abre Git LFS para reintentar."</string>
     <string name="pull_all_back" formatted="false">"Volver"</string>
-    <string name="pull_all_background_attention" formatted="false">"Obtener todo necesita atención. Toca para revisar el resumen guardado."</string>
-    <string name="pull_all_background_busy" formatted="false">"Obtener todo ya está en curso. Abre Obtener todo para detenerlo o revisar el progreso."</string>
-    <string name="pull_all_background_complete" formatted="false">"Obtener todo terminó. Revisa el resumen guardado."</string>
+    <string name="pull_all_background_attention" formatted="false">"Extraer todo necesita atención. Toca para revisar el resumen guardado."</string>
+    <string name="pull_all_background_busy" formatted="false">"Extraer todo ya está en curso. Abre Extraer todo para detenerlo o revisar el progreso."</string>
+    <string name="pull_all_background_complete" formatted="false">"Extraer todo terminó. Revisa el resumen guardado."</string>
     <string name="pull_all_background_counts">"Actualizados: %1$d · Al día: %2$d · LFS por revisar: %3$d · Bloqueados: %4$d · Fallidos: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"Obtener todo se está ejecutando sin abrir la aplicación. Elige Detener para no iniciar los repositorios restantes."</string>
-    <string name="pull_all_background_title" formatted="false">"Obtener todo en segundo plano"</string>
+    <string name="pull_all_background_running" formatted="false">"Extraer todo se está ejecutando sin abrir la aplicación. Elige Detener para no iniciar los repositorios restantes."</string>
+    <string name="pull_all_background_title" formatted="false">"Extraer todo en segundo plano"</string>
     <string name="pull_all_current" formatted="false">"No hay cambios entrantes"</string>
     <string name="pull_all_empty" formatted="false">"No hay repositorios locales de los que obtener cambios. Primero clona o importa un repositorio."</string>
-    <string name="pull_all_failed" formatted="false">"Obtener todo no pudo iniciarse. Revisa la configuración de los repositorios y reintenta."</string>
+    <string name="pull_all_failed" formatted="false">"Extraer todo no pudo iniciarse. Revisa la configuración de los repositorios y reintenta."</string>
     <string name="pull_all_progress">"Repositorios comprobados: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Detener la obtención"</string>
+    <string name="pull_all_stop" formatted="false">"Detener la extracción"</string>
     <string name="pull_all_stopping" formatted="false">"Se detendrá tras la operación actual…"</string>
-    <string name="pull_all_title" formatted="false">"Obtener todo"</string>
+    <string name="pull_all_title" formatted="false">"Extraer todo"</string>
     <string name="pull_all_widget_description" formatted="false">"Obtener cambios y avanzar mediante fast-forward en todos los repositorios locales sin abrir GitSync.md."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Solo obtención y fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
-    <string name="pullall_m3_again" formatted="false">"Obtener todo de nuevo"</string>
+    <string name="pullall_m3_again" formatted="false">"Extraer todo de nuevo"</string>
     <string name="pullall_m3_attention_blocked" formatted="false">"Se mantiene sin cambios. Confirme o guarde los cambios locales primero."</string>
     <string name="pullall_m3_attention_failed" formatted="false">"No se pudo tirar con seguridad. Verifique la conexión y el acceso a la carpeta."</string>
     <string name="pullall_m3_attention_lfs" formatted="false">"Tirado. Algunos archivos Git LFS aún necesitan descargarse."</string>
-    <string name="pullall_m3_background" formatted="false">"Obtener todo en segundo plano"</string>
+    <string name="pullall_m3_background" formatted="false">"Extraer todo en segundo plano"</string>
     <string name="pullall_m3_blocked" formatted="false">"Se mantiene sin cambios. Confirme o guarde los cambios locales, o finalice la operación abierta Git y luego vuelva a intentarlo."</string>
     <string name="pullall_m3_clear" formatted="false">"Borrar el resumen de segundo plano"</string>
     <string name="pullall_m3_clear_body" formatted="false">"Esto elimina el resumen de antecedentes más reciente. Sus bóvedas y configuraciones permanecen como están. El trabajo interrumpido no se reiniciará por sí solo."</string>
-    <string name="pullall_m3_clear_confirm" formatted="false">"Resumen claro"</string>
-    <string name="pullall_m3_clear_title" formatted="false">"¿Borrar resumen de antecedentes?"</string>
+    <string name="pullall_m3_clear_confirm" formatted="false">"Borrar resumen"</string>
+    <string name="pullall_m3_clear_title" formatted="false">"¿Borrar el resumen de segundo plano?"</string>
     <string name="pullall_m3_complete" formatted="false">"Obtener todo terminó. Revisa el resumen guardado."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Eso no cambió. Vuelva a abrir esta pantalla e inténtelo de nuevo."</string>
     <string name="pullall_m3_counts">"Actualizado %1$d · Actual %2$d · LFS %3$d · Bloqueado %4$d · Fallido %5$d"</string>
@@ -1514,19 +1514,19 @@
     <string name="pullall_m3_item_failed" formatted="false">"No se pudo tirar con seguridad. Verifique la conexión y el acceso a la carpeta, luego mire Git para detectar divergencias."</string>
     <string name="pullall_m3_lfs" formatted="false">"Tirado. Algunos archivos Git LFS aún necesitan descargarse. Abra Git LFS para volver a intentarlo."</string>
     <string name="pullall_m3_not_run" formatted="false">"No ejecutado"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Extraer todo el progreso"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Progreso de Extraer todo"</string>
     <string name="pullall_m3_pulling" formatted="false">"Haciendo pull…"</string>
     <string name="pullall_m3_running" formatted="false">"Pull all se está ejecutando sin abrir la aplicación. El resto se detiene cuando tocas Detener."</string>
     <string name="pullall_m3_scope" formatted="false">"Busque y avance rápidamente cada bóveda en este teléfono. Tire de todo lo que nunca realiza, confirma o impulsa sus cambios."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"acceso directo"</string>
-    <string name="pullall_m3_source_tile" formatted="false">"azulejo"</string>
+    <string name="pullall_m3_source_tile" formatted="false">"mosaico"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
     <string name="pullall_m3_start" formatted="false">"Extraer todo"</string>
     <string name="pullall_m3_start_failed" formatted="false">"No se pudo iniciar la extracción de todo. Verifique la configuración de su bóveda e inténtelo nuevamente."</string>
-    <string name="pullall_m3_stop" formatted="false">"Detener la obtención"</string>
+    <string name="pullall_m3_stop" formatted="false">"Detener la extracción"</string>
     <string name="pullall_m3_stopped" formatted="false">"Detenido. Es posible que un almacén que ya se está extrayendo haya finalizado, así que verifique su estado antes de volver a intentarlo. El resto no se inició."</string>
-    <string name="pullall_m3_stopping" formatted="false">"Deteniéndose después de este salto..."</string>
-    <string name="pullall_m3_surfaces" formatted="false">"mosaico de widgets y configuración rápida"</string>
+    <string name="pullall_m3_stopping" formatted="false">"Deteniéndose después de esta bóveda..."</string>
+    <string name="pullall_m3_surfaces" formatted="false">"Widget y mosaico de Ajustes rápidos"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nExtraer todo"</string>
     <string name="pullall_m3_title" formatted="false">"Extraer todo"</string>
     <string name="pullall_m3_unreadable" formatted="false">"El resumen de fondo guardado no se puede leer y se mantuvo. Bórralo antes de iniciar otra ejecución en segundo plano."</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"¿Ya instalaste la aplicación de GitHub?"</string>
     <string name="push_existing_account" formatted="false">"Usuario u organización de GitHub"</string>
     <string name="push_existing_connect" formatted="false">"Conectar instalación existente"</string>
-    <string name="push_failed" formatted="false">"La sincronización por notificaciones no pudo completar esta acción. Comprueba las notificaciones, la conexión y el acceso a GitHub; después actualiza la conexión. Se conservaron los archivos locales."</string>
+    <string name="push_failed" formatted="false">"Push Sync no pudo completar esta acción. Comprueba las notificaciones, la conexión y el acceso a GitHub; después actualiza la conexión. Se conservaron los archivos locales."</string>
     <string name="push_link" formatted="false">"Conectar GitHub"</string>
     <string name="push_manage_github" formatted="false">"Gestionar en GitHub"</string>
     <string name="push_no_connections" formatted="false">"Conecta una cuenta u organización de GitHub para elegir qué repositorios pueden enviar actualizaciones."</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"No se pudo abrir este enlace. Comprueba el navegador o los ajustes de Android y vuelve a intentarlo."</string>
     <string name="push_open_settings" formatted="false">"Abrir ajustes de notificaciones"</string>
     <string name="push_owner" formatted="false">"Inicia sesión como propietario de la cuenta personal o de la organización para conectar esa instalación."</string>
-    <string name="push_permission" formatted="false">"Permite las notificaciones en los ajustes de Android antes de activar la sincronización por notificaciones."</string>
+    <string name="push_permission" formatted="false">"Permite las notificaciones en los ajustes de Android antes de activar Push Sync."</string>
     <string name="push_refresh" formatted="false">"Actualizar conexión"</string>
     <string name="push_registered" formatted="false">"Dispositivo registrado para notificaciones."</string>
     <string name="push_registration_pending" formatted="false">"El registro de notificaciones está pendiente. Actualiza la conexión cuando tengas conexión a la red."</string>
     <string name="push_result">"Comprobados: %1$d · Actualizados: %2$d · Por revisar: %3$d"</string>
     <string name="push_result_current" formatted="false">"Ya está actualizado"</string>
     <string name="push_result_review" formatted="false">"Requiere revisión antes de actualizarse"</string>
-    <string name="push_scope" formatted="false">"Conecta la aplicación de GitHub de GitSync.md para recibir actualizaciones de los repositorios. Las copias de trabajo coincidentes sin cambios locales pueden obtener cambios y avanzar mediante fast-forward en segundo plano. Toca una notificación para comprobar de nuevo. La sincronización por notificaciones nunca crea commits, sube cambios ni cambia de rama; los cambios locales y los historiales divergentes requieren tu revisión."</string>
+    <string name="push_scope" formatted="false">"Conecta la aplicación de GitHub de GitSync.md para recibir actualizaciones de los repositorios. Las copias de trabajo coincidentes sin cambios locales pueden obtener cambios y avanzar mediante fast-forward en segundo plano. Toca una notificación para comprobar de nuevo. Push Sync nunca crea commits, sube cambios ni cambia de rama; los cambios locales y los historiales divergentes requieren tu revisión."</string>
     <string name="push_selected_repositories" formatted="false">"Repositorios seleccionados"</string>
     <string name="push_stopped" formatted="false">"Se detuvo esta comprobación. Las operaciones ya enviadas a Git pueden haberse completado; revisa el repositorio antes de volver a intentarlo."</string>
     <string name="push_suspended" formatted="false">"El acceso a GitHub está suspendido"</string>
-    <string name="push_title" formatted="false">"Sincronización por notificaciones"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"Las notificaciones push no están disponibles en esta compilación."</string>
     <string name="push_unlink" formatted="false">"Eliminar conexión"</string>
-    <string name="push_unlink_scope" formatted="false">"¿Eliminar el enrutamiento de la sincronización por notificaciones para esta instalación de GitHub en este dispositivo? Esto no desinstala la aplicación de GitHub. Usa Gestionar en GitHub para cambiar su acceso a los repositorios o desinstalarla."</string>
+    <string name="push_unlink_scope" formatted="false">"¿Eliminar el enrutamiento de Push Sync para esta instalación de GitHub en este dispositivo? Esto no desinstala la aplicación de GitHub. Usa Gestionar en GitHub para cambiar su acceso a los repositorios o desinstalarla."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"Aceptar eliminación local"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"Aceptar eliminación de la rama seguida"</string>
     <string name="rebase_checkout_review_required" formatted="false">"La recuperación de la extracción ha cambiado o no se puede leer. Revisa tu trabajo local antes de usar una herramienta Git o abortar el rebase."</string>
@@ -1591,7 +1591,7 @@
     <string name="repository_actions_changes">"Rutas modificadas: %1$d"</string>
     <string name="repository_actions_confirm" formatted="false">"Ejecutar una vez"</string>
     <string name="repository_actions_destination">"Rama de seguimiento: %1$s / %2$s"</string>
-    <string name="repository_actions_destination_none" formatted="false">"Ascendente: ninguno"</string>
+    <string name="repository_actions_destination_none" formatted="false">"Upstream: ninguno"</string>
     <string name="repository_actions_dirty" formatted="false">"Los cambios locales impiden descargar los commits entrantes. Haz un commit o guárdalos en stash primero."</string>
     <string name="repository_actions_diverged" formatted="false">"Los historiales local y remoto han divergido. Elige explícitamente merge o rebase en los controles de Git."</string>
     <string name="repository_actions_failed" formatted="false">"No se pudo completar la acción. Comprueba la conexión, la cuenta, la confianza y el acceso a la carpeta; después revisa el estado actual antes de reintentar."</string>
@@ -1649,10 +1649,10 @@
     <string name="repository_sync_not_recorded" formatted="false">"Sin registrar"</string>
     <string name="resolve_local_action" formatted="false">"Resolver"</string>
     <string name="resolve_local_body" formatted="false">"Confirmaremos sus cambios locales y luego los fusionaremos con el control remoto. Si hay conflictos, puede resolverlos en la siguiente pantalla."</string>
-    <string name="resolve_local_commit_merge" formatted="false">"Confirmar y fusionar"</string>
-    <string name="resolve_local_committing" formatted="false">"Confirmando los cambios locales…"</string>
+    <string name="resolve_local_commit_merge" formatted="false">"Hacer commit y fusionar"</string>
+    <string name="resolve_local_committing" formatted="false">"Haciendo commit de los cambios locales…"</string>
     <string name="resolve_local_default_message" formatted="false">"Cambios locales desde GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"Mensaje de confirmación"</string>
+    <string name="resolve_local_message_label" formatted="false">"Mensaje del commit"</string>
     <string name="resolve_local_superseded" formatted="false">"El repositorio seleccionado cambió. Vuelve a revisar los cambios locales."</string>
     <string name="resolve_local_title" formatted="false">"Las ediciones locales bloquean esta extracción"</string>
     <string name="settings_folder_unavailable" formatted="false">"El acceso a la carpeta requiere atención"</string>
@@ -1672,10 +1672,10 @@
     <string name="settings_m3_author_intro" formatted="false">"Las nuevas confirmaciones en este almacén utilizan este nombre y correo electrónico. Los compromisos que ya hayas realizado conservan a su autor."</string>
     <string name="settings_m3_author_intro_global" formatted="false">"Las nuevas confirmaciones en sus bóvedas utilizan este nombre y correo electrónico, a menos que una bóveda guarde la suya propia. Los compromisos que ya hayas realizado conservan a su autor."</string>
     <string name="settings_m3_author_name" formatted="false">"Nombre del autor"</string>
-    <string name="settings_m3_author_override" formatted="false">"Anulación"</string>
+    <string name="settings_m3_author_override" formatted="false">"Sobrescribir"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"Actualización desde GitSync.md"</string>
     <string name="settings_m3_author_preview_meta">"%1$s &lt;%2$s&gt; · ahora"</string>
-    <string name="settings_m3_author_preview_title" formatted="false">"Su próxima confirmación dirá"</string>
+    <string name="settings_m3_author_preview_title" formatted="false">"El mensaje del próximo commit será"</string>
     <string name="settings_m3_author_reading" formatted="false">"Leyendo la configuración Git de esta bóveda..."</string>
     <string name="settings_m3_author_save" formatted="false">"Guardar autor"</string>
     <string name="settings_m3_author_save_note" formatted="false">"Al guardar se cierra esta página. No se ha comprometido nada."</string>
@@ -1695,7 +1695,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"solo en Wi-Fi mientras se carga"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"solo mientras se carga"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"solo en Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Ejecuta %1$s, como todos los almacenes incluidos."</string>
+    <string name="settings_m3_bg_conditions_apply">"Ejecuta %1$s, como en cada bóveda incluida."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Conectar"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"No se pudo sincronizar"</string>
     <string name="settings_m3_bg_include_cd">"Incluir %1$s en Background Sync"</string>
@@ -1703,17 +1703,17 @@
     <string name="settings_m3_bg_modes" formatted="false">"Modos"</string>
     <string name="settings_m3_bg_never" formatted="false">"Nunca hará"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Aún no hay ejecuciones. Android inicia la primera comprobación en unos 15 minutos."</string>
-    <string name="settings_m3_bg_nudge" formatted="false">"Recibir un empujón cuando GitHub cambie"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"Suscripción voluntaria. La atracción puede comenzar de inmediato."</string>
+    <string name="settings_m3_bg_nudge" formatted="false">"Recibir un aviso cuando GitHub cambie"</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"Opcional. La extracción puede comenzar de inmediato."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"Sólo cuando"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Solo avance rápido"</string>
-    <string name="settings_m3_bg_push_sub" formatted="false">"Se detiene si el control remoto se movió primero"</string>
+    <string name="settings_m3_bg_push_sub" formatted="false">"Se detiene si el remoto avanzó primero"</string>
     <string name="settings_m3_bg_recent" formatted="false">"Ejecuciones recientes"</string>
     <string name="settings_m3_bg_run_failed">"%1$s no se pudo sincronizar"</string>
     <string name="settings_m3_bg_run_local_edits">"%1$s omitido: ediciones locales"</string>
     <string name="settings_m3_bg_run_offline">"%1$s esperando una conexión"</string>
     <string name="settings_m3_bg_run_power">"%1$s esperando carga"</string>
-    <string name="settings_m3_bg_run_pushed" formatted="false">"↑ empujado"</string>
+    <string name="settings_m3_bg_run_pushed" formatted="false">"↑ enviado"</string>
     <string name="settings_m3_bg_run_review">"%1$s necesita revisión"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s omitido: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s esperando Wi-Fi"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"App"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"Claro"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Borrar"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Copiar entradas visibles"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"Error"</string>
@@ -1773,7 +1773,7 @@
     <string name="settings_m3_move_into" formatted="false">"En"</string>
     <string name="settings_m3_move_intro" formatted="false">"Mueve todo el almacén: archivos, historial Git y cambios por etapas. Su cuenta y el autor del compromiso se mueven con él."</string>
     <string name="settings_m3_move_moving_button" formatted="false">"Moviéndose... mantenga GitSync.md abierto"</string>
-    <string name="settings_m3_move_progress" formatted="false">"Mover y guardar la configuración del almacén..."</string>
+    <string name="settings_m3_move_progress" formatted="false">"Moviendo y guardando la configuración de la bóveda..."</string>
     <string name="settings_m3_move_title" formatted="false">"Mover bóveda"</string>
     <string name="settings_m3_move_will_move_to" formatted="false">"Se moverá a"</string>
     <string name="settings_m3_never_force" formatted="false">"Push forzado"</string>
@@ -1782,7 +1782,7 @@
     <string name="settings_m3_never_resolve" formatted="false">"Resolver conflictos"</string>
     <string name="settings_m3_never_send" formatted="false">"Envíanos tus archivos"</string>
     <string name="settings_m3_never_switch" formatted="false">"Cambiar de rama"</string>
-    <string name="settings_m3_not_now" formatted="false">"No ahora"</string>
+    <string name="settings_m3_not_now" formatted="false">"Ahora no"</string>
     <string name="settings_m3_obsidian" formatted="false">"Conexiones de Obsidian"</string>
     <string name="settings_m3_obsidian_add_vault" formatted="false">"Añadir una bóveda"</string>
     <string name="settings_m3_obsidian_before" formatted="false">"Antes de comenzar"</string>
@@ -1793,7 +1793,7 @@
     <string name="settings_m3_obsidian_failed" formatted="false">"No se conectó"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Olvidar conexión"</string>
     <string name="settings_m3_obsidian_forget_body">"GitSync.md deja de entregar credenciales a Obsidian para %1$s. Las credenciales Obsidian ya importadas permanecen allí; revocarlos por separado. Tus archivos permanecen en su lugar."</string>
-    <string name="settings_m3_obsidian_forget_title" formatted="false">"¿Olvidaste esta conexión?"</string>
+    <string name="settings_m3_obsidian_forget_title" formatted="false">"¿Olvidar esta conexión?"</string>
     <string name="settings_m3_obsidian_intro" formatted="false">"Deje que el complemento Obsidian Git se inserte y extraiga con la cuenta GitHub de esta bóveda. Las credenciales están cifradas para el complemento complementario y nunca se incluyen en un enlace."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Preparar conexión"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"Conexión preparada."</string>
@@ -1805,7 +1805,7 @@
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git y GitSync.md Connect, en Obsidian › Configuración."</string>
     <string name="settings_m3_obsidian_req2_title" formatted="false">"active dos complementos comunitarios"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"Con una cuenta GitHub seleccionada en la conexión de la bóveda."</string>
-    <string name="settings_m3_obsidian_req3_title" formatted="false">"Utilice un control remoto HTTPS GitHub"</string>
+    <string name="settings_m3_obsidian_req3_title" formatted="false">"Usar un remoto HTTPS de GitHub"</string>
     <string name="settings_m3_obsidian_req4_body" formatted="false">"Preparando solo se entregan credenciales, no archivos ni historial."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"Nada en la bóveda cambia"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian no se abrió. Active GitSync.md Connect en Obsidian y luego intente regresar nuevamente."</string>
@@ -1840,20 +1840,20 @@
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · Actualizaciones del repositorio · ahora"</string>
     <string name="settings_m3_push_example_note" formatted="false">"Privado en la pantalla de bloqueo. Si la bóveda estaba limpia, ya estará retirada cuando vea esto."</string>
     <string name="settings_m3_push_example_repo" formatted="false">"propietario/bóveda"</string>
-    <string name="settings_m3_push_example_title" formatted="false">"Un empujón se ve así"</string>
+    <string name="settings_m3_push_example_title" formatted="false">"Así se ve un recordatorio"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"inicie sesión como propietario de la cuenta o propietario de la organización. La aplicación mantiene su acceso al repositorio actual."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"Se abrió una pestaña del navegador. Elija la cuenta y qué repositorios puede ver la aplicación, luego regrese. Esta pantalla vuelve a comprobarse cuando regresa."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"Finalizar en GitHub"</string>
     <string name="settings_m3_push_intro" formatted="false">"Conecte el GitSync.md GitHub App y al presionar GitHub, este teléfono se moverá en cuestión de segundos. Las bóvedas limpias recuperan y avanzan por sí solas. Toca la notificación para comprobarla nuevamente."</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync nunca"</string>
-    <string name="settings_m3_push_never_commit" formatted="false">"confirmaciones"</string>
+    <string name="settings_m3_push_never_commit" formatted="false">"Commits"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Los cambios locales y los historiales divididos te esperan en la bóveda."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"Fusiona historiales divididos"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"Cambia de rama"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"Carga cambios"</string>
     <string name="settings_m3_push_no_connections" formatted="false">"conecte una cuenta u organización GitHub para elegir qué repositorios pueden enviar actualizaciones."</string>
-    <string name="settings_m3_push_open_vault" formatted="false">"bóveda abierta"</string>
+    <string name="settings_m3_push_open_vault" formatted="false">"Abrir bóveda"</string>
     <string name="settings_m3_push_permission" formatted="false">"permita notificaciones para GitSync.md en la configuración de Android, luego active Push Sync."</string>
     <string name="settings_m3_push_registered" formatted="false">"Este teléfono está registrado para recibir notificaciones."</string>
     <string name="settings_m3_push_remove" formatted="false">"Eliminar"</string>
@@ -1862,7 +1862,7 @@
     <string name="settings_m3_push_result_updated" formatted="false">"Actualizado desde GitHub"</string>
     <string name="settings_m3_push_stop" formatted="false">"Detener acción"</string>
     <string name="settings_m3_push_suspended" formatted="false">"Suspendido"</string>
-    <string name="settings_m3_push_sync" formatted="false">"Sincronización push desde GitHub"</string>
+    <string name="settings_m3_push_sync" formatted="false">"Push Sync desde GitHub"</string>
     <string name="settings_m3_push_this_phone" formatted="false">"este teléfono"</string>
     <string name="settings_m3_push_title" formatted="false">"Push Sync"</string>
     <string name="settings_m3_push_waiting" formatted="false">"Esperando GitHub"</string>
@@ -1871,8 +1871,8 @@
     <string name="settings_m3_sc_authorized" formatted="false">"Autorizado"</string>
     <string name="settings_m3_sc_background_sub" formatted="false">"Los resultados aparecen aquí y en una notificación"</string>
     <string name="settings_m3_sc_branch">"Rama %1$s"</string>
-    <string name="settings_m3_sc_branch_reviewed">"Sucursal %1$s · revisado %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"Claro"</string>
+    <string name="settings_m3_sc_branch_reviewed">"Rama %1$s · revisada %2$s"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Borrar"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Borrar resultados guardados"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Solo obtención y fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1883,7 +1883,7 @@
     <string name="settings_m3_sc_new_title" formatted="false">"Nuevo acceso directo para una bóveda"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"No hay enlaces autorizados. Aplicaciones como Obsidian o Shortcuts pueden solicitar uno."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"Aún no hay accesos directos al iniciador. Elija una bóveda y una acción arriba."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Abrir Tirar todo"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"Abrir Extraer todo"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Extraiga cada bóveda ahora y vea cada resultado"</string>
     <string name="settings_m3_sc_pin_consent">"Cada toque se ejecuta una vez, sin volver a preguntar. Permanece vinculado a %1$s, sucursal %2$s y esta cuenta. Si alguno de ellos cambia, el acceso directo se detiene y usted crea uno nuevo. Revocarlo aquí en cualquier momento."</string>
     <string name="settings_m3_sc_pin_writes">"se confirma con “%1$s” y carga todos los cambios en cada toque."</string>
@@ -1895,7 +1895,7 @@
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Extraer todo, sin abrir la aplicación"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Solo obtención y fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit y push"</string>
-    <string name="settings_m3_sc_push_sub" formatted="false">"confirma todos los cambios y luego los carga"</string>
+    <string name="settings_m3_sc_push_sub" formatted="false">"Hace commit de cada cambio y luego lo sube"</string>
     <string name="settings_m3_sc_refresh" formatted="false">"Actualizar"</string>
     <string name="settings_m3_sc_requested" formatted="false">"Acceso directo solicitado. Aprobarlo en su iniciador, luego toque Actualizar a continuación para verificarlo."</string>
     <string name="settings_m3_sc_returns_to">"vuelve a %1$s"</string>
@@ -1911,18 +1911,18 @@
     <string name="settings_m3_sc_status" formatted="false">"Consultar estado"</string>
     <string name="settings_m3_sc_status_sub" formatted="false">"Sin red. Muestra lo que cambió."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Sincronizar"</string>
-    <string name="settings_m3_sc_sync_sub" formatted="false">"Tirar primero, luego confirmar y empujar"</string>
+    <string name="settings_m3_sc_sync_sub" formatted="false">"Primero pull, luego commit y push"</string>
     <string name="settings_m3_sc_tile_how" formatted="false">"despliegue Configuración rápida &gt; Editar &gt; arrastre en Extraer todo."</string>
-    <string name="settings_m3_sc_tile_lead" formatted="false">"Azulejo:"</string>
+    <string name="settings_m3_sc_tile_lead" formatted="false">"Mosaico:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widgets y atajos"</string>
-    <string name="settings_m3_sc_upstream">"aguas arriba %1$s / %2$s"</string>
+    <string name="settings_m3_sc_upstream">"Upstream %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Esperando el lanzador"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"mantenga presionada la pantalla de inicio › Widgets › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Widget:"</string>
     <string name="settings_m3_sc_writes" formatted="false">"Organiza cada cambio, confirma si es necesario y luego lo carga. Los conflictos, el historial dividido o un control remoto que se movió primero lo detienen, y una carga fallida mantiene la nueva confirmación."</string>
-    <string name="settings_m3_shortcuts" formatted="false">"Atajos de widgets y lanzadores"</string>
+    <string name="settings_m3_shortcuts" formatted="false">"Widget y accesos directos del lanzador"</string>
     <string name="settings_m3_sign_out" formatted="false">"Cerrar sesión"</string>
-    <string name="settings_m3_ssh_hosts" formatted="false">"SSH servidores"</string>
+    <string name="settings_m3_ssh_hosts" formatted="false">"Servidores SSH"</string>
     <string name="settings_m3_storage_hint" formatted="false">"El almacenamiento del teléfono y las tarjetas SD funcionan. Las carpetas en la nube, como Google Drive, no pueden contener un repositorio Git."</string>
     <string name="settings_m3_storage_intro" formatted="false">"Elija la carpeta a la que van los nuevos clones. Las bóvedas que ya tienes permanecen donde están."</string>
     <string name="settings_m3_storage_move_title" formatted="false">"Mover una bóveda que ya tienes"</string>
@@ -1935,7 +1935,7 @@
     <string name="settings_m3_unlocked" formatted="false">"Desbloqueado"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"Abre Obsidian por la mañana y todo estará ya ahí."</string>
     <string name="settings_m3_upgrade_illustration" formatted="false">"Teléfono bloqueado tirando y empujando con GitHub durante la noche"</string>
-    <string name="settings_m3_upgrade_last_run">"%1$s · tirado %2$d · empujado %3$d"</string>
+    <string name="settings_m3_upgrade_last_run">"%1$s · recibidos %2$d · enviados %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"teléfono bloqueado"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"Incluido con GitSync.md. Android decide cuándo se ejecuta el trabajo en segundo plano; es el mejor esfuerzo. El ahorro de batería puede retrasarlo."</string>
     <string name="settings_m3_upgrade_pull" formatted="false">"Pull en segundo plano"</string>
@@ -1956,12 +1956,12 @@
     <string name="settings_m3_vault_health_attention" formatted="false">"Necesita revisión"</string>
     <string name="settings_m3_vault_health_good" formatted="false">"bueno"</string>
     <string name="settings_m3_vault_include" formatted="false">"Incluir en Background Sync"</string>
-    <string name="settings_m3_vault_include_review" formatted="false">"Revisa primero la sucursal y el control remoto"</string>
-    <string name="settings_m3_vault_include_sub">"Solo sucursal %1$s, seguimiento %2$s/%3$s"</string>
+    <string name="settings_m3_vault_include_review" formatted="false">"Revisa primero la rama y el remoto"</string>
+    <string name="settings_m3_vault_include_sub">"Solo la rama %1$s, que sigue a %2$s/%3$s"</string>
     <string name="settings_m3_vault_include_title" formatted="false">"¿Incluir en Background Sync?"</string>
-    <string name="settings_m3_vault_last_check">"última verificación de antecedentes %1$s · %2$s"</string>
+    <string name="settings_m3_vault_last_check">"última comprobación en segundo plano %1$s · %2$s"</string>
     <string name="settings_m3_vault_lfs" formatted="false">"LFS"</string>
-    <string name="settings_m3_vault_no_check" formatted="false">"aún no hay verificación de antecedentes"</string>
+    <string name="settings_m3_vault_no_check" formatted="false">"aún no hay comprobación en segundo plano"</string>
     <string name="settings_m3_vault_pin" formatted="false">"Fijar arriba en Inicio"</string>
     <string name="settings_m3_vault_remove" formatted="false">"Eliminar bóveda…"</string>
     <string name="settings_m3_vault_remove_action" formatted="false">"Eliminar"</string>
@@ -1969,7 +1969,7 @@
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md deja de mostrarlo. La carpeta no está administrada por GitSync.md, por lo que sus archivos y su historial Git permanecen donde están."</string>
     <string name="settings_m3_vault_remove_title" formatted="false">"¿Eliminar esta bóveda?"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"Añadir acceso directo al inicio"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Tira o confirma y empuja con un solo toque"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Pull, o commit y push, con un solo toque"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"Dejar de seguir: conservar archivos"</string>
     <string name="settings_m3_vault_title" formatted="false">"Ajustes de la bóveda"</string>
     <string name="settings_m3_whats_new" formatted="false">"Novedades"</string>
@@ -1983,9 +1983,9 @@
     <string name="shortcut_background_option" formatted="false">"Ejecutar sin abrir GitSync.md"</string>
     <string name="shortcut_background_running" formatted="false">"Acción del acceso en curso"</string>
     <string name="shortcut_m3_add_vault" formatted="false">"Añadir una bóveda"</string>
-    <string name="shortcut_m3_commit_push">"%1$s: Confirmar y enviar"</string>
+    <string name="shortcut_m3_commit_push">"%1$s: Commit y push"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit y push"</string>
-    <string name="shortcut_m3_pull">"%1$s: Tirar"</string>
+    <string name="shortcut_m3_pull">"%1$s: Extraer"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
     <string name="shortcut_results_clear_scope" formatted="false">"Elimina los resultados guardados de ejecuciones de accesos directos y callbacks. Sus autorizaciones no cambian. Las acciones interrumpidas no se repetirán automáticamente."</string>
     <string name="shortcut_results_unavailable" formatted="false">"No se pueden leer los resultados guardados del acceso. La autorización se mantiene por separado."</string>
@@ -2020,7 +2020,7 @@
     <string name="ssh_trust_error_remove" formatted="false">"No se pudo eliminar la confianza del servidor SSH. Revisa su registro actual antes de reintentar."</string>
     <string name="ssh_trust_error_reset" formatted="false">"No se pudo borrar la confianza de servidores SSH. Revisa los registros guardados antes de reintentar."</string>
     <string name="staged" formatted="false">"preparado"</string>
-    <string name="stash_screen" formatted="false">"Reserva"</string>
+    <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"Los nuevos clones usarán el almacenamiento de la app"</string>
     <string name="storage_default_saved" formatted="false">"Ubicación predeterminada de clonación guardada"</string>
     <string name="tide_git_branch_operation" formatted="false">"Operación de rama"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Elige la versión que quieras conservar o edita el resultado a mano."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Renombrado de dos formas distintas."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Resultado"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"esto es lo que se pone en escena"</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"esto es lo que se prepara para el commit"</string>
     <string name="tide_merge_diff_added" formatted="false">"Añadido"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"El contenido binario no se puede mostrar como texto."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Cambiados"</string>
@@ -2108,10 +2108,10 @@
     <string name="ui_1_s_lines_2_s_bytes_c30a0cd1">"Líneas: %1$s, bytes: %2$s"</string>
     <string name="ui_1_s_local_commits_2_s_upstream_commits_77dc6fa8">"%1$s commits locales · %2$s commits de la rama seguida"</string>
     <string name="ui_1_vault_c39776f1" formatted="false">"1 bóveda"</string>
-    <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"2 de 3 confirmaciones enviadas"</string>
+    <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"2 de 3 commits enviados"</string>
     <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 cambios aún no se han confirmado. Confírmalos o guárdalos antes de cambiar de rama."</string>
     <string name="ui_3_held_f454ab2b" formatted="false">"↑3 retenidos"</string>
-    <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 para empujar"</string>
+    <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 para enviar"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 en sincronización · comprobado hace 2 minutos"</string>
     <string name="ui_abort_rebase_fd5cfc32" formatted="false">"Cancelar rebase…"</string>
     <string name="ui_about_4efca0d1" formatted="false">"Acerca de"</string>
@@ -2151,7 +2151,7 @@
     <string name="ui_clone_again_review_the_previous_branch_and_33cba147" formatted="false">"Clonar de nuevo · revisa la rama y la conexión anteriores antes de empezar."</string>
     <string name="ui_clone_storage_47cafc8a" formatted="false">"Almacenamiento de clones"</string>
     <string name="ui_cloning_and_preparing_the_working_copy_6fe864ff" formatted="false">"Clonación y preparación de la copia de trabajo"</string>
-    <string name="ui_commit_3_files_959a8528" formatted="false">"Confirmar 3 archivos"</string>
+    <string name="ui_commit_3_files_959a8528" formatted="false">"Commit de 3 archivos"</string>
     <string name="ui_commit_author_e9376b3a" formatted="false">"Autor del commit"</string>
     <string name="ui_commit_message_a4b361b7" formatted="false">"Mensaje de commit…"</string>
     <string name="ui_commit_sha_d0bc6028" formatted="false">"Commit SHA"</string>
@@ -2190,11 +2190,11 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Obtener y revisar el rebase"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"Falló la operación del archivo"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Terminar la recuperación del traslado"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub iniciar sesión"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"Inicio de sesión de GitHub"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md necesita acceso al almacenamiento compartido para gestionar copias de trabajo reales de Git en carpetas del dispositivo. Elige las carpetas que quieras usar después de habilitar el acceso en los ajustes de Android."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Vuelve atrás y selecciona un repositorio."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
-    <string name="ui_health_md_f72119f5" formatted="false">"salud-md"</string>
+    <string name="ui_health_md_f72119f5" formatted="false">"health-md"</string>
     <string name="ui_https_ssh_git_or_file_e79ef5ea" formatted="false">"HTTPS, SSH, git:// o file://."</string>
     <string name="ui_i_understand_that_another_owner_may_still_b4a12b2d" formatted="false">"Entiendo que otro propietario podría seguir editando este archivo."</string>
     <string name="ui_include_the_ssh_username_in_the_address_gi_beb09b5a" formatted="false">"Incluye el usuario SSH en la dirección: git@host:team/repo.git o ssh://git@host:2222/team/repo.git."</string>
@@ -2222,7 +2222,7 @@
     <string name="ui_no_connected_accounts_local_repositories_r_cf41e629" formatted="false">"No hay cuentas conectadas. Los repositorios locales siguen disponibles."</string>
     <string name="ui_no_local_changes_56319dc5" formatted="false">"Sin cambios locales"</string>
     <string name="ui_no_repository_555da78f" formatted="false">"Sin repositorio"</string>
-    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"No se encontraron cambios guardados temporalmente"</string>
+    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"No se encontraron stashes"</string>
     <string name="ui_no_tags_in_this_repository_3b060f73" formatted="false">"No hay etiquetas en este repositorio"</string>
     <string name="ui_ok_565339bc" formatted="false">"OK"</string>
     <string name="ui_open_ed077f3d" formatted="false">"Abrir"</string>
@@ -2234,7 +2234,7 @@
     <string name="ui_path_62fa5a5b" formatted="false">"Ruta"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"HTTP simple envía credenciales sin cifrar."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"Plataforma"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Tirador con base"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull con rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"El envío fue rechazado"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Enviado"</string>
     <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase completado exitosamente"</string>
@@ -2292,9 +2292,9 @@
     <string name="ui_selected_folder_0cf59bef" formatted="false">"Carpeta seleccionada"</string>
     <string name="ui_share_backup_archive_ee4ba873" formatted="false">"Compartir archivo de copia de seguridad"</string>
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"No se pudieron leer o guardar algunos diagnósticos. Se conservaron los datos existentes. Borra el registro para volver a registrar operaciones."</string>
-    <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH Clave privada"</string>
+    <string name="ui_ssh_private_key_0e92a613" formatted="false">"Clave privada SSH"</string>
     <string name="ui_stage_de838855" formatted="false">"Preparar"</string>
-    <string name="ui_stay_on_main_915a176c" formatted="false">"Permanecer en principal"</string>
+    <string name="ui_stay_on_main_915a176c" formatted="false">"Permanecer en main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"El destino activo permanece en su sitio. GitSync.md comprueba que el original conservado no tenga modificaciones posteriores antes de eliminar permanentemente sus archivos y su historial de Git."</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"La carpeta puede moverse directamente en este volumen de almacenamiento."</string>
     <string name="ui_the_previous_github_account_is_disconnecte_628a1f8c" formatted="false">"La cuenta anterior de GitHub está desconectada. Selecciona una cuenta conectada o elige otro método de autenticación."</string>
@@ -2305,7 +2305,7 @@
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"Esto elimina el bloqueo de otra conexión. Coordínate con su propietario antes de continuar."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"Este repositorio usará acceso público hasta que vuelvas a elegir la autenticación. No se usará tu cuenta de GitHub con sesión iniciada. Las direcciones de fetch y push se mantienen."</string>
     <string name="ui_unable_to_open_file_2787a028" formatted="false">"No se puede abrir el archivo"</string>
-    <string name="ui_unstage_033f86f9" formatted="false">"Deshacer"</string>
+    <string name="ui_unstage_033f86f9" formatted="false">"Quitar del área de preparación"</string>
     <string name="ui_update_the_address_or_authentication_for_t_f11e4ba2" formatted="false">"Actualiza la dirección o la autenticación de esta copia de trabajo. Los archivos locales, los commits y los cambios preparados se mantienen."</string>
     <string name="ui_upstream_94adc696" formatted="false">"Rama seguida"</string>
     <string name="ui_upstream_deleted_this_file_40765116" formatted="false">"La rama seguida eliminó este archivo."</string>
@@ -2412,9 +2412,9 @@
     <string name="vault_m3_cancel" formatted="false">"Cancelar"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"Buscar cambios"</string>
     <string name="vault_m3_checking" formatted="false">"Comprobando…"</string>
-    <string name="vault_m3_checking_remote">"Comprobando %1$s para nuevas confirmaciones"</string>
+    <string name="vault_m3_checking_remote">"Buscando commits nuevos en %1$s"</string>
     <string name="vault_m3_chip_theirs">"↓%1$d de %2$s · %3$s"</string>
-    <string name="vault_m3_chip_theirs_plain">"↓%1$d desde el control remoto"</string>
+    <string name="vault_m3_chip_theirs_plain">"↓%1$d desde el remoto"</string>
     <string name="vault_m3_chip_yours">"↑%1$d tuyos"</string>
     <string name="vault_m3_commit_locally" formatted="false">"Crear commit local"</string>
     <string name="vault_m3_commit_push" formatted="false">"Commit y push"</string>
@@ -2428,7 +2428,7 @@
     <string name="vault_m3_effect_delete" formatted="false">"eliminar archivo nuevo"</string>
     <string name="vault_m3_effect_restore" formatted="false">"restaurar"</string>
     <string name="vault_m3_effect_revert" formatted="false">"Revertir"</string>
-    <string name="vault_m3_effect_unstage" formatted="false">"Deshacer"</string>
+    <string name="vault_m3_effect_unstage" formatted="false">"Quitar del área de preparación"</string>
     <string name="vault_m3_fetched_ago">"obtenido %1$s"</string>
     <string name="vault_m3_hours_ago">"Hace %1$dh"</string>
     <string name="vault_m3_included" formatted="false">"Incluido"</string>
@@ -2452,7 +2452,7 @@
     <string name="vault_m3_overlap_body" formatted="false">"Both sides edited the same files. Tirar puede detenerse ante un conflicto que usted debe resolver."</string>
     <string name="vault_m3_preparing" formatted="false">"Preparando…"</string>
     <string name="vault_m3_pull" formatted="false">"Pull"</string>
-    <string name="vault_m3_pull_then_push" formatted="false">"Tira del suyo y luego empuja."</string>
+    <string name="vault_m3_pull_then_push" formatted="false">"Pull de lo suyo y luego push"</string>
     <string name="vault_m3_pulled">"Actualizado con %1$s"</string>
     <string name="vault_m3_pulling" formatted="false">"Haciendo pull…"</string>
     <string name="vault_m3_push" formatted="false">"Enviar"</string>
@@ -2464,7 +2464,7 @@
     <string name="vault_m3_remote_generic" formatted="false">"el remoto"</string>
     <string name="vault_m3_remote_is_here">"%1$s está aquí"</string>
     <string name="vault_m3_remote_no_new" formatted="false">"El remoto no tiene commits nuevos"</string>
-    <string name="vault_m3_remote_not_checked" formatted="false">"Control remoto aún no verificado"</string>
+    <string name="vault_m3_remote_not_checked" formatted="false">"Remoto aún sin comprobar"</string>
     <string name="vault_m3_review_first" formatted="false">"Revisar primero"</string>
     <string name="vault_m3_seconds">"%1$ds"</string>
     <string name="vault_m3_stash_first" formatted="false">"Guarda antes una copia en el stash, por si acaso"</string>
@@ -2476,7 +2476,7 @@
     <string name="vault_m3_step_update" formatted="false">"Actualizar archivos"</string>
     <string name="vault_m3_step_upload">"Subir a %1$s"</string>
     <string name="vault_m3_steps" formatted="false">"Pasos"</string>
-    <string name="vault_m3_suggest_add">"Add %1$s"</string>
+    <string name="vault_m3_suggest_add">"Añadir %1$s"</string>
     <string name="vault_m3_suggest_backup">"copia de la bóveda: %1$s"</string>
     <string name="vault_m3_suggest_delete">"Eliminar %1$s"</string>
     <string name="vault_m3_suggest_update">"Actualizar %1$s"</string>
@@ -2484,7 +2484,7 @@
     <string name="vault_m3_sync_cancelled" formatted="false">"Sincronización cancelada. Todo lo que ya esté comprometido permanece en este teléfono."</string>
     <string name="vault_m3_sync_failed" formatted="false">"Sincronización detenida"</string>
     <string name="vault_m3_tap_for_diff" formatted="false">"toque un archivo para ver la diferencia"</string>
-    <string name="vault_m3_time_left">"~%1$s izquierda"</string>
+    <string name="vault_m3_time_left">"Quedan ~%1$s"</string>
     <string name="vault_m3_today" formatted="false">"Hoy"</string>
     <string name="vault_m3_upload_progress" formatted="false">"Progreso de carga"</string>
     <string name="vault_m3_vault_settings" formatted="false">"Ajustes de la bóveda"</string>
@@ -2508,7 +2508,7 @@
     <string name="widget_m3_vault_description" formatted="false">"One vault and how many changes it has to push."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Esta bóveda ya no está en este teléfono."</string>
     <string name="widget_m3_vault_name" formatted="false">"Bóveda"</string>
-    <string name="widget_m3_vault_widget" formatted="false">"Vault widget"</string>
+    <string name="widget_m3_vault_widget" formatted="false">"Widget de bóveda"</string>
     <plurals name="account_updated_days">
         <item quantity="one">"hace %1$d d"</item>
         <item quantity="many">"hace %1$d d"</item>
