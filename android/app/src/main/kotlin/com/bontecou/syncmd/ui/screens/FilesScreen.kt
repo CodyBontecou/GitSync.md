@@ -403,8 +403,27 @@ private fun FileRow(
 
 private enum class NoteStart { BLANK, TEMPLATE, TODAY }
 
-/** Built-in "idea" template, used when the vault has no templates/ folder. */
-private const val BUILT_IN_IDEA = "# {{title}}\n\n## The idea\n\n\n## Why it matters\n\n\n## Next steps\n- [ ] \n"
+/** Built-in "idea" template content, used when the vault has no templates/ folder; matches iOS NewFileSheet.body(for: .idea). */
+private const val BUILT_IN_IDEA = ""
+
+/** The built-in idea note, byte for byte like iOS: humanized heading, created and tags lines. */
+internal fun ideaNoteBody(title: String, now: java.util.Date = java.util.Date()): String {
+    val readable = title.replace('-', ' ').replace('_', ' ')
+    val first = readable.codePointCount(0, readable.length).let { if (it == 0) 0 else readable.offsetByCodePoints(0, 1) }
+    val heading = readable.substring(0, first).uppercase(java.util.Locale.ROOT) + readable.substring(first)
+    val day = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(now)
+    return "# $heading\n\ncreated: $day\ntags: #idea\n\n## The idea\n\n\n## Why it matters\n\n\n## Next step\n- [ ]\n"
+}
+
+/** The Today note: a heading with the localized "EEEEMMMd" date, like iOS. */
+internal fun todayNoteBody(
+    locale: java.util.Locale,
+    now: java.util.Date = java.util.Date(),
+    bestPattern: (java.util.Locale, String) -> String = { l, skeleton -> android.text.format.DateFormat.getBestDateTimePattern(l, skeleton) },
+): String {
+    val pattern = bestPattern(locale, "EEEEMMMd")
+    return "# " + java.text.SimpleDateFormat(pattern, locale).format(now) + "\n\n"
+}
 
 /** Fills Obsidian-style {{title}}, {{date}} and {{time}} placeholders. */
 internal fun fillTemplate(template: String, title: String, now: java.util.Date = java.util.Date()): String = template
@@ -513,8 +532,10 @@ private fun NewNoteDialog(
         M3DialogAction(stringResource(R.string.newfile_m3_create_open), {
             val content = when {
                 folder -> ""
-                start == NoteStart.TEMPLATE -> fillTemplate(choices[templateIndex.coerceIn(0, choices.lastIndex)].content, base)
-                start == NoteStart.TODAY -> "# " + java.text.SimpleDateFormat("EEEE, MMM d", locale).format(java.util.Date()) + "\n\n"
+                start == NoteStart.TEMPLATE -> choices[templateIndex.coerceIn(0, choices.lastIndex)].let {
+                    if (it.builtIn) ideaNoteBody(base) else fillTemplate(it.content, base)
+                }
+                start == NoteStart.TODAY -> todayNoteBody(locale)
                 else -> ""
             }
             onCreate(fileName, folder, content)

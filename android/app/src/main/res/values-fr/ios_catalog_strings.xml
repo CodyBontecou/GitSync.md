@@ -163,7 +163,7 @@
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Aucune"</string>
     <string name="add_auth_saved" formatted="false">"Sauvé"</string>
-    <string name="add_auth_ssh" formatted="false">"SSH "</string>
+    <string name="add_auth_ssh" formatted="false">"Clé SSH"</string>
     <string name="add_auth_token" formatted="false">"Token"</string>
     <string name="add_check_access_ro" formatted="false">"lecture seule"</string>
     <string name="add_check_access_rw" formatted="false">"lecture · écriture"</string>
@@ -211,7 +211,7 @@
     <string name="add_clone_cancel" formatted="false">"Annuler"</string>
     <string name="add_clone_checkout" formatted="false">"Extraire des fichiers"</string>
     <string name="add_clone_choose_folder" formatted="false">"Choisir un autre dossier"</string>
-    <string name="add_clone_cloned" formatted="false">"Cloné\nFermé"</string>
+    <string name="add_clone_cloned" formatted="false">"Cloné"</string>
     <string name="add_clone_continue" formatted="false">"Continuer"</string>
     <string name="add_clone_finishing" formatted="false">"Finalisation"</string>
     <string name="add_clone_finishing_body">"Ajout de %1$s à vos coffres-forts et vérification de ses fichiers Git LFS."</string>
@@ -230,7 +230,7 @@
     <string name="add_clone_saved_default" formatted="false">"Utiliser le choix par défaut enregistré"</string>
     <string name="add_clone_start" formatted="false">"Cloner le dépôt"</string>
     <string name="add_clone_title_cloning" formatted="false">"Clonage du dépôt"</string>
-    <string name="add_clone_title_done" formatted="false">"Cloné\nFermé"</string>
+    <string name="add_clone_title_done" formatted="false">"Cloné"</string>
     <string name="add_clone_title_failed" formatted="false">"Échec du clonage"</string>
     <string name="add_clone_title_ready" formatted="false">"Cloner le dépôt"</string>
     <string name="add_clone_to">"→ %1$s"</string>
@@ -672,7 +672,7 @@
     <string name="files_m3_age_weeks">"Il y a %1$dw"</string>
     <string name="files_m3_age_years">"Il y a %1$dy"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Rechercher des modifications"</string>
-    <string name="files_m3_delete" formatted="false">"Supprimer\nSupprimer &amp;quot;"</string>
+    <string name="files_m3_delete" formatted="false">"Supprimer"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"Seules les dossiers vides peuvent être supprimés ici."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Supprimer le dossier ?"</string>
     <string name="files_m3_fetch" formatted="false">"chercher"</string>
@@ -685,7 +685,7 @@
     <string name="files_m3_lfs_pointer">"Pointeur LFS · %1$s sur le distant"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"modifié par %1$s · %2$s"</string>
-    <string name="files_m3_new_file_cd" formatted="false">"Nouveau fichier\nNouveau nom"</string>
+    <string name="files_m3_new_file_cd" formatted="false">"Nouveau fichier"</string>
     <string name="files_m3_open_in" formatted="false">"Ouvrir dans…"</string>
     <string name="files_m3_open_in_chooser">"Ouvrir %1$s dans ..."</string>
     <string name="files_m3_open_in_failed" formatted="false">"Aucune application sur ce téléphone ne peut ouvrir ce fichier."</string>
@@ -706,10 +706,10 @@
     <string name="git_m3_abort_merge_body">"Restitue %1$s à son état initial avant la fusion. Les choix effectués à ce jour sont annulés."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"Annuler cette fusion ?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Annuler le rebase…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub sign-in\nDétails sur"</string>
+    <string name="git_m3_access_github" formatted="false">"Connexion GitHub"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"dossier local"</string>
-    <string name="git_m3_access_ssh" formatted="false">"SSH "</string>
+    <string name="git_m3_access_ssh" formatted="false">"Clé SSH"</string>
     <string name="git_m3_age_days">"%1$dd"</string>
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
@@ -734,7 +734,7 @@
     <string name="git_m3_both_sides_edited" formatted="false">"Les deux côtés ont modifié ce fichier."</string>
     <string name="git_m3_branch_name" formatted="false">"Nom de la branche"</string>
     <string name="git_m3_branch_placeholder" formatted="false">"par ex. projet/hiver"</string>
-    <string name="git_m3_branches" formatted="false">"Branche\nConfiguration de"</string>
+    <string name="git_m3_branches" formatted="false">"Branches"</string>
     <string name="git_m3_branches_stashes_tags" formatted="false">"Filières, caches et étiquettes"</string>
     <string name="git_m3_cancel" formatted="false">"Annuler"</string>
     <string name="git_m3_cant_switch_note" formatted="false">"Les fichiers non suivis que la autre branche écraserait bloqueront également le basculement. Rien n\'a encore changé."</string>
@@ -752,7 +752,7 @@
     <string name="git_m3_create_tag" formatted="false">"Créer un tag"</string>
     <string name="git_m3_current" formatted="false">"Actuel"</string>
     <string name="git_m3_current_branch" formatted="false">"Branche actuelle"</string>
-    <string name="git_m3_delete" formatted="false">"Supprimer\nSupprimer &amp;quot;"</string>
+    <string name="git_m3_delete" formatted="false">"Supprimer"</string>
     <string name="git_m3_delete_branch_body">"Supprime %1$s sur ce téléphone. GitHub reste inchangé."</string>
     <string name="git_m3_delete_branch_cd">"Supprimer la branche %1$s"</string>
     <string name="git_m3_delete_branch_title" formatted="false">"Supprimer la branche ?"</string>
@@ -1266,7 +1266,7 @@
     <string name="m3home_cred_github" formatted="false">"GitHub L&amp;#39;authentification de compte"</string>
     <string name="m3home_cred_local" formatted="false">"sur ce téléphone"</string>
     <string name="m3home_cred_public" formatted="false">"publique"</string>
-    <string name="m3home_cred_ssh" formatted="false">"SSH "</string>
+    <string name="m3home_cred_ssh" formatted="false">"Clé SSH"</string>
     <string name="m3home_cred_token" formatted="false">"jeton"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Téléphone et GitHub, rien à synchroniser pour le moment"</string>
     <string name="m3home_empty_rail_nothing" formatted="false">"rien à synchroniser"</string>
@@ -1943,7 +1943,7 @@
     <string name="settings_m3_upgrade_title" formatted="false">"Synchronisez\npendant votre sommeil."</string>
     <string name="settings_m3_upgrade_turn_on" formatted="false">"Activer Background Sync"</string>
     <string name="settings_m3_vault_check_ok" formatted="false">"OK"</string>
-    <string name="settings_m3_vault_delete_action" formatted="false">"Supprimer\nSupprimer &amp;quot;"</string>
+    <string name="settings_m3_vault_delete_action" formatted="false">"Supprimer"</string>
     <string name="settings_m3_vault_delete_body" formatted="false">"Supprime ce dossier, ses fichiers et son historique Git de ce téléphone. Tout ce qui n’est pas poussé vers GitHub est perdu."</string>
     <string name="settings_m3_vault_delete_title" formatted="false">"Supprimer le coffre et supprimer les fichiers ?"</string>
     <string name="settings_m3_vault_display_name" formatted="false">"Nom affiché"</string>
@@ -2164,7 +2164,7 @@
     <string name="ui_daily_new_file_42_31057cdf" formatted="false">"quotidien · nouveau fichier · +42"</string>
     <string name="ui_debug_info_697b4941" formatted="false">"Informations de débogage"</string>
     <string name="ui_delete_1_s_6474596f">"Supprimer « %1$s » ?"</string>
-    <string name="ui_delete_e2d0a549" formatted="false">"Supprimer\nSupprimer &amp;quot;"</string>
+    <string name="ui_delete_e2d0a549" formatted="false">"Supprimer"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"Supprimer le fichier"</string>
     <string name="ui_delete_local_files_09697434" formatted="false">"Supprimer les fichiers locaux?"</string>
     <string name="ui_delete_local_files_20424441" formatted="false">"Supprimer les fichiers locaux"</string>
@@ -2190,7 +2190,7 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Récupérer et vérifier le rebasage"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"Échec de l’opération sur le fichier"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Terminer la récupération du déplacement"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub sign-in\nDétails sur"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"Connexion GitHub"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md a besoin d’accéder au stockage partagé pour gérer de vraies copies de travail Git dans les dossiers de l’appareil. Choisissez les dossiers à utiliser après avoir activé l’accès dans les réglages Android."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Revenez en arrière et sélectionnez un dépôt."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
@@ -2215,7 +2215,7 @@
     <string name="ui_move_repository_1c4a6083" formatted="false">"Déplacer le dépôt"</string>
     <string name="ui_name_in_gitsync_md_893ad211" formatted="false">"Nom dans GitSync.md"</string>
     <string name="ui_new_commits_in_this_repository_will_use_th_ac4a98e2" formatted="false">"Les nouveaux commits de ce dépôt utiliseront ce nom et cet e-mail. Les commits existants conservent leur auteur d’origine."</string>
-    <string name="ui_new_file_44dedd0f" formatted="false">"Nouveau fichier\nNouveau nom"</string>
+    <string name="ui_new_file_44dedd0f" formatted="false">"Nouveau fichier"</string>
     <string name="ui_new_token_or_password_fc54aafe" formatted="false">"Nouveau jeton ou mot de passe"</string>
     <string name="ui_no_changes_to_display_11be6ffc" formatted="false">"Aucune modification à afficher"</string>
     <string name="ui_no_commits_found_64ccb533" formatted="false">"Aucun commit trouvé"</string>

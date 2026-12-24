@@ -706,7 +706,7 @@
     <string name="git_m3_abort_merge_body">"Visszahelyezi %1$s a merge előtti helyére. Az eddig kiválasztott elemek a kukába kerülnek."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"Megszakítja ezt az egyesítést?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Rebase megszakítása…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub bejelentkezés\nA"</string>
+    <string name="git_m3_access_github" formatted="false">"GitHub-bejelentkezés"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"helyi mappa"</string>
     <string name="git_m3_access_ssh" formatted="false">"SSH kulcs"</string>
@@ -2190,7 +2190,7 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Lekérés és az újraalapozás áttekintése"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"A fájlművelet sikertelen"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Áthelyezés helyreállításának befejezése"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub bejelentkezés\nA"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub-bejelentkezés"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"A GitSync.md-nek hozzáférésre van szüksége a megosztott tárhelyhez, hogy valódi Git-munkapéldányokat kezeljen az eszköz mappáiban. Az Android beállításaiban engedélyezd a hozzáférést, majd válaszd ki a használni kívánt mappákat."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Lépj vissza, és válassz egy tárolót."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>

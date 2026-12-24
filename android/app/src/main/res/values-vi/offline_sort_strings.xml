@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">Sắp xếp</string>
+    <string name="files_sort_name">Tên</string>
+    <string name="files_sort_created">Ngày tạo</string>
+    <string name="files_sort_modified">Ngày sửa đổi</string>
+    <string name="files_sort_ascending">Tăng dần</string>
+    <string name="files_sort_descending">Giảm dần</string>
+    <string name="m3home_offline_queued_op">Đang xếp hàng · đồng bộ khi trực tuyến</string>
+    <string name="vault_m3_committed_queued">Đã commit · đồng bộ khi trực tuyến · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">Đã commit · đồng bộ khi trực tuyến · %1$s</string>
+    <string name="vault_m3_offline_queued">Bạn đang ngoại tuyến · %1$s · đồng bộ khi có mạng trở lại</string>
+    <string name="vault_m3_undo">Hoàn tác</string>
+</resources>

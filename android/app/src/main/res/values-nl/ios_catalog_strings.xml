@@ -163,7 +163,7 @@
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Geen"</string>
     <string name="add_auth_saved" formatted="false">"is opgeslagen"</string>
-    <string name="add_auth_ssh" formatted="false">"SSH sleutel\nDe verificatie van het TLS-certificaat voor"</string>
+    <string name="add_auth_ssh" formatted="false">"SSH-sleutel"</string>
     <string name="add_auth_token" formatted="false">"Token"</string>
     <string name="add_check_access_ro" formatted="false">"alleen lezen"</string>
     <string name="add_check_access_rw" formatted="false">"lezen · schrijven"</string>
@@ -706,10 +706,10 @@
     <string name="git_m3_abort_merge_body">"Zet %1$s terug waar het was voordat de samenvoeging plaatsvond. Tot nu toe gemaakte selecties worden verwijderd."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"Deze samenvoeging annuleren?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Rebase afbreken…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub Inloggen\nMet"</string>
+    <string name="git_m3_access_github" formatted="false">"GitHub-aanmelding"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"lokale map"</string>
-    <string name="git_m3_access_ssh" formatted="false">"SSH sleutel\nDe verificatie van het TLS-certificaat voor"</string>
+    <string name="git_m3_access_ssh" formatted="false">"SSH-sleutel"</string>
     <string name="git_m3_age_days">"%1$dd"</string>
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
@@ -1266,7 +1266,7 @@
     <string name="m3home_cred_github" formatted="false">"GitHub Rekening"</string>
     <string name="m3home_cred_local" formatted="false">"op deze telefoon"</string>
     <string name="m3home_cred_public" formatted="false">"openbaar"</string>
-    <string name="m3home_cred_ssh" formatted="false">"SSH sleutel\nDe verificatie van het TLS-certificaat voor"</string>
+    <string name="m3home_cred_ssh" formatted="false">"SSH-sleutel"</string>
     <string name="m3home_cred_token" formatted="false">"token"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Telefoon en GitHub, nog niets te synchroniseren"</string>
     <string name="m3home_empty_rail_nothing" formatted="false">"niets te synchroniseren"</string>
@@ -2190,7 +2190,7 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Ophalen en rebase controleren"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"Bestandsbewerking mislukt"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Herstel van verplaatsing voltooien"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub Inloggen\nMet"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub-aanmelding"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md heeft toegang tot gedeelde opslag nodig om echte Git-werkkopieën in apparaatmappen te beheren. Kies de gewenste mappen nadat je toegang hebt ingeschakeld in de Android-instellingen."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Ga terug en selecteer een repository."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
