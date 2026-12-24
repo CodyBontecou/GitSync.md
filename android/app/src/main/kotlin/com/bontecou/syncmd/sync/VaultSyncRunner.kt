@@ -268,6 +268,7 @@ class VaultSyncRunner @Inject constructor(
     /** Undo on an offline commit's result: reset the commit and drop its queue entry. */
     fun undo(path: String, undo: UndoCommit) {
         if (isRunning(path)) return
+        if (undo.pushed) { undoPush(path, undo.sha); return }
         scope.launch {
             OfflineCommitUndo(historyService, queue).undo(path, undo)
                 .onSuccess { dismiss(path) }
@@ -275,6 +276,15 @@ class VaultSyncRunner @Inject constructor(
                     _runs.update { all -> all[path]?.let { all + (path to it.copy(result = VaultSyncResult.Failed(failure.gitOpsText(R.string.gitops_action_failed)))) } ?: all }
                 }
         }
+    }
+
+    /**
+     * Undo on a single pushed commit: revert it (history is never rewritten) and push the revert, but only
+     * when the revert is clean. Not a sync the person asked for, so it never counts toward review prompts.
+     */
+    private fun undoPush(path: String, sha: String) = start(path, VaultSyncKind.PUSH, listOf(SyncStepId.CHECK, SyncStepId.UPLOAD), countsAsSync = false) {
+        PushedCommitUndo(historyService) { pushSteps() }.undo(path, sha).getOrThrow()
+        VaultSyncResult.Done(UiText.res(R.string.vault_m3_push_undone))
     }
 
     fun cancel(path: String) { jobs[path]?.cancel() }
@@ -369,12 +379,20 @@ class VaultSyncRunner @Inject constructor(
                 return VaultSyncResult.Rejected(divergence, rejected.gitLine(branch))
             }
             done(SyncStepId.LFS); done(SyncStepId.UPLOAD)
-            return VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_to, "$remote/$remoteBranch"))
+            val count = outgoing?.commits ?: 0
+            val head = if (count >= 1) historyService.getLatestCommit(path).getOrNull() else null
+            return when {
+                count == 1 && head != null -> VaultSyncResult.Done(
+                    UiText.res(R.string.vault_m3_pushed_one, java.io.File(path).name, head.shortHash),
+                    undo = UndoCommit(head.hash, head.parentHashes.firstOrNull().orEmpty(), clearsQueue = false, pushed = true))
+                count > 1 -> VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_many, count))
+                else -> VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_to, "$remote/$remoteBranch"))
+            }
         }
     }
 
     private fun start(path: String, kind: VaultSyncKind, steps: List<SyncStepId>, files: Int = 0,
-        block: suspend Session.() -> VaultSyncResult) {
+        countsAsSync: Boolean = true, block: suspend Session.() -> VaultSyncResult) {
         if (path.isBlank() || isRunning(path)) return
         val session = Session(path)
         _runs.update { it + (path to VaultSyncRun(path, kind, steps.map { SyncStep(it) }, target = "", hostLabel = null, files = files)) }
@@ -402,9 +420,9 @@ class VaultSyncRunner @Inject constructor(
             withContext(NonCancellable) { session.update { it.copy(result = result, transfer = null) } }
             // Every caller is a vault screen button the person pressed: Rejected, LocalChangesBlocked,
             // Failed (diverged, conflicts, local edits in the way) and Cancelled never count or prompt.
-            if (result is VaultSyncResult.Done && !result.attention && !result.queued) com.bontecou.syncmd.review.ReviewPrompts.shared?.userSyncSucceeded(path)
+            if (countsAsSync && result is VaultSyncResult.Done && !result.attention && !result.queued) com.bontecou.syncmd.review.ReviewPrompts.shared?.userSyncSucceeded(path)
             // Anonymous setup counts: the install's first successful pull / push (never the demo vault).
-            if (result is VaultSyncResult.Done && !result.queued) com.bontecou.syncmd.milestones.Milestones.synced(path, com.bontecou.syncmd.milestones.MilestoneLabels.sync(kind))
+            if (countsAsSync && result is VaultSyncResult.Done && !result.queued) com.bontecou.syncmd.milestones.Milestones.synced(path, com.bontecou.syncmd.milestones.MilestoneLabels.sync(kind))
         }
         jobs[path] = job
         job.invokeOnCompletion { jobs.remove(path, job) }

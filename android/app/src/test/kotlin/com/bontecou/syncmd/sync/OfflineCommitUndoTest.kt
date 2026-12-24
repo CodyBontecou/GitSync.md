@@ -60,3 +60,24 @@ class OfflineCommitUndoTest {
         assertThat(queue.get("/v")).isEqualTo(QueuedOp.PUSH)
     }
 }
+
+class PushedCommitUndoTest {
+    private fun history(result: RevertResult): HistoryService = mock<HistoryService>().also {
+        kotlinx.coroutines.runBlocking { whenever(it.revertCommit(eq("/v"), eq("c1"), any())).thenReturn(Result.success(result)) }
+    }
+
+    @Test fun pushesACleanRevert() = runTest {
+        var pushed = 0
+        val history = history(RevertResult(true, "r1", "Reverted"))
+        assertThat(PushedCommitUndo(history) { pushed++ }.undo("/v", "c1").isSuccess).isTrue()
+        verify(history).revertCommit("/v", "c1", RevertStrategy.CREATE_NEW_COMMIT)
+        assertThat(pushed).isEqualTo(1)
+    }
+
+    @Test fun doesNotPushAConflictingRevert() = runTest {
+        var pushed = 0
+        val result = PushedCommitUndo(history(RevertResult(false, null, "Conflicts", conflictsDetected = 2))) { pushed++ }.undo("/v", "c1")
+        assertThat(result.isFailure).isTrue()
+        assertThat(pushed).isEqualTo(0)
+    }
+}

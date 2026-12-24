@@ -7,7 +7,7 @@ import com.bontecou.syncmd.services.git.HistoryService
  * What Undo needs after "Committed · syncs when online": the commit it made, its parent, and whether the
  * vault's PUSH queue entry came only from that commit (an earlier PULL, SYNC or PUSH entry stays).
  */
-data class UndoCommit(val sha: String, val parent: String, val clearsQueue: Boolean)
+data class UndoCommit(val sha: String, val parent: String, val clearsQueue: Boolean, val pushed: Boolean = false)
 
 /** Undo for an offline commit: reset the local commit (keeping its changes staged) and drop its queue entry. */
 class OfflineCommitUndo(private val history: HistoryService, private val queue: OfflineQueue) {
@@ -18,5 +18,19 @@ class OfflineCommitUndo(private val history: HistoryService, private val queue: 
         history.revertCommit(path, undo.parent, RevertStrategy.SOFT_RESET).getOrElse { return Result.failure(it) }
         if (undo.clearsQueue && queue.get(path) == QueuedOp.PUSH) queue.clear(path)
         return Result.success(Unit)
+    }
+}
+
+/**
+ * Undo for a single pushed commit: revert it, then publish the revert. Only a clean revert (the commit
+ * was created and nothing conflicted) is pushed; a conflicting revert is reported and nothing is pushed.
+ */
+class PushedCommitUndo(private val history: HistoryService, private val push: suspend () -> Unit) {
+    suspend fun undo(path: String, sha: String): Result<Unit> {
+        val revert = history.revertCommit(path, sha, RevertStrategy.CREATE_NEW_COMMIT).getOrElse { return Result.failure(it) }
+        if (!revert.success || revert.conflictsDetected > 0 || revert.newCommitHash == null) {
+            return Result.failure(IllegalStateException(revert.message.ifBlank { "The revert needs attention" }))
+        }
+        return runCatching { push() }
     }
 }
