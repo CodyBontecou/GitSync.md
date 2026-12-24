@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">정렬</string>
+    <string name="files_sort_name">이름</string>
+    <string name="files_sort_created">생성일</string>
+    <string name="files_sort_modified">수정일</string>
+    <string name="files_sort_ascending">오름차순</string>
+    <string name="files_sort_descending">내림차순</string>
+    <string name="m3home_offline_queued_op">대기 중 · 온라인일 때 동기화</string>
+    <string name="vault_m3_committed_queued">커밋됨 · 온라인일 때 동기화 · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">커밋됨 · 온라인일 때 동기화 · %1$s</string>
+    <string name="vault_m3_offline_queued">오프라인 상태입니다 · %1$s · 다시 온라인이 되면 동기화</string>
+    <string name="vault_m3_undo">실행 취소</string>
+</resources>

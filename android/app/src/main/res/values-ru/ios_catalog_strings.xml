@@ -163,7 +163,7 @@
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Нет"</string>
     <string name="add_auth_saved" formatted="false">"сохранено"</string>
-    <string name="add_auth_ssh" formatted="false">"SSH "</string>
+    <string name="add_auth_ssh" formatted="false">"SSH-ключ"</string>
     <string name="add_auth_token" formatted="false">"Токен"</string>
     <string name="add_check_access_ro" formatted="false">"только чтение"</string>
     <string name="add_check_access_rw" formatted="false">"чтение · запись"</string>
@@ -706,10 +706,10 @@
     <string name="git_m3_abort_merge_body">"Возвращает %1$s на место до слияния. Все сделанные выборки отменяются."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"Прервать это слияние?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Отменить rebase…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub вход\nВ"</string>
+    <string name="git_m3_access_github" formatted="false">"Вход в GitHub"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"локальная папка"</string>
-    <string name="git_m3_access_ssh" formatted="false">"SSH "</string>
+    <string name="git_m3_access_ssh" formatted="false">"SSH-ключ"</string>
     <string name="git_m3_age_days">"%1$dd"</string>
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
@@ -1266,7 +1266,7 @@
     <string name="m3home_cred_github" formatted="false">"GitHub Счет"</string>
     <string name="m3home_cred_local" formatted="false">"на этом телефоне"</string>
     <string name="m3home_cred_public" formatted="false">"— публичный"</string>
-    <string name="m3home_cred_ssh" formatted="false">"SSH "</string>
+    <string name="m3home_cred_ssh" formatted="false">"SSH-ключ"</string>
     <string name="m3home_cred_token" formatted="false">"токен"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Телефон и GitHub, пока синхронизация не требуется"</string>
     <string name="m3home_empty_rail_nothing" formatted="false">"нечего синхронизировать"</string>
@@ -2190,7 +2190,7 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Получить данные и проверить перебазирование"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"Операция с файлом не удалась"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Завершить восстановление перемещения"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub вход\nВ"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"Вход в GitHub"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md нужен доступ к общему хранилищу для управления настоящими рабочими копиями Git в папках устройства. Выберите нужные папки после включения доступа в настройках Android."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Вернитесь назад и выберите репозиторий."</string>
     <string name="ui_hash_a9106914" formatted="false">"Хеш"</string>

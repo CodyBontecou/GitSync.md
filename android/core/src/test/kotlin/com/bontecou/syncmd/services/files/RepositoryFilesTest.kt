@@ -14,6 +14,39 @@ class RepositoryFilesTest {
     private val service = RepositoryFiles()
     private fun repository() = SampleRepository.openOrCreate(temporary.newFolder("workspace"))
 
+    private fun f(name: String, dir: Boolean = false, c: Long? = null, m: Long? = null) = RepositoryFile(name, name, dir, 0, null, c, m)
+    private fun order(sort: FileSort, vararg items: RepositoryFile) = items.toList().sortedBy(sort).map { it.name }
+
+    @Test fun `sort by name keeps folders first and honours direction`() {
+        val items = arrayOf(f("b.md"), f("A.md"), f("z", dir = true), f("c", dir = true))
+        assertThat(order(FileSort(), *items)).containsExactly("c", "z", "A.md", "b.md").inOrder()
+        assertThat(order(FileSort(ascending = false), *items)).containsExactly("z", "c", "b.md", "A.md").inOrder()
+    }
+
+    @Test fun `sort by date ties fall back to name and undated items sort last both ways`() {
+        val items = arrayOf(f("none"), f("new", m = 30), f("old", m = 10), f("tie-b", m = 20), f("tie-a", m = 20), f("dir", dir = true))
+        val asc = FileSort(FileSortField.MODIFIED, true)
+        assertThat(order(asc, *items)).containsExactly("dir", "old", "tie-a", "tie-b", "new", "none").inOrder()
+        val desc = FileSort(FileSortField.MODIFIED, false)
+        assertThat(order(desc, *items)).containsExactly("dir", "new", "tie-a", "tie-b", "old", "none").inOrder()
+    }
+
+    @Test fun `sort by created uses the created time`() {
+        val items = arrayOf(f("a", c = 3, m = 1), f("b", c = 1, m = 3), f("c", m = 2))
+        assertThat(order(FileSort(FileSortField.CREATED, true), *items)).containsExactly("b", "a", "c").inOrder()
+        assertThat(order(FileSort(FileSortField.CREATED, false), *items)).containsExactly("a", "b", "c").inOrder()
+    }
+
+    @Test fun `list reports file times and orders by them`() = runBlocking {
+        val root = repository()
+        File(root, "old.md").apply { writeText("x"); setLastModified(1_000_000_000_000) }
+        File(root, "new.md").apply { writeText("x"); setLastModified(1_700_000_000_000) }
+        val entries = service.list(root.path, sort = FileSort(FileSortField.MODIFIED, false))
+        assertThat(entries.first { it.name == "new.md" }.modified).isEqualTo(1_700_000_000_000)
+        val names = entries.map { it.name }
+        assertThat(names.indexOf("new.md")).isLessThan(names.indexOf("old.md"))
+    }
+
     @Test fun `list sorts folders first shows git badges and protects metadata`() = runBlocking {
         val root = repository()
         File(root, "z-folder").mkdir()

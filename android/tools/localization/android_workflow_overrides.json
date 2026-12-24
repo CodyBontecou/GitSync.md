@@ -3422,7 +3422,7 @@
         "pt-BR": "Recolhimento com rebase",
         "ru": ": Вывод с пересчётом базы данных",
         "sv": ": Tvinga med ombasering",
-        "th": "พร้อมฐานรอง\nที่เก็บ",
+        "th": "Pull พร้อม rebase",
         "tr": ": Rebase ile çekme",
         "uk": ": Підтягування з перерахуванням",
         "vi": ": Thu hút với cơ chế tái định giá",

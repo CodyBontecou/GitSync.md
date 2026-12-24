@@ -79,6 +79,7 @@ import com.bontecou.syncmd.ui.components.openFileInOtherApp
 import com.bontecou.syncmd.ui.theme.M3
 import com.bontecou.syncmd.ui.theme.M3Dialog
 import com.bontecou.syncmd.ui.theme.M3DialogAction
+import com.bontecou.syncmd.services.files.FileSortField
 import com.bontecou.syncmd.ui.theme.M3DropdownMenu
 import com.bontecou.syncmd.ui.theme.M3Fab
 import com.bontecou.syncmd.ui.theme.M3FilterChip
@@ -152,6 +153,9 @@ fun FilesScreen(
     // Seed the folder's view model before it first lists, so `.obsidian/` keeps the choice (issue #65).
     val showHidden = com.bontecou.syncmd.storage.FileBrowserPreferences.showHidden(context).collectAsState().value ?: false
     LaunchedEffect(showHidden) { viewModel.setShowHidden(showHidden) }
+    val sort = com.bontecou.syncmd.storage.FileBrowserPreferences.sort(context).collectAsState().value ?: com.bontecou.syncmd.services.files.FileSort.DEFAULT
+    LaunchedEffect(sort) { viewModel.setSort(sort) }
+    var sortMenu by remember { mutableStateOf(false) }
     LaunchedEffect(repositoryPath, directory) { viewModel.open(repositoryPath, directory) }
     com.bontecou.syncmd.ui.util.RepositoryUpdatesEffect(repositoryPath) { viewModel.open(repositoryPath, directory) }
     LaunchedEffect(state.fetchFailed) { if (state.fetchFailed) { snackbar.showSnackbar(fetchFailed); viewModel.clearError() } }
@@ -180,8 +184,27 @@ fun FilesScreen(
                             M3MenuItem(stringResource(if (state.showHidden) R.string.files_hide_hidden else R.string.files_show_hidden),
                                 { overflow = false; com.bontecou.syncmd.storage.FileBrowserPreferences.setShowHidden(context, !state.showHidden) }, Modifier.testTag("files-hidden-toggle"),
                                 icon = R.drawable.ic_m3_visibility, enabled = !state.isMutating)
+                            M3MenuItem(stringResource(R.string.files_sort), { overflow = false; sortMenu = true }, Modifier.testTag("files-sort"),
+                                icon = R.drawable.ic_m3_more_vert)
                             M3MenuItem(stringResource(R.string.ui_refresh_0e916101), { overflow = false; viewModel.refresh() },
                                 icon = R.drawable.ic_m3_refresh, enabled = !state.isLoading && !state.isMutating)
+                        }
+                        M3DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+                            listOf(
+                                FileSortField.NAME to R.string.files_sort_name,
+                                FileSortField.CREATED to R.string.files_sort_created,
+                                FileSortField.MODIFIED to R.string.files_sort_modified,
+                            ).forEach { (field, label) ->
+                                val selected = sort.field == field
+                                M3MenuItem((if (selected) "✓ " else "") + stringResource(label),
+                                    { sortMenu = false; com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, sort.copy(field = field)) },
+                                    Modifier.testTag("files-sort-${field.name.lowercase()}"))
+                            }
+                            listOf(true to R.string.files_sort_ascending, false to R.string.files_sort_descending).forEach { (asc, label) ->
+                                M3MenuItem((if (sort.ascending == asc) "✓ " else "") + stringResource(label),
+                                    { sortMenu = false; com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, sort.copy(ascending = asc)) },
+                                    Modifier.testTag(if (asc) "files-sort-asc" else "files-sort-desc"))
+                            }
                         }
                     }
                 },
@@ -206,6 +229,7 @@ fun FilesScreen(
                 state.entries.isEmpty() && !state.isLoading && state.error == null -> FilesEmptyState()
                 state.entries.isEmpty() && state.isLoading -> Box(Modifier.fillMaxWidth().padding(vertical = 48.dp), contentAlignment = Alignment.Center) { M3Spinner(size = 24.dp, color = c.onVar) }
             }
+            val firstFileIndex = state.entries.indexOfFirst { !it.isDirectory }
             LazyColumn(
                 Modifier.fillMaxSize().testTag("files-list"),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 112.dp),
@@ -219,6 +243,7 @@ fun FilesScreen(
                         enabled = !state.isMutating,
                         menuOpen = actionsFor == entry.path,
                         fetching = entry.path in state.fetching,
+                        firstFile = index == firstFileIndex,
                         onOpen = { if (entry.isDirectory) onOpenDirectory(entry.path) else onOpenFile(entry.path) },
                         onLongPress = { actionsFor = entry.path },
                         onDismissMenu = { actionsFor = null },
@@ -322,6 +347,7 @@ private fun FileRow(
     onRename: () -> Unit,
     onHistory: () -> Unit,
     onDelete: () -> Unit,
+    firstFile: Boolean = false,
 ) {
     val c = M3.colors
     val pointer = insight?.lfsPointer
@@ -334,7 +360,7 @@ private fun FileRow(
         else -> stringResource(R.string.files_m3_meta, fileAgeLabel(insight.lastModified), fileSizeLabel(entry.size))
     }
     val actionsLabel = stringResource(R.string.files_m3_actions_for, entry.name)
-    Box(Modifier.fillMaxWidth().m3GroupedItem(index, count, c.cLow)) {
+    Box(Modifier.fillMaxWidth().m3GroupedItem(index, count, c.cLow).then(if (firstFile) Modifier.testTag("files-first-file-${entry.path}") else Modifier)) {
         Row(
             Modifier
                 .fillMaxWidth()
@@ -377,8 +403,27 @@ private fun FileRow(
 
 private enum class NoteStart { BLANK, TEMPLATE, TODAY }
 
-/** Built-in "idea" template, used when the vault has no templates/ folder. */
-private const val BUILT_IN_IDEA = "# {{title}}\n\n## The idea\n\n\n## Why it matters\n\n\n## Next steps\n- [ ] \n"
+/** Built-in "idea" template content, used when the vault has no templates/ folder; matches iOS NewFileSheet.body(for: .idea). */
+private const val BUILT_IN_IDEA = ""
+
+/** The built-in idea note, byte for byte like iOS: humanized heading, created and tags lines. */
+internal fun ideaNoteBody(title: String, now: java.util.Date = java.util.Date()): String {
+    val readable = title.replace('-', ' ').replace('_', ' ')
+    val first = readable.codePointCount(0, readable.length).let { if (it == 0) 0 else readable.offsetByCodePoints(0, 1) }
+    val heading = readable.substring(0, first).uppercase(java.util.Locale.ROOT) + readable.substring(first)
+    val day = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(now)
+    return "# $heading\n\ncreated: $day\ntags: #idea\n\n## The idea\n\n\n## Why it matters\n\n\n## Next step\n- [ ]\n"
+}
+
+/** The Today note: a heading with the localized "EEEEMMMd" date, like iOS. */
+internal fun todayNoteBody(
+    locale: java.util.Locale,
+    now: java.util.Date = java.util.Date(),
+    bestPattern: (java.util.Locale, String) -> String = { l, skeleton -> android.text.format.DateFormat.getBestDateTimePattern(l, skeleton) },
+): String {
+    val pattern = bestPattern(locale, "EEEEMMMd")
+    return "# " + java.text.SimpleDateFormat(pattern, locale).format(now) + "\n\n"
+}
 
 /** Fills Obsidian-style {{title}}, {{date}} and {{time}} placeholders. */
 internal fun fillTemplate(template: String, title: String, now: java.util.Date = java.util.Date()): String = template
@@ -487,8 +532,10 @@ private fun NewNoteDialog(
         M3DialogAction(stringResource(R.string.newfile_m3_create_open), {
             val content = when {
                 folder -> ""
-                start == NoteStart.TEMPLATE -> fillTemplate(choices[templateIndex.coerceIn(0, choices.lastIndex)].content, base)
-                start == NoteStart.TODAY -> "# " + java.text.SimpleDateFormat("EEEE, MMM d", locale).format(java.util.Date()) + "\n\n"
+                start == NoteStart.TEMPLATE -> choices[templateIndex.coerceIn(0, choices.lastIndex)].let {
+                    if (it.builtIn) ideaNoteBody(base) else fillTemplate(it.content, base)
+                }
+                start == NoteStart.TODAY -> todayNoteBody(locale)
                 else -> ""
             }
             onCreate(fileName, folder, content)

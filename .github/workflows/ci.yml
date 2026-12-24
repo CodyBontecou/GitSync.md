@@ -83,6 +83,11 @@ jobs:
           persist-credentials: false
       - name: Test the retry report
         run: python3 -m unittest discover -s scripts/tests -p 'test_passed_on_retry.py'
+      # Release lint fails on English strings without translations; catch them here, without Gradle.
+      - name: Android translations match the English strings
+        run: |
+          python3 -m unittest discover -s scripts/tests -p 'test_check_android_translations.py'
+          python3 scripts/check_android_translations.py
 
   android:
     needs: changes

@@ -243,7 +243,13 @@ fun ChangesPane(
                         M3Button(dismiss, { syncViewModel?.dismiss() }, style = M3ButtonStyle.OutlinedContent, size = M3ButtonSize.XSmall)
                     })
                 is VaultSyncResult.Done -> M3Note(result.message.asString(), note.testTag("vault-sync-done"), tone = M3NoteTone.Ok, action = {
-                    M3Button(dismiss, { syncViewModel?.dismiss() }, style = M3ButtonStyle.OutlinedContent, size = M3ButtonSize.XSmall)
+                    Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+                        result.undo?.let { undo ->
+                            M3Button(stringResource(R.string.vault_m3_undo), { syncViewModel?.undo(undo) }, Modifier.testTag("vault-sync-undo"),
+                                M3ButtonStyle.Text, M3ButtonSize.XSmall)
+                        }
+                        M3Button(dismiss, { syncViewModel?.dismiss() }, style = M3ButtonStyle.OutlinedContent, size = M3ButtonSize.XSmall)
+                    }
                 })
                 VaultSyncResult.Cancelled -> M3Note(stringResource(R.string.vault_m3_sync_cancelled), note, tone = M3NoteTone.Muted, action = {
                     M3Button(dismiss, { syncViewModel?.dismiss() }, style = M3ButtonStyle.OutlinedContent, size = M3ButtonSize.XSmall)

@@ -40,6 +40,14 @@ struct CodeEditorView: UIViewRepresentable {
         let coord = context.coordinator
         coord.parent = self
 
+        #if DEBUG
+        // The e2e runner reads a view's label, not a text view's value.
+        if ProcessInfo.processInfo.arguments.contains("-UITestNow") {
+            uiView.accessibilityIdentifier = "editor.text"
+            uiView.accessibilityLabel = text
+        }
+        #endif
+
         if let gutter = uiView as? GutterTextView {
             gutter.showsLineNumbers = showsLineNumbers
             gutter.changedLines = changedLines

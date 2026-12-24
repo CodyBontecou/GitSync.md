@@ -99,6 +99,7 @@ class VaultSyncViewModel @Inject constructor(
     fun fetchAndFastForward() = runner.fetchAndFastForward(path.value)
     fun pullThenPush() = runner.pullThenPush(path.value)
     fun pushToBranch() = runner.pushToBranch(path.value)
+    fun undo(undo: com.bontecou.syncmd.sync.UndoCommit) = runner.undo(path.value, undo)
     fun cancel() = runner.cancel(path.value)
     fun dismiss() = runner.dismiss(path.value)
 }

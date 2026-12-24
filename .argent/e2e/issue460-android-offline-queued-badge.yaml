@@ -1,0 +1,50 @@
+# Issue #460, Android: offline Push (vault ahead) and Pull each show "You're offline · <vault> ·
+# syncs when you're back online"; the second, different operation merges the entry into a SYNC;
+# Home shows a queued badge for the vault, and the badge clears after the automatic replay.
+# The merge Sync button (diverged vault) is not driven here; the merge to SYNC is covered by
+# OfflineQueueTest and the replay by issue460-android-offline-queue-survives-restart.yaml.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The
+# debug-only fixture links in debug/QaFixtures.kt are the state setup: remote-only-branch-dirty
+# rebuilds the app's own sample repository (clean main in sync with its on-device remote, plus one
+# uncommitted edit) and opens the vault; network?state=offline|online holds the app offline or
+# releases it without touching the device network.
+# Side effects: replaces the debug app's sample workspace; commits and pushes in it (on-device remote only).
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/network?state=offline
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/remote-only-branch-dirty
+  - await: { visible: { id: vault-commit }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Commit locally (no network) so the vault is ahead and offers Push
+  - tap: { id: vault-commit }
+  - await: { visible: { text: "Suggested from the diff" }, timeout: 10000 }
+  - tap: { text: "Update README" }
+  - tap: { text: "Commit locally" }
+  - await: { visible: { text: "Push" }, timeout: 15000 }
+  - echo: Offline Push is queued, not attempted
+  - tap: { id: vault-commit }
+  - await: { visible: { id: vault-sync-done }, timeout: 20000 }
+  - assert: { visible: { text: "syncs when you're back online" } }
+  - tap: { id: vault-sync-dismiss }
+  - echo: Offline Pull on the same vault queues too. PUSH and PULL merge into one SYNC
+  - tap: { id: vault-pull }
+  - await: { visible: { id: vault-sync-done }, timeout: 20000 }
+  - assert: { visible: { text: "You're offline" } }
+  - echo: Home shows the queued badge for the vault
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { text: "↑1 queued" }, timeout: 15000 }
+  - echo: Back online. No tap, the queue replays and the badge clears
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/network?state=online
+  - await: { visible: { text: "1 vault in sync." }, timeout: 30000 }
+  - assert: { hidden: { text: "↑1 queued" } }
