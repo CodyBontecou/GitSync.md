@@ -1732,7 +1732,7 @@
     <string name="settings_m3_debug_error" formatted="false">"EROR"</string>
     <string name="settings_m3_debug_errors_count">"Error %1$d"</string>
     <string name="settings_m3_debug_info" formatted="false">"Tampilkan info debug"</string>
-    <string name="settings_m3_debug_info_tag" formatted="false">"Informasi\nJalur"</string>
+    <string name="settings_m3_debug_info_tag" formatted="false">"Info"</string>
     <string name="settings_m3_debug_log" formatted="false">"Log debug"</string>
     <string name="settings_m3_debug_removed_vault" formatted="false">"brankas dihapus"</string>
     <string name="settings_m3_debug_share" formatted="false">"Bagikan diagnostik"</string>
@@ -2186,7 +2186,7 @@
     <string name="ui_empty_folder_ca1fd454" formatted="false">"Folder kosong"</string>
     <string name="ui_enable_access_9d7caf64" formatted="false">"Aktifkan akses"</string>
     <string name="ui_enter_credentials_again_or_choose_public_a_40a9f45f" formatted="false">"Masukkan kredensial lagi atau pilih akses publik untuk alamat baru."</string>
-    <string name="ui_error_54a0e8c1" formatted="false">"Kesalahan\nFilter"</string>
+    <string name="ui_error_54a0e8c1" formatted="false">"Kesalahan"</string>
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Ambil dan tinjau rebase"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"Operasi berkas gagal"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Selesaikan pemulihan pemindahan"</string>

@@ -163,7 +163,7 @@
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Ninguno"</string>
     <string name="add_auth_saved" formatted="false">"Guardado"</string>
-    <string name="add_auth_ssh" formatted="false">"SSH "</string>
+    <string name="add_auth_ssh" formatted="false">"Clave SSH"</string>
     <string name="add_auth_token" formatted="false">"Ficha"</string>
     <string name="add_check_access_ro" formatted="false">"solo lectura"</string>
     <string name="add_check_access_rw" formatted="false">"lectura · escritura"</string>
@@ -709,7 +709,7 @@
     <string name="git_m3_access_github" formatted="false">"GitHub iniciar sesión"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"carpeta local"</string>
-    <string name="git_m3_access_ssh" formatted="false">"SSH "</string>
+    <string name="git_m3_access_ssh" formatted="false">"Clave SSH"</string>
     <string name="git_m3_age_days">"%1$dd"</string>
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
@@ -1266,7 +1266,7 @@
     <string name="m3home_cred_github" formatted="false">"GitHub Cuenta"</string>
     <string name="m3home_cred_local" formatted="false">"en este teléfono"</string>
     <string name="m3home_cred_public" formatted="false">"público"</string>
-    <string name="m3home_cred_ssh" formatted="false">"SSH "</string>
+    <string name="m3home_cred_ssh" formatted="false">"Clave SSH"</string>
     <string name="m3home_cred_token" formatted="false">"token"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Teléfono y GitHub, todavía no hay nada que sincronizar"</string>
     <string name="m3home_empty_rail_nothing" formatted="false">"nada que sincronizar"</string>
