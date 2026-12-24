@@ -123,7 +123,7 @@
     <string name="adaptive_pull" formatted="false">"Pull"</string>
     <string name="adaptive_pull_then_push" formatted="false">"पुल करें, फिर पुश करें"</string>
     <string name="adaptive_push" formatted="false">"पुश करें"</string>
-    <string name="adaptive_rejected" formatted="false">"रिमोट आगे बढ़ गया। पहले इसके कमिट खींचो, फिर अपना कमिट बढ़ाओ।"</string>
+    <string name="adaptive_rejected" formatted="false">"रिमोट आगे बढ़ गया है। पहले उसके कमिट Pull करें, फिर अपने पुश करें।"</string>
     <string name="adaptive_review_first" formatted="false">"पहले समीक्षा करें"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"2 मिनट रुकने पर ऑटो-कमिट करें"</string>
     <string name="adaptive_split_committed">"↑%1$d कमिट हुए"</string>
@@ -198,7 +198,7 @@
     <string name="add_check_stat_lfs" formatted="false">"Git LFS"</string>
     <string name="add_check_stat_size" formatted="false">"आकार"</string>
     <string name="add_check_step">"चरण %1$d / 3"</string>
-    <string name="add_check_sub_blocked" formatted="false">"GitSync.md इस रेपो को पढ़ सकता है लेकिन इस पर दबाव नहीं डाल सकता। इसे GitHub पर ठीक करें, फिर दोबारा जांचें।"</string>
+    <string name="add_check_sub_blocked" formatted="false">"GitSync.md इस रिपॉज़िटरी को पढ़ सकता है, लेकिन इसमें पुश नहीं कर सकता। इसे GitHub पर ठीक करें, फिर दोबारा जाँचें।"</string>
     <string name="add_check_sub_checking" formatted="false">"कुछ भी भुगतान करने से पहले यह पक्का किया जा रहा है कि GitSync.md इस रिपॉज़िटरी को सिंक कर सकता है।"</string>
     <string name="add_check_sub_ready" formatted="false">"सब ठीक है। एक क्लोन और Obsidian इसे पूरे इतिहास के साथ खोल देगा।"</string>
     <string name="add_check_title" formatted="false">"वॉल्ट जाँच"</string>
@@ -268,7 +268,7 @@
     <string name="add_local_in">"%1$s में"</string>
     <string name="add_local_interrupted" formatted="false">"बाधित क्लोन"</string>
     <string name="add_local_interrupted_body" formatted="false">"इसके फ़ोल्डर और कनेक्शन की समीक्षा करने के बाद यह क्लोन फिर से जोड़ने का प्रयास करें। मौजूदा फ़ाइलें सुरक्षित रहती हैं।"</string>
-    <string name="add_local_intro" formatted="false">"खोजें Git इस फ़ोन पर पहले से ही कार्यशील प्रतिलिपियाँ, जैसे कि Obsidian वॉल्ट फ़ोल्डर, और उन्हें दोबारा क्लोन किए बिना जोड़ें। किसी प्रविष्टि को हटाने से बाद में उसकी फ़ाइलें सुरक्षित रहती हैं।"</string>
+    <string name="add_local_intro" formatted="false">"इस फ़ोन पर पहले से मौजूद Git वर्किंग कॉपी, जैसे Obsidian वॉल्ट फ़ोल्डर, खोजें और उन्हें दोबारा क्लोन किए बिना जोड़ें। बाद में कोई प्रविष्टि हटाने पर भी उसकी फ़ाइलें बनी रहती हैं।"</string>
     <string name="add_local_none_added" formatted="false">"अभी कोई रिपॉज़िटरी नहीं जोड़ी गई है।"</string>
     <string name="add_local_none_body">"%1$s में किसी भी चीज़ में .git फ़ोल्डर नहीं था। उस फ़ोल्डर को आज़माएं जिसका उपयोग आपका नोट्स ऐप करता है, या GitHub से क्लोन करें।"</string>
     <string name="add_local_none_title" formatted="false">"कोई कार्यशील प्रतियाँ नहीं मिलीं"</string>
@@ -310,7 +310,7 @@
     <string name="add_publish_check" formatted="false">"मूल गंतव्य जाँचें"</string>
     <string name="add_publish_choose" formatted="false">"फ़ोल्डर चुनें"</string>
     <string name="add_publish_confirm" formatted="false">"प्रकाशित करें"</string>
-    <string name="add_publish_confirm_body">"यह %1$s को %2$s रेपो बनाता है और सहेजे गए पहले कमिट को अपलोड करता है। ऐप खुला रखें. पुनः प्रयास इस गंतव्य की जाँच करता है और कभी भी दूसरी प्रतिबद्धता नहीं बनाता है।"</string>
+    <string name="add_publish_confirm_body">"यह %1$s को %2$s रिपॉज़िटरी बनाता है और सहेजा गया पहला कमिट अपलोड करता है। ऐप खुला रखें। दोबारा कोशिश इसी गंतव्य को जाँचती है और कभी दूसरा कमिट नहीं बनाती।"</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"यह सहेजा गया कमिट प्रकाशित करें?"</string>
     <string name="add_publish_continue" formatted="false">"सहेजा गया प्रकाशन जारी रखें"</string>
@@ -322,7 +322,7 @@
     <string name="add_publish_file_regular">"%1$s · नियमित फ़ाइल"</string>
     <string name="add_publish_file_sensitive">"%1$s · संवेदनशील फ़ाइल नाम"</string>
     <string name="add_publish_files" formatted="false">"फ़ाइलें"</string>
-    <string name="add_publish_intro" formatted="false">"इस फ़ोन पर एक फ़ोल्डर चुनें, इसकी फ़ाइलों की समीक्षा करें और पहली प्रतिबद्धता सहेजें। फिर प्रकाशन आपके GitHub पर एक नया रेपो बनाता है और उसे अपलोड करता है।"</string>
+    <string name="add_publish_intro" formatted="false">"इस फ़ोन पर कोई फ़ोल्डर चुनें, उसकी फ़ाइलों की समीक्षा करें और पहला कमिट सहेजें। फिर प्रकाशन आपके GitHub पर नई रिपॉज़िटरी बनाकर उसे अपलोड करता है।"</string>
     <string name="add_publish_keep_note" formatted="false">"आपके चले जाने पर प्रगति सुरक्षित रहती है। यदि Android एक्सेस हटा देता है, तो उसी फ़ोल्डर को पुनः कनेक्ट करें।"</string>
     <string name="add_publish_limits" formatted="false">"आपकी फ़ाइलें वहीं रहेंगी जहां वे हैं। 10 MiB तक एक फ़ाइल, 10,000 फ़ाइलें और कुल मिलाकर 256 MiB। Git खाली फ़ोल्डरों को छोड़ देता है।"</string>
     <string name="add_publish_manage_accounts" formatted="false">"खाते प्रबंधित करें"</string>
@@ -359,7 +359,7 @@
     <string name="add_publish_step">"चरण %1$d / 3"</string>
     <string name="add_publish_stop" formatted="false">"रोकें"</string>
     <string name="add_publish_title" formatted="false">"फ़ोल्डर प्रकाशित करें"</string>
-    <string name="add_publish_unknown_note" formatted="false">"GitHub ने शायद पहले ही रिपॉ बनाए होंगे। मूल गंतव्य की जाँच करें। कोई दूसरा रिपॉ नहीं बनाया जाता जब तक आप मिलते-जुलते खाली का उपयोग करने का चयन न करें।"</string>
+    <string name="add_publish_unknown_note" formatted="false">"हो सकता है GitHub ने रिपॉज़िटरी पहले ही बना दी हो। मूल गंतव्य जाँचें। जब तक आप मेल खाने वाली खाली रिपॉज़िटरी का उपयोग नहीं चुनते, दूसरी रिपॉज़िटरी नहीं बनाई जाती।"</string>
     <string name="add_publish_uploading" formatted="false">"सहेजा गया कमिट अपलोड हो रहा है…"</string>
     <string name="add_rail_github" formatted="false">"GitHub"</string>
     <string name="add_rail_phone" formatted="false">"यह फ़ोन"</string>
@@ -399,7 +399,7 @@
     <string name="add_test_failed_branch">"होस्ट की %1$s नाम की कोई शाखा नहीं है।"</string>
     <string name="add_test_failed_missing" formatted="false">"इस पते पर होस्ट का कोई रेपो नहीं है।"</string>
     <string name="add_test_failed_network" formatted="false">"होस्ट तक नहीं पहुंच सका। पता और अपना कनेक्शन जांचें."</string>
-    <string name="add_test_host_key" formatted="false">"होस्ट की SSH कुंजी की पुष्टि करें, फिर टेस्ट और क्लोन पर फिर से टैप करें।"</string>
+    <string name="add_test_host_key" formatted="false">"होस्ट की SSH कुंजी की पुष्टि करें, फिर “जाँचें और क्लोन करें” पर दोबारा टैप करें।"</string>
     <string name="add_testing" formatted="false">"साइन-इन का परीक्षण किया जा रहा है..."</string>
     <string name="add_title" formatted="false">"वॉल्ट जोड़ें"</string>
     <string name="add_token_body" formatted="false">"रिपॉज़िटरी एक्सेस वाला GitHub टोकन पेस्ट करें।"</string>
@@ -599,7 +599,7 @@
     <string name="dialogs_warning_title" formatted="false">"चेतावनी"</string>
     <string name="diff_m3_binary" formatted="false">"यह फ़ाइल टेक्स्ट नहीं है, इसलिए तुलना करने के लिए कोई पंक्तियाँ नहीं हैं।"</string>
     <string name="diff_m3_changes" formatted="false">"बदलाव"</string>
-    <string name="diff_m3_deleted" formatted="false">"यह फ़ाइल हटा दी गई थी। डिस्कार्ड इसे अंतिम कमिट से पुनर्स्थापित करता है।"</string>
+    <string name="diff_m3_deleted" formatted="false">"यह फ़ाइल हटा दी गई थी। “त्यागें” इसे आख़िरी कमिट से वापस लाता है।"</string>
     <string name="diff_m3_discard" formatted="false">"त्यागें"</string>
     <string name="diff_m3_hunk">"%1$s · लाइन %2$d"</string>
     <string name="diff_m3_hunk_line">"पंक्ति %1$d"</string>
@@ -703,7 +703,7 @@
     <string name="git_fetch" formatted="false">"फ़ेच"</string>
     <string name="git_m3_abort" formatted="false">"रद्द करें"</string>
     <string name="git_m3_abort_merge" formatted="false">"merge रद्द करें"</string>
-    <string name="git_m3_abort_merge_body">"%1$s को वापस वहीं रखता है जहां यह विलय से पहले था। अब तक की गई पिक्स को फेंक दिया जाता है।"</string>
+    <string name="git_m3_abort_merge_body">"%1$s को मर्ज से पहले वाली जगह पर वापस लाता है। अब तक किए गए चयन हटा दिए जाते हैं।"</string>
     <string name="git_m3_abort_merge_title" formatted="false">"इस मर्ज को निरस्त करें?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"रीबेस रद्द करें…"</string>
     <string name="git_m3_access_github" formatted="false">"GitHub साइन-इन"</string>
@@ -721,7 +721,7 @@
     <string name="git_m3_annotated" formatted="false">"एनोटेटेड"</string>
     <string name="git_m3_applied_toast">"%1$s लागू किया गया। स्टैश अभी भी सहेजा हुआ है।"</string>
     <string name="git_m3_apply" formatted="false">"लागू करें"</string>
-    <string name="git_m3_apply_help" formatted="false">"परिवर्तन वापस लाता है और भंडारण रखता है।"</string>
+    <string name="git_m3_apply_help" formatted="false">"बदलाव वापस लाता है और स्टैश को बनाए रखता है।"</string>
     <string name="git_m3_back_to_remote" formatted="false">"रिमोट पर वापस"</string>
     <string name="git_m3_backup_at">"बैकअप: %1$s"</string>
     <string name="git_m3_behind">"%1$d पीछे"</string>
@@ -729,7 +729,7 @@
     <string name="git_m3_both_edited_file" formatted="false">"दोनों तरफ़ यह फ़ाइल संपादित हुई।"</string>
     <string name="git_m3_both_edited_section">"दोनों तरफ़ “%1$s” संपादित हुआ।"</string>
     <string name="git_m3_both_moved" formatted="false">"दोनों तरफ़ बदलाव हुए"</string>
-    <string name="git_m3_both_moved_body">"केवल तेजी से आगे की ओर खींचें, ताकि यह इन्हें संयोजित न कर सके। मर्ज दोनों इतिहास रखता है। रीबेस आपके %1$d कमिट को शीर्ष पर रखता है।"</string>
+    <string name="git_m3_both_moved_body">"Pull केवल फ़ास्ट-फ़ॉरवर्ड करता है, इसलिए इन्हें जोड़ नहीं सकता। मर्ज दोनों इतिहास रखता है। रीबेस आपके %1$d कमिट को ऊपर रखता है।"</string>
     <string name="git_m3_both_moved_headline" formatted="false">"आपके लिखते समय remote आगे बढ़ गया।"</string>
     <string name="git_m3_both_sides_edited" formatted="false">"दोनों तरफ़ यह फ़ाइल संपादित हुई।"</string>
     <string name="git_m3_branch_name" formatted="false">"ब्रांच का नाम"</string>
@@ -758,11 +758,11 @@
     <string name="git_m3_delete_branch_title" formatted="false">"ब्रांच हटाएँ?"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"इस फ़ोन से फ़ोल्डर हटाता है"</string>
     <string name="git_m3_delete_force" formatted="false">"ज़बरदस्ती"</string>
-    <string name="git_m3_delete_force_help" formatted="false">"फोर्स शाखा को हटा देता है, भले ही उसके कमिट कभी मर्ज न किए गए हों। वे खो सकते हैं."</string>
+    <string name="git_m3_delete_force_help" formatted="false">"ब्रांच को ज़बरदस्ती हटाता है, भले ही उसके कमिट कभी मर्ज न हुए हों। वे खो सकते हैं।"</string>
     <string name="git_m3_delete_normal" formatted="false">"सामान्य"</string>
     <string name="git_m3_delete_normal_help" formatted="false">"शाखा को केवल तभी हटाता है यदि उसके कमिट पहले से ही मर्ज किए गए हों।"</string>
     <string name="git_m3_delete_tag" formatted="false">"टैग हटाएँ"</string>
-    <string name="git_m3_delete_tag_body">"इस फ़ोन पर टैग चला जाता है। प्रतिबद्ध %1$s रहता है, और पहले से ही GitHub पर भेजी गई प्रतिलिपि को छुआ नहीं जाता है।"</string>
+    <string name="git_m3_delete_tag_body">"इस फ़ोन से टैग हट जाता है। कमिट %1$s बना रहता है, और GitHub पर पहले से पुश की गई प्रति नहीं बदलती।"</string>
     <string name="git_m3_delete_tag_cd">"टैग %1$s हटाएँ"</string>
     <string name="git_m3_delete_tag_title">"क्या \"%1$s\" हटाएँ?"</string>
     <string name="git_m3_deleted_here_edited_there" formatted="false">"इस फ़ोन ने इसे हटा दिया। दूसरे पक्ष ने इसे संपादित किया."</string>
@@ -817,16 +817,16 @@
     <string name="git_m3_merge" formatted="false">"मर्ज करें"</string>
     <string name="git_m3_merge_and_push" formatted="false">"मर्ज करके पुश करें"</string>
     <string name="git_m3_merge_author">"मर्ज लेखक: %1$s"</string>
-    <string name="git_m3_merge_both_body" formatted="false">"आपके कमिट अपनी आईडी रखते हैं। क्योंकि दोनों पक्ष स्थानांतरित हो गए, इससे विलय की प्रतिबद्धता बनती है। दोनों तरफ से संपादित फ़ाइलों को आपको चुनने की आवश्यकता हो सकती है।"</string>
+    <string name="git_m3_merge_both_body" formatted="false">"आपके कमिट की आईडी वही रहती है। दोनों पक्ष आगे बढ़े हैं, इसलिए एक मर्ज कमिट बनता है। दोनों तरफ़ संपादित फ़ाइलों में आपको चुनना पड़ सकता है।"</string>
     <string name="git_m3_merge_current_body" formatted="false">"दोनों पक्ष मेल खाते हैं। विलय करने के लिए कुछ भी नहीं है"</string>
-    <string name="git_m3_merge_ff_body" formatted="false">"केवल रिमोट चला, इसलिए यह आपकी शाखा को तेजी से आगे बढ़ाता है। कुछ भी नया प्रतिबद्ध नहीं है."</string>
+    <string name="git_m3_merge_ff_body" formatted="false">"केवल रिमोट आगे बढ़ा, इसलिए आपकी ब्रांच फ़ास्ट-फ़ॉरवर्ड होती है। कोई नया कमिट नहीं बनता।"</string>
     <string name="git_m3_merge_in_progress" formatted="false">"मर्ज जारी है"</string>
     <string name="git_m3_merge_into">"%1$s में मर्ज करें"</string>
     <string name="git_m3_merge_locally" formatted="false">"स्थानीय रूप से मर्ज करें"</string>
     <string name="git_m3_merge_message">"%1$s merge करें"</string>
     <string name="git_m3_merge_named">"%1$s merge करें"</string>
     <string name="git_m3_merge_pause_note" formatted="false">"यदि दोनों शाखाओं ने एक ही फ़ाइल बदल दी है, तो मर्ज रुक जाता है ताकि आप चुन सकें कि Git में क्या रखना है।"</string>
-    <string name="git_m3_merge_push_body">"%1$s को %2$s से अपडेट करता है, फिर %3$s पर भेजता है। संघर्ष धक्का बंद कर देते हैं. यदि रिमोट इसकी पुष्टि नहीं करता है, तो मर्ज इस फ़ोन पर बना रहता है और आप पुनः प्रयास कर सकते हैं।"</string>
+    <string name="git_m3_merge_push_body">"%1$s को %2$s से अपडेट करता है, फिर %3$s पर पुश करता है। कॉन्फ़्लिक्ट होने पर पुश रुक जाता है। अगर रिमोट इसकी पुष्टि नहीं करता, तो मर्ज इस फ़ोन पर रहता है और आप दोबारा कोशिश कर सकते हैं।"</string>
     <string name="git_m3_merge_push_only_body" formatted="false">"रिमोट पर कुछ भी नया नहीं। मर्ज और पुश आपके कमिट भेजता है।"</string>
     <string name="git_m3_merge_push_title" formatted="false">"मर्ज करें और पुश करें?"</string>
     <string name="git_m3_merge_ready" formatted="false">"सभी विवादों का समाधान हो गया। विलय समाप्त करें."</string>
@@ -840,14 +840,14 @@
     <string name="git_m3_never_fetched" formatted="false">"अभी तक नहीं लाया गया"</string>
     <string name="git_m3_new_branch" formatted="false">"नई शाखा"</string>
     <string name="git_m3_new_on_remote" formatted="false">"रिमोट पर नया"</string>
-    <string name="git_m3_new_on_remote_body">"मिलान करने के लिए तेजी से आगे की ओर %1$s खींचें। इस फ़ोन का कुछ भी नहीं खोया है."</string>
+    <string name="git_m3_new_on_remote_body">"Pull %1$s को मिलान के लिए फ़ास्ट-फ़ॉरवर्ड करता है। इस फ़ोन पर कुछ भी नहीं खोता।"</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"रिमोट पर ऐसे कमिट हैं जो आपके पास नहीं हैं।"</string>
     <string name="git_m3_new_tag" formatted="false">"नया टैग"</string>
-    <string name="git_m3_no_backup_warning" formatted="false">"बैकअप के बिना, इस फ़ोन का Git इतिहास हमेशा के लिए हटा दिया जाता है। GitHub पर पहले से ही प्रतिबद्ध सुरक्षित हैं।"</string>
+    <string name="git_m3_no_backup_warning" formatted="false">"बैकअप के बिना इस फ़ोन का Git इतिहास हमेशा के लिए हट जाता है। GitHub पर पहले से मौजूद कमिट सुरक्षित हैं।"</string>
     <string name="git_m3_no_conflicts" formatted="false">"कोई कॉन्फ़्लिक्ट बाकी नहीं।"</string>
     <string name="git_m3_no_stashes" formatted="false">"कोई स्टैश सहेजा नहीं गया।"</string>
     <string name="git_m3_no_upstream" formatted="false">"केवल स्थानीय · कोई अपस्ट्रीम नहीं"</string>
-    <string name="git_m3_no_upstream_body" formatted="false">"एक अपस्ट्रीम चुनें ताकि खींचें और धकेलें जानें कि कहां जाना है।"</string>
+    <string name="git_m3_no_upstream_body" formatted="false">"एक अपस्ट्रीम चुनें ताकि Pull और पुश को पता हो कि कहाँ जाना है।"</string>
     <string name="git_m3_no_upstream_headline" formatted="false">"यह शाखा अभी तक किसी दूरस्थ शाखा को ट्रैक नहीं करती है।"</string>
     <string name="git_m3_no_upstream_kicker" formatted="false">"कोई अपस्ट्रीम नहीं"</string>
     <string name="git_m3_none" formatted="false">"कोई नहीं"</string>
@@ -871,14 +871,14 @@
     <string name="git_m3_previously_added" formatted="false">"पहले जोड़ी गई"</string>
     <string name="git_m3_pull_n">"पुल ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"केवल फ़ास्ट-फ़ॉरवर्ड"</string>
-    <string name="git_m3_pull_sub_blocked" formatted="false">"केवल तेज़-फ़ॉरवर्ड। अब नहीं कर सकते: दोनों पक्ष चले गए"</string>
+    <string name="git_m3_pull_sub_blocked" formatted="false">"केवल फ़ास्ट-फ़ॉरवर्ड। अभी नहीं हो सकता: दोनों पक्ष आगे बढ़ गए हैं"</string>
     <string name="git_m3_pulls_from">"%1$s यहाँ से पुल और यहाँ पुश करता है"</string>
     <string name="git_m3_push" formatted="false">"पुश करें"</string>
     <string name="git_m3_push_n">"पुश ↑%1$d"</string>
     <string name="git_m3_push_tag_cd">"%1$s को GitHub पर पुश करें"</string>
     <string name="git_m3_push_to">"%1$s पर पुश करें"</string>
     <string name="git_m3_ready_to_push" formatted="false">"push के लिए तैयार"</string>
-    <string name="git_m3_ready_to_push_body">"पुश आपका %1$d कमिट भेजता है। जब तक वह उन्हें स्वीकार नहीं करता तब तक रिमोट पर कुछ भी नहीं बदलता।"</string>
+    <string name="git_m3_ready_to_push_body">"पुश आपके %1$d कमिट भेजता है। जब तक रिमोट उन्हें स्वीकार नहीं करता, उस पर कुछ नहीं बदलता।"</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"रिमोट ने अभी तक आपका कमिट नहीं देखा है।"</string>
     <string name="git_m3_rebase" formatted="false">"रीबेस"</string>
     <string name="git_m3_rebase_abort_body">"%1$s को %2$s पर वापस डालता है। इस रिबेस के दौरान किए गए संपादन और विरोध चयन को हटा दिया जाता है।"</string>
@@ -886,17 +886,17 @@
     <string name="git_m3_rebase_aborted" formatted="false">"रीबेस रद्द हुआ"</string>
     <string name="git_m3_rebase_aborted_headline" formatted="false">"शुरुआती स्थिति में वापस।"</string>
     <string name="git_m3_rebase_begin_title" formatted="false">"स्थानीय कमिट दोबारा लिखें?"</string>
-    <string name="git_m3_rebase_blocked_body" formatted="false">"जो फ़ाइलें Git में नहीं हैं, उन्हें अगली प्रतिबद्धता द्वारा अधिलेखित कर दिया जाएगा। उन्हें किसी सुरक्षित स्थान पर ले जाएं, ताज़ा करें, फिर पुनः प्रयास करें। पहले से ही दोबारा चलाए गए कमिट रखे गए हैं।"</string>
+    <string name="git_m3_rebase_blocked_body" formatted="false">"अगला कमिट उन फ़ाइलों को अधिलेखित कर देगा जो Git में नहीं हैं। उन्हें किसी सुरक्षित जगह ले जाएँ, रीफ़्रेश करें, फिर दोबारा कोशिश करें। पहले से दोबारा लागू किए गए कमिट बने रहते हैं।"</string>
     <string name="git_m3_rebase_blocked_headline" formatted="false">"रीबेस एक अवरुद्ध चेकआउट के लिए प्रतीक्षा कर रहा है।"</string>
     <string name="git_m3_rebase_conflicts">"कॉन्फ़्लिक्ट · %2$d में से %1$d हल"</string>
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"रीबेस उन फ़ाइलों पर रुका जिन्हें दोनों पक्षों ने संपादित किया।"</string>
     <string name="git_m3_rebase_done_headline" formatted="false">"रीबेस पूरा हुआ।"</string>
     <string name="git_m3_rebase_in_progress" formatted="false">"रीबेस जारी है"</string>
-    <string name="git_m3_rebase_initial" formatted="false">"रिबेस क्या होगा यह देखने के लिए पहले प्राप्त करें।"</string>
+    <string name="git_m3_rebase_initial" formatted="false">"रीबेस से क्या-क्या खिसकेगा, यह देखने के लिए पहले फ़ेच करें।"</string>
     <string name="git_m3_rebase_restored">"%1$s को %2$s पर पुनर्स्थापित किया गया · ↑%3$d ↓%4$d"</string>
-    <string name="git_m3_rebase_review_body">"%1$s के शीर्ष पर आपके कमिट को दोबारा चलाता है। उनकी आईडी बदल सकती है. मर्ज कमिट अपना आकार बनाए रखते हैं। कुछ भी नहीं धकेला जाता है."</string>
+    <string name="git_m3_rebase_review_body">"आपके कमिट %1$s के ऊपर दोबारा लागू करता है। उनकी आईडी बदल सकती है। मर्ज कमिट अपना आकार बनाए रखते हैं। कुछ भी पुश नहीं होता।"</string>
     <string name="git_m3_rebase_sides_note">"रिबेस में, %1$s Git का \"हमारा\" है और आपका %2$s \"उनका\" है।"</string>
-    <string name="git_m3_rebase_skip_body">"रीप्ले से %1$s गिरता है। पहले इसके परिवर्तन जांचें. यह आपके काम को नए इतिहास से हटा सकता है."</string>
+    <string name="git_m3_rebase_skip_body">"%1$s को दोबारा लागू किए जाने से हटाता है। पहले इसके बदलाव जाँचें। इससे नए इतिहास से आपका काम हट सकता है।"</string>
     <string name="git_m3_rebase_skip_title" formatted="false">"यह स्थानीय कमिट छोड़ें?"</string>
     <string name="git_m3_rebase_step">"कमिट %1$d / %2$d पर रुका।"</string>
     <string name="git_m3_rebase_stopped" formatted="false">"रिबेस आपका इंतजार कर रहा है।"</string>
@@ -920,7 +920,7 @@
     <string name="git_m3_resolve_conflict" formatted="false">"कॉन्फ़्लिक्ट सुलझाएँ"</string>
     <string name="git_m3_result_current" formatted="false">"मर्ज करने के लिए कुछ नया नहीं।"</string>
     <string name="git_m3_result_current_kicker" formatted="false">"अपडेटेड"</string>
-    <string name="git_m3_result_local_only" formatted="false">"परिणाम केवल इस फोन पर है। जब आप तैयार हों तो धक्का दें।"</string>
+    <string name="git_m3_result_local_only" formatted="false">"नतीजा केवल इस फ़ोन पर है। तैयार होने पर पुश करें।"</string>
     <string name="git_m3_result_merged" formatted="false">"दूसरे पक्ष के बदलाव शामिल हैं।"</string>
     <string name="git_m3_result_merged_kicker" formatted="false">"मर्ज किया गया"</string>
     <string name="git_m3_result_push_confirmed" formatted="false">"GitHub ने इस कमिट को स्वीकार किया।"</string>
@@ -943,7 +943,7 @@
     <string name="git_m3_staged" formatted="false">"स्टेज्ड"</string>
     <string name="git_m3_starts_from">"%1$s से %2$s पर प्रारंभ होता है · आप %2$s पर बने रहें"</string>
     <string name="git_m3_stash_changes" formatted="false">"बदलाव स्टैश करें"</string>
-    <string name="git_m3_stash_explain">"छिपाने से वे दूर हो जाते हैं और आपकी फ़ाइलें %1$s पर रीसेट हो जाती हैं। उन्हें किसी भी समय वापस ले आओ."</string>
+    <string name="git_m3_stash_explain">"स्टैश करने से वे अलग रख दिए जाते हैं और आपकी फ़ाइलें %1$s पर रीसेट हो जाती हैं। उन्हें कभी भी वापस लाएँ।"</string>
     <string name="git_m3_stash_local_note" formatted="false">"इस फोन पर स्टैश रहते हैं। उन्हें कभी भी GitHub पर नहीं भेजा जाता।"</string>
     <string name="git_m3_stash_on">"%1$s पर"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"आप क्या कर रहे थे?"</string>
@@ -974,17 +974,17 @@
     <string name="git_m3_tracking_backup_body" formatted="false">"GitSync.md Git डेटा की एक कॉपी और एक ज़िप की जाँच करता है, फिर इस फ़ोल्डर को डिस्कनेक्ट कर देता है। आपकी कामकाजी फ़ाइलें यथावत रहती हैं।"</string>
     <string name="git_m3_tracking_backup_title" formatted="false">"ट्रैकिंग हटाएं और बैकअप रखें?"</string>
     <string name="git_m3_tracking_cap">"ट्रैकिंग %1$s"</string>
-    <string name="git_m3_tracking_permanent_body" formatted="false">"केवल समीक्षा किया गया .git डेटा हटा दिया गया है। आपकी कामकाजी फ़ाइलें यथावत रहती हैं, लेकिन इस फ़ोन का Git इतिहास किसी अन्य प्रतिलिपि के बिना पुनर्प्राप्त नहीं किया जा सकता है।"</string>
+    <string name="git_m3_tracking_permanent_body" formatted="false">"केवल समीक्षा किया गया .git डेटा हटाया जाता है। आपकी वर्किंग फ़ाइलें जस की तस रहती हैं, लेकिन इस फ़ोन का Git इतिहास किसी दूसरी प्रति के बिना वापस नहीं पाया जा सकता।"</string>
     <string name="git_m3_tracking_removed" formatted="false">"ट्रैकिंग हटा दी गई"</string>
     <string name="git_m3_tracking_removed_backup_toast" formatted="false">"Git ट्रैकिंग हटा दी गई। सत्यापित बैकअप सहेजा गया."</string>
     <string name="git_m3_tracking_removed_kept" formatted="false">"Git ट्रैकिंग हटाई गई · काम की फ़ाइलें सुरक्षित रहीं"</string>
-    <string name="git_m3_tracking_review_body" formatted="false">"आपकी फ़ाइलें वहीं रहेंगी जहां वे हैं। Git की उनके इतिहास की प्रति इस फ़ोल्डर से हटा दी गई है।"</string>
+    <string name="git_m3_tracking_review_body" formatted="false">"आपकी फ़ाइलें वहीं रहती हैं। उनके इतिहास की Git वाली प्रति इस फ़ोल्डर से हटाई जाती है।"</string>
     <string name="git_m3_tracking_stale" formatted="false">"आपके द्वारा समीक्षा करने के बाद से फ़ोल्डर बदल गया है। रद्द करें और दोबारा समीक्षा करें."</string>
     <string name="git_m3_uncommitted_plain_any" formatted="false">"सादी फ़ाइलों के रूप में बिना कमिट वाले संपादन"</string>
     <string name="git_m3_unresolved" formatted="false">"अनसुलझा"</string>
     <string name="git_m3_update" formatted="false">"अपडेट करें"</string>
-    <string name="git_m3_upstream_body">"चुनें कि %1$s कहां से खींचता है और कहां धकेलता है। फ़ाइलें, कमिट और सहेजे गए कनेक्शन वही रहते हैं।"</string>
-    <string name="git_m3_upstream_help" formatted="false">"बिना अपस्ट्रीम, पुल और पुश के पता नहीं चलेगा कि कहां जाना है।"</string>
+    <string name="git_m3_upstream_body">"चुनें कि %1$s कहाँ से Pull करे और कहाँ पुश करे। फ़ाइलें, कमिट और सहेजे गए कनेक्शन वही रहते हैं।"</string>
+    <string name="git_m3_upstream_help" formatted="false">"अपस्ट्रीम के बिना Pull और पुश को पता नहीं होगा कि कहाँ जाना है।"</string>
     <string name="git_m3_use_branch">"%1$s संस्करण का उपयोग करें"</string>
     <string name="git_m3_use_edited" formatted="false">"मेरे संपादित संस्करण का उपयोग करें"</string>
     <string name="git_m3_use_phone" formatted="false">"इस फ़ोन के संस्करण का उपयोग करें"</string>
@@ -1162,12 +1162,12 @@
     <string name="lfs_m3_endpoints_none" formatted="false">"सेटिंग्स · कोई भी स्वीकृत नहीं"</string>
     <string name="lfs_m3_endpoints_title" formatted="false">"LFS एंडपॉइंट"</string>
     <string name="lfs_m3_error_changed" formatted="false">"समीक्षा के दौरान स्वीकृतियाँ बदल गईं। उन्हें पुनः लोड करें और स्थानांतरण की दोबारा समीक्षा करें।"</string>
-    <string name="lfs_m3_ext_note_existing" formatted="false">"जिन फ़ाइलों के पास पहले से ही अपना स्वयं का ट्रैकिंग विकल्प है, वे इसे रखें।"</string>
+    <string name="lfs_m3_ext_note_existing" formatted="false">"जिन फ़ाइलों का पहले से अपना ट्रैकिंग विकल्प है, उनका वही विकल्प बना रहता है।"</string>
     <string name="lfs_m3_ext_note_limits" formatted="false">"उपेक्षित फ़ाइलें उपेक्षित रहती हैं। भंडारण सीमा आपके Git होस्ट पर निर्भर करती है।"</string>
     <string name="lfs_m3_ext_note_stage" formatted="false">"केवल .gitattributes परिवर्तन। फ़ाइलों को पॉइंटर्स में बदलने के लिए उन्हें स्टेज करें।"</string>
     <string name="lfs_m3_ext_scope" formatted="false">"प्रत्येक फ़ोल्डर में वर्तमान और भविष्य की मिलान फ़ाइलों को कवर करता है। मिलान केस-संवेदी है."</string>
     <string name="lfs_m3_ext_title" formatted="false">"मिलते-जुलते एक्सटेंशन ट्रैक करें?"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"एक्सटेंशन नियम अपडेट किए गए। चरण .gitattributes और फ़ाइलें, फिर प्रतिबद्ध करें।"</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"एक्सटेंशन नियम अपडेट हो गए। .gitattributes और फ़ाइलें स्टेज करें, फिर कमिट करें।"</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"LFS एंडपॉइंट"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Git रिमोट"</string>
     <string name="lfs_m3_fact_repository" formatted="false">"रिपॉज़िटरी"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"किसी दूसरे स्वामी का लॉक ज़बरदस्ती हटाएँ?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"यह किसी अन्य कनेक्शन द्वारा लगाए गए लॉक को हटा देता है। पहले उसके मालिक से जाँच करें।"</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP अनएन्क्रिप्टेड है। रिपॉजिटरी डेटा और किसी भी उपयोगकर्ता नाम या टोकन को ट्रांज़िट में पढ़ा जा सकता है। जब संभव हो HTTPS का उपयोग करें।"</string>
-    <string name="lfs_m3_keep_body" formatted="false">"स्पष्ट नियमित-Git नियम जोड़ता है। सामग्री आपकी प्रतिबद्धताओं में चली जाती है। 100 MiB से अधिक की फ़ाइलों को अभी भी LFS की आवश्यकता है।"</string>
+    <string name="lfs_m3_keep_body" formatted="false">"स्पष्ट सामान्य-Git नियम जोड़ता है। सामग्री आपके कमिट में जाती है। 100 MiB से बड़ी फ़ाइलों को फिर भी LFS चाहिए।"</string>
     <string name="lfs_m3_keep_git" formatted="false">"नियमित Git में रखें"</string>
     <string name="lfs_m3_keep_title" formatted="false">"इन्हें नियमित Git में रखें?"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"सूची केवल पढ़ने के लिए"</string>
@@ -1184,7 +1184,7 @@
     <string name="lfs_m3_locked" formatted="false">"लॉक"</string>
     <string name="lfs_m3_locked_on_server" formatted="false">"सर्वर पर लॉक है"</string>
     <string name="lfs_m3_locks_empty" formatted="false">"इस ब्रांच पर कुछ भी लॉक नहीं है।"</string>
-    <string name="lfs_m3_locks_intro" formatted="false">"ताला बदलने से पहले स्वामित्व की जांच करें। सर्वर पर लॉक रहते हैं; आपकी फ़ाइलें और प्रतिबद्धताएँ यथावत रहेंगी।"</string>
+    <string name="lfs_m3_locks_intro" formatted="false">"लॉक बदलने से पहले स्वामित्व जाँचें। लॉक सर्वर पर रहते हैं; आपकी फ़ाइलें और कमिट जस के तस रहते हैं।"</string>
     <string name="lfs_m3_match_extensions" formatted="false">"मिलान एक्सटेंशन…"</string>
     <string name="lfs_m3_needs_choice" formatted="false">"ट्रैकिंग विकल्प की आवश्यकता है"</string>
     <string name="lfs_m3_no_lockable" formatted="false">"कोई अनलॉक की गई लॉक करने योग्य फ़ाइलें नहीं।"</string>
@@ -1207,7 +1207,7 @@
     <string name="lfs_m3_revoke_download_body">"%1$s से भविष्य के डाउनलोड के लिए नई समीक्षा की आवश्यकता होगी। अपलोड अनुमोदन और उसके सहेजे गए क्रेडेंशियल बने रहेंगे।"</string>
     <string name="lfs_m3_revoke_download_title" formatted="false">"डाउनलोड की मंज़ूरी हटाएँ?"</string>
     <string name="lfs_m3_revoke_downloads" formatted="false">"डाउनलोड की मंज़ूरी हटाएँ"</string>
-    <string name="lfs_m3_revoke_upload_body">"%1$s पर भविष्य के अपलोड के लिए नई समीक्षा की आवश्यकता होगी। डाउनलोड अनुमोदन और इसकी सहेजी गई साख बनी रहती है।"</string>
+    <string name="lfs_m3_revoke_upload_body">"%1$s पर भविष्य के अपलोड के लिए नई समीक्षा ज़रूरी होगी। डाउनलोड की मंज़ूरी और उसके सहेजे गए क्रेडेंशियल बने रहेंगे।"</string>
     <string name="lfs_m3_revoke_upload_title" formatted="false">"अपलोड की मंज़ूरी हटाएँ?"</string>
     <string name="lfs_m3_revoke_uploads" formatted="false">"अपलोड की मंज़ूरी हटाएँ"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"केवल पढ़ने योग्य सूची · स्वामित्व सत्यापित नहीं है"</string>
@@ -1226,11 +1226,11 @@
     <string name="lfs_m3_tab_files" formatted="false">"फ़ाइलें"</string>
     <string name="lfs_m3_tab_locks" formatted="false">"ताले"</string>
     <string name="lfs_m3_title" formatted="false">"बड़ी फ़ाइलें"</string>
-    <string name="lfs_m3_track_body" formatted="false">"नीचे दी गई फ़ाइलों के लिए सटीक-पथ LFS नियम जोड़ता है। भंडारण और बैंडविड्थ सीमा आपके Git होस्ट पर निर्भर करती है। परिवर्तनों को चरणबद्ध करें, फिर प्रतिबद्ध हों।"</string>
+    <string name="lfs_m3_track_body" formatted="false">"नीचे दी गई फ़ाइलों के लिए सटीक-पथ LFS नियम जोड़ता है। स्टोरेज और बैंडविड्थ सीमा आपके Git होस्ट पर निर्भर है। बदलाव स्टेज करें, फिर कमिट करें।"</string>
     <string name="lfs_m3_track_title" formatted="false">"इन फ़ाइलों के लिए LFS का उपयोग करें?"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"ट्रैक की गई फ़ाइलें"</string>
-    <string name="lfs_m3_tracking_caption" formatted="false">"केवल .gitattributes परिवर्तन। आपकी फ़ाइलें तब तक रखी रहती हैं जब तक आप उन्हें चरणबद्ध नहीं कर देते।"</string>
-    <string name="lfs_m3_tracking_updated" formatted="false">"ट्रैकिंग नियम अपडेट किए गए। चरण .gitattributes और फ़ाइलें, फिर प्रतिबद्ध करें।"</string>
+    <string name="lfs_m3_tracking_caption" formatted="false">"केवल .gitattributes बदलती है। जब तक आप अपनी फ़ाइलें स्टेज नहीं करते, वे जस की तस रहती हैं।"</string>
+    <string name="lfs_m3_tracking_updated" formatted="false">"ट्रैकिंग नियम अपडेट हो गए। .gitattributes और फ़ाइलें स्टेज करें, फिर कमिट करें।"</string>
     <string name="lfs_m3_unsupported" formatted="false">"यह सर्वर Git LFS लॉक का समर्थन नहीं करता है।"</string>
     <string name="lfs_m3_upload_body" formatted="false">"यह रिपॉजिटरी फ़ाइल सामग्री को एक अलग LFS सर्वर पर भेजना चाहता है।"</string>
     <string name="lfs_m3_upload_title" formatted="false">"LFS अपलोड की अनुमति दें?"</string>
@@ -1274,7 +1274,7 @@
     <string name="m3home_empty_title" formatted="false">"अभी कोई वॉल्ट नहीं।"</string>
     <string name="m3home_filter_all">"सभी %1$d"</string>
     <string name="m3home_filter_attention">"ध्यान दें %1$d"</string>
-    <string name="m3home_filter_empty_attention" formatted="false">"किसी भी चीज़ को आपकी ज़रूरत नहीं है। हर तिजोरी सिंक में है."</string>
+    <string name="m3home_filter_empty_attention" formatted="false">"किसी चीज़ को आपकी ज़रूरत नहीं है। हर वॉल्ट सिंक में है।"</string>
     <string name="m3home_filter_empty_pinned" formatted="false">"अभी तक कोई पिन किया हुआ वॉल्ट नहीं। वॉल्ट को लंबे समय तक दबाएं और शीर्ष पर पिन करें चुनें।"</string>
     <string name="m3home_filter_pinned" formatted="false">"पिन किया गया"</string>
     <string name="m3home_headline_ready_accent" formatted="false">"सिंक में।"</string>
@@ -1327,7 +1327,7 @@
     <string name="m3home_start_with" formatted="false">"इससे शुरू करें"</string>
     <string name="m3home_sync_all" formatted="false">"सभी सिंक करें"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"पुल ऑल पहले से ही चल रहा है। जब यह ख़त्म हो जाए तो पुनः प्रयास करें."</string>
+    <string name="m3home_sync_busy" formatted="false">"“सभी पुल करें” पहले से चल रहा है। इसके पूरा होने पर फिर कोशिश करें।"</string>
     <string name="m3home_sync_done">"सिंक हुआ · पुल %1$d · पुश %2$d"</string>
     <string name="m3home_sync_failed">"%1$s को सिंक नहीं किया जा सका"</string>
     <string name="m3home_sync_start_failed" formatted="false">"सभी सिंक प्रारंभ नहीं हो सके। सेटिंग्स में अपनी वॉल्ट सूची जांचें।"</string>
@@ -1494,37 +1494,37 @@
     <string name="pull_all_widget_subtitle" formatted="false">"केवल फ़ेच और फ़ास्ट-फ़ॉरवर्ड"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
     <string name="pullall_m3_again" formatted="false">"सभी फिर से पुल करें"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"अपरिवर्तित रखा गया। पहले स्थानीय परिवर्तन प्रतिबद्ध करें या छिपाएँ।"</string>
-    <string name="pullall_m3_attention_failed" formatted="false">"सुरक्षित रूप से खींच नहीं सका। कनेक्शन और फ़ोल्डर पहुंच की जाँच करें."</string>
-    <string name="pullall_m3_attention_lfs" formatted="false">"खींच लिया गया। कुछ Git LFS फ़ाइलों को अभी भी डाउनलोड करने की आवश्यकता है।"</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"बिना बदलाव के रखा गया। पहले स्थानीय बदलावों को कमिट या स्टैश करें।"</string>
+    <string name="pullall_m3_attention_failed" formatted="false">"सुरक्षित रूप से Pull नहीं हो सका। कनेक्शन और फ़ोल्डर की पहुँच जाँचें।"</string>
+    <string name="pullall_m3_attention_lfs" formatted="false">"Pull हो गया। कुछ Git LFS फ़ाइलें अभी डाउनलोड होनी बाकी हैं।"</string>
     <string name="pullall_m3_background" formatted="false">"बैकग्राउंड में सभी पुल करें"</string>
-    <string name="pullall_m3_blocked" formatted="false">"अपरिवर्तित रखा गया। स्थानीय परिवर्तन प्रतिबद्ध करें या छिपाएँ, या खुला Git ऑपरेशन समाप्त करें, फिर पुनः प्रयास करें।"</string>
+    <string name="pullall_m3_blocked" formatted="false">"बिना बदलाव के रखा गया। स्थानीय बदलावों को कमिट या स्टैश करें, या चालू Git कार्रवाई पूरी करें, फिर दोबारा कोशिश करें।"</string>
     <string name="pullall_m3_clear" formatted="false">"बैकग्राउंड सारांश साफ़ करें"</string>
-    <string name="pullall_m3_clear_body" formatted="false">"यह नवीनतम पृष्ठभूमि सारांश को हटा देता है। आपकी तिजोरियाँ और सेटिंग्स वैसी ही रहेंगी जैसी वे हैं। बाधित कार्य अपने आप पुनः प्रारंभ नहीं होगा।"</string>
+    <string name="pullall_m3_clear_body" formatted="false">"यह नवीनतम पृष्ठभूमि सारांश हटाता है। आपके वॉल्ट और सेटिंग्स वैसे ही रहते हैं। रुका हुआ काम अपने आप दोबारा शुरू नहीं होगा।"</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"सारांश साफ़ करें"</string>
     <string name="pullall_m3_clear_title" formatted="false">"पृष्ठभूमि सारांश साफ़ करें?"</string>
     <string name="pullall_m3_complete" formatted="false">"सभी पुल करें पूरा हुआ। सहेजा गया सारांश देखें।"</string>
     <string name="pullall_m3_control_failed" formatted="false">"वह नहीं बदला। इस स्क्रीन को दोबारा खोलें और पुनः प्रयास करें।"</string>
-    <string name="pullall_m3_counts">"अपडेट किया गया %1$d · वर्तमान %2$d · LFS %3$d · अवरुद्ध %4$d · विफल %5$d"</string>
+    <string name="pullall_m3_counts">"अपडेट %1$d · पहले से अद्यतन %2$d · LFS %3$d · अवरुद्ध %4$d · विफल %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"कोई आने वाला बदलाव नहीं"</string>
-    <string name="pullall_m3_empty" formatted="false">"अभी तक खींचने के लिए कोई वॉल्ट नहीं है। पहले एक को क्लोन करें या जोड़ें।"</string>
-    <string name="pullall_m3_failed" formatted="false">"एक त्रुटि के कारण सभी को खींचना बंद हो गया। कुछ खींचतान ख़त्म हो गई होगी. इसे दोबारा चलाने से पहले सारांश और प्रत्येक वॉल्ट की जाँच करें।"</string>
-    <string name="pullall_m3_help" formatted="false">"अपनी होम स्क्रीन पर पुल ऑल विजेट, या टाइल को त्वरित सेटिंग्स में जोड़ें। दोनों ऐप खोले बिना एक बार चलते हैं। क्या हुआ यह देखने के लिए यहां वापस आएं।"</string>
-    <string name="pullall_m3_interrupted" formatted="false">"सभी को खींचना बाधित हो गया था और अपने आप पुनः आरंभ नहीं हुआ। हो सकता है कि कोई खींचतान पहले ख़त्म हो गई हो. प्रत्येक वॉल्ट को दोबारा चलाने से पहले उसकी जाँच करें।"</string>
-    <string name="pullall_m3_item_failed" formatted="false">"सुरक्षित रूप से खींच नहीं सका। कनेक्शन और फ़ोल्डर पहुंच की जांच करें, फिर विचलन के लिए Git देखें।"</string>
-    <string name="pullall_m3_lfs" formatted="false">"खींच लिया गया। कुछ Git LFS फ़ाइलों को अभी भी डाउनलोड करने की आवश्यकता है। पुनः प्रयास करने के लिए Git LFS खोलें।"</string>
+    <string name="pullall_m3_empty" formatted="false">"अभी Pull करने के लिए कोई वॉल्ट नहीं है। पहले कोई क्लोन करें या जोड़ें।"</string>
+    <string name="pullall_m3_failed" formatted="false">"“सभी पुल करें” एक त्रुटि के साथ रुक गया। हो सकता है कुछ Pull पूरे हो चुके हों। दोबारा चलाने से पहले सारांश और हर वॉल्ट जाँचें।"</string>
+    <string name="pullall_m3_help" formatted="false">"“सभी पुल करें” विजेट अपनी होम स्क्रीन पर, या टाइल क्विक सेटिंग्स में जोड़ें। दोनों ऐप खोले बिना एक बार चलते हैं। क्या हुआ, यह देखने के लिए यहाँ वापस आएँ।"</string>
+    <string name="pullall_m3_interrupted" formatted="false">"“सभी पुल करें” बीच में रुक गया था और अपने आप दोबारा शुरू नहीं होगा। हो सकता है कोई Pull पहले ही पूरा हो गया हो। दोबारा चलाने से पहले हर वॉल्ट जाँचें।"</string>
+    <string name="pullall_m3_item_failed" formatted="false">"सुरक्षित रूप से Pull नहीं हो सका। कनेक्शन और फ़ोल्डर की पहुँच जाँचें, फिर इतिहास के अलग होने के लिए Git देखें।"</string>
+    <string name="pullall_m3_lfs" formatted="false">"Pull हो गया। कुछ Git LFS फ़ाइलें अभी डाउनलोड होनी बाकी हैं। दोबारा कोशिश के लिए Git LFS खोलें।"</string>
     <string name="pullall_m3_not_run" formatted="false">"नहीं चलाया गया"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"सभी पुल की प्रगति"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"“सभी पुल करें” की प्रगति"</string>
     <string name="pullall_m3_pulling" formatted="false">"pull हो रहा है…"</string>
-    <string name="pullall_m3_running" formatted="false">"ऐप खोले बिना पुल ऑल चल रहा है। जब आप स्टॉप पर टैप करते हैं तो बाकी चीजें रुक जाती हैं।"</string>
-    <string name="pullall_m3_scope" formatted="false">"इस फोन पर प्रत्येक वॉल्ट को प्राप्त करें और तेजी से आगे बढ़ाएं। पुल ऑल कभी भी आपके परिवर्तनों को चरणबद्ध, प्रतिबद्ध या आगे नहीं बढ़ाता है।"</string>
+    <string name="pullall_m3_running" formatted="false">"“सभी पुल करें” ऐप खोले बिना चल रहा है। “रोकें” पर टैप करने पर बाकी रिपॉज़िटरी रुक जाती हैं।"</string>
+    <string name="pullall_m3_scope" formatted="false">"इस फ़ोन के हर वॉल्ट को फ़ेच और फ़ास्ट-फ़ॉरवर्ड करें। “सभी पुल करें” आपके बदलावों को कभी स्टेज, कमिट या पुश नहीं करता।"</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"शॉर्टकट"</string>
     <string name="pullall_m3_source_tile" formatted="false">"टाइल"</string>
     <string name="pullall_m3_source_widget" formatted="false">"विजेट"</string>
     <string name="pullall_m3_start" formatted="false">"सभी पुल करें"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"सभी खींचें प्रारंभ नहीं हो सकीं। अपनी वॉल्ट सेटिंग जांचें और पुनः प्रयास करें।"</string>
+    <string name="pullall_m3_start_failed" formatted="false">"“सभी पुल करें” शुरू नहीं हो सका। अपनी वॉल्ट सेटिंग जाँचें और फिर कोशिश करें।"</string>
     <string name="pullall_m3_stop" formatted="false">"सभी पुल करना रोकें"</string>
-    <string name="pullall_m3_stopped" formatted="false">"रुका हुआ। हो सकता है कि पहले से खींची जा रही तिजोरी समाप्त हो गई हो, इसलिए पुनः प्रयास करने से पहले उसकी स्थिति जांच लें। बाकी शुरू नहीं हुए थे."</string>
+    <string name="pullall_m3_stopped" formatted="false">"रोक दिया गया। जिस वॉल्ट पर Pull चल रहा था, वह पूरा हो चुका हो सकता है, इसलिए दोबारा कोशिश से पहले उसकी स्थिति जाँचें। बाकी शुरू नहीं हुए।"</string>
     <string name="pullall_m3_stopping" formatted="false">"इस वॉल्ट के बाद रुकना..."</string>
     <string name="pullall_m3_surfaces" formatted="false">"विजेट और त्वरित सेटिंग्स टाइल"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nसभी पुल करें"</string>
@@ -1669,8 +1669,8 @@
     <string name="settings_m3_author_help_changed" formatted="false">"सहेजने से पहले पुनः लोड करें, अन्यथा आप नए लेखक को बदल देंगे।"</string>
     <string name="settings_m3_author_help_match" formatted="false">"आपके Mac पर Git द्वारा उपयोग किए जाने वाले ईमेल का मिलान करें ताकि दोनों आपके रूप में दिखाई दें।"</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"GitHub का निजी पता, इसलिए आपका वास्तविक ईमेल छिपा रहता है।"</string>
-    <string name="settings_m3_author_intro" formatted="false">"इस वॉल्ट में नए कमिट इस नाम और ईमेल का उपयोग करते हैं। आपने जो प्रतिबद्धताएं पहले ही बना ली हैं, उनके लेखक को अपने पास रखें।"</string>
-    <string name="settings_m3_author_intro_global" formatted="false">"आपके वॉल्ट में नए कमिट इस नाम और ईमेल का उपयोग करते हैं, जब तक कि कोई वॉल्ट स्वयं को सेव न कर ले। आपने जो प्रतिबद्धताएं पहले ही बना ली हैं, उनके लेखक को अपने पास रखें।"</string>
+    <string name="settings_m3_author_intro" formatted="false">"इस वॉल्ट के नए कमिट में यह नाम और ईमेल इस्तेमाल होंगे। आपके पहले से बने कमिट का लेखक वही रहता है।"</string>
+    <string name="settings_m3_author_intro_global" formatted="false">"आपके वॉल्ट के नए कमिट में यह नाम और ईमेल इस्तेमाल होंगे, जब तक किसी वॉल्ट में उसका अपना सहेजा न हो। आपके पहले से बने कमिट का लेखक वही रहता है।"</string>
     <string name="settings_m3_author_name" formatted="false">"लेखक का नाम"</string>
     <string name="settings_m3_author_override" formatted="false">"ओवरराइड"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"GitSync.md से अपडेट"</string>
@@ -1678,13 +1678,13 @@
     <string name="settings_m3_author_preview_title" formatted="false">"आपका अगला कमिट संदेश यह होगा"</string>
     <string name="settings_m3_author_reading" formatted="false">"इस वॉल्ट की Git कॉन्फ़िगरेशन को पढ़ रहा है..."</string>
     <string name="settings_m3_author_save" formatted="false">"लेखक सहेजें"</string>
-    <string name="settings_m3_author_save_note" formatted="false">"सहेजने से यह पृष्ठ बंद हो जाता है। कुछ भी प्रतिबद्ध नहीं है."</string>
+    <string name="settings_m3_author_save_note" formatted="false">"सहेजने से यह पेज बंद हो जाता है। कुछ भी कमिट नहीं होता।"</string>
     <string name="settings_m3_author_saved_global" formatted="false">"सभी वॉल्ट के लिए सहेजा गया"</string>
     <string name="settings_m3_author_saved_global_meta">"इस फ़ोन पर · %1$s को ओवरराइड करता है"</string>
     <string name="settings_m3_author_saved_vault" formatted="false">"इस वॉल्ट में सहेजा गया"</string>
     <string name="settings_m3_author_saved_vault_meta">".git/config · %1$s को ओवरराइड करता है"</string>
     <string name="settings_m3_author_scope" formatted="false">"केवल यह वॉल्ट बदलता है। आपके अन्य वॉल्ट अपना स्वयं का लेखक रखते हैं, या GitHub खाते का उपयोग करते हैं जिसके साथ वे समन्वयित होते हैं।"</string>
-    <string name="settings_m3_author_scope_global" formatted="false">"एक लेखक के साथ वॉल्ट इसे अपने .git/config में सहेजते हैं। आप अभी भी इसकी वॉल्ट सेटिंग में एकल वॉल्ट को बदल सकते हैं।"</string>
+    <string name="settings_m3_author_scope_global" formatted="false">"जिन वॉल्ट की अपनी .git/config में लेखक सहेजा है, वे उसे बनाए रखते हैं। आप फिर भी किसी एक वॉल्ट को उसकी वॉल्ट सेटिंग में बदल सकते हैं।"</string>
     <string name="settings_m3_author_use_account" formatted="false">"इसके बजाय मेरे GitHub खाते का उपयोग करें"</string>
     <string name="settings_m3_author_your_account" formatted="false">"आपका GitHub खाता"</string>
     <string name="settings_m3_background_on">"चालू · %1$d वॉल्ट"</string>
@@ -1699,7 +1699,7 @@
     <string name="settings_m3_bg_connect" formatted="false">"कनेक्ट करें"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"सिंक नहीं हो सका"</string>
     <string name="settings_m3_bg_include_cd">"Background Sync में %1$s शामिल करें"</string>
-    <string name="settings_m3_bg_intro" formatted="false">"Android कनेक्टिविटी, बैटरी और सिस्टम प्रतिबंधों के आधार पर, हर 15 मिनट या बाद में शेड्यूल की जांच करता है। सर्वोत्तम प्रयास, वास्तविक समय कभी नहीं।"</string>
+    <string name="settings_m3_bg_intro" formatted="false">"Android कनेक्टिविटी, बैटरी और सिस्टम प्रतिबंधों के आधार पर लगभग हर 15 मिनट या उसके बाद जाँच शेड्यूल करता है। यह यथासंभव होता है, कभी रियल टाइम नहीं।"</string>
     <string name="settings_m3_bg_modes" formatted="false">"मोड"</string>
     <string name="settings_m3_bg_never" formatted="false">"यह कभी नहीं"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"अभी तक कोई रन नहीं। Android लगभग 15 मिनट के भीतर पहली जांच शुरू करता है।"</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_m3_bg_run_review">"%1$s को समीक्षा की आवश्यकता है"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s छोड़ा गया: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s वाई-फाई की प्रतीक्षा कर रहा है"</string>
-    <string name="settings_m3_bg_vault_missing" formatted="false">"फ़ोल्डर अब नहीं जोड़ा गया। इसे भूल जाओ या फिर से तिजोरी जोड़ दो।"</string>
+    <string name="settings_m3_bg_vault_missing" formatted="false">"फ़ोल्डर अब जोड़ा हुआ नहीं है। इसे सूची से भूल जाएँ या वॉल्ट फिर से जोड़ें।"</string>
     <string name="settings_m3_bg_vault_not_included" formatted="false">"शामिल नहीं"</string>
     <string name="settings_m3_bg_vaults" formatted="false">"वॉल्ट"</string>
     <string name="settings_m3_bg_wifi" formatted="false">"वाई-फाई पर"</string>
@@ -1766,12 +1766,12 @@
     <string name="settings_m3_move_confirm_guidance" formatted="false">"स्थानांतरण समाप्त होने तक Obsidian और अन्य ऐप्स को दोनों फ़ोल्डरों से बाहर रखें।"</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"मूल एक रिकवरी कॉपी के रूप में बना रहता है।"</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"इस वॉल्ट को स्थानांतरित करें?"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"यह किसी और स्टोरेज वॉल्यूम तक जाता है, इसलिए GitSync.md हर फ़ाइल की कॉपी करता है और जाँच करता है, फिर मूल को Move recoveries के तहत रखता है जब तक आप इसे नहीं हटाते।"</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"यह किसी दूसरे स्टोरेज वॉल्यूम पर जाता है, इसलिए GitSync.md हर फ़ाइल को कॉपी करके जाँचता है, फिर आपके हटाने तक मूल को “स्थानांतरण पुनर्प्राप्तियाँ” में रखता है।"</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"जहां रुका था वहीं से शुरू करता है"</string>
     <string name="settings_m3_move_from" formatted="false">"से"</string>
-    <string name="settings_m3_move_interrupted" formatted="false">"एक चाल बाधित हुई। हमें मिली प्रत्येक प्रति तब तक रखी जाती है जब तक आप उसे पूरा नहीं कर लेते।"</string>
+    <string name="settings_m3_move_interrupted" formatted="false">"स्थानांतरण बीच में रुक गया। हमें मिली हर प्रति तब तक रखी जाती है जब तक आप इसे पूरा नहीं कर लेते।"</string>
     <string name="settings_m3_move_into" formatted="false">"में"</string>
-    <string name="settings_m3_move_intro" formatted="false">"संपूर्ण वॉल्ट को स्थानांतरित करता है: फ़ाइलें, Git इतिहास और चरणबद्ध परिवर्तन। इसका खाता और प्रतिबद्ध लेखक इसके साथ चलते हैं।"</string>
+    <string name="settings_m3_move_intro" formatted="false">"पूरा वॉल्ट ले जाता है: फ़ाइलें, Git इतिहास और स्टेज किए गए बदलाव। इसका खाता और कमिट लेखक भी साथ जाते हैं।"</string>
     <string name="settings_m3_move_moving_button" formatted="false">"ले जाया जा रहा है… GitSync.md को खुला रखें"</string>
     <string name="settings_m3_move_progress" formatted="false">"वॉल्ट सेटिंग्स को स्थानांतरित करना और सहेजना…"</string>
     <string name="settings_m3_move_title" formatted="false">"वॉल्ट स्थानांतरित करें"</string>
@@ -1792,9 +1792,9 @@
     <string name="settings_m3_obsidian_error" formatted="false">"Obsidian कनेक्ट नहीं हो सका। फ़ोल्डर पहुंच, GitHub HTTPS रिमोट और वॉल्ट का खाता जांचें, फिर एक नया कनेक्शन तैयार करें।"</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"कनेक्ट नहीं हुआ"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"कनेक्शन भूलें"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md %1$s के लिए Obsidian को क्रेडेंशियल सौंपना बंद कर देता है। क्रेडेंशियल्स Obsidian पहले से ही वहां आयातित रहते हैं; उन्हें अलग से निरस्त करें. आपकी फ़ाइलें यथावत रहती हैं."</string>
+    <string name="settings_m3_obsidian_forget_body">"GitSync.md %1$s के लिए Obsidian को क्रेडेंशियल देना बंद कर देता है। Obsidian में पहले से आयात किए गए क्रेडेंशियल वहीं रहते हैं; उन्हें अलग से रद्द करें। आपकी फ़ाइलें जस की तस रहती हैं।"</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"इस कनेक्शन को भूल गए?"</string>
-    <string name="settings_m3_obsidian_intro" formatted="false">"Obsidian Git प्लगइन को इस वॉल्ट के GitHub खाते से पुश और पुल करने दें। सहयोगी प्लगइन के लिए क्रेडेंशियल एन्क्रिप्ट किए गए हैं और कभी भी कोई लिंक नहीं डाला गया है।"</string>
+    <string name="settings_m3_obsidian_intro" formatted="false">"Obsidian Git प्लगइन को इस वॉल्ट के GitHub खाते से पुश और पुल करने दें। क्रेडेंशियल सहयोगी प्लगइन के लिए एन्क्रिप्ट किए जाते हैं और कभी लिंक में नहीं डाले जाते।"</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"कनेक्शन तैयार करें"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"कनेक्शन तैयार।"</string>
     <string name="settings_m3_obsidian_prepared_open">"Obsidian में %1$s खोलें और चलाएं"</string>
@@ -1806,7 +1806,7 @@
     <string name="settings_m3_obsidian_req2_title" formatted="false">"दो सामुदायिक प्लगइन्स चालू करें"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"वॉल्ट के कनेक्शन में चुने गए GitHub खाते के साथ।"</string>
     <string name="settings_m3_obsidian_req3_title" formatted="false">"HTTPS GitHub रिमोट का उपयोग करें"</string>
-    <string name="settings_m3_obsidian_req4_body" formatted="false">"केवल क्रेडेंशियल तैयार करना, फ़ाइलें या इतिहास नहीं।"</string>
+    <string name="settings_m3_obsidian_req4_body" formatted="false">"तैयारी करने से केवल क्रेडेंशियल सौंपे जाते हैं, फ़ाइलें या इतिहास नहीं।"</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"वॉल्ट में कुछ भी नहीं बदलेगा"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian नहीं खुला। Obsidian में GitSync.md Connect चालू करें, फिर दोबारा लौटने का प्रयास करें।"</string>
     <string name="settings_m3_obsidian_subtitle" formatted="false">"Obsidian Git + GitSync.md Connect"</string>
@@ -1815,7 +1815,7 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidian की प्रतीक्षा की जा रही है"</string>
     <string name="settings_m3_off" formatted="false">"बंद"</string>
     <string name="settings_m3_on" formatted="false">"चालू"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"एक GitHub पुश सेकंडों में ऐप को धकेल देता है।"</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub पर push कुछ ही सेकंड में ऐप को संकेत भेजता है।"</string>
     <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync के साथ तुरंत पुल"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"केवल fast-forward। कुछ भी असामान्य आपकी प्रतीक्षा करता है।"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"बैकग्राउंड में pull करें"</string>
@@ -1838,14 +1838,14 @@
     <string name="settings_m3_push_err_owner_title" formatted="false">"मालिक का साइन-इन आवश्यक है"</string>
     <string name="settings_m3_push_example_cd" formatted="false">"उदाहरण सूचना"</string>
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · रिपॉज़िटरी अपडेट्स · अभी"</string>
-    <string name="settings_m3_push_example_note" formatted="false">"लॉक स्क्रीन पर निजी। अगर वॉल्ट साफ था, तो इसे आप देख रहे हैं उससे पहले ही खींच लिया गया है।"</string>
+    <string name="settings_m3_push_example_note" formatted="false">"लॉक स्क्रीन पर निजी। अगर वॉल्ट साफ़ था, तो आपके इसे देखने तक Pull हो चुका होता है।"</string>
     <string name="settings_m3_push_example_repo" formatted="false">"owner/vault"</string>
     <string name="settings_m3_push_example_title" formatted="false">"सूचना ऐसी दिखती है"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"खाते के मालिक के रूप में साइन इन करें, या संगठन के किसी मालिक के रूप में। ऐप अपनी वर्तमान रिपॉज़िटरी पहुँच बनाए रखता है।"</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"एक ब्राउज़र टैब खुला। खाता चुनें और ऐप किन रिपॉज़ को देख सकता है, तय करें, फिर वापस आएं। जब आप लौटेंगे तो यह स्क्रीन फिर से जांचती है।"</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"GitHub पर समाप्त करें"</string>
-    <string name="settings_m3_push_intro" formatted="false">"GitSync.md GitHub App को कनेक्ट करें और GitHub पर एक पुश इस फोन को कुछ ही सेकंड में नोटिस करता है। साफ़ वॉल्ट स्वतः फेच और फास्ट-फॉरवर्ड कर लेते हैं। फिर से जांचने के लिए नोटिफिकेशन टैप करें।"</string>
+    <string name="settings_m3_push_intro" formatted="false">"GitSync.md GitHub App कनेक्ट करें, तो GitHub पर किया गया पुश कुछ ही सेकंड में इस फ़ोन को संकेत भेजता है। साफ़ वॉल्ट अपने आप फ़ेच और फ़ास्ट-फ़ॉरवर्ड करते हैं। दोबारा जाँचने के लिए नोटिफ़िकेशन पर टैप करें।"</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync कभी नहीं"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"कमिट"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"स्थानीय परिवर्तन और विभाजित इतिहास वॉल्ट में आपके इंतजार में हैं।"</string>
@@ -1857,7 +1857,7 @@
     <string name="settings_m3_push_permission" formatted="false">"Android सेटिंग्स में GitSync.md के लिए सूचनाओं की अनुमति दें, फिर पुश सिंक चालू करें।"</string>
     <string name="settings_m3_push_registered" formatted="false">"यह फ़ोन सूचनाओं के लिए पंजीकृत है"</string>
     <string name="settings_m3_push_remove" formatted="false">"हटाएँ"</string>
-    <string name="settings_m3_push_remove_body">"पुश सिंक @%1$s से इस फ़ोन तक अपडेट भेजना बंद कर देता है। GitHub App इंस्टॉल रह जाता है। इसका एक्सेस बदलने या अनइंस्टॉल करने के लिए GitHub पर Manage का उपयोग करें।"</string>
+    <string name="settings_m3_push_remove_body">"Push Sync @%1$s के अपडेट इस फ़ोन तक भेजना बंद कर देता है। GitHub App इंस्टॉल रहता है। इसका एक्सेस बदलने या अनइंस्टॉल करने के लिए “GitHub पर प्रबंधित करें” का उपयोग करें।"</string>
     <string name="settings_m3_push_remove_title" formatted="false">"क्या इस कनेक्शन को हटाएं?"</string>
     <string name="settings_m3_push_result_updated" formatted="false">"GitHub से अपडेट किया गया"</string>
     <string name="settings_m3_push_stop" formatted="false">"कार्रवाई रोकें"</string>
@@ -1883,16 +1883,16 @@
     <string name="settings_m3_sc_new_title" formatted="false">"एक वॉल्ट के लिए नया शॉर्टकट"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"कोई अधिकृत लिंक नहीं। Obsidian या Shortcuts जैसी ऐप्स इसके लिए पूछ सकती हैं।"</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"अभी कोई लॉन्चर शॉर्टकट नहीं। ऊपर एक वॉल्ट और एक क्रिया चुनें।"</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Pull All खोलें"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"“सभी पुल करें” खोलें"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"हर वॉल्ट को अभी पुल करें और हर नतीजा देखें"</string>
     <string name="settings_m3_sc_pin_consent">"प्रत्येक टैप इसे एक बार चलाता है, बिना फिर से पूछे। यह %1$s, शाखा %2$s और इस खाते से जुड़ा रहता है। यदि इनमें से कोई भी बदलता है, तो शॉर्टकट बंद हो जाता है और आप नया बनाते हैं। इसे किसी भी समय यहाँ रद्द करें।"</string>
     <string name="settings_m3_sc_pin_writes">"“%1$s” के साथ कमिट करता है और प्रत्येक टैप पर हर परिवर्तन अपलोड करता है।"</string>
     <string name="settings_m3_sc_pinned" formatted="false">"पिन किया गया"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"सभी पुल करें"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"प्रत्येक टैप हर वॉल्ट को एक बार खींचता है। कुछ भी कमिट या पुश नहीं होता। परिणाम Pull All में प्रतीक्षा करते हैं।"</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"हर टैप हर वॉल्ट को एक बार Pull करता है। कुछ भी कमिट या पुश नहीं होता। नतीजे “सभी पुल करें” में मिलते हैं।"</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"सभी रिपॉज़िटरी पुल करें"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"ऐप खोले बिना Pull All"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"“सभी पुल करें”, ऐप खोले बिना"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"केवल फ़ेच और फ़ास्ट-फ़ॉरवर्ड"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit और push"</string>
     <string name="settings_m3_sc_push_sub" formatted="false">"हर परिवर्तन को कमिट करता है, फिर अपलोड करता है"</string>
@@ -1912,14 +1912,14 @@
     <string name="settings_m3_sc_status_sub" formatted="false">"कोई नेटवर्क नहीं। क्या बदल गया है यह दिखाता है।"</string>
     <string name="settings_m3_sc_sync" formatted="false">"सिंक"</string>
     <string name="settings_m3_sc_sync_sub" formatted="false">"पहले पुल करें, फिर कमिट और पुश करें"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"क्विक सेटिंग्स को नीचे खींचें › संपादित करें › \'पुल ऑल\' में खींचें।"</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"क्विक सेटिंग्स को नीचे खींचें › संपादित करें › “सभी पुल करें” को खींचकर अंदर लाएँ।"</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"टाइल:"</string>
     <string name="settings_m3_sc_title" formatted="false">"विजेट और शॉर्टकट"</string>
     <string name="settings_m3_sc_upstream">"अपस्ट्रीम %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"लॉन्चर का इंतजार है"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"अपने होम स्क्रीन को लंबे समय तक दबाएँ › विजेट्स › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"विजेट:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"हर परिवर्तन को स्टेज करता है, जरूरत पड़ने पर कमिट करता है, फिर अपलोड करता है। कॉन्फ़्लिक्ट, विभाजित इतिहास या एक रिमोट जो पहले हिल गया हो, इसे रोकते हैं, और एक असफल अपलोड नए कमिट को बनाए रखता है।"</string>
+    <string name="settings_m3_sc_writes" formatted="false">"हर बदलाव को स्टेज करता है, ज़रूरत हो तो कमिट करता है, फिर अपलोड करता है। कॉन्फ़्लिक्ट, विभाजित इतिहास या पहले आगे बढ़ चुका रिमोट इसे रोक देता है, और अपलोड विफल होने पर नया कमिट बना रहता है।"</string>
     <string name="settings_m3_shortcuts" formatted="false">"विजेट और लॉन्चर शॉर्टकट"</string>
     <string name="settings_m3_sign_out" formatted="false">"साइन आउट करें"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"SSH सर्वर"</string>
@@ -1934,7 +1934,7 @@
     <string name="settings_m3_title" formatted="false">"सेटिंग्स"</string>
     <string name="settings_m3_unlocked" formatted="false">"अनलॉक है"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"सुबह Obsidian खोलें और सब कुछ पहले से वहाँ है।"</string>
-    <string name="settings_m3_upgrade_illustration" formatted="false">"GitHub के साथ लॉक फ़ोन को रात भर पुलिंग और पुशिंग"</string>
+    <string name="settings_m3_upgrade_illustration" formatted="false">"लॉक फ़ोन रात भर GitHub के साथ Pull और पुश करता हुआ"</string>
     <string name="settings_m3_upgrade_last_run">"%1$s · पुल %2$d · पुश %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"फ़ोन लॉक किया गया"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"GitSync.md के साथ शामिल है। Android यह तय करता है कि बैकग्राउंड कार्य कब चलता है; यह सर्वश्रेष्ठ प्रयास है। बैटरी सेवर इसे देरी कर सकता है।"</string>
@@ -1992,7 +1992,7 @@
     <string name="ssh_hide_private_key" formatted="false">"निजी कुंजी छिपाएँ"</string>
     <string name="ssh_m3_changed_title" formatted="false">"SSH सर्वर की कुंजी बदल गई"</string>
     <string name="ssh_m3_changed_warning" formatted="false">"एक बदली हुई कुंजी का मतलब हो सकता है कि कोई सर्वर की नक़ल कर रहा है। भरोसा बदलने से पहले नई फिंगरप्रिंट को उसके मालिक के साथ जाँचें।"</string>
-    <string name="ssh_m3_compare" formatted="false">"जब आप उस पर भरोसा करें, इससे पहले इसे SSH होस्ट कुंजी के साथ तुलना करें जो सर्वर मालिक प्रकाशित करता है।"</string>
+    <string name="ssh_m3_compare" formatted="false">"इस पर भरोसा करने से पहले इसकी तुलना सर्वर मालिक द्वारा प्रकाशित SSH होस्ट कुंजी से करें।"</string>
     <string name="ssh_m3_empty" formatted="false">"कोई भरोसेमंद SSH सर्वर नहीं"</string>
     <string name="ssh_m3_error_save" formatted="false">"SSH सर्वर ट्रस्ट को सहेजा नहीं जा सका। पुनः प्रयास करने से पहले फिंगरप्रिंट को फिर से सत्यापित करें।"</string>
     <string name="ssh_m3_forget" formatted="false">"भूलें"</string>
@@ -2008,7 +2008,7 @@
     <string name="ssh_m3_reset_body" formatted="false">"हर SSH सर्वर को फिर से कनेक्ट करने से पहले फिंगरप्रिंट सत्यापन की आवश्यकता होगी। यह क्षतिग्रस्त ट्रस्ट प्रविष्टियों को भी साफ करता है।"</string>
     <string name="ssh_m3_reset_confirm" formatted="false">"भरोसा रीसेट करें"</string>
     <string name="ssh_m3_reset_title" formatted="false">"सभी SSH सर्वर भरोसे रीसेट करें?"</string>
-    <string name="ssh_m3_saved" formatted="false">"विश्वास इस फोन पर सहेजा जाता है और प्रतीक्षारत कनेक्शन जारी रहता है। रद्द करने पर सर्वर असुरक्षित रह जाता है।"</string>
+    <string name="ssh_m3_saved" formatted="false">"भरोसा इस फ़ोन पर सहेजा जाता है और रुका हुआ कनेक्शन आगे बढ़ता है। रद्द करने पर सर्वर अविश्वसनीय रहता है।"</string>
     <string name="ssh_m3_title" formatted="false">"SSH सर्वर पर भरोसा"</string>
     <string name="ssh_m3_trust" formatted="false">"भरोसा करें और कनेक्ट करें"</string>
     <string name="ssh_m3_trusted" formatted="false">"भरोसेमंद सर्वर"</string>
@@ -2232,7 +2232,7 @@
     <string name="ui_owner_1_s_599ca9ce">"स्वामी: %1$s"</string>
     <string name="ui_parents_1_s_914efbd0">"पैरेंट (%1$s)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"पथ"</string>
-    <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"साधारण HTTP क्रेडेंशियल्स को अविनcrypted भेजता है।"</string>
+    <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"साधारण HTTP क्रेडेंशियल को बिना एन्क्रिप्ट किए भेजता है।"</string>
     <string name="ui_platform_c78ffe19" formatted="false">"प्लैटफ़ॉर्म"</string>
     <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"रीबेस के साथ पुल करें"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"पुश को अस्वीकार कर दिया गया"</string>
@@ -2422,7 +2422,7 @@
     <string name="vault_m3_committing" formatted="false">"commit हो रहा है…"</string>
     <string name="vault_m3_days_ago">"%1$d दिन पहले"</string>
     <string name="vault_m3_deleted_path">"%1$s (हटाया गया)"</string>
-    <string name="vault_m3_discard_body">"ये फाइलें %1$s में जैसी थीं वैसी हो गई हैं। तब से इस फोन पर की गई सभी संपादन स्थायी रूप से गायब हो गए हैं।"</string>
+    <string name="vault_m3_discard_body">"ये फ़ाइलें %1$s वाली स्थिति में लौट जाएँगी। तब से इस फ़ोन पर किए गए संपादन हमेशा के लिए मिट जाएँगे।"</string>
     <string name="vault_m3_dismiss" formatted="false">"खारिज करें"</string>
     <string name="vault_m3_download_progress" formatted="false">"डाउनलोड प्रगति"</string>
     <string name="vault_m3_effect_delete" formatted="false">"नई फ़ाइल हटाएँ"</string>
@@ -2437,7 +2437,7 @@
     <string name="vault_m3_latest_commit" formatted="false">"नवीनतम commit"</string>
     <string name="vault_m3_leave_note" formatted="false">"आप इस स्क्रीन को छोड़ सकते हैं। सिंक जारी रहता है और इसकी प्रगति अधिसूचना में दिखाई देती है।"</string>
     <string name="vault_m3_merge" formatted="false">"merge"</string>
-    <string name="vault_m3_merge_conflicts" formatted="false">"पुलिंग में संघर्ष पाए गए। उन्हें हल करें, फिर पुश करें।"</string>
+    <string name="vault_m3_merge_conflicts" formatted="false">"Pull करते समय कॉन्फ़्लिक्ट मिले। उन्हें हल करें, फिर पुश करें।"</string>
     <string name="vault_m3_message" formatted="false">"संदेश"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
     <string name="vault_m3_minutes_ago">"%1$d मि. पहले"</string>
@@ -2499,7 +2499,7 @@
     <string name="widget_m3_days_ago">"%1$d दिन पहले"</string>
     <string name="widget_m3_hours_ago">"%1$d घं. पहले"</string>
     <string name="widget_m3_in_sync" formatted="false">"सिंक में"</string>
-    <string name="widget_m3_list_description" formatted="false">"आपके वॉल्ट्स जिनमें प्रत्येक को पुश करना है, और एक \'सभी को पुल करें\' बटन।"</string>
+    <string name="widget_m3_list_description" formatted="false">"आपके वॉल्ट, हर एक में पुश के लिए क्या बाकी है, और “सभी पुल करें” बटन।"</string>
     <string name="widget_m3_list_name" formatted="false">"वॉल्ट"</string>
     <string name="widget_m3_minutes_ago">"%1$d मि. पहले"</string>
     <string name="widget_m3_no_vaults" formatted="false">"अभी तक कोई वॉल्ट नहीं। एक जोड़ने के लिए GitSync.md खोलें।"</string>
@@ -2546,12 +2546,12 @@
         <item quantity="other">"%1$d बदलावों को कमिट करें"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
-        <item quantity="one">"%1$s · %2$d संघर्ष को मर्ज कर रहे हैं"</item>
-        <item quantity="other">"%1$s · %2$d संघर्ष बचे हुए को मर्ज कर रहा है"</item>
+        <item quantity="one">"%1$s मर्ज हो रहा है · %2$d कॉन्फ़्लिक्ट बाकी"</item>
+        <item quantity="other">"%1$s मर्ज हो रहा है · %2$d कॉन्फ़्लिक्ट बाकी"</item>
     </plurals>
     <plurals name="adaptive_merging_left_plain">
-        <item quantity="one">"%1$d संघर्ष बचे हुए को मर्ज कर रहा है"</item>
-        <item quantity="other">"%1$d संघर्ष बचे हुए को मर्ज कर रहा है"</item>
+        <item quantity="one">"मर्ज जारी · %1$d कॉन्फ़्लिक्ट बाकी"</item>
+        <item quantity="other">"मर्ज जारी · %1$d कॉन्फ़्लिक्ट बाकी"</item>
     </plurals>
     <plurals name="adaptive_split_editing">
         <item quantity="one">"%1$d संपादित किया जा रहा है"</item>
@@ -2606,24 +2606,24 @@
         <item quantity="other">"%1$d आइटम्स"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
-        <item quantity="one">"%1$d को %2$s पर नया कमिट किया गया है, और इस फोन में कमिट हैं जिन्हें आपने पुश नहीं किया है। उन्हें लाने के लिए चेंजेस टैब खोलें।"</item>
-        <item quantity="other">"%1$d को %2$s पर नए कमिट किए गए हैं, और इस फोन में कमिट हैं जिन्हें आपने पुश नहीं किया है। उन्हें लाने के लिए चेंजेस टैब खोलें।"</item>
+        <item quantity="one">"%2$s पर %1$d नया कमिट है, और इस फ़ोन पर ऐसे कमिट हैं जो पुश नहीं हुए। उन्हें लाने के लिए “बदलाव” टैब खोलें।"</item>
+        <item quantity="other">"%2$s पर %1$d नए कमिट हैं, और इस फ़ोन पर ऐसे कमिट हैं जो पुश नहीं हुए। उन्हें लाने के लिए “बदलाव” टैब खोलें।"</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
-        <item quantity="one">"%1$d को %2$s पर नया कमिट किया गया है। अपने स्थानीय बदलावों को चेंजेस टैब पर कमिट या डिकॉर्ड करें, फिर फिर से सिंक करें।"</item>
-        <item quantity="other">"%1$d पर %2$s नए कमिट हैं। अपने लोकल बदलावों को Changes टैब पर कमिट या डिस्कार्ड करें, फिर फिर से सिंक करें।"</item>
+        <item quantity="one">"%2$s पर %1$d नया कमिट है। “बदलाव” टैब पर अपने स्थानीय बदलाव कमिट करें या त्यागें, फिर दोबारा सिंक करें।"</item>
+        <item quantity="other">"%2$s पर %1$d नए कमिट हैं। “बदलाव” टैब पर अपने स्थानीय बदलाव कमिट करें या त्यागें, फिर दोबारा सिंक करें।"</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
-        <item quantity="one">"%1$s पर स्विच करने से इस फोन पर फ़ाइलें बदल जाएंगी। आपकी %2$d अनकमिटेड बदलावों को पहले सुरक्षित स्थान चाहिए।"</item>
-        <item quantity="other">"%1$s पर स्विच करने से इस फोन पर फ़ाइलें बदल जाएंगी। आपकी %2$d अनकमिटेड बदलावों को पहले सुरक्षित स्थान चाहिए।"</item>
+        <item quantity="one">"%1$s पर स्विच करने से इस फ़ोन की फ़ाइलें बदल जाएँगी। पहले आपके %2$d बिना कमिट किए बदलाव को सुरक्षित जगह चाहिए।"</item>
+        <item quantity="other">"%1$s पर स्विच करने से इस फ़ोन की फ़ाइलें बदल जाएँगी। पहले आपके %2$d बिना कमिट किए बदलावों को सुरक्षित जगह चाहिए।"</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
         <item quantity="one">"%1$d कमिट %2$s में नहीं है"</item>
         <item quantity="other">"%1$d कमिट्स %2$s में नहीं हैं"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
-        <item quantity="one">"%1$d समाधान के लिए टकराव।"</item>
-        <item quantity="other">"%1$d समाधान के लिए टकराव।"</item>
+        <item quantity="one">"%1$d कॉन्फ़्लिक्ट हल करना बाकी है।"</item>
+        <item quantity="other">"%1$d कॉन्फ़्लिक्ट हल करने बाकी हैं।"</item>
     </plurals>
     <plurals name="git_m3_continue_resolve">
         <item quantity="one">"रिबेस जारी रखें · %1$d और समाधान करें"</item>
@@ -2662,8 +2662,8 @@
         <item quantity="other">"%1$d कमिट्स को पुश करें"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
-        <item quantity="one">"आपका %1$d लोकल कमिट रिव्यू किए गए अपस्ट्रीम पर दोबारा लागू किया गया है और इसे नया आईडी मिल सकता है। रिबेस इस फोन पर रहता है। पुश करना अलग कदम है।"</item>
-        <item quantity="other">"आपके %1$d लोकल कमिट्स रिव्यू किए गए अपस्ट्रीम पर दोबारा लागू किए गए हैं और इन्हें नए आईडी मिल सकते हैं। रिबेस इस फोन पर रहता है। पुश करना अलग कदम है।"</item>
+        <item quantity="one">"आपका %1$d लोकल कमिट समीक्षा किए गए अपस्ट्रीम पर दोबारा लागू होगा और उसे नई आईडी मिल सकती है। रीबेस इस फ़ोन पर रहता है। पुश करना अलग कदम है।"</item>
+        <item quantity="other">"आपके %1$d लोकल कमिट समीक्षा किए गए अपस्ट्रीम पर दोबारा लागू होंगे और उन्हें नई आईडी मिल सकती हैं। रीबेस इस फ़ोन पर रहता है। पुश करना अलग कदम है।"</item>
     </plurals>
     <plurals name="git_m3_rebase_done_meta">
         <item quantity="one">"%1$d कमिट अब %2$s के ऊपर है · नए आईडी · पुश नहीं किया गया"</item>
@@ -2674,20 +2674,20 @@
         <item quantity="other">"अपने %1$d कमिट्स रिमोट के ऊपर रखें।"</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="one">"स्टैश %1$d परिवर्तन"</item>
-        <item quantity="other">"स्टैश %1$d परिवर्तन"</item>
+        <item quantity="one">"%1$d बदलाव स्टैश करें"</item>
+        <item quantity="other">"%1$d बदलाव स्टैश करें"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
         <item quantity="one">"%1$d परिवर्तन को stash@{0} के रूप में स्टैश किया गया।"</item>
         <item quantity="other">"%1$d परिवर्तनों को stash@{0} के रूप में स्टैश किया गया।"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
-        <item quantity="one">"%1$s अप्रस्तुत परिवर्तन"</item>
-        <item quantity="other">"%1$s अप्रस्तुत परिवर्तन"</item>
+        <item quantity="one">"%1$s बिना कमिट किया बदलाव"</item>
+        <item quantity="other">"%1$s बिना कमिट किए बदलाव"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_plain">
-        <item quantity="one">"%1$d अप्रस्तुत संपादन, एक साधारण फ़ाइल के रूप में"</item>
-        <item quantity="other">"%1$d अप्रस्तुत संपादन, साधारण फ़ाइलों के रूप में"</item>
+        <item quantity="one">"%1$d बिना कमिट किया संपादन, साधारण फ़ाइल के रूप में"</item>
+        <item quantity="other">"%1$d बिना कमिट किए संपादन, साधारण फ़ाइलों के रूप में"</item>
     </plurals>
     <plurals name="gitops_merge_stopped_conflicts">
         <item quantity="one">"मर्ज रुका: %1$s (%2$d कॉन्फ़्लिक्ट)"</item>
@@ -2750,8 +2750,8 @@
         <item quantity="other">"%1$d वॉल्ट्स"</item>
     </plurals>
     <plurals name="m3home_headline_attention_accent">
-        <item quantity="one">"%1$s आपको चाहिए।"</item>
-        <item quantity="other">"%1$s तुम्हारी ज़रूरत है।"</item>
+        <item quantity="one">"%1$s को आपकी ज़रूरत है।"</item>
+        <item quantity="other">"%1$s को आपकी ज़रूरत है।"</item>
     </plurals>
     <plurals name="m3home_headline_ready">
         <item quantity="one">"%1$d वॉल्ट"</item>
@@ -2766,28 +2766,28 @@
         <item quantity="other">"Git मेटाडेटा सहित %1$s फ़ाइलें · %2$s"</item>
     </plurals>
     <plurals name="notification_m3_commits">
-        <item quantity="one">"%1$d कमिट पृष्ठभूमि में खींचा गया।"</item>
-        <item quantity="other">"%1$d कमिट्स पृष्ठभूमि में खींचे गए।"</item>
+        <item quantity="one">"%1$d कमिट पृष्ठभूमि में Pull किया गया।"</item>
+        <item quantity="other">"%1$d कमिट पृष्ठभूमि में Pull किए गए।"</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="one">"%1$d कमिट %2$s से पृष्ठभूमि में खींचा गया।"</item>
-        <item quantity="other">"%1$d कमिट्स %2$s से पृष्ठभूमि में खींचे गए।"</item>
+        <item quantity="one">"%2$s से %1$d कमिट पृष्ठभूमि में Pull किया गया।"</item>
+        <item quantity="other">"%2$s से %1$d कमिट पृष्ठभूमि में Pull किए गए।"</item>
     </plurals>
     <plurals name="pullall_m3_checked_repositories">
-        <item quantity="one">"%1$d %2$d रिपॉज़िटरी की जाँच की गई"</item>
-        <item quantity="other">"%1$d %2$d रिपॉज़िटरीज की जाँच की गई"</item>
+        <item quantity="one">"%2$d में से %1$d रिपॉज़िटरी जाँची गई"</item>
+        <item quantity="other">"%2$d में से %1$d रिपॉज़िटरी जाँची गईं"</item>
     </plurals>
     <plurals name="pullall_m3_checked_vaults">
-        <item quantity="one">"%1$d %2$d वॉल्ट की जाँच की गई"</item>
-        <item quantity="other">"%2$d ताले में से %1$d जाँचे गए"</item>
+        <item quantity="one">"%2$d में से %1$d वॉल्ट जाँचा गया"</item>
+        <item quantity="other">"%2$d में से %1$d वॉल्ट जाँचे गए"</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
         <item quantity="one">"रिमोट से अपडेट किया गया · ↓%1$d कमिट"</item>
         <item quantity="other">"रिमोट से अपडेट किया गया · ↓%1$d कमिट्स"</item>
     </plurals>
     <plurals name="pullall_m3_vaults">
-        <item quantity="one">"%1$d ताला"</item>
-        <item quantity="other">"%1$d ताले"</item>
+        <item quantity="one">"%1$d वॉल्ट"</item>
+        <item quantity="other">"%1$d वॉल्ट"</item>
     </plurals>
     <plurals name="rebase_additional_blocked_paths">
         <item quantity="one">"%1$d अतिरिक्त अवरुद्ध पथ नहीं दिखाया गया है।"</item>
@@ -2810,12 +2810,12 @@
         <item quantity="other">"· %1$d रिपॉज़िटरी"</item>
     </plurals>
     <plurals name="settings_m3_bg_included">
-        <item quantity="one">"%1$d ताला शामिल किया गया"</item>
-        <item quantity="other">"%1$d ताले शामिल किए गए"</item>
+        <item quantity="one">"%1$d वॉल्ट शामिल"</item>
+        <item quantity="other">"%1$d वॉल्ट शामिल"</item>
     </plurals>
     <plurals name="settings_m3_bg_run_quiet">
-        <item quantity="one">"%1$d ताला, कुछ नया नहीं"</item>
-        <item quantity="other">"%1$d ताले, कुछ नया नहीं"</item>
+        <item quantity="one">"%1$d वॉल्ट, कुछ नया नहीं"</item>
+        <item quantity="other">"%1$d वॉल्ट, कुछ नया नहीं"</item>
     </plurals>
     <plurals name="settings_m3_debug_errors_day">
         <item quantity="one">"24 घंटे में %1$d त्रुटि"</item>
@@ -2834,8 +2834,8 @@
         <item quantity="other">"इस फोन पर %1$d स्थानीय बदलाव"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="one">"सभी विजेट खींचें · %1$d शॉर्टकट"</item>
-        <item quantity="other">"सभी विजेट खींचें · %1$d शॉर्टकट्स"</item>
+        <item quantity="one">"“सभी पुल करें” विजेट · %1$d शॉर्टकट"</item>
+        <item quantity="other">"“सभी पुल करें” विजेट · %1$d शॉर्टकट"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
         <item quantity="one">"सेटिंग्स · %1$d सर्वर"</item>
@@ -2854,12 +2854,12 @@
         <item quantity="other">"%1$d फ़ाइलें कमिट करें"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
-        <item quantity="one">"%1$d रद्द करें"</item>
-        <item quantity="other">"%1$d रद्द करें"</item>
+        <item quantity="one">"%1$d त्यागें"</item>
+        <item quantity="other">"%1$d त्यागें"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
-        <item quantity="one">"%1$d बदलाव रद्द करें?"</item>
-        <item quantity="other">"%1$d बदलाव रद्द करें?"</item>
+        <item quantity="one">"%1$d बदलाव त्यागें?"</item>
+        <item quantity="other">"%1$d बदलाव त्यागें?"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
         <item quantity="one">"−%1$d लाइन"</item>
@@ -2894,7 +2894,7 @@
         <item quantity="other">"%1$d LFS फ़ाइलें अपलोड हो रही हैं"</item>
     </plurals>
     <plurals name="widget_m3_changes_to_push">
-        <item quantity="one">"%1$s पुश में बदलाव करें"</item>
-        <item quantity="other">"%1$s पुश में किए जाने वाले बदलाव"</item>
+        <item quantity="one">"%1$s बदलाव पुश करना बाकी"</item>
+        <item quantity="other">"%1$s बदलाव पुश करने बाकी"</item>
     </plurals>
 </resources>

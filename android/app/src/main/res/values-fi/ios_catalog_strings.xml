@@ -112,7 +112,7 @@
     <string name="adaptive_commit_this_file" formatted="false">"Commitoi tämä tiedosto"</string>
     <string name="adaptive_conflict" formatted="false">"ristiriita"</string>
     <string name="adaptive_conflict_position">"Ristiriita %1$d/%2$d · %3$s"</string>
-    <string name="adaptive_cover_unfold" formatted="false">"Avaa ja avaa muutosluettelon vieressä oleva ero."</string>
+    <string name="adaptive_cover_unfold" formatted="false">"Taita laite auki, niin näet erot muutosluettelon vierellä."</string>
     <string name="adaptive_discard_all" formatted="false">"Hylkää"</string>
     <string name="adaptive_edited" formatted="false">"muokattu"</string>
     <string name="adaptive_include" formatted="false">"Sisällytä"</string>
@@ -123,7 +123,7 @@
     <string name="adaptive_pull" formatted="false">"Pull"</string>
     <string name="adaptive_pull_then_push" formatted="false">"Pull ja sitten push"</string>
     <string name="adaptive_push" formatted="false">"Push"</string>
-    <string name="adaptive_rejected" formatted="false">"Kaukosäädin siirtyi eteenpäin. Vedä ensin sen sitoumukset ja työnnä sitten omasi."</string>
+    <string name="adaptive_rejected" formatted="false">"Etätietovarasto on edennyt. Hae ensin sen commitit pullilla ja lähetä sitten omasi pushilla."</string>
     <string name="adaptive_review_first" formatted="false">"Tarkista ensin"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Automaattinen commit 2 min tauon jälkeen"</string>
     <string name="adaptive_split_committed">"↑%1$d commitoitu"</string>
@@ -145,10 +145,10 @@
     <string name="add_accounts_cancel" formatted="false">"Peruuta"</string>
     <string name="add_accounts_empty_body" formatted="false">"Paikalliset tietovarastot pysyvät käytettävissä."</string>
     <string name="add_accounts_empty_title" formatted="false">"Ei yhdistettyjä tilejä"</string>
-    <string name="add_accounts_intro" formatted="false">"Valitse tili, jolla GitHub selaat. Jokainen tietovarasto pitää omaa tiliään; muuta sitä Arkistoyhteydessä."</string>
+    <string name="add_accounts_intro" formatted="false">"Valitse tili, jolla selaat GitHubia. Kukin tietovarasto säilyttää oman tilinsä; vaihda se kohdassa Tietovaraston yhteys."</string>
     <string name="add_accounts_none_signed_in" formatted="false">"Asetukset · ei ole kirjautunut sisään"</string>
     <string name="add_accounts_remove" formatted="false">"Poista kirjautuminen"</string>
-    <string name="add_accounts_remove_body" formatted="false">"Tätä tiliä käyttävät tietovarastot pyytävät sinua kirjautumaan uudelleen sisään tai valitsemaan toisen tilin arkistoyhteydessä. Paikalliset tiedostosi ja sitoumukset pysyvät paikoillaan."</string>
+    <string name="add_accounts_remove_body" formatted="false">"Tätä tiliä käyttävät tietovarastot pyytävät sinua kirjautumaan uudelleen tai valitsemaan toisen tilin kohdassa Tietovaraston yhteys. Paikalliset tiedostosi ja commitit pysyvät paikoillaan."</string>
     <string name="add_accounts_remove_title">"Poistetaanko %1$s?"</string>
     <string name="add_accounts_title" formatted="false">"GitHub-tilit"</string>
     <string name="add_accounts_use" formatted="false">"Käytä selaamiseen"</string>
@@ -169,8 +169,8 @@
     <string name="add_check_access_rw" formatted="false">"luku · kirjoitus"</string>
     <string name="add_check_add_on_github" formatted="false">"Lisää repo GitHubissa"</string>
     <string name="add_check_again" formatted="false">"Tarkista uudelleen"</string>
-    <string name="add_check_app_callout">"GitHub App on asennettu kohteeseen %1$s, mutta tätä repoa ei ole valittu. Lisää se palveluun GitHub ja palaa sitten."</string>
-    <string name="add_check_app_missing">"GitSync.md:n GitHub App ei ole vielä %1$s -palvelussa. Lisää se GitHub -palveluun tämän repon kanssa ja palaa sitten."</string>
+    <string name="add_check_app_callout">"GitHub App on asennettu kohteeseen %1$s, mutta tätä repoa ei ole valittu. Lisää se GitHubissa ja palaa sitten."</string>
+    <string name="add_check_app_missing">"GitSync.md:n GitHub App ei ole vielä tilillä %1$s. Lisää se GitHubissa tämän repon kanssa ja palaa sitten."</string>
     <string name="add_check_checking" formatted="false">"Tarkistetaan…"</string>
     <string name="add_check_clone" formatted="false">"Kloonaa holvi"</string>
     <string name="add_check_clone_obsidian" formatted="false">"Kloonaa kohteeseen Obsidian"</string>
@@ -198,7 +198,7 @@
     <string name="add_check_stat_lfs" formatted="false">"Git LFS"</string>
     <string name="add_check_stat_size" formatted="false">"KOKO"</string>
     <string name="add_check_step">"Vaihe %1$d/3"</string>
-    <string name="add_check_sub_blocked" formatted="false">"GitSync.md voi lukea tämän repon, mutta ei voi työntää sitä. Korjaa se GitHub ja tarkista sitten uudelleen."</string>
+    <string name="add_check_sub_blocked" formatted="false">"GitSync.md voi lukea tämän repon, mutta ei voi tehdä siihen pushia. Korjaa asia GitHubissa ja tarkista sitten uudelleen."</string>
     <string name="add_check_sub_checking" formatted="false">"Varmistamme, että GitSync.md voi synkronoida tämän tietovaraston, ennen kuin maksat mitään."</string>
     <string name="add_check_sub_ready" formatted="false">"Kaikki kunnossa. Yksi kloonaus, ja Obsidian avaa sen historia tallessa."</string>
     <string name="add_check_title" formatted="false">"Holvin tarkistus"</string>
@@ -214,7 +214,7 @@
     <string name="add_clone_cloned" formatted="false">"kloonatut"</string>
     <string name="add_clone_continue" formatted="false">"Jatka"</string>
     <string name="add_clone_finishing" formatted="false">"Viimeistellään"</string>
-    <string name="add_clone_finishing_body">"%1$s:n lisääminen varastoihisi ja sen Git LFS-tiedostojen tarkistaminen."</string>
+    <string name="add_clone_finishing_body">"Lisätään %1$s holveihisi ja tarkistetaan sen Git LFS -tiedostot."</string>
     <string name="add_clone_lfs" formatted="false">"Kloonaus valmistui. Jotkin Git LFS -tiedostot on vielä tarkistettava tai ladattava. Klooni ja paikalliset muutoksesi säilytettiin."</string>
     <string name="add_clone_lfs_review" formatted="false">"Tarkista Git LFS"</string>
     <string name="add_clone_location" formatted="false">"Kloonin sijainti"</string>
@@ -268,7 +268,7 @@
     <string name="add_local_in">"%1$s"</string>
     <string name="add_local_interrupted" formatted="false">"Keskeytyneet kloonaukset"</string>
     <string name="add_local_interrupted_body" formatted="false">"Yritä lisätä tämä klooni uudelleen tarkistettuasi sen kansion ja yhteyden. Nykyiset tiedostot säilytetään."</string>
-    <string name="add_local_intro" formatted="false">"Etsi Git työkopiota, joka on jo tässä puhelimessa, kuten Obsidian-holvikansio, ja lisää ne kloonaamatta uudelleen. Kun merkintä poistetaan myöhemmin, sen tiedostot säilyvät."</string>
+    <string name="add_local_intro" formatted="false">"Etsi tässä puhelimessa jo olevia Git-työkopioita, kuten Obsidian-holvikansio, ja lisää ne kloonaamatta uudelleen. Jos merkintä poistetaan myöhemmin, sen tiedostot säilyvät."</string>
     <string name="add_local_none_added" formatted="false">"Repositorioita ei ole vielä lisätty."</string>
     <string name="add_local_none_body">"Missään kohteessa %1$s ei ollut .git-kansiota. Kokeile muistiinpanosovelluksesi käyttämää kansiota tai kloonaa osoitteesta GitHub."</string>
     <string name="add_local_none_title" formatted="false">"Työkopioita ei löytynyt"</string>
@@ -310,7 +310,7 @@
     <string name="add_publish_check" formatted="false">"Tarkista alkuperäinen kohde"</string>
     <string name="add_publish_choose" formatted="false">"Valitse kansio"</string>
     <string name="add_publish_confirm" formatted="false">"Julkaise"</string>
-    <string name="add_publish_confirm_body">"Tämä tekee %1$s:sta %2$s repon ja lataa tallennetun ensimmäisen vahvistuksen. Pidä sovellus auki. Uudelleenyritys tarkistaa tämän määränpään eikä koskaan tee toista sitoumusta."</string>
+    <string name="add_publish_confirm_body">"Tämä luo repon %1$s (näkyvyys: %2$s) ja lähettää tallennetun ensimmäisen commitin. Pidä sovellus auki. Uudelleenyritys tarkistaa tämän kohteen eikä koskaan tee toista committia."</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"Julkaistaanko tämä tallennettu commit?"</string>
     <string name="add_publish_continue" formatted="false">"Jatka tallennettua julkaisua"</string>
@@ -322,9 +322,9 @@
     <string name="add_publish_file_regular">"%1$s · Tavallinen tiedosto"</string>
     <string name="add_publish_file_sensitive">"%1$s · Arkaluonteinen tiedostonimi"</string>
     <string name="add_publish_files" formatted="false">"Tiedostot"</string>
-    <string name="add_publish_intro" formatted="false">"Valitse kansio tästä puhelimesta, tarkista sen tiedostot ja tallenna ensimmäinen vahvistus. Julkaiseminen tekee sitten uuden repon GitHub-laitteeseesi ja lataa sen."</string>
+    <string name="add_publish_intro" formatted="false">"Valitse kansio tästä puhelimesta, tarkista sen tiedostot ja tallenna ensimmäinen commit. Julkaiseminen luo sitten uuden repon GitHubiisi ja lähettää sen."</string>
     <string name="add_publish_keep_note" formatted="false">"Edistyminen pysyy tallennettuna, kun lähdet. Jos Android poistaa pääsyn, yhdistä sama kansio uudelleen."</string>
-    <string name="add_publish_limits" formatted="false">"Tiedostosi pysyvät siellä, missä ne ovat. Jopa 10 MiB tiedostoa, 10 000 tiedostoa ja yhteensä 256 MiB. Git ohittaa tyhjät kansiot."</string>
+    <string name="add_publish_limits" formatted="false">"Tiedostosi pysyvät siellä, missä ne ovat. Enintään 10 MiB tiedostoa kohti, yhteensä 10 000 tiedostoa ja 256 MiB. Git ohittaa tyhjät kansiot."</string>
     <string name="add_publish_manage_accounts" formatted="false">"Hallitse tilejä"</string>
     <string name="add_publish_message" formatted="false">"Ensimmäisen commitin viesti"</string>
     <string name="add_publish_no_account" formatted="false">"Kirjaudu sisään GitHub julkaistaksesi."</string>
@@ -369,7 +369,7 @@
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, oma palvelimesi."</string>
     <string name="add_remote_label" formatted="false">"etä-URL"</string>
-    <string name="add_remote_name_invalid" formatted="false">"Käytä nimeä ilman / tai \\, eikä \".\" tai \"...\"."</string>
+    <string name="add_remote_name_invalid" formatted="false">"Käytä nimeä ilman / tai \\, äläkä nimeä ”.” tai ”..”."</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
     <string name="add_remote_title" formatted="false">"Mikä tahansa Git-palvelin"</string>
@@ -391,11 +391,11 @@
     <string name="add_signin_sample_busy" formatted="false">"Avataan esimerkkiä…"</string>
     <string name="add_signin_sample_hint" formatted="false">"Todellinen Git, offline. Tiliä ei tarvita."</string>
     <string name="add_signin_token" formatted="false">"Henkilökohtainen käyttötunnus"</string>
-    <string name="add_signin_waiting" formatted="false">"Lopeta selainvälilehden kohdassa GitHub. Tulet heti takaisin."</string>
+    <string name="add_signin_waiting" formatted="false">"Viimeistele GitHubissa selaimen välilehdellä. Palaat heti takaisin."</string>
     <string name="add_ssh_import_failed" formatted="false">"Avaintiedostoa ei voitu lukea."</string>
     <string name="add_ssh_import_key" formatted="false">"Tuo avaintiedosto"</string>
     <string name="add_test_clone" formatted="false">"Testaa ja kloonaa"</string>
-    <string name="add_test_failed_auth" formatted="false">"Isäntä kieltäytyi kirjautumasta sisään. Tarkista avain tai token ja sen pääsy repoon."</string>
+    <string name="add_test_failed_auth" formatted="false">"Isäntä hylkäsi tämän kirjautumisen. Tarkista avain tai token ja sen käyttöoikeus repoon."</string>
     <string name="add_test_failed_branch">"Isännällä ei ole haaraa nimeltä %1$s."</string>
     <string name="add_test_failed_missing" formatted="false">"Isännällä ei ole repoa tässä osoitteessa."</string>
     <string name="add_test_failed_network" formatted="false">"Isäntään ei saatu yhteyttä. Tarkista osoite ja yhteys."</string>
@@ -414,7 +414,7 @@
     <string name="add_token_title" formatted="false">"Henkilökohtainen käyttötunnus"</string>
     <string name="add_token_user" formatted="false">"Käyttäjänimi"</string>
     <string name="add_unlock_rail">"%1$s · %2$s · tarkistettu, valmis kloonattavaksi"</string>
-    <string name="add_unlock_rail_cd">"%1$s, tarkistettu ja valmis kloonaamaan GitHub:sta Obsidian"</string>
+    <string name="add_unlock_rail_cd">"%1$s, tarkistettu ja valmis kloonattavaksi GitHubista Obsidianiin"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
     <string name="add_unlock_rail_plain">"%1$s · tarkistettu, valmis kloonattavaksi"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
@@ -426,7 +426,7 @@
     <string name="add_way_github" formatted="false">"Kloonaa GitHubista"</string>
     <string name="add_way_github_sign_in" formatted="false">"Kirjaudu sisään ja valitse reposi"</string>
     <string name="add_way_local" formatted="false">"Etsi klooneja tästä puhelimesta"</string>
-    <string name="add_way_local_sub" formatted="false">"Tarkista olemassa olevien .git kansioiden jaettu tallennustila"</string>
+    <string name="add_way_local_sub" formatted="false">"Etsi olemassa olevia .git-kansioita jaetusta tallennustilasta"</string>
     <string name="add_way_open" formatted="false">"Avaa repokansio"</string>
     <string name="add_way_open_sub" formatted="false">"Valitse Git repo järjestelmäkansiovalitsimella"</string>
     <string name="add_way_publish" formatted="false">"Julkaise kansio"</string>
@@ -448,7 +448,7 @@
     <string name="background_queued" formatted="false">"Tarkistusta pyydetty. Odotetaan Androidia ja yhteyttä."</string>
     <string name="background_reload" formatted="false">"Lataa uudelleen"</string>
     <string name="background_reset" formatted="false">"Nollaa Background Syncin asetukset"</string>
-    <string name="background_reset_detail" formatted="false">"Lukukelvottomat taustasynkronoinnin asetukset eivät voi sallia työtä. Nollaus poistaa vain tallennetut käytännöt ja tilat sekä kytkee molemmat automaattiset tilat pois päältä. Tietovarastojen tiedostot, tilit ja muut synkronointitoiminnot säilyvät. Tarkista jokainen tietovarasto ennen sen ottamista uudelleen mukaan."</string>
+    <string name="background_reset_detail" formatted="false">"Lukukelvottomat Background Sync -asetukset eivät voi sallia työtä. Nollaus poistaa vain tallennetut käytännöt ja tilat sekä kytkee molemmat automaattiset tilat pois päältä. Tietovarastojen tiedostot, tilit ja muut synkronointitoiminnot säilyvät. Tarkista jokainen tietovarasto ennen sen ottamista uudelleen mukaan."</string>
     <string name="background_run" formatted="false">"Suorita nyt"</string>
     <string name="background_running" formatted="false">"Tarkistetaan tietovarastoja…"</string>
     <string name="background_stop" formatted="false">"Pysäytä tarkistus"</string>
@@ -599,7 +599,7 @@
     <string name="dialogs_warning_title" formatted="false">"Varoitus"</string>
     <string name="diff_m3_binary" formatted="false">"Tämä tiedosto ei ole tekstiä, joten vertailtavia rivejä ei ole."</string>
     <string name="diff_m3_changes" formatted="false">"Muutokset"</string>
-    <string name="diff_m3_deleted" formatted="false">"Tämä tiedosto poistettiin. Hylkääminen palauttaa sen edellisestä toimituksesta."</string>
+    <string name="diff_m3_deleted" formatted="false">"Tämä tiedosto poistettiin. Hylkääminen palauttaa sen viimeisimmästä commitista."</string>
     <string name="diff_m3_discard" formatted="false">"Hylkää"</string>
     <string name="diff_m3_hunk">"%1$s · rivi %2$d"</string>
     <string name="diff_m3_hunk_line">"rivi %1$d"</string>
@@ -677,7 +677,7 @@
     <string name="files_m3_delete_folder_title" formatted="false">"Poistetaanko kansio?"</string>
     <string name="files_m3_fetch" formatted="false">"Hae"</string>
     <string name="files_m3_fetch_cd">"Hae %1$s etätietovarastosta"</string>
-    <string name="files_m3_fetch_failed" formatted="false">"Tätä tiedostoa ei voitu noutaa kaukosäätimestä. Tarkista yhteytesi ja kirjaudu sisään ja yritä sitten uudelleen."</string>
+    <string name="files_m3_fetch_failed" formatted="false">"Tätä tiedostoa ei voitu hakea etätietovarastosta. Tarkista yhteys ja kirjautuminen ja yritä uudelleen."</string>
     <string name="files_m3_fetched">"Haettu %1$s."</string>
     <string name="files_m3_folder_path" formatted="false">"Kansion polku"</string>
     <string name="files_m3_footnote" formatted="false">"Paina pitkään mitä tahansa tiedostoa toimintoja varten."</string>
@@ -703,7 +703,7 @@
     <string name="git_fetch" formatted="false">"Hae"</string>
     <string name="git_m3_abort" formatted="false">"Keskeytä"</string>
     <string name="git_m3_abort_merge" formatted="false">"Keskeytä yhdistäminen"</string>
-    <string name="git_m3_abort_merge_body">"Siirtää %1$s takaisin sinne, missä se oli ennen yhdistämistä. Tähän mennessä tehdyt poiminnat heitetään roskiin."</string>
+    <string name="git_m3_abort_merge_body">"Palauttaa haaran %1$s tilaan, jossa se oli ennen yhdistämistä. Tähän mennessä tehdyt valinnat hylätään."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"Keskeytetäänkö yhdistäminen?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Keskeytä rebase…"</string>
     <string name="git_m3_access_github" formatted="false">"GitHub-kirjautuminen"</string>
@@ -721,7 +721,7 @@
     <string name="git_m3_annotated" formatted="false">"annotoitu"</string>
     <string name="git_m3_applied_toast">"%1$s otettu käyttöön. Stash on edelleen tallessa."</string>
     <string name="git_m3_apply" formatted="false">"Käytä"</string>
-    <string name="git_m3_apply_help" formatted="false">"Tuo muutokset takaisin ja säilyttää kätkön."</string>
+    <string name="git_m3_apply_help" formatted="false">"Tuo muutokset takaisin ja säilyttää stashin."</string>
     <string name="git_m3_back_to_remote" formatted="false">"Takaisin etätietovarastoon"</string>
     <string name="git_m3_backup_at">"Varmuuskopio: %1$s"</string>
     <string name="git_m3_behind">"%1$d jäljessä"</string>
@@ -729,7 +729,7 @@
     <string name="git_m3_both_edited_file" formatted="false">"Molemmat puolet muokkasivat tätä tiedostoa."</string>
     <string name="git_m3_both_edited_section">"Molemmat puolet muokkasivat tiedostoa “%1$s”."</string>
     <string name="git_m3_both_moved" formatted="false">"Molemmat puolet etenivät"</string>
-    <string name="git_m3_both_moved_body">"Vedä vain pikakelaus eteenpäin, joten se ei voi yhdistää näitä. Yhdistäminen säilyttää molemmat historiat. Rebase asettaa %1$d-sitouksesi päälle."</string>
+    <string name="git_m3_both_moved_body">"Pull tekee vain pikakelauksen, joten se ei voi yhdistää näitä. Yhdistäminen säilyttää molemmat historiat. Rebase asettaa %1$d committiasi päällimmäisiksi."</string>
     <string name="git_m3_both_moved_headline" formatted="false">"Etäversio eteni sillä aikaa, kun kirjoitit."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"Molemmat puolet muokkasivat tätä tiedostoa."</string>
     <string name="git_m3_branch_name" formatted="false">"Haaran nimi"</string>
@@ -737,7 +737,7 @@
     <string name="git_m3_branches" formatted="false">"Haarat"</string>
     <string name="git_m3_branches_stashes_tags" formatted="false">"Haarat, stashit ja tunnisteet"</string>
     <string name="git_m3_cancel" formatted="false">"Peruuta"</string>
-    <string name="git_m3_cant_switch_note" formatted="false">"Jäljittämättömät tiedostot, jotka toinen haara korvaa, estävät myös kytkimen. Mikään ei ole vielä muuttunut."</string>
+    <string name="git_m3_cant_switch_note" formatted="false">"Myös seuraamattomat tiedostot, jotka toinen haara korvaisi, estävät vaihdon. Mitään ei ole vielä muutettu."</string>
     <string name="git_m3_cant_switch_title" formatted="false">"Ei voi vielä vaihtaa"</string>
     <string name="git_m3_check_changes" formatted="false">"Tarkista muutokset"</string>
     <string name="git_m3_commit_as" formatted="false">"Commitoi nimellä"</string>
@@ -753,16 +753,16 @@
     <string name="git_m3_current" formatted="false">"Nykyinen"</string>
     <string name="git_m3_current_branch" formatted="false">"Nykyinen haara"</string>
     <string name="git_m3_delete" formatted="false">"Poista"</string>
-    <string name="git_m3_delete_branch_body">"Poistaa %1$s tästä puhelimesta. GitHub ei kosketa."</string>
+    <string name="git_m3_delete_branch_body">"Poistaa kohteen %1$s tästä puhelimesta. GitHubiin ei kosketa."</string>
     <string name="git_m3_delete_branch_cd">"Poista haara %1$s"</string>
     <string name="git_m3_delete_branch_title" formatted="false">"Poistetaanko haara?"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"Poistaa kansion tästä puhelimesta"</string>
     <string name="git_m3_delete_force" formatted="false">"Pakota"</string>
-    <string name="git_m3_delete_force_help" formatted="false">"Pakota haara poistaa haaran, vaikka sen sitoumuksia ei koskaan yhdistetty. Ne voivat kadota."</string>
+    <string name="git_m3_delete_force_help" formatted="false">"Poistaa haaran väkisin, vaikka sen committeja ei olisi koskaan yhdistetty. Ne voivat kadota."</string>
     <string name="git_m3_delete_normal" formatted="false">"Normaali"</string>
-    <string name="git_m3_delete_normal_help" formatted="false">"Poistaa haaran vain, jos sen sitoumukset on jo yhdistetty."</string>
+    <string name="git_m3_delete_normal_help" formatted="false">"Poistaa haaran vain, jos sen commitit on jo yhdistetty."</string>
     <string name="git_m3_delete_tag" formatted="false">"Poista tunniste"</string>
-    <string name="git_m3_delete_tag_body">"Tunniste poistuu tästä puhelimesta. Sitoumus %1$s pysyy, eikä kopioon, joka on jo lähetetty GitHub, ei kosketeta."</string>
+    <string name="git_m3_delete_tag_body">"Tagi poistuu tästä puhelimesta. Commit %1$s pysyy, eikä jo GitHubiin pushattuun kopioon kosketa."</string>
     <string name="git_m3_delete_tag_cd">"Poista tagi %1$s"</string>
     <string name="git_m3_delete_tag_title">"Poistetaanko ”%1$s”?"</string>
     <string name="git_m3_deleted_here_edited_there" formatted="false">"Tämä puhelin poisti sen. Toinen puoli editoi sitä."</string>
@@ -778,10 +778,10 @@
     <string name="git_m3_edit_by_hand" formatted="false">"Muokkaa käsin"</string>
     <string name="git_m3_edit_connection" formatted="false">"Muokkaa yhteyttä"</string>
     <string name="git_m3_edited_ago">"muokattu %1$s"</string>
-    <string name="git_m3_edited_here_deleted_there" formatted="false">"This phone edited it. The other side deleted it."</string>
+    <string name="git_m3_edited_here_deleted_there" formatted="false">"Tämä puhelin muokkasi sitä. Toinen puoli poisti sen."</string>
     <string name="git_m3_fetch_again" formatted="false">"Hae uudelleen"</string>
     <string name="git_m3_fetch_and_push">"Hae ja pushaa: %1$s"</string>
-    <string name="git_m3_fetch_hint" formatted="false">"to see new branches pushed from your other devices."</string>
+    <string name="git_m3_fetch_hint" formatted="false">"nähdäksesi muilta laitteiltasi pushatut uudet haarat."</string>
     <string name="git_m3_fetch_review_again" formatted="false">"Hae ja tarkista uudelleen"</string>
     <string name="git_m3_fetch_sub" formatted="false">"Tarkista uudet commitit GitHubista"</string>
     <string name="git_m3_fetched">"haettu %1$s"</string>
@@ -791,8 +791,8 @@
     <string name="git_m3_from_remote">"↓%1$d etäpalvelimelta"</string>
     <string name="git_m3_from_who">" lähteestä %1$s"</string>
     <string name="git_m3_github" formatted="false">"GitHub"</string>
-    <string name="git_m3_hand_edited_markers" formatted="false">"Conflict markers are still in the file. Poista ne editorissa ja palaa sitten."</string>
-    <string name="git_m3_hand_edited_ready" formatted="false">"Muokattu käsin. Use your edited file, or pick a side to replace it."</string>
+    <string name="git_m3_hand_edited_markers" formatted="false">"Ristiriitamerkinnät ovat yhä tiedostossa. Poista ne editorissa ja palaa sitten."</string>
+    <string name="git_m3_hand_edited_ready" formatted="false">"Muokattu käsin. Käytä muokkaamaasi tiedostoa tai korvaa se valitsemalla jompikumpi puoli."</string>
     <string name="git_m3_how" formatted="false">"Miten"</string>
     <string name="git_m3_in_sync" formatted="false">"Synkronoitu"</string>
     <string name="git_m3_in_sync_headline" formatted="false">"Tämä puhelin vastaa etätietovarastoa."</string>
@@ -817,20 +817,20 @@
     <string name="git_m3_merge" formatted="false">"Yhdistä"</string>
     <string name="git_m3_merge_and_push" formatted="false">"Yhdistä ja lähetä"</string>
     <string name="git_m3_merge_author">"Yhdistämisen tekijä: %1$s"</string>
-    <string name="git_m3_merge_both_body" formatted="false">"Sitoumuksesi säilyttävät tunnuksensa. Koska molemmat osapuolet muuttivat, tämä tekee yhdistämissitoumuksen. Molemmilla puolilla muokatut tiedostot saattavat joutua valitsemaan."</string>
+    <string name="git_m3_merge_both_body" formatted="false">"Commitisi säilyttävät tunnisteensa. Koska molemmat puolet ovat edenneet, tästä tulee yhdistämiscommit. Molemmilla puolilla muokatuissa tiedostoissa voit joutua valitsemaan."</string>
     <string name="git_m3_merge_current_body" formatted="false">"Molemmat puolet täsmäävät. Ei ole mitään yhdistettävää."</string>
-    <string name="git_m3_merge_ff_body" formatted="false">"Vain kaukosäädin liikkui, joten tämä kelaa haaraasi eteenpäin. Mitään uutta ei ole luvassa."</string>
+    <string name="git_m3_merge_ff_body" formatted="false">"Vain etätietovarasto on edennyt, joten tämä pikakelaa haarasi eteenpäin. Uutta committia ei tehdä."</string>
     <string name="git_m3_merge_in_progress" formatted="false">"Yhdistäminen käynnissä"</string>
     <string name="git_m3_merge_into">"Yhdistä haaraan %1$s"</string>
     <string name="git_m3_merge_locally" formatted="false">"Yhdistä paikallisesti"</string>
     <string name="git_m3_merge_message">"Yhdistä %1$s"</string>
     <string name="git_m3_merge_named">"Yhdistä %1$s"</string>
-    <string name="git_m3_merge_pause_note" formatted="false">"Jos molemmat haarat muuttivat samaa tiedostoa, yhdistäminen keskeytyy, jotta voit valita, mitä haluat säilyttää tiedostossa Git."</string>
-    <string name="git_m3_merge_push_body">"Päivittää %1$s komennolla %2$s ja siirtää sitten tiedostoon %3$s. Konfliktit pysäyttävät työntämisen. Jos kaukosäädin ei vahvista sitä, yhdistäminen pysyy tässä puhelimessa ja voit yrittää uudelleen."</string>
-    <string name="git_m3_merge_push_only_body" formatted="false">"Ei mitään uutta kaukosäätimessä. Yhdistä ja push lähettää sitoumuksesi."</string>
+    <string name="git_m3_merge_pause_note" formatted="false">"Jos molemmat haarat muuttivat samaa tiedostoa, yhdistäminen keskeytyy, jotta voit valita, mitä säilytetään Gitissä."</string>
+    <string name="git_m3_merge_push_body">"Päivittää haaran %1$s haaralla %2$s ja tekee sitten pushin kohteeseen %3$s. Ristiriidat pysäyttävät pushin. Jos etätietovarasto ei vahvista sitä, yhdistäminen jää tähän puhelimeen ja voit yrittää uudelleen."</string>
+    <string name="git_m3_merge_push_only_body" formatted="false">"Etätietovarastossa ei ole mitään uutta. Yhdistä ja push lähettää committisi."</string>
     <string name="git_m3_merge_push_title" formatted="false">"Yhdistetäänkö ja pushataan?"</string>
     <string name="git_m3_merge_ready" formatted="false">"Kaikki ristiriidat ratkaistu. Viimeistele yhdistäminen."</string>
-    <string name="git_m3_merge_reviewing" formatted="false">"Kaukosäätimen sisältöjen hakeminen ja tarkistaminen…"</string>
+    <string name="git_m3_merge_reviewing" formatted="false">"Haetaan ja tarkistetaan etätietovaraston sisältöä…"</string>
     <string name="git_m3_merge_sub" formatted="false">"Hae, tarkista ja yhdistä"</string>
     <string name="git_m3_merging">"%1$s · yhdistäminen %2$s"</string>
     <string name="git_m3_message_optional" formatted="false">"Viesti (valinnainen)"</string>
@@ -840,14 +840,14 @@
     <string name="git_m3_never_fetched" formatted="false">"ei vielä haettu"</string>
     <string name="git_m3_new_branch" formatted="false">"Uusi haara"</string>
     <string name="git_m3_new_on_remote" formatted="false">"Uutta etätietovarastossa"</string>
-    <string name="git_m3_new_on_remote_body">"Vedä pikakelaus eteenpäin %1$s vastaamaan. Mikään tässä puhelimessa ei ole kadonnut."</string>
+    <string name="git_m3_new_on_remote_body">"Pull kelaa haaran %1$s eteenpäin vastaavaksi. Mitään tästä puhelimesta ei katoa."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"Etätietovarastossa on committeja, joita sinulla ei ole."</string>
     <string name="git_m3_new_tag" formatted="false">"Uusi tunniste"</string>
-    <string name="git_m3_no_backup_warning" formatted="false">"Ilman varmuuskopiota tämän puhelimen Git-historia poistetaan lopullisesti. Sitoumukset jo GitHub ovat turvallisia."</string>
+    <string name="git_m3_no_backup_warning" formatted="false">"Ilman varmuuskopiota tämän puhelimen Git-historia poistetaan lopullisesti. Jo GitHubissa olevat commitit ovat turvassa."</string>
     <string name="git_m3_no_conflicts" formatted="false">"Ei ristiriitoja jäljellä."</string>
     <string name="git_m3_no_stashes" formatted="false">"Ei tallennettuja stasheja."</string>
     <string name="git_m3_no_upstream" formatted="false">"vain paikallinen · ei ylävirtaa"</string>
-    <string name="git_m3_no_upstream_body" formatted="false">"Valitse vastavirta, joten vedä ja työnnä tiedät minne mennä."</string>
+    <string name="git_m3_no_upstream_body" formatted="false">"Valitse seurattava etähaara, jotta pull ja push tietävät, minne mennä."</string>
     <string name="git_m3_no_upstream_headline" formatted="false">"Tämä haara ei vielä seuraa etähaaraa."</string>
     <string name="git_m3_no_upstream_kicker" formatted="false">"Ei upstream-haaraa"</string>
     <string name="git_m3_none" formatted="false">"Ei mitään"</string>
@@ -856,7 +856,7 @@
     <string name="git_m3_notes_attachments_any" formatted="false">"Muistiinpanot ja liitteet"</string>
     <string name="git_m3_nothing_new">"mitään, jota %1$s ei sisällä"</string>
     <string name="git_m3_nothing_to_stash" formatted="false">"Ei mitään stashattavaa."</string>
-    <string name="git_m3_nothing_to_stash_body" formatted="false">"Tässä puhelimessa ei ole paikallisia muutoksia. Muokkaa muistiinpanoa ja palaa sivuun."</string>
+    <string name="git_m3_nothing_to_stash_body" formatted="false">"Tässä puhelimessa ei ole paikallisia muutoksia. Muokkaa muistiinpanoa ja palaa sitten siirtämään se sivuun."</string>
     <string name="git_m3_ok" formatted="false">"OK"</string>
     <string name="git_m3_on_this_phone" formatted="false">"Tässä puhelimessa"</string>
     <string name="git_m3_only_on">"vain %1$s"</string>
@@ -866,7 +866,7 @@
     <string name="git_m3_plain_folder">"%1$s on nyt tavallinen kansio."</string>
     <string name="git_m3_plain_folder_body" formatted="false">"Muistiinpanosi ovat siellä, missä ne olivat. GitSync.md ei enää synkronoi tätä kansiota."</string>
     <string name="git_m3_pop" formatted="false">"Pop"</string>
-    <string name="git_m3_pop_help" formatted="false">"Tuo muutokset takaisin ja poistaa kätkön."</string>
+    <string name="git_m3_pop_help" formatted="false">"Tuo muutokset takaisin ja poistaa stashin."</string>
     <string name="git_m3_popped_toast">"%1$s palautettu stashista. Muutokset ovat palanneet."</string>
     <string name="git_m3_previously_added" formatted="false">"Aiemmin lisätyt"</string>
     <string name="git_m3_pull_n">"Pull ↓%1$d"</string>
@@ -878,15 +878,15 @@
     <string name="git_m3_push_tag_cd">"Pushaa %1$s GitHubiin"</string>
     <string name="git_m3_push_to">"push kohteeseen %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Valmis lähetettäväksi"</string>
-    <string name="git_m3_ready_to_push_body">"Push lähettää %1$d-sitouksesi. Mikään kaukosäätimessä ei muutu, ennen kuin se hyväksyy ne."</string>
+    <string name="git_m3_ready_to_push_body">"Push lähettää %1$d committiasi. Mikään etätietovarastossa ei muutu, ennen kuin se hyväksyy ne."</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"Etätietovarasto ei ole vielä nähnyt committejasi."</string>
     <string name="git_m3_rebase" formatted="false">"Rebase"</string>
-    <string name="git_m3_rebase_abort_body">"Asettaa %1$s takaisin %2$s. Tämän uudelleenmäärityksen aikana tehdyt muokkaukset ja ristiriitavalinnat heitetään pois."</string>
+    <string name="git_m3_rebase_abort_body">"Palauttaa haaran %1$s kohtaan %2$s. Tämän rebasen aikana tehdyt muokkaukset ja ristiriitavalinnat hylätään."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"Keskeytetäänkö tämä rebase?"</string>
     <string name="git_m3_rebase_aborted" formatted="false">"Uudelleenpohjustus keskeytetty"</string>
     <string name="git_m3_rebase_aborted_headline" formatted="false">"Takaisin lähtötilanteessa."</string>
     <string name="git_m3_rebase_begin_title" formatted="false">"Kirjoitetaanko paikalliset commitit uudelleen?"</string>
-    <string name="git_m3_rebase_blocked_body" formatted="false">"Tiedostot, jotka eivät ole Git:ssa, korvataan seuraavalla vahvistuksella. Siirrä ne turvalliseen paikkaan, päivitä ja yritä sitten uudelleen. Jo uudelleen pelatut sitoumukset säilytetään."</string>
+    <string name="git_m3_rebase_blocked_body" formatted="false">"Seuraava commit korvaisi tiedostot, jotka eivät ole Gitissä. Siirrä ne turvalliseen paikkaan, päivitä ja yritä uudelleen. Jo toistetut commitit säilytetään."</string>
     <string name="git_m3_rebase_blocked_headline" formatted="false">"Rebase odottaa estynyttä checkoutia."</string>
     <string name="git_m3_rebase_conflicts">"Ristiriidat · %1$d / %2$d ratkaistu"</string>
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"Rebase pysähtyi tiedostoihin, joita molemmat puolet muokkasivat."</string>
@@ -894,13 +894,13 @@
     <string name="git_m3_rebase_in_progress" formatted="false">"Uudelleenpohjustus käynnissä"</string>
     <string name="git_m3_rebase_initial" formatted="false">"Hae ensin nähdäksesi, mitä rebase siirtää."</string>
     <string name="git_m3_rebase_restored">"%1$s palautettu muotoon %2$s · ↑%3$d ↓%4$d"</string>
-    <string name="git_m3_rebase_review_body">"Toistaa sitoumukset %1$s:n päälle. Heidän tunnuksensa voivat muuttua. Yhdistämissitoumukset säilyttävät muotonsa. Mitään ei työnnetä."</string>
+    <string name="git_m3_rebase_review_body">"Toistaa committisi haaran %1$s päälle. Niiden tunnisteet voivat muuttua. Yhdistämiscommitit säilyttävät rakenteensa. Mitään ei pushata."</string>
     <string name="git_m3_rebase_sides_note">"Rebase-tilassa %1$s on Git:n \"meidän\" ja sinun %2$s on \"heidän\"."</string>
     <string name="git_m3_rebase_skip_body">"Pudottaa %1$s toistosta. Tarkista ensin sen muutokset. Tämä voi poistaa työsi uudesta historiasta."</string>
     <string name="git_m3_rebase_skip_title" formatted="false">"Ohitetaanko tämä paikallinen commit?"</string>
     <string name="git_m3_rebase_step">"Pysäytettiin commitin %1$d/%2$d kohdalla."</string>
     <string name="git_m3_rebase_stopped" formatted="false">"Rebase odottaa sinua."</string>
-    <string name="git_m3_rebase_sub" formatted="false">"Toista sitoumuksesi päälle · jatka uudelleenpohjaa"</string>
+    <string name="git_m3_rebase_sub" formatted="false">"Toista committisi päälle · jatka rebasea"</string>
     <string name="git_m3_rebase_theirs">"Uusi %1$s · %2$d"</string>
     <string name="git_m3_rebase_yours">"Uudelleen toistettavat commitit · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"Päivitä haarat"</string>
@@ -920,11 +920,11 @@
     <string name="git_m3_resolve_conflict" formatted="false">"Ratkaise ristiriita"</string>
     <string name="git_m3_result_current" formatted="false">"Ei mitään uutta yhdistettävää."</string>
     <string name="git_m3_result_current_kicker" formatted="false">"Ajan tasalla"</string>
-    <string name="git_m3_result_local_only" formatted="false">"Tulos on vain tässä puhelimessa. Paina kun olet valmis."</string>
+    <string name="git_m3_result_local_only" formatted="false">"Tulos on vain tässä puhelimessa. Tee push, kun olet valmis."</string>
     <string name="git_m3_result_merged" formatted="false">"Toisen puolen muutokset ovat mukana."</string>
     <string name="git_m3_result_merged_kicker" formatted="false">"Yhdistetty"</string>
     <string name="git_m3_result_push_confirmed" formatted="false">"GitHub kuittasi tämän commitin."</string>
-    <string name="git_m3_result_push_unconfirmed" formatted="false">"Kaukosäädin ei vahvistanut painallusta. Yritä uudelleen lähettää saman toimituksen yhdistämättä sitä uudelleen."</string>
+    <string name="git_m3_result_push_unconfirmed" formatted="false">"Etätietovarasto ei vahvistanut pushia. Uusi yritys lähettää saman commitin yhdistämättä uudelleen."</string>
     <string name="git_m3_result_saved_locally" formatted="false">"Merge-commit tallennettu paikallisesti."</string>
     <string name="git_m3_result_unconfirmed" formatted="false">"Tallennettu tähän. Push ei valmistunut."</string>
     <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Yhdistetty · ei pushattu"</string>
@@ -941,10 +941,10 @@
     <string name="git_m3_skip_commit" formatted="false">"Ohita commit"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"Ohita commit…"</string>
     <string name="git_m3_staged" formatted="false">"indeksissä"</string>
-    <string name="git_m3_starts_from">"alkaa %1$s %2$s · pysyt %2$s"</string>
+    <string name="git_m3_starts_from">"alkaa kohdasta %1$s haarassa %2$s · pysyt haarassa %2$s"</string>
     <string name="git_m3_stash_changes" formatted="false">"Tee muutoksista stash"</string>
-    <string name="git_m3_stash_explain">"Stashing laittaa ne pois ja palauttaa tiedostosi %1$s-tilaan. Tuo ne takaisin milloin tahansa."</string>
-    <string name="git_m3_stash_local_note" formatted="false">"Tallenteet pysyvät tässä puhelimessa. Niitä ei koskaan työnnetä GitHub:lle."</string>
+    <string name="git_m3_stash_explain">"Stash siirtää ne syrjään ja palauttaa tiedostosi tilaan %1$s. Voit tuoda ne takaisin milloin tahansa."</string>
+    <string name="git_m3_stash_local_note" formatted="false">"Stashit pysyvät tässä puhelimessa. Niitä ei koskaan pushata GitHubiin."</string>
     <string name="git_m3_stash_on">"Käytössä %1$s"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"Mikä sinulla oli kesken?"</string>
     <string name="git_m3_stashed_older" formatted="false">"Vanhempi on nyt Stash@{1}."</string>
@@ -953,20 +953,20 @@
     <string name="git_m3_stays_on_disk" formatted="false">"Pysyy levyllä"</string>
     <string name="git_m3_stop_tracking" formatted="false">"Lopeta seuranta…"</string>
     <string name="git_m3_strategy_always" formatted="false">"Käytä aina yhdistämiscommittia"</string>
-    <string name="git_m3_strategy_always_help">"Luo yhdistämistoimituksen, vaikka %1$s voisi vain siirtyä eteenpäin."</string>
+    <string name="git_m3_strategy_always_help">"Luo yhdistämiscommitin, vaikka %1$s voisi vain siirtyä eteenpäin."</string>
     <string name="git_m3_strategy_ff" formatted="false">"Vain fast-forward"</string>
     <string name="git_m3_strategy_ff_help">"Yhdistetään vain, kun %1$s on suoraan %2$s:n edellä. Pitää historian suorassa linjassa."</string>
     <string name="git_m3_strategy_prefer" formatted="false">"Fast-forward, jos mahdollista"</string>
-    <string name="git_m3_strategy_prefer_help">"Siirtää %1$s eteenpäin, kun mahdollista. Muussa tapauksessa luo yhdistämissitoumuksen."</string>
+    <string name="git_m3_strategy_prefer_help">"Siirtää haaraa %1$s eteenpäin, kun mahdollista. Muussa tapauksessa luo yhdistämiscommitin."</string>
     <string name="git_m3_subtitle">"%1$s · %2$s"</string>
     <string name="git_m3_switch" formatted="false">"Vaihda"</string>
-    <string name="git_m3_tag_kind_help" formatted="false">"Viestissä se on merkitty. Jätä se tyhjäksi kevyeksi tunnisteeksi."</string>
+    <string name="git_m3_tag_kind_help" formatted="false">"Viestin kanssa tagista tulee annotoitu. Jätä tyhjäksi, niin saat kevyen tagin."</string>
     <string name="git_m3_tag_name" formatted="false">"Tunnisteen nimi"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"Anna kelvollinen Git-tunnisteen nimi."</string>
     <string name="git_m3_tag_pushed">"%1$s pushattu."</string>
     <string name="git_m3_tag_target">"%1$s · viimeisin %2$s"</string>
     <string name="git_m3_tags" formatted="false">"Tunnisteet"</string>
-    <string name="git_m3_tags_note" formatted="false">"Commit &amp; push ei lähetä tunnisteita. Paina kutakin, kun haluat sen GitHub:lle. Poista poistaa tunnisteen vain tästä puhelimesta."</string>
+    <string name="git_m3_tags_note" formatted="false">"Commit &amp; push ei lähetä tageja. Tee kullekin push, kun haluat sen GitHubiin. Poista poistaa tagin vain tästä puhelimesta."</string>
     <string name="git_m3_the_named_remote">"Etätietovarasto %1$s"</string>
     <string name="git_m3_the_remote" formatted="false">"etäversio"</string>
     <string name="git_m3_this_phone" formatted="false">"tämä puhelin"</string>
@@ -978,13 +978,13 @@
     <string name="git_m3_tracking_removed" formatted="false">"Seuranta poistettu"</string>
     <string name="git_m3_tracking_removed_backup_toast" formatted="false">"Git seuranta poistettu. Vahvistettu varmuuskopio tallennettu."</string>
     <string name="git_m3_tracking_removed_kept" formatted="false">"Git-seuranta poistettu · työtiedostot säilytetty"</string>
-    <string name="git_m3_tracking_review_body" formatted="false">"Tiedostosi pysyvät siellä, missä ne ovat. Git:n kopio heidän historiastaan ​​poistetaan tästä kansiosta."</string>
+    <string name="git_m3_tracking_review_body" formatted="false">"Tiedostosi pysyvät siellä, missä ne ovat. Gitin kopio niiden historiasta poistetaan tästä kansiosta."</string>
     <string name="git_m3_tracking_stale" formatted="false">"Kansio muuttui sen jälkeen, kun tarkastelit sen. Peruuta ja tarkista uudelleen."</string>
     <string name="git_m3_uncommitted_plain_any" formatted="false">"Commitoimattomat muokkaukset tavallisina tiedostoina"</string>
     <string name="git_m3_unresolved" formatted="false">"Ratkaisematta"</string>
     <string name="git_m3_update" formatted="false">"päivitä"</string>
-    <string name="git_m3_upstream_body">"Valitse, mistä %1$s vetää ja mihin työntää. Tiedostot, sitoumukset ja tallennetut yhteydet pysyvät samoina."</string>
-    <string name="git_m3_upstream_help" formatted="false">"Ilman ylävirtaa, veto ja työntäminen eivät tiedä minne mennä."</string>
+    <string name="git_m3_upstream_body">"Valitse, mistä %1$s tekee pullin ja minne se pushaa. Tiedostot, commitit ja tallennetut yhteydet pysyvät samoina."</string>
+    <string name="git_m3_upstream_help" formatted="false">"Ilman seurattavaa etähaaraa pull ja push eivät tiedä, minne mennä."</string>
     <string name="git_m3_use_branch">"Käytä versiota %1$s"</string>
     <string name="git_m3_use_edited" formatted="false">"Käytä muokattua versiota"</string>
     <string name="git_m3_use_phone" formatted="false">"Käytä tämän puhelimen versiota"</string>
@@ -1051,7 +1051,7 @@
     <string name="gitops_review_local_changes_failed" formatted="false">"Paikallisten muutosten tarkistaminen epäonnistui"</string>
     <string name="gitops_stash_changed" formatted="false">"Stash-luettelo muuttui. Tarkista nykyinen stash ennen kuin yrität uudelleen."</string>
     <string name="gitops_status_refresh_failed" formatted="false">"Repositorion tilan päivittäminen epäonnistui"</string>
-    <string name="gitops_tag_changed" formatted="false">"Tunniste muuttui. Tarkista nykyinen tunniste ennen kuin yrität uudelleen."</string>
+    <string name="gitops_tag_changed" formatted="false">"Tagi muuttui. Tarkista nykyinen tagi, ennen kuin yrität uudelleen."</string>
     <string name="gitops_tag_name_empty" formatted="false">"Tunnisteen nimi ei voi olla tyhjä"</string>
     <string name="gitops_tag_needs_commit" formatted="false">"Tee tiedostosta commit ennen tunnisteen luomista."</string>
     <string name="gitops_upstream_load_failed" formatted="false">"Upstream-haaran lataaminen epäonnistui"</string>
@@ -1137,7 +1137,7 @@
     <string name="lfs_m3_allow_uploads" formatted="false">"Salli lähetykset"</string>
     <string name="lfs_m3_apply_rules" formatted="false">"Ota säännöt käyttöön"</string>
     <string name="lfs_m3_apply_tracking" formatted="false">"Käytä seurantavalintaa"</string>
-    <string name="lfs_m3_approval_scope" formatted="false">"Tarkista tämä osoite arkiston omistajalta. Hyväksyntä kattaa vain tämän arkiston, kaukosäätimen, päätepisteen ja suunnan tässä puhelimessa."</string>
+    <string name="lfs_m3_approval_scope" formatted="false">"Tarkista tämä osoite tietovaraston omistajalta. Hyväksyntä kattaa vain tämän tietovaraston, etäkohteen, päätepisteen ja suunnan tässä puhelimessa."</string>
     <string name="lfs_m3_approvals_title" formatted="false">"LFS-päätepisteiden hyväksynnät"</string>
     <string name="lfs_m3_attention" formatted="false">"Git LFS vaatii huomiota"</string>
     <string name="lfs_m3_auth_new" formatted="false">"Erillinen käyttäjänimi ja tunniste"</string>
@@ -1149,7 +1149,7 @@
     <string name="lfs_m3_candidate_changed">"%1$s · muutettu, ei vielä seurattu"</string>
     <string name="lfs_m3_candidate_new">"%1$s · uusi, ei vielä jäljitetty"</string>
     <string name="lfs_m3_check_ownership" formatted="false">"Tarkista omistajuus"</string>
-    <string name="lfs_m3_create_body" formatted="false">"Muut liitännät pitävät sen lukittuna, kunnes vapautat sen. Mikään tässä puhelimessa ei muutu."</string>
+    <string name="lfs_m3_create_body" formatted="false">"Muut yhteydet näkevät sen lukittuna, kunnes vapautat sen. Mikään tässä puhelimessa ei muutu."</string>
     <string name="lfs_m3_download_body" formatted="false">"Tämä arkisto haluaa ladata tiedoston sisällön erilliseltä LFS-palvelimelta."</string>
     <string name="lfs_m3_download_missing" formatted="false">"Lataa puuttuva sisältö"</string>
     <string name="lfs_m3_download_progress" formatted="false">"Latauksen edistyminen"</string>
@@ -1164,10 +1164,10 @@
     <string name="lfs_m3_error_changed" formatted="false">"Hyväksynnät muuttuivat tarkistuksen aikana. Lataa ne uudelleen ja tarkista siirto uudelleen."</string>
     <string name="lfs_m3_ext_note_existing" formatted="false">"Tiedostot, joilla on jo oma seurantavalinta, säilyttävät sen."</string>
     <string name="lfs_m3_ext_note_limits" formatted="false">"Ohitetut tiedostot jäävät huomiotta. Tallennusrajat riippuvat Git-isännästäsi."</string>
-    <string name="lfs_m3_ext_note_stage" formatted="false">"Vain .gitattributes muutoksia. Järjestä tiedostot osoittimille."</string>
+    <string name="lfs_m3_ext_note_stage" formatted="false">"Vain .gitattributes muuttuu. Muuta tiedostot osoittimiksi lisäämällä ne indeksiin."</string>
     <string name="lfs_m3_ext_scope" formatted="false">"Kattaa nykyiset ja tulevat vastaavat tiedostot jokaisessa kansiossa. Vastaamisessa kirjainkoolla on merkitystä."</string>
     <string name="lfs_m3_ext_title" formatted="false">"Seurataanko vastaavia tiedostopäätteitä?"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"Laajennussäännöt päivitetty. Vaihe .gitattributes ja tiedostot ja vahvista sitten."</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"Tiedostopäätteiden säännöt päivitetty. Lisää .gitattributes ja tiedostot indeksiin ja tee sitten commit."</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"LFS-päätepiste"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Git-etätietovarasto"</string>
     <string name="lfs_m3_fact_repository" formatted="false">"Tietovarasto"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"Vapautetaanko toisen omistajan lukitus pakolla?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"Tämä poistaa toisen yhteyden pitämän lukon. Tarkista ensin omistajalta."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP on salaamaton. Tietovaraston tiedot ja kaikki käyttäjätunnukset tai tunnukset voidaan lukea siirron aikana. Käytä HTTPS:ää, kun voit."</string>
-    <string name="lfs_m3_keep_body" formatted="false">"Lisää eksplisiittiset säännölliset Git säännöt. Sisältö menee sitoumuksiisi. Yli 100 MiB:n tiedostot tarvitsevat edelleen LFS:n."</string>
+    <string name="lfs_m3_keep_body" formatted="false">"Lisää erilliset tavallisen Gitin säännöt. Sisältö menee committeihisi. Yli 100 MiB:n tiedostot tarvitsevat edelleen LFS:n."</string>
     <string name="lfs_m3_keep_git" formatted="false">"Pidä tavallisessa Git"</string>
     <string name="lfs_m3_keep_title" formatted="false">"Pidä nämä tavallisessa Git:ssa?"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"Luettelo vain luku -tilassa"</string>
@@ -1184,18 +1184,18 @@
     <string name="lfs_m3_locked" formatted="false">"lukittu"</string>
     <string name="lfs_m3_locked_on_server" formatted="false">"Lukittu palvelimelle"</string>
     <string name="lfs_m3_locks_empty" formatted="false">"Mitään ei ole lukittu tälle haaralle."</string>
-    <string name="lfs_m3_locks_intro" formatted="false">"Tarkista omistajuus ennen kuin vaihdat lukon. Lukot elävät palvelimella; tiedostosi ja sitoumuksesi pysyvät paikoillaan."</string>
+    <string name="lfs_m3_locks_intro" formatted="false">"Tarkista omistajuus ennen kuin vaihdat lukon. Lukot ovat palvelimella; tiedostosi ja commitit pysyvät paikoillaan."</string>
     <string name="lfs_m3_match_extensions" formatted="false">"Täsmää tiedostopäätteet…"</string>
     <string name="lfs_m3_needs_choice" formatted="false">"Tarvitsee seurantavalinnan"</string>
     <string name="lfs_m3_no_lockable" formatted="false">"Ei lukitsemattomia lukittavia tiedostoja."</string>
     <string name="lfs_m3_no_tracked" formatted="false">"Tässä haarassa ei ole vielä tallennettu tiedostoja LFS:ään."</string>
-    <string name="lfs_m3_not_shared" formatted="false">"Kirjautumistasi GitHub ei ole jaettu tämän palvelimen kanssa. Tässä puhelimessa on salattu erilliset tunnistetiedot. Hallinnoi niitä kohdassa Asetukset › LFS-päätepisteet."</string>
+    <string name="lfs_m3_not_shared" formatted="false">"GitHub-kirjautumistasi ei jaeta tämän palvelimen kanssa. Erilliset tunnistetiedot salataan tässä puhelimessa. Hallinnoi niitä kohdassa Asetukset › LFS-päätepisteet."</string>
     <string name="lfs_m3_ok" formatted="false">"OK"</string>
     <string name="lfs_m3_owned_here" formatted="false">"Tämän yhteyden omistama"</string>
     <string name="lfs_m3_owner">"Omistaja: %1$s"</string>
     <string name="lfs_m3_public_access" formatted="false">"Julkinen käyttö"</string>
     <string name="lfs_m3_refresh_required" formatted="false">"Se toimi, mutta uusi LFS-tila ei latautunut. Lataa uudelleen ennen kuin teet mitään muuta."</string>
-    <string name="lfs_m3_release_body" formatted="false">"Muut voivat lukita ja muokata sitä uudelleen. Paikallinen tiedostosi ja sitoumukset pysyvät ennallaan."</string>
+    <string name="lfs_m3_release_body" formatted="false">"Muut voivat taas lukita sen ja muokata sitä. Paikallinen tiedostosi ja commitit pysyvät ennallaan."</string>
     <string name="lfs_m3_release_review" formatted="false">"Vapauta…"</string>
     <string name="lfs_m3_reload" formatted="false">"Lataa LFS-tila uudelleen"</string>
     <string name="lfs_m3_reset_all" formatted="false">"Nollaa kaikki LFS-päätepisteiden hyväksynnät"</string>
@@ -1207,7 +1207,7 @@
     <string name="lfs_m3_revoke_download_body">"Tulevat lataukset kohteesta %1$s vaativat uuden tarkistuksen. Lähetyksen hyväksyntä ja sen tallennetut kirjautumistiedot säilyvät."</string>
     <string name="lfs_m3_revoke_download_title" formatted="false">"Perutaanko latauslupa?"</string>
     <string name="lfs_m3_revoke_downloads" formatted="false">"Peru latauslupa"</string>
-    <string name="lfs_m3_revoke_upload_body">"Tulevat lataukset kohteeseen %1$s vaativat uuden tarkistuksen. Latauksen hyväksyntä ja sen tallennetut kirjautumistiedot säilyvät."</string>
+    <string name="lfs_m3_revoke_upload_body">"Tulevat lähetykset kohteeseen %1$s vaativat uuden tarkistuksen. Latauksen hyväksyntä ja sen tallennetut kirjautumistiedot säilyvät."</string>
     <string name="lfs_m3_revoke_upload_title" formatted="false">"Perutaanko lähetyslupa?"</string>
     <string name="lfs_m3_revoke_uploads" formatted="false">"Peru lähetyslupa"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Vain luku -luettelo · Omistajuus ei vahvistettu"</string>
@@ -1219,18 +1219,18 @@
     <string name="lfs_m3_ssh_review" formatted="false">"Tämä HTTP-päätepiste saa lyhytaikaisen valtuutuksen vahvistetulta SSH-palvelimelta. SSH-avain pysyy tässä puhelimessa. Valtuutus voidaan lukea siirron aikana, eikä sitä koskaan tallenneta."</string>
     <string name="lfs_m3_stale" formatted="false">"Tiedostot ovat muuttuneet tämän avaamisen jälkeen. Peruuta ja tarkista uudelleen."</string>
     <string name="lfs_m3_state_pointer" formatted="false">"Osoitin · lataa sisältöä"</string>
-    <string name="lfs_m3_stored_body" formatted="false">"Sitoumukset pitävät pieniä osoittimia. Pull lataa sisällön, push lataa ne ensin."</string>
+    <string name="lfs_m3_stored_body" formatted="false">"Commitit säilyttävät pienet osoittimet. Pull lataa sisällön, push lähettää sen ensin."</string>
     <string name="lfs_m3_stored_kicker" formatted="false">"Tallennettu LFS:ään"</string>
     <string name="lfs_m3_stored_locked">"%1$s · %2$d lukittu"</string>
     <string name="lfs_m3_subtitle">"%1$s · %2$s · Git LFS"</string>
     <string name="lfs_m3_tab_files" formatted="false">"Tiedostot"</string>
     <string name="lfs_m3_tab_locks" formatted="false">"Lukot"</string>
     <string name="lfs_m3_title" formatted="false">"Suuret tiedostot"</string>
-    <string name="lfs_m3_track_body" formatted="false">"Lisää tarkan polun LFS-säännöt alla oleviin tiedostoihin. Tallennus- ja kaistanleveysrajoitukset riippuvat Git-isännästäsi. Toteuta muutokset ja sitoudu sitten."</string>
+    <string name="lfs_m3_track_body" formatted="false">"Lisää tarkan polun LFS-säännöt alla oleville tiedostoille. Tallennus- ja kaistanleveysrajat riippuvat Git-isännästäsi. Lisää muutokset indeksiin ja tee sitten commit."</string>
     <string name="lfs_m3_track_title" formatted="false">"Käytetäänkö LFS:ää näille tiedostoille?"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"Seuratut tiedostot"</string>
-    <string name="lfs_m3_tracking_caption" formatted="false">"Vain .gitattributes muutoksia. Tiedostosi pysyvät paikallaan, kunnes esität ne."</string>
-    <string name="lfs_m3_tracking_updated" formatted="false">"Seurantasäännöt päivitetty. Vaihe .gitattributes ja tiedostot ja vahvista sitten."</string>
+    <string name="lfs_m3_tracking_caption" formatted="false">"Vain .gitattributes muuttuu. Tiedostosi pysyvät ennallaan, kunnes lisäät ne indeksiin."</string>
+    <string name="lfs_m3_tracking_updated" formatted="false">"Seurantasäännöt päivitetty. Lisää .gitattributes ja tiedostot indeksiin ja tee sitten commit."</string>
     <string name="lfs_m3_unsupported" formatted="false">"Tämä palvelin ei tue Git LFS lukkoja."</string>
     <string name="lfs_m3_upload_body" formatted="false">"Tämä arkisto haluaa lähettää tiedoston sisällön erilliseen LFS-palvelimeen."</string>
     <string name="lfs_m3_upload_title" formatted="false">"Sallitaanko LFS-lähetykset?"</string>
@@ -1327,10 +1327,10 @@
     <string name="m3home_start_with" formatted="false">"Aloita"</string>
     <string name="m3home_sync_all" formatted="false">"Synkronoi kaikki"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"Pull all on jo käynnissä. Yritä uudelleen, kun se on valmis."</string>
+    <string name="m3home_sync_busy" formatted="false">"”Tee pull kaikista” on jo käynnissä. Yritä uudelleen, kun se on valmis."</string>
     <string name="m3home_sync_done">"Synkronoitu · pull %1$d · push %2$d"</string>
     <string name="m3home_sync_failed">"Ei voitu synkronoida %1$s"</string>
-    <string name="m3home_sync_start_failed" formatted="false">"Kaikkien synkronointia ei voitu aloittaa. Tarkista varastoluettelosi asetuksista."</string>
+    <string name="m3home_sync_start_failed" formatted="false">"Kaikkien synkronointia ei voitu aloittaa. Tarkista holviluettelosi asetuksista."</string>
     <string name="m3home_syncing" formatted="false">"synkronoidaan"</string>
     <string name="m3home_syncing_meta">"%1$d / %2$d"</string>
     <string name="m3home_time_days">"%1$d pv sitten"</string>
@@ -1484,47 +1484,47 @@
     <string name="pull_all_background_running" formatted="false">"Tee pull kaikista suoritetaan avaamatta sovellusta. Valitse Pysäytä, jolloin jäljellä olevia tietovarastoja ei aloiteta."</string>
     <string name="pull_all_background_title" formatted="false">"Tee pull kaikista taustalla"</string>
     <string name="pull_all_current" formatted="false">"Ei saapuvia muutoksia"</string>
-    <string name="pull_all_empty" formatted="false">"Ei paikallisia tietovarastoja haettavaksi. Kloonaa tai tuo ensin tietovarasto."</string>
+    <string name="pull_all_empty" formatted="false">"Ei paikallisia tietovarastoja pullattavaksi. Kloonaa tai tuo ensin tietovarasto."</string>
     <string name="pull_all_failed" formatted="false">"Tee pull kaikista ei käynnistynyt. Tarkista tietovarastojen asetukset ja yritä uudelleen."</string>
     <string name="pull_all_progress">"Tarkistetut tietovarastot: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Pysäytä kaikkien haku"</string>
+    <string name="pull_all_stop" formatted="false">"Pysäytä Tee pull kaikista"</string>
     <string name="pull_all_stopping" formatted="false">"Pysäytetään nykyisen toiminnon jälkeen…"</string>
     <string name="pull_all_title" formatted="false">"Tee pull kaikista"</string>
     <string name="pull_all_widget_description" formatted="false">"Hae ja päivitä kaikki paikalliset tietovarastot fast-forward-toiminnolla avaamatta GitSync.md:tä."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Vain haku ja fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
     <string name="pullall_m3_again" formatted="false">"Tee pull kaikista uudelleen"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"Säilytetty ennallaan. Sitoudu tai piilota paikalliset muutokset ensin."</string>
-    <string name="pullall_m3_attention_failed" formatted="false">"Vetäminen ei onnistunut turvallisesti. Tarkista yhteys ja kansion käyttö."</string>
-    <string name="pullall_m3_attention_lfs" formatted="false">"vedetty. Jotkut Git LFS-tiedostot on vielä ladattava."</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"Säilytetty ennallaan. Tee ensin commit tai stash paikallisista muutoksista."</string>
+    <string name="pullall_m3_attention_failed" formatted="false">"Pull ei onnistunut turvallisesti. Tarkista yhteys ja kansion käyttöoikeus."</string>
+    <string name="pullall_m3_attention_lfs" formatted="false">"Pull tehty. Jotkin Git LFS -tiedostot on vielä ladattava."</string>
     <string name="pullall_m3_background" formatted="false">"Tee pull kaikista taustalla"</string>
-    <string name="pullall_m3_blocked" formatted="false">"Säilytetty ennallaan. Sitoudu tai tallenna paikalliset muutokset tai viimeistele Git-avaus ja yritä sitten uudelleen."</string>
+    <string name="pullall_m3_blocked" formatted="false">"Säilytetty ennallaan. Tee commit tai stash paikallisista muutoksista tai viimeistele kesken oleva Git-toiminto ja yritä uudelleen."</string>
     <string name="pullall_m3_clear" formatted="false">"Tyhjennä taustayhteenveto"</string>
-    <string name="pullall_m3_clear_body" formatted="false">"Tämä poistaa viimeisimmän taustayhteenvedon. Varastot ja asetuksesi pysyvät ennallaan. Keskeytetty työ ei käynnisty itsestään uudelleen."</string>
+    <string name="pullall_m3_clear_body" formatted="false">"Tämä poistaa viimeisimmän taustayhteenvedon. Holvisi ja asetuksesi pysyvät ennallaan. Keskeytetty työ ei käynnisty itsestään uudelleen."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"Tyhjennä yhteenveto"</string>
     <string name="pullall_m3_clear_title" formatted="false">"Tyhjennä taustayhteenveto?"</string>
-    <string name="pullall_m3_complete" formatted="false">"Hae kaikki valmistui. Tarkista tallennettu yhteenveto."</string>
+    <string name="pullall_m3_complete" formatted="false">"”Tee pull kaikista” valmistui. Tarkista tallennettu yhteenveto."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Se ei muuttunut. Avaa tämä näyttö uudelleen ja yritä uudelleen."</string>
-    <string name="pullall_m3_counts">"Päivitetty %1$d · Nykyinen %2$d · LFS %3$d · Estetty %4$d · Epäonnistui %5$d"</string>
+    <string name="pullall_m3_counts">"Päivitetty %1$d · Ajan tasalla %2$d · LFS %3$d · Estetty %4$d · Epäonnistui %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"Ei saapuvia muutoksia"</string>
-    <string name="pullall_m3_empty" formatted="false">"Ei vielä nostettavia holveja. Kloonaa tai lisää yksi ensin."</string>
-    <string name="pullall_m3_failed" formatted="false">"Vedä kaikki pysähtyi virheellä. Jotkut vedot ovat saattaneet olla päättyneet. Tarkista yhteenveto ja jokainen holvi ennen sen suorittamista uudelleen."</string>
-    <string name="pullall_m3_help" formatted="false">"Lisää Vedä kaikki -widget aloitusnäyttöön tai ruutu pika-asetuksiin. Molemmat suoritetaan kerran avaamatta sovellusta. Tule takaisin katsomaan mitä tapahtui."</string>
-    <string name="pullall_m3_interrupted" formatted="false">"Vedä kaikki keskeytettiin, eikä se käynnisty uudelleen itsestään. Veto on saattanut päättyä ensin. Tarkista jokainen holvi ennen sen käynnistämistä uudelleen."</string>
-    <string name="pullall_m3_item_failed" formatted="false">"Vetäminen ei onnistunut turvallisesti. Tarkista yhteys ja kansion käyttö ja katso sitten Git eroavaisuuksien varalta."</string>
-    <string name="pullall_m3_lfs" formatted="false">"Vedetty. Jotkut Git LFS-tiedostot on vielä ladattava. Avaa Git LFS ja yritä uudelleen."</string>
+    <string name="pullall_m3_empty" formatted="false">"Ei vielä holveja pullattavaksi. Kloonaa tai lisää ensin yksi."</string>
+    <string name="pullall_m3_failed" formatted="false">"”Tee pull kaikista” pysähtyi virheeseen. Jotkin pullit ovat saattaneet valmistua. Tarkista yhteenveto ja jokainen holvi ennen uutta suoritusta."</string>
+    <string name="pullall_m3_help" formatted="false">"Lisää Tee pull kaikista -widget aloitusnäyttöön tai ruutu pika-asetuksiin. Molemmat suoritetaan kerran avaamatta sovellusta. Tule takaisin katsomaan, mitä tapahtui."</string>
+    <string name="pullall_m3_interrupted" formatted="false">"”Tee pull kaikista” keskeytyi eikä käynnisty itsestään uudelleen. Jokin pull on saattanut ehtiä valmistua. Tarkista jokainen holvi ennen uutta suoritusta."</string>
+    <string name="pullall_m3_item_failed" formatted="false">"Pull ei onnistunut turvallisesti. Tarkista yhteys ja kansion käyttöoikeus ja katso sitten Gitistä, ovatko historiat eriytyneet."</string>
+    <string name="pullall_m3_lfs" formatted="false">"Pull tehty. Jotkin Git LFS -tiedostot on vielä ladattava. Avaa Git LFS ja yritä uudelleen."</string>
     <string name="pullall_m3_not_run" formatted="false">"Ei suoritettu"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Pull kaikista: edistyminen"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Tee pull kaikista: edistyminen"</string>
     <string name="pullall_m3_pulling" formatted="false">"Haetaan…"</string>
-    <string name="pullall_m3_running" formatted="false">"Pull all on käynnissä avaamatta sovellusta. Lepo pysähtyy, kun napautat Pysäytä."</string>
-    <string name="pullall_m3_scope" formatted="false">"Hae ja kelaa eteenpäin jokainen tämän puhelimen holvi. Vedä kaikki ei koskaan vaiheita, sitoo tai työnnä muutoksiasi."</string>
+    <string name="pullall_m3_running" formatted="false">"”Tee pull kaikista” suoritetaan avaamatta sovellusta. Loput pysäytetään, kun napautat Pysäytä."</string>
+    <string name="pullall_m3_scope" formatted="false">"Hae ja kelaa eteenpäin jokainen tämän puhelimen holvi. ”Tee pull kaikista” ei koskaan lisää muutoksiasi indeksiin, tee niistä commitia eikä pushaa niitä."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"pikakuvake"</string>
     <string name="pullall_m3_source_tile" formatted="false">"ruutu"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
     <string name="pullall_m3_start" formatted="false">"Tee pull kaikista"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"Vedä kaikki ei voinut käynnistyä. Tarkista holvin asetukset ja yritä uudelleen."</string>
-    <string name="pullall_m3_stop" formatted="false">"Pysäytä kaikkien haku"</string>
-    <string name="pullall_m3_stopped" formatted="false">"Pysäytetty. Jo vedettävä holvi saattaa olla valmis, joten tarkista sen tila ennen kuin yrität uudelleen. Loput eivät alkaneet."</string>
+    <string name="pullall_m3_start_failed" formatted="false">"”Tee pull kaikista” ei voinut käynnistyä. Tarkista holvin asetukset ja yritä uudelleen."</string>
+    <string name="pullall_m3_stop" formatted="false">"Pysäytä Tee pull kaikista"</string>
+    <string name="pullall_m3_stopped" formatted="false">"Pysäytetty. Holville jo käynnissä ollut pull on saattanut valmistua, joten tarkista holvin tila ennen uutta yritystä. Muita ei aloitettu."</string>
     <string name="pullall_m3_stopping" formatted="false">"Pysähtyy tämän holvin jälkeen…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget- ja pika-asetukset-ruutu"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nTee pull kaikista"</string>
@@ -1567,7 +1567,7 @@
     <string name="push_unlink_scope" formatted="false">"Poistetaanko push-synkronoinnin reititys tältä GitHub-asennukselta tällä laitteella? Tämä ei poista GitHub-sovelluksen asennusta. Muuta sen tietovarastojen käyttöoikeuksia tai poista asennus valitsemalla Hallitse GitHubissa."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"Hyväksy paikallinen poisto"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"Hyväksy ylävirran poisto"</string>
-    <string name="rebase_checkout_review_required" formatted="false">"Uloskuittauksen palautustiedot ovat muuttuneet tai niitä ei voi lukea. Tarkista paikallinen työsi ennen Git-työkalun käyttöä tai uudelleenpohjustuksen keskeyttämistä."</string>
+    <string name="rebase_checkout_review_required" formatted="false">"Uloskuittauksen palautustiedot ovat muuttuneet tai niitä ei voi lukea. Tarkista paikallinen työsi ennen Git-työkalun käyttöä tai rebasen keskeyttämistä."</string>
     <string name="rebase_problem_active_operation" formatted="false">"Viimeistele käynnissä oleva Git-toiminto ennen rebasea."</string>
     <string name="rebase_problem_local_branch" formatted="false">"Vaihda paikalliseen haaraan ennen rebasea."</string>
     <string name="rebase_problem_local_changes" formatted="false">"Tee kaikista paikallisista muutoksista commit tai tallenna ne stashiin ennen rebasea."</string>
@@ -1592,7 +1592,7 @@
     <string name="repository_actions_confirm" formatted="false">"Suorita kerran"</string>
     <string name="repository_actions_destination">"Seurattava haara: %1$s / %2$s"</string>
     <string name="repository_actions_destination_none" formatted="false">"Upstream: ei mitään"</string>
-    <string name="repository_actions_dirty" formatted="false">"Paikalliset muutokset estävät saapuvien committien hakemisen. Tee niistä ensin commit tai siirrä ne stashiin."</string>
+    <string name="repository_actions_dirty" formatted="false">"Paikalliset muutokset estävät saapuvien committien pullin. Tee niistä ensin commit tai siirrä ne stashiin."</string>
     <string name="repository_actions_diverged" formatted="false">"Paikallinen ja etähistoria ovat eriytyneet. Valitse Git-hallinnassa erikseen merge tai rebase."</string>
     <string name="repository_actions_failed" formatted="false">"Toimintoa ei voitu suorittaa loppuun. Tarkista yhteys, tili, luottamus ja kansion käyttöoikeus sekä nykyinen tila ennen uutta yritystä."</string>
     <string name="repository_actions_local_saved" formatted="false">"Paikallinen commit tallennettu; lähetystä ei vahvistettu. Tarkista nykyinen tila ja yritä lähettää kyseinen commit uudelleen."</string>
@@ -1666,11 +1666,11 @@
     <string name="settings_m3_author_email" formatted="false">"Tekijän sähköposti"</string>
     <string name="settings_m3_author_from_account" formatted="false">"GitHub -tililtäsi"</string>
     <string name="settings_m3_author_global_subtitle" formatted="false">"Jokainen holvi ilman omaa tekijäänsä"</string>
-    <string name="settings_m3_author_help_changed" formatted="false">"Lataa uudelleen ennen tallentamista tai vaihdat uudemman tekijän."</string>
+    <string name="settings_m3_author_help_changed" formatted="false">"Lataa uudelleen ennen tallentamista, muuten korvaat uudemman tekijän."</string>
     <string name="settings_m3_author_help_match" formatted="false">"Yhdistä sähköpostiosoitteesi, jota Git käyttää Macissasi, jotta molemmat näkyvät sinun nimelläsi."</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"GitHub:n yksityinen osoite, joten oikea sähköpostisi pysyy piilossa."</string>
-    <string name="settings_m3_author_intro" formatted="false">"Tämän varaston uudet sitoumukset käyttävät tätä nimeä ja sähköpostiosoitetta. Jo tekemäsi sitoumukset säilyttävät niiden kirjoittajan."</string>
-    <string name="settings_m3_author_intro_global" formatted="false">"Varastoidesi uudet sitoumukset käyttävät tätä nimeä ja sähköpostiosoitetta, ellei varasto tallenna omaansa. Jo tekemäsi sitoumukset säilyttävät niiden kirjoittajan."</string>
+    <string name="settings_m3_author_intro" formatted="false">"Tämän holvin uudet commitit käyttävät tätä nimeä ja sähköpostiosoitetta. Jo tekemäsi commitit säilyttävät tekijänsä."</string>
+    <string name="settings_m3_author_intro_global" formatted="false">"Holviesi uudet commitit käyttävät tätä nimeä ja sähköpostiosoitetta, ellei holvi tallenna omiaan. Jo tekemäsi commitit säilyttävät tekijänsä."</string>
     <string name="settings_m3_author_name" formatted="false">"Tekijän nimi"</string>
     <string name="settings_m3_author_override" formatted="false">"Ohitus"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"Päivitys GitSync.md-sovelluksesta"</string>
@@ -1678,13 +1678,13 @@
     <string name="settings_m3_author_preview_title" formatted="false">"Seuraavassa commitissasi lukee"</string>
     <string name="settings_m3_author_reading" formatted="false">"Luetaan tämän holvin Git-määrityksiä…"</string>
     <string name="settings_m3_author_save" formatted="false">"Tallenna tekijä"</string>
-    <string name="settings_m3_author_save_note" formatted="false">"Tallentaminen sulkee tämän sivun. Mitään ei ole sitoutunut."</string>
+    <string name="settings_m3_author_save_note" formatted="false">"Tallentaminen sulkee tämän sivun. Mitään ei commitoida."</string>
     <string name="settings_m3_author_saved_global" formatted="false">"Tallennettu kaikille holveille"</string>
     <string name="settings_m3_author_saved_global_meta">"tässä puhelimessa · ohittaa %1$s"</string>
     <string name="settings_m3_author_saved_vault" formatted="false">"Tallennettu tähän holviin"</string>
     <string name="settings_m3_author_saved_vault_meta">".git/config · ohittaa %1$s"</string>
-    <string name="settings_m3_author_scope" formatted="false">"Vain tämä holvi muuttuu. Muut varastosi säilyttävät oman kirjoittajansa tai käyttävät GitHub-tiliä, jonka kanssa ne synkronoidaan."</string>
-    <string name="settings_m3_author_scope_global" formatted="false">"Varastot, joiden tekijä on tallennettu omaan .git/config-tiedostoon, säilyttävät sen. Voit silti muuttaa yksittäistä holvia sen Holvin asetuksissa."</string>
+    <string name="settings_m3_author_scope" formatted="false">"Vain tämä holvi muuttuu. Muut holvisi säilyttävät oman tekijänsä tai käyttävät GitHub-tiliä, jolla ne synkronoidaan."</string>
+    <string name="settings_m3_author_scope_global" formatted="false">"Holvit, joiden tekijä on tallennettu niiden omaan .git/config-tiedostoon, säilyttävät sen. Voit silti muuttaa yksittäistä holvia sen Holvin asetuksissa."</string>
     <string name="settings_m3_author_use_account" formatted="false">"Käytä sen sijaan GitHub-tiliäni"</string>
     <string name="settings_m3_author_your_account" formatted="false">"GitHub -tilisi"</string>
     <string name="settings_m3_background_on">"päällä · %1$d holvia"</string>
@@ -1699,7 +1699,7 @@
     <string name="settings_m3_bg_connect" formatted="false">"Yhdistä"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Synkronointi ei onnistunut"</string>
     <string name="settings_m3_bg_include_cd">"Sisällytä %1$s Background Synciin"</string>
-    <string name="settings_m3_bg_intro" formatted="false">"Android ajoittaa tarkistukset noin 15 minuutin välein tai myöhemmin liitettävyydestä, akusta ja järjestelmärajoituksista riippuen. Paras yritys, ei koskaan reaaliajassa."</string>
+    <string name="settings_m3_bg_intro" formatted="false">"Android ajoittaa tarkistukset noin 15 minuutin välein tai harvemmin yhteyden, akun ja järjestelmärajoitusten mukaan. Toimii parhaan kyvyn mukaan, ei koskaan reaaliaikaisesti."</string>
     <string name="settings_m3_bg_modes" formatted="false">"Tilat"</string>
     <string name="settings_m3_bg_never" formatted="false">"Se ei koskaan"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Ei vielä ajoja. Android aloittaa ensimmäisen tarkistuksen noin 15 minuutin sisällä."</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_m3_bg_run_review">"%1$s on tarkistettava"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s ohitettu: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s odottaa Wi-Fi-yhteyttä"</string>
-    <string name="settings_m3_bg_vault_missing" formatted="false">"Kansiota ei enää lisätty. Unohda se tai lisää holvi uudelleen."</string>
+    <string name="settings_m3_bg_vault_missing" formatted="false">"Kansio ei ole enää lisättynä. Unohda se tai lisää holvi uudelleen."</string>
     <string name="settings_m3_bg_vault_not_included" formatted="false">"Ei mukana"</string>
     <string name="settings_m3_bg_vaults" formatted="false">"Holvit"</string>
     <string name="settings_m3_bg_wifi" formatted="false">"Wi-Fi-yhteydessä"</string>
@@ -1766,12 +1766,12 @@
     <string name="settings_m3_move_confirm_guidance" formatted="false">"Pidä Obsidian ja muut sovellukset poissa molemmista kansioista, kunnes siirto on valmis."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"Alkuperäinen pysyy palautuskopiona."</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"Siirretäänkö tämä holvi?"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"Tämä menee toiseen tallennusvolyymiin, joten GitSync.md kopioi ja tarkistaa jokaisen tiedoston, ja säilyttää sitten alkuperäisen Siirrettävien palautusten alla, kunnes poistat sen."</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"Tämä siirtyy toiselle tallennustaltiolle, joten GitSync.md kopioi ja tarkistaa jokaisen tiedoston ja säilyttää alkuperäisen kohdassa Siirtojen palautukset, kunnes poistat sen."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"Poimii pysähtymispaikasta"</string>
     <string name="settings_m3_move_from" formatted="false">"Alkaen"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"Siirto keskeytettiin. Jokainen löytämämme kopio säilytetään, kunnes saat sen valmiiksi."</string>
     <string name="settings_m3_move_into" formatted="false">"Kohteeseen"</string>
-    <string name="settings_m3_move_intro" formatted="false">"Siirtää koko varaston: tiedostot, Git historian ja vaiheittaiset muutokset. Sen tili ja sitoumuksen tekijä liikkuvat sen mukana."</string>
+    <string name="settings_m3_move_intro" formatted="false">"Siirtää koko holvin: tiedostot, Git-historian ja indeksiin lisätyt muutokset. Sen tili ja commit-tekijä siirtyvät mukana."</string>
     <string name="settings_m3_move_moving_button" formatted="false">"Siirretään… pidä GitSync.md auki"</string>
     <string name="settings_m3_move_progress" formatted="false">"Holvin asetusten siirtäminen ja tallentaminen…"</string>
     <string name="settings_m3_move_title" formatted="false">"Siirrä holvi"</string>
@@ -1788,25 +1788,25 @@
     <string name="settings_m3_obsidian_before" formatted="false">"Ennen kuin aloitat"</string>
     <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: Yhdistä tämä holvi"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"yhdistetty"</string>
-    <string name="settings_m3_obsidian_empty" formatted="false">"Lisää tai kloonaa varasto ensin laitekansioon. Obsidian ei voi avata sovellusten tallennustilassa olevia varastoja."</string>
-    <string name="settings_m3_obsidian_error" formatted="false">"Obsidian ei voinut muodostaa yhteyttä. Tarkista kansion käyttöoikeus, GitHub HTTPS-kaukosäädin ja varaston tili ja valmistele sitten uusi yhteys."</string>
+    <string name="settings_m3_obsidian_empty" formatted="false">"Lisää tai kloonaa holvi ensin laitekansioon. Obsidian ei voi avata sovelluksen tallennustilassa olevia holveja."</string>
+    <string name="settings_m3_obsidian_error" formatted="false">"Obsidian ei voinut muodostaa yhteyttä. Tarkista kansion käyttöoikeus, GitHubin HTTPS-etäosoite ja holvin tili ja valmistele sitten uusi yhteys."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"Ei yhteyttä"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Unohda yhteys"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md lopettaa valtuustietojen luovuttamisen Obsidian:lle %1$s. Jo tuodut tunnistetiedot Obsidian pysyvät siellä; peruuttaa ne erikseen. Tiedostosi pysyvät paikoillaan."</string>
+    <string name="settings_m3_obsidian_forget_body">"GitSync.md lopettaa tunnistetietojen luovuttamisen Obsidianille (%1$s). Obsidianin jo tuomat tunnistetiedot jäävät sinne; peru ne erikseen. Tiedostosi pysyvät paikoillaan."</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"Unohdetaanko tämä yhteys?"</string>
-    <string name="settings_m3_obsidian_intro" formatted="false">"Anna Obsidian Git -laajennuksen työntää ja vetää tämän holvin GitHub-tilillä. Valtuustiedot salataan täydentävälle laajennukselle, eikä niitä koskaan laita linkkiin."</string>
+    <string name="settings_m3_obsidian_intro" formatted="false">"Anna Obsidian Git -laajennuksen tehdä push ja pull tämän holvin GitHub-tilillä. Tunnistetiedot salataan kumppanilaajennusta varten, eikä niitä koskaan laiteta linkkiin."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Valmistele yhteys"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"Yhteys valmisteltu."</string>
     <string name="settings_m3_obsidian_prepared_open">"Avaa %1$s kohteessa Obsidian ja suorita"</string>
     <string name="settings_m3_obsidian_prepared_tail" formatted="false">". Uusi pyyntö korvaa tämän."</string>
     <string name="settings_m3_obsidian_ready">"Salatut kirjautumistiedot ovat valmiina Obsidian:lle. Obsidian Git voi nyt synkronoida %1$s."</string>
-    <string name="settings_m3_obsidian_req1_body" formatted="false">"Obsidian ja GitSync.md on jaettava yksi laitekansio."</string>
+    <string name="settings_m3_obsidian_req1_body" formatted="false">"Obsidianin ja GitSync.md:n on käytettävä samaa laitekansiota."</string>
     <string name="settings_m3_obsidian_req1_title" formatted="false">"Avaa sama kansio kohteessa Obsidian"</string>
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git ja GitSync.md Connect kohdassa Obsidian › Asetukset."</string>
     <string name="settings_m3_obsidian_req2_title" formatted="false">"Ota käyttöön kaksi yhteisön laajennusta"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"Kun GitHub-tili on valittu holvin yhteyteen."</string>
     <string name="settings_m3_obsidian_req3_title" formatted="false">"Käytä HTTPS GitHub -kaukosäädintä"</string>
-    <string name="settings_m3_obsidian_req4_body" formatted="false">"Valmistellaan vain valtuustietoja, ei tiedostoja tai historiaa."</string>
+    <string name="settings_m3_obsidian_req4_body" formatted="false">"Valmistelu luovuttaa vain tunnistetiedot, ei tiedostoja eikä historiaa."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"Mikään holvissa ei muutu"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian ei avautunut. Kytke GitSync.md Connect päälle Obsidian:ssa ja yritä sitten palata uudelleen."</string>
     <string name="settings_m3_obsidian_subtitle" formatted="false">"Obsidian Git + GitSync.md Connect"</string>
@@ -1815,7 +1815,7 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Odotetaan Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"pois"</string>
     <string name="settings_m3_on" formatted="false">"päällä"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub painallus työntää sovellusta sekunneissa."</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"Push GitHubiin herättelee sovelluksen sekunneissa."</string>
     <string name="settings_m3_perk_nudge_title" formatted="false">"Välittömät pullit Push Syncillä"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Vain pikakelaus. Kaikki poikkeava odottaa sinua."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Hae taustalla"</string>
@@ -1831,24 +1831,24 @@
     <string name="settings_m3_push_connect_sub" formatted="false">"Asenna GitSync.md-sovellus ja valitse arkistot"</string>
     <string name="settings_m3_push_connected" formatted="false">"yhdistetty"</string>
     <string name="settings_m3_push_connection" formatted="false">"GitHub yhteys"</string>
-    <string name="settings_m3_push_err_cancelled" formatted="false">"Yhteys GitHub peruutettiin. Mikään ei muuttunut. Yhdistä uudelleen, kun olet valmis."</string>
+    <string name="settings_m3_push_err_cancelled" formatted="false">"GitHub-yhteys peruutettiin. Mikään ei muuttunut. Yhdistä uudelleen, kun olet valmis."</string>
     <string name="settings_m3_push_err_cancelled_title" formatted="false">"Takaisin GitHubista"</string>
-    <string name="settings_m3_push_err_not_selected" formatted="false">"Mikään tämän puhelimen varasto ei vastaa tätä GitHub repoa ja haaraa. Lisää repo sovelluksen käyttöoikeuksiin GitHub tai tarkista holvin yhteys ja haara."</string>
+    <string name="settings_m3_push_err_not_selected" formatted="false">"Mikään tämän puhelimen holvi ei vastaa tätä GitHub-repoa ja haaraa. Lisää repo sovelluksen käyttöoikeuksiin GitHubissa tai tarkista holvin yhteys ja haara."</string>
     <string name="settings_m3_push_err_not_selected_title" formatted="false">"Tätä repoa ei jaeta sovelluksen kanssa"</string>
     <string name="settings_m3_push_err_owner_title" formatted="false">"Omistajan kirjautuminen vaaditaan"</string>
     <string name="settings_m3_push_example_cd" formatted="false">"Esimerkkiilmoitus"</string>
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · Tietovaraston päivitykset · nyt"</string>
-    <string name="settings_m3_push_example_note" formatted="false">"Yksityinen lukitusnäytössä. Jos holvi oli puhdas, se on jo vedetty, kun näet tämän."</string>
+    <string name="settings_m3_push_example_note" formatted="false">"Yksityinen lukitusnäytössä. Jos holvi oli puhdas, pull on jo tehty, kun näet tämän."</string>
     <string name="settings_m3_push_example_repo" formatted="false">"omistaja/holvi"</string>
     <string name="settings_m3_push_example_title" formatted="false">"Muistutus näyttää tältä"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"Kirjaudu sisään tilin omistajana tai organisaation omistajana. Sovellus säilyttää nykyisen arkiston käyttöoikeutensa."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"Selaimen välilehti avattu. Valitse tili ja mitä varastoja sovellus voi nähdä, ja palaa sitten takaisin. Tämä näyttö tarkistaa uudelleen, kun palaat."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"Viimeistele GitHubissa"</string>
-    <string name="settings_m3_push_intro" formatted="false">"Yhdistä GitSync.md GitHub App ja paina GitHub työntää tätä puhelinta sekunneissa. Puhtaat holvit hakevat ja kelaavat eteenpäin itsestään. Tarkista uudelleen napauttamalla ilmoitusta."</string>
+    <string name="settings_m3_push_intro" formatted="false">"Yhdistä GitSync.md GitHub App, niin push GitHubiin herättelee tätä puhelinta sekunneissa. Puhtaat holvit hakevat ja kelaavat eteenpäin itsestään. Tarkista uudelleen napauttamalla ilmoitusta."</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync ei koskaan"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"Commitit"</string>
-    <string name="settings_m3_push_never_hint" formatted="false">"Paikalliset muutokset ja jaetut historiat odottavat sinua holvissa."</string>
+    <string name="settings_m3_push_never_hint" formatted="false">"Paikalliset muutokset ja eriytyneet historiat odottavat sinua holvissa."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"yhdistää jaetut historiat"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"Vaihtaa haaraa"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"Lähettää muutokset"</string>
@@ -1857,7 +1857,7 @@
     <string name="settings_m3_push_permission" formatted="false">"Salli ilmoitukset kohteelle GitSync.md Android-asetuksissa ja ota sitten Push Sync käyttöön."</string>
     <string name="settings_m3_push_registered" formatted="false">"Tämä puhelin on rekisteröity ilmoituksia varten"</string>
     <string name="settings_m3_push_remove" formatted="false">"Poista"</string>
-    <string name="settings_m3_push_remove_body">"Push Sync lopettaa päivitysten reitityksen osoitteesta @%1$s tähän puhelimeen. GitHub App pysyy asennettuna. Käytä hallintaa GitHub -sovelluksessa muuttaaksesi sen käyttöoikeutta tai poistaaksesi sen."</string>
+    <string name="settings_m3_push_remove_body">"Push Sync lopettaa tilin @%1$s päivitysten reitityksen tähän puhelimeen. GitHub App pysyy asennettuna. Muuta sen käyttöoikeutta tai poista se kohdassa Hallitse GitHubissa."</string>
     <string name="settings_m3_push_remove_title" formatted="false">"Poistetaanko tämä yhteys?"</string>
     <string name="settings_m3_push_result_updated" formatted="false">"Päivitetty kohteesta GitHub"</string>
     <string name="settings_m3_push_stop" formatted="false">"Pysäytä toiminto"</string>
@@ -1882,17 +1882,17 @@
     <string name="settings_m3_sc_links" formatted="false">"Valtuutetut linkit"</string>
     <string name="settings_m3_sc_new_title" formatted="false">"Uusi pikakuvake yhdelle holville"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Ei valtuutettuja linkkejä. Sovellukset, kuten Obsidian tai pikakuvakkeet, voivat pyytää sellaista."</string>
-    <string name="settings_m3_sc_no_shortcuts" formatted="false">"Ei vielä käynnistysohjelman pikanäppäimiä. Valitse holvi ja toiminto yllä."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Avaa Pull kaikista"</string>
+    <string name="settings_m3_sc_no_shortcuts" formatted="false">"Ei vielä aloitusnäytön pikakuvakkeita. Valitse holvi ja toiminto yllä."</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"Avaa Tee pull kaikista"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Tee pull jokaisesta holvista nyt ja katso tulokset"</string>
-    <string name="settings_m3_sc_pin_consent">"Jokainen napautus suoritetaan kerran kysymättä uudelleen. Se pysyy sidottuina %1$s, haaraan %2$s ja tähän tiliin. Jos jokin näistä muuttuu, pikakuvake pysähtyy ja teet uuden. Peruuta se täällä milloin tahansa."</string>
-    <string name="settings_m3_sc_pin_writes">"Sitoutuu \"%1$s\":lla ja lataa kaikki muutokset jokaisella napautuksella."</string>
+    <string name="settings_m3_sc_pin_consent">"Jokainen napautus suorittaa tämän kerran kysymättä uudelleen. Se pysyy sidottuna kohteeseen %1$s, haaraan %2$s ja tähän tiliin. Jos jokin näistä muuttuu, pikakuvake lakkaa toimimasta ja teet uuden. Voit perua sen täällä milloin tahansa."</string>
+    <string name="settings_m3_sc_pin_writes">"Tekee commitin viestillä ”%1$s” ja lähettää kaikki muutokset jokaisella napautuksella."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Kiinnitetyt"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"Tee pull kaikista"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"Jokainen napa vetää jokaisen holvin kerran. Mikään ei ole sitoutunut tai pakotettu. Tulokset odottavat Vedä kaikki."</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"Jokainen napautus tekee pullin kaikista holveista kerran. Mitään ei commitoida eikä pushata. Tulokset odottavat kohdassa Tee pull kaikista."</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"Tee pull kaikista tietovarastoista"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Pull kaikista avaamatta sovellusta"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Tee pull kaikista avaamatta sovellusta"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Vain haku ja fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commitoi ja lähetä"</string>
     <string name="settings_m3_sc_push_sub" formatted="false">"Commitoi jokaisen muutoksen ja lähettää sen sitten"</string>
@@ -1912,14 +1912,14 @@
     <string name="settings_m3_sc_status_sub" formatted="false">"Ei verkkoa. Näyttää mikä muuttui."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Synkronoi"</string>
     <string name="settings_m3_sc_sync_sub" formatted="false">"Tee ensin pull, sitten commit ja push"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"vedä alas Pika-asetukset › Muokkaa › vedä sisään Vedä kaikki."</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"vedä alas Pika-asetukset › Muokkaa › vedä mukaan Tee pull kaikista."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"Ruutu:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widget ja pikakuvakkeet"</string>
     <string name="settings_m3_sc_upstream">"Upstream %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Odotetaan käynnistintä"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"paina pitkään aloitusnäyttöäsi › Widgetit › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Widget:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"Vaiheuttaa jokaisen muutoksen, sitoutuu tarvittaessa ja lataa sitten. Ristiriidat, jaettu historia tai ensin liikkunut kaukosäädin pysäyttävät sen, ja epäonnistunut lataus säilyttää uuden sitoumuksen."</string>
+    <string name="settings_m3_sc_writes" formatted="false">"Lisää jokaisen muutoksen indeksiin, tekee tarvittaessa commitin ja lähettää sen. Ristiriidat, eriytynyt historia tai ensin edennyt etätietovarasto pysäyttävät toiminnon, ja epäonnistunut lähetys säilyttää uuden commitin."</string>
     <string name="settings_m3_shortcuts" formatted="false">"Widgetin ja käynnistimen pikakuvakkeet"</string>
     <string name="settings_m3_sign_out" formatted="false">"Kirjaudu ulos"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"SSH palvelimet"</string>
@@ -1934,17 +1934,17 @@
     <string name="settings_m3_title" formatted="false">"Asetukset"</string>
     <string name="settings_m3_unlocked" formatted="false">"Avattu"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"Avaa Obsidian aamulla, ja kaikki on jo paikallaan."</string>
-    <string name="settings_m3_upgrade_illustration" formatted="false">"Lukittu puhelin vetämällä ja työntämällä GitHub yön aikana"</string>
+    <string name="settings_m3_upgrade_illustration" formatted="false">"Lukittu puhelin tekee yön aikana pullia ja pushia GitHubin kanssa"</string>
     <string name="settings_m3_upgrade_last_run">"%1$s · pull %2$d · push %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"lukittu puhelin"</string>
-    <string name="settings_m3_upgrade_note" formatted="false">"Mukana GitSync.md. Android päättää, milloin taustatyö suoritetaan; se on paras yritys. Virransäästö voi viivästyttää sitä."</string>
+    <string name="settings_m3_upgrade_note" formatted="false">"Sisältyy GitSync.md:hen. Android päättää, milloin taustatyö suoritetaan; se toimii parhaan kyvyn mukaan. Virransäästö voi viivästyttää sitä."</string>
     <string name="settings_m3_upgrade_pull" formatted="false">"Hae taustalla"</string>
     <string name="settings_m3_upgrade_push" formatted="false">"Commitoi ja lähetä myös muokkaukseni"</string>
     <string name="settings_m3_upgrade_title" formatted="false">"Synkronoi\nnukkuessasi."</string>
     <string name="settings_m3_upgrade_turn_on" formatted="false">"Ota Background Sync käyttöön"</string>
     <string name="settings_m3_vault_check_ok" formatted="false">"OK"</string>
     <string name="settings_m3_vault_delete_action" formatted="false">"Poista"</string>
-    <string name="settings_m3_vault_delete_body" formatted="false">"Poistaa tämän kansion, sen tiedostot ja sen Git-historian tästä puhelimesta. Kaikki, mitä ei ole välitetty GitHub, menetetään."</string>
+    <string name="settings_m3_vault_delete_body" formatted="false">"Poistaa tämän kansion, sen tiedostot ja sen Git-historian tästä puhelimesta. Kaikki, mitä ei ole pushattu GitHubiin, menetetään."</string>
     <string name="settings_m3_vault_delete_title" formatted="false">"Poistetaanko holvi ja tiedostot?"</string>
     <string name="settings_m3_vault_display_name" formatted="false">"Näyttönimi"</string>
     <string name="settings_m3_vault_display_name_hint" formatted="false">"Jätä tyhjäksi, jos haluat käyttää holvin omaa nimeä."</string>
@@ -1992,7 +1992,7 @@
     <string name="ssh_hide_private_key" formatted="false">"Piilota yksityinen avain"</string>
     <string name="ssh_m3_changed_title" formatted="false">"SSH-palvelimen avain on muuttunut"</string>
     <string name="ssh_m3_changed_warning" formatted="false">"Vaihtunut avain voi tarkoittaa, että joku esiintyy palvelimena. Tarkista uusi sormenjälki sen omistajalta ennen kuin vaihdat luottamuksen."</string>
-    <string name="ssh_m3_compare" formatted="false">"Vertaa sitä palvelimen omistajan julkaisemaan isäntäavaimeen SSH, ennen kuin luotat siihen."</string>
+    <string name="ssh_m3_compare" formatted="false">"Vertaa sitä palvelimen omistajan julkaisemaan SSH-isäntäavaimeen, ennen kuin luotat siihen."</string>
     <string name="ssh_m3_empty" formatted="false">"Ei luotettuja SSH-palvelimia"</string>
     <string name="ssh_m3_error_save" formatted="false">"SSH-palvelimen luottamusta ei voitu tallentaa. Tarkista sormenjälki uudelleen ennen kuin yrität uudelleen."</string>
     <string name="ssh_m3_forget" formatted="false">"Unohda"</string>
@@ -2109,7 +2109,7 @@
     <string name="ui_1_s_local_commits_2_s_upstream_commits_77dc6fa8">"%1$s paikallista committia · %2$s ylävirran committia"</string>
     <string name="ui_1_vault_c39776f1" formatted="false">"1 holvi"</string>
     <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"2/3 lähetetty"</string>
-    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 muutosta ei ole vielä tehty. Sitoudu tai kätke ne ennen haaraa vaihtamista."</string>
+    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 muutosta ei ole vielä commitoitu. Tee niistä commit tai stash ennen haaran vaihtamista."</string>
     <string name="ui_3_held_f454ab2b" formatted="false">"↑3 pidossa"</string>
     <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 pushattavana"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 synkronoituna · tarkistettu 2 minuuttia sitten"</string>
@@ -2247,7 +2247,7 @@
     <string name="ui_reload_author_18a711d8" formatted="false">"Lataa tekijä uudelleen"</string>
     <string name="ui_reload_connection_ceed2dae" formatted="false">"Lataa yhteys uudelleen"</string>
     <string name="ui_reload_from_disk_d4288839" formatted="false">"Lataa uudelleen levyltä"</string>
-    <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"Remote ei ole tehnyt uusia sitoumuksia · haettu 2 min sitten"</string>
+    <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"Etätietovarastossa ei ole uusia committeja · haettu 2 min sitten"</string>
     <string name="ui_remove_1_s_e4dd7c24">"Poistetaanko %1$s?"</string>
     <string name="ui_remove_1_s_this_removes_it_from_gitsync_md_0a6b198d">"Poistetaanko ”%1$s”?\n\nTämä poistaa sen GitSync.md:stä. Kaikki paikalliset tiedostot ja Git-historia jäävät tälle laitteelle, ja voit yhdistää sen myöhemmin uudelleen. Etärepositorio ei muutu."</string>
     <string name="ui_remove_all_custom_endpoint_approvals_and_t_ffc30a9e" formatted="false">"Poista kaikki mukautettujen päätepisteiden hyväksynnät ja niiden tallennetut tunnistetiedot tältä laitteelta. Jokainen päätepiste ja siirtosuunta on tarkistettava uudelleen."</string>
@@ -2300,7 +2300,7 @@
     <string name="ui_the_previous_github_account_is_disconnecte_628a1f8c" formatted="false">"Aiemman GitHub-tilin yhteys on katkaistu. Valitse yhdistetty tili tai toinen todennustapa."</string>
     <string name="ui_the_replayed_local_commit_deletes_this_fil_ab00656d" formatted="false">"Toistettava paikallinen commit poistaa tämän tiedoston."</string>
     <string name="ui_the_review_changed_cancel_and_refresh_serv_c7ee804c" formatted="false">"Tarkistuksen tiedot muuttuivat. Peruuta ja päivitä palvelimen lukitukset."</string>
-    <string name="ui_these_files_go_back_to_how_they_were_in_a4_02e3cd66" formatted="false">"Nämä tiedostot palaavat entiseen tapaan tiedostossa a41c9e2."</string>
+    <string name="ui_these_files_go_back_to_how_they_were_in_a4_02e3cd66" formatted="false">"Nämä tiedostot palaavat tilaan, jossa ne olivat commitissa a41c9e2."</string>
     <string name="ui_this_history_entry_is_unavailable_c2c9f4e0" formatted="false">"Tämä historiamerkintä ei ole käytettävissä."</string>
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"Tämä poistaa toisen yhteyden lukituksen. Sovi asiasta omistajan kanssa ennen jatkamista."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"Tämä tietovarasto käyttää julkista pääsyä, kunnes valitset todennuksen uudelleen. Kirjautunutta GitHub-tiliäsi ei käytetä siihen. Fetch- ja push-osoitteet säilyvät ennallaan."</string>
@@ -2408,7 +2408,7 @@
     <string name="vault_l10n_volume_unavailable" formatted="false">"Tämä tallennusväline ei ole käytettävissä"</string>
     <string name="vault_l10n_volume_unavailable_reconnect" formatted="false">"Tämä tallennusväline ei ole käytettävissä. Yhdistä se uudelleen ja valitse kansio uudelleen."</string>
     <string name="vault_m3_as_author">"nimellä %1$s · %2$s"</string>
-    <string name="vault_m3_branch_pushed">"Siirsi sitoumuksesi uuteen haaraan %1$s"</string>
+    <string name="vault_m3_branch_pushed">"Committisi pushattiin uuteen haaraan %1$s"</string>
     <string name="vault_m3_cancel" formatted="false">"Peruuta"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"Tarkista muutokset"</string>
     <string name="vault_m3_checking" formatted="false">"Tarkistetaan…"</string>
@@ -2422,7 +2422,7 @@
     <string name="vault_m3_committing" formatted="false">"Commitoidaan…"</string>
     <string name="vault_m3_days_ago">"%1$d pv sitten"</string>
     <string name="vault_m3_deleted_path">"%1$s (poistettu)"</string>
-    <string name="vault_m3_discard_body">"Nämä tiedostot palaavat entiseen tapaan tiedostossa %1$s. Sittemmin tähän puhelimeen tehdyt muokkaukset ovat kadonneet lopullisesti."</string>
+    <string name="vault_m3_discard_body">"Nämä tiedostot palaavat tilaan, jossa ne olivat commitissa %1$s. Sen jälkeen tässä puhelimessa tehdyt muokkaukset menetetään pysyvästi."</string>
     <string name="vault_m3_dismiss" formatted="false">"Ohita"</string>
     <string name="vault_m3_download_progress" formatted="false">"Latauksen edistyminen"</string>
     <string name="vault_m3_effect_delete" formatted="false">"poista uusi tiedosto"</string>
@@ -2437,7 +2437,7 @@
     <string name="vault_m3_latest_commit" formatted="false">"Uusin commit"</string>
     <string name="vault_m3_leave_note" formatted="false">"Voit poistua tältä näytöltä. Synkronointi jatkuu ja näyttää edistymisen ilmoituksessa."</string>
     <string name="vault_m3_merge" formatted="false">"yhdistä"</string>
-    <string name="vault_m3_merge_conflicts" formatted="false">"Poimitaan löydetyt ristiriidat. Ratkaise ne ja työnnä sitten."</string>
+    <string name="vault_m3_merge_conflicts" formatted="false">"Pull löysi ristiriitoja. Ratkaise ne ja tee sitten push."</string>
     <string name="vault_m3_message" formatted="false">"Viesti"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
     <string name="vault_m3_minutes_ago">"%1$d min sitten"</string>
@@ -2449,7 +2449,7 @@
     <string name="vault_m3_objects_received">"%1$d / %2$d objektia vastaanotettu"</string>
     <string name="vault_m3_objects_sent">"%1$d / %2$d objektia lähetetty"</string>
     <string name="vault_m3_only_on_phone" formatted="false">"Vain tässä puhelimessa"</string>
-    <string name="vault_m3_overlap_body" formatted="false">"Molemmat osapuolet editoivat samoja tiedostoja. Vetäminen voi pysähtyä konfliktiin, jonka voit ratkaista."</string>
+    <string name="vault_m3_overlap_body" formatted="false">"Molemmat puolet muokkasivat samoja tiedostoja. Pull voi pysähtyä ristiriitaan, joka sinun on ratkaistava."</string>
     <string name="vault_m3_preparing" formatted="false">"Valmistellaan…"</string>
     <string name="vault_m3_pull" formatted="false">"Pull"</string>
     <string name="vault_m3_pull_then_push" formatted="false">"Tee pull heidän muutoksistaan ja pushaa"</string>
@@ -2481,7 +2481,7 @@
     <string name="vault_m3_suggest_delete">"Poista %1$s"</string>
     <string name="vault_m3_suggest_update">"Päivitä %1$s"</string>
     <string name="vault_m3_suggested" formatted="false">"Suositeltu erotuksesta"</string>
-    <string name="vault_m3_sync_cancelled" formatted="false">"Synkronointi peruutettu. Kaikki jo tehty jää tähän puhelimeen."</string>
+    <string name="vault_m3_sync_cancelled" formatted="false">"Synkronointi peruutettu. Kaikki jo commitoitu jää tähän puhelimeen."</string>
     <string name="vault_m3_sync_failed" formatted="false">"Synkronointi pysäytetty"</string>
     <string name="vault_m3_tap_for_diff" formatted="false">"napauta tiedostoa nähdäksesi eron"</string>
     <string name="vault_m3_time_left">"~%1$s jäljellä"</string>
@@ -2499,13 +2499,13 @@
     <string name="widget_m3_days_ago">"%1$d pv sitten"</string>
     <string name="widget_m3_hours_ago">"%1$d t sitten"</string>
     <string name="widget_m3_in_sync" formatted="false">"Synkronoitu"</string>
-    <string name="widget_m3_list_description" formatted="false">"Holvisi, mitä jokaisen on painettava, ja Vedä kaikki -painike."</string>
+    <string name="widget_m3_list_description" formatted="false">"Holvisi, kunkin pushattavat muutokset ja Tee pull kaikista -painike."</string>
     <string name="widget_m3_list_name" formatted="false">"Holvit"</string>
     <string name="widget_m3_minutes_ago">"%1$d min sitten"</string>
-    <string name="widget_m3_no_vaults" formatted="false">"Ei vielä varastoja. Avaa GitSync.md ja lisää yksi."</string>
+    <string name="widget_m3_no_vaults" formatted="false">"Ei vielä holveja. Avaa GitSync.md ja lisää yksi."</string>
     <string name="widget_m3_now" formatted="false">"nyt"</string>
     <string name="widget_m3_pull_all_repositories" formatted="false">"Tee pull kaikista tietovarastoista"</string>
-    <string name="widget_m3_vault_description" formatted="false">"Yksi holvi ja kuinka monta muutosta sen on painettava."</string>
+    <string name="widget_m3_vault_description" formatted="false">"Yksi holvi ja kuinka monta muutosta sillä on pushattavana."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Tämä holvi ei ole enää tässä puhelimessa."</string>
     <string name="widget_m3_vault_name" formatted="false">"Holvi"</string>
     <string name="widget_m3_vault_widget" formatted="false">"Holvi-widget"</string>
@@ -2535,15 +2535,15 @@
     </plurals>
     <plurals name="adaptive_changes_on_phone">
         <item quantity="one">"%1$s muutos tässä puhelimessa"</item>
-        <item quantity="other">"%1$s muutokset tässä puhelimessa"</item>
+        <item quantity="other">"%1$s muutosta tässä puhelimessa"</item>
     </plurals>
     <plurals name="adaptive_changes_on_tablet">
         <item quantity="one">"%1$s muutos tässä tabletissa"</item>
-        <item quantity="other">"%1$s muutokset tässä tabletissa"</item>
+        <item quantity="other">"%1$s muutosta tässä tabletissa"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="one">"Tee %1$d muutos"</item>
-        <item quantity="other">"Tee %1$d muutoksia"</item>
+        <item quantity="one">"Commitoi %1$d muutos"</item>
+        <item quantity="other">"Commitoi %1$d muutosta"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
         <item quantity="one">"Yhdistetään %1$s · %2$d ristiriita jäljellä"</item>
@@ -2558,16 +2558,16 @@
         <item quantity="other">"%1$d muokataan"</item>
     </plurals>
     <plurals name="adaptive_split_live">
-        <item quantity="one">"%1$s muuta · live"</item>
-        <item quantity="other">"%1$s muutokset · live"</item>
+        <item quantity="one">"%1$s muutos · live"</item>
+        <item quantity="other">"%1$s muutosta · live"</item>
     </plurals>
     <plurals name="adaptive_vaults_need_you">
         <item quantity="one">"%1$d tarvitsee sinua"</item>
-        <item quantity="other">"%1$d tarvitsemme sinua"</item>
+        <item quantity="other">"%1$d tarvitsee sinua"</item>
     </plurals>
     <plurals name="add_accounts_signed_in">
         <item quantity="one">"Asetukset · %1$d kirjautunut sisään"</item>
-        <item quantity="other">"Asetukset · %1$d kirjautunut sisään"</item>
+        <item quantity="other">"Asetukset · %1$d kirjautunutta"</item>
     </plurals>
     <plurals name="add_clone_files">
         <item quantity="one">"%1$d tiedosto"</item>
@@ -2578,16 +2578,16 @@
         <item quantity="other">"%1$d tiedostoa"</item>
     </plurals>
     <plurals name="add_local_folders">
-        <item quantity="one">"%1$d-kansio"</item>
+        <item quantity="one">"%1$d kansio"</item>
         <item quantity="other">"%1$d kansiota"</item>
     </plurals>
     <plurals name="add_way_github_repos">
         <item quantity="one">"%1$d repo · yksityinen mukana"</item>
-        <item quantity="other">"%1$d repot · yksityinen mukana"</item>
+        <item quantity="other">"%1$d repoa · yksityiset mukana"</item>
     </plurals>
     <plurals name="add_way_github_repos_public">
         <item quantity="one">"%1$d repo"</item>
-        <item quantity="other">"%1$d repos"</item>
+        <item quantity="other">"%1$d repoa"</item>
     </plurals>
     <plurals name="dialogs_error_merge_conflicts">
         <item quantity="one">"Yhdistämisessä on %1$d ratkaisematon ristiriita.\n\nRatkaise se ennen yhdistämisen viimeistelyä."</item>
@@ -2602,36 +2602,36 @@
         <item quantity="other">"%1$d riviä muutettu"</item>
     </plurals>
     <plurals name="files_m3_items">
-        <item quantity="one">"%1$d tuote"</item>
-        <item quantity="other">"%1$d tuotetta"</item>
+        <item quantity="one">"%1$d kohde"</item>
+        <item quantity="other">"%1$d kohdetta"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
         <item quantity="one">"%1$d uusi vahvistus %2$s, ja tällä puhelimella on sitoumuksia, joita se ei ole työntänyt. Avaa Muutokset-välilehti ja vedä ne sisään."</item>
-        <item quantity="other">"%1$d uusia sitoumuksia %2$s, ja tällä puhelimella on sitoumuksia, joita se ei ole työntänyt. Avaa Muutokset-välilehti ja vedä ne sisään."</item>
+        <item quantity="other">"%1$d uutta committia kohteessa %2$s, ja tässä puhelimessa on committeja, joita ei ole pushattu. Avaa Muutokset-välilehti ja tee pull."</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
-        <item quantity="one">"%1$d uusi sitoumus %2$s. Vahvista tai hylkää paikalliset muutokset Muutokset-välilehdessä ja synkronoi sitten uudelleen."</item>
-        <item quantity="other">"%1$d uusia sitoumuksia %2$s. Vahvista tai hylkää paikalliset muutokset Muutokset-välilehdessä ja synkronoi sitten uudelleen."</item>
+        <item quantity="one">"%1$d uusi commit kohteessa %2$s. Tee paikallisista muutoksista commit tai hylkää ne Muutokset-välilehdellä ja synkronoi sitten uudelleen."</item>
+        <item quantity="other">"%1$d uutta committia kohteessa %2$s. Tee paikallisista muutoksista commit tai hylkää ne Muutokset-välilehdellä ja synkronoi sitten uudelleen."</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
-        <item quantity="one">"Vaihto %1$s korvaisi tämän puhelimen tiedostot. %2$d sitoutumaton muutoksesi tarvitsee ensin turvallisen paikan."</item>
-        <item quantity="other">"Vaihto %1$s korvaisi tämän puhelimen tiedostot. %2$d sitomattomat muutokset tarvitsevat ensin turvallisen paikan."</item>
+        <item quantity="one">"Vaihto kohteeseen %1$s korvaisi tämän puhelimen tiedostot. %2$d commitoimaton muutoksesi tarvitsee ensin turvallisen paikan."</item>
+        <item quantity="other">"Vaihto kohteeseen %1$s korvaisi tämän puhelimen tiedostot. %2$d commitoimatonta muutostasi tarvitsee ensin turvallisen paikan."</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
-        <item quantity="one">"%1$d commit %2$s ei sisällä"</item>
-        <item quantity="other">"%1$d sitoutuu %2$s ei sisällä"</item>
+        <item quantity="one">"%1$d commit, jota %2$s ei sisällä"</item>
+        <item quantity="other">"%1$d committia, joita %2$s ei sisällä"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
         <item quantity="one">"%1$d ratkaistava ristiriita."</item>
-        <item quantity="other">"%1$d ratkaistava ristiriita."</item>
+        <item quantity="other">"%1$d ratkaistavaa ristiriitaa."</item>
     </plurals>
     <plurals name="git_m3_continue_resolve">
-        <item quantity="one">"Jatka perustamista · ratkaise %1$d lisää"</item>
-        <item quantity="other">"Jatka perustamista · ratkaise %1$d lisää"</item>
+        <item quantity="one">"Jatka rebasea · ratkaise vielä %1$d"</item>
+        <item quantity="other">"Jatka rebasea · ratkaise vielä %1$d"</item>
     </plurals>
     <plurals name="git_m3_dirty_note">
-        <item quantity="one">"%1$d muutosta ei ole vielä tehty. Sitoudu tai piilota se ennen haaran vaihtamista."</item>
-        <item quantity="other">"%1$d muutoksia ei ole vielä tehty. Sitoudu tai kätke ne ennen haaraa vaihtamista."</item>
+        <item quantity="one">"%1$d muutosta ei ole vielä commitoitu. Tee siitä commit tai stash ennen haaran vaihtamista."</item>
+        <item quantity="other">"%1$d muutosta ei ole vielä commitoitu. Tee niistä commit tai stash ennen haaran vaihtamista."</item>
     </plurals>
     <plurals name="git_m3_files">
         <item quantity="one">"%1$d tiedosto"</item>
@@ -2642,52 +2642,52 @@
         <item quantity="other">"%1$d haaraa"</item>
     </plurals>
     <plurals name="git_m3_n_commits_history">
-        <item quantity="one">"%1$d historian sitominen"</item>
-        <item quantity="other">"%1$d sitoo historiaa"</item>
+        <item quantity="one">"%1$d commit historiassa"</item>
+        <item quantity="other">"%1$d committia historiassa"</item>
     </plurals>
     <plurals name="git_m3_n_stashes">
-        <item quantity="one">"%1$d säilytys"</item>
-        <item quantity="other">"%1$d salassa"</item>
+        <item quantity="one">"%1$d stash"</item>
+        <item quantity="other">"%1$d stashia"</item>
     </plurals>
     <plurals name="git_m3_n_tags">
-        <item quantity="one">"%1$d -tunniste"</item>
-        <item quantity="other">"%1$d tunnisteet"</item>
+        <item quantity="one">"%1$d tagi"</item>
+        <item quantity="other">"%1$d tagia"</item>
     </plurals>
     <plurals name="git_m3_notes_attachments">
         <item quantity="one">"%1$d muistiinpano tai liite"</item>
-        <item quantity="other">"%1$d muistiinpanot ja liitteet"</item>
+        <item quantity="other">"%1$d muistiinpanoa ja liitettä"</item>
     </plurals>
     <plurals name="git_m3_push_commits">
-        <item quantity="one">"Paina %1$d vahvista"</item>
-        <item quantity="other">"Push %1$d sitoutuu"</item>
+        <item quantity="one">"Pushaa %1$d commit"</item>
+        <item quantity="other">"Pushaa %1$d committia"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
-        <item quantity="one">"%1$d paikallinen sitoumuksesi toistetaan tarkistettuun ylävirtaan, ja se voi saada uuden tunnuksen. Rebase pysyy tässä puhelimessa. Työntäminen on erillinen vaihe."</item>
-        <item quantity="other">"Paikalliset %1$d-sitoumuksesi toistetaan tarkistettuihin ylävirtaan, ja ne voivat saada uusia tunnuksia. Rebase pysyy tässä puhelimessa. Työntäminen on erillinen vaihe."</item>
+        <item quantity="one">"%1$d paikallinen commitisi toistetaan tarkistetun etähaaran päälle, ja se voi saada uuden tunnisteen. Rebase pysyy tässä puhelimessa. Push on erillinen vaihe."</item>
+        <item quantity="other">"%1$d paikallista committiasi toistetaan tarkistetun etähaaran päälle, ja ne voivat saada uudet tunnisteet. Rebase pysyy tässä puhelimessa. Push on erillinen vaihe."</item>
     </plurals>
     <plurals name="git_m3_rebase_done_meta">
-        <item quantity="one">"%1$d sitoudu nyt %2$s:n päälle · uudet tunnukset · ei työnnetty"</item>
-        <item quantity="other">"%1$d sitoutuu nyt %2$s:n päälle · uudet tunnukset · ei työnnetty"</item>
+        <item quantity="one">"%1$d commit nyt haaran %2$s päällä · uudet tunnisteet · ei pushattu"</item>
+        <item quantity="other">"%1$d committia nyt haaran %2$s päällä · uudet tunnisteet · ei pushattu"</item>
     </plurals>
     <plurals name="git_m3_rebase_put_on_top">
-        <item quantity="one">"Aseta %1$d sitoumus kaukosäätimen päälle."</item>
-        <item quantity="other">"Aseta %1$d-sitoumukset kaukosäätimen päälle."</item>
+        <item quantity="one">"Aseta %1$d commitisi etähaaran päälle."</item>
+        <item quantity="other">"Aseta %1$d committiasi etähaaran päälle."</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="one">"Tallenna %1$d muutos"</item>
-        <item quantity="other">"Tallenna %1$d muutokset"</item>
+        <item quantity="one">"Siirrä %1$d muutos stashiin"</item>
+        <item quantity="other">"Siirrä %1$d muutosta stashiin"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
-        <item quantity="one">"Kirjattu %1$d vaihda nimellä Stash@{0}."</item>
-        <item quantity="other">"Kirjattu %1$d muuttuu nimellä Stash@{0}."</item>
+        <item quantity="one">"%1$d muutos siirrettiin stashiin nimellä stash@{0}."</item>
+        <item quantity="other">"%1$d muutosta siirrettiin stashiin nimellä stash@{0}."</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
-        <item quantity="one">"%1$s sitomaton muutos"</item>
-        <item quantity="other">"%1$s sitomattomat muutokset"</item>
+        <item quantity="one">"%1$s commitoimaton muutos"</item>
+        <item quantity="other">"%1$s commitoimatonta muutosta"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_plain">
-        <item quantity="one">"%1$d sitomaton muokkaus tavallisena tiedostona"</item>
-        <item quantity="other">"%1$d sitomattomia muokkauksia, tavallisina tiedostoina"</item>
+        <item quantity="one">"%1$d commitoimaton muokkaus tavallisena tiedostona"</item>
+        <item quantity="other">"%1$d commitoimatonta muokkausta tavallisina tiedostoina"</item>
     </plurals>
     <plurals name="gitops_merge_stopped_conflicts">
         <item quantity="one">"Merge pysäytetty: %1$s (%2$d ristiriita)"</item>
@@ -2706,28 +2706,28 @@
         <item quantity="other">"%1$d nykyistä tiedostoa säilyttää erikseen valitun seuranta-asetuksensa."</item>
     </plurals>
     <plurals name="lfs_m3_downloading">
-        <item quantity="one">"Ladataan %1$d tiedostoa"</item>
+        <item quantity="one">"Ladataan %1$d tiedosto"</item>
         <item quantity="other">"Ladataan %1$d tiedostoa"</item>
     </plurals>
     <plurals name="lfs_m3_endpoints_subtitle">
         <item quantity="one">"Asetukset · %1$d hyväksytty"</item>
-        <item quantity="other">"Asetukset · %1$d hyväksytty"</item>
+        <item quantity="other">"Asetukset · %1$d hyväksyttyä"</item>
     </plurals>
     <plurals name="lfs_m3_ext_affected">
         <item quantity="one">"%1$d tiedosto siirtyy LFS:ään"</item>
-        <item quantity="other">"%1$d tiedostot siirretään LFS:ään"</item>
+        <item quantity="other">"%1$d tiedostoa siirtyy LFS:ään"</item>
     </plurals>
     <plurals name="lfs_m3_file_count">
         <item quantity="one">"%1$d tiedosto"</item>
         <item quantity="other">"%1$d tiedostoa"</item>
     </plurals>
     <plurals name="lfs_m3_stored_files">
-        <item quantity="one">"tiedostossa %1$d"</item>
+        <item quantity="one">"%1$d tiedostossa"</item>
         <item quantity="other">"%1$d tiedostossa"</item>
     </plurals>
     <plurals name="lfs_m3_track_files">
-        <item quantity="one">"Seuraa %1$d-tiedostoa LFS:llä"</item>
-        <item quantity="other">"Seuraa %1$d tiedostoja LFS:llä"</item>
+        <item quantity="one">"Seuraa %1$d tiedosto LFS:llä"</item>
+        <item quantity="other">"Seuraa %1$d tiedostoa LFS:llä"</item>
     </plurals>
     <plurals name="lfs_restored_files">
         <item quantity="one">"Palautettiin %1$d tiedosto."</item>
@@ -2739,7 +2739,7 @@
     </plurals>
     <plurals name="m3home_auth_waiting">
         <item quantity="one">"%1$d holvi odottaa."</item>
-        <item quantity="other">"%1$d holvit odottavat."</item>
+        <item quantity="other">"%1$d holvia odottaa."</item>
     </plurals>
     <plurals name="m3home_badge_edited">
         <item quantity="one">"%1$d muokattu"</item>
@@ -2747,18 +2747,18 @@
     </plurals>
     <plurals name="m3home_headline_attention">
         <item quantity="one">"%1$d holvi"</item>
-        <item quantity="other">"%1$d holvit"</item>
+        <item quantity="other">"%1$d holvia"</item>
     </plurals>
     <plurals name="m3home_headline_attention_accent">
         <item quantity="one">"%1$s tarvitsee sinua."</item>
-        <item quantity="other">"%1$s tarvitsemme sinua."</item>
+        <item quantity="other">"%1$s tarvitsee sinua."</item>
     </plurals>
     <plurals name="m3home_headline_ready">
         <item quantity="one">"%1$d holvi"</item>
-        <item quantity="other">"%1$d holvit"</item>
+        <item quantity="other">"%1$d holvia"</item>
     </plurals>
     <plurals name="m3home_sync_nothing_local">
-        <item quantity="other">"Ei mitään synkronoitavaa. Nämä %1$d-varastot ovat vain paikallisia (ei etäkäyttöä)."</item>
+        <item quantity="other">"Ei mitään synkronoitavaa. Nämä %1$d holvia ovat vain paikallisia (ei etätietovarastoa)."</item>
         <item quantity="one">"Ei synkronoitavaa. %1$d holvi on vain paikallinen (ei etäyhteyttä)."</item>
     </plurals>
     <plurals name="move_plan_summary">
@@ -2766,28 +2766,28 @@
         <item quantity="other">"%1$s tiedostoa Git-metatiedot mukaan lukien · %2$s"</item>
     </plurals>
     <plurals name="notification_m3_commits">
-        <item quantity="one">"%1$d commit vedettiin taustalla."</item>
-        <item quantity="other">"%1$d sitoutuu taustalla."</item>
+        <item quantity="one">"%1$d commit pullattiin taustalla."</item>
+        <item quantity="other">"%1$d committia pullattiin taustalla."</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="one">"%1$d sitoutuminen kohteesta %2$s vedettynä taustalla."</item>
-        <item quantity="other">"%1$d sitoutuu lähteestä %2$s, joka on vedetty taustalla."</item>
+        <item quantity="one">"%1$d commit käyttäjältä %2$s pullattiin taustalla."</item>
+        <item quantity="other">"%1$d committia käyttäjältä %2$s pullattiin taustalla."</item>
     </plurals>
     <plurals name="pullall_m3_checked_repositories">
-        <item quantity="one">"%1$d / %2$d arkisto tarkistettu"</item>
-        <item quantity="other">"%1$d / %2$d arkistosta tarkistettu"</item>
+        <item quantity="one">"%1$d / %2$d tietovarasto tarkistettu"</item>
+        <item quantity="other">"%1$d / %2$d tietovarastosta tarkistettu"</item>
     </plurals>
     <plurals name="pullall_m3_checked_vaults">
-        <item quantity="one">"%1$d / %2$d varastosta tarkistettu"</item>
-        <item quantity="other">"%1$d/%2$d varastosta tarkistettu"</item>
+        <item quantity="one">"%1$d / %2$d holvista tarkistettu"</item>
+        <item quantity="other">"%1$d / %2$d holvista tarkistettu"</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
-        <item quantity="one">"Päivitetty kaukosäätimestä · ↓%1$d vahvista"</item>
-        <item quantity="other">"Päivitetty kaukosäätimestä · ↓%1$d sitoutuu"</item>
+        <item quantity="one">"Päivitetty etätietovarastosta · ↓%1$d commit"</item>
+        <item quantity="other">"Päivitetty etätietovarastosta · ↓%1$d committia"</item>
     </plurals>
     <plurals name="pullall_m3_vaults">
         <item quantity="one">"%1$d holvi"</item>
-        <item quantity="other">"%1$d holvit"</item>
+        <item quantity="other">"%1$d holvia"</item>
     </plurals>
     <plurals name="rebase_additional_blocked_paths">
         <item quantity="one">"%1$d muu estynyt polku ei näy."</item>
@@ -2811,35 +2811,35 @@
     </plurals>
     <plurals name="settings_m3_bg_included">
         <item quantity="one">"%1$d holvi mukana"</item>
-        <item quantity="other">"%1$d holvit mukana"</item>
+        <item quantity="other">"%1$d holvia mukana"</item>
     </plurals>
     <plurals name="settings_m3_bg_run_quiet">
         <item quantity="one">"%1$d holvi, ei mitään uutta"</item>
-        <item quantity="other">"%1$d holvit, ei mitään uutta"</item>
+        <item quantity="other">"%1$d holvia, ei mitään uutta"</item>
     </plurals>
     <plurals name="settings_m3_debug_errors_day">
         <item quantity="one">"%1$d virhe 24 tunnissa"</item>
-        <item quantity="other">"%1$d virheitä 24 tunnissa"</item>
+        <item quantity="other">"%1$d virhettä 24 tunnissa"</item>
     </plurals>
     <plurals name="settings_m3_entries">
         <item quantity="one">"%1$d merkintä"</item>
         <item quantity="other">"%1$d merkintää"</item>
     </plurals>
     <plurals name="settings_m3_push_connections">
-        <item quantity="one">"%1$d GitHub yhteys · päällä"</item>
-        <item quantity="other">"%1$d GitHub liitännät · päällä"</item>
+        <item quantity="one">"%1$d GitHub-yhteys · päällä"</item>
+        <item quantity="other">"%1$d GitHub-yhteyttä · päällä"</item>
     </plurals>
     <plurals name="settings_m3_push_local_changes">
         <item quantity="one">"%1$d paikallinen muutos tässä puhelimessa"</item>
-        <item quantity="other">"%1$d paikallisia muutoksia tässä puhelimessa"</item>
+        <item quantity="other">"%1$d paikallista muutosta tässä puhelimessa"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="one">"Vedä kaikki -widget · %1$d pikakuvake"</item>
-        <item quantity="other">"Vedä kaikki -widget · %1$d pikakuvakkeet"</item>
+        <item quantity="one">"Tee pull kaikista -widget · %1$d pikakuvake"</item>
+        <item quantity="other">"Tee pull kaikista -widget · %1$d pikakuvaketta"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
         <item quantity="one">"Asetukset · %1$d palvelin"</item>
-        <item quantity="other">"Asetukset · %1$d palvelimet"</item>
+        <item quantity="other">"Asetukset · %1$d palvelinta"</item>
     </plurals>
     <plurals name="tide_vault_changes_on_phone">
         <item quantity="one">"%1$s muutos tässä puhelimessa"</item>
@@ -2850,16 +2850,16 @@
         <item quantity="other">"%1$s ratkaistavaa ristiriitaa"</item>
     </plurals>
     <plurals name="vault_m3_commit_title">
-        <item quantity="one">"Sitouta %1$d-tiedosto"</item>
-        <item quantity="other">"Sitouta %1$d tiedostoa"</item>
+        <item quantity="one">"Commitoi %1$d tiedosto"</item>
+        <item quantity="other">"Commitoi %1$d tiedostoa"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
-        <item quantity="one">"Hävitä %1$d"</item>
-        <item quantity="other">"Hävitä %1$d"</item>
+        <item quantity="one">"Hylkää %1$d"</item>
+        <item quantity="other">"Hylkää %1$d"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
         <item quantity="one">"Hylätäänkö %1$d muutos?"</item>
-        <item quantity="other">"Hylätäänkö %1$d muutokset?"</item>
+        <item quantity="other">"Hylätäänkö %1$d muutosta?"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
         <item quantity="one">"−%1$d rivi"</item>
@@ -2870,31 +2870,31 @@
         <item quantity="other">"%1$d tiedostoa"</item>
     </plurals>
     <plurals name="vault_m3_overlap_title">
-        <item quantity="one">"%1$d tiedostoa muutettu molemmin puolin"</item>
+        <item quantity="one">"%1$d tiedosto muutettu molemmin puolin"</item>
         <item quantity="other">"%1$d tiedostoa muutettu molemmin puolin"</item>
     </plurals>
     <plurals name="vault_m3_remote_new">
-        <item quantity="one">"Kaukosäätimellä on %1$d uusi vahvistus"</item>
-        <item quantity="other">"Remote sisältää %1$d uutta vahvistusta"</item>
+        <item quantity="one">"Etätietovarastossa on %1$d uusi commit"</item>
+        <item quantity="other">"Etätietovarastossa on %1$d uutta committia"</item>
     </plurals>
     <plurals name="vault_m3_step_commit">
-        <item quantity="one">"Vahvista %1$d-tiedosto"</item>
-        <item quantity="other">"Sitouta %1$d tiedostoa"</item>
+        <item quantity="one">"Commitoi %1$d tiedosto"</item>
+        <item quantity="other">"Commitoi %1$d tiedostoa"</item>
     </plurals>
     <plurals name="vault_m3_step_lfs">
         <item quantity="one">"Lataa %1$d LFS-tiedosto · %2$s"</item>
-        <item quantity="other">"Lataa %1$d LFS-tiedostoa · %2$s"</item>
+        <item quantity="other">"Lähetä %1$d LFS-tiedostoa · %2$s"</item>
     </plurals>
     <plurals name="vault_m3_suggest_files">
-        <item quantity="one">"Päivitä %1$d-tiedosto"</item>
+        <item quantity="one">"Päivitä %1$d tiedosto"</item>
         <item quantity="other">"Päivitä %1$d tiedostoa"</item>
     </plurals>
     <plurals name="vault_m3_uploading_lfs">
-        <item quantity="one">"Lähetetään %1$d LFS-tiedostoa"</item>
+        <item quantity="one">"Lähetetään %1$d LFS-tiedosto"</item>
         <item quantity="other">"Lähetetään %1$d LFS-tiedostoa"</item>
     </plurals>
     <plurals name="widget_m3_changes_to_push">
-        <item quantity="one">"%1$s vaihda push-tilaan"</item>
-        <item quantity="other">"%1$s muuttuu push"</item>
+        <item quantity="one">"%1$s muutos pushattavana"</item>
+        <item quantity="other">"%1$s muutosta pushattavana"</item>
     </plurals>
 </resources>

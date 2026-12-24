@@ -123,7 +123,7 @@
     <string name="adaptive_pull" formatted="false">"Pull"</string>
     <string name="adaptive_pull_then_push" formatted="false">"Pull, a następnie push"</string>
     <string name="adaptive_push" formatted="false">"Wypchnij"</string>
-    <string name="adaptive_rejected" formatted="false">"Zdalny repozytorium posunęło się do przodu. Najpierw pobierz jego zatwierdzenia, a potem wyślij swoje."</string>
+    <string name="adaptive_rejected" formatted="false">"Zdalne repozytorium poszło do przodu. Najpierw pobierz jego commity, a potem wyślij swoje."</string>
     <string name="adaptive_review_first" formatted="false">"Najpierw przejrzyj"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Automatyczny commit po 2 minutach przerwy"</string>
     <string name="adaptive_split_committed">"↑%1$d w commitach"</string>
@@ -268,7 +268,7 @@
     <string name="add_local_in">"w %1$s"</string>
     <string name="add_local_interrupted" formatted="false">"Przerwane klonowania"</string>
     <string name="add_local_interrupted_body" formatted="false">"Sprawdź folder i połączenie, a potem spróbuj ponownie dodać ten klon. Istniejące pliki zostaną zachowane."</string>
-    <string name="add_local_intro" formatted="false">"Znajdź Git działające kopie już na tym telefonie, takie jak folder sejfu Obsidian, i dodaj je bez ponownego klonowania. Usunięcie wpisu później zachowuje jego pliki."</string>
+    <string name="add_local_intro" formatted="false">"Znajdź kopie robocze Git, które są już na tym telefonie, np. folder sejfu Obsidian, i dodaj je bez ponownego klonowania. Usunięcie wpisu później zachowuje jego pliki."</string>
     <string name="add_local_none_added" formatted="false">"Nie dodano jeszcze repozytoriów."</string>
     <string name="add_local_none_body">"Nic w %1$s nie miało folderu .git. Wypróbuj folder, którego używa twoja aplikacja do notatek, albo sklonuj z GitHub."</string>
     <string name="add_local_none_title" formatted="false">"Nie znaleziono kopii roboczych"</string>
@@ -310,7 +310,7 @@
     <string name="add_publish_check" formatted="false">"Sprawdź pierwotne miejsce docelowe"</string>
     <string name="add_publish_choose" formatted="false">"Wybierz folder"</string>
     <string name="add_publish_confirm" formatted="false">"Opublikuj"</string>
-    <string name="add_publish_confirm_body">"To sprawia, że %1$s staje się repozytorium typu %2$s i przesyła zapisany pierwszy commit. Trzymaj aplikację otwartą. Ponowna próba sprawdza to miejsce docelowe i nigdy nie tworzy drugiego commita."</string>
+    <string name="add_publish_confirm_body">"Spowoduje to utworzenie %1$s jako repozytorium typu %2$s i przesłanie zapisanego pierwszego commita. Nie zamykaj aplikacji. Ponowna próba sprawdza to miejsce docelowe i nigdy nie tworzy drugiego commita."</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"Opublikować ten zapisany commit?"</string>
     <string name="add_publish_continue" formatted="false">"Kontynuuj zapisaną publikację"</string>
@@ -386,7 +386,7 @@
     <string name="add_signin_head_1" formatted="false">"Twoje notatki."</string>
     <string name="add_signin_head_2" formatted="false">"Prawdziwy git."</string>
     <string name="add_signin_head_3" formatted="false">"Zawsze w zgodzie."</string>
-    <string name="add_signin_rail" formatted="false">"Ten telefon i spotkanie GitHub w jednym punkcie synchronizacji"</string>
+    <string name="add_signin_rail" formatted="false">"Ten telefon i GitHub spotykające się w jednym punkcie synchronizacji"</string>
     <string name="add_signin_sample" formatted="false">"Wypróbuj przykładowe repozytorium"</string>
     <string name="add_signin_sample_busy" formatted="false">"Otwieranie przykładu…"</string>
     <string name="add_signin_sample_hint" formatted="false">"Prawdziwy Git, offline. Konto nie jest potrzebne."</string>
@@ -414,7 +414,7 @@
     <string name="add_token_title" formatted="false">"Osobisty token dostępu"</string>
     <string name="add_token_user" formatted="false">"Nazwa użytkownika"</string>
     <string name="add_unlock_rail">"%1$s · %2$s · sprawdzone, gotowe do sklonowania"</string>
-    <string name="add_unlock_rail_cd">"%1$s, zaznaczone i gotowe do sklonowania z GitHub do Obsidian"</string>
+    <string name="add_unlock_rail_cd">"%1$s, sprawdzone i gotowe do sklonowania z GitHub do Obsidian"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
     <string name="add_unlock_rail_plain">"%1$s · sprawdzone, gotowe do sklonowania"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
@@ -510,7 +510,7 @@
     <string name="callback_returned" formatted="false">"Wynik przekazano do Androida. O dalszym działaniu decyduje aplikacja odbierająca."</string>
     <string name="callback_run" formatted="false">"Zezwól i uruchom raz"</string>
     <string name="callback_running" formatted="false">"Wykonywanie zatwierdzonej akcji…"</string>
-    <string name="callback_scope" formatted="false">"Inna aplikacja lub łącze zażądały operacji Git. Sprawdź repozytorium i operację, zanim zezwolisz na to jednorazowe uruchomienie."</string>
+    <string name="callback_scope" formatted="false">"Inna aplikacja lub link zażądały operacji Git. Sprawdź repozytorium i operację, zanim zezwolisz na to jednorazowe uruchomienie."</string>
     <string name="callback_success" formatted="false">"Operacja zakończona"</string>
     <string name="callback_success_destination">"Po pomyślnym zakończeniu: %1$s"</string>
     <string name="callback_title" formatted="false">"Żądanie automatyzacji"</string>
@@ -599,7 +599,7 @@
     <string name="dialogs_warning_title" formatted="false">"Ostrzeżenie"</string>
     <string name="diff_m3_binary" formatted="false">"Ten plik nie jest tekstem, więc nie ma linii do porównania."</string>
     <string name="diff_m3_changes" formatted="false">"Zmiany"</string>
-    <string name="diff_m3_deleted" formatted="false">"Ten plik został usunięty. Odrzucenie przywraca go z ostatniego commita."</string>
+    <string name="diff_m3_deleted" formatted="false">"Ten plik został usunięty. „Odrzuć” przywraca go z ostatniego commita."</string>
     <string name="diff_m3_discard" formatted="false">"Odrzuć"</string>
     <string name="diff_m3_hunk">"%1$s · linia %2$d"</string>
     <string name="diff_m3_hunk_line">"wiersz %1$d"</string>
@@ -721,7 +721,7 @@
     <string name="git_m3_annotated" formatted="false">"adnotowany"</string>
     <string name="git_m3_applied_toast">"Zastosowano %1$s. Stash nadal jest zapisany."</string>
     <string name="git_m3_apply" formatted="false">"Zastosuj"</string>
-    <string name="git_m3_apply_help" formatted="false">"Przywraca zmiany i zachowuje schowek."</string>
+    <string name="git_m3_apply_help" formatted="false">"Przywraca zmiany i zachowuje stash."</string>
     <string name="git_m3_back_to_remote" formatted="false">"Powrót do zdalnego repozytorium"</string>
     <string name="git_m3_backup_at">"Kopia zapasowa: %1$s"</string>
     <string name="git_m3_behind">"%1$d w tyle"</string>
@@ -729,7 +729,7 @@
     <string name="git_m3_both_edited_file" formatted="false">"Obie strony zmieniły ten plik."</string>
     <string name="git_m3_both_edited_section">"Obie strony zmieniły „%1$s”."</string>
     <string name="git_m3_both_moved" formatted="false">"Obie strony poszły dalej"</string>
-    <string name="git_m3_both_moved_body">"Pobierz tylko szybkie przesunięcia, więc nie można ich połączyć. Scalanie zachowuje obie historie. Rebase umieszcza twoje %1$d zatwierdzenia na górze."</string>
+    <string name="git_m3_both_moved_body">"Pull wykonuje tylko fast-forward, więc nie może tego połączyć. Scalanie zachowuje obie historie. Rebase umieszcza Twoje commity (%1$d) na górze."</string>
     <string name="git_m3_both_moved_headline" formatted="false">"Zdalne repozytorium poszło do przodu, gdy pisałeś."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"Obie strony zmieniły ten plik."</string>
     <string name="git_m3_branch_name" formatted="false">"Nazwa gałęzi"</string>
@@ -781,7 +781,7 @@
     <string name="git_m3_edited_here_deleted_there" formatted="false">"Ten telefon go edytował. Druga strona go usunęła."</string>
     <string name="git_m3_fetch_again" formatted="false">"Pobierz ponownie"</string>
     <string name="git_m3_fetch_and_push">"Pobierz i wyślij: %1$s"</string>
-    <string name="git_m3_fetch_hint" formatted="false">"zobacz nowe gałęzie wprowadzone z innych urządzeń."</string>
+    <string name="git_m3_fetch_hint" formatted="false">"aby zobaczyć nowe gałęzie wysłane z innych urządzeń."</string>
     <string name="git_m3_fetch_review_again" formatted="false">"Pobierz i sprawdź ponownie"</string>
     <string name="git_m3_fetch_sub" formatted="false">"Sprawdź GitHub pod kątem nowych commitów"</string>
     <string name="git_m3_fetched">"pobrano %1$s"</string>
@@ -819,7 +819,7 @@
     <string name="git_m3_merge_author">"Autor scalania: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"Twoje commity zachowują swoje ID. Ponieważ obie strony się przesunęły, tworzy to commit scalający. Pliki edytowane po obu stronach mogą wymagać twojego wyboru."</string>
     <string name="git_m3_merge_current_body" formatted="false">"Obie strony się zgadzają. Nie ma nic do scalenia."</string>
-    <string name="git_m3_merge_ff_body" formatted="false">"Tylko zdalna gałąź się przesunęła, więc to przyspiesza twoją gałąź. Nic nowego nie zostało zakomitowane."</string>
+    <string name="git_m3_merge_ff_body" formatted="false">"Zmieniła się tylko gałąź zdalna, więc Twoja gałąź zostanie przesunięta fast-forward. Nie powstaje nowy commit."</string>
     <string name="git_m3_merge_in_progress" formatted="false">"Scalanie w toku"</string>
     <string name="git_m3_merge_into">"Scal do %1$s"</string>
     <string name="git_m3_merge_locally" formatted="false">"Scal lokalnie"</string>
@@ -840,7 +840,7 @@
     <string name="git_m3_never_fetched" formatted="false">"jeszcze nie pobrano"</string>
     <string name="git_m3_new_branch" formatted="false">"Nowa gałąź"</string>
     <string name="git_m3_new_on_remote" formatted="false">"Nowe w zdalnym repozytorium"</string>
-    <string name="git_m3_new_on_remote_body">"Pull przesuwa %1$s do przodu, aby dopasować. Nic na tym telefonie nie zostanie utracone."</string>
+    <string name="git_m3_new_on_remote_body">"Pull przesuwa %1$s do przodu (fast-forward) do stanu zdalnego. Nic na tym telefonie nie zostanie utracone."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"Zdalne repozytorium ma commity, których nie masz."</string>
     <string name="git_m3_new_tag" formatted="false">"Nowy tag"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"Bez kopii zapasowej historia Git na tym telefonie zostanie trwale usunięta. Zmiany już na GitHub są bezpieczne."</string>
@@ -866,19 +866,19 @@
     <string name="git_m3_plain_folder">"%1$s jest teraz zwykłym folderem."</string>
     <string name="git_m3_plain_folder_body" formatted="false">"Twoje notatki są tam, gdzie były. GitSync.md przestał synchronizować ten folder."</string>
     <string name="git_m3_pop" formatted="false">"Wyciągnij"</string>
-    <string name="git_m3_pop_help" formatted="false">"Przywraca zmiany i usuwa odłożone rzeczy."</string>
+    <string name="git_m3_pop_help" formatted="false">"Przywraca zmiany i usuwa stash."</string>
     <string name="git_m3_popped_toast">"Wyjęto %1$s. Twoje zmiany wróciły."</string>
     <string name="git_m3_previously_added" formatted="false">"Dodane wcześniej"</string>
     <string name="git_m3_pull_n">"Pull ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Tylko fast-forward"</string>
-    <string name="git_m3_pull_sub_blocked" formatted="false">"Tylko fast-forward. Nie można teraz: obie strony się poruszyły"</string>
+    <string name="git_m3_pull_sub_blocked" formatted="false">"Tylko fast-forward. Teraz niemożliwe: obie strony się zmieniły"</string>
     <string name="git_m3_pulls_from">"%1$s pobiera i wysyła do"</string>
     <string name="git_m3_push" formatted="false">"Wypchnij"</string>
     <string name="git_m3_push_n">"Wypchnij ↑%1$d"</string>
     <string name="git_m3_push_tag_cd">"Wypchnij %1$s do GitHub"</string>
     <string name="git_m3_push_to">"wypchnij do %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Gotowe do push"</string>
-    <string name="git_m3_ready_to_push_body">"Wypchnięcie wysyła twoje %1$d komity. Nic na zdalnym nie zmiania się, dopóki ich nie zaakceptuje."</string>
+    <string name="git_m3_ready_to_push_body">"Push wysyła Twoje commity (%1$d). W zdalnym repozytorium nic się nie zmieni, dopóki ich nie zaakceptuje."</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"Zdalne repozytorium nie widziało jeszcze twoich commitów."</string>
     <string name="git_m3_rebase" formatted="false">"Rebase"</string>
     <string name="git_m3_rebase_abort_body">"Umieszcza %1$s z powrotem na %2$s. Edycje i wybory konfliktów dokonane podczas tego rebase są odrzucane."</string>
@@ -892,7 +892,7 @@
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"Rebase zatrzymał się na plikach zmienionych po obu stronach."</string>
     <string name="git_m3_rebase_done_headline" formatted="false">"Rebase został zakończony."</string>
     <string name="git_m3_rebase_in_progress" formatted="false">"Trwa rebase"</string>
-    <string name="git_m3_rebase_initial" formatted="false">"Najpierw pobierz, aby zobaczyć, co przeniósłby rebase."</string>
+    <string name="git_m3_rebase_initial" formatted="false">"Najpierw wykonaj fetch, aby zobaczyć, co przeniósłby rebase."</string>
     <string name="git_m3_rebase_restored">"%1$s przywrócony do %2$s · ↑%3$d ↓%4$d"</string>
     <string name="git_m3_rebase_review_body">"Odtwarza twoje commity na szczycie %1$s. Ich ID mogą się zmienić. Comity scalające zachowują swoją formę. Nic nie jest wysyłane."</string>
     <string name="git_m3_rebase_sides_note">"W rebase %1$s jest „naszym” dla Git, a twój %2$s jest „ich”."</string>
@@ -943,8 +943,8 @@
     <string name="git_m3_staged" formatted="false">"w indeksie"</string>
     <string name="git_m3_starts_from">"zaczyna się od %1$s na %2$s · pozostajesz na %2$s"</string>
     <string name="git_m3_stash_changes" formatted="false">"Odłóż zmiany do stasha"</string>
-    <string name="git_m3_stash_explain">"Schowanie odkłada je na bok i resetuje twoje pliki do %1$s. Możesz je przywrócić w dowolnym momencie."</string>
-    <string name="git_m3_stash_local_note" formatted="false">"Schowki pozostają na tym telefonie. Nigdy nie są wysyłane do GitHub."</string>
+    <string name="git_m3_stash_explain">"Stash odkłada je na bok i resetuje pliki do %1$s. Możesz je przywrócić w dowolnym momencie."</string>
+    <string name="git_m3_stash_local_note" formatted="false">"Stashe pozostają na tym telefonie. Nigdy nie są wysyłane do GitHub."</string>
     <string name="git_m3_stash_on">"Na %1$s"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"Nad czym właśnie pracowałeś?"</string>
     <string name="git_m3_stashed_older" formatted="false">"Starszy teraz jest stash@{1}."</string>
@@ -1164,10 +1164,10 @@
     <string name="lfs_m3_error_changed" formatted="false">"Zatwierdzenia zmieniły się podczas przeglądu. Przeładuj je i ponownie przejrzyj transfer."</string>
     <string name="lfs_m3_ext_note_existing" formatted="false">"Pliki, które już mają własny wybór śledzenia, go zachowują."</string>
     <string name="lfs_m3_ext_note_limits" formatted="false">"Ignorowane pliki pozostają ignorowane. Limity pamięci zależą od twojego hosta Git."</string>
-    <string name="lfs_m3_ext_note_stage" formatted="false">"Tylko zmiany .gitattributes. Zastaw pliki, aby zamienić je w wskaźniki."</string>
+    <string name="lfs_m3_ext_note_stage" formatted="false">"Zmienia się tylko .gitattributes. Dodaj pliki do indeksu, aby zamienić je we wskaźniki."</string>
     <string name="lfs_m3_ext_scope" formatted="false">"Obejmuje bieżące i przyszłe pasujące pliki w każdym folderze. Dopasowywanie uwzględnia wielkość liter."</string>
     <string name="lfs_m3_ext_title" formatted="false">"Śledzić pasujące rozszerzenia?"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"Zasady dotyczące rozszerzeń zaktualizowane. Etap .gitattributes i pliki, następnie zatwierdź."</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"Reguły rozszerzeń zaktualizowane. Dodaj .gitattributes i pliki do indeksu, a następnie utwórz commit."</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"Punkt końcowy LFS"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Zdalne repozytorium Git"</string>
     <string name="lfs_m3_fact_repository" formatted="false">"Repozytorium"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"Wymusić zwolnienie blokady innego właściciela?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"To usuwa blokadę utrzymywaną przez inne połączenie. Najpierw sprawdź z jego właścicielem."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP jest niezaszyfrowany. Dane repozytorium oraz wszelkie nazwy użytkowników lub tokeny mogą być odczytane w tranzycie. Używaj HTTPS, gdy to możliwe."</string>
-    <string name="lfs_m3_keep_body" formatted="false">"Dodaje explicite reguły regular-Git. Zawartość trafia do twoich zatwierdzeń. Pliki powyżej 100 MiB nadal wymagają LFS."</string>
+    <string name="lfs_m3_keep_body" formatted="false">"Dodaje jawne reguły zwykłego Gita. Zawartość trafia do Twoich commitów. Pliki powyżej 100 MiB nadal wymagają LFS."</string>
     <string name="lfs_m3_keep_git" formatted="false">"Zachowaj w regularnym Git"</string>
     <string name="lfs_m3_keep_title" formatted="false">"Zachować to w regularnym Git?"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"Lista tylko do odczytu"</string>
@@ -1184,7 +1184,7 @@
     <string name="lfs_m3_locked" formatted="false">"zablokowane"</string>
     <string name="lfs_m3_locked_on_server" formatted="false">"Zablokowano na serwerze"</string>
     <string name="lfs_m3_locks_empty" formatted="false">"Na tej gałęzi nic nie jest zablokowane."</string>
-    <string name="lfs_m3_locks_intro" formatted="false">"Sprawdź właściciela przed zmianą blokady. Blokady znajdują się na serwerze; twoje pliki i commit\'y pozostają na miejscu."</string>
+    <string name="lfs_m3_locks_intro" formatted="false">"Sprawdź właściciela przed zmianą blokady. Blokady znajdują się na serwerze; Twoje pliki i commity pozostają na miejscu."</string>
     <string name="lfs_m3_match_extensions" formatted="false">"Dopasuj rozszerzenia…"</string>
     <string name="lfs_m3_needs_choice" formatted="false">"Wymaga wyboru śledzenia"</string>
     <string name="lfs_m3_no_lockable" formatted="false">"Brak odblokowanych plików możliwych do zablokowania."</string>
@@ -1219,18 +1219,18 @@
     <string name="lfs_m3_ssh_review" formatted="false">"Ten punkt końcowy HTTP uzyskuje krótkotrwałą autoryzację z weryfikowanego serwera SSH. Twój klucz SSH pozostaje na tym telefonie. Autoryzacja może być odczytywana w trakcie przesyłania i nigdy nie jest zapisywana."</string>
     <string name="lfs_m3_stale" formatted="false">"Pliki zmieniły się od momentu ich otwarcia. Anuluj i sprawdź ponownie."</string>
     <string name="lfs_m3_state_pointer" formatted="false">"Wskaźnik · pobierz zawartość"</string>
-    <string name="lfs_m3_stored_body" formatted="false">"Komity przechowują małe wskaźniki. Polecenie Pull pobiera zawartość, polecenie Push najpierw przesyła ją."</string>
+    <string name="lfs_m3_stored_body" formatted="false">"Commity przechowują małe wskaźniki. Pull pobiera zawartość, a push najpierw ją przesyła."</string>
     <string name="lfs_m3_stored_kicker" formatted="false">"Przechowywane w LFS"</string>
     <string name="lfs_m3_stored_locked">"%1$s · %2$d zablokowane"</string>
     <string name="lfs_m3_subtitle">"%1$s · %2$s · Git LFS"</string>
     <string name="lfs_m3_tab_files" formatted="false">"Pliki"</string>
     <string name="lfs_m3_tab_locks" formatted="false">"Blokady"</string>
     <string name="lfs_m3_title" formatted="false">"Duże pliki"</string>
-    <string name="lfs_m3_track_body" formatted="false">"Dodaje reguły LFS dla dokładnych ścieżek dla poniższych plików. Limity przechowywania i przepustowości zależą od hosta Git. Zastosuj zmiany, a następnie zatwierdź."</string>
+    <string name="lfs_m3_track_body" formatted="false">"Dodaje reguły LFS dla dokładnych ścieżek poniższych plików. Limity przechowywania i przepustowości zależą od hosta Git. Dodaj zmiany do indeksu, a następnie utwórz commit."</string>
     <string name="lfs_m3_track_title" formatted="false">"Używać LFS dla tych plików?"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"Śledzone pliki"</string>
     <string name="lfs_m3_tracking_caption" formatted="false">"Tylko .gitattributes się zmienia. Twoje pliki pozostają na miejscu, dopóki ich nie oznaczysz do zatwierdzenia."</string>
-    <string name="lfs_m3_tracking_updated" formatted="false">"Zasady śledzenia zaktualizowane. Oznacz .gitattributes i pliki, a następnie zatwierdź."</string>
+    <string name="lfs_m3_tracking_updated" formatted="false">"Reguły śledzenia zaktualizowane. Dodaj .gitattributes i pliki do indeksu, a następnie utwórz commit."</string>
     <string name="lfs_m3_unsupported" formatted="false">"Ten serwer nie obsługuje blokad Git LFS."</string>
     <string name="lfs_m3_upload_body" formatted="false">"To repozytorium chce wysyłać zawartość plików na osobny serwer LFS."</string>
     <string name="lfs_m3_upload_title" formatted="false">"Zezwolić na wysyłanie LFS?"</string>
@@ -1274,7 +1274,7 @@
     <string name="m3home_empty_title" formatted="false">"Brak sejfów."</string>
     <string name="m3home_filter_all">"Wszystkie (%1$d)"</string>
     <string name="m3home_filter_attention">"Uwaga: %1$d"</string>
-    <string name="m3home_filter_empty_attention" formatted="false">"Nic nie wymaga uwagi. Wszystkie skrytki są zsynchronizowane."</string>
+    <string name="m3home_filter_empty_attention" formatted="false">"Nic nie wymaga uwagi. Wszystkie sejfy są zsynchronizowane."</string>
     <string name="m3home_filter_empty_pinned" formatted="false">"Jeszcze brak przypiętych sejfów. Przytrzymaj sejf i wybierz Przypnij na górze."</string>
     <string name="m3home_filter_pinned" formatted="false">"Przypięte"</string>
     <string name="m3home_headline_ready_accent" formatted="false">"zsynchronizowane."</string>
@@ -1327,10 +1327,10 @@
     <string name="m3home_start_with" formatted="false">"Zacznij od"</string>
     <string name="m3home_sync_all" formatted="false">"Synchronizuj wszystko"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"Wszystko pobieranie jest już w toku. Spróbuj ponownie, gdy się zakończy."</string>
+    <string name="m3home_sync_busy" formatted="false">"Pull wszystkich już działa. Spróbuj ponownie, gdy się zakończy."</string>
     <string name="m3home_sync_done">"Zsynchronizowano · pobrano %1$d · wysłano %2$d"</string>
     <string name="m3home_sync_failed">"Nie udało się zsynchronizować %1$s"</string>
-    <string name="m3home_sync_start_failed" formatted="false">"Nie udało się rozpocząć synchronizacji wszystkich. Sprawdź listę swojego sejfu w Ustawieniach."</string>
+    <string name="m3home_sync_start_failed" formatted="false">"Nie udało się rozpocząć synchronizacji wszystkich. Sprawdź listę sejfów w Ustawieniach."</string>
     <string name="m3home_syncing" formatted="false">"synchronizowanie"</string>
     <string name="m3home_syncing_meta">"%1$d z %2$d"</string>
     <string name="m3home_time_days">"%1$d d temu"</string>
@@ -1487,43 +1487,43 @@
     <string name="pull_all_empty" formatted="false">"Brak lokalnych repozytoriów do pobrania. Najpierw sklonuj lub zaimportuj repozytorium."</string>
     <string name="pull_all_failed" formatted="false">"Nie udało się uruchomić Pull wszystkich. Sprawdź ustawienia repozytoriów i spróbuj ponownie."</string>
     <string name="pull_all_progress">"Sprawdzone repozytoria: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Zatrzymaj pobieranie"</string>
+    <string name="pull_all_stop" formatted="false">"Zatrzymaj Pull wszystkich"</string>
     <string name="pull_all_stopping" formatted="false">"Zatrzymywanie po bieżącej operacji…"</string>
     <string name="pull_all_title" formatted="false">"Pull wszystkich"</string>
     <string name="pull_all_widget_description" formatted="false">"Pobiera aktualizacje i wykonuje fast-forward we wszystkich lokalnych repozytoriach bez otwierania GitSync.md."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Tylko pobieranie i fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
     <string name="pullall_m3_again" formatted="false">"Pull wszystkich ponownie"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"Zachowano bez zmian. Najpierw zatwierdź lub odłóż lokalne zmiany."</string>
-    <string name="pullall_m3_attention_failed" formatted="false">"Nie udało się bezpiecznie pobrać. Sprawdź połączenie i dostęp do folderu."</string>
-    <string name="pullall_m3_attention_lfs" formatted="false">"Pobrano. Niektóre pliki Git LFS nadal wymagają pobrania."</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"Pozostawiono bez zmian. Najpierw wykonaj commit lub stash lokalnych zmian."</string>
+    <string name="pullall_m3_attention_failed" formatted="false">"Nie udało się bezpiecznie wykonać pull. Sprawdź połączenie i dostęp do folderu."</string>
+    <string name="pullall_m3_attention_lfs" formatted="false">"Wykonano pull. Niektóre pliki Git LFS nadal wymagają pobrania."</string>
     <string name="pullall_m3_background" formatted="false">"Pull wszystkich w tle"</string>
-    <string name="pullall_m3_blocked" formatted="false">"Zachowano bez zmian. Najpierw zatwierdź lub odłóż lokalne zmiany albo zakończ otwartą operację Git, następnie spróbuj ponownie."</string>
+    <string name="pullall_m3_blocked" formatted="false">"Pozostawiono bez zmian. Najpierw wykonaj commit lub stash lokalnych zmian albo zakończ otwartą operację Git, a następnie spróbuj ponownie."</string>
     <string name="pullall_m3_clear" formatted="false">"Wyczyść podsumowanie pracy w tle"</string>
-    <string name="pullall_m3_clear_body" formatted="false">"To usuwa najnowsze podsumowanie w tle. Twoje skrytki i ustawienia pozostają bez zmian. Przerwana praca nie wznowi się automatycznie."</string>
+    <string name="pullall_m3_clear_body" formatted="false">"To usuwa najnowsze podsumowanie w tle. Twoje sejfy i ustawienia pozostają bez zmian. Przerwana praca nie wznowi się automatycznie."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"Wyczyść podsumowanie"</string>
     <string name="pullall_m3_clear_title" formatted="false">"Wyczyścić podsumowanie pracy w tle?"</string>
-    <string name="pullall_m3_complete" formatted="false">"Pobierz wszystkie zakończono. Przejrzyj zapisane podsumowanie."</string>
+    <string name="pullall_m3_complete" formatted="false">"Pull wszystkich zakończono. Przejrzyj zapisane podsumowanie."</string>
     <string name="pullall_m3_control_failed" formatted="false">"To się nie zmieniło. Otwórz ponownie ten ekran i spróbuj jeszcze raz."</string>
-    <string name="pullall_m3_counts">"Zaktualizowano %1$d · Obecny %2$d · LFS %3$d · Zablokowane %4$d · Nieudane %5$d"</string>
+    <string name="pullall_m3_counts">"Zaktualizowano %1$d · Aktualne %2$d · LFS %3$d · Zablokowane %4$d · Nieudane %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"Brak przychodzących zmian"</string>
-    <string name="pullall_m3_empty" formatted="false">"Brak skrytek do pobrania. Najpierw sklonuj lub dodaj jedną."</string>
-    <string name="pullall_m3_failed" formatted="false">"Pobieranie wszystkich zatrzymane z powodu błędu. Niektóre pobrania mogły zakończyć się sukcesem. Sprawdź podsumowanie i każdą skrytkę przed ponownym uruchomieniem."</string>
-    <string name="pullall_m3_help" formatted="false">"Dodaj widget „Pobierz wszystko” na ekran główny lub kafelek do Szybkich ustawień. Oba uruchamiają się raz bez otwierania aplikacji. Wróć tutaj, aby zobaczyć, co się stało."</string>
-    <string name="pullall_m3_interrupted" formatted="false">"Pobieranie wszystkiego zostało przerwane i nie uruchomi się ponownie samo. Jedno pobranie mogło zakończyć się wcześniej. Sprawdź każdy sejf przed ponownym uruchomieniem."</string>
-    <string name="pullall_m3_item_failed" formatted="false">"Nie udało się pobrać bezpiecznie. Sprawdź połączenie i dostęp do folderu, a następnie sprawdź Git pod kątem rozbieżności."</string>
-    <string name="pullall_m3_lfs" formatted="false">"Pobrano. Niektóre pliki Git LFS nadal wymagają pobrania. Otwórz Git LFS, aby spróbować ponownie."</string>
+    <string name="pullall_m3_empty" formatted="false">"Brak sejfów do pull. Najpierw sklonuj lub dodaj jeden."</string>
+    <string name="pullall_m3_failed" formatted="false">"Pull wszystkich zatrzymano z powodu błędu. Niektóre pull mogły się zakończyć. Sprawdź podsumowanie i każdy sejf przed ponownym uruchomieniem."</string>
+    <string name="pullall_m3_help" formatted="false">"Dodaj widżet „Pull wszystkich” na ekran główny lub kafelek do Szybkich ustawień. Oba uruchamiają się raz bez otwierania aplikacji. Wróć tutaj, aby zobaczyć, co się stało."</string>
+    <string name="pullall_m3_interrupted" formatted="false">"Pull wszystkich przerwano i nie uruchomi się samo ponownie. Któryś pull mógł się wcześniej zakończyć. Sprawdź każdy sejf przed ponownym uruchomieniem."</string>
+    <string name="pullall_m3_item_failed" formatted="false">"Nie udało się bezpiecznie wykonać pull. Sprawdź połączenie i dostęp do folderu, a następnie sprawdź Git pod kątem rozbieżności."</string>
+    <string name="pullall_m3_lfs" formatted="false">"Wykonano pull. Niektóre pliki Git LFS nadal wymagają pobrania. Otwórz Git LFS, aby spróbować ponownie."</string>
     <string name="pullall_m3_not_run" formatted="false">"Nie uruchomiono"</string>
     <string name="pullall_m3_progress_cd" formatted="false">"Postęp pull wszystkich"</string>
     <string name="pullall_m3_pulling" formatted="false">"Wykonywanie pull…"</string>
-    <string name="pullall_m3_running" formatted="false">"Pobierz wszystko jest uruchomione bez otwierania aplikacji. Reszta zatrzyma się po naciśnięciu Stop."</string>
-    <string name="pullall_m3_scope" formatted="false">"Pobierz i przewiń do przodu każdy sejf na tym telefonie. Pobierz wszystkie niezamienione etapy, zatwierdzenia lub wypchnij swoje zmiany."</string>
+    <string name="pullall_m3_running" formatted="false">"Pull wszystkich działa bez otwierania aplikacji. Reszta zatrzyma się po stuknięciu Zatrzymaj."</string>
+    <string name="pullall_m3_scope" formatted="false">"Wykonuje fetch i fast-forward każdego sejfu na tym telefonie. Pull wszystkich nigdy nie dodaje do indeksu, nie commituje ani nie wysyła Twoich zmian."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"skrót"</string>
     <string name="pullall_m3_source_tile" formatted="false">"kafelek"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widżet"</string>
     <string name="pullall_m3_start" formatted="false">"Pull wszystkich"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"Nie udało się uruchomić pobierania wszystkiego. Sprawdź ustawienia sejfu i spróbuj ponownie."</string>
-    <string name="pullall_m3_stop" formatted="false">"Zatrzymaj pobieranie"</string>
+    <string name="pullall_m3_start_failed" formatted="false">"Nie udało się uruchomić Pull wszystkich. Sprawdź ustawienia sejfu i spróbuj ponownie."</string>
+    <string name="pullall_m3_stop" formatted="false">"Zatrzymaj Pull wszystkich"</string>
     <string name="pullall_m3_stopped" formatted="false">"Zatrzymano. Sejf, który był już pobierany, mógł się zakończyć, więc sprawdź jego status przed ponowną próbą. Reszta nie została uruchomiona."</string>
     <string name="pullall_m3_stopping" formatted="false">"Zatrzymywanie po tym sejfie…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widżet i kafelek w Szybkich ustawieniach"</string>
@@ -1648,7 +1648,7 @@
     <string name="repository_shortcut_unsupported" formatted="false">"Ekran główny nie przyjął prośby o ten skrót. Użyj działań na tym ekranie."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Nie zarejestrowano"</string>
     <string name="resolve_local_action" formatted="false">"Rozwiąż"</string>
-    <string name="resolve_local_body" formatted="false">"Zapiszmoje lokalne zmiany, a następnie połączy się z wersją odległą. W przypadku konfliktów możesz je rozwiązać na ekranie następnym."</string>
+    <string name="resolve_local_body" formatted="false">"Zatwierdzimy Twoje lokalne zmiany, a następnie scalimy je ze zdalnym repozytorium. Jeśli wystąpią konflikty, możesz je rozwiązać na następnym ekranie."</string>
     <string name="resolve_local_commit_merge" formatted="false">"Commit i scalenie"</string>
     <string name="resolve_local_committing" formatted="false">"Tworzenie commita lokalnych zmian…"</string>
     <string name="resolve_local_default_message" formatted="false">"Lokalne zmiany z GitSync.md"</string>
@@ -1661,7 +1661,7 @@
     <string name="settings_m3_app_storage" formatted="false">"Pamięć aplikacji"</string>
     <string name="settings_m3_author_account_meta">"%1$s · w tym sejfie jeszcze nic nie zapisano"</string>
     <string name="settings_m3_author_account_meta_global">"%1$s · domyślnie jeszcze nic nie zapisano"</string>
-    <string name="settings_m3_author_changed" formatted="false">"Autora tej zmiany zmieniono poza GitSync.md, być może przez Git na Twoim Macu. Przeładuj, aby zobaczyć, co jest teraz."</string>
+    <string name="settings_m3_author_changed" formatted="false">"Autor został zmieniony poza GitSync.md, być może przez Git na Twoim Macu. Wczytaj ponownie, aby zobaczyć aktualne dane."</string>
     <string name="settings_m3_author_default" formatted="false">"DOMYŚLNE"</string>
     <string name="settings_m3_author_email" formatted="false">"E-mail autora"</string>
     <string name="settings_m3_author_from_account" formatted="false">"Z Twojego konta GitHub"</string>
@@ -1678,7 +1678,7 @@
     <string name="settings_m3_author_preview_title" formatted="false">"Twój następny commit będzie brzmiał"</string>
     <string name="settings_m3_author_reading" formatted="false">"Odczytywanie konfiguracji Git tego sejfu…"</string>
     <string name="settings_m3_author_save" formatted="false">"Zapisz autora"</string>
-    <string name="settings_m3_author_save_note" formatted="false">"Zapisanie zamyka tę stronę. Nic nie zostało zatwierdzone."</string>
+    <string name="settings_m3_author_save_note" formatted="false">"Zapisanie zamyka tę stronę. Żaden commit nie jest tworzony."</string>
     <string name="settings_m3_author_saved_global" formatted="false">"Zapisano dla wszystkich sejfów"</string>
     <string name="settings_m3_author_saved_global_meta">"na tym telefonie · nadpisuje %1$s"</string>
     <string name="settings_m3_author_saved_vault" formatted="false">"Zapisano w tym sejfie"</string>
@@ -1699,7 +1699,7 @@
     <string name="settings_m3_bg_connect" formatted="false">"Połącz"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Nie udało się zsynchronizować"</string>
     <string name="settings_m3_bg_include_cd">"Dołącz %1$s do Background Sync"</string>
-    <string name="settings_m3_bg_intro" formatted="false">"Android sprawdza co około 15 minut lub później, w zależności od łączności, baterii i ograniczeń systemu. Najlepsza próba, nigdy w czasie rzeczywistym."</string>
+    <string name="settings_m3_bg_intro" formatted="false">"Android planuje sprawdzenia co około 15 minut lub rzadziej, w zależności od łączności, baterii i ograniczeń systemu. Bez gwarancji i nigdy w czasie rzeczywistym."</string>
     <string name="settings_m3_bg_modes" formatted="false">"Tryby"</string>
     <string name="settings_m3_bg_never" formatted="false">"Nigdy nie"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Brak dotychczasowych uruchomień. Android rozpocznie pierwsze sprawdzenie w ciągu około 15 minut."</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_m3_bg_run_review">"%1$s wymaga przeglądu"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s pominięto: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s oczekuje na Wi-Fi"</string>
-    <string name="settings_m3_bg_vault_missing" formatted="false">"Folder nie został dodany. Zapomnij o nim albo dodaj sejf ponownie."</string>
+    <string name="settings_m3_bg_vault_missing" formatted="false">"Folder nie jest już dodany. Zapomnij o nim albo dodaj sejf ponownie."</string>
     <string name="settings_m3_bg_vault_not_included" formatted="false">"Nieuwzględnione"</string>
     <string name="settings_m3_bg_vaults" formatted="false">"Sejfy"</string>
     <string name="settings_m3_bg_wifi" formatted="false">"W sieci Wi-Fi"</string>
@@ -1766,12 +1766,12 @@
     <string name="settings_m3_move_confirm_guidance" formatted="false">"Trzymaj Obsidian i inne aplikacje z dala od obu folderów, aż zakończy się przenoszenie."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"Oryginał pozostaje jako kopia zapasowa."</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"Przenieść ten sejf?"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"To przechodzi do innego woluminu pamięci, więc GitSync.md kopiuje i sprawdza każdy plik, a następnie przechowuje oryginał w Move recoveries, dopóki go nie usuniesz."</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"To przeniesienie na inny wolumin pamięci, więc GitSync.md kopiuje i sprawdza każdy plik, a potem przechowuje oryginał w sekcji Odzyskiwanie przeniesień, dopóki go nie usuniesz."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"Wznawia od miejsca, w którym przerwano"</string>
     <string name="settings_m3_move_from" formatted="false">"Od"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"Przenoszenie zostało przerwane. Wszystkie znalezione kopie są zachowywane, dopóki nie zakończysz przenoszenia."</string>
     <string name="settings_m3_move_into" formatted="false">"Do"</string>
-    <string name="settings_m3_move_intro" formatted="false">"Przenosi cały sejf: pliki, historię Git i przygotowane zmiany. Jego konto i autor zatwierdzenia przemieszczają się razem z nim."</string>
+    <string name="settings_m3_move_intro" formatted="false">"Przenosi cały sejf: pliki, historię Git i zmiany w indeksie. Jego konto i autor commitów przenoszą się razem z nim."</string>
     <string name="settings_m3_move_moving_button" formatted="false">"Przenoszenie… trzymaj GitSync.md otwarte"</string>
     <string name="settings_m3_move_progress" formatted="false">"Przenoszenie i zapisywanie ustawień sejfu…"</string>
     <string name="settings_m3_move_title" formatted="false">"Przenieś sejf"</string>
@@ -1792,9 +1792,9 @@
     <string name="settings_m3_obsidian_error" formatted="false">"Obsidian nie mógł się połączyć. Sprawdź dostęp do folderu, zdalny HTTPS GitHub i konto sejfu, a następnie przygotuj nowe połączenie."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"Nie połączono"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Zapomnij połączenie"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md przestaje przekazywać poświadczenia Obsidian dla %1$s. Poświadczenia Obsidian już zaimportowane pozostają tam; unieważnij je osobno. Twoje pliki pozostają na miejscu."</string>
+    <string name="settings_m3_obsidian_forget_body">"GitSync.md przestaje przekazywać do Obsidiana dane logowania dla %1$s. Dane logowania już zaimportowane przez Obsidian tam pozostają; unieważnij je osobno. Twoje pliki pozostają na miejscu."</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"Zapomnieć o tym połączeniu?"</string>
-    <string name="settings_m3_obsidian_intro" formatted="false">"Pozwól wtyczce Obsidian Git przesyłać dane w obie strony z kontem GitHub tego sejfu. Dane uwierzytelniające są szyfrowane dla wtyczki towarzyszącej i nigdy nie są umieszczane w linku."</string>
+    <string name="settings_m3_obsidian_intro" formatted="false">"Pozwól wtyczce Obsidian Git wykonywać push i pull z kontem GitHub tego sejfu. Dane uwierzytelniające są szyfrowane dla wtyczki towarzyszącej i nigdy nie są umieszczane w linku."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Przygotuj połączenie"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"Połączenie przygotowane."</string>
     <string name="settings_m3_obsidian_prepared_open">"Otwórz %1$s w Obsidian i uruchom"</string>
@@ -1815,7 +1815,7 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Oczekiwanie na Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"wył."</string>
     <string name="settings_m3_on" formatted="false">"wł."</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Wysłanie GitHub powoduje reakcję aplikacji w ciągu kilku sekund."</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"Push na GitHubie powiadamia aplikację w ciągu kilku sekund."</string>
     <string name="settings_m3_perk_nudge_title" formatted="false">"Natychmiastowy pull dzięki Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Tylko fast-forward. Wszystko nietypowe czeka na Ciebie."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull w tle"</string>
@@ -1838,14 +1838,14 @@
     <string name="settings_m3_push_err_owner_title" formatted="false">"Wymagane logowanie właściciela"</string>
     <string name="settings_m3_push_example_cd" formatted="false">"Przykładowe powiadomienie"</string>
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · Aktualizacje repozytorium · teraz"</string>
-    <string name="settings_m3_push_example_note" formatted="false">"Prywatne na ekranie blokady. Jeśli sejf był czysty, został już pobrany w momencie, gdy to widzisz."</string>
+    <string name="settings_m3_push_example_note" formatted="false">"Prywatne na ekranie blokady. Jeśli sejf był czysty, pull jest już wykonany, zanim to zobaczysz."</string>
     <string name="settings_m3_push_example_repo" formatted="false">"właściciel/sejf"</string>
     <string name="settings_m3_push_example_title" formatted="false">"Tak wygląda przypomnienie"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"Zaloguj się jako właściciel konta lub właściciel organizacji. Aplikacja zachowuje obecny dostęp do repozytorium."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"Karta przeglądarki została otwarta. Wybierz konto i które repozytoria aplikacja może zobaczyć, a następnie wróć. Ten ekran sprawdza ponownie po powrocie."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"Zakończ na GitHub"</string>
-    <string name="settings_m3_push_intro" formatted="false">"Połącz GitSync.md GitHub App i push do GitHub powoduje natychmiastowe powiadomienie tego telefonu. Czyste skarbce pobierają i przyspieszają samoczynnie. Stuknij powiadomienie, aby sprawdzić ponownie."</string>
+    <string name="settings_m3_push_intro" formatted="false">"Połącz GitSync.md GitHub App, a push na GitHub powiadomi ten telefon w ciągu kilku sekund. Czyste sejfy same wykonują fetch i fast-forward. Stuknij powiadomienie, aby sprawdzić ponownie."</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync nigdy"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"Commity"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Lokalne zmiany i rozdzielone historie czekają na Ciebie w skarbcu."</string>
@@ -1857,7 +1857,7 @@
     <string name="settings_m3_push_permission" formatted="false">"Zezwól na powiadomienia dla GitSync.md w ustawieniach Android, a następnie włącz Push Sync."</string>
     <string name="settings_m3_push_registered" formatted="false">"Ten telefon jest zarejestrowany do powiadomień"</string>
     <string name="settings_m3_push_remove" formatted="false">"Usuń"</string>
-    <string name="settings_m3_push_remove_body">"Push Sync przestaje przesyłać aktualizacje z @%1$s na ten telefon. GitHub App pozostaje zainstalowany. Użyj Zarządzaj w GitHub, aby zmienić jego dostęp lub odinstalować."</string>
+    <string name="settings_m3_push_remove_body">"Push Sync przestaje przesyłać aktualizacje z @%1$s na ten telefon. GitHub App pozostaje zainstalowany. Użyj „Zarządzaj na GitHubie”, aby zmienić jego dostęp lub go odinstalować."</string>
     <string name="settings_m3_push_remove_title" formatted="false">"Usunąć to połączenie?"</string>
     <string name="settings_m3_push_result_updated" formatted="false">"Zaktualizowano z GitHub"</string>
     <string name="settings_m3_push_stop" formatted="false">"Zatrzymaj działanie"</string>
@@ -1882,15 +1882,15 @@
     <string name="settings_m3_sc_links" formatted="false">"Autoryzowane linki"</string>
     <string name="settings_m3_sc_new_title" formatted="false">"Nowy skrót dla jednego sejfu"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Brak autoryzowanych linków. Aplikacje takie jak Obsidian lub Skróty mogą o to poprosić."</string>
-    <string name="settings_m3_sc_no_shortcuts" formatted="false">"Jeszcze nie ma skrótów w launcherze. Wybierz skrytkę i akcję powyżej."</string>
+    <string name="settings_m3_sc_no_shortcuts" formatted="false">"Nie ma jeszcze skrótów na ekranie głównym. Wybierz sejf i akcję powyżej."</string>
     <string name="settings_m3_sc_open_pull_all" formatted="false">"Otwórz Pull wszystkich"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Wykonaj teraz pull wszystkich sejfów i zobacz każdy wynik"</string>
     <string name="settings_m3_sc_pin_consent">"Każde stuknięcie uruchamia to raz, bez ponownego pytania. Pozostaje powiązane z %1$s, gałęzią %2$s i tym kontem. Jeśli którykolwiek z tych elementów się zmieni, skrót przestaje działać i trzeba zrobić nowy. Cofnij go w dowolnym momencie tutaj."</string>
-    <string name="settings_m3_sc_pin_writes">"Zatwierdza z „%1$s” i przesyła każdą zmianę przy każdym stuknięciu."</string>
+    <string name="settings_m3_sc_pin_writes">"Tworzy commit z komunikatem „%1$s” i przesyła każdą zmianę przy każdym stuknięciu."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Przypięte"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"Pull wszystkich"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"Każde stuknięcie pobiera każdy sejf raz. Nic nie jest zatwierdzane ani wysyłane. Wyniki czekają w Pobierz wszystko."</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"Każde stuknięcie wykonuje raz pull każdego sejfu. Nic nie jest commitowane ani wysyłane. Wyniki czekają w Pull wszystkich."</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull wszystkich repozytoriów"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Pull wszystkich bez otwierania aplikacji"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Tylko pobieranie i fast-forward"</string>
@@ -1912,19 +1912,19 @@
     <string name="settings_m3_sc_status_sub" formatted="false">"Brak sieci. Pokazuje, co się zmieniło."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Synchronizuj"</string>
     <string name="settings_m3_sc_sync_sub" formatted="false">"Najpierw pull, potem commit i push"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"Przeciągnij w dół Szybkie ustawienia › Edytuj › przeciągnij do Pobierz wszystko."</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"Rozwiń Szybkie ustawienia › Edytuj › przeciągnij tam „Pull wszystkich”."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"Kafelek:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widżet i skróty"</string>
     <string name="settings_m3_sc_upstream">"Śledzona gałąź %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Oczekiwanie na launcher"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"Przytrzymaj ekran główny › Widżety › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Widżet:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"Etapuje każdą zmianę, zatwierdza jeśli potrzeba, następnie wysyła. Konflikty, podzielona historia lub zdalne repo, które ruszyło pierwsze, zatrzymują proces, a nieudane wysłanie zachowuje nowy commit."</string>
+    <string name="settings_m3_sc_writes" formatted="false">"Dodaje wszystkie zmiany do indeksu, w razie potrzeby tworzy commit, a następnie wysyła. Konflikty, rozbieżna historia lub zdalne repozytorium, które zmieniło się pierwsze, zatrzymują operację, a nieudane wysłanie zachowuje nowy commit."</string>
     <string name="settings_m3_shortcuts" formatted="false">"Widgety i skróty uruchamiające"</string>
     <string name="settings_m3_sign_out" formatted="false">"Wyloguj się"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"Serwery SSH"</string>
     <string name="settings_m3_storage_hint" formatted="false">"Pamięć telefonu i karty SD działają. Foldery w chmurze, takie jak Google Drive, nie mogą zawierać repozytorium Git."</string>
-    <string name="settings_m3_storage_intro" formatted="false">"Wybierz folder, do którego trafiają nowe klony. Wallety, które już masz, pozostają tam, gdzie są."</string>
+    <string name="settings_m3_storage_intro" formatted="false">"Wybierz folder, do którego trafiają nowe klony. Sejfy, które już masz, pozostają tam, gdzie są."</string>
     <string name="settings_m3_storage_move_title" formatted="false">"Przenieś istniejący sejf"</string>
     <string name="settings_m3_system_default" formatted="false">"Domyślny systemowy"</string>
     <string name="settings_m3_terms" formatted="false">"Warunki"</string>
@@ -1987,7 +1987,7 @@
     <string name="shortcut_m3_commit_short" formatted="false">"Commit i push"</string>
     <string name="shortcut_m3_pull">"%1$s: Pull"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
-    <string name="shortcut_results_clear_scope" formatted="false">"Usuń zapisane wyniki wykonań skrótów i callbacków. Ich upoważnienia pozostaną bez zmian. Przerwane działania nie zostaną automatycznie powtórzone."</string>
+    <string name="shortcut_results_clear_scope" formatted="false">"Usuwa zapisane wyniki wykonań skrótów i callbacków. Ich upoważnienia pozostaną bez zmian. Przerwane działania nie zostaną automatycznie powtórzone."</string>
     <string name="shortcut_results_unavailable" formatted="false">"Nie można odczytać zapisanych wyników skrótów. Upoważnienie jest przechowywane oddzielnie."</string>
     <string name="ssh_hide_private_key" formatted="false">"Ukryj klucz prywatny"</string>
     <string name="ssh_m3_changed_title" formatted="false">"Klucz serwera SSH się zmienił"</string>
@@ -2008,7 +2008,7 @@
     <string name="ssh_m3_reset_body" formatted="false">"Każdy serwer SSH będzie wymagał weryfikacji odcisku palca przed ponownym połączeniem. To także usuwa uszkodzone wpisy zaufania."</string>
     <string name="ssh_m3_reset_confirm" formatted="false">"Zresetuj zaufanie"</string>
     <string name="ssh_m3_reset_title" formatted="false">"Zresetować całe zaufanie SSH?"</string>
-    <string name="ssh_m3_saved" formatted="false">"Zaufanie jest zapisane na tym telefonie, a oczekujące połączenie trwa. Anuluj sprawia, że serwer staje się nieufny."</string>
+    <string name="ssh_m3_saved" formatted="false">"Zaufanie jest zapisane na tym telefonie, a oczekujące połączenie jest kontynuowane. „Anuluj” pozostawia serwer niezaufany."</string>
     <string name="ssh_m3_title" formatted="false">"Zaufanie do serwerów SSH"</string>
     <string name="ssh_m3_trust" formatted="false">"Zaufaj i połącz"</string>
     <string name="ssh_m3_trusted" formatted="false">"Zaufane serwery"</string>
@@ -2109,7 +2109,7 @@
     <string name="ui_1_s_local_commits_2_s_upstream_commits_77dc6fa8">"%1$s lokalnych commitów · %2$s commitów upstream"</string>
     <string name="ui_1_vault_c39776f1" formatted="false">"1 sejf"</string>
     <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"2 z 3 commitów wysłane"</string>
-    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 zmiany nie zostały jeszcze zapisane. Zapisz lub odłóż je przed zmianą gałęzi."</string>
+    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 zmiany nie mają jeszcze commita. Wykonaj commit lub stash przed przełączeniem gałęzi."</string>
     <string name="ui_3_held_f454ab2b" formatted="false">"↑3 wstrzymane"</string>
     <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 do wypchnięcia"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 zsynchronizowane · sprawdzono 2 minuty temu"</string>
@@ -2300,7 +2300,7 @@
     <string name="ui_the_previous_github_account_is_disconnecte_628a1f8c" formatted="false">"Poprzednie konto GitHub jest rozłączone. Wybierz połączone konto lub inną metodę uwierzytelniania."</string>
     <string name="ui_the_replayed_local_commit_deletes_this_fil_ab00656d" formatted="false">"Odtwarzany lokalny commit usuwa ten plik."</string>
     <string name="ui_the_review_changed_cancel_and_refresh_serv_c7ee804c" formatted="false">"Sprawdzone dane zmieniły się. Anuluj i odśwież blokady serwera."</string>
-    <string name="ui_these_files_go_back_to_how_they_were_in_a4_02e3cd66" formatted="false">"Te pliki wracają do stanu, w jakim były w a41c9e2."</string>
+    <string name="ui_these_files_go_back_to_how_they_were_in_a4_02e3cd66" formatted="false">"Te pliki wrócą do stanu z a41c9e2."</string>
     <string name="ui_this_history_entry_is_unavailable_c2c9f4e0" formatted="false">"Ten wpis historii jest niedostępny."</string>
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"To usuwa blokadę innego połączenia. Przed kontynuowaniem uzgodnij to z właścicielem."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"To repozytorium będzie korzystać z dostępu publicznego, dopóki ponownie nie wybierzesz uwierzytelniania. Twoje zalogowane konto GitHub nie będzie w nim używane. Adresy fetch i push pozostaną bez zmian."</string>
@@ -2360,7 +2360,7 @@
     <string name="vault_l10n_folder_retain_access_failed" formatted="false">"Nie udało się zachować dostępu do odczytu i zapisu tego folderu"</string>
     <string name="vault_l10n_folder_unavailable" formatted="false">"Wybrany folder jest niedostępny"</string>
     <string name="vault_l10n_github_user" formatted="false">"Użytkownik GitHub"</string>
-    <string name="vault_l10n_history_changed_clone_kept" formatted="false">"Historia repozytoriów uległa zmianie. Ukończony klon został zachowany; sprawdź go w sekcji Lokalne repozytoria."</string>
+    <string name="vault_l10n_history_changed_clone_kept" formatted="false">"Historia repozytorium uległa zmianie. Ukończony klon został zachowany; sprawdź go w sekcji Lokalne repozytoria."</string>
     <string name="vault_l10n_last_sync_value">"Ostatnia synchronizacja: %1$s"</string>
     <string name="vault_l10n_local_remote" formatted="false">"Lokalne repozytorium zdalne"</string>
     <string name="vault_l10n_local_remote_named">"Lokalne repozytorium zdalne: %1$s"</string>
@@ -2408,7 +2408,7 @@
     <string name="vault_l10n_volume_unavailable" formatted="false">"Ten wolumin pamięci jest niedostępny"</string>
     <string name="vault_l10n_volume_unavailable_reconnect" formatted="false">"Ten wolumin pamięci jest niedostępny. Podłącz go ponownie i wybierz folder jeszcze raz."</string>
     <string name="vault_m3_as_author">"jako %1$s · %2$s"</string>
-    <string name="vault_m3_branch_pushed">"Wypchnąłeś swoje commity na nową gałąź %1$s"</string>
+    <string name="vault_m3_branch_pushed">"Wysłano Twoje commity do nowej gałęzi %1$s"</string>
     <string name="vault_m3_cancel" formatted="false">"Anuluj"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"Sprawdź zmiany"</string>
     <string name="vault_m3_checking" formatted="false">"Sprawdzanie…"</string>
@@ -2422,7 +2422,7 @@
     <string name="vault_m3_committing" formatted="false">"Tworzenie commita…"</string>
     <string name="vault_m3_days_ago">"%1$d d temu"</string>
     <string name="vault_m3_deleted_path">"%1$s (usunięto)"</string>
-    <string name="vault_m3_discard_body">"Te pliki wracają do stanu, w jakim były w %1$s. Edycje dokonane na tym telefonie od tego czasu zostały na stałe utracone."</string>
+    <string name="vault_m3_discard_body">"Te pliki wrócą do stanu z %1$s. Zmiany wprowadzone od tego czasu na tym telefonie zostaną bezpowrotnie utracone."</string>
     <string name="vault_m3_dismiss" formatted="false">"Zamknij"</string>
     <string name="vault_m3_download_progress" formatted="false">"Postęp pobierania"</string>
     <string name="vault_m3_effect_delete" formatted="false">"usuń nowy plik"</string>
@@ -2499,7 +2499,7 @@
     <string name="widget_m3_days_ago">"%1$d d temu"</string>
     <string name="widget_m3_hours_ago">"%1$d godz. temu"</string>
     <string name="widget_m3_in_sync" formatted="false">"Zsynchronizowano"</string>
-    <string name="widget_m3_list_description" formatted="false">"Twoje sejfy z informacją, co każdy musi przesłać, oraz przycisk Pobierz wszystko."</string>
+    <string name="widget_m3_list_description" formatted="false">"Twoje sejfy z informacją, co każdy ma do wysłania, oraz przycisk „Pull wszystkich”."</string>
     <string name="widget_m3_list_name" formatted="false">"Sejfy"</string>
     <string name="widget_m3_minutes_ago">"%1$d min temu"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Jeszcze nie ma sejfów. Otwórz GitSync.md, aby dodać jeden."</string>
@@ -2547,87 +2547,87 @@
     </plurals>
     <plurals name="adaptive_changes_on_phone">
         <item quantity="few">"%1$s zmiany na tym telefonie"</item>
-        <item quantity="many">"%1$s zmiany na tym telefonie"</item>
+        <item quantity="many">"%1$s zmian na tym telefonie"</item>
         <item quantity="one">"%1$s zmiana na tym telefonie"</item>
         <item quantity="other">"%1$s zmiany na tym telefonie"</item>
     </plurals>
     <plurals name="adaptive_changes_on_tablet">
         <item quantity="few">"%1$s zmiany na tym tablecie"</item>
-        <item quantity="many">"%1$s zmiany na tym tablecie"</item>
+        <item quantity="many">"%1$s zmian na tym tablecie"</item>
         <item quantity="one">"%1$s zmiana na tym tablecie"</item>
         <item quantity="other">"%1$s zmiany na tym tablecie"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="few">"Zatwierdź zmiany %1$d"</item>
-        <item quantity="many">"Zatwierdź zmiany %1$d"</item>
-        <item quantity="one">"Zatwierdź zmianę %1$d"</item>
-        <item quantity="other">"Zatwierdź zmiany %1$d"</item>
+        <item quantity="few">"Zatwierdź %1$d zmiany"</item>
+        <item quantity="many">"Zatwierdź %1$d zmian"</item>
+        <item quantity="one">"Zatwierdź %1$d zmianę"</item>
+        <item quantity="other">"Zatwierdź %1$d zmiany"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
-        <item quantity="few">"Scalanie %1$s · pozostało %2$d konfliktów"</item>
+        <item quantity="few">"Scalanie %1$s · pozostały %2$d konflikty"</item>
         <item quantity="many">"Scalanie %1$s · pozostało %2$d konfliktów"</item>
         <item quantity="one">"Scalanie %1$s · pozostał %2$d konflikt"</item>
-        <item quantity="other">"Scalanie %1$s · pozostało %2$d konfliktów"</item>
+        <item quantity="other">"Scalanie %1$s · pozostało %2$d konfliktu"</item>
     </plurals>
     <plurals name="adaptive_merging_left_plain">
-        <item quantity="few">"Scalanie · pozostało %1$d konfliktów"</item>
-        <item quantity="many">"Scalanie · pozostały %1$d konflikty"</item>
+        <item quantity="few">"Scalanie · pozostały %1$d konflikty"</item>
+        <item quantity="many">"Scalanie · pozostało %1$d konfliktów"</item>
         <item quantity="one">"Scalanie · pozostał %1$d konflikt"</item>
-        <item quantity="other">"Scalanie · pozostały %1$d konflikty"</item>
+        <item quantity="other">"Scalanie · pozostało %1$d konfliktu"</item>
     </plurals>
     <plurals name="adaptive_split_editing">
-        <item quantity="few">"%1$d jest edytowany"</item>
-        <item quantity="many">"%1$d jest edytowany"</item>
+        <item quantity="few">"%1$d są edytowane"</item>
+        <item quantity="many">"%1$d jest edytowanych"</item>
         <item quantity="one">"%1$d jest edytowany"</item>
         <item quantity="other">"%1$d jest edytowany"</item>
     </plurals>
     <plurals name="adaptive_split_live">
         <item quantity="few">"%1$s zmiany · na żywo"</item>
-        <item quantity="many">"%1$s zmiany · na żywo"</item>
+        <item quantity="many">"%1$s zmian · na żywo"</item>
         <item quantity="one">"%1$s zmiana · na żywo"</item>
         <item quantity="other">"%1$s zmiany · na żywo"</item>
     </plurals>
     <plurals name="adaptive_vaults_need_you">
-        <item quantity="few">"%1$d cię potrzebuje"</item>
-        <item quantity="many">"%1$d cię potrzebuje"</item>
+        <item quantity="few">"%1$d wymagają uwagi"</item>
+        <item quantity="many">"%1$d wymaga uwagi"</item>
         <item quantity="one">"%1$d cię potrzebuje"</item>
-        <item quantity="other">"%1$d cię potrzebuje"</item>
+        <item quantity="other">"%1$d wymaga uwagi"</item>
     </plurals>
     <plurals name="add_accounts_signed_in">
-        <item quantity="few">"Ustawienia · %1$d zalogowany"</item>
-        <item quantity="many">"Ustawienia · %1$d zalogowany"</item>
+        <item quantity="few">"Ustawienia · zalogowane konta: %1$d"</item>
+        <item quantity="many">"Ustawienia · zalogowane konta: %1$d"</item>
         <item quantity="one">"Ustawienia · %1$d zalogowany"</item>
-        <item quantity="other">"Ustawienia · %1$d zalogowany"</item>
+        <item quantity="other">"Ustawienia · zalogowane konta: %1$d"</item>
     </plurals>
     <plurals name="add_clone_files">
-        <item quantity="few">"pliki %1$d"</item>
-        <item quantity="many">"pliki %1$d"</item>
-        <item quantity="one">"plik %1$d"</item>
-        <item quantity="other">"pliki %1$d"</item>
+        <item quantity="few">"%1$d pliki"</item>
+        <item quantity="many">"%1$d plików"</item>
+        <item quantity="one">"%1$d plik"</item>
+        <item quantity="other">"%1$d pliku"</item>
     </plurals>
     <plurals name="add_clone_lfs_files">
-        <item quantity="few">"pliki %1$d"</item>
-        <item quantity="many">"pliki %1$d"</item>
-        <item quantity="one">"plik %1$d"</item>
-        <item quantity="other">"pliki %1$d"</item>
+        <item quantity="few">"%1$d pliki"</item>
+        <item quantity="many">"%1$d plików"</item>
+        <item quantity="one">"%1$d plik"</item>
+        <item quantity="other">"%1$d pliku"</item>
     </plurals>
     <plurals name="add_local_folders">
-        <item quantity="few">"foldery %1$d"</item>
-        <item quantity="many">"foldery %1$d"</item>
-        <item quantity="one">"folder %1$d"</item>
-        <item quantity="other">"foldery %1$d"</item>
+        <item quantity="few">"%1$d foldery"</item>
+        <item quantity="many">"%1$d folderów"</item>
+        <item quantity="one">"%1$d folder"</item>
+        <item quantity="other">"%1$d folderu"</item>
     </plurals>
     <plurals name="add_way_github_repos">
-        <item quantity="few">"repozytoria %1$d · w tym prywatne"</item>
-        <item quantity="many">"repozytoria %1$d · w tym prywatne"</item>
-        <item quantity="one">"repozytorium %1$d · w tym prywatne"</item>
-        <item quantity="other">"repozytoria %1$d · w tym prywatne"</item>
+        <item quantity="few">"%1$d repozytoria · w tym prywatne"</item>
+        <item quantity="many">"%1$d repozytoriów · w tym prywatne"</item>
+        <item quantity="one">"%1$d repozytorium · w tym prywatne"</item>
+        <item quantity="other">"%1$d repozytorium · w tym prywatne"</item>
     </plurals>
     <plurals name="add_way_github_repos_public">
-        <item quantity="few">"repozytoria %1$d"</item>
-        <item quantity="many">"%1$d repozytoria"</item>
+        <item quantity="few">"%1$d repozytoria"</item>
+        <item quantity="many">"%1$d repozytoriów"</item>
         <item quantity="one">"%1$d repozytorium"</item>
-        <item quantity="other">"%1$d repozytoria"</item>
+        <item quantity="other">"%1$d repozytorium"</item>
     </plurals>
     <plurals name="dialogs_error_merge_conflicts">
         <item quantity="one">"Scalanie ma %1$d nierozwiązany konflikt.\n\nRozwiąż go przed zakończeniem scalania."</item>
@@ -2643,45 +2643,45 @@
     </plurals>
     <plurals name="editor_m3_lines_changed">
         <item quantity="few">"%1$d zmienione linie"</item>
-        <item quantity="many">"%1$d zmienione linie"</item>
+        <item quantity="many">"%1$d zmienionych linii"</item>
         <item quantity="one">"%1$d zmieniona linia"</item>
-        <item quantity="other">"%1$d zmienione linie"</item>
+        <item quantity="other">"%1$d zmienionej linii"</item>
     </plurals>
     <plurals name="files_m3_items">
         <item quantity="few">"%1$d elementy"</item>
-        <item quantity="many">"%1$d elementy"</item>
+        <item quantity="many">"%1$d elementów"</item>
         <item quantity="one">"%1$d element"</item>
-        <item quantity="other">"%1$d elementy"</item>
+        <item quantity="other">"%1$d elementu"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
         <item quantity="few">"%1$d nowe commity na %2$s, a ten telefon ma commity, których nie wypchnął. Otwórz kartę Zmiany, aby je pobrać."</item>
-        <item quantity="many">"%1$d nowe commity na %2$s, a ten telefon ma commity, których nie wypchnął. Otwórz kartę Zmiany, aby je pobrać."</item>
+        <item quantity="many">"%1$d nowych commitów na %2$s, a ten telefon ma commity, których nie wypchnął. Otwórz kartę Zmiany, aby je pobrać."</item>
         <item quantity="one">"%1$d nowy commit na %2$s, a ten telefon ma commity, których nie wypchnął. Otwórz kartę Zmiany, aby je pobrać."</item>
-        <item quantity="other">"%1$d nowe commity na %2$s, a ten telefon ma commity, których nie wypchnął. Otwórz kartę Zmiany, aby je pobrać."</item>
+        <item quantity="other">"%1$d nowego commita na %2$s, a ten telefon ma commity, których nie wypchnął. Otwórz kartę Zmiany, aby je pobrać."</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
         <item quantity="few">"%1$d nowe commity na %2$s. Zatwierdź lub odrzuć swoje lokalne zmiany w karcie Zmiany, a następnie zsynchronizuj ponownie."</item>
-        <item quantity="many">"%1$d nowe commity na %2$s. Zatwierdź lub odrzuć swoje lokalne zmiany w karcie Zmiany, a następnie zsynchronizuj ponownie."</item>
+        <item quantity="many">"%1$d nowych commitów na %2$s. Zatwierdź lub odrzuć swoje lokalne zmiany w karcie Zmiany, a następnie zsynchronizuj ponownie."</item>
         <item quantity="one">"%1$d nowy commit na %2$s. Zatwierdź lub odrzuć swoje lokalne zmiany w karcie Zmiany, a następnie zsynchronizuj ponownie."</item>
-        <item quantity="other">"%1$d nowe zatwierdzenia w %2$s. Zatwierdź lub odrzuć swoje lokalne zmiany na karcie Zmiany, a następnie zsynchronizuj ponownie."</item>
+        <item quantity="other">"%1$d nowego commita na %2$s. Zatwierdź lub odrzuć swoje lokalne zmiany na karcie Zmiany, a następnie zsynchronizuj ponownie."</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
-        <item quantity="few">"Przełączenie na %1$s spowoduje zastąpienie plików na tym telefonie. Twoje niezapisane zmiany w %2$d muszą najpierw zostać bezpiecznie zapisane."</item>
-        <item quantity="many">"Przełączenie na %1$s spowoduje zastąpienie plików na tym telefonie. Twoje niezapisane zmiany w %2$d muszą najpierw zostać bezpiecznie zapisane."</item>
-        <item quantity="one">"Przełączenie na %1$s spowoduje zastąpienie plików na tym telefonie. Twoja niezapisana zmiana w %2$d musi najpierw zostać bezpiecznie zapisana."</item>
-        <item quantity="other">"Przełączenie na %1$s spowoduje zastąpienie plików na tym telefonie. Twoje niezapisane zmiany w %2$d muszą najpierw zostać bezpiecznie zapisane."</item>
+        <item quantity="few">"Przełączenie na %1$s spowoduje zastąpienie plików na tym telefonie. Najpierw trzeba bezpiecznie zachować %2$d niezacommitowane zmiany."</item>
+        <item quantity="many">"Przełączenie na %1$s spowoduje zastąpienie plików na tym telefonie. Najpierw trzeba bezpiecznie zachować %2$d niezacommitowanych zmian."</item>
+        <item quantity="one">"Przełączenie na %1$s spowoduje zastąpienie plików na tym telefonie. Najpierw trzeba bezpiecznie zachować %2$d niezacommitowaną zmianę."</item>
+        <item quantity="other">"Przełączenie na %1$s spowoduje zastąpienie plików na tym telefonie. Najpierw trzeba bezpiecznie zachować %2$d niezacommitowanej zmiany."</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
         <item quantity="few">"%1$d zatwierdzenia, których %2$s nie ma"</item>
-        <item quantity="many">"%1$d zatwierdzenia, których %2$s nie ma"</item>
+        <item quantity="many">"%1$d zatwierdzeń, których %2$s nie ma"</item>
         <item quantity="one">"%1$d zatwierdzenie, którego %2$s nie ma"</item>
-        <item quantity="other">"%1$d zatwierdzenia, których %2$s nie ma"</item>
+        <item quantity="other">"%1$d zatwierdzenia, którego %2$s nie ma"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
-        <item quantity="few">"%1$d konfliktów do rozwiązania."</item>
+        <item quantity="few">"%1$d konflikty do rozwiązania."</item>
         <item quantity="many">"%1$d konfliktów do rozwiązania."</item>
         <item quantity="one">"%1$d konflikt do rozwiązania."</item>
-        <item quantity="other">"%1$d konfliktów do rozwiązania."</item>
+        <item quantity="other">"%1$d konfliktu do rozwiązania."</item>
     </plurals>
     <plurals name="git_m3_continue_resolve">
         <item quantity="few">"Kontynuuj rebase · rozwiąż jeszcze %1$d"</item>
@@ -2690,94 +2690,94 @@
         <item quantity="other">"Kontynuuj rebase · rozwiąż jeszcze %1$d"</item>
     </plurals>
     <plurals name="git_m3_dirty_note">
-        <item quantity="few">"Zmiany w %1$d nie zostały jeszcze zatwierdzone. Zatwierdź je lub odłóż na bok, zanim przełączysz gałęzie."</item>
-        <item quantity="many">"Zmiany w %1$d nie zostały jeszcze zatwierdzone. Zatwierdź je lub odłóż na bok, zanim przełączysz gałęzie."</item>
-        <item quantity="one">"Zmiana w %1$d nie została jeszcze zatwierdzona. Zatwierdź ją lub odłóż na bok, zanim przełączysz gałęzie."</item>
-        <item quantity="other">"Zmiany w %1$d nie zostały jeszcze zatwierdzone. Zatwierdź je lub odłóż na bok, zanim przełączysz gałęzie."</item>
+        <item quantity="few">"%1$d zmiany nie mają jeszcze commita. Wykonaj commit lub stash przed przełączeniem gałęzi."</item>
+        <item quantity="many">"%1$d zmian nie ma jeszcze commita. Wykonaj commit lub stash przed przełączeniem gałęzi."</item>
+        <item quantity="one">"%1$d zmiana nie ma jeszcze commita. Wykonaj commit lub stash przed przełączeniem gałęzi."</item>
+        <item quantity="other">"%1$d zmiany nie ma jeszcze commita. Wykonaj commit lub stash przed przełączeniem gałęzi."</item>
     </plurals>
     <plurals name="git_m3_files">
-        <item quantity="few">"pliki %1$d"</item>
-        <item quantity="many">"pliki %1$d"</item>
-        <item quantity="one">"plik %1$d"</item>
-        <item quantity="other">"pliki %1$d"</item>
+        <item quantity="few">"%1$d pliki"</item>
+        <item quantity="many">"%1$d plików"</item>
+        <item quantity="one">"%1$d plik"</item>
+        <item quantity="other">"%1$d pliku"</item>
     </plurals>
     <plurals name="git_m3_n_branches">
-        <item quantity="few">"Gałęzie %1$d"</item>
-        <item quantity="many">"Gałęzie %1$d"</item>
-        <item quantity="one">"Gałąź %1$d"</item>
-        <item quantity="other">"Gałęzie %1$d"</item>
+        <item quantity="few">"%1$d gałęzie"</item>
+        <item quantity="many">"%1$d gałęzi"</item>
+        <item quantity="one">"%1$d gałąź"</item>
+        <item quantity="other">"%1$d gałęzi"</item>
     </plurals>
     <plurals name="git_m3_n_commits_history">
-        <item quantity="few">"Zatwierdzenia historii %1$d"</item>
-        <item quantity="many">"Zatwierdzenia historii %1$d"</item>
-        <item quantity="one">"Zatwierdzenie historii %1$d"</item>
-        <item quantity="other">"%1$d zatwierdzenia historii"</item>
+        <item quantity="few">"%1$d commity w historii"</item>
+        <item quantity="many">"%1$d commitów w historii"</item>
+        <item quantity="one">"%1$d commit w historii"</item>
+        <item quantity="other">"%1$d commita w historii"</item>
     </plurals>
     <plurals name="git_m3_n_stashes">
-        <item quantity="few">"%1$d tymczasowe zmiany"</item>
-        <item quantity="many">"%1$d tymczasowe zmiany"</item>
-        <item quantity="one">"%1$d tymczasowa zmiana"</item>
-        <item quantity="other">"%1$d tymczasowe zmiany"</item>
+        <item quantity="few">"%1$d stashe"</item>
+        <item quantity="many">"%1$d stashy"</item>
+        <item quantity="one">"%1$d stash"</item>
+        <item quantity="other">"%1$d stasha"</item>
     </plurals>
     <plurals name="git_m3_n_tags">
         <item quantity="few">"%1$d znaczniki"</item>
-        <item quantity="many">"%1$d znaczniki"</item>
+        <item quantity="many">"%1$d znaczników"</item>
         <item quantity="one">"%1$d znacznik"</item>
         <item quantity="other">"%1$d znaczniki"</item>
     </plurals>
     <plurals name="git_m3_notes_attachments">
         <item quantity="few">"%1$d notatki i załączniki"</item>
-        <item quantity="many">"%1$d notatki i załączniki"</item>
+        <item quantity="many">"%1$d notatek i załączników"</item>
         <item quantity="one">"%1$d notatka lub załącznik"</item>
-        <item quantity="other">"%1$d notatki i załączniki"</item>
+        <item quantity="other">"%1$d notatki i załącznika"</item>
     </plurals>
     <plurals name="git_m3_push_commits">
         <item quantity="few">"Wypchnij %1$d zatwierdzenia"</item>
-        <item quantity="many">"Wypchnij %1$d zatwierdzenia"</item>
+        <item quantity="many">"Wypchnij %1$d zatwierdzeń"</item>
         <item quantity="one">"Wypchnij %1$d zatwierdzenie"</item>
         <item quantity="other">"Wypchnij %1$d zatwierdzenia"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
-        <item quantity="few">"Twoje lokalne commity %1$d są odtwarzane na przeglądanym upstream i mogą otrzymać nowe identyfikatory. Rebase pozostaje na tym telefonie. Wysyłanie to osobny krok."</item>
-        <item quantity="many">"Twoje lokalne commity %1$d są odtwarzane na przeglądanym upstream i mogą otrzymać nowe identyfikatory. Rebase pozostaje na tym telefonie. Wysyłanie to osobny krok."</item>
-        <item quantity="one">"Twój lokalny commit %1$d jest odtwarzany na przeglądanym upstream i może otrzymać nowy identyfikator. Rebase pozostaje na tym telefonie. Wysyłanie to osobny krok."</item>
-        <item quantity="other">"Twoje lokalne commity %1$d są odtwarzane na przeglądanym upstream i mogą otrzymać nowe identyfikatory. Rebase pozostaje na tym telefonie. Wysyłanie to osobny krok."</item>
+        <item quantity="few">"%1$d Twoje lokalne commity zostaną odtworzone na sprawdzonym upstream i mogą otrzymać nowe identyfikatory. Rebase pozostaje na tym telefonie. Wysyłanie to osobny krok."</item>
+        <item quantity="many">"%1$d Twoich lokalnych commitów zostanie odtworzonych na sprawdzonym upstream i mogą one otrzymać nowe identyfikatory. Rebase pozostaje na tym telefonie. Wysyłanie to osobny krok."</item>
+        <item quantity="one">"%1$d Twój lokalny commit zostanie odtworzony na sprawdzonym upstream i może otrzymać nowy identyfikator. Rebase pozostaje na tym telefonie. Wysyłanie to osobny krok."</item>
+        <item quantity="other">"%1$d Twojego lokalnego commita zostanie odtworzone na sprawdzonym upstream i może otrzymać nowe identyfikatory. Rebase pozostaje na tym telefonie. Wysyłanie to osobny krok."</item>
     </plurals>
     <plurals name="git_m3_rebase_done_meta">
-        <item quantity="few">"Commity %1$d teraz na szczycie %2$s · nowe ID · nie wysłane"</item>
-        <item quantity="many">"%1$d commity teraz na szczycie %2$s · nowe ID · nie wysłane"</item>
+        <item quantity="few">"%1$d commity teraz na szczycie %2$s · nowe ID · nie wysłane"</item>
+        <item quantity="many">"%1$d commitów teraz na szczycie %2$s · nowe ID · nie wysłane"</item>
         <item quantity="one">"%1$d commit teraz na szczycie %2$s · nowe ID · nie wysłane"</item>
-        <item quantity="other">"%1$d commity teraz na szczycie %2$s · nowe ID · nie wysłane"</item>
+        <item quantity="other">"%1$d commita teraz na szczycie %2$s · nowe ID · nie wysłane"</item>
     </plurals>
     <plurals name="git_m3_rebase_put_on_top">
-        <item quantity="few">"Umieść swoje commity %1$d na szczycie zdalnego repozytorium."</item>
-        <item quantity="many">"Umieść swoje commity %1$d na szczycie zdalnego repozytorium."</item>
-        <item quantity="one">"Umieść swój commit %1$d na szczycie zdalnego repozytorium."</item>
-        <item quantity="other">"Umieść swoje commity %1$d na szczycie zdalnego repozytorium."</item>
+        <item quantity="few">"Umieść %1$d swoje commity na szczycie zdalnego repozytorium."</item>
+        <item quantity="many">"Umieść %1$d swoich commitów na szczycie zdalnego repozytorium."</item>
+        <item quantity="one">"Umieść %1$d swój commit na szczycie zdalnego repozytorium."</item>
+        <item quantity="other">"Umieść %1$d swojego commita na szczycie zdalnego repozytorium."</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="few">"Schowaj zmiany %1$d"</item>
-        <item quantity="many">"Schowaj zmiany %1$d"</item>
-        <item quantity="one">"Schowaj zmianę %1$d"</item>
-        <item quantity="other">"Schowaj zmiany %1$d"</item>
+        <item quantity="few">"Stash: %1$d zmiany"</item>
+        <item quantity="many">"Stash: %1$d zmian"</item>
+        <item quantity="one">"Stash: %1$d zmiana"</item>
+        <item quantity="other">"Stash: %1$d zmiany"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
-        <item quantity="few">"Zapisano zmiany %1$d jako stash@{0}."</item>
-        <item quantity="many">"Zapisano zmiany %1$d jako stash@{0}."</item>
-        <item quantity="one">"Zapisano zmianę %1$d jako stash@{0}."</item>
-        <item quantity="other">"Zapisano zmiany %1$d jako stash@{0}."</item>
+        <item quantity="few">"Zapisano %1$d zmiany jako stash@{0}."</item>
+        <item quantity="many">"Zapisano %1$d zmian jako stash@{0}."</item>
+        <item quantity="one">"Zapisano %1$d zmianę jako stash@{0}."</item>
+        <item quantity="other">"Zapisano %1$d zmiany jako stash@{0}."</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
-        <item quantity="few">"%1$s niezapisane zmiany"</item>
-        <item quantity="many">"%1$s niezapisane zmiany"</item>
-        <item quantity="one">"%1$s niezapisana zmiana"</item>
-        <item quantity="other">"%1$s niezapisane zmiany"</item>
+        <item quantity="few">"%1$s niezacommitowane zmiany"</item>
+        <item quantity="many">"%1$s niezacommitowanych zmian"</item>
+        <item quantity="one">"%1$s niezacommitowana zmiana"</item>
+        <item quantity="other">"%1$s niezacommitowanej zmiany"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_plain">
-        <item quantity="few">"niezapisane edycje %1$d jako zwykłe pliki"</item>
-        <item quantity="many">"niezapisane edycje %1$d jako zwykłe pliki"</item>
-        <item quantity="one">"niezapisana edycja %1$d jako zwykły plik"</item>
-        <item quantity="other">"niezapisane edycje %1$d jako zwykłe pliki"</item>
+        <item quantity="few">"%1$d niezacommitowane edycje jako zwykłe pliki"</item>
+        <item quantity="many">"%1$d niezacommitowanych edycji jako zwykłe pliki"</item>
+        <item quantity="one">"%1$d niezacommitowana edycja jako zwykły plik"</item>
+        <item quantity="other">"%1$d niezacommitowanej edycji jako zwykłe pliki"</item>
     </plurals>
     <plurals name="gitops_merge_stopped_conflicts">
         <item quantity="one">"Scalanie zatrzymane: %1$s (%2$d konflikt)"</item>
@@ -2804,10 +2804,10 @@
         <item quantity="other">"%1$d bieżących plików zachowuje jawnie wybrane ustawienia śledzenia."</item>
     </plurals>
     <plurals name="lfs_m3_downloading">
-        <item quantity="few">"Pobieranie plików %1$d"</item>
-        <item quantity="many">"Pobieranie plików %1$d"</item>
-        <item quantity="one">"Pobieranie pliku %1$d"</item>
-        <item quantity="other">"Pobieranie plików %1$d"</item>
+        <item quantity="few">"Pobieranie %1$d plików"</item>
+        <item quantity="many">"Pobieranie %1$d plików"</item>
+        <item quantity="one">"Pobieranie %1$d pliku"</item>
+        <item quantity="other">"Pobieranie %1$d pliku"</item>
     </plurals>
     <plurals name="lfs_m3_endpoints_subtitle">
         <item quantity="few">"Ustawienia · %1$d zatwierdzone"</item>
@@ -2816,28 +2816,28 @@
         <item quantity="other">"Ustawienia · %1$d zatwierdzone"</item>
     </plurals>
     <plurals name="lfs_m3_ext_affected">
-        <item quantity="few">"Pliki %1$d przeniesione do LFS"</item>
-        <item quantity="many">"Pliki %1$d przeniesione do LFS"</item>
-        <item quantity="one">"Plik %1$d przeniesiony do LFS"</item>
-        <item quantity="other">"Pliki %1$d przeniesione do LFS"</item>
+        <item quantity="few">"%1$d pliki zostaną przeniesione do LFS"</item>
+        <item quantity="many">"%1$d plików zostanie przeniesionych do LFS"</item>
+        <item quantity="one">"%1$d plik zostanie przeniesiony do LFS"</item>
+        <item quantity="other">"%1$d pliku zostanie przeniesione do LFS"</item>
     </plurals>
     <plurals name="lfs_m3_file_count">
-        <item quantity="few">"Pliki %1$d"</item>
-        <item quantity="many">"Pliki %1$d"</item>
-        <item quantity="one">"Plik %1$d"</item>
-        <item quantity="other">"Pliki %1$d"</item>
+        <item quantity="few">"%1$d pliki"</item>
+        <item quantity="many">"%1$d plików"</item>
+        <item quantity="one">"%1$d plik"</item>
+        <item quantity="other">"%1$d pliku"</item>
     </plurals>
     <plurals name="lfs_m3_stored_files">
-        <item quantity="few">"w plikach %1$d"</item>
-        <item quantity="many">"w plikach %1$d"</item>
-        <item quantity="one">"w pliku %1$d"</item>
-        <item quantity="other">"w plikach %1$d"</item>
+        <item quantity="few">"w %1$d plikach"</item>
+        <item quantity="many">"w %1$d plikach"</item>
+        <item quantity="one">"w %1$d pliku"</item>
+        <item quantity="other">"w %1$d plikach"</item>
     </plurals>
     <plurals name="lfs_m3_track_files">
-        <item quantity="few">"Śledź pliki %1$d za pomocą LFS"</item>
-        <item quantity="many">"Śledź pliki %1$d za pomocą LFS"</item>
-        <item quantity="one">"Śledź plik %1$d za pomocą LFS"</item>
-        <item quantity="other">"Śledź pliki %1$d za pomocą LFS"</item>
+        <item quantity="few">"Śledź %1$d pliki za pomocą LFS"</item>
+        <item quantity="many">"Śledź %1$d plików za pomocą LFS"</item>
+        <item quantity="one">"Śledź %1$d plik za pomocą LFS"</item>
+        <item quantity="other">"Śledź %1$d pliku za pomocą LFS"</item>
     </plurals>
     <plurals name="lfs_restored_files">
         <item quantity="one">"Przywrócono %1$d plik."</item>
@@ -2852,40 +2852,40 @@
         <item quantity="other">"%1$d pliku"</item>
     </plurals>
     <plurals name="m3home_auth_waiting">
-        <item quantity="few">"Skrytki %1$d czekają."</item>
-        <item quantity="many">"Skrytki %1$d czekają."</item>
-        <item quantity="one">"Skrytka %1$d czeka."</item>
-        <item quantity="other">"Skrytki %1$d czekają."</item>
+        <item quantity="few">"%1$d sejfy czekają."</item>
+        <item quantity="many">"%1$d sejfów czeka."</item>
+        <item quantity="one">"%1$d sejf czeka."</item>
+        <item quantity="other">"%1$d sejfu czeka."</item>
     </plurals>
     <plurals name="m3home_badge_edited">
-        <item quantity="few">"%1$d edytował"</item>
-        <item quantity="many">"%1$d edytował"</item>
-        <item quantity="one">"%1$d edytował"</item>
-        <item quantity="other">"%1$d edytował"</item>
+        <item quantity="few">"%1$d edytowane"</item>
+        <item quantity="many">"%1$d edytowanych"</item>
+        <item quantity="one">"%1$d edytowany"</item>
+        <item quantity="other">"%1$d edytowanego"</item>
     </plurals>
     <plurals name="m3home_headline_attention">
-        <item quantity="few">"Skrytki %1$d"</item>
-        <item quantity="many">"Skrytki %1$d"</item>
-        <item quantity="one">"Skrytka %1$d"</item>
-        <item quantity="other">"Skrytki %1$d"</item>
+        <item quantity="few">"%1$d sejfy"</item>
+        <item quantity="many">"%1$d sejfów"</item>
+        <item quantity="one">"%1$d sejf"</item>
+        <item quantity="other">"%1$d sejfu"</item>
     </plurals>
     <plurals name="m3home_headline_attention_accent">
-        <item quantity="few">"%1$s potrzebują cię."</item>
-        <item quantity="many">"%1$s potrzebują cię."</item>
+        <item quantity="few">"%1$s wymagają uwagi."</item>
+        <item quantity="many">"%1$s wymaga uwagi."</item>
         <item quantity="one">"%1$s potrzebuje cię."</item>
-        <item quantity="other">"%1$s potrzebują cię."</item>
+        <item quantity="other">"%1$s wymaga uwagi."</item>
     </plurals>
     <plurals name="m3home_headline_ready">
-        <item quantity="few">"Skrytki %1$d"</item>
-        <item quantity="many">"Skrytki %1$d"</item>
-        <item quantity="one">"Skrytka %1$d"</item>
-        <item quantity="other">"Skrytki %1$d"</item>
+        <item quantity="few">"%1$d sejfy"</item>
+        <item quantity="many">"%1$d sejfów"</item>
+        <item quantity="one">"%1$d sejf"</item>
+        <item quantity="other">"%1$d sejfu"</item>
     </plurals>
     <plurals name="m3home_sync_nothing_local">
-        <item quantity="few">"Brak rzeczy do synchronizacji. Te sejfy %1$d są tylko lokalne (bez zdalnych)."</item>
-        <item quantity="many">"Brak rzeczy do synchronizacji. Te sejfy %1$d są tylko lokalne (bez zdalnych)."</item>
-        <item quantity="other">"Brak rzeczy do synchronizacji. Te sejfy %1$d są tylko lokalne (bez zdalnych)."</item>
-        <item quantity="one">"Brak nic do synchronizacji. Skarbiec %1$d jest tylko lokalny (bez zdalnego)."</item>
+        <item quantity="few">"Nie ma nic do synchronizacji. Te %1$d sejfy są tylko lokalne (bez zdalnych repozytoriów)."</item>
+        <item quantity="many">"Nie ma nic do synchronizacji. Tych %1$d sejfów jest tylko lokalnych (bez zdalnych repozytoriów)."</item>
+        <item quantity="other">"Nie ma nic do synchronizacji. Te %1$d sejfu są tylko lokalne (bez zdalnych repozytoriów)."</item>
+        <item quantity="one">"Nie ma nic do synchronizacji. %1$d sejf jest tylko lokalny (bez zdalnego repozytorium)."</item>
     </plurals>
     <plurals name="move_plan_summary">
         <item quantity="one">"%1$s plik wraz z metadanymi Git · %2$s"</item>
@@ -2894,13 +2894,13 @@
         <item quantity="other">"%1$s pliku wraz z metadanymi Git · %2$s"</item>
     </plurals>
     <plurals name="notification_m3_commits">
-        <item quantity="few">"Zmiany %1$d pobrano w tle."</item>
-        <item quantity="many">"Zmiany %1$d pobrano w tle."</item>
-        <item quantity="one">"Zmiana %1$d pobrana w tle."</item>
-        <item quantity="other">"Zmiany %1$d pobrano w tle."</item>
+        <item quantity="few">"%1$d commity pobrano w tle."</item>
+        <item quantity="many">"%1$d commitów pobrano w tle."</item>
+        <item quantity="one">"%1$d commit pobrany w tle."</item>
+        <item quantity="other">"%1$d commita pobrano w tle."</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="few">"Zmiany %1$d z %2$s pobrano w tle."</item>
+        <item quantity="few">"%1$d commity z %2$s pobrano w tle."</item>
         <item quantity="many">"%1$d zatwierdzeń z %2$s pobrano w tle."</item>
         <item quantity="one">"%1$d zatwierdzenie z %2$s pobrano w tle."</item>
         <item quantity="other">"%1$d zatwierdzeń z %2$s pobrano w tle."</item>
@@ -2918,13 +2918,13 @@
         <item quantity="other">"Sprawdzono %1$d z %2$d sejfów."</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
-        <item quantity="few">"Zaktualizowano z repozytorium zdalnego · ↓%1$d commitów"</item>
+        <item quantity="few">"Zaktualizowano z repozytorium zdalnego · ↓%1$d commity"</item>
         <item quantity="many">"Zaktualizowano z repozytorium zdalnego · ↓%1$d commitów"</item>
         <item quantity="one">"Zaktualizowano z repozytorium zdalnego · ↓%1$d commit"</item>
-        <item quantity="other">"Zaktualizowano z repozytorium zdalnego · ↓%1$d commitów"</item>
+        <item quantity="other">"Zaktualizowano z repozytorium zdalnego · ↓%1$d commita"</item>
     </plurals>
     <plurals name="pullall_m3_vaults">
-        <item quantity="few">"%1$d sejfów"</item>
+        <item quantity="few">"%1$d sejfy"</item>
         <item quantity="many">"%1$d sejfów"</item>
         <item quantity="one">"%1$d sejf"</item>
         <item quantity="other">"%1$d sejfów"</item>
@@ -2960,52 +2960,52 @@
         <item quantity="other">"· %1$d repozytorium"</item>
     </plurals>
     <plurals name="settings_m3_bg_included">
-        <item quantity="few">"%1$d włączonych sejfów"</item>
+        <item quantity="few">"%1$d włączone sejfy"</item>
         <item quantity="many">"%1$d włączonych sejfów"</item>
         <item quantity="one">"%1$d włączony sejf"</item>
         <item quantity="other">"%1$d włączonych sejfów"</item>
     </plurals>
     <plurals name="settings_m3_bg_run_quiet">
-        <item quantity="few">"%1$d sejfów, brak nowości"</item>
+        <item quantity="few">"%1$d sejfy, brak nowości"</item>
         <item quantity="many">"%1$d sejfów, brak nowości"</item>
         <item quantity="one">"%1$d sejf, brak nowości"</item>
-        <item quantity="other">"%1$d skarbców, nic nowego"</item>
+        <item quantity="other">"%1$d sejfu, brak nowości"</item>
     </plurals>
     <plurals name="settings_m3_debug_errors_day">
-        <item quantity="few">"%1$d błędów w 24h"</item>
+        <item quantity="few">"%1$d błędy w 24h"</item>
         <item quantity="many">"%1$d błędów w 24h"</item>
         <item quantity="one">"%1$d błąd w 24h"</item>
         <item quantity="other">"%1$d błędów w 24h"</item>
     </plurals>
     <plurals name="settings_m3_entries">
-        <item quantity="few">"%1$d wpisów"</item>
+        <item quantity="few">"%1$d wpisy"</item>
         <item quantity="many">"%1$d wpisów"</item>
         <item quantity="one">"%1$d wpis"</item>
-        <item quantity="other">"%1$d wpisów"</item>
+        <item quantity="other">"%1$d wpisu"</item>
     </plurals>
     <plurals name="settings_m3_push_connections">
         <item quantity="few">"%1$d GitHub połączenia · włączone"</item>
-        <item quantity="many">"%1$d GitHub połączenia · włączone"</item>
+        <item quantity="many">"%1$d GitHub połączeń · włączone"</item>
         <item quantity="one">"%1$d GitHub połączenie · włączone"</item>
         <item quantity="other">"%1$d GitHub połączenia · włączone"</item>
     </plurals>
     <plurals name="settings_m3_push_local_changes">
         <item quantity="few">"%1$d lokalne zmiany na tym telefonie"</item>
-        <item quantity="many">"%1$d lokalne zmiany na tym telefonie"</item>
+        <item quantity="many">"%1$d lokalnych zmian na tym telefonie"</item>
         <item quantity="one">"%1$d lokalna zmiana na tym telefonie"</item>
-        <item quantity="other">"%1$d lokalne zmiany na tym telefonie"</item>
+        <item quantity="other">"%1$d lokalnej zmiany na tym telefonie"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="few">"Widżet Pull All · %1$d skróty"</item>
-        <item quantity="many">"Widżet Pull All · %1$d skróty"</item>
-        <item quantity="one">"Widżet Pull All · %1$d skrót"</item>
-        <item quantity="other">"Widżet Pull All · %1$d skróty"</item>
+        <item quantity="few">"Widżet Pull wszystkich · %1$d skróty"</item>
+        <item quantity="many">"Widżet Pull wszystkich · %1$d skrótów"</item>
+        <item quantity="one">"Widżet Pull wszystkich · %1$d skrót"</item>
+        <item quantity="other">"Widżet Pull wszystkich · %1$d skrótu"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
-        <item quantity="few">"Ustawienia · serwery %1$d"</item>
-        <item quantity="many">"Ustawienia · serwery %1$d"</item>
-        <item quantity="one">"Ustawienia · serwer %1$d"</item>
-        <item quantity="other">"Ustawienia · serwery %1$d"</item>
+        <item quantity="few">"Ustawienia · %1$d serwery"</item>
+        <item quantity="many">"Ustawienia · %1$d serwerów"</item>
+        <item quantity="one">"Ustawienia · %1$d serwer"</item>
+        <item quantity="other">"Ustawienia · %1$d serwera"</item>
     </plurals>
     <plurals name="tide_vault_changes_on_phone">
         <item quantity="one">"%1$s zmiana na tym telefonie"</item>
@@ -3020,10 +3020,10 @@
         <item quantity="other">"%1$s konfliktu do rozwiązania"</item>
     </plurals>
     <plurals name="vault_m3_commit_title">
-        <item quantity="few">"Zatwierdź pliki %1$d"</item>
-        <item quantity="many">"Zatwierdź pliki %1$d"</item>
-        <item quantity="one">"Zatwierdź plik %1$d"</item>
-        <item quantity="other">"Zatwierdź pliki %1$d"</item>
+        <item quantity="few">"Zatwierdź %1$d pliki"</item>
+        <item quantity="many">"Zatwierdź %1$d plików"</item>
+        <item quantity="one">"Zatwierdź %1$d plik"</item>
+        <item quantity="other">"Zatwierdź %1$d pliku"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
         <item quantity="few">"Odrzuć %1$d"</item>
@@ -3032,63 +3032,63 @@
         <item quantity="other">"Odrzuć %1$d"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
-        <item quantity="few">"Odrzucić zmiany w %1$d?"</item>
-        <item quantity="many">"Odrzucić zmiany w %1$d?"</item>
-        <item quantity="one">"Odrzucić zmianę w %1$d?"</item>
-        <item quantity="other">"Odrzucić zmiany w %1$d?"</item>
+        <item quantity="few">"Odrzucić %1$d zmiany?"</item>
+        <item quantity="many">"Odrzucić %1$d zmian?"</item>
+        <item quantity="one">"Odrzucić %1$d zmianę?"</item>
+        <item quantity="other">"Odrzucić %1$d zmiany?"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
         <item quantity="few">"−%1$d linie"</item>
-        <item quantity="many">"−%1$d linie"</item>
+        <item quantity="many">"−%1$d linii"</item>
         <item quantity="one">"−%1$d linia"</item>
-        <item quantity="other">"−%1$d linie"</item>
+        <item quantity="other">"−%1$d linii"</item>
     </plurals>
     <plurals name="vault_m3_file_count">
-        <item quantity="few">"Pliki %1$d"</item>
-        <item quantity="many">"Pliki %1$d"</item>
-        <item quantity="one">"Plik %1$d"</item>
-        <item quantity="other">"Pliki %1$d"</item>
+        <item quantity="few">"%1$d pliki"</item>
+        <item quantity="many">"%1$d plików"</item>
+        <item quantity="one">"%1$d plik"</item>
+        <item quantity="other">"%1$d pliku"</item>
     </plurals>
     <plurals name="vault_m3_overlap_title">
         <item quantity="few">"%1$d pliki zmienione po obu stronach"</item>
-        <item quantity="many">"%1$d pliki zmienione po obu stronach"</item>
+        <item quantity="many">"%1$d plików zmienionych po obu stronach"</item>
         <item quantity="one">"%1$d plik zmieniony po obu stronach"</item>
-        <item quantity="other">"%1$d pliki zmienione po obu stronach"</item>
+        <item quantity="other">"%1$d pliku zmienionego po obu stronach"</item>
     </plurals>
     <plurals name="vault_m3_remote_new">
-        <item quantity="few">"Zdalny ma %1$d nowych commitów"</item>
-        <item quantity="many">"Zdalny ma %1$d nowych commitów"</item>
-        <item quantity="one">"Zdalny ma %1$d nowy commit"</item>
-        <item quantity="other">"Zdalny ma %1$d nowych commitów"</item>
+        <item quantity="few">"Zdalne repozytorium ma %1$d nowe commity"</item>
+        <item quantity="many">"Zdalne repozytorium ma %1$d nowych commitów"</item>
+        <item quantity="one">"Zdalne repozytorium ma %1$d nowy commit"</item>
+        <item quantity="other">"Zdalne repozytorium ma %1$d nowego commita"</item>
     </plurals>
     <plurals name="vault_m3_step_commit">
-        <item quantity="few">"Zatwierdź %1$d plików"</item>
+        <item quantity="few">"Zatwierdź %1$d pliki"</item>
         <item quantity="many">"Zatwierdź %1$d plików"</item>
         <item quantity="one">"Zatwierdź %1$d plik"</item>
-        <item quantity="other">"Zatwierdź pliki %1$d"</item>
+        <item quantity="other">"Zatwierdź %1$d pliku"</item>
     </plurals>
     <plurals name="vault_m3_step_lfs">
-        <item quantity="few">"Prześlij pliki LFS %1$d · %2$s"</item>
-        <item quantity="many">"Prześlij pliki LFS %1$d · %2$s"</item>
-        <item quantity="one">"Prześlij plik LFS %1$d · %2$s"</item>
-        <item quantity="other">"Prześlij pliki LFS %1$d · %2$s"</item>
+        <item quantity="few">"Prześlij %1$d pliki LFS · %2$s"</item>
+        <item quantity="many">"Prześlij %1$d plików LFS · %2$s"</item>
+        <item quantity="one">"Prześlij %1$d plik LFS · %2$s"</item>
+        <item quantity="other">"Prześlij %1$d pliku LFS · %2$s"</item>
     </plurals>
     <plurals name="vault_m3_suggest_files">
-        <item quantity="few">"Zaktualizuj pliki %1$d"</item>
-        <item quantity="many">"Zaktualizuj pliki %1$d"</item>
-        <item quantity="one">"Zaktualizuj plik %1$d"</item>
-        <item quantity="other">"Zaktualizuj pliki %1$d"</item>
+        <item quantity="few">"Zaktualizuj %1$d pliki"</item>
+        <item quantity="many">"Zaktualizuj %1$d plików"</item>
+        <item quantity="one">"Zaktualizuj %1$d plik"</item>
+        <item quantity="other">"Zaktualizuj %1$d pliku"</item>
     </plurals>
     <plurals name="vault_m3_uploading_lfs">
-        <item quantity="few">"Przesyłanie plików LFS %1$d"</item>
-        <item quantity="many">"Przesyłanie plików LFS %1$d"</item>
-        <item quantity="one">"Przesyłanie pliku LFS %1$d"</item>
-        <item quantity="other">"Przesyłanie plików LFS %1$d"</item>
+        <item quantity="few">"Przesyłanie %1$d plików LFS"</item>
+        <item quantity="many">"Przesyłanie %1$d plików LFS"</item>
+        <item quantity="one">"Przesyłanie %1$d pliku LFS"</item>
+        <item quantity="other">"Przesyłanie %1$d pliku LFS"</item>
     </plurals>
     <plurals name="widget_m3_changes_to_push">
-        <item quantity="few">"%1$s zmiany do zatwierdzenia"</item>
-        <item quantity="many">"%1$s zmiany do zatwierdzenia"</item>
-        <item quantity="one">"%1$s zmiana do zatwierdzenia"</item>
-        <item quantity="other">"%1$s zmiany do zatwierdzenia"</item>
+        <item quantity="few">"%1$s zmiany do wysłania"</item>
+        <item quantity="many">"%1$s zmian do wysłania"</item>
+        <item quantity="one">"%1$s zmiana do wysłania"</item>
+        <item quantity="other">"%1$s zmiany do wysłania"</item>
     </plurals>
 </resources>

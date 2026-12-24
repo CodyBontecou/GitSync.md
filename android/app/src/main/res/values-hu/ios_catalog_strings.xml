@@ -112,7 +112,7 @@
     <string name="adaptive_commit_this_file" formatted="false">"Fájl commitolása"</string>
     <string name="adaptive_conflict" formatted="false">"ütközés"</string>
     <string name="adaptive_conflict_position">"%1$d. ütközés (összesen: %2$d) · %3$s"</string>
-    <string name="adaptive_cover_unfold" formatted="false">"Bontsd ki a módosításhoz tartozó különbségek olvasásához."</string>
+    <string name="adaptive_cover_unfold" formatted="false">"Hajtsd szét a készüléket, hogy a diffet a változáslista mellett olvashasd."</string>
     <string name="adaptive_discard_all" formatted="false">"Elvetés"</string>
     <string name="adaptive_edited" formatted="false">"szerkesztve"</string>
     <string name="adaptive_include" formatted="false">"Bevonás"</string>
@@ -123,7 +123,7 @@
     <string name="adaptive_pull" formatted="false">"Pull"</string>
     <string name="adaptive_pull_then_push" formatted="false">"Pull, majd push"</string>
     <string name="adaptive_push" formatted="false">"Push"</string>
-    <string name="adaptive_rejected" formatted="false">"A távoli előre lépett. Először húzd le az ő rögzítéseit, majd a tiedet tolhatod."</string>
+    <string name="adaptive_rejected" formatted="false">"A távoli tároló előrébb lépett. Először pullold az ottani commitokat, majd pushold a sajátjaidat."</string>
     <string name="adaptive_review_first" formatted="false">"Előbb átnézés"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Automatikus commit, ha 2 percig szünetet tartok"</string>
     <string name="adaptive_split_committed">"↑%1$d commitolva"</string>
@@ -185,7 +185,7 @@
     <string name="add_check_note_blocked" formatted="false">"Még semmit sem fizettél. A feloldás csak akkor jelenik meg, ha a tárad átmegy az ellenőrzésen."</string>
     <string name="add_check_note_checking" formatted="false">"Csak metaadatokat olvasunk. Egy jegyzet sem töltődik le a feloldásig."</string>
     <string name="add_check_note_ready" formatted="false">"A(z) Google Play az végső árat a te pénznemedben mutatja, mielőtt megerősítenéd."</string>
-    <string name="add_check_note_ready_unlocked" formatted="false">"A(z) Full Access ki van nyitva. Többet nincs fizetendő."</string>
+    <string name="add_check_note_ready_unlocked" formatted="false">"A(z) Full Access fel van oldva. Nincs több fizetnivaló."</string>
     <string name="add_check_obsidian_found" formatted="false">"Obsidian-széf található"</string>
     <string name="add_check_obsidian_git" formatted="false">"Obsidian Git bővítmény beállítva"</string>
     <string name="add_check_ok" formatted="false">"OK"</string>
@@ -214,7 +214,7 @@
     <string name="add_clone_cloned" formatted="false">"Klónozva"</string>
     <string name="add_clone_continue" formatted="false">"Tovább"</string>
     <string name="add_clone_finishing" formatted="false">"Befejezés"</string>
-    <string name="add_clone_finishing_body">"Hozzáadva a %1$s a tárolóihoz és ellenőrizzük a Git LFS fájljait."</string>
+    <string name="add_clone_finishing_body">"%1$s hozzáadása a széfjeidhez és a Git LFS-fájlok ellenőrzése."</string>
     <string name="add_clone_lfs" formatted="false">"A klónozás befejeződött. Néhány Git LFS-fájlt még ellenőrizni vagy letölteni kell. A klón és a helyi módosítások megmaradtak."</string>
     <string name="add_clone_lfs_review" formatted="false">"Git LFS ellenőrzése"</string>
     <string name="add_clone_location" formatted="false">"Klónozás helye"</string>
@@ -268,7 +268,7 @@
     <string name="add_local_in">"a %1$s-ban"</string>
     <string name="add_local_interrupted" formatted="false">"Megszakadt klónozások"</string>
     <string name="add_local_interrupted_body" formatted="false">"A mappa és a kapcsolat ellenőrzése után próbáld újra hozzáadni ezt a klónt. A meglévő fájlok megmaradnak."</string>
-    <string name="add_local_intro" formatted="false">"Keresse meg a Git működő példányait ezen a telefonon, például egy Obsidian tároló mappát, és adja hozzá őket újraklónozás nélkül. Egy bejegyzés későbbi eltávolítása megtartja a fájlokat."</string>
+    <string name="add_local_intro" formatted="false">"Keresse meg a telefonon már meglévő Git-munkamásolatokat, például egy Obsidian-széf mappáját, és adja hozzá őket újraklónozás nélkül. Egy bejegyzés későbbi eltávolítása megtartja a fájlokat."</string>
     <string name="add_local_none_added" formatted="false">"Még nincs hozzáadott tároló."</string>
     <string name="add_local_none_body">"Semmi a %1$s-ban nem tartalmazott .git mappát. Próbálja meg azt a mappát, amelyet a jegyzetalkalmazása használ, vagy klónozza innen: GitHub."</string>
     <string name="add_local_none_title" formatted="false">"Nem található munkapéldány"</string>
@@ -310,7 +310,7 @@
     <string name="add_publish_check" formatted="false">"Eredeti cél ellenőrzése"</string>
     <string name="add_publish_choose" formatted="false">"Mappa választása"</string>
     <string name="add_publish_confirm" formatted="false">"Közzététel"</string>
-    <string name="add_publish_confirm_body">"Ez %1$s-t %2$s tárhelyként hozza létre, és feltölti az elmentett első commitot. Tartsd nyitva az alkalmazást. Egy újrapróbálkozás ellenőrzi ezt a célt, és soha nem készít második commitot."</string>
+    <string name="add_publish_confirm_body">"Ez létrehozza ezt: %1$s, %2$s tárolóként, és feltölti az elmentett első commitot. Tartsd nyitva az alkalmazást. Egy újrapróbálkozás ellenőrzi ezt a célt, és soha nem készít második commitot."</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"Közzéteszed ezt a mentett commitot?"</string>
     <string name="add_publish_continue" formatted="false">"Mentett közzététel folytatása"</string>
@@ -322,7 +322,7 @@
     <string name="add_publish_file_regular">"%1$s · Normál fájl"</string>
     <string name="add_publish_file_sensitive">"%1$s · Érzékeny fájlnév"</string>
     <string name="add_publish_files" formatted="false">"Fájlok"</string>
-    <string name="add_publish_intro" formatted="false">"Válassz egy mappát ezen a telefonon, tekintsd át a fájljait, és mentsd el az első commitot. A közzététel ekkor új tárhelyet hoz létre a GitHub-on és feltölti azt."</string>
+    <string name="add_publish_intro" formatted="false">"Válassz egy mappát ezen a telefonon, tekintsd át a fájljait, és mentsd el az első commitot. A közzététel ezután új tárolót hoz létre a GitHubodon, és feltölti azt."</string>
     <string name="add_publish_keep_note" formatted="false">"A folyamat előrehaladása megmarad, amikor elhagyod. Ha Android megszünteti a hozzáférést, csatlakoztasd újra ugyanazt a mappát."</string>
     <string name="add_publish_limits" formatted="false">"A fájljaid ott maradnak, ahol vannak. Egy fájl mérete legfeljebb 10 MiB, 10 000 fájl és összesen 256 MiB. Git kihagyja az üres mappákat."</string>
     <string name="add_publish_manage_accounts" formatted="false">"Fiókok kezelése"</string>
@@ -391,7 +391,7 @@
     <string name="add_signin_sample_busy" formatted="false">"Minta megnyitása…"</string>
     <string name="add_signin_sample_hint" formatted="false">"Valódi Git, offline. Nincs szükség fiókra."</string>
     <string name="add_signin_token" formatted="false">"Személyes hozzáférési token"</string>
-    <string name="add_signin_waiting" formatted="false">"Fejezze be a GitHub használatát a böngészőfülön. Azonnal visszajön."</string>
+    <string name="add_signin_waiting" formatted="false">"Fejezze be a műveletet a GitHubon a böngészőfülön. Azonnal visszatér ide."</string>
     <string name="add_ssh_import_failed" formatted="false">"Nem sikerült olvasni a kulcsfájlt."</string>
     <string name="add_ssh_import_key" formatted="false">"Kulcsfájl importálása"</string>
     <string name="add_test_clone" formatted="false">"Teszt és klónozás"</string>
@@ -414,7 +414,7 @@
     <string name="add_token_title" formatted="false">"Személyes hozzáférési token"</string>
     <string name="add_token_user" formatted="false">"Felhasználónév"</string>
     <string name="add_unlock_rail">"%1$s · %2$s · bejelölve, klónozásra kész"</string>
-    <string name="add_unlock_rail_cd">"%1$s, bejelölve és kész a klónozásra a GitHub-ről a Obsidian-be"</string>
+    <string name="add_unlock_rail_cd">"%1$s, ellenőrizve és készen áll a klónozásra a GitHubról az Obsidianbe"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
     <string name="add_unlock_rail_plain">"%1$s · bejelölve, klónozásra kész"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
@@ -599,7 +599,7 @@
     <string name="dialogs_warning_title" formatted="false">"Figyelmeztetés"</string>
     <string name="diff_m3_binary" formatted="false">"Ez a fájl nem szöveg, így nincs összehasonlítható sor."</string>
     <string name="diff_m3_changes" formatted="false">"Változások"</string>
-    <string name="diff_m3_deleted" formatted="false">"Ez a fájl törölve lett. A Visszavonás az utolsó commitból állítja vissza."</string>
+    <string name="diff_m3_deleted" formatted="false">"Ez a fájl törölve lett. Az Elvetés az utolsó commitból állítja vissza."</string>
     <string name="diff_m3_discard" formatted="false">"Elvetés"</string>
     <string name="diff_m3_hunk">"%1$s · sor %2$d"</string>
     <string name="diff_m3_hunk_line">"%1$d. sor"</string>
@@ -729,7 +729,7 @@
     <string name="git_m3_both_edited_file" formatted="false">"Mindkét oldal szerkesztette ezt a fájlt."</string>
     <string name="git_m3_both_edited_section">"Mindkét oldal szerkesztette: „%1$s”."</string>
     <string name="git_m3_both_moved" formatted="false">"Mindkét oldal továbblépett"</string>
-    <string name="git_m3_both_moved_body">"Csak gyors előrehaladásokat húz, így nem tudja ezeket kombinálni. Az összeolvasztás mindkét előzményt megtartja. Az újraalapozás a te %1$d commitedet helyezi a tetejére."</string>
+    <string name="git_m3_both_moved_body">"A pull csak fast-forwardot végez, így ezeket nem tudja egyesíteni. A merge mindkét előzményt megtartja. A rebase a te %1$d commitodat helyezi a tetejére."</string>
     <string name="git_m3_both_moved_headline" formatted="false">"A távoli előrébb lépett, amíg Ön írt."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"Mindkét oldal szerkesztette ezt a fájlt."</string>
     <string name="git_m3_branch_name" formatted="false">"Ág neve"</string>
@@ -758,14 +758,14 @@
     <string name="git_m3_delete_branch_title" formatted="false">"Törli az ágat?"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"Eltávolítja a mappát erről a telefonról"</string>
     <string name="git_m3_delete_force" formatted="false">"Kényszerítés"</string>
-    <string name="git_m3_delete_force_help" formatted="false">"A ág kényszerített törlése akkor is, ha annak commitjai soha nem lettek összevonva. Ezek elveszhetnek."</string>
+    <string name="git_m3_delete_force_help" formatted="false">"Kényszerítve törli az ágat akkor is, ha a commitjait sosem mergelték. Ezek elveszhetnek."</string>
     <string name="git_m3_delete_normal" formatted="false">"Normál"</string>
     <string name="git_m3_delete_normal_help" formatted="false">"Csak akkor törli az ágat, ha annak commitjai már össze lettek vonva."</string>
     <string name="git_m3_delete_tag" formatted="false">"Címke törlése"</string>
     <string name="git_m3_delete_tag_body">"A címke eltűnik erről a telefonról. A %1$s commit megmarad, és a GitHub-re már feltöltött másolat nincs érintve."</string>
     <string name="git_m3_delete_tag_cd">"%1$s címke törlése"</string>
     <string name="git_m3_delete_tag_title">"Törlöd ezt: „%1$s”?"</string>
-    <string name="git_m3_deleted_here_edited_there" formatted="false">"Ezt a telefont törölte. A másik oldalon szerkesztették."</string>
+    <string name="git_m3_deleted_here_edited_there" formatted="false">"Ez a telefon törölte. A másik oldalon szerkesztették."</string>
     <string name="git_m3_deleted_on_phone" formatted="false">"Törölve a telefonon."</string>
     <string name="git_m3_deleted_on_remote">"Törölve a %1$s-on."</string>
     <string name="git_m3_detached">"Leválasztva: %1$s"</string>
@@ -778,7 +778,7 @@
     <string name="git_m3_edit_by_hand" formatted="false">"Kézi szerkesztés"</string>
     <string name="git_m3_edit_connection" formatted="false">"Kapcsolat szerkesztése"</string>
     <string name="git_m3_edited_ago">"szerkesztve: %1$s"</string>
-    <string name="git_m3_edited_here_deleted_there" formatted="false">"Ezt a telefont szerkesztette. A másik oldal törölte."</string>
+    <string name="git_m3_edited_here_deleted_there" formatted="false">"Ez a telefon szerkesztette. A másik oldal törölte."</string>
     <string name="git_m3_fetch_again" formatted="false">"Lekérés újra"</string>
     <string name="git_m3_fetch_and_push">"Lekérés és feltöltés: %1$s"</string>
     <string name="git_m3_fetch_hint" formatted="false">"hogy lásd az új ágakat, amelyeket a többi eszközödön feltoltak."</string>
@@ -819,7 +819,7 @@
     <string name="git_m3_merge_author">"Merge szerzője: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"A commitjaid megtartják az azonosítóikat. Mivel mindkét oldal mozgott, ez merge commitot eredményez. A mindkét oldalon szerkesztett fájlokat ki kell választanod."</string>
     <string name="git_m3_merge_current_body" formatted="false">"Mindkét oldal megegyezik. Nincs mit összefésülni."</string>
-    <string name="git_m3_merge_ff_body" formatted="false">"Csak a távoli oldal mozdult, így ez gyorsítja az ágad. Semmi új nincs commitolva."</string>
+    <string name="git_m3_merge_ff_body" formatted="false">"Csak a távoli oldal mozdult, így ez fast-forwarddal előreviszi az ágad. Nem jön létre új commit."</string>
     <string name="git_m3_merge_in_progress" formatted="false">"Merge folyamatban"</string>
     <string name="git_m3_merge_into">"Egyesítés a %1$s-be"</string>
     <string name="git_m3_merge_locally" formatted="false">"Egyesítés helyileg"</string>
@@ -878,24 +878,24 @@
     <string name="git_m3_push_tag_cd">"%1$s pusholása a GitHubra"</string>
     <string name="git_m3_push_to">"push ide: %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Pushra kész"</string>
-    <string name="git_m3_ready_to_push_body">"A tolás elküldi a %1$d elkötelezéseidet. A távoli semmi sem változik, amíg nem fogadja el őket."</string>
+    <string name="git_m3_ready_to_push_body">"A push elküldi a %1$d commitodat. A távoli tárolóban semmi sem változik, amíg el nem fogadja őket."</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"A távoli tároló még nem látta a commitjaidat."</string>
     <string name="git_m3_rebase" formatted="false">"Rebase"</string>
-    <string name="git_m3_rebase_abort_body">"%1$s visszakerül %2$s-re. Az újraalapozás során végzett szerkesztések és konfliktusválasztások eldobásra kerülnek."</string>
+    <string name="git_m3_rebase_abort_body">"%1$s visszakerül %2$s-re. A rebase során végzett szerkesztések és konfliktusválasztások eldobásra kerülnek."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"Megszakítod ezt a rebase-t?"</string>
     <string name="git_m3_rebase_aborted" formatted="false">"Rebase megszakítva"</string>
     <string name="git_m3_rebase_aborted_headline" formatted="false">"Vissza a kiindulópontra."</string>
     <string name="git_m3_rebase_begin_title" formatted="false">"Újraírod a helyi commitokat?"</string>
     <string name="git_m3_rebase_blocked_body" formatted="false">"A fájlok, amelyek nem a Git-ban vannak, a következő commit során felülíródnának. Mozgasd őket biztonságos helyre, frissíts, majd próbáld újra. A már lejátszott commitok megmaradnak."</string>
-    <string name="git_m3_rebase_blocked_headline" formatted="false">"Az újraalapozás egy blokkolt checkoutra vár."</string>
+    <string name="git_m3_rebase_blocked_headline" formatted="false">"A rebase egy blokkolt checkoutra vár."</string>
     <string name="git_m3_rebase_conflicts">"Konfliktusok · %1$d a %2$d-ból megoldva"</string>
-    <string name="git_m3_rebase_conflicts_headline" formatted="false">"Az újraalapozás megállt a mindkét oldalon szerkesztett fájloknál."</string>
+    <string name="git_m3_rebase_conflicts_headline" formatted="false">"A rebase megállt a mindkét oldalon szerkesztett fájloknál."</string>
     <string name="git_m3_rebase_done_headline" formatted="false">"A rebase befejeződött."</string>
     <string name="git_m3_rebase_in_progress" formatted="false">"Rebase folyamatban"</string>
     <string name="git_m3_rebase_initial" formatted="false">"Elsőként fetch-elj, hogy lásd, mit mozgatna a rebase."</string>
     <string name="git_m3_rebase_restored">"%1$s visszaállítva %2$s-re · ↑%3$d ↓%4$d"</string>
     <string name="git_m3_rebase_review_body">"A commitjaid lejátszása a %1$s tetején. Az azonosítóik megváltozhatnak. A merge commitok megtartják az alakjukat. Semmi nincs feltöltve."</string>
-    <string name="git_m3_rebase_sides_note">"Rebase esetén %1$s a Git „miénk”, és a te %2$s-ed a „ténk”."</string>
+    <string name="git_m3_rebase_sides_note">"Rebase esetén %1$s a Git „miénk” oldala, a te %2$s ágad pedig az „övék”."</string>
     <string name="git_m3_rebase_skip_body">"%1$s eltávolítása a lejátszásból. Előbb ellenőrizd a változásait. Ez eltávolíthatja a munkádat az új történetből."</string>
     <string name="git_m3_rebase_skip_title" formatted="false">"Kihagyod ezt a helyi commitot?"</string>
     <string name="git_m3_rebase_step">"Megállt a(z) %1$d. commitnál (összesen: %2$d)."</string>
@@ -910,8 +910,8 @@
     <string name="git_m3_remote_reading" formatted="false">"A széf távoli tárolójának olvasása…"</string>
     <string name="git_m3_remove" formatted="false">"Eltávolítás"</string>
     <string name="git_m3_remove_from_app" formatted="false">"Eltávolítás az alkalmazásból"</string>
-    <string name="git_m3_remove_from_app_body" formatted="false">"A mappa és annak Git története ezen a telefonon marad. Bármikor visszaadhatod."</string>
-    <string name="git_m3_remove_from_app_sub" formatted="false">"Megőrzi a fájlokat és a Git-t. Bármikor visszaadhatod."</string>
+    <string name="git_m3_remove_from_app_body" formatted="false">"A mappa és annak Git-előzményei ezen a telefonon maradnak. Bármikor újra hozzáadhatod."</string>
+    <string name="git_m3_remove_from_app_sub" formatted="false">"Megőrzi a fájlokat és a Git-t. Bármikor újra hozzáadhatod."</string>
     <string name="git_m3_remove_from_app_title">"Eltávolítja a %1$s-t az alkalmazásból?"</string>
     <string name="git_m3_remove_tracking_sub" formatted="false">"Megőrzi a fájljaidat. Eltávolítja a Git-t erről a mappáról."</string>
     <string name="git_m3_replayed_commit" formatted="false">"újrajátszott commit"</string>
@@ -941,10 +941,10 @@
     <string name="git_m3_skip_commit" formatted="false">"Commit kihagyása"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"Commit kihagyása…"</string>
     <string name="git_m3_staged" formatted="false">"előkészítve"</string>
-    <string name="git_m3_starts_from">"%2$s-tól kezdve %1$s · te maradsz a %2$s-n"</string>
+    <string name="git_m3_starts_from">"kiindulópont: %1$s a(z) %2$s ágon · a(z) %2$s ágon maradsz"</string>
     <string name="git_m3_stash_changes" formatted="false">"Módosítások stashelése"</string>
-    <string name="git_m3_stash_explain">"Az elrejtés elteszi őket, és visszaállítja a fájljaidat %1$s-ra. Bármikor visszahozhatod őket."</string>
-    <string name="git_m3_stash_local_note" formatted="false">"Az elrejtett változtatások ezen a telefonon maradnak. Soha nem kerülnek feltöltésre GitHub-ra."</string>
+    <string name="git_m3_stash_explain">"A félretétel elteszi őket, és visszaállítja a fájljaidat erre: %1$s. Bármikor visszahozhatod őket."</string>
+    <string name="git_m3_stash_local_note" formatted="false">"A félretett változtatások (stash) ezen a telefonon maradnak. Soha nem kerülnek feltöltésre a GitHubra."</string>
     <string name="git_m3_stash_on">"%1$s-n"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"Mit hagytál félbe?"</string>
     <string name="git_m3_stashed_older" formatted="false">"A régebbi most stash@{1}."</string>
@@ -960,13 +960,13 @@
     <string name="git_m3_strategy_prefer_help">"%1$s tovább lép, amikor lehet. Egyébként egyesítő commitot hoz létre."</string>
     <string name="git_m3_subtitle">"%1$s · %2$s"</string>
     <string name="git_m3_switch" formatted="false">"Váltás"</string>
-    <string name="git_m3_tag_kind_help" formatted="false">"Üzenettel meg van jegyzetelve. Hagyja üresen a könnyű címkéhez."</string>
+    <string name="git_m3_tag_kind_help" formatted="false">"Üzenettel annotált címke lesz. Hagyja üresen a könnyű (lightweight) címkéhez."</string>
     <string name="git_m3_tag_name" formatted="false">"Címke neve"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"Adj meg egy érvényes Git-címkenevet."</string>
     <string name="git_m3_tag_pushed">"%1$s feltöltve."</string>
     <string name="git_m3_tag_target">"a %1$s-on · legfrissebb a %2$s-on"</string>
     <string name="git_m3_tags" formatted="false">"Címkék"</string>
-    <string name="git_m3_tags_note" formatted="false">"A commit és push nem küld címkéket. Nyomja fel mindegyiket, amikor a GitHub-on szeretné. A törlés csak erről a telefonról távolítja el a címkét."</string>
+    <string name="git_m3_tags_note" formatted="false">"A commit és push nem küld címkéket. Mindegyiket pushold, amikor a GitHubon szeretnéd látni. A törlés csak erről a telefonról távolítja el a címkét."</string>
     <string name="git_m3_the_named_remote">"A(z) %1$s távoli tároló"</string>
     <string name="git_m3_the_remote" formatted="false">"a távoli tároló"</string>
     <string name="git_m3_this_phone" formatted="false">"ez a telefon"</string>
@@ -978,13 +978,13 @@
     <string name="git_m3_tracking_removed" formatted="false">"Követés eltávolítva"</string>
     <string name="git_m3_tracking_removed_backup_toast" formatted="false">"Git követés eltávolítva. Ellenőrzött biztonsági másolat mentve."</string>
     <string name="git_m3_tracking_removed_kept" formatted="false">"Git-követés eltávolítva · munkafájlok megtartva"</string>
-    <string name="git_m3_tracking_review_body" formatted="false">"A fájljaid ott maradnak, ahol vannak. A Git történetük másolata eltávolításra került ebből a mappából."</string>
+    <string name="git_m3_tracking_review_body" formatted="false">"A fájljaid ott maradnak, ahol vannak. Az előzményeik Git-másolata lekerül erről a mappáról."</string>
     <string name="git_m3_tracking_stale" formatted="false">"A mappa megváltozott azóta, hogy felülvizsgáltad. Mégse és újra felülvizsgálat."</string>
     <string name="git_m3_uncommitted_plain_any" formatted="false">"Nem commitolt módosítások, sima fájlként"</string>
     <string name="git_m3_unresolved" formatted="false">"Feloldatlan"</string>
     <string name="git_m3_update" formatted="false">"frissítés"</string>
-    <string name="git_m3_upstream_body">"Válaszd ki, honnan és hova húz %1$s és tolja. A fájlok, elkötelezések és mentett kapcsolatok változatlanok maradnak."</string>
-    <string name="git_m3_upstream_help" formatted="false">"Upstream nélkül a húzás és tolás nem fogja tudni, hova menjen."</string>
+    <string name="git_m3_upstream_body">"Válaszd ki, honnan pulloljon és hova pusholjon ez: %1$s. A fájlok, commitok és mentett kapcsolatok változatlanok maradnak."</string>
+    <string name="git_m3_upstream_help" formatted="false">"Upstream nélkül a pull és a push nem fogja tudni, hova menjen."</string>
     <string name="git_m3_use_branch">"Használd a %1$s verziót"</string>
     <string name="git_m3_use_edited" formatted="false">"Használd az általam szerkesztettet verziót"</string>
     <string name="git_m3_use_phone" formatted="false">"Használd ennek a telefonnak a verzióját"</string>
@@ -1163,11 +1163,11 @@
     <string name="lfs_m3_endpoints_title" formatted="false">"LFS végpontok"</string>
     <string name="lfs_m3_error_changed" formatted="false">"A jóváhagyások a felülvizsgálat során változtak. Töltsd újra őket, és ellenőrizd újra az átviteleket."</string>
     <string name="lfs_m3_ext_note_existing" formatted="false">"A fájlok, amelyeknek már van saját nyomon követési választása, megtartják azt."</string>
-    <string name="lfs_m3_ext_note_limits" formatted="false">"A figyelmen kívül hagyott fájlok figyelmen kívül maradnak. A tárolási korlátok a Git gazdától függenek."</string>
-    <string name="lfs_m3_ext_note_stage" formatted="false">"Csak a .gitattributes változik. A fájlokat állítsd színpadra, hogy pointerekké váljanak."</string>
+    <string name="lfs_m3_ext_note_limits" formatted="false">"A figyelmen kívül hagyott fájlok figyelmen kívül maradnak. A tárolási korlátok a Git-kiszolgálótól függenek."</string>
+    <string name="lfs_m3_ext_note_stage" formatted="false">"Csak a .gitattributes változik. Tedd a fájlokat az indexbe, hogy pointerekké váljanak."</string>
     <string name="lfs_m3_ext_scope" formatted="false">"Lefedi az aktuális és jövőbeni egyező fájlokat minden mappában. Az egyezés kis- és nagybetű érzékeny."</string>
     <string name="lfs_m3_ext_title" formatted="false">"Követed az egyező kiterjesztéseket?"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"A kiterjesztési szabályok frissítve. Stage .gitattributes és a fájlokat, majd commit."</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"A kiterjesztési szabályok frissítve. Tedd az indexbe a .gitattributes fájlt és a fájlokat, majd commitolj."</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"LFS-végpont"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Git-távoli tároló"</string>
     <string name="lfs_m3_fact_repository" formatted="false">"Tároló"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"Más tulajdonos zárolásának kényszerített feloldása?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"Ez eltávolít egy zárolást, amelyet egy másik kapcsolat tart. Először egyeztess a tulajdonosával."</string>
     <string name="lfs_m3_http_warning" formatted="false">"A HTTP titkosítatlan. A repository adatai, valamint bármilyen felhasználónév vagy token olvasható átvitel közben. Használj HTTPS-t, amikor lehet."</string>
-    <string name="lfs_m3_keep_body" formatted="false">"Hozzáad explicit regular-Git szabályokat. A tartalma bekerül a commitjaidba. A 100 MiB-nál nagyobb fájlokhoz továbbra is LFS szükséges."</string>
+    <string name="lfs_m3_keep_body" formatted="false">"Explicit, normál Gitre vonatkozó szabályokat ad hozzá. A tartalom bekerül a commitjaidba. A 100 MiB-nál nagyobb fájlokhoz továbbra is LFS szükséges."</string>
     <string name="lfs_m3_keep_git" formatted="false">"Tartsd a sima Gitben."</string>
     <string name="lfs_m3_keep_title" formatted="false">"Maradjanak ezek a sima Gitben?"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"Csak olvasható lista"</string>
@@ -1229,8 +1229,8 @@
     <string name="lfs_m3_track_body" formatted="false">"Pontos elérési út LFS szabályokat ad hozzá az alábbi fájlokhoz. A tárolási és sávszélesség-korlátok a Git hosttól függenek. Készítse elő a változtatásokat, majd commitolja."</string>
     <string name="lfs_m3_track_title" formatted="false">"Használja LFS-t ezekhez a fájlokhoz?"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"Követett fájlok"</string>
-    <string name="lfs_m3_tracking_caption" formatted="false">"Csak .gitattributes változik. A fájljaid ott maradnak, amíg nem állítod színpadra őket."</string>
-    <string name="lfs_m3_tracking_updated" formatted="false">"A nyomkövetési szabályok frissültek. Állítsd színpadra .gitattributes és a fájlokat, majd kövesd el."</string>
+    <string name="lfs_m3_tracking_caption" formatted="false">"Csak a .gitattributes változik. A fájljaid változatlanok maradnak, amíg az indexbe nem teszed őket."</string>
+    <string name="lfs_m3_tracking_updated" formatted="false">"A nyomkövetési szabályok frissültek. Tedd az indexbe a .gitattributes fájlt és a fájlokat, majd commitolj."</string>
     <string name="lfs_m3_unsupported" formatted="false">"Ez a szerver nem támogatja a Git LFS zárolást."</string>
     <string name="lfs_m3_upload_body" formatted="false">"Ez a tároló a fájltartalmakat külön LFS szerverre szeretné küldeni."</string>
     <string name="lfs_m3_upload_title" formatted="false">"Engedélyezed az LFS-feltöltéseket?"</string>
@@ -1274,7 +1274,7 @@
     <string name="m3home_empty_title" formatted="false">"Még nincsenek széfek."</string>
     <string name="m3home_filter_all">"Mind (%1$d)"</string>
     <string name="m3home_filter_attention">"Figyelem: %1$d"</string>
-    <string name="m3home_filter_empty_attention" formatted="false">"Nincs, amire szükséged lenne. Minden tároló szinkronban van."</string>
+    <string name="m3home_filter_empty_attention" formatted="false">"Nincs teendőd. Minden széf szinkronban van."</string>
     <string name="m3home_filter_empty_pinned" formatted="false">"Még nincs kitűzött tároló. Hosszan nyomj egy tárolóra, és válaszd a \"Kitűzés a tetejére\" lehetőséget."</string>
     <string name="m3home_filter_pinned" formatted="false">"Kitűzve"</string>
     <string name="m3home_headline_ready_accent" formatted="false">"szinkronban."</string>
@@ -1327,10 +1327,10 @@
     <string name="m3home_start_with" formatted="false">"Kezdés ezzel:"</string>
     <string name="m3home_sync_all" formatted="false">"Összes szinkronizálása"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"A \"Pull all\" már fut. Próbálkozz újra, amikor befejeződik."</string>
+    <string name="m3home_sync_busy" formatted="false">"Az Összes pullolása már fut. Próbálkozz újra, amikor befejeződik."</string>
     <string name="m3home_sync_done">"Szinkronizálva · lehúzva %1$d · feltöltve %2$d"</string>
     <string name="m3home_sync_failed">"Nem sikerült szinkronizálni %1$s"</string>
-    <string name="m3home_sync_start_failed" formatted="false">"A \"Sync all\" nem tudott elindulni. Ellenőrizd a tárolólistádat a Beállításokban."</string>
+    <string name="m3home_sync_start_failed" formatted="false">"Az összes szinkronizálása nem tudott elindulni. Ellenőrizd a széflistádat a Beállításokban."</string>
     <string name="m3home_syncing" formatted="false">"szinkronizálás"</string>
     <string name="m3home_syncing_meta">"%1$d / %2$d"</string>
     <string name="m3home_time_days">"%1$d napja"</string>
@@ -1477,54 +1477,54 @@
     <string name="publication_work_save" formatted="false">"Ellenőrzés mentése…"</string>
     <string name="pull_all_attention" formatted="false">"A lehúzás befejeződött; néhány LFS-tartalmat még le kell tölteni. Az újrapróbáláshoz nyisd meg a Git LFS-t."</string>
     <string name="pull_all_back" formatted="false">"Vissza"</string>
-    <string name="pull_all_background_attention" formatted="false">"Az Összes lehúzása figyelmet igényel. Koppints a mentett összegzés áttekintéséhez."</string>
-    <string name="pull_all_background_busy" formatted="false">"Az Összes lehúzása már fut. A leállításhoz vagy az előrehaladás megtekintéséhez nyisd meg az Összes lehúzása képernyőt."</string>
-    <string name="pull_all_background_complete" formatted="false">"Az Összes lehúzása befejeződött. Tekintsd át a mentett összegzést."</string>
+    <string name="pull_all_background_attention" formatted="false">"Az Összes pullolása figyelmet igényel. Koppints a mentett összegzés áttekintéséhez."</string>
+    <string name="pull_all_background_busy" formatted="false">"Az Összes pullolása már fut. A leállításhoz vagy az előrehaladás megtekintéséhez nyisd meg az Összes pullolása képernyőt."</string>
+    <string name="pull_all_background_complete" formatted="false">"Az Összes pullolása befejeződött. Tekintsd át a mentett összegzést."</string>
     <string name="pull_all_background_counts">"Frissítve: %1$d · Naprakész: %2$d · LFS ellenőrzendő: %3$d · Blokkolva: %4$d · Sikertelen: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"Az Összes lehúzása az alkalmazás megnyitása nélkül fut. A Leállítás választásával a többi adattár feldolgozása már nem indul el."</string>
-    <string name="pull_all_background_title" formatted="false">"Összes lehúzása a háttérben"</string>
+    <string name="pull_all_background_running" formatted="false">"Az Összes pullolása az alkalmazás megnyitása nélkül fut. A Leállítás választásával a többi adattár feldolgozása már nem indul el."</string>
+    <string name="pull_all_background_title" formatted="false">"Összes pullolása a háttérben"</string>
     <string name="pull_all_current" formatted="false">"Nincs bejövő módosítás"</string>
     <string name="pull_all_empty" formatted="false">"Nincs lehúzható helyi adattár. Előbb klónozz vagy importálj egy adattárat."</string>
-    <string name="pull_all_failed" formatted="false">"Az Összes lehúzása nem indult el. Ellenőrizd az adattárak beállításait, majd próbáld újra."</string>
+    <string name="pull_all_failed" formatted="false">"Az Összes pullolása nem indult el. Ellenőrizd a tárolók beállításait, majd próbáld újra."</string>
     <string name="pull_all_progress">"Ellenőrzött tárolók: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Lehúzás leállítása"</string>
+    <string name="pull_all_stop" formatted="false">"Összes pullolásának leállítása"</string>
     <string name="pull_all_stopping" formatted="false">"Leállítás a jelenlegi művelet után…"</string>
-    <string name="pull_all_title" formatted="false">"Összes lehúzása"</string>
+    <string name="pull_all_title" formatted="false">"Összes pullolása"</string>
     <string name="pull_all_widget_description" formatted="false">"Frissítések letöltése és fast-forward minden helyi adattáron a GitSync.md megnyitása nélkül."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Csak letöltés és fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
-    <string name="pullall_m3_again" formatted="false">"Összes lehúzása újra"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"Változatlanul megtartva. Először kötelezze el vagy készítse el a helyi változtatások mentését."</string>
-    <string name="pullall_m3_attention_failed" formatted="false">"Nem sikerült biztonságosan húzni. Ellenőrizze a kapcsolatot és a mappa-hozzáférést."</string>
-    <string name="pullall_m3_attention_lfs" formatted="false">"Húzva. Néhány Git LFS fájl még letöltésre vár."</string>
-    <string name="pullall_m3_background" formatted="false">"Összes lehúzása a háttérben"</string>
-    <string name="pullall_m3_blocked" formatted="false">"Változatlanul megtartva. Először kötelezze el vagy mentse el a helyi változtatásokat, vagy fejezze be a nyitott Git műveletet, majd próbálja újra."</string>
+    <string name="pullall_m3_again" formatted="false">"Összes pullolása újra"</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"Változatlanul megtartva. Először commitold vagy tedd félre (stash) a helyi változtatásokat."</string>
+    <string name="pullall_m3_attention_failed" formatted="false">"Nem sikerült biztonságosan pullolni. Ellenőrizze a kapcsolatot és a mappa-hozzáférést."</string>
+    <string name="pullall_m3_attention_lfs" formatted="false">"Pull kész. Néhány Git LFS-fájlt még le kell tölteni."</string>
+    <string name="pullall_m3_background" formatted="false">"Összes pullolása a háttérben"</string>
+    <string name="pullall_m3_blocked" formatted="false">"Változatlanul megtartva. Commitold vagy tedd félre (stash) a helyi változtatásokat, vagy fejezd be a nyitott Git-műveletet, majd próbáld újra."</string>
     <string name="pullall_m3_clear" formatted="false">"Háttér-összegzés törlése"</string>
-    <string name="pullall_m3_clear_body" formatted="false">"Ez törli a legutóbbi háttérösszefoglalót. A tárhelyeid és a beállításaid változatlanok maradnak. A megszakított munka nem indul újra automatikusan."</string>
+    <string name="pullall_m3_clear_body" formatted="false">"Ez törli a legutóbbi háttérösszefoglalót. A széfjeid és a beállításaid változatlanok maradnak. A megszakított munka nem indul újra automatikusan."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"Összefoglaló törlése"</string>
     <string name="pullall_m3_clear_title" formatted="false">"Törli a háttérösszefoglalót?"</string>
-    <string name="pullall_m3_complete" formatted="false">"Az Összes lehúzása befejeződött. Tekintsd át a mentett összegzést."</string>
+    <string name="pullall_m3_complete" formatted="false">"Az Összes pullolása befejeződött. Tekintsd át a mentett összegzést."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Ez nem változott. Nyisd meg újra ezt a képernyőt, és próbáld újra."</string>
     <string name="pullall_m3_counts">"Frissítve %1$d · Aktuális %2$d · LFS %3$d · Blokkolva %4$d · Sikertelen %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"Nincs bejövő módosítás"</string>
-    <string name="pullall_m3_empty" formatted="false">"Nincs még tárhely, amit lehúzhatnál. Előbb klónozz vagy adj hozzá egyet."</string>
-    <string name="pullall_m3_failed" formatted="false">"Minden lehúzás hibával megállt. Néhány lehúzás talán befejeződött. Ellenőrizd az összefoglalót és minden tárhelyet, mielőtt újra lefuttatnád."</string>
-    <string name="pullall_m3_help" formatted="false">"Add hozzá a Minden lehúzás widgetet a kezdőképernyődhöz, vagy a csempét a Gyorsbeállításokhoz. Mindkettő egyszer fut anélkül, hogy megnyitnád az alkalmazást. Tégy vissza ide, hogy lásd, mi történt."</string>
-    <string name="pullall_m3_interrupted" formatted="false">"A Minden lehúzás megszakadt, és nem indul újra magától. Lehet, hogy egy lehúzás előbb befejeződött. Ellenőrizd minden tárolót, mielőtt újra futtatnád."</string>
-    <string name="pullall_m3_item_failed" formatted="false">"Nem sikerült biztonságosan lehúzni. Ellenőrizd a kapcsolatot és a mappa-hozzáférést, majd nézd meg a Git fájlt az eltéréshez."</string>
-    <string name="pullall_m3_lfs" formatted="false">"Lehúzva. Néhány Git LFS fájl még mindig le kell tölteni. Nyisd meg a Git LFS fájlt a próbálkozáshoz."</string>
+    <string name="pullall_m3_empty" formatted="false">"Még nincs pullolható széf. Előbb klónozz vagy adj hozzá egyet."</string>
+    <string name="pullall_m3_failed" formatted="false">"Az Összes pullolása hibával leállt. Néhány pull talán befejeződött. Ellenőrizd az összefoglalót és minden széfet, mielőtt újra lefuttatnád."</string>
+    <string name="pullall_m3_help" formatted="false">"Add hozzá az Összes pullolása widgetet a kezdőképernyődhöz, vagy a csempét a Gyorsbeállításokhoz. Mindkettő egyszer fut anélkül, hogy megnyitnád az alkalmazást. Térj vissza ide, hogy lásd, mi történt."</string>
+    <string name="pullall_m3_interrupted" formatted="false">"Az Összes pullolása megszakadt, és nem indul újra magától. Lehet, hogy egy pull előbb befejeződött. Ellenőrizz minden széfet, mielőtt újra futtatnád."</string>
+    <string name="pullall_m3_item_failed" formatted="false">"Nem sikerült biztonságosan pullolni. Ellenőrizd a kapcsolatot és a mappa-hozzáférést, majd nézd meg Gitben, eltértek-e az előzmények."</string>
+    <string name="pullall_m3_lfs" formatted="false">"Pull kész. Néhány Git LFS-fájlt még le kell tölteni. Az újrapróbáláshoz nyisd meg a Git LFS-t."</string>
     <string name="pullall_m3_not_run" formatted="false">"Nem futott le"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Az összes lehúzásának állapota"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Összes pullolása: állapot"</string>
     <string name="pullall_m3_pulling" formatted="false">"Pull folyamatban…"</string>
-    <string name="pullall_m3_running" formatted="false">"A Minden lehúzás fut anélkül, hogy megnyitnád az alkalmazást. A többi megáll, ha megérinted a Leállítás gombot."</string>
-    <string name="pullall_m3_scope" formatted="false">"Minden tárolót lekérni és gyorsan továbbítani ezen a telefonon. Húzd be az összes soha nem lépett szakaszt, commitot vagy push-olt változtatásaidat."</string>
+    <string name="pullall_m3_running" formatted="false">"Az Összes pullolása az alkalmazás megnyitása nélkül fut. A többi leáll, ha megérinted a Leállítás gombot."</string>
+    <string name="pullall_m3_scope" formatted="false">"Fetch és fast-forward a telefon minden széfjén. Az Összes pullolása soha nem végez stage-et, commitot vagy pusht a módosításaidon."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"gyorsparancs"</string>
     <string name="pullall_m3_source_tile" formatted="false">"csempe"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
     <string name="pullall_m3_start" formatted="false">"Összes pullolása"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"A \"Pull all\" nem tudott elindulni. Ellenőrizd a tárolód beállításait, és próbáld újra."</string>
-    <string name="pullall_m3_stop" formatted="false">"Lehúzás leállítása"</string>
-    <string name="pullall_m3_stopped" formatted="false">"Leállítva. Egy már húzás alatt lévő tároló valószínűleg befejeződött, ezért ellenőrizd az állapotát újrapróbálkozás előtt. A többi nem indult el."</string>
+    <string name="pullall_m3_start_failed" formatted="false">"Az Összes pullolása nem tudott elindulni. Ellenőrizd a széfed beállításait, és próbáld újra."</string>
+    <string name="pullall_m3_stop" formatted="false">"Összes pullolásának leállítása"</string>
+    <string name="pullall_m3_stopped" formatted="false">"Leállítva. Egy már pullolás alatt lévő széf pullja befejeződhetett, ezért újrapróbálás előtt ellenőrizd az állapotát. A többi nem indult el."</string>
     <string name="pullall_m3_stopping" formatted="false">"Leállítás e széf után…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget és Gyorsbeállítások csempe"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nÖsszes pullolása"</string>
@@ -1567,7 +1567,7 @@
     <string name="push_unlink_scope" formatted="false">"Eltávolítod a Push Sync útválasztását ehhez a GitHub-telepítéshez ezen az eszközön? Ez nem távolítja el a GitHub-alkalmazást. Az adattárak hozzáférésének módosításához vagy az alkalmazás eltávolításához válaszd a Kezelés a GitHubon lehetőséget."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"Helyi törlés elfogadása"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"Upstream törlésének elfogadása"</string>
-    <string name="rebase_checkout_review_required" formatted="false">"A checkout helyreállítási adatai megváltoztak vagy nem olvashatók. Ellenőrizd a helyi munkádat, mielőtt Git-eszközt használsz vagy megszakítod az újraalapozást."</string>
+    <string name="rebase_checkout_review_required" formatted="false">"A checkout helyreállítási adatai megváltoztak vagy nem olvashatók. Ellenőrizd a helyi munkádat, mielőtt Git-eszközt használsz vagy megszakítod a rebase-t."</string>
     <string name="rebase_problem_active_operation" formatted="false">"A rebase indítása előtt fejezd be az aktív Git-műveletet."</string>
     <string name="rebase_problem_local_branch" formatted="false">"A rebase előtt válts egy helyi ágra."</string>
     <string name="rebase_problem_local_changes" formatted="false">"A rebase előtt készíts commitot az összes helyi módosításról, vagy helyezd őket stashbe."</string>
@@ -1667,7 +1667,7 @@
     <string name="settings_m3_author_from_account" formatted="false">"A GitHub fiókodból"</string>
     <string name="settings_m3_author_global_subtitle" formatted="false">"Minden széf, amelynek nincs saját szerzője"</string>
     <string name="settings_m3_author_help_changed" formatted="false">"Töltsd újra a mentés előtt, különben felülírod az újabb szerzőt."</string>
-    <string name="settings_m3_author_help_match" formatted="false">"Egyeztesd az Git által a Maceden használt e-mailt, így mindkettő téged fog jelezni."</string>
+    <string name="settings_m3_author_help_match" formatted="false">"Add meg ugyanazt az e-mail-címet, amelyet a Git a Maceden használ, így mindkettő neked tulajdonítódik."</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"A GitHub privát címe, így a valódi e-mail címed rejtve marad."</string>
     <string name="settings_m3_author_intro" formatted="false">"Az új commitok ebben a tárolóban ezt a nevet és e-mailt használják. A már megtett commitok megtartják a szerzőjüket."</string>
     <string name="settings_m3_author_intro_global" formatted="false">"Az új commitok a tárolóidban ezt a nevet és e-mailt használják, kivéve, ha egy tároló sajátot ment. A már elkészített commitok megtartják a szerzőjüket."</string>
@@ -1699,7 +1699,7 @@
     <string name="settings_m3_bg_connect" formatted="false">"Csatlakozás"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Nem sikerült szinkronizálni"</string>
     <string name="settings_m3_bg_include_cd">"%1$s bevonása a Background Syncbe"</string>
-    <string name="settings_m3_bg_intro" formatted="false">"A(z) Android ellenőrzéseket ütemez nagyjából 15 percenként vagy később, a kapcsolódás, az akkumulátor és a rendszerkorlátozások függvényében. Legjobb igyekezet, soha nem valós idejű."</string>
+    <string name="settings_m3_bg_intro" formatted="false">"A(z) Android nagyjából 15 percenként vagy ritkábban ütemez ellenőrzéseket, a kapcsolat, az akkumulátor és a rendszerkorlátozások függvényében. Nincs rá garancia, és sosem valós idejű."</string>
     <string name="settings_m3_bg_modes" formatted="false">"Módok"</string>
     <string name="settings_m3_bg_never" formatted="false">"Soha nem"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Még nincs futás. A(z) Android az első ellenőrzést körülbelül 15 percen belül kezdi."</string>
@@ -1766,12 +1766,12 @@
     <string name="settings_m3_move_confirm_guidance" formatted="false">"Tartsd a Obsidian és más alkalmazásokat mindkét mappától távol, amíg a mozgatás be nem fejeződik."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"Az eredeti mentésként marad meg."</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"Áthelyezed ezt a széfet?"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"Ez egy másik tárolóeszközre visz át, így GitSync.md minden fájlt másol és ellenőriz, majd az eredetit a Move recoveries alatt tartja, amíg el nem távolítod."</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"Ez egy másik tárolókötetre visz át, így a GitSync.md minden fájlt átmásol és ellenőriz, majd az eredetit az Áthelyezési helyreállítások alatt tartja, amíg el nem távolítod."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"Ott folytatja, ahol abbahagyta"</string>
     <string name="settings_m3_move_from" formatted="false">"Innen"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"Egy mozgatás megszakadt. Minden megtalált másolatot megtartunk, amíg be nem fejezed."</string>
     <string name="settings_m3_move_into" formatted="false">"Ide"</string>
-    <string name="settings_m3_move_intro" formatted="false">"Az egész trezort áthelyezi: fájlokat, Git történetet és folyamatban lévő módosításokat. A fiókja és a commit szerzője is vele mozog."</string>
+    <string name="settings_m3_move_intro" formatted="false">"Az egész széfet áthelyezi: fájlokat, Git-előzményeket és az indexbe tett módosításokat. A fiókja és a commit szerzője is vele mozog."</string>
     <string name="settings_m3_move_moving_button" formatted="false">"Mozgatás… tartsd nyitva GitSync.md-t"</string>
     <string name="settings_m3_move_progress" formatted="false">"Áthelyezés és a széf beállításainak mentése…"</string>
     <string name="settings_m3_move_title" formatted="false">"Széf áthelyezése"</string>
@@ -1788,13 +1788,13 @@
     <string name="settings_m3_obsidian_before" formatted="false">"Mielőtt elkezdenéd"</string>
     <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: Csatlakoztasd ezt a széfet"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"csatlakozva"</string>
-    <string name="settings_m3_obsidian_empty" formatted="false">"Először adj hozzá vagy klónozz egy tárolót egy eszköz mappájába. Az alkalmazás tárolásában lévő tárolók nem nyithatók meg Obsidian által."</string>
-    <string name="settings_m3_obsidian_error" formatted="false">"Obsidian nem tudott csatlakozni. Ellenőrizd a mappa-hozzáférést, az GitHub HTTPS távoli elérést és a tároló fiókját, majd készíts elő egy új kapcsolatot."</string>
+    <string name="settings_m3_obsidian_empty" formatted="false">"Először adj hozzá vagy klónozz egy széfet egy eszközön lévő mappába. Az alkalmazás saját tárhelyén lévő széfeket az Obsidian nem tudja megnyitni."</string>
+    <string name="settings_m3_obsidian_error" formatted="false">"Az Obsidian nem tudott csatlakozni. Ellenőrizd a mappa-hozzáférést, a GitHub HTTPS távoli elérést és a széf fiókját, majd készíts elő egy új kapcsolatot."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"Nem csatlakozott"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Kapcsolat elfelejtése"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md leáll a hitelesítő adatok átadásával Obsidian-nak a %1$s számára. A már importált Obsidian hitelesítő adatok ott maradnak; ezeket külön kell visszavonni. A fájljaid a helyükön maradnak."</string>
+    <string name="settings_m3_obsidian_forget_body">"A GitSync.md nem ad át több hitelesítő adatot az Obsidiannak ehhez: %1$s. Az Obsidian által már importált adatok ott maradnak; azokat külön vond vissza. A fájljaid a helyükön maradnak."</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"Elfelejti ezt a kapcsolatot?"</string>
-    <string name="settings_m3_obsidian_intro" formatted="false">"Hagyja, hogy a Obsidian Git beépülő modul a GitHub fiókkal tolja és húzza ezt a tárat. A hitelesítő adatok titkosítva vannak a társbeépülő modul számára, és soha nem kerülnek linkbe."</string>
+    <string name="settings_m3_obsidian_intro" formatted="false">"Hagyja, hogy az Obsidian Git bővítmény a széf GitHub-fiókjával pusholjon és pulloljon. A hitelesítő adatok titkosítva vannak a társbővítmény számára, és soha nem kerülnek linkbe."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Kapcsolat előkészítése"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"Kapcsolat előkészítve."</string>
     <string name="settings_m3_obsidian_prepared_open">"Nyisd meg ezt az Obsidianban: %1$s, majd futtasd"</string>
@@ -1806,7 +1806,7 @@
     <string name="settings_m3_obsidian_req2_title" formatted="false">"Kapcsoljon be két közösségi bővítményt"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"Egy GitHub fiókkal a tároló kapcsolatában kiválasztva."</string>
     <string name="settings_m3_obsidian_req3_title" formatted="false">"Használjon HTTPS GitHub távoli elérést"</string>
-    <string name="settings_m3_obsidian_req4_body" formatted="false">"A Preparing csak a hitelesítő adatokat adja át, fájlokat vagy előzményeket nem."</string>
+    <string name="settings_m3_obsidian_req4_body" formatted="false">"Az előkészítés csak a hitelesítő adatokat adja át, fájlokat vagy előzményeket nem."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"A széfben semmi sem változik"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian nem nyílt meg. Kapcsolja be a GitSync.md Connect a Obsidian-ben, majd próbálja újra visszatérni."</string>
     <string name="settings_m3_obsidian_subtitle" formatted="false">"Obsidian Git + GitSync.md Connect"</string>
@@ -1815,7 +1815,7 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Várakozás a Obsidian-ra"</string>
     <string name="settings_m3_off" formatted="false">"ki"</string>
     <string name="settings_m3_on" formatted="false">"be"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Egy GitHub push másodpercek alatt felingerli az alkalmazást."</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"Egy GitHub push másodperceken belül jelez az alkalmazásnak."</string>
     <string name="settings_m3_perk_nudge_title" formatted="false">"Azonnali lehúzások Push Sync használatával"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Csak fast-forward. Minden szokatlan Önre vár."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull a háttérben"</string>
@@ -1828,7 +1828,7 @@
     <string name="settings_m3_push_channel_sub" formatted="false">"Használja a Repository frissítések értesítési csatornáját"</string>
     <string name="settings_m3_push_checked">"Ellenőrizve %1$d · frissítve %2$d · felülvizsgálat szükséges %3$d"</string>
     <string name="settings_m3_push_connect_again" formatted="false">"Csatlakoztasd újra GitHub-t"</string>
-    <string name="settings_m3_push_connect_sub" formatted="false">"Telepítsd a GitSync.md alkalmazást és válassz tárhelyeket"</string>
+    <string name="settings_m3_push_connect_sub" formatted="false">"Telepítsd a GitSync.md alkalmazást, és válassz tárolókat"</string>
     <string name="settings_m3_push_connected" formatted="false">"csatlakozva"</string>
     <string name="settings_m3_push_connection" formatted="false">"GitHub kapcsolat"</string>
     <string name="settings_m3_push_err_cancelled" formatted="false">"A GitHub kapcsolatot megszakították. Semmi sem változott. Csatlakozz újra, amikor készen állsz."</string>
@@ -1848,7 +1848,7 @@
     <string name="settings_m3_push_intro" formatted="false">"Csatlakoztasd a(z) GitSync.md GitHub App-t, és egy push a(z) GitHub-ra másodpercek alatt riasztja ezt a telefont. A tiszta tárolók maguktól lekérik és gyorsítják előre a változásokat. Érintsd meg az értesítést az újbóli ellenőrzéshez."</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync soha"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"Commitok"</string>
-    <string name="settings_m3_push_never_hint" formatted="false">"A helyi változtatások és elágazó történetek a tárolóban várnak rád."</string>
+    <string name="settings_m3_push_never_hint" formatted="false">"A helyi változtatások és a szétvált előzmények a széfben várnak rád."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"Összeilleszti az elágazó történeteket"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"Vált a branch-ek között"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"Feltölti a változtatásokat"</string>
@@ -1857,7 +1857,7 @@
     <string name="settings_m3_push_permission" formatted="false">"Engedélyezze az értesítéseket a(z) GitSync.md számára a(z) Android beállításokban, majd kapcsolja be a Push Sync-et."</string>
     <string name="settings_m3_push_registered" formatted="false">"Ez a telefon regisztrálva van az értesítésekhez"</string>
     <string name="settings_m3_push_remove" formatted="false">"Eltávolítás"</string>
-    <string name="settings_m3_push_remove_body">"A Push Sync leállítja az @%1$s frissítések továbbítását ehhez a telefonhoz. A(z) GitHub App telepítve marad. Használja a Kezelés lehetőséget a(z) GitHub-n a hozzáférés módosításához vagy az eltávolításhoz."</string>
+    <string name="settings_m3_push_remove_body">"A Push Sync nem továbbítja többé a(z) @%1$s frissítéseit erre a telefonra. A GitHub App telepítve marad. A hozzáférés módosításához vagy az eltávolításhoz használd a Kezelés a GitHubon lehetőséget."</string>
     <string name="settings_m3_push_remove_title" formatted="false">"Eltávolítja ezt a kapcsolatot?"</string>
     <string name="settings_m3_push_result_updated" formatted="false">"Frissítve a(z) GitHub-ról"</string>
     <string name="settings_m3_push_stop" formatted="false">"Művelet leállítása"</string>
@@ -1883,25 +1883,25 @@
     <string name="settings_m3_sc_new_title" formatted="false">"Új gyorsparancs egy széfhez"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Nincsenek engedélyezett linkek. Olyan alkalmazások, mint a Obsidian vagy a Gyorsparancsok, kérhetnek ilyet."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"Nincsenek még indító gyorsparancsok. Válassz a fenti tárak közül, valamint egy műveletet."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Pull All megnyitása"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"Összes pullolása megnyitása"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Most húzd le az összes széfet, és nézd meg az eredményeket"</string>
     <string name="settings_m3_sc_pin_consent">"Minden érintés egyszer futtatja ezt, további kérdés nélkül. Továbbra is a %1$s, %2$s ághoz és ehhez a fiókhoz kapcsolódik. Ha bármelyik megváltozik, a gyorsparancs leáll, és újat kell készítened. Bármikor visszavonhatod itt."</string>
-    <string name="settings_m3_sc_pin_writes">"A „%1$s” elkötelezése és az összes változás feltöltése minden érintésnél."</string>
+    <string name="settings_m3_sc_pin_writes">"Minden koppintásra „%1$s” üzenettel commitol, és feltölti az összes változást."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Kitűzve"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"Összes pullolása"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"Minden koppintás egyszer lehúzza az összes trezort. Semmi nincs elkötelezve vagy feltöltve. Eredmények a Minden lehúzása menüpontban várakoznak."</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"Minden koppintás egyszer pullolja az összes széfet. Semmi nincs commitolva vagy feltöltve. Az eredmények az Összes pullolása alatt várakoznak."</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"Összes tároló pullolása"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Minden lehúzása anélkül, hogy megnyitnád az alkalmazást"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Összes pullolása az alkalmazás megnyitása nélkül"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Csak letöltés és fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit és push"</string>
     <string name="settings_m3_sc_push_sub" formatted="false">"Minden módosítást commitol, majd feltölt"</string>
     <string name="settings_m3_sc_refresh" formatted="false">"Frissítés"</string>
-    <string name="settings_m3_sc_requested" formatted="false">"Gyorsbillentyű kérése. Engedélyezd a launcherben, majd koppints az alábbi Frissítésre, hogy ellenőrizd."</string>
+    <string name="settings_m3_sc_requested" formatted="false">"Parancsikon kérve. Engedélyezd a launcherben, majd koppints az alábbi Frissítésre, hogy ellenőrizd."</string>
     <string name="settings_m3_sc_returns_to">"visszatér a %1$s-hoz"</string>
     <string name="settings_m3_sc_review_again" formatted="false">"Tekintsd át újra"</string>
     <string name="settings_m3_sc_revoke" formatted="false">"Visszavonás"</string>
-    <string name="settings_m3_sc_revoke_body" formatted="false">"Leállítja a Git műveleteket. Az ikonja a kezdőképernyőn szürke állapotban maradhat, amíg el nem távolítod. Egy új gyorsbillentyű ismét jóváhagyást igényel."</string>
+    <string name="settings_m3_sc_revoke_body" formatted="false">"Nem futtat többé Git-műveleteket. Az ikonja a kezdőképernyőn szürke állapotban maradhat, amíg el nem távolítod. Egy új parancsikon ismét jóváhagyást igényel."</string>
     <string name="settings_m3_sc_revoke_link" formatted="false">"Hivatkozás engedélyének visszavonása"</string>
     <string name="settings_m3_sc_revoke_title" formatted="false">"Visszavonod ezt a parancsikont?"</string>
     <string name="settings_m3_sc_revoked" formatted="false">"Visszavonva"</string>
@@ -1912,14 +1912,14 @@
     <string name="settings_m3_sc_status_sub" formatted="false">"Nincs hálózat. Megmutatja, mi változott."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Szinkronizálás"</string>
     <string name="settings_m3_sc_sync_sub" formatted="false">"Először húzd le, majd commit &amp; push"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"Húzd le a Gyorsbeállításokat › Szerkesztés › húzd be a Minden lehúzása-t."</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"Húzd le a Gyorsbeállításokat › Szerkesztés › húzd be az Összes pullolása elemet."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"Csempe:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widgetek és parancsikonok"</string>
     <string name="settings_m3_sc_upstream">"Upstream %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Várakozás az indítóra"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"Hosszan nyomd az otthoni képernyődet › Widgetek › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Widget:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"Minden változtatást lépésenként készít elő, ha szükséges commitál, majd feltölti. Konfliktus, megosztott előzmények vagy egy előbb lépő távoli megállítja, és egy sikertelen feltöltés megtartja az új commitot."</string>
+    <string name="settings_m3_sc_writes" formatted="false">"Minden változtatást az indexbe tesz, szükség esetén commitol, majd feltölti. Ütközés, szétvált előzmények vagy előbb módosult távoli tároló leállítja, és sikertelen feltöltéskor az új commit megmarad."</string>
     <string name="settings_m3_shortcuts" formatted="false">"Widgetek és indítóparancsikonok"</string>
     <string name="settings_m3_sign_out" formatted="false">"Kijelentkezés"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"SSH szerverek"</string>
@@ -1934,7 +1934,7 @@
     <string name="settings_m3_title" formatted="false">"Beállítások"</string>
     <string name="settings_m3_unlocked" formatted="false">"Feloldva"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"Nyissa meg reggel az Obsidiant, és már minden ott van."</string>
-    <string name="settings_m3_upgrade_illustration" formatted="false">"Zárolt telefon, ami GitHub-tal történő húzással és küldéssel egész éjszaka"</string>
+    <string name="settings_m3_upgrade_illustration" formatted="false">"Zárolt telefon, amely éjszaka pullol és pushol a GitHubbal"</string>
     <string name="settings_m3_upgrade_last_run">"%1$s · lehúzva %2$d · feltöltve %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"zárolt telefon"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"Tartalmazza GitSync.md. Android dönti el, mikor fut a háttérmunka; ez a legjobb igyekezet szerinti. Az akkumulátor-kímélő késleltetheti."</string>
@@ -2109,7 +2109,7 @@
     <string name="ui_1_s_local_commits_2_s_upstream_commits_77dc6fa8">"%1$s helyi commit · %2$s upstream commit"</string>
     <string name="ui_1_vault_c39776f1" formatted="false">"1 széf"</string>
     <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"3-ból 2 commit elküldve"</string>
-    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 változtatás még nincs elkötelezve. Kötelezd el vagy pakold el őket, mielőtt átváltanál másik ágra."</string>
+    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 változtatás még nincs commitolva. Commitold vagy tedd félre (stash) őket, mielőtt ágat váltasz."</string>
     <string name="ui_3_held_f454ab2b" formatted="false">"↑3 visszatartva"</string>
     <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 küldésre vár"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 szinkronban · 2 perce ellenőrizve"</string>
@@ -2247,7 +2247,7 @@
     <string name="ui_reload_author_18a711d8" formatted="false">"Szerző újratöltése"</string>
     <string name="ui_reload_connection_ceed2dae" formatted="false">"Kapcsolat újratöltése"</string>
     <string name="ui_reload_from_disk_d4288839" formatted="false">"Újratöltés a lemezről"</string>
-    <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"A távoli nincs új elkötelezés · 2 perce lekérve"</string>
+    <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"A távoli tárolóban nincs új commit · 2 perce lekérve"</string>
     <string name="ui_remove_1_s_e4dd7c24">"Eltávolítod: %1$s?"</string>
     <string name="ui_remove_1_s_this_removes_it_from_gitsync_md_0a6b198d">"Eltávolítod ezt: „%1$s”?\n\nEz eltávolítja a GitSync.md-ből. Minden helyi fájl és a Git-előzmények megmaradnak ezen az eszközön, és később újra csatlakoztathatod. A távoli tároló nem változik."</string>
     <string name="ui_remove_all_custom_endpoint_approvals_and_t_ffc30a9e" formatted="false">"Az összes egyéni végpontjóváhagyás és a hozzájuk mentett hitelesítő adatok eltávolítása erről az eszközről. Minden végpont és átviteli irány új ellenőrzést igényel."</string>
@@ -2481,7 +2481,7 @@
     <string name="vault_m3_suggest_delete">"%1$s törlése"</string>
     <string name="vault_m3_suggest_update">"%1$s frissítése"</string>
     <string name="vault_m3_suggested" formatted="false">"Javasolt a különbség alapján"</string>
-    <string name="vault_m3_sync_cancelled" formatted="false">"A szinkronizálás megszakítva. Ami már el lett kötelezve, az ezen a telefonon marad."</string>
+    <string name="vault_m3_sync_cancelled" formatted="false">"A szinkronizálás megszakítva. Ami már commitolva lett, az ezen a telefonon marad."</string>
     <string name="vault_m3_sync_failed" formatted="false">"Szinkronizálás leállítva"</string>
     <string name="vault_m3_tap_for_diff" formatted="false">"koppints egy fájlra a különbség megtekintéséhez"</string>
     <string name="vault_m3_time_left">"~%1$s van hátra"</string>
@@ -2499,7 +2499,7 @@
     <string name="widget_m3_days_ago">"%1$d napja"</string>
     <string name="widget_m3_hours_ago">"%1$dh ezelőtt"</string>
     <string name="widget_m3_in_sync" formatted="false">"Szinkronban"</string>
-    <string name="widget_m3_list_description" formatted="false">"A trezoraid, hogy mit kell mindegyiknek feltöltenie, és egy Húzz mindent gomb."</string>
+    <string name="widget_m3_list_description" formatted="false">"A széfjeid, hogy mit kell mindegyiknek pusholnia, és az Összes pullolása gomb."</string>
     <string name="widget_m3_list_name" formatted="false">"Széfek"</string>
     <string name="widget_m3_minutes_ago">"%1$d perce"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Még nincsenek trezorok. Nyisd meg a GitSync.md-t az egy hozzáadásához."</string>
@@ -2535,23 +2535,23 @@
     </plurals>
     <plurals name="adaptive_changes_on_phone">
         <item quantity="one">"%1$s változás ezen a telefonon"</item>
-        <item quantity="other">"%1$s változások ezen a telefonon"</item>
+        <item quantity="other">"%1$s változás ezen a telefonon"</item>
     </plurals>
     <plurals name="adaptive_changes_on_tablet">
         <item quantity="one">"%1$s változás ezen a tableten"</item>
-        <item quantity="other">"%1$s változások ezen a tableten"</item>
+        <item quantity="other">"%1$s változás ezen a tableten"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="one">"Kötelezd el a %1$d változást"</item>
-        <item quantity="other">"Kötelezd el a %1$d változásokat"</item>
+        <item quantity="one">"%1$d változás commitolása"</item>
+        <item quantity="other">"%1$d változás commitolása"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
         <item quantity="one">"Összeolvadás %1$s · %2$d konfliktus maradt"</item>
-        <item quantity="other">"Összeolvadás %1$s · %2$d konfliktusok maradtak"</item>
+        <item quantity="other">"Összeolvadás %1$s · %2$d konfliktus maradt"</item>
     </plurals>
     <plurals name="adaptive_merging_left_plain">
         <item quantity="one">"Összeolvadás · %1$d konfliktus maradt"</item>
-        <item quantity="other">"Összeolvadás · %1$d konfliktusok maradtak"</item>
+        <item quantity="other">"Összeolvadás · %1$d konfliktus maradt"</item>
     </plurals>
     <plurals name="adaptive_split_editing">
         <item quantity="one">"%1$d szerkesztés alatt"</item>
@@ -2559,11 +2559,11 @@
     </plurals>
     <plurals name="adaptive_split_live">
         <item quantity="one">"%1$s változás · élő"</item>
-        <item quantity="other">"%1$s változások · élő"</item>
+        <item quantity="other">"%1$s változás · élő"</item>
     </plurals>
     <plurals name="adaptive_vaults_need_you">
-        <item quantity="one">"%1$d szüksége van rád"</item>
-        <item quantity="other">"%1$d szükségetek van rád"</item>
+        <item quantity="one">"%1$d vár rád"</item>
+        <item quantity="other">"%1$d vár rád"</item>
     </plurals>
     <plurals name="add_accounts_signed_in">
         <item quantity="one">"Beállítások · %1$d bejelentkezett"</item>
@@ -2571,23 +2571,23 @@
     </plurals>
     <plurals name="add_clone_files">
         <item quantity="one">"%1$d fájl"</item>
-        <item quantity="other">"%1$d fájlok"</item>
+        <item quantity="other">"%1$d fájl"</item>
     </plurals>
     <plurals name="add_clone_lfs_files">
         <item quantity="one">"%1$d fájl"</item>
-        <item quantity="other">"%1$d fájlok"</item>
+        <item quantity="other">"%1$d fájl"</item>
     </plurals>
     <plurals name="add_local_folders">
         <item quantity="one">"%1$d mappa"</item>
-        <item quantity="other">"%1$d mappák"</item>
+        <item quantity="other">"%1$d mappa"</item>
     </plurals>
     <plurals name="add_way_github_repos">
         <item quantity="one">"%1$d repo · privát is beleértve"</item>
-        <item quantity="other">"%1$d repók · privát is beleértve"</item>
+        <item quantity="other">"%1$d repo · privát is beleértve"</item>
     </plurals>
     <plurals name="add_way_github_repos_public">
         <item quantity="one">"%1$d repo"</item>
-        <item quantity="other">"%1$d repók"</item>
+        <item quantity="other">"%1$d repo"</item>
     </plurals>
     <plurals name="dialogs_error_merge_conflicts">
         <item quantity="one">"Az egyesítésben %1$d megoldatlan ütközés van.\n\nOldd meg az egyesítés befejezése előtt."</item>
@@ -2599,95 +2599,95 @@
     </plurals>
     <plurals name="editor_m3_lines_changed">
         <item quantity="one">"%1$d sor változtatva"</item>
-        <item quantity="other">"%1$d sorok változtatva"</item>
+        <item quantity="other">"%1$d sor változtatva"</item>
     </plurals>
     <plurals name="files_m3_items">
         <item quantity="one">"%1$d elem"</item>
-        <item quantity="other">"%1$d elemek"</item>
+        <item quantity="other">"%1$d elem"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
         <item quantity="one">"%1$d új commit az %2$s-on, és ennek a telefonnak vannak commitjai, amelyeket még nem tett közzé. Nyisd meg a Változások fület, hogy lehúzd őket."</item>
-        <item quantity="other">"%1$d új commitok az %2$s-on, és ennek a telefonnak vannak commitjai, amelyeket még nem tett közzé. Nyisd meg a Változások fület, hogy lehúzd őket."</item>
+        <item quantity="other">"%1$d új commit van itt: %2$s, és ezen a telefonon vannak még nem pusholt commitok. A pullhoz nyisd meg a Változások fület."</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
-        <item quantity="one">"%1$d új commit az %2$s-on. Commitold vagy dobd el a helyi változtatásaidat a Változások fülön, majd szinkronizálj újra."</item>
-        <item quantity="other">"%1$d új commit van a %2$s-on. Commitáld vagy dobd el a helyi változtatásaidat a Változások fülön, majd szinkronizálj újra."</item>
+        <item quantity="one">"%1$d új commit van itt: %2$s. Commitold vagy vesd el a helyi változtatásaidat a Változások fülön, majd szinkronizálj újra."</item>
+        <item quantity="other">"%1$d új commit van itt: %2$s. Commitold vagy vesd el a helyi változtatásaidat a Változások fülön, majd szinkronizálj újra."</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
         <item quantity="one">"A %1$s-ra váltás a telefonon lévő fájlokat cserélné. A %2$d nem commitált változtatásodnak előbb biztonságos helyre van szüksége."</item>
-        <item quantity="other">"A %1$s-ra váltás a telefonon lévő fájlokat cserélné. A %2$d nem commitált változtatásaidnak előbb biztonságos helyre van szüksége."</item>
+        <item quantity="other">"A %1$s-ra váltás a telefonon lévő fájlokat cserélné. A %2$d nem commitált változtatásodnak előbb biztonságos helyre van szüksége."</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
-        <item quantity="one">"%1$d commit %2$s nincs"</item>
-        <item quantity="other">"%1$d commitok %2$s nincs"</item>
+        <item quantity="one">"%1$d commit, amely itt hiányzik: %2$s"</item>
+        <item quantity="other">"%1$d commit, amely itt hiányzik: %2$s"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
         <item quantity="one">"%1$d konfliktus megoldandó."</item>
-        <item quantity="other">"%1$d konfliktusok megoldandóak."</item>
+        <item quantity="other">"%1$d konfliktus megoldandó."</item>
     </plurals>
     <plurals name="git_m3_continue_resolve">
         <item quantity="one">"Folytatás a rebase-el · oldd meg még %1$d"</item>
-        <item quantity="other">"Folytassa a rebase-t · oldja meg a %1$d-t"</item>
+        <item quantity="other">"Rebase folytatása · oldj meg még %1$d-t"</item>
     </plurals>
     <plurals name="git_m3_dirty_note">
-        <item quantity="one">"A %1$d változtatás még nincs elkövetve. Kövesse el vagy tegyen el a váltás előtt ágakat."</item>
-        <item quantity="other">"A %1$d változtatások még nincsenek elkövetve. Kövesse el vagy tegyen el őket, mielőtt ágváltást hajt végre."</item>
+        <item quantity="one">"%1$d változtatás még nincs commitolva. Ágváltás előtt commitold vagy tedd félre (stash)."</item>
+        <item quantity="other">"%1$d változtatás még nincs commitolva. Ágváltás előtt commitold vagy tedd félre (stash) őket."</item>
     </plurals>
     <plurals name="git_m3_files">
         <item quantity="one">"%1$d fájl"</item>
-        <item quantity="other">"%1$d fájlok"</item>
+        <item quantity="other">"%1$d fájl"</item>
     </plurals>
     <plurals name="git_m3_n_branches">
         <item quantity="one">"%1$d ág"</item>
-        <item quantity="other">"%1$d ágak"</item>
+        <item quantity="other">"%1$d ág"</item>
     </plurals>
     <plurals name="git_m3_n_commits_history">
-        <item quantity="one">"%1$d történeti commit"</item>
-        <item quantity="other">"%1$d történeti commitok"</item>
+        <item quantity="one">"%1$d commit az előzményekben"</item>
+        <item quantity="other">"%1$d commit az előzményekben"</item>
     </plurals>
     <plurals name="git_m3_n_stashes">
         <item quantity="one">"%1$d stash"</item>
-        <item quantity="other">"%1$d stashek"</item>
+        <item quantity="other">"%1$d stash"</item>
     </plurals>
     <plurals name="git_m3_n_tags">
         <item quantity="one">"%1$d címke"</item>
-        <item quantity="other">"%1$d címkék"</item>
+        <item quantity="other">"%1$d címke"</item>
     </plurals>
     <plurals name="git_m3_notes_attachments">
         <item quantity="one">"%1$d jegyzet vagy csatolmány"</item>
-        <item quantity="other">"%1$d jegyzetek és csatolmányok"</item>
+        <item quantity="other">"%1$d jegyzet és csatolmány"</item>
     </plurals>
     <plurals name="git_m3_push_commits">
         <item quantity="one">"%1$d commit feltöltése"</item>
-        <item quantity="other">"%1$d commitok feltöltése"</item>
+        <item quantity="other">"%1$d commit feltöltése"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
-        <item quantity="one">"A helyi %1$d commitod a felülvizsgált upstream-re lett újrajátszva, és új azonosítót kaphat. A rebase ezen a telefonon marad. A feltöltés külön lépés."</item>
-        <item quantity="other">"A helyi %1$d commitjaid a felülvizsgált upstream-re lettek újrajátszva, és új azonosítókat kaphatnak. A rebase ezen a telefonon marad. A feltöltés külön lépés."</item>
+        <item quantity="one">"A helyi %1$d commitod a felülvizsgált upstream-re kerül újrajátszásra, és új azonosítót kaphat. A rebase ezen a telefonon marad. A feltöltés külön lépés."</item>
+        <item quantity="other">"A helyi %1$d commitod a felülvizsgált upstream-re kerül újrajátszásra, és új azonosítókat kaphat. A rebase ezen a telefonon marad. A feltöltés külön lépés."</item>
     </plurals>
     <plurals name="git_m3_rebase_done_meta">
         <item quantity="one">"%1$d commit most a %2$s tetején · új azonosítók · nincs feltöltve"</item>
-        <item quantity="other">"%1$d commitok most a %2$s tetején · új azonosítók · nincs feltöltve"</item>
+        <item quantity="other">"%1$d commit most a %2$s tetején · új azonosítók · nincs feltöltve"</item>
     </plurals>
     <plurals name="git_m3_rebase_put_on_top">
         <item quantity="one">"Tedd a %1$d commitodat a távoli tetejére."</item>
-        <item quantity="other">"Tedd a %1$d commitjaidat a távoli tetejére."</item>
+        <item quantity="other">"Tedd a %1$d commitodat a távoli tetejére."</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="one">"%1$d változtatás elrejtése"</item>
-        <item quantity="other">"%1$d változtatások elrejtése"</item>
+        <item quantity="one">"%1$d változtatás félretétele"</item>
+        <item quantity="other">"%1$d változtatás félretétele"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
-        <item quantity="one">"%1$d változtatás elrejtve a stash@{0} helyre."</item>
-        <item quantity="other">"%1$d változtatások elrejtve a stash@{0} helyre."</item>
+        <item quantity="one">"%1$d változtatás félretéve: stash@{0}."</item>
+        <item quantity="other">"%1$d változtatás félretéve: stash@{0}."</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
-        <item quantity="one">"%1$s el nem kötelezett változtatás"</item>
-        <item quantity="other">"%1$s el nem kötelezett változtatások"</item>
+        <item quantity="one">"%1$s nem commitolt változtatás"</item>
+        <item quantity="other">"%1$s nem commitolt változtatás"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_plain">
-        <item quantity="one">"%1$d el nem kötelezett szerkesztés, sima fájlként"</item>
-        <item quantity="other">"%1$d el nem kötelezett szerkesztések, sima fájlokként"</item>
+        <item quantity="one">"%1$d nem commitolt szerkesztés, sima fájlként"</item>
+        <item quantity="other">"%1$d nem commitolt szerkesztés, sima fájlokként"</item>
     </plurals>
     <plurals name="gitops_merge_stopped_conflicts">
         <item quantity="one">"A merge leállt: %1$s (%2$d ütközés)"</item>
@@ -2707,7 +2707,7 @@
     </plurals>
     <plurals name="lfs_m3_downloading">
         <item quantity="one">"%1$d fájl letöltése"</item>
-        <item quantity="other">"%1$d fájlok letöltése"</item>
+        <item quantity="other">"%1$d fájl letöltése"</item>
     </plurals>
     <plurals name="lfs_m3_endpoints_subtitle">
         <item quantity="one">"Beállítások · %1$d jóváhagyva"</item>
@@ -2715,19 +2715,19 @@
     </plurals>
     <plurals name="lfs_m3_ext_affected">
         <item quantity="one">"%1$d fájl LFS-be mozgatása"</item>
-        <item quantity="other">"%1$d fájlok LFS-be mozgatása"</item>
+        <item quantity="other">"%1$d fájl LFS-be mozgatása"</item>
     </plurals>
     <plurals name="lfs_m3_file_count">
         <item quantity="one">"%1$d fájl"</item>
-        <item quantity="other">"%1$d fájlok"</item>
+        <item quantity="other">"%1$d fájl"</item>
     </plurals>
     <plurals name="lfs_m3_stored_files">
         <item quantity="one">"a %1$d fájlban"</item>
-        <item quantity="other">"a %1$d fájlokban"</item>
+        <item quantity="other">"%1$d fájlban"</item>
     </plurals>
     <plurals name="lfs_m3_track_files">
         <item quantity="one">"Kövesd a %1$d fájlt LFS-sel"</item>
-        <item quantity="other">"Kövesse nyomon a %1$d fájlokat LFS-sel"</item>
+        <item quantity="other">"Kövesse nyomon a %1$d fájlt LFS-sel"</item>
     </plurals>
     <plurals name="lfs_restored_files">
         <item quantity="one">"%1$d fájl visszaállítva."</item>
@@ -2739,7 +2739,7 @@
     </plurals>
     <plurals name="m3home_auth_waiting">
         <item quantity="one">"A(z) %1$d tároló várakozik."</item>
-        <item quantity="other">"A(z) %1$d tárolók várakoznak."</item>
+        <item quantity="other">"%1$d széf várakozik."</item>
     </plurals>
     <plurals name="m3home_badge_edited">
         <item quantity="one">"%1$d szerkesztve"</item>
@@ -2747,18 +2747,18 @@
     </plurals>
     <plurals name="m3home_headline_attention">
         <item quantity="one">"%1$d tároló"</item>
-        <item quantity="other">"%1$d tárolók"</item>
+        <item quantity="other">"%1$d széf"</item>
     </plurals>
     <plurals name="m3home_headline_attention_accent">
-        <item quantity="one">"%1$s szükség van rád."</item>
-        <item quantity="other">"%1$s szükség van rám."</item>
+        <item quantity="one">"%1$s vár rád."</item>
+        <item quantity="other">"%1$s vár rád."</item>
     </plurals>
     <plurals name="m3home_headline_ready">
         <item quantity="one">"%1$d tároló"</item>
-        <item quantity="other">"%1$d tárolók"</item>
+        <item quantity="other">"%1$d széf"</item>
     </plurals>
     <plurals name="m3home_sync_nothing_local">
-        <item quantity="other">"Nincs szinkronizálni való. Ezek a(z) %1$d tárolók csak helyi (nincs távoli)."</item>
+        <item quantity="other">"Nincs mit szinkronizálni. Ez a %1$d széf csak helyi (nincs távoli tárolója)."</item>
         <item quantity="one">"Nincs mit szinkronizálni. A %1$d tároló csak helyi (nincs távoli)."</item>
     </plurals>
     <plurals name="move_plan_summary">
@@ -2766,28 +2766,28 @@
         <item quantity="other">"%1$s fájl a Git-metaadatokkal együtt · %2$s"</item>
     </plurals>
     <plurals name="notification_m3_commits">
-        <item quantity="one">"%1$d commit hátérben letöltve."</item>
-        <item quantity="other">"%1$d commitok hátérben letöltve."</item>
+        <item quantity="one">"%1$d commit háttérben letöltve."</item>
+        <item quantity="other">"%1$d commit háttérben letöltve."</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="one">"%1$d commit a(z) %2$s tárolóból hátérben letöltve."</item>
-        <item quantity="other">"%1$d %2$s-ből származó elkötelezések a háttérben letöltve."</item>
+        <item quantity="one">"%1$d commit érkezett a háttérben (szerző: %2$s)."</item>
+        <item quantity="other">"%1$d commit érkezett a háttérben (szerző: %2$s)."</item>
     </plurals>
     <plurals name="pullall_m3_checked_repositories">
-        <item quantity="one">"%2$d tároló %1$d ellenőrizve"</item>
-        <item quantity="other">"%2$d tárolók %1$d ellenőrizve"</item>
+        <item quantity="one">"%2$d tárolóból %1$d ellenőrizve"</item>
+        <item quantity="other">"%2$d tárolóból %1$d ellenőrizve"</item>
     </plurals>
     <plurals name="pullall_m3_checked_vaults">
-        <item quantity="one">"%2$d trezor %1$d ellenőrizve"</item>
-        <item quantity="other">"%2$d trezorok %1$d ellenőrizve"</item>
+        <item quantity="one">"%2$d széfből %1$d ellenőrizve"</item>
+        <item quantity="other">"%2$d széfből %1$d ellenőrizve"</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
-        <item quantity="one">"Frissítve a távoli szerverről · ↓%1$d elkötelezés"</item>
-        <item quantity="other">"Frissítve a távoli szerverről · ↓%1$d elkötelezések"</item>
+        <item quantity="one">"Frissítve a távoli szerverről · ↓%1$d commit"</item>
+        <item quantity="other">"Frissítve a távoli szerverről · ↓%1$d commit"</item>
     </plurals>
     <plurals name="pullall_m3_vaults">
         <item quantity="one">"%1$d trezor"</item>
-        <item quantity="other">"%1$d trezorok"</item>
+        <item quantity="other">"%1$d széf"</item>
     </plurals>
     <plurals name="rebase_additional_blocked_paths">
         <item quantity="one">"%1$d további blokkolt útvonal nem jelenik meg."</item>
@@ -2811,35 +2811,35 @@
     </plurals>
     <plurals name="settings_m3_bg_included">
         <item quantity="one">"%1$d trezor belefoglalva"</item>
-        <item quantity="other">"%1$d trezorok belefoglalva"</item>
+        <item quantity="other">"%1$d széf belefoglalva"</item>
     </plurals>
     <plurals name="settings_m3_bg_run_quiet">
         <item quantity="one">"%1$d trezor, semmi új"</item>
-        <item quantity="other">"%1$d trezorok, semmi új"</item>
+        <item quantity="other">"%1$d széf, semmi új"</item>
     </plurals>
     <plurals name="settings_m3_debug_errors_day">
         <item quantity="one">"%1$d hiba 24 órán belül"</item>
-        <item quantity="other">"%1$d hibák 24 órán belül"</item>
+        <item quantity="other">"%1$d hiba 24 órán belül"</item>
     </plurals>
     <plurals name="settings_m3_entries">
         <item quantity="one">"%1$d bejegyzés"</item>
-        <item quantity="other">"%1$d bejegyzések"</item>
+        <item quantity="other">"%1$d bejegyzés"</item>
     </plurals>
     <plurals name="settings_m3_push_connections">
         <item quantity="one">"%1$d GitHub kapcsolat · bekapcsolva"</item>
-        <item quantity="other">"%1$d GitHub kapcsolatok · bekapcsolva"</item>
+        <item quantity="other">"%1$d GitHub-kapcsolat · bekapcsolva"</item>
     </plurals>
     <plurals name="settings_m3_push_local_changes">
         <item quantity="one">"%1$d helyi változtatás ezen a telefonon"</item>
-        <item quantity="other">"%1$d helyi változtatások ezen a telefonon"</item>
+        <item quantity="other">"%1$d helyi változtatás ezen a telefonon"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="one">"Összes lehúzása widget · %1$d gyorsgomb"</item>
-        <item quantity="other">"Összes lehúzása widget · %1$d gyorsgombok"</item>
+        <item quantity="one">"Összes pullolása widget · %1$d parancsikon"</item>
+        <item quantity="other">"Összes pullolása widget · %1$d parancsikon"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
         <item quantity="one">"Beállítások · %1$d szerver"</item>
-        <item quantity="other">"Beállítások · %1$d szerverek"</item>
+        <item quantity="other">"Beállítások · %1$d szerver"</item>
     </plurals>
     <plurals name="tide_vault_changes_on_phone">
         <item quantity="one">"%1$s módosítás ezen a telefonon"</item>
@@ -2850,51 +2850,51 @@
         <item quantity="other">"%1$s feloldandó ütközés"</item>
     </plurals>
     <plurals name="vault_m3_commit_title">
-        <item quantity="one">"%1$d fájl benyújtása"</item>
-        <item quantity="other">"%1$d fájlok benyújtása"</item>
+        <item quantity="one">"%1$d fájl commitolása"</item>
+        <item quantity="other">"%1$d fájl commitolása"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
         <item quantity="one">"%1$d elvetése"</item>
         <item quantity="other">"%1$d elvetése"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
-        <item quantity="one">"%1$d módosításának elvetése?"</item>
-        <item quantity="other">"%1$d módosításainak elvetése?"</item>
+        <item quantity="one">"%1$d módosítás elvetése?"</item>
+        <item quantity="other">"%1$d módosítás elvetése?"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
         <item quantity="one">"−%1$d sor"</item>
-        <item quantity="other">"−%1$d sorok"</item>
+        <item quantity="other">"−%1$d sor"</item>
     </plurals>
     <plurals name="vault_m3_file_count">
         <item quantity="one">"%1$d fájl"</item>
-        <item quantity="other">"%1$d fájlok"</item>
+        <item quantity="other">"%1$d fájl"</item>
     </plurals>
     <plurals name="vault_m3_overlap_title">
         <item quantity="one">"%1$d fájl mindkét oldalon megváltozott"</item>
-        <item quantity="other">"%1$d fájlok mindkét oldalon megváltoztak"</item>
+        <item quantity="other">"%1$d fájl mindkét oldalon megváltozott"</item>
     </plurals>
     <plurals name="vault_m3_remote_new">
         <item quantity="one">"A távoli oldalon %1$d új commit van"</item>
         <item quantity="other">"A távoli oldalon %1$d új commit van"</item>
     </plurals>
     <plurals name="vault_m3_step_commit">
-        <item quantity="one">"%1$d fájl benyújtása"</item>
-        <item quantity="other">"%1$d fájlok benyújtása"</item>
+        <item quantity="one">"%1$d fájl commitolása"</item>
+        <item quantity="other">"%1$d fájl commitolása"</item>
     </plurals>
     <plurals name="vault_m3_step_lfs">
         <item quantity="one">"Feltöltés %1$d LFS fájl · %2$s"</item>
-        <item quantity="other">"Feltöltés %1$d LFS fájlok · %2$s"</item>
+        <item quantity="other">"Feltöltés %1$d LFS fájl · %2$s"</item>
     </plurals>
     <plurals name="vault_m3_suggest_files">
-        <item quantity="one">"Frissítés %1$d fájl"</item>
-        <item quantity="other">"Frissítés %1$d fájlok"</item>
+        <item quantity="one">"%1$d fájl frissítése"</item>
+        <item quantity="other">"%1$d fájl frissítése"</item>
     </plurals>
     <plurals name="vault_m3_uploading_lfs">
         <item quantity="one">"%1$d LFS fájl feltöltése"</item>
-        <item quantity="other">"%1$d LFS fájlok feltöltése"</item>
+        <item quantity="other">"%1$d LFS fájl feltöltése"</item>
     </plurals>
     <plurals name="widget_m3_changes_to_push">
         <item quantity="one">"%1$s változtatás push-olásra"</item>
-        <item quantity="other">"%1$s változtatások push-olásra"</item>
+        <item quantity="other">"%1$s változtatás push-olásra"</item>
     </plurals>
 </resources>
