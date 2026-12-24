@@ -123,7 +123,7 @@
     <string name="adaptive_pull" formatted="false">"سحب"</string>
     <string name="adaptive_pull_then_push" formatted="false">"اسحب، ثم ادفع"</string>
     <string name="adaptive_push" formatted="false">"دفع"</string>
-    <string name="adaptive_rejected" formatted="false">"تم تشغيل جهاز التحكم عن بعد. اسحب التزاماتك أولاً، ثم ادفع التزاماتك."</string>
+    <string name="adaptive_rejected" formatted="false">"تغيّر المستودع البعيد. اسحب الـ commits الجديدة منه أولًا، ثم ادفع التزاماتك."</string>
     <string name="adaptive_review_first" formatted="false">"راجع أولًا"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"commit تلقائي عند التوقف لمدة دقيقتين"</string>
     <string name="adaptive_split_committed">"↑%1$d في commit"</string>
@@ -170,7 +170,7 @@
     <string name="add_check_add_on_github" formatted="false">"إضافة الريبو على GitHub"</string>
     <string name="add_check_again" formatted="false">"إعادة التحقق"</string>
     <string name="add_check_app_callout">"تم تثبيت GitHub App على %1$s ولكن لم يتم تحديد الريبو هذا. أضفه على GitHub، ثم عد."</string>
-    <string name="add_check_app_missing">"GitSync.md\'s GitHub App ليس موجودًا على %1$s حتى الآن. أضفه على GitHub مع هذا الريبو، ثم عد."</string>
+    <string name="add_check_app_missing">"ليس GitHub App الخاص بـ GitSync.md مثبتًا على %1$s بعد. أضفه على GitHub مع هذا المستودع، ثم عد."</string>
     <string name="add_check_checking" formatted="false">"جارٍ التحقق…"</string>
     <string name="add_check_clone" formatted="false">"استنساخ الخزنة"</string>
     <string name="add_check_clone_obsidian" formatted="false">"استنساخ في Obsidian"</string>
@@ -219,7 +219,7 @@
     <string name="add_clone_lfs_review" formatted="false">"مراجعة Git LFS"</string>
     <string name="add_clone_location" formatted="false">"موقع الاستنساخ"</string>
     <string name="add_clone_new_folder" formatted="false">"مجلد جديد"</string>
-    <string name="add_clone_nothing_yet" formatted="false">"لا يتم تنزيل أي شيء حتى تضغط على Clone."</string>
+    <string name="add_clone_nothing_yet" formatted="false">"لا يُنزَّل أي شيء حتى تضغط على «استنساخ»."</string>
     <string name="add_clone_percent">"%1$d%%"</string>
     <string name="add_clone_preparing" formatted="false">"جارٍ الاتصال"</string>
     <string name="add_clone_receiving" formatted="false">"استلام الكائنات"</string>
@@ -268,7 +268,7 @@
     <string name="add_local_in">"في %1$s"</string>
     <string name="add_local_interrupted" formatted="false">"عمليات الاستنساخ المنقطعة"</string>
     <string name="add_local_interrupted_body" formatted="false">"أعد محاولة إضافة هذا الاستنساخ بعد مراجعة مجلده واتصاله. ستُحفَظ الملفات الموجودة."</string>
-    <string name="add_local_intro" formatted="false">"ابحث عن نسخ العمل Git الموجودة بالفعل على هذا الهاتف، مثل مجلد قبو Obsidian، وقم بإضافتها دون استنساخها مرة أخرى. تؤدي إزالة الإدخال لاحقًا إلى الاحتفاظ بملفاته."</string>
+    <string name="add_local_intro" formatted="false">"ابحث عن نسخ عمل Git الموجودة على هذا الهاتف، مثل مجلد خزنة Obsidian، وأضفها دون استنساخها مجددًا. إزالة الإدخال لاحقًا تُبقي ملفاته."</string>
     <string name="add_local_none_added" formatted="false">"لم تُضف مستودعات بعد."</string>
     <string name="add_local_none_body">"لا يوجد شيء في %1$s يحتوي على مجلد .git. جرب المجلد الذي يستخدمه تطبيق الملاحظات لديك، أو انسخه من GitHub."</string>
     <string name="add_local_none_title" formatted="false">"لم يتم العثور على نسخ عمل"</string>
@@ -292,7 +292,7 @@
     <string name="add_meta_public" formatted="false">"عامة"</string>
     <string name="add_more_options" formatted="false">"الاسم والفرع والمجلد"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
-    <string name="add_none_hint" formatted="false">"لاتفاقيات إعادة الشراء العامة. GitSync.md لا يرسل أي بيانات اعتماد."</string>
+    <string name="add_none_hint" formatted="false">"للمستودعات العامة. لا يرسل GitSync.md أي بيانات اعتماد."</string>
     <string name="add_not_signed_in" formatted="false">"لم يتم تسجيل الدخول"</string>
     <string name="add_owner_orgs" formatted="false">"المؤسسات"</string>
     <string name="add_owner_starred" formatted="false">"المميزة بنجمة"</string>
@@ -310,7 +310,7 @@
     <string name="add_publish_check" formatted="false">"التحقق من الوجهة الأصلية"</string>
     <string name="add_publish_choose" formatted="false">"اختيار مجلد"</string>
     <string name="add_publish_confirm" formatted="false">"نشر"</string>
-    <string name="add_publish_confirm_body">"هذا يجعل %1$s بمثابة %2$s الريبو ويقوم بتحميل الالتزام الأول المحفوظ. أبقِ التطبيق مفتوحًا. تتحقق إعادة المحاولة من هذه الوجهة ولا تقوم أبدًا بأي التزام ثانٍ."</string>
+    <string name="add_publish_confirm_body">"ينشئ هذا %1$s كمستودع %2$s ويرفع أول commit محفوظ. أبقِ التطبيق مفتوحًا. تتحقق إعادة المحاولة من هذه الوجهة ولا تنشئ commit ثانيًا أبدًا."</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"نشر هذا الـ commit المحفوظ؟"</string>
     <string name="add_publish_continue" formatted="false">"متابعة النشر المحفوظ"</string>
@@ -343,7 +343,7 @@
     <string name="add_publish_private_on" formatted="false">"لا يمكن قراءته إلا لمن تمنحه حق الوصول."</string>
     <string name="add_publish_progress_bytes">"%1$s / %2$s · أبقِ التطبيق مفتوحًا"</string>
     <string name="add_publish_progress_keep">"%1$s · أبقِ التطبيق مفتوحًا"</string>
-    <string name="add_publish_public_body" formatted="false">"سيتمكن أي شخص من قراءة الملفات التي تنشرها. تحقق من اختيارك للأسرار والتفاصيل الشخصية والملفات التي لا يمكنك مشاركتها."</string>
+    <string name="add_publish_public_body" formatted="false">"سيتمكن أي شخص من قراءة الملفات التي تنشرها. تأكد من أن اختيارك لا يتضمن أسرارًا أو تفاصيل شخصية أو ملفات لا يجوز لك مشاركتها."</string>
     <string name="add_publish_public_confirm" formatted="false">"اختيار عام"</string>
     <string name="add_publish_public_title" formatted="false">"جعل هذا المستودع عامًا؟"</string>
     <string name="add_publish_publish" formatted="false">"النشر إلى GitHub"</string>
@@ -391,7 +391,7 @@
     <string name="add_signin_sample_busy" formatted="false">"جارٍ فتح المثال…"</string>
     <string name="add_signin_sample_hint" formatted="false">"Git حقيقي دون اتصال. لا حاجة لحساب."</string>
     <string name="add_signin_token" formatted="false">"رمز الوصول الشخصي"</string>
-    <string name="add_signin_waiting" formatted="false">"انتهى عند GitHub في علامة تبويب المتصفح. سوف تعود على الفور."</string>
+    <string name="add_signin_waiting" formatted="false">"أكمل العملية على GitHub في علامة تبويب المتصفح. ستعود فورًا."</string>
     <string name="add_ssh_import_failed" formatted="false">"تعذر قراءة ملف المفتاح هذا."</string>
     <string name="add_ssh_import_key" formatted="false">"استيراد ملف المفتاح"</string>
     <string name="add_test_clone" formatted="false">"اختبار واستنساخ"</string>
@@ -428,7 +428,7 @@
     <string name="add_way_local" formatted="false">"ابحث عن النسخ على هذا الهاتف"</string>
     <string name="add_way_local_sub" formatted="false">"فحص وحدة التخزين المشتركة بحثًا عن مجلدات .git الموجودة"</string>
     <string name="add_way_open" formatted="false">"فتح مجلد مستودع"</string>
-    <string name="add_way_open_sub" formatted="false">"اختر Git الريبو باستخدام منتقي مجلد النظام"</string>
+    <string name="add_way_open_sub" formatted="false">"اختر مستودع Git باستخدام منتقي مجلدات النظام"</string>
     <string name="add_way_publish" formatted="false">"نشر مجلد"</string>
     <string name="add_way_publish_sub" formatted="false">"أنشئ مستودع GitHub جديدًا من ملاحظاتك"</string>
     <string name="automation_shortcut_label">"%1$s: ⁨%2$s⁩"</string>
@@ -599,7 +599,7 @@
     <string name="dialogs_warning_title" formatted="false">"تحذير"</string>
     <string name="diff_m3_binary" formatted="false">"هذا الملف ليس نصًا، لذا لا توجد أسطر للمقارنة."</string>
     <string name="diff_m3_changes" formatted="false">"التغييرات"</string>
-    <string name="diff_m3_deleted" formatted="false">"تم حذف هذا الملف. تجاهل يستعيده من الالتزام الأخير."</string>
+    <string name="diff_m3_deleted" formatted="false">"تم حذف هذا الملف. «تجاهل» يستعيده من آخر commit."</string>
     <string name="diff_m3_discard" formatted="false">"تجاهل"</string>
     <string name="diff_m3_hunk">"%1$s · السطر %2$d"</string>
     <string name="diff_m3_hunk_line">"السطر %1$d"</string>
@@ -677,7 +677,7 @@
     <string name="files_m3_delete_folder_title" formatted="false">"هل تريد حذف المجلد؟"</string>
     <string name="files_m3_fetch" formatted="false">"جلب"</string>
     <string name="files_m3_fetch_cd">"جلب %1$s من المستودع البعيد"</string>
-    <string name="files_m3_fetch_failed" formatted="false">"تعذر جلب هذا الملف من جهاز التحكم عن بعد. تحقق من اتصالك وتسجيل الدخول، ثم حاول مرة أخرى."</string>
+    <string name="files_m3_fetch_failed" formatted="false">"تعذر جلب هذا الملف من المستودع البعيد. تحقق من اتصالك وتسجيل الدخول، ثم حاول مرة أخرى."</string>
     <string name="files_m3_fetched">"تم الجلب %1$s."</string>
     <string name="files_m3_folder_path" formatted="false">"مسار المجلد"</string>
     <string name="files_m3_footnote" formatted="false">"اضغط لفترة طويلة على أي ملف لاتخاذ الإجراءات."</string>
@@ -703,7 +703,7 @@
     <string name="git_fetch" formatted="false">"جلب"</string>
     <string name="git_m3_abort" formatted="false">"إلغاء"</string>
     <string name="git_m3_abort_merge" formatted="false">"إلغاء merge"</string>
-    <string name="git_m3_abort_merge_body">"يعيد %1$s إلى حيث كان قبل الدمج. يتم التخلص من اللقطات التي تم إجراؤها حتى الآن."</string>
+    <string name="git_m3_abort_merge_body">"يعيد %1$s إلى ما كان عليه قبل الدمج. تُلغى الاختيارات التي أُجريت حتى الآن."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"هل تريد إلغاء هذا الدمج؟"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"إلغاء إعادة التأسيس…"</string>
     <string name="git_m3_access_github" formatted="false">"تسجيل الدخول إلى GitHub"</string>
@@ -721,7 +721,7 @@
     <string name="git_m3_annotated" formatted="false">"مشروح"</string>
     <string name="git_m3_applied_toast">"تم تطبيق %1$s. لا يزال stash محفوظًا."</string>
     <string name="git_m3_apply" formatted="false">"تطبيق"</string>
-    <string name="git_m3_apply_help" formatted="false">"يعيد التغييرات ويحتفظ بالمخبأ."</string>
+    <string name="git_m3_apply_help" formatted="false">"يعيد التغييرات ويحتفظ بالـ stash."</string>
     <string name="git_m3_back_to_remote" formatted="false">"العودة إلى المستودع البعيد"</string>
     <string name="git_m3_backup_at">"النسخة الاحتياطية: %1$s"</string>
     <string name="git_m3_behind">"%1$d متأخر"</string>
@@ -729,7 +729,7 @@
     <string name="git_m3_both_edited_file" formatted="false">"عدّل الجانبان هذا الملف."</string>
     <string name="git_m3_both_edited_section">"عدّل الجانبان “%1$s”."</string>
     <string name="git_m3_both_moved" formatted="false">"تغيّر الجانبان"</string>
-    <string name="git_m3_both_moved_body">"قم بالسحب للأمام فقط، لذلك لا يمكن دمجها. الدمج يحتفظ بكلا التاريخين. Rebase يضع التزاماتك %1$d في المقدمة."</string>
+    <string name="git_m3_both_moved_body">"السحب يقوم بالتقديم السريع فقط، لذا لا يمكنه الجمع بينهما. الدمج يحتفظ بكلا السجلين. إعادة التأسيس تضع التزاماتك (%1$d) في الأعلى."</string>
     <string name="git_m3_both_moved_headline" formatted="false">"تغيّر remote أثناء كتابتك."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"عدّل الجانبان هذا الملف."</string>
     <string name="git_m3_branch_name" formatted="false">"اسم الفرع"</string>
@@ -737,7 +737,7 @@
     <string name="git_m3_branches" formatted="false">"الفروع"</string>
     <string name="git_m3_branches_stashes_tags" formatted="false">"الفروع والمخابئ والعلامات"</string>
     <string name="git_m3_cancel" formatted="false">"إلغاء"</string>
-    <string name="git_m3_cant_switch_note" formatted="false">"الملفات التي لم يتم تعقبها والتي سيقوم الفرع الآخر بالكتابة فوقها تقوم أيضًا بحظر المحول. لم يتغير شيء بعد."</string>
+    <string name="git_m3_cant_switch_note" formatted="false">"الملفات غير المتتبَّعة التي سيستبدلها الفرع الآخر تمنع التبديل أيضًا. لم يتغير شيء بعد."</string>
     <string name="git_m3_cant_switch_title" formatted="false">"لا يمكن التبديل بعد"</string>
     <string name="git_m3_check_changes" formatted="false">"تحقق من التغييرات"</string>
     <string name="git_m3_commit_as" formatted="false">"Commit باسم"</string>
@@ -758,11 +758,11 @@
     <string name="git_m3_delete_branch_title" formatted="false">"هل تريد حذف الفرع؟"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"يزيل المجلد من هذا الهاتف"</string>
     <string name="git_m3_delete_force" formatted="false">"فرض"</string>
-    <string name="git_m3_delete_force_help" formatted="false">"القوة تحذف الفرع حتى لو لم يتم دمج التزاماته مطلقًا. يمكن أن تضيع."</string>
+    <string name="git_m3_delete_force_help" formatted="false">"الحذف الإجباري يحذف الفرع حتى لو لم تُدمج التزاماته قط. قد تضيع."</string>
     <string name="git_m3_delete_normal" formatted="false">"عادي"</string>
     <string name="git_m3_delete_normal_help" formatted="false">"يحذف الفرع فقط إذا كانت التزاماته مدمجة بالفعل."</string>
     <string name="git_m3_delete_tag" formatted="false">"حذف الوسم"</string>
-    <string name="git_m3_delete_tag_body">"تختفي العلامة من هذا الهاتف. قم بتنفيذ %1$s، ولن يتم لمس النسخة التي تم دفعها بالفعل إلى GitHub."</string>
+    <string name="git_m3_delete_tag_body">"يُزال الوسم من هذا الهاتف. يبقى الـ commit ‏%1$s، ولا تُمس النسخة المدفوعة بالفعل إلى GitHub."</string>
     <string name="git_m3_delete_tag_cd">"حذف الوسم %1$s"</string>
     <string name="git_m3_delete_tag_title">"هل تريد حذف «%1$s»؟"</string>
     <string name="git_m3_deleted_here_edited_there" formatted="false">"قام هذا الهاتف بحذفه. وقام الجانب الآخر بتحريره."</string>
@@ -819,18 +819,18 @@
     <string name="git_m3_merge_author">"مؤلف الدمج: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"التزاماتك تحتفظ بمعرفاتها. نظرًا لأن كلا الجانبين تحركا، فإن هذا يؤدي إلى التزام الدمج. قد تحتاج الملفات التي تم تحريرها على كلا الجانبين إلى الاختيار."</string>
     <string name="git_m3_merge_current_body" formatted="false">"كلا الجانبين متطابقان. لا يوجد شيء للدمج."</string>
-    <string name="git_m3_merge_ff_body" formatted="false">"تم نقل جهاز التحكم عن بعد فقط، لذلك يؤدي هذا إلى إعادة توجيه فرعك بسرعة. لا شيء جديد ملتزم به."</string>
+    <string name="git_m3_merge_ff_body" formatted="false">"تغيّر المستودع البعيد فقط، لذا سيتقدم فرعك سريعًا. لا يُنشأ commit جديد."</string>
     <string name="git_m3_merge_in_progress" formatted="false">"الدمج قيد التقدم"</string>
     <string name="git_m3_merge_into">"الدمج في %1$s"</string>
     <string name="git_m3_merge_locally" formatted="false">"دمج محليًا"</string>
     <string name="git_m3_merge_message">"Merge لـ %1$s"</string>
     <string name="git_m3_merge_named">"Merge لـ %1$s"</string>
     <string name="git_m3_merge_pause_note" formatted="false">"إذا قام كلا الفرعين بتغيير نفس الملف، فسيتوقف الدمج مؤقتًا حتى تتمكن من اختيار ما تريد الاحتفاظ به في Git."</string>
-    <string name="git_m3_merge_push_body">"يتم تحديث %1$s باستخدام %2$s، ثم يدفع إلى %3$s. الصراعات توقف الدفع. إذا لم يؤكد جهاز التحكم عن بعد ذلك، فسيظل الدمج على هذا الهاتف ويمكنك إعادة المحاولة."</string>
-    <string name="git_m3_merge_push_only_body" formatted="false">"لا يوجد شيء جديد على جهاز التحكم عن بعد. الدمج والدفع يرسل التزاماتك."</string>
+    <string name="git_m3_merge_push_body">"يحدّث %1$s بـ %2$s، ثم يدفع إلى %3$s. التعارضات توقف الدفع. إذا لم يؤكد المستودع البعيد ذلك، يبقى الدمج على هذا الهاتف ويمكنك إعادة المحاولة."</string>
+    <string name="git_m3_merge_push_only_body" formatted="false">"لا جديد في المستودع البعيد. «دمج ورفع» يرسل التزاماتك."</string>
     <string name="git_m3_merge_push_title" formatted="false">"الدمج والدفع؟"</string>
     <string name="git_m3_merge_ready" formatted="false">"تم حل كافة التعارضات. قم بإنهاء الدمج."</string>
-    <string name="git_m3_merge_reviewing" formatted="false">"جلب ومراجعة ما يحتويه جهاز التحكم عن بعد..."</string>
+    <string name="git_m3_merge_reviewing" formatted="false">"جارٍ الجلب ومراجعة ما في المستودع البعيد…"</string>
     <string name="git_m3_merge_sub" formatted="false">"جلب ومراجعة ثم دمج"</string>
     <string name="git_m3_merging">"%1$s · دمج %2$s"</string>
     <string name="git_m3_message_optional" formatted="false">"الرسالة (اختياري)"</string>
@@ -840,14 +840,14 @@
     <string name="git_m3_never_fetched" formatted="false">"لم يتم جلبه بعد"</string>
     <string name="git_m3_new_branch" formatted="false">"فرع جديد"</string>
     <string name="git_m3_new_on_remote" formatted="false">"جديد في المستودع البعيد"</string>
-    <string name="git_m3_new_on_remote_body">"اسحب التقديم السريع %1$s للمطابقة. لم يتم فقدان أي شيء على هذا الهاتف."</string>
+    <string name="git_m3_new_on_remote_body">"يقدّم السحب %1$s سريعًا ليطابقه. لن يضيع أي شيء على هذا الهاتف."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"يتضمن المستودع البعيد commit ليست لديك."</string>
     <string name="git_m3_new_tag" formatted="false">"وسم جديد"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"بدون نسخة احتياطية، سيتم حذف سجل Git لهذا الهاتف نهائيًا. تعتبر الالتزامات الموجودة بالفعل على GitHub آمنة."</string>
     <string name="git_m3_no_conflicts" formatted="false">"لم يتبق أي تعارض."</string>
     <string name="git_m3_no_stashes" formatted="false">"لا يوجد stash محفوظ."</string>
     <string name="git_m3_no_upstream" formatted="false">"محلي فقط · لا يوجد فرع متتبَّع"</string>
-    <string name="git_m3_no_upstream_body" formatted="false">"اختر المنبع، لذا اسحب وادفع لتعرف إلى أين تذهب."</string>
+    <string name="git_m3_no_upstream_body" formatted="false">"اختر فرعًا متتبَّعًا (upstream) ليعرف السحب والدفع وجهتهما."</string>
     <string name="git_m3_no_upstream_headline" formatted="false">"هذا الفرع لا يتتبع فرعًا بعيدًا حتى الآن."</string>
     <string name="git_m3_no_upstream_kicker" formatted="false">"لا يوجد فرع متتبَّع"</string>
     <string name="git_m3_none" formatted="false">"لا يوجد"</string>
@@ -856,7 +856,7 @@
     <string name="git_m3_notes_attachments_any" formatted="false">"ملاحظاتك ومرفقاتك"</string>
     <string name="git_m3_nothing_new">"لا شيء يفتقر إليه %1$s"</string>
     <string name="git_m3_nothing_to_stash" formatted="false">"لا يوجد شيء لتخبئته."</string>
-    <string name="git_m3_nothing_to_stash_body" formatted="false">"لا توجد تغييرات محلية على هذا الهاتف. تحرير ملاحظة والعودة لوضعها جانبا."</string>
+    <string name="git_m3_nothing_to_stash_body" formatted="false">"لا توجد تغييرات محلية على هذا الهاتف. عدّل ملاحظة ثم عد لوضعها جانبًا."</string>
     <string name="git_m3_ok" formatted="false">"حسنًا"</string>
     <string name="git_m3_on_this_phone" formatted="false">"على هذا الهاتف"</string>
     <string name="git_m3_only_on">"فقط على %1$s"</string>
@@ -866,41 +866,41 @@
     <string name="git_m3_plain_folder">"%1$s أصبح مجلدًا عاديًا الآن."</string>
     <string name="git_m3_plain_folder_body" formatted="false">"ملاحظاتك حيث كانت. لم يعد GitSync.md يقوم بمزامنة هذا المجلد."</string>
     <string name="git_m3_pop" formatted="false">"استخراج"</string>
-    <string name="git_m3_pop_help" formatted="false">"يعيد التغييرات ويزيل المخزن."</string>
+    <string name="git_m3_pop_help" formatted="false">"يعيد التغييرات ويزيل الـ stash."</string>
     <string name="git_m3_popped_toast">"تم تنفيذ pop لـ %1$s. عادت تغييراتك."</string>
     <string name="git_m3_previously_added" formatted="false">"المضافة سابقًا"</string>
     <string name="git_m3_pull_n">"اسحب ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"تقديم سريع فقط"</string>
-    <string name="git_m3_pull_sub_blocked" formatted="false">"التقديم السريع فقط. لا أستطيع الآن: تحرك كلا الجانبين"</string>
+    <string name="git_m3_pull_sub_blocked" formatted="false">"التقديم السريع فقط. غير ممكن الآن: تغيّر الطرفان"</string>
     <string name="git_m3_pulls_from">"%1$s يسحب من ويدفع إلى"</string>
     <string name="git_m3_push" formatted="false">"دفع"</string>
     <string name="git_m3_push_n">"دفع ↑%1$d"</string>
     <string name="git_m3_push_tag_cd">"دفع %1$s إلى GitHub"</string>
     <string name="git_m3_push_to">"دفع إلى %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"جاهز لـ push"</string>
-    <string name="git_m3_ready_to_push_body">"يؤدي الضغط إلى إرسال التزامات %1$d الخاصة بك. لا شيء على جهاز التحكم عن بعد يتغير حتى يقبلها."</string>
+    <string name="git_m3_ready_to_push_body">"يرسل الدفع التزاماتك (%1$d). لا يتغير شيء في المستودع البعيد حتى يقبلها."</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"المستودع البعيد لم يرَ عمليات commit الخاصة بك بعد."</string>
     <string name="git_m3_rebase" formatted="false">"إعادة التأسيس"</string>
-    <string name="git_m3_rebase_abort_body">"يعيد %1$s إلى %2$s. يتم التخلص من التعديلات واختيارات التعارض التي تم إجراؤها أثناء عملية إعادة القاعدة هذه."</string>
+    <string name="git_m3_rebase_abort_body">"يعيد %1$s إلى %2$s. تُلغى التعديلات واختيارات التعارض التي أُجريت خلال إعادة التأسيس هذه."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"إلغاء إعادة التأسيس هذه؟"</string>
     <string name="git_m3_rebase_aborted" formatted="false">"أُلغيت إعادة التأسيس"</string>
     <string name="git_m3_rebase_aborted_headline" formatted="false">"العودة إلى نقطة البداية."</string>
     <string name="git_m3_rebase_begin_title" formatted="false">"إعادة كتابة عمليات commit المحلية؟"</string>
-    <string name="git_m3_rebase_blocked_body" formatted="false">"سيتم استبدال الملفات غير الموجودة في Git بواسطة الالتزام التالي. انقلها إلى مكان آمن، ثم قم بالتحديث، ثم أعد المحاولة. يتم الاحتفاظ بالالتزامات التي تم إعادتها بالفعل."</string>
+    <string name="git_m3_rebase_blocked_body" formatted="false">"سيستبدل الـ commit التالي ملفات غير موجودة في Git. انقلها إلى مكان آمن، ثم حدّث وأعد المحاولة. يُحتفظ بالـ commits التي أُعيد تطبيقها."</string>
     <string name="git_m3_rebase_blocked_headline" formatted="false">"تنتظر إعادة التأسيس إتمام عملية انتقال محظورة."</string>
     <string name="git_m3_rebase_conflicts">"التعارضات · تم حل %1$d من %2$d"</string>
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"توقفت إعادة التأسيس عند ملفات عدّلها الطرفان."</string>
     <string name="git_m3_rebase_done_headline" formatted="false">"انتهت إعادة التأسيس."</string>
     <string name="git_m3_rebase_in_progress" formatted="false">"إعادة التأسيس قيد التنفيذ"</string>
-    <string name="git_m3_rebase_initial" formatted="false">"قم بالجلب أولاً لمعرفة ما ستتحركه إعادة القاعدة."</string>
+    <string name="git_m3_rebase_initial" formatted="false">"نفّذ الجلب أولًا لمعرفة ما ستنقله إعادة التأسيس."</string>
     <string name="git_m3_rebase_restored">"تمت استعادة %1$s إلى %2$s · ↑%3$d ↓%4$d"</string>
     <string name="git_m3_rebase_review_body">"يعيد تشغيل التزاماتك أعلى %1$s. معرفاتهم يمكن أن تتغير. التزامات الدمج تحافظ على شكلها. لا شيء يتم دفعه."</string>
-    <string name="git_m3_rebase_sides_note">"في النسخة الجديدة، %1$s هو \"ملكنا\" لـ Git و%2$s الخاص بك هو \"ملكهم\"."</string>
+    <string name="git_m3_rebase_sides_note">"في إعادة التأسيس، يكون %1$s هو «ours» (خاصتنا) عند Git، و%2$s الخاص بك هو «theirs» (خاصتهم)."</string>
     <string name="git_m3_rebase_skip_body">"يسقط %1$s من الإعادة. تحقق من تغييراته أولاً. يمكن أن يؤدي هذا إلى إزالة عملك من السجل الجديد."</string>
     <string name="git_m3_rebase_skip_title" formatted="false">"تخطي هذا الـ commit المحلي؟"</string>
     <string name="git_m3_rebase_step">"تم التوقف عند commit %1$d من %2$d."</string>
     <string name="git_m3_rebase_stopped" formatted="false">"إعادة التأسيس في انتظارك."</string>
-    <string name="git_m3_rebase_sub" formatted="false">"أعد تنفيذ التزاماتك في الأعلى · استأنف إعادة القاعدة"</string>
+    <string name="git_m3_rebase_sub" formatted="false">"أعد تطبيق التزاماتك في الأعلى · استأنف إعادة التأسيس"</string>
     <string name="git_m3_rebase_theirs">"جديد في %1$s · %2$d"</string>
     <string name="git_m3_rebase_yours">"عمليات commit لإعادة تطبيقها · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"تحديث الفروع"</string>
@@ -924,7 +924,7 @@
     <string name="git_m3_result_merged" formatted="false">"تم تضمين تغييرات الطرف الآخر."</string>
     <string name="git_m3_result_merged_kicker" formatted="false">"تم الدمج"</string>
     <string name="git_m3_result_push_confirmed" formatted="false">"أقرّ GitHub باستلام هذا الـ commit."</string>
-    <string name="git_m3_result_push_unconfirmed" formatted="false">"جهاز التحكم عن بعد لم يؤكد الدفع. تؤدي إعادة المحاولة إلى إرسال نفس الالتزام دون الدمج مرة أخرى."</string>
+    <string name="git_m3_result_push_unconfirmed" formatted="false">"لم يؤكد المستودع البعيد الدفع. تعيد المحاولة إرسال الـ commit نفسه دون دمج جديد."</string>
     <string name="git_m3_result_saved_locally" formatted="false">"حُفظ commit الدمج محليًا."</string>
     <string name="git_m3_result_unconfirmed" formatted="false">"تم الحفظ هنا. لم ينته الدفع."</string>
     <string name="git_m3_result_unconfirmed_kicker" formatted="false">"تم الدمج · لم يتم الدفع"</string>
@@ -943,8 +943,8 @@
     <string name="git_m3_staged" formatted="false">"مجهّز"</string>
     <string name="git_m3_starts_from">"يبدأ من %1$s في %2$s · تبقى في %2$s"</string>
     <string name="git_m3_stash_changes" formatted="false">"تنفيذ stash للتغييرات"</string>
-    <string name="git_m3_stash_explain">"يؤدي التخزين إلى وضعها بعيدًا وإعادة تعيين ملفاتك إلى %1$s. إعادتهم في أي وقت."</string>
-    <string name="git_m3_stash_local_note" formatted="false">"تبقى الخبايا على هذا الهاتف. لم يتم دفعهم أبدًا إلى GitHub."</string>
+    <string name="git_m3_stash_explain">"يضعها الـ stash جانبًا ويعيد ملفاتك إلى %1$s. يمكنك استعادتها في أي وقت."</string>
+    <string name="git_m3_stash_local_note" formatted="false">"تبقى عناصر stash على هذا الهاتف. لا تُدفَع إلى GitHub أبدًا."</string>
     <string name="git_m3_stash_on">"على %1$s"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"ما الذي كنت فيه؟"</string>
     <string name="git_m3_stashed_older" formatted="false">"أصبح الأقدم الآن stash@{1}."</string>
@@ -960,13 +960,13 @@
     <string name="git_m3_strategy_prefer_help">"يتحرك %1$s للأمام عندما يكون ذلك ممكنًا. وإلا فإنه ينشئ التزامًا بالدمج."</string>
     <string name="git_m3_subtitle">"%1$s · %2$s"</string>
     <string name="git_m3_switch" formatted="false">"تبديل"</string>
-    <string name="git_m3_tag_kind_help" formatted="false">"مع رسالة يتم التعليق عليها. اتركه فارغًا لعلامة خفيفة."</string>
+    <string name="git_m3_tag_kind_help" formatted="false">"مع رسالة يصبح وسمًا مشروحًا (annotated). اتركها فارغة لوسم خفيف."</string>
     <string name="git_m3_tag_name" formatted="false">"اسم الوسم"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"أدخل اسمًا صالحًا لوسم Git."</string>
     <string name="git_m3_tag_pushed">"تم دفع %1$s."</string>
     <string name="git_m3_tag_target">"في %1$s · الأحدث في %2$s"</string>
     <string name="git_m3_tags" formatted="false">"الوسوم"</string>
-    <string name="git_m3_tags_note" formatted="false">"الالتزام والدفع لا يرسل العلامات. ادفع كل واحد عندما تريده على GitHub. حذف يزيل العلامة من هذا الهاتف فقط."</string>
+    <string name="git_m3_tags_note" formatted="false">"لا يرسل «Commit وpush» الوسوم. ادفع كل وسم عندما تريده على GitHub. «حذف» يزيل الوسم من هذا الهاتف فقط."</string>
     <string name="git_m3_the_named_remote">"المستودع البعيد %1$s"</string>
     <string name="git_m3_the_remote" formatted="false">"remote"</string>
     <string name="git_m3_this_phone" formatted="false">"هذا الهاتف"</string>
@@ -978,7 +978,7 @@
     <string name="git_m3_tracking_removed" formatted="false">"تمت إزالة التتبع"</string>
     <string name="git_m3_tracking_removed_backup_toast" formatted="false">"تمت إزالة التتبع Git. تم حفظ النسخة الاحتياطية التي تم التحقق منها."</string>
     <string name="git_m3_tracking_removed_kept" formatted="false">"أُزيل تتبع Git · بقيت ملفات العمل"</string>
-    <string name="git_m3_tracking_review_body" formatted="false">"تظل ملفاتك في مكانها. تم أخذ نسخة Git من سجلهم من هذا المجلد."</string>
+    <string name="git_m3_tracking_review_body" formatted="false">"تبقى ملفاتك في مكانها. تُزال من هذا المجلد نسخة Git من سجلها."</string>
     <string name="git_m3_tracking_stale" formatted="false">"تم تغيير المجلد منذ أن قمت بمراجعته. إلغاء ومراجعة مرة أخرى."</string>
     <string name="git_m3_uncommitted_plain_any" formatted="false">"تعديلات بلا commit، كملفات عادية"</string>
     <string name="git_m3_unresolved" formatted="false">"غير محلول"</string>
@@ -1014,7 +1014,7 @@
     <string name="gitops_committed_pushed" formatted="false">"تم تنفيذ commit وpush"</string>
     <string name="gitops_committed_pushing" formatted="false">"تم تنفيذ commit محليًا. جارٍ تنفيذ push…"</string>
     <string name="gitops_committed_ready" formatted="false">"تم تنفيذ commit محليًا. جاهز لتنفيذ push متى شئت."</string>
-    <string name="gitops_conflict_batch_choose" formatted="false">"اختر نسختنا أو نسختهم للحل الجماعي"</string>
+    <string name="gitops_conflict_batch_choose" formatted="false">"اختر «خاصتنا» أو «خاصتهم» للحل الجماعي"</string>
     <string name="gitops_conflict_changed_draft" formatted="false">"تغيّر التعارض. لا تزال مسودتك معروضة. انسخ أي نص تريد الاحتفاظ به، ثم أغلق وراجع التعارض الحالي."</string>
     <string name="gitops_conflict_not_resolved" formatted="false">"تعذّر حل التعارض"</string>
     <string name="gitops_conflicts_changed" formatted="false">"تغيّرت التعارضات. حدّث قبل الحل."</string>
@@ -1137,7 +1137,7 @@
     <string name="lfs_m3_allow_uploads" formatted="false">"السماح بالرفع"</string>
     <string name="lfs_m3_apply_rules" formatted="false">"تطبيق القواعد"</string>
     <string name="lfs_m3_apply_tracking" formatted="false">"تطبيق خيار التتبع"</string>
-    <string name="lfs_m3_approval_scope" formatted="false">"تحقق من هذا العنوان مع مالك المستودع. تغطي الموافقة فقط هذا المستودع وجهاز التحكم عن بعد ونقطة النهاية والاتجاه على هذا الهاتف."</string>
+    <string name="lfs_m3_approval_scope" formatted="false">"تحقق من هذا العنوان مع مالك المستودع. تشمل الموافقة هذا المستودع والمستودع البعيد ونقطة النهاية والاتجاه فقط على هذا الهاتف."</string>
     <string name="lfs_m3_approvals_title" formatted="false">"الموافقة على نقاط نهاية LFS"</string>
     <string name="lfs_m3_attention" formatted="false">"يحتاج Git LFS إلى انتباهك"</string>
     <string name="lfs_m3_auth_new" formatted="false">"اسم مستخدم ورمز منفصلان"</string>
@@ -1162,12 +1162,12 @@
     <string name="lfs_m3_endpoints_none" formatted="false">"الإعدادات · لم تتم الموافقة على أي شيء"</string>
     <string name="lfs_m3_endpoints_title" formatted="false">"نقاط نهاية LFS"</string>
     <string name="lfs_m3_error_changed" formatted="false">"تم تغيير الموافقات أثناء المراجعة. قم بإعادة تحميلها ومراجعة النقل مرة أخرى."</string>
-    <string name="lfs_m3_ext_note_existing" formatted="false">"الملفات التي لديها بالفعل خيار التتبع الخاص بها، احتفظ بها."</string>
+    <string name="lfs_m3_ext_note_existing" formatted="false">"الملفات التي لها خيار تتبّع خاص بها بالفعل تحتفظ به."</string>
     <string name="lfs_m3_ext_note_limits" formatted="false">"تظل الملفات التي تم تجاهلها متجاهلة. تعتمد حدود التخزين على مضيف Git الخاص بك."</string>
-    <string name="lfs_m3_ext_note_stage" formatted="false">"تغييرات .gitattributes فقط. قم بتنظيم الملفات لتحويلها إلى مؤشرات."</string>
+    <string name="lfs_m3_ext_note_stage" formatted="false">"لا يتغير سوى .gitattributes. جهّز (stage) الملفات لتحويلها إلى مؤشرات."</string>
     <string name="lfs_m3_ext_scope" formatted="false">"يغطي الملفات المطابقة الحالية والمستقبلية في كل مجلد. المطابقة حساسة لحالة الأحرف."</string>
     <string name="lfs_m3_ext_title" formatted="false">"تتبع الامتدادات المطابقة؟"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"تم تحديث قواعد الامتداد. المرحلة .gitattributes والملفات، ثم الالتزام."</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"تم تحديث قواعد الامتدادات. جهّز (stage) ملف .gitattributes والملفات، ثم أنشئ commit."</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"نقطة نهاية LFS"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"مستودع Git البعيد"</string>
     <string name="lfs_m3_fact_repository" formatted="false">"المستودع"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"إجبار تحرير قفل مالك آخر؟"</string>
     <string name="lfs_m3_force_warning" formatted="false">"يؤدي هذا إلى إزالة القفل الموجود بواسطة اتصال آخر. تحقق مع صاحبها أولا."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP غير مشفر. يمكن قراءة بيانات المستودع وأي اسم مستخدم أو رمز مميز أثناء النقل. استخدم HTTPS عندما تستطيع."</string>
-    <string name="lfs_m3_keep_body" formatted="false">"يضيف قواعد Git العادية الصريحة. تدخل المحتويات في التزاماتك. لا تزال الملفات التي يزيد حجمها عن 100 ميجابايت بحاجة إلى LFS."</string>
+    <string name="lfs_m3_keep_body" formatted="false">"يضيف قواعد Git العادية الصريحة. تدخل المحتويات في الـ commits الخاصة بك. لا تزال الملفات التي يزيد حجمها عن 100 ميجابايت بحاجة إلى LFS."</string>
     <string name="lfs_m3_keep_git" formatted="false">"الإبقاء في Git العادي"</string>
     <string name="lfs_m3_keep_title" formatted="false">"هل تريد إبقاء هذه في Git العادي؟"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"قائمة للقراءة فقط"</string>
@@ -1184,7 +1184,7 @@
     <string name="lfs_m3_locked" formatted="false">"مقفل"</string>
     <string name="lfs_m3_locked_on_server" formatted="false">"مقفل على الخادم"</string>
     <string name="lfs_m3_locks_empty" formatted="false">"لا يوجد شيء مقفل في هذا الفرع."</string>
-    <string name="lfs_m3_locks_intro" formatted="false">"تحقق من الملكية قبل تغيير القفل. الأقفال مباشرة على الخادم؛ ملفاتك والتزاماتك تبقى في مكانها."</string>
+    <string name="lfs_m3_locks_intro" formatted="false">"تحقق من الملكية قبل تغيير القفل. الأقفال محفوظة على الخادم؛ وتبقى ملفاتك والتزاماتك في مكانها."</string>
     <string name="lfs_m3_match_extensions" formatted="false">"تطابق الامتدادات..."</string>
     <string name="lfs_m3_needs_choice" formatted="false">"يحتاج إلى خيار التتبع"</string>
     <string name="lfs_m3_no_lockable" formatted="false">"لا توجد ملفات قابلة للقفل وغير مقفلة."</string>
@@ -1219,18 +1219,18 @@
     <string name="lfs_m3_ssh_review" formatted="false">"تحصل نقطة نهاية HTTP هذه على ترخيص قصير الأمد من خادم SSH الذي تم التحقق منه. يبقى مفتاح SSH الخاص بك على هذا الهاتف. يمكن قراءة التفويض أثناء النقل ولا يتم حفظه أبدًا."</string>
     <string name="lfs_m3_stale" formatted="false">"تغيرت الملفات منذ أن قمت بفتح هذا. إلغاء ومراجعة مرة أخرى."</string>
     <string name="lfs_m3_state_pointer" formatted="false">"المؤشر · تنزيل المحتويات"</string>
-    <string name="lfs_m3_stored_body" formatted="false">"الالتزامات تحتفظ بالمؤشرات الصغيرة. قم بسحب محتويات التنزيلات، ثم قم بتحميلها أولاً."</string>
+    <string name="lfs_m3_stored_body" formatted="false">"تحتفظ الـ commits بمؤشرات صغيرة. السحب ينزّل المحتويات، والدفع يرفعها أولًا."</string>
     <string name="lfs_m3_stored_kicker" formatted="false">"مخزن في LFS"</string>
     <string name="lfs_m3_stored_locked">"%1$s · %2$d مقفل"</string>
     <string name="lfs_m3_subtitle">"%1$s · %2$s · Git LFS"</string>
     <string name="lfs_m3_tab_files" formatted="false">"الملفات"</string>
     <string name="lfs_m3_tab_locks" formatted="false">"الأقفال"</string>
     <string name="lfs_m3_title" formatted="false">"ملفات كبيرة"</string>
-    <string name="lfs_m3_track_body" formatted="false">"يضيف قواعد LFS للمسار الدقيق للملفات أدناه. تعتمد حدود التخزين وعرض النطاق الترددي على مضيف Git الخاص بك. مرحلة التغييرات، ثم الالتزام."</string>
+    <string name="lfs_m3_track_body" formatted="false">"يضيف قواعد LFS بالمسار الدقيق للملفات أدناه. تعتمد حدود التخزين وعرض النطاق على مضيف Git. جهّز التغييرات (stage)، ثم أنشئ commit."</string>
     <string name="lfs_m3_track_title" formatted="false">"هل تستخدم LFS لهذه الملفات؟"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"الملفات المتتبعة"</string>
-    <string name="lfs_m3_tracking_caption" formatted="false">"تغييرات .gitattributes فقط. تبقى ملفاتك في مكانها حتى تقوم بتنظيمها."</string>
-    <string name="lfs_m3_tracking_updated" formatted="false">"تم تحديث قواعد التتبع. المرحلة .gitattributes والملفات، ثم الالتزام."</string>
+    <string name="lfs_m3_tracking_caption" formatted="false">"لا يتغير سوى .gitattributes. تبقى ملفاتك كما هي حتى تجهّزها (stage)."</string>
+    <string name="lfs_m3_tracking_updated" formatted="false">"تم تحديث قواعد التتبع. جهّز (stage) ملف .gitattributes والملفات، ثم أنشئ commit."</string>
     <string name="lfs_m3_unsupported" formatted="false">"هذا الخادم لا يدعم أقفال Git LFS."</string>
     <string name="lfs_m3_upload_body" formatted="false">"يريد هذا المستودع إرسال محتويات الملف إلى خادم LFS منفصل."</string>
     <string name="lfs_m3_upload_title" formatted="false">"السماح بعمليات رفع LFS؟"</string>
@@ -1274,8 +1274,8 @@
     <string name="m3home_empty_title" formatted="false">"لا خزائن بعد."</string>
     <string name="m3home_filter_all">"الكل %1$d"</string>
     <string name="m3home_filter_attention">"يحتاج انتباهًا %1$d"</string>
-    <string name="m3home_filter_empty_attention" formatted="false">"لا شيء يحتاج إليك. كل قبو متزامن."</string>
-    <string name="m3home_filter_empty_pinned" formatted="false">"لا توجد خزائن مثبتة حتى الآن. اضغط لفترة طويلة على قبو واختر تثبيت في الأعلى."</string>
+    <string name="m3home_filter_empty_attention" formatted="false">"لا شيء يحتاج إليك. كل الخزائن متزامنة."</string>
+    <string name="m3home_filter_empty_pinned" formatted="false">"لا توجد خزائن مثبتة بعد. اضغط مطولًا على خزنة واختر «تثبيت في الأعلى»."</string>
     <string name="m3home_filter_pinned" formatted="false">"مثبّت"</string>
     <string name="m3home_headline_ready_accent" formatted="false">"متزامن."</string>
     <string name="m3home_how_title" formatted="false">"كيف يعمل"</string>
@@ -1330,7 +1330,7 @@
     <string name="m3home_sync_busy" formatted="false">"سحب الكل قيد التشغيل بالفعل. حاول مرة أخرى عند الانتهاء."</string>
     <string name="m3home_sync_done">"تمت المزامنة · السحب %1$d · الدفع %2$d"</string>
     <string name="m3home_sync_failed">"تعذرت مزامنة %1$s"</string>
-    <string name="m3home_sync_start_failed" formatted="false">"تعذر بدء مزامنة الكل. تحقق من قائمة قبوتك في الإعدادات."</string>
+    <string name="m3home_sync_start_failed" formatted="false">"تعذر بدء مزامنة الكل. تحقق من قائمة خزائنك في الإعدادات."</string>
     <string name="m3home_syncing" formatted="false">"جارٍ المزامنة"</string>
     <string name="m3home_syncing_meta">"%1$d من %2$d"</string>
     <string name="m3home_time_days">"قبل %1$d ي"</string>
@@ -1460,7 +1460,7 @@
     <string name="publication_leave_warning" formatted="false">"لم تُحفَظ تعديلات الحساب أو المؤلف أو الرسالة أو الوجهة."</string>
     <string name="publication_phase_preparing" formatted="false">"استئناف الإعداد المحلي"</string>
     <string name="publication_prepare_title" formatted="false">"إعداد هذه اللقطة؟"</string>
-    <string name="publication_prepare_warning" formatted="false">"ينشئ هذا بيانات Git الوصفية ويلتزم فقط بالملفات المحددة محليًا. تبقى ملفات العمل في مكانها. تُضاف قواعد تجاهل محلية للملفات المستبعدة. لم يُنشأ مستودع GitHub بعد. تُثبَّت اختيارات الملفات والمؤلف والحساب عند بدء الإعداد. يظل الاسم ومستوى الظهور قابلين للتعديل حتى يبدأ إنشاء المستودع."</string>
+    <string name="publication_prepare_warning" formatted="false">"ينشئ هذا بيانات Git الوصفية وينشئ commit محليًا لملفاتك المحددة فقط. تبقى ملفات العمل في مكانها. تُضاف قواعد تجاهل محلية للملفات المستبعدة. لا يُنشأ مستودع GitHub بعد. تُثبَّت اختيارات الملفات والمؤلف والحساب عند بدء الإعداد. يظل الاسم ومستوى الظهور قابلين للتعديل حتى يبدأ إنشاء المستودع."</string>
     <string name="publication_private_label" formatted="false">"خاص"</string>
     <string name="publication_public_label" formatted="false">"عامة"</string>
     <string name="publication_save_close" formatted="false">"حفظ ومغادرة"</string>
@@ -1487,44 +1487,44 @@
     <string name="pull_all_empty" formatted="false">"لا توجد مستودعات محلية لجلب التحديثات منها. استنسخ مستودعًا أو استورده أولًا."</string>
     <string name="pull_all_failed" formatted="false">"تعذّر بدء سحب الكل. راجع إعدادات المستودعات وأعد المحاولة."</string>
     <string name="pull_all_progress">"المستودعات المفحوصة: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"إيقاف جلب الكل"</string>
+    <string name="pull_all_stop" formatted="false">"إيقاف سحب الكل"</string>
     <string name="pull_all_stopping" formatted="false">"سيُوقَف بعد العملية الحالية…"</string>
     <string name="pull_all_title" formatted="false">"سحب الكل"</string>
     <string name="pull_all_widget_description" formatted="false">"اجلب التحديثات ونفّذ fast-forward لكل المستودعات المحلية دون فتح GitSync.md."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"الجلب وfast-forward فقط"</string>
     <string name="pull_screen" formatted="false">"سحب"</string>
     <string name="pullall_m3_again" formatted="false">"سحب الكل مجددًا"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"أبقى دون تغيير. قم بتنفيذ التغييرات المحلية أو تخزينها أولاً."</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"تُرك دون تغيير. أنشئ commit للتغييرات المحلية أو احفظها في stash أولًا."</string>
     <string name="pullall_m3_attention_failed" formatted="false">"لا يمكن السحب بأمان. تحقق من الاتصال والوصول إلى المجلد."</string>
-    <string name="pullall_m3_attention_lfs" formatted="false">"منسحب. لا تزال بعض ملفات Git LFS بحاجة إلى التنزيل."</string>
+    <string name="pullall_m3_attention_lfs" formatted="false">"تم السحب. لا تزال بعض ملفات Git LFS بحاجة إلى التنزيل."</string>
     <string name="pullall_m3_background" formatted="false">"سحب الكل في الخلفية"</string>
-    <string name="pullall_m3_blocked" formatted="false">"أبقى دون تغيير. قم بإجراء التغييرات المحلية أو تخزينها، أو قم بإنهاء عملية فتح Git، ثم أعد المحاولة."</string>
+    <string name="pullall_m3_blocked" formatted="false">"تُرك دون تغيير. أنشئ commit للتغييرات المحلية أو احفظها في stash، أو أكمل عملية Git الجارية، ثم أعد المحاولة."</string>
     <string name="pullall_m3_clear" formatted="false">"مسح ملخّص الخلفية"</string>
     <string name="pullall_m3_clear_body" formatted="false">"يؤدي هذا إلى حذف ملخص الخلفية الأخير. تظل خزائنك وإعداداتك كما هي. لن يتم استئناف العمل المتقطع من تلقاء نفسه."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"مسح الملخص"</string>
     <string name="pullall_m3_clear_title" formatted="false">"مسح ملخص الخلفية؟"</string>
-    <string name="pullall_m3_complete" formatted="false">"اكتمل جلب الكل. راجع الملخّص المحفوظ."</string>
+    <string name="pullall_m3_complete" formatted="false">"اكتمل «سحب الكل». راجع الملخّص المحفوظ."</string>
     <string name="pullall_m3_control_failed" formatted="false">"هذا لم يتغير. أعد فتح هذه الشاشة وحاول مرة أخرى."</string>
-    <string name="pullall_m3_counts">"تم التحديث %1$d · الحالي %2$d · LFS %3$d · محظور %4$d · فشل %5$d"</string>
+    <string name="pullall_m3_counts">"تم التحديث %1$d · محدَّثة مسبقًا %2$d · LFS %3$d · محظور %4$d · فشل %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"لا توجد تغييرات واردة"</string>
     <string name="pullall_m3_empty" formatted="false">"لا توجد خزائن لسحبها بعد. استنساخ أو إضافة واحدة أولا."</string>
     <string name="pullall_m3_failed" formatted="false">"توقف السحب بسبب وجود خطأ. ربما تكون بعض عمليات السحب قد انتهت. تحقق من الملخص وكل مخزن قبل تشغيله مرة أخرى."</string>
     <string name="pullall_m3_help" formatted="false">"أضف أداة سحب الكل إلى شاشتك الرئيسية، أو قم بإضافة المربع إلى الإعدادات السريعة. كلاهما يعمل مرة واحدة دون فتح التطبيق. عد إلى هنا لترى ما حدث."</string>
     <string name="pullall_m3_interrupted" formatted="false">"تمت مقاطعة عملية السحب ولن يتم إعادة التشغيل من تلقاء نفسها. ربما يكون السحب قد انتهى أولاً. تحقق من كل قبو قبل تشغيله مرة أخرى."</string>
     <string name="pullall_m3_item_failed" formatted="false">"لا يمكن السحب بأمان. تحقق من الاتصال والوصول إلى المجلد، ثم انظر إلى Git لمعرفة التباعد."</string>
-    <string name="pullall_m3_lfs" formatted="false">"منسحب. لا تزال بعض ملفات Git LFS بحاجة إلى التنزيل. افتح Git LFS لإعادة المحاولة."</string>
+    <string name="pullall_m3_lfs" formatted="false">"تم السحب. لا تزال بعض ملفات Git LFS بحاجة إلى التنزيل. افتح Git LFS لإعادة المحاولة."</string>
     <string name="pullall_m3_not_run" formatted="false">"لم يُشغَّل"</string>
     <string name="pullall_m3_progress_cd" formatted="false">"تقدم سحب الكل"</string>
     <string name="pullall_m3_pulling" formatted="false">"جارٍ pull…"</string>
     <string name="pullall_m3_running" formatted="false">"سحب الكل قيد التشغيل دون فتح التطبيق. يتوقف الباقي عند النقر فوق \"إيقاف\"."</string>
-    <string name="pullall_m3_scope" formatted="false">"جلب كل مخزن على هذا الهاتف وتقديمه سريعًا. قم بسحب جميع المراحل أو الالتزامات أو الدفع بالتغييرات التي قمت بها."</string>
+    <string name="pullall_m3_scope" formatted="false">"يجلب كل خزنة على هذا الهاتف ويقدّمها سريعًا. لا يجهّز «سحب الكل» تغييراتك ولا ينشئ لها commit ولا يدفعها أبدًا."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"الاختصار"</string>
     <string name="pullall_m3_source_tile" formatted="false">"المربّع"</string>
     <string name="pullall_m3_source_widget" formatted="false">"الأداة"</string>
     <string name="pullall_m3_start" formatted="false">"اسحب الكل"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"تعذر بدء تشغيل الكل. تحقق من إعدادات المخزن وحاول مرة أخرى."</string>
-    <string name="pullall_m3_stop" formatted="false">"إيقاف جلب الكل"</string>
-    <string name="pullall_m3_stopped" formatted="false">"متوقف. ربما يكون المخزن الذي تم سحبه بالفعل قد انتهى، لذا تحقق من حالته قبل إعادة المحاولة. الباقي لم يبدأ."</string>
+    <string name="pullall_m3_start_failed" formatted="false">"تعذر بدء «سحب الكل». تحقق من إعدادات الخزنة وحاول مرة أخرى."</string>
+    <string name="pullall_m3_stop" formatted="false">"إيقاف سحب الكل"</string>
+    <string name="pullall_m3_stopped" formatted="false">"متوقف. ربما تكون الخزنة التي كان يجري سحبها قد انتهت، لذا تحقق من حالتها قبل إعادة المحاولة. لم يبدأ سحب البقية."</string>
     <string name="pullall_m3_stopping" formatted="false">"التوقف بعد هذه الخزنة..."</string>
     <string name="pullall_m3_surfaces" formatted="false">"الأداة ومربّع الإعدادات السريعة"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nسحب الكل"</string>
@@ -1570,12 +1570,12 @@
     <string name="rebase_checkout_review_required" formatted="false">"تغيّرت بيانات استعادة استخراج الملفات أو تعذّرت قراءتها. راجع عملك المحلي قبل استخدام أداة Git أو إلغاء إعادة التأسيس."</string>
     <string name="rebase_problem_active_operation" formatted="false">"أكمل عملية Git الجارية قبل بدء إعادة التأسيس."</string>
     <string name="rebase_problem_local_branch" formatted="false">"انتقل إلى فرع محلي قبل إعادة التأسيس."</string>
-    <string name="rebase_problem_local_changes" formatted="false">"ثبّت جميع التغييرات المحلية أو احفظها مؤقتًا قبل إعادة التأسيس."</string>
+    <string name="rebase_problem_local_changes" formatted="false">"أنشئ commit لجميع التغييرات المحلية أو احفظها في stash قبل إعادة التأسيس."</string>
     <string name="rebase_problem_upstream" formatted="false">"اضبط فرع تتبّع بعيدًا قبل إعادة التأسيس."</string>
     <string name="rebase_skip_body" formatted="false">"يستبعد الالتزام الحالي من إعادة التطبيق. راجع تغييراته قبل تخطيه؛ فقد يؤدي ذلك إلى إزالة عمل محلي من السجل الناتج."</string>
     <string name="rebase_use_local" formatted="false">"استخدام الـ commit المحلي"</string>
     <string name="rebase_use_upstream" formatted="false">"استخدام الفرع المتتبَّع"</string>
-    <string name="remote_address_formats" formatted="false">"استخدم HTTP/HTTPS، SSH، git://, file://, أو المالك/الريبو."</string>
+    <string name="remote_address_formats" formatted="false">"استخدم HTTP أو HTTPS أو SSH أو git:// أو file:// أو owner/repo."</string>
     <string name="remote_merge_counts">"التزامات محلية: %1$d · التزامات واردة: %2$d"</string>
     <string name="remote_merge_destination">"إلى الفرع المحلي: ⁦%1$s⁩"</string>
     <string name="remote_merge_in_flight" formatted="false">"جارٍ إكمال إجراء Git…"</string>
@@ -1648,7 +1648,7 @@
     <string name="repository_shortcut_unsupported" formatted="false">"تعذر على الشاشة الرئيسية قبول طلب هذا الاختصار. استخدم الإجراءات الموجودة في هذه الشاشة."</string>
     <string name="repository_sync_not_recorded" formatted="false">"لم يُسجَّل"</string>
     <string name="resolve_local_action" formatted="false">"الحل"</string>
-    <string name="resolve_local_body" formatted="false">"سنقوم بإجراء تغييراتك المحلية، ثم ندمجها مع جهاز التحكم عن بعد. إذا كانت هناك تعارضات، فيمكنك حلها في الشاشة التالية."</string>
+    <string name="resolve_local_body" formatted="false">"سننشئ commit لتغييراتك المحلية، ثم ندمجها مع المستودع البعيد. إذا ظهرت تعارضات، يمكنك حلها في الشاشة التالية."</string>
     <string name="resolve_local_commit_merge" formatted="false">"commit وmerge"</string>
     <string name="resolve_local_committing" formatted="false">"جارٍ تنفيذ commit للتغييرات المحلية…"</string>
     <string name="resolve_local_default_message" formatted="false">"التغييرات المحلية من GitSync.md"</string>
@@ -1669,8 +1669,8 @@
     <string name="settings_m3_author_help_changed" formatted="false">"أعد التحميل قبل الحفظ، وإلا ستستبدل المؤلف الأحدث."</string>
     <string name="settings_m3_author_help_match" formatted="false">"قم بمطابقة البريد الإلكتروني الذي يستخدمه Git على جهاز Mac الخاص بك حتى يظهر كلاهما باسمك."</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"عنوان GitHub الخاص، لذا يظل بريدك الإلكتروني الحقيقي مخفيًا."</string>
-    <string name="settings_m3_author_intro" formatted="false">"الالتزامات الجديدة في هذا القبو تستخدم هذا الاسم والبريد الإلكتروني. الالتزامات التي قمت بها بالفعل تحتفظ بمؤلفها."</string>
-    <string name="settings_m3_author_intro_global" formatted="false">"تستخدم عمليات الالتزام الجديدة في خزائنك هذا الاسم والبريد الإلكتروني، ما لم يحفظ المخزن خاصته. الالتزامات التي قمت بها بالفعل تحتفظ بمؤلفها."</string>
+    <string name="settings_m3_author_intro" formatted="false">"تستخدم الـ commits الجديدة في هذه الخزنة هذا الاسم والبريد الإلكتروني. تحتفظ الـ commits السابقة بمؤلفها."</string>
+    <string name="settings_m3_author_intro_global" formatted="false">"تستخدم الـ commits الجديدة في خزائنك هذا الاسم والبريد الإلكتروني، ما لم تحفظ خزنة اسمًا وبريدًا خاصين بها. تحتفظ الـ commits السابقة بمؤلفها."</string>
     <string name="settings_m3_author_name" formatted="false">"اسم المؤلف"</string>
     <string name="settings_m3_author_override" formatted="false">"تجاوز"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"تحديث من GitSync.md"</string>
@@ -1678,13 +1678,13 @@
     <string name="settings_m3_author_preview_title" formatted="false">"سيكون نص الـ commit التالي"</string>
     <string name="settings_m3_author_reading" formatted="false">"جارٍ قراءة إعدادات Git لهذه الخزنة..."</string>
     <string name="settings_m3_author_save" formatted="false">"حفظ المؤلف"</string>
-    <string name="settings_m3_author_save_note" formatted="false">"يؤدي الحفظ إلى إغلاق هذه الصفحة. لم يتم الالتزام بأي شيء."</string>
+    <string name="settings_m3_author_save_note" formatted="false">"يؤدي الحفظ إلى إغلاق هذه الصفحة. لا يُنشأ أي commit."</string>
     <string name="settings_m3_author_saved_global" formatted="false">"محفوظ لجميع الخزائن"</string>
     <string name="settings_m3_author_saved_global_meta">"على هذا الهاتف · يتجاوز %1$s"</string>
     <string name="settings_m3_author_saved_vault" formatted="false">"تم الحفظ في هذه الخزنة"</string>
     <string name="settings_m3_author_saved_vault_meta">".git/config · يتجاوز %1$s"</string>
-    <string name="settings_m3_author_scope" formatted="false">"يتغير هذا القبو فقط. تحتفظ خزائنك الأخرى بمؤلفها الخاص، أو تستخدم حساب GitHub الذي تتم مزامنته معه."</string>
-    <string name="settings_m3_author_scope_global" formatted="false">"الخزائن التي تحتوي على مؤلف محفوظ في .git/config الخاصة بها، احتفظ بها. لا يزال بإمكانك تغيير قبو واحد في إعدادات Vault الخاصة به."</string>
+    <string name="settings_m3_author_scope" formatted="false">"تتغير هذه الخزنة فقط. تحتفظ خزائنك الأخرى بمؤلفها الخاص، أو تستخدم حساب GitHub الذي تتزامن معه."</string>
+    <string name="settings_m3_author_scope_global" formatted="false">"تحتفظ الخزائن التي حُفظ مؤلفها في ملف .git/config الخاص بها بذلك المؤلف. لا يزال بإمكانك تغيير خزنة واحدة من إعدادات الخزنة."</string>
     <string name="settings_m3_author_use_account" formatted="false">"استخدم حسابي GitHub بدلاً من ذلك"</string>
     <string name="settings_m3_author_your_account" formatted="false">"حسابك GitHub"</string>
     <string name="settings_m3_background_on">"مفعّل · %1$d خزائن"</string>
@@ -1699,7 +1699,7 @@
     <string name="settings_m3_bg_connect" formatted="false">"اتصال"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"تعذرت المزامنة"</string>
     <string name="settings_m3_bg_include_cd">"تضمين %1$s في Background Sync"</string>
-    <string name="settings_m3_bg_intro" formatted="false">"Android يقوم بجدولة عمليات التحقق كل 15 دقيقة تقريبًا أو بعد ذلك، اعتمادًا على قيود الاتصال والبطارية والنظام. أفضل جهد، أبدا في الوقت الحقيقي."</string>
+    <string name="settings_m3_bg_intro" formatted="false">"يجدول Android عمليات التحقق كل 15 دقيقة تقريبًا أو أكثر، حسب الاتصال والبطارية وقيود النظام. يُنفَّذ قدر الإمكان، وليس في الوقت الفعلي أبدًا."</string>
     <string name="settings_m3_bg_modes" formatted="false">"الأوضاع"</string>
     <string name="settings_m3_bg_never" formatted="false">"لن يقوم أبدًا"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"لم يتم تشغيله بعد. Android يبدأ الفحص الأول خلال 15 دقيقة تقريبًا."</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_m3_bg_run_review">"%1$s يحتاج إلى مراجعة"</string>
     <string name="settings_m3_bg_run_skipped">"تم تخطي %1$s: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s في انتظار Wi-Fi"</string>
-    <string name="settings_m3_bg_vault_missing" formatted="false">"لم يعد المجلد يضاف. إنساها أو قم بإضافة القبو مرة أخرى."</string>
+    <string name="settings_m3_bg_vault_missing" formatted="false">"لم يعد المجلد مضافًا. انسَه أو أضف الخزنة مرة أخرى."</string>
     <string name="settings_m3_bg_vault_not_included" formatted="false">"غير مضمّن"</string>
     <string name="settings_m3_bg_vaults" formatted="false">"الخزائن"</string>
     <string name="settings_m3_bg_wifi" formatted="false">"على شبكة Wi-Fi"</string>
@@ -1766,12 +1766,12 @@
     <string name="settings_m3_move_confirm_guidance" formatted="false">"احتفظ بـ Obsidian والتطبيقات الأخرى خارج كلا المجلدين حتى تنتهي عملية النقل."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"يظل الأصل كنسخة استرداد."</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"هل تريد نقل هذه الخزنة؟"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"هذا ينتقل إلى وحدة تخزين أخرى، لذا يقوم GitSync.md بنسخ كل ملف والتحقق منه، ثم يحتفظ بالأصل تحت نسخ الاسترداد المنقولة حتى تقوم بإزالته."</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"ينقل هذا إلى وحدة تخزين أخرى، لذا ينسخ GitSync.md كل ملف ويتحقق منه، ثم يحتفظ بالأصل ضمن «عمليات استرداد النقل» حتى تزيله."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"يستأنف من حيث توقف"</string>
     <string name="settings_m3_move_from" formatted="false">"من"</string>
-    <string name="settings_m3_move_interrupted" formatted="false">"تمت مقاطعة الحركة. كل نسخة نجدها يتم الاحتفاظ بها حتى تنتهي منها."</string>
+    <string name="settings_m3_move_interrupted" formatted="false">"تمت مقاطعة عملية نقل. يُحتفظ بكل نسخة وجدناها حتى تُكمل النقل."</string>
     <string name="settings_m3_move_into" formatted="false">"داخل"</string>
-    <string name="settings_m3_move_intro" formatted="false">"ينقل المخزن بأكمله: الملفات وتاريخ Git والتغييرات المرحلية. حسابه وارتكاب المؤلف التحرك معه."</string>
+    <string name="settings_m3_move_intro" formatted="false">"ينقل الخزنة بأكملها: الملفات وسجل Git والتغييرات المجهّزة. وينتقل معها حسابها ومؤلف الـ commits."</string>
     <string name="settings_m3_move_moving_button" formatted="false">"جارٍ النقل… أبقِ GitSync.md مفتوحًا"</string>
     <string name="settings_m3_move_progress" formatted="false">"جارٍ النقل وحفظ إعدادات الخزنة…"</string>
     <string name="settings_m3_move_title" formatted="false">"نقل الخزنة"</string>
@@ -1788,11 +1788,11 @@
     <string name="settings_m3_obsidian_before" formatted="false">"قبل أن تبدأ"</string>
     <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: اربط هذه الخزنة"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"متصل"</string>
-    <string name="settings_m3_obsidian_empty" formatted="false">"أضف مخزنًا أو استنسخه في مجلد الجهاز أولاً. لا يمكن فتح الخزائن الموجودة في مساحة تخزين التطبيقات بواسطة Obsidian."</string>
-    <string name="settings_m3_obsidian_error" formatted="false">"Obsidian تعذر الاتصال. تحقق من الوصول إلى المجلد، وجهاز التحكم عن بعد GitHub HTTPS وحساب المخزن، ثم قم بإعداد اتصال جديد."</string>
+    <string name="settings_m3_obsidian_empty" formatted="false">"أضف خزنة أو استنسخها في مجلد على الجهاز أولًا. لا يستطيع Obsidian فتح الخزائن الموجودة في مساحة تخزين التطبيق."</string>
+    <string name="settings_m3_obsidian_error" formatted="false">"تعذر اتصال Obsidian. تحقق من الوصول إلى المجلد والمستودع البعيد على GitHub عبر HTTPS وحساب الخزنة، ثم أعدّ اتصالًا جديدًا."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"لم يتم الاتصال"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"نسيان الاتصال"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md يتوقف عن تسليم بيانات الاعتماد إلى Obsidian لـ %1$s. بيانات الاعتماد Obsidian التي تم استيرادها بالفعل تظل هناك؛ إلغاء تلك بشكل منفصل. تبقى ملفاتك في مكانها."</string>
+    <string name="settings_m3_obsidian_forget_body">"يتوقف GitSync.md عن تسليم بيانات اعتماد %1$s إلى Obsidian. تظل بيانات الاعتماد التي استوردها Obsidian بالفعل هناك؛ ألغِها بشكل منفصل. تبقى ملفاتك في مكانها."</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"هل نسيت هذا الاتصال؟"</string>
     <string name="settings_m3_obsidian_intro" formatted="false">"اسمح للمكون الإضافي Obsidian Git بالدفع والسحب باستخدام حساب GitHub الخاص بهذا المخزن. يتم تشفير بيانات الاعتماد للمكون الإضافي المصاحب ولا يتم وضعها مطلقًا في رابط."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"تحضير الاتصال"</string>
@@ -1806,7 +1806,7 @@
     <string name="settings_m3_obsidian_req2_title" formatted="false">"قم بتشغيل اثنين من المكونات الإضافية للمجتمع"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"مع حساب GitHub الذي تم اختياره في اتصال المخزن."</string>
     <string name="settings_m3_obsidian_req3_title" formatted="false">"استخدم مستودع GitHub بعيدًا عبر HTTPS"</string>
-    <string name="settings_m3_obsidian_req4_body" formatted="false">"إعداد تسليم بيانات الاعتماد فقط، وليس الملفات أو المحفوظات."</string>
+    <string name="settings_m3_obsidian_req4_body" formatted="false">"لا يسلّم الإعداد سوى بيانات الاعتماد، دون الملفات أو السجل."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"لا شيء يتغير في الخزنة"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian لم يتم فتحه. قم بتشغيل GitSync.md Connect في Obsidian، ثم حاول العودة مرة أخرى."</string>
     <string name="settings_m3_obsidian_subtitle" formatted="false">"Obsidian Git + GitSync.md Connect"</string>
@@ -1815,7 +1815,7 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"في انتظار Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"متوقف"</string>
     <string name="settings_m3_on" formatted="false">"مفعّل"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"دفعة GitHub تدفع التطبيق خلال ثوانٍ."</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"ينبّه push على GitHub التطبيق خلال ثوانٍ."</string>
     <string name="settings_m3_perk_nudge_title" formatted="false">"عمليات سحب فورية باستخدام Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward فقط. أي شيء غير عادي ينتظرك."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull في الخلفية"</string>
@@ -1826,29 +1826,29 @@
     <string name="settings_m3_push_active" formatted="false">"نشط"</string>
     <string name="settings_m3_push_all_repos" formatted="false">"جميع المستودعات، بما في ذلك المستودعات الجديدة"</string>
     <string name="settings_m3_push_channel_sub" formatted="false">"يستخدم قناة إعلام تحديثات المستودع"</string>
-    <string name="settings_m3_push_checked">"تم التحديد %1$d · تم التحديث %2$d · بحاجة إلى مراجعة %3$d"</string>
+    <string name="settings_m3_push_checked">"تم فحص %1$d · تم تحديث %2$d · تحتاج إلى مراجعة %3$d"</string>
     <string name="settings_m3_push_connect_again" formatted="false">"قم بتوصيل GitHub مرة أخرى"</string>
     <string name="settings_m3_push_connect_sub" formatted="false">"قم بتثبيت تطبيق GitSync.md واختيار المستودعات"</string>
     <string name="settings_m3_push_connected" formatted="false">"متصل"</string>
     <string name="settings_m3_push_connection" formatted="false">"اتصال GitHub"</string>
     <string name="settings_m3_push_err_cancelled" formatted="false">"تم إلغاء الاتصال GitHub. لم يتغير شيء. قم بالاتصال مرة أخرى عندما تكون جاهزًا."</string>
     <string name="settings_m3_push_err_cancelled_title" formatted="false">"العودة من GitHub"</string>
-    <string name="settings_m3_push_err_not_selected" formatted="false">"لا يوجد قبو على هذا الهاتف يتطابق مع GitHub الريبو والفرع. أضف الريبو إلى وصول التطبيق على GitHub، أو تحقق من اتصال المخزن وفرعه."</string>
+    <string name="settings_m3_push_err_not_selected" formatted="false">"لا توجد خزنة على هذا الهاتف تطابق مستودع GitHub هذا وفرعه. أضف المستودع إلى صلاحيات التطبيق على GitHub، أو تحقق من اتصال الخزنة وفرعها."</string>
     <string name="settings_m3_push_err_not_selected_title" formatted="false">"لا تتم مشاركة هذا الريبو مع التطبيق"</string>
     <string name="settings_m3_push_err_owner_title" formatted="false">"يلزم تسجيل دخول المالك"</string>
     <string name="settings_m3_push_example_cd" formatted="false">"مثال للإشعار"</string>
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · تحديثات المستودع · الآن"</string>
-    <string name="settings_m3_push_example_note" formatted="false">"خاص على شاشة القفل. إذا كان القبو نظيفًا، فقد تم سحبه بالفعل بحلول الوقت الذي ترى فيه هذا."</string>
+    <string name="settings_m3_push_example_note" formatted="false">"خاص على شاشة القفل. إذا كانت الخزنة بلا تغييرات محلية، فسيكون السحب قد تم بالفعل عند رؤيتك هذا."</string>
     <string name="settings_m3_push_example_repo" formatted="false">"المالك/الخزنة"</string>
     <string name="settings_m3_push_example_title" formatted="false">"يبدو التنبيه هكذا"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"قم بتسجيل الدخول بصفتك مالك الحساب، أو مالك المؤسسة. يحتفظ التطبيق بإمكانية الوصول إلى المستودع الحالي."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"تم فتح علامة تبويب المتصفح. اختر الحساب والمستودعات التي يمكن للتطبيق رؤيتها، ثم قم بالعودة. يتم فحص هذه الشاشة مرة أخرى عند العودة."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"الانتهاء في GitHub"</string>
-    <string name="settings_m3_push_intro" formatted="false">"قم بتوصيل GitSync.md GitHub App واضغط على GitHub لدفع هذا الهاتف في غضون ثوانٍ. يتم جلب الخزائن النظيفة وتقديمها بسرعة من تلقاء نفسها. اضغط على الإشعار للتحقق مرة أخرى."</string>
+    <string name="settings_m3_push_intro" formatted="false">"اربط GitHub App الخاص بـ GitSync.md، وسينبّه أي push إلى GitHub هذا الهاتف خلال ثوانٍ. تجلب الخزائن الخالية من التغييرات المحلية وتتقدم سريعًا من تلقاء نفسها. اضغط على الإشعار للتحقق مجددًا."</string>
     <string name="settings_m3_push_never" formatted="false">"ما لا يفعله Push Sync أبدًا"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"عمليات commit"</string>
-    <string name="settings_m3_push_never_hint" formatted="false">"التغييرات المحلية وتاريخ الانقسامات في انتظارك في الخزنة."</string>
+    <string name="settings_m3_push_never_hint" formatted="false">"تنتظرك التغييرات المحلية والسجلات المتباعدة في الخزنة."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"يدمج التواريخ المقسمة"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"تبديل الفروع"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"يرفع التغييرات"</string>
@@ -1878,19 +1878,19 @@
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
     <string name="settings_m3_sc_launcher" formatted="false">"اختصارات الشاشة الرئيسية"</string>
     <string name="settings_m3_sc_link_identity">"الرابط %1$s · أُنشئ في %2$s"</string>
-    <string name="settings_m3_sc_link_private" formatted="false">"يمكن لأي شخص لديه هذا الرابط تشغيله. اجعل الأمر خاصًا."</string>
+    <string name="settings_m3_sc_link_private" formatted="false">"يمكن لأي شخص لديه هذا الرابط تشغيله. أبقِ الرابط سريًا."</string>
     <string name="settings_m3_sc_links" formatted="false">"الروابط المصرّح بها"</string>
     <string name="settings_m3_sc_new_title" formatted="false">"اختصار جديد لخزنة واحدة"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"لا توجد روابط معتمدة. يمكن لتطبيقات مثل Obsidian أو الاختصارات أن تطلب واحدًا."</string>
-    <string name="settings_m3_sc_no_shortcuts" formatted="false">"لا توجد اختصارات للمشغل حتى الآن. اختر قبوًا وإجراءً أعلاه."</string>
+    <string name="settings_m3_sc_no_shortcuts" formatted="false">"لا توجد اختصارات على الشاشة الرئيسية بعد. اختر خزنة وإجراءً أعلاه."</string>
     <string name="settings_m3_sc_open_pull_all" formatted="false">"فتح «سحب الكل»"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"اسحب كل خزنة الآن وشاهد كل نتيجة"</string>
     <string name="settings_m3_sc_pin_consent">"تقوم كل نقرة بتشغيل هذا مرة واحدة، دون السؤال مرة أخرى. ويظل مرتبطًا بـ %1$s والفرع %2$s وهذا الحساب. إذا تغير أي من هذه العناصر، فسيتوقف الاختصار وتقوم بإنشاء اختصار جديد. قم بإلغائها هنا في أي وقت."</string>
-    <string name="settings_m3_sc_pin_writes">"يلتزم بـ \"%1$s\" ويحمل كل تغيير في كل نقرة."</string>
+    <string name="settings_m3_sc_pin_writes">"ينشئ commit بالرسالة \"%1$s\" ويرفع كل تغيير مع كل نقرة."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"مثبّت"</string>
     <string name="settings_m3_sc_pull" formatted="false">"سحب"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"اسحب الكل"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"كل نقرة تسحب كل قبو مرة واحدة. لا شيء ملتزم أو مدفوع. تنتظر النتائج في سحب الكل."</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"تسحب كل نقرة كل الخزائن مرة واحدة. لا يُنشأ commit ولا يُدفع شيء. تظهر النتائج في «سحب الكل»."</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"سحب كافة المستودعات"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"اسحب الكل، دون فتح التطبيق"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"الجلب وfast-forward فقط"</string>
@@ -1912,14 +1912,14 @@
     <string name="settings_m3_sc_status_sub" formatted="false">"لا توجد شبكة. يظهر ما تغير."</string>
     <string name="settings_m3_sc_sync" formatted="false">"مزامنة"</string>
     <string name="settings_m3_sc_sync_sub" formatted="false">"اسحب أولًا، ثم نفّذ commit وpush"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"اسحب للأسفل الإعدادات السريعة &gt; تحرير &gt; اسحب الكل."</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"اسحب الإعدادات السريعة للأسفل › تحرير › اسحب «سحب الكل» وأضفه إليها."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"المربّع:"</string>
     <string name="settings_m3_sc_title" formatted="false">"الأداة والاختصارات"</string>
     <string name="settings_m3_sc_upstream">"الفرع المتتبَّع %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"في انتظار المشغل"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"اضغط لفترة طويلة على شاشتك الرئيسية › الأدوات › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"الأداة:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"ينظم كل تغيير، وينفذه إذا لزم الأمر، ثم يقوم بالتحميل. تؤدي التعارضات أو السجل المقسم أو جهاز التحكم عن بعد الذي تم نقله أولاً إلى إيقافه، ويؤدي التحميل الفاشل إلى الحفاظ على الالتزام الجديد."</string>
+    <string name="settings_m3_sc_writes" formatted="false">"يجهّز كل تغيير، وينشئ commit عند الحاجة، ثم يرفع. توقفه التعارضات أو انقسام السجل أو تغيّر المستودع البعيد أولًا، ويُحتفظ بالـ commit الجديد إذا فشل الرفع."</string>
     <string name="settings_m3_shortcuts" formatted="false">"اختصارات عناصر واجهة المستخدم والمشغل"</string>
     <string name="settings_m3_sign_out" formatted="false">"تسجيل الخروج"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"خوادم SSH"</string>
@@ -1934,7 +1934,7 @@
     <string name="settings_m3_title" formatted="false">"الإعدادات"</string>
     <string name="settings_m3_unlocked" formatted="false">"مفتوح"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"افتح Obsidian في الصباح وستجد كل شيء جاهزًا."</string>
-    <string name="settings_m3_upgrade_illustration" formatted="false">"سحب الهاتف المقفل ودفعه باستخدام GitHub طوال الليل"</string>
+    <string name="settings_m3_upgrade_illustration" formatted="false">"هاتف مقفل يسحب ويدفع مع GitHub طوال الليل"</string>
     <string name="settings_m3_upgrade_last_run">"%1$s · تم سحبه %2$d · تم دفعه %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"هاتف مقفل"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"متضمن مع GitSync.md. Android يقرر متى يتم تشغيل العمل في الخلفية؛ إنه أفضل جهد. يمكن أن يؤدي توفير طاقة البطارية إلى تأخيرها."</string>
@@ -2109,7 +2109,7 @@
     <string name="ui_1_s_local_commits_2_s_upstream_commits_77dc6fa8">"%1$s التزامات محلية · %2$s التزامات في الفرع المتتبَّع"</string>
     <string name="ui_1_vault_c39776f1" formatted="false">"خزنة واحدة"</string>
     <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"تم إرسال 2 من 3 commit"</string>
-    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"لم يتم تنفيذ 3 تغييرات بعد. قم بتنفيذها أو تخزينها قبل تبديل الفروع."</string>
+    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"هناك 3 تغييرات بلا commit بعد. أنشئ لها commit أو احفظها في stash قبل تبديل الفروع."</string>
     <string name="ui_3_held_f454ab2b" formatted="false">"↑3 محجوزة"</string>
     <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 للدفع"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 متزامنة · تم التحقق منذ دقيقتين"</string>
@@ -2247,7 +2247,7 @@
     <string name="ui_reload_author_18a711d8" formatted="false">"إعادة تحميل المؤلف"</string>
     <string name="ui_reload_connection_ceed2dae" formatted="false">"إعادة تحميل الاتصال"</string>
     <string name="ui_reload_from_disk_d4288839" formatted="false">"إعادة التحميل من القرص"</string>
-    <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"جهاز التحكم عن بعد ليس لديه أي التزامات جديدة · تم جلبه منذ مليونين"</string>
+    <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"لا توجد commits جديدة في المستودع البعيد · تم الجلب قبل دقيقتين"</string>
     <string name="ui_remove_1_s_e4dd7c24">"إزالة %1$s؟"</string>
     <string name="ui_remove_1_s_this_removes_it_from_gitsync_md_0a6b198d">"إزالة «%1$s»؟\n\nيؤدي هذا إلى إزالته من GitSync.md. تبقى جميع الملفات المحلية وسجل Git على هذا الجهاز، ويمكنك إعادة ربطه لاحقًا. لن يتأثر مستودعك البعيد."</string>
     <string name="ui_remove_all_custom_endpoint_approvals_and_t_ffc30a9e" formatted="false">"أزل كل اعتمادات نقاط النهاية المخصصة وبيانات اعتمادها المحفوظة على هذا الجهاز. ستحتاج كل نقطة نهاية واتجاه نقل إلى مراجعة جديدة."</string>
@@ -2408,7 +2408,7 @@
     <string name="vault_l10n_volume_unavailable" formatted="false">"وحدة التخزين هذه غير متاحة"</string>
     <string name="vault_l10n_volume_unavailable_reconnect" formatted="false">"وحدة التخزين هذه غير متاحة. أعد توصيلها واختر المجلد مرة أخرى."</string>
     <string name="vault_m3_as_author">"باسم %1$s · %2$s"</string>
-    <string name="vault_m3_branch_pushed">"دفع التزاماتك إلى الفرع الجديد %1$s"</string>
+    <string name="vault_m3_branch_pushed">"تم دفع التزاماتك إلى الفرع الجديد %1$s"</string>
     <string name="vault_m3_cancel" formatted="false">"إلغاء"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"تحقق من التغييرات"</string>
     <string name="vault_m3_checking" formatted="false">"جارٍ التحقق…"</string>
@@ -2422,7 +2422,7 @@
     <string name="vault_m3_committing" formatted="false">"جارٍ تنفيذ commit…"</string>
     <string name="vault_m3_days_ago">"قبل %1$d ي"</string>
     <string name="vault_m3_deleted_path">"%1$s (محذوف)"</string>
-    <string name="vault_m3_discard_body">"تعود هذه الملفات إلى ما كانت عليه في %1$s. لقد اختفت التعديلات التي تم إجراؤها على هذا الهاتف منذ ذلك الحين إلى الأبد."</string>
+    <string name="vault_m3_discard_body">"تعود هذه الملفات إلى ما كانت عليه في %1$s. التعديلات التي أُجريت على هذا الهاتف منذ ذلك الحين ستضيع نهائيًا."</string>
     <string name="vault_m3_dismiss" formatted="false">"إغلاق"</string>
     <string name="vault_m3_download_progress" formatted="false">"تقدم التنزيل"</string>
     <string name="vault_m3_effect_delete" formatted="false">"حذف الملف الجديد"</string>
@@ -2481,7 +2481,7 @@
     <string name="vault_m3_suggest_delete">"حذف %1$s"</string>
     <string name="vault_m3_suggest_update">"تحديث %1$s"</string>
     <string name="vault_m3_suggested" formatted="false">"مقترح من الفرق"</string>
-    <string name="vault_m3_sync_cancelled" formatted="false">"تم إلغاء المزامنة. أي شيء تم الالتزام به بالفعل يبقى على هذا الهاتف."</string>
+    <string name="vault_m3_sync_cancelled" formatted="false">"تم إلغاء المزامنة. يبقى على هذا الهاتف كل ما أُنشئ له commit بالفعل."</string>
     <string name="vault_m3_sync_failed" formatted="false">"توقفت المزامنة"</string>
     <string name="vault_m3_tap_for_diff" formatted="false">"اضغط على الملف لرؤية الفرق"</string>
     <string name="vault_m3_time_left">"تبقّى ~%1$s"</string>
@@ -2499,13 +2499,13 @@
     <string name="widget_m3_days_ago">"قبل %1$d ي"</string>
     <string name="widget_m3_hours_ago">"قبل %1$d س"</string>
     <string name="widget_m3_in_sync" formatted="false">"متزامن"</string>
-    <string name="widget_m3_list_description" formatted="false">"الخزائن الخاصة بك مع ما يجب على كل منها الضغط عليه، وزر سحب الكل."</string>
+    <string name="widget_m3_list_description" formatted="false">"خزائنك مع ما ينتظر الدفع في كل منها، وزر «سحب الكل»."</string>
     <string name="widget_m3_list_name" formatted="false">"الخزائن"</string>
     <string name="widget_m3_minutes_ago">"قبل %1$d د"</string>
     <string name="widget_m3_no_vaults" formatted="false">"لا توجد خزائن حتى الآن. افتح GitSync.md لإضافة واحد."</string>
     <string name="widget_m3_now" formatted="false">"الآن"</string>
     <string name="widget_m3_pull_all_repositories" formatted="false">"سحب كافة المستودعات"</string>
-    <string name="widget_m3_vault_description" formatted="false">"قبو واحد وعدد التغييرات التي يتعين عليه دفعها."</string>
+    <string name="widget_m3_vault_description" formatted="false">"خزنة واحدة وعدد التغييرات التي تنتظر الدفع فيها."</string>
     <string name="widget_m3_vault_missing" formatted="false">"هذه الخزنة لم تعد موجودة على هذا الهاتف."</string>
     <string name="widget_m3_vault_name" formatted="false">"الخزنة"</string>
     <string name="widget_m3_vault_widget" formatted="false">"أداة الخزنة"</string>
@@ -2558,44 +2558,44 @@
         <item quantity="other">"منذ %1$d سنة"</item>
     </plurals>
     <plurals name="adaptive_changes_on_phone">
-        <item quantity="few">"%1$s التغييرات على هذا الهاتف"</item>
-        <item quantity="many">"%1$s التغييرات على هذا الهاتف"</item>
-        <item quantity="one">"%1$s التغيير على هذا الهاتف"</item>
-        <item quantity="other">"%1$s التغييرات على هذا الهاتف"</item>
-        <item quantity="two">"%1$s التغييرات على هذا الهاتف"</item>
-        <item quantity="zero">"%1$s التغييرات على هذا الهاتف"</item>
+        <item quantity="few">"%1$s تغييرات على هذا الهاتف"</item>
+        <item quantity="many">"%1$s تغييرًا على هذا الهاتف"</item>
+        <item quantity="one">"%1$s تغيير على هذا الهاتف"</item>
+        <item quantity="other">"%1$s تغيير على هذا الهاتف"</item>
+        <item quantity="two">"%1$s من التغييرات على هذا الهاتف"</item>
+        <item quantity="zero">"%1$s تغيير على هذا الهاتف"</item>
     </plurals>
     <plurals name="adaptive_changes_on_tablet">
-        <item quantity="few">"%1$s التغييرات على هذا الجهاز اللوحي"</item>
-        <item quantity="many">"%1$s التغييرات على هذا الجهاز اللوحي"</item>
-        <item quantity="one">"%1$s التغيير على هذا الجهاز اللوحي"</item>
-        <item quantity="other">"%1$s التغييرات على هذا الجهاز اللوحي"</item>
-        <item quantity="two">"%1$s التغييرات على هذا الجهاز اللوحي"</item>
-        <item quantity="zero">"%1$s التغييرات على هذا الجهاز اللوحي"</item>
+        <item quantity="few">"%1$s تغييرات على هذا الجهاز اللوحي"</item>
+        <item quantity="many">"%1$s تغييرًا على هذا الجهاز اللوحي"</item>
+        <item quantity="one">"%1$s تغيير على هذا الجهاز اللوحي"</item>
+        <item quantity="other">"%1$s تغيير على هذا الجهاز اللوحي"</item>
+        <item quantity="two">"%1$s من التغييرات على هذا الجهاز اللوحي"</item>
+        <item quantity="zero">"%1$s تغيير على هذا الجهاز اللوحي"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="few">"تنفيذ تغييرات %1$d"</item>
-        <item quantity="many">"تنفيذ تغييرات %1$d"</item>
-        <item quantity="one">"تنفيذ التغيير %1$d"</item>
-        <item quantity="other">"تنفيذ تغييرات %1$d"</item>
-        <item quantity="two">"تنفيذ تغييرات %1$d"</item>
-        <item quantity="zero">"تنفيذ تغييرات %1$d"</item>
+        <item quantity="few">"Commit لـ %1$d تغييرات"</item>
+        <item quantity="many">"Commit لـ %1$d تغييرًا"</item>
+        <item quantity="one">"Commit لتغيير واحد (%1$d)"</item>
+        <item quantity="other">"Commit لـ %1$d تغيير"</item>
+        <item quantity="two">"Commit لتغييرين (%1$d)"</item>
+        <item quantity="zero">"Commit للتغييرات (%1$d)"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
-        <item quantity="few">"دمج %1$s · %2$d الصراعات المتبقية"</item>
-        <item quantity="many">"دمج %1$s · %2$d الصراعات المتبقية"</item>
-        <item quantity="one">"دمج %1$s · %2$d الصراع المتبقي"</item>
-        <item quantity="other">"دمج %1$s · %2$d الصراعات المتبقية"</item>
-        <item quantity="two">"دمج %1$s · %2$d الصراعات المتبقية"</item>
-        <item quantity="zero">"دمج %1$s · %2$d الصراعات المتبقية"</item>
+        <item quantity="few">"دمج %1$s · %2$d تعارضات متبقية"</item>
+        <item quantity="many">"دمج %1$s · %2$d تعارضًا متبقيًا"</item>
+        <item quantity="one">"دمج %1$s · تعارض واحد متبقٍ (%2$d)"</item>
+        <item quantity="other">"دمج %1$s · %2$d تعارض متبقٍ"</item>
+        <item quantity="two">"دمج %1$s · تعارضان متبقيان (%2$d)"</item>
+        <item quantity="zero">"دمج %1$s · لا تعارضات متبقية (%2$d)"</item>
     </plurals>
     <plurals name="adaptive_merging_left_plain">
-        <item quantity="few">"الدمج · %1$d الصراعات المتبقية"</item>
-        <item quantity="many">"الدمج · %1$d الصراعات المتبقية"</item>
-        <item quantity="one">"الدمج · %1$d الصراع المتبقي"</item>
-        <item quantity="other">"الدمج · %1$d الصراعات المتبقية"</item>
-        <item quantity="two">"الدمج · %1$d الصراعات المتبقية"</item>
-        <item quantity="zero">"الدمج · %1$d الصراعات المتبقية"</item>
+        <item quantity="few">"الدمج · %1$d تعارضات متبقية"</item>
+        <item quantity="many">"الدمج · %1$d تعارضًا متبقيًا"</item>
+        <item quantity="one">"الدمج · تعارض واحد متبقٍ (%1$d)"</item>
+        <item quantity="other">"الدمج · %1$d تعارض متبقٍ"</item>
+        <item quantity="two">"الدمج · تعارضان متبقيان (%1$d)"</item>
+        <item quantity="zero">"الدمج · لا تعارضات متبقية (%1$d)"</item>
     </plurals>
     <plurals name="adaptive_split_editing">
         <item quantity="few">"%1$d قيد التحرير"</item>
@@ -2606,12 +2606,12 @@
         <item quantity="zero">"%1$d قيد التحرير"</item>
     </plurals>
     <plurals name="adaptive_split_live">
-        <item quantity="few">"%1$s التغييرات · البث المباشر"</item>
-        <item quantity="many">"%1$s التغييرات · البث المباشر"</item>
-        <item quantity="one">"%1$s التغيير · البث المباشر"</item>
-        <item quantity="other">"%1$s التغييرات · البث المباشر"</item>
-        <item quantity="two">"%1$s التغييرات · البث المباشر"</item>
-        <item quantity="zero">"%1$s التغييرات · البث المباشر"</item>
+        <item quantity="few">"%1$s تغييرات · مباشر"</item>
+        <item quantity="many">"%1$s تغييرًا · مباشر"</item>
+        <item quantity="one">"%1$s تغيير · مباشر"</item>
+        <item quantity="other">"%1$s تغيير · مباشر"</item>
+        <item quantity="two">"%1$s من التغييرات · مباشر"</item>
+        <item quantity="zero">"%1$s تغيير · مباشر"</item>
     </plurals>
     <plurals name="adaptive_vaults_need_you">
         <item quantity="few">"%1$d بحاجة إليك"</item>
@@ -2622,52 +2622,52 @@
         <item quantity="zero">"%1$d بحاجة إليك"</item>
     </plurals>
     <plurals name="add_accounts_signed_in">
-        <item quantity="few">"الإعدادات · %1$d تم تسجيل الدخول"</item>
-        <item quantity="many">"الإعدادات · %1$d تم تسجيل الدخول"</item>
-        <item quantity="one">"الإعدادات · %1$d تم تسجيل الدخول"</item>
-        <item quantity="other">"الإعدادات · %1$d تم تسجيل الدخول"</item>
-        <item quantity="two">"الإعدادات · %1$d تم تسجيل الدخول"</item>
-        <item quantity="zero">"الإعدادات · %1$d تم تسجيل الدخول"</item>
+        <item quantity="few">"الإعدادات · الحسابات المسجَّل دخولها: %1$d"</item>
+        <item quantity="many">"الإعدادات · الحسابات المسجَّل دخولها: %1$d"</item>
+        <item quantity="one">"الإعدادات · الحسابات المسجَّل دخولها: %1$d"</item>
+        <item quantity="other">"الإعدادات · الحسابات المسجَّل دخولها: %1$d"</item>
+        <item quantity="two">"الإعدادات · الحسابات المسجَّل دخولها: %1$d"</item>
+        <item quantity="zero">"الإعدادات · الحسابات المسجَّل دخولها: %1$d"</item>
     </plurals>
     <plurals name="add_clone_files">
-        <item quantity="few">"%1$d الملفات"</item>
-        <item quantity="many">"%1$d الملفات"</item>
-        <item quantity="one">"ملف %1$d"</item>
-        <item quantity="other">"%1$d الملفات"</item>
-        <item quantity="two">"%1$d الملفات"</item>
-        <item quantity="zero">"%1$d الملفات"</item>
+        <item quantity="few">"%1$d ملفات"</item>
+        <item quantity="many">"%1$d ملفًا"</item>
+        <item quantity="one">"ملف واحد (%1$d)"</item>
+        <item quantity="other">"%1$d ملف"</item>
+        <item quantity="two">"ملفان (%1$d)"</item>
+        <item quantity="zero">"لا ملفات (%1$d)"</item>
     </plurals>
     <plurals name="add_clone_lfs_files">
-        <item quantity="few">"%1$d الملفات"</item>
-        <item quantity="many">"%1$d الملفات"</item>
+        <item quantity="few">"%1$d ملفات"</item>
+        <item quantity="many">"%1$d ملفًا"</item>
         <item quantity="one">"%1$d ملف"</item>
-        <item quantity="other">"%1$d الملفات"</item>
-        <item quantity="two">"%1$d الملفات"</item>
-        <item quantity="zero">"%1$d الملفات"</item>
+        <item quantity="other">"%1$d ملف"</item>
+        <item quantity="two">"ملفان (%1$d)"</item>
+        <item quantity="zero">"لا ملفات (%1$d)"</item>
     </plurals>
     <plurals name="add_local_folders">
-        <item quantity="few">"%1$d المجلدات"</item>
-        <item quantity="many">"%1$d المجلدات"</item>
-        <item quantity="one">"المجلد %1$d"</item>
-        <item quantity="other">"%1$d المجلدات"</item>
-        <item quantity="two">"%1$d المجلدات"</item>
-        <item quantity="zero">"%1$d المجلدات"</item>
+        <item quantity="few">"%1$d مجلدات"</item>
+        <item quantity="many">"%1$d مجلدًا"</item>
+        <item quantity="one">"مجلد واحد (%1$d)"</item>
+        <item quantity="other">"%1$d مجلد"</item>
+        <item quantity="two">"مجلدان (%1$d)"</item>
+        <item quantity="zero">"لا مجلدات (%1$d)"</item>
     </plurals>
     <plurals name="add_way_github_repos">
-        <item quantity="few">"%1$d إعادة الشراء · خاص متضمن"</item>
-        <item quantity="many">"%1$d إعادة الشراء · خاص متضمن"</item>
-        <item quantity="one">"%1$d الريبو · خاص متضمن"</item>
-        <item quantity="other">"%1$d إعادة الشراء · خاص متضمن"</item>
-        <item quantity="two">"%1$d إعادة الشراء · خاص متضمن"</item>
-        <item quantity="zero">"%1$d إعادة الشراء · خاص متضمن"</item>
+        <item quantity="few">"%1$d مستودعات · تشمل الخاصة"</item>
+        <item quantity="many">"%1$d مستودعًا · تشمل الخاصة"</item>
+        <item quantity="one">"مستودع واحد (%1$d) · يشمل الخاص"</item>
+        <item quantity="other">"%1$d مستودع · تشمل الخاصة"</item>
+        <item quantity="two">"مستودعان (%1$d) · يشملان الخاصة"</item>
+        <item quantity="zero">"لا مستودعات (%1$d) · تشمل الخاصة"</item>
     </plurals>
     <plurals name="add_way_github_repos_public">
-        <item quantity="few">"%1$d إعادة الشراء"</item>
-        <item quantity="many">"%1$d إعادة الشراء"</item>
-        <item quantity="one">"%1$d الريبو"</item>
-        <item quantity="other">"%1$d إعادة الشراء"</item>
-        <item quantity="two">"%1$d إعادة الشراء"</item>
-        <item quantity="zero">"%1$d إعادة الشراء"</item>
+        <item quantity="few">"%1$d مستودعات"</item>
+        <item quantity="many">"%1$d مستودعًا"</item>
+        <item quantity="one">"مستودع واحد (%1$d)"</item>
+        <item quantity="other">"%1$d مستودع"</item>
+        <item quantity="two">"مستودعان (%1$d)"</item>
+        <item quantity="zero">"لا مستودعات (%1$d)"</item>
     </plurals>
     <plurals name="dialogs_error_merge_conflicts">
         <item quantity="zero">"عدد التعارضات غير المحلولة في الدمج: %1$d.\n\nحلّها قبل إكمال الدمج."</item>
@@ -2686,132 +2686,132 @@
         <item quantity="other">"⁦+%1$s -%2$s⁩ سطر"</item>
     </plurals>
     <plurals name="editor_m3_lines_changed">
-        <item quantity="few">"تم تغيير خطوط %1$d"</item>
-        <item quantity="many">"تم تغيير خطوط %1$d"</item>
-        <item quantity="one">"تم تغيير الخط %1$d"</item>
-        <item quantity="other">"تم تغيير خطوط %1$d"</item>
-        <item quantity="two">"تم تغيير خطوط %1$d"</item>
-        <item quantity="zero">"تم تغيير خطوط %1$d"</item>
+        <item quantity="few">"تغيّرت %1$d أسطر"</item>
+        <item quantity="many">"تغيّر %1$d سطرًا"</item>
+        <item quantity="one">"تغيّر سطر واحد (%1$d)"</item>
+        <item quantity="other">"تغيّر %1$d سطر"</item>
+        <item quantity="two">"تغيّر سطران (%1$d)"</item>
+        <item quantity="zero">"لم تتغير أي أسطر (%1$d)"</item>
     </plurals>
     <plurals name="files_m3_items">
-        <item quantity="few">"%1$d العناصر"</item>
-        <item quantity="many">"%1$d العناصر"</item>
-        <item quantity="one">"%1$d العنصر"</item>
-        <item quantity="other">"%1$d العناصر"</item>
-        <item quantity="two">"%1$d العناصر"</item>
-        <item quantity="zero">"%1$d العناصر"</item>
+        <item quantity="few">"%1$d عناصر"</item>
+        <item quantity="many">"%1$d عنصرًا"</item>
+        <item quantity="one">"عنصر واحد (%1$d)"</item>
+        <item quantity="other">"%1$d عنصر"</item>
+        <item quantity="two">"عنصران (%1$d)"</item>
+        <item quantity="zero">"لا عناصر (%1$d)"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
-        <item quantity="few">"%1$d التزامات جديدة على %2$s، وهذا الهاتف لديه التزامات لم يتم دفعها. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
-        <item quantity="many">"%1$d التزامات جديدة على %2$s، وهذا الهاتف لديه التزامات لم يتم دفعها. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
+        <item quantity="few">"%1$d التزامات جديدة على %2$s، وعلى هذا الهاتف commits لم تُدفع. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
+        <item quantity="many">"%1$d التزامًا جديدًا على %2$s، وعلى هذا الهاتف commits لم تُدفع. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
         <item quantity="one">"%1$d التزام جديد على %2$s، وهذا الهاتف به التزامات لم يتم دفعها. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
-        <item quantity="other">"%1$d التزامات جديدة على %2$s، وهذا الهاتف لديه التزامات لم يتم دفعها. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
-        <item quantity="two">"%1$d التزامات جديدة على %2$s، وهذا الهاتف لديه التزامات لم يتم دفعها. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
-        <item quantity="zero">"%1$d التزامات جديدة على %2$s، وهذا الهاتف لديه التزامات لم يتم دفعها. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
+        <item quantity="other">"%1$d التزام جديد على %2$s، وعلى هذا الهاتف commits لم تُدفع. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
+        <item quantity="two">"التزامان جديدان (%1$d) على %2$s، وعلى هذا الهاتف commits لم تُدفع. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
+        <item quantity="zero">"لا التزامات جديدة (%1$d) على %2$s، وعلى هذا الهاتف commits لم تُدفع. افتح علامة التبويب \"التغييرات\" لسحبها."</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
-        <item quantity="few">"%1$d الالتزامات الجديدة على %2$s. قم بتنفيذ التغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم قم بالمزامنة مرة أخرى."</item>
-        <item quantity="many">"%1$d الالتزامات الجديدة على %2$s. قم بتنفيذ التغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم قم بالمزامنة مرة أخرى."</item>
-        <item quantity="one">"%1$d التزام جديد على %2$s. قم بتنفيذ التغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم قم بالمزامنة مرة أخرى."</item>
-        <item quantity="other">"%1$d الالتزامات الجديدة على %2$s. قم بتنفيذ التغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم قم بالمزامنة مرة أخرى."</item>
-        <item quantity="two">"%1$d الالتزامات الجديدة على %2$s. قم بتنفيذ التغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم قم بالمزامنة مرة أخرى."</item>
-        <item quantity="zero">"%1$d الالتزامات الجديدة على %2$s. قم بتنفيذ التغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم قم بالمزامنة مرة أخرى."</item>
+        <item quantity="few">"%1$d التزامات جديدة على %2$s. أنشئ commit للتغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم زامن مرة أخرى."</item>
+        <item quantity="many">"%1$d التزامًا جديدًا على %2$s. أنشئ commit للتغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم زامن مرة أخرى."</item>
+        <item quantity="one">"التزام جديد واحد (%1$d) على %2$s. أنشئ commit للتغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم زامن مرة أخرى."</item>
+        <item quantity="other">"%1$d التزام جديد على %2$s. أنشئ commit للتغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم زامن مرة أخرى."</item>
+        <item quantity="two">"التزامان جديدان (%1$d) على %2$s. أنشئ commit للتغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم زامن مرة أخرى."</item>
+        <item quantity="zero">"لا التزامات جديدة (%1$d) على %2$s. أنشئ commit للتغييرات المحلية أو تجاهلها في علامة التبويب \"التغييرات\"، ثم زامن مرة أخرى."</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
-        <item quantity="few">"التبديل إلى %1$s سيؤدي إلى استبدال الملفات الموجودة على هذا الهاتف. تحتاج تغييراتك غير الملتزم بها في %2$d إلى مكان آمن أولاً."</item>
-        <item quantity="many">"التبديل إلى %1$s سيؤدي إلى استبدال الملفات الموجودة على هذا الهاتف. تحتاج تغييراتك غير الملتزم بها في %2$d إلى مكان آمن أولاً."</item>
-        <item quantity="one">"التبديل إلى %1$s سيؤدي إلى استبدال الملفات الموجودة على هذا الهاتف. يحتاج تغيير %2$d غير الملتزم به إلى مكان آمن أولاً."</item>
-        <item quantity="other">"التبديل إلى %1$s سيؤدي إلى استبدال الملفات الموجودة على هذا الهاتف. تحتاج تغييراتك غير الملتزم بها في %2$d إلى مكان آمن أولاً."</item>
-        <item quantity="two">"التبديل إلى %1$s سيؤدي إلى استبدال الملفات الموجودة على هذا الهاتف. تحتاج تغييراتك غير الملتزم بها في %2$d إلى مكان آمن أولاً."</item>
-        <item quantity="zero">"التبديل إلى %1$s سيؤدي إلى استبدال الملفات الموجودة على هذا الهاتف. تحتاج تغييراتك غير الملتزم بها في %2$d إلى مكان آمن أولاً."</item>
+        <item quantity="few">"سيؤدي التبديل إلى %1$s إلى استبدال الملفات على هذا الهاتف. لديك %2$d تغييرات بلا commit وتحتاج إلى مكان آمن أولًا."</item>
+        <item quantity="many">"سيؤدي التبديل إلى %1$s إلى استبدال الملفات على هذا الهاتف. لديك %2$d تغييرًا بلا commit وتحتاج إلى مكان آمن أولًا."</item>
+        <item quantity="one">"سيؤدي التبديل إلى %1$s إلى استبدال الملفات على هذا الهاتف. لديك تغيير واحد (%2$d) بلا commit ويحتاج إلى مكان آمن أولًا."</item>
+        <item quantity="other">"سيؤدي التبديل إلى %1$s إلى استبدال الملفات على هذا الهاتف. لديك %2$d تغيير بلا commit وتحتاج إلى مكان آمن أولًا."</item>
+        <item quantity="two">"سيؤدي التبديل إلى %1$s إلى استبدال الملفات على هذا الهاتف. لديك تغييران (%2$d) بلا commit ويحتاجان إلى مكان آمن أولًا."</item>
+        <item quantity="zero">"سيؤدي التبديل إلى %1$s إلى استبدال الملفات على هذا الهاتف. تغييراتك التي بلا commit ‏(%2$d) تحتاج إلى مكان آمن أولًا."</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
-        <item quantity="few">"%1$d الالتزامات %2$s لا تحتوي على"</item>
-        <item quantity="many">"%1$d الالتزامات %2$s لا تحتوي على"</item>
-        <item quantity="one">"%1$d الالتزام %2$s ليس لديه"</item>
-        <item quantity="other">"%1$d الالتزامات %2$s لا تحتوي على"</item>
-        <item quantity="two">"%1$d الالتزامات %2$s لا تحتوي على"</item>
-        <item quantity="zero">"%1$d الالتزامات %2$s لا تحتوي على"</item>
+        <item quantity="few">"%1$d التزامات ليست في %2$s"</item>
+        <item quantity="many">"%1$d التزامًا ليست في %2$s"</item>
+        <item quantity="one">"التزام واحد (%1$d) ليس في %2$s"</item>
+        <item quantity="other">"%1$d التزام ليست في %2$s"</item>
+        <item quantity="two">"التزامان (%1$d) ليسا في %2$s"</item>
+        <item quantity="zero">"لا التزامات (%1$d) ناقصة في %2$s"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
         <item quantity="few">"%1$d تعارضات يجب حلها."</item>
-        <item quantity="many">"%1$d تعارضات يجب حلها."</item>
+        <item quantity="many">"%1$d تعارضًا يجب حله."</item>
         <item quantity="one">"%1$d تعارض يجب حله."</item>
-        <item quantity="other">"%1$d تعارضات يجب حلها."</item>
-        <item quantity="two">"%1$d تعارضات يجب حلها."</item>
-        <item quantity="zero">"%1$d تعارضات يجب حلها."</item>
+        <item quantity="other">"%1$d تعارض يجب حله."</item>
+        <item quantity="two">"تعارضان (%1$d) يجب حلهما."</item>
+        <item quantity="zero">"لا تعارضات (%1$d) لحلها."</item>
     </plurals>
     <plurals name="git_m3_continue_resolve">
-        <item quantity="few">"متابعة إعادة الأساس · حل %1$d المزيد"</item>
-        <item quantity="many">"متابعة إعادة الأساس · حل %1$d المزيد"</item>
-        <item quantity="one">"متابعة إعادة الأساس · حل %1$d المزيد"</item>
-        <item quantity="other">"متابعة إعادة الأساس · حل %1$d المزيد"</item>
-        <item quantity="two">"متابعة إعادة الأساس · حل %1$d المزيد"</item>
-        <item quantity="zero">"متابعة إعادة الأساس · حل %1$d المزيد"</item>
+        <item quantity="few">"متابعة إعادة التأسيس · تعارضات باقية للحل: %1$d"</item>
+        <item quantity="many">"متابعة إعادة التأسيس · تعارضات باقية للحل: %1$d"</item>
+        <item quantity="one">"متابعة إعادة التأسيس · تعارضات باقية للحل: %1$d"</item>
+        <item quantity="other">"متابعة إعادة التأسيس · تعارضات باقية للحل: %1$d"</item>
+        <item quantity="two">"متابعة إعادة التأسيس · تعارضات باقية للحل: %1$d"</item>
+        <item quantity="zero">"متابعة إعادة التأسيس · تعارضات باقية للحل: %1$d"</item>
     </plurals>
     <plurals name="git_m3_dirty_note">
-        <item quantity="few">"لم يتم الالتزام بالتغييرات %1$d بعد. قم بتنفيذها أو تخزينها قبل تبديل الفروع."</item>
-        <item quantity="many">"لم يتم الالتزام بالتغييرات %1$d بعد. قم بتنفيذها أو تخزينها قبل تبديل الفروع."</item>
-        <item quantity="one">"%1$d لم يتم الالتزام بالتغيير بعد. قم بتنفيذها أو تخزينها قبل تبديل الفروع."</item>
-        <item quantity="other">"لم يتم الالتزام بالتغييرات %1$d بعد. قم بتنفيذها أو تخزينها قبل تبديل الفروع."</item>
-        <item quantity="two">"لم يتم الالتزام بالتغييرات %1$d بعد. قم بتنفيذها أو تخزينها قبل تبديل الفروع."</item>
-        <item quantity="zero">"لم يتم الالتزام بالتغييرات %1$d بعد. قم بتنفيذها أو تخزينها قبل تبديل الفروع."</item>
+        <item quantity="few">"هناك %1$d تغييرات بلا commit. أنشئ commit أو stash قبل تبديل الفروع."</item>
+        <item quantity="many">"هناك %1$d تغييرًا بلا commit. أنشئ commit أو stash قبل تبديل الفروع."</item>
+        <item quantity="one">"هناك تغيير واحد (%1$d) بلا commit. أنشئ commit أو stash قبل تبديل الفروع."</item>
+        <item quantity="other">"هناك %1$d تغيير بلا commit. أنشئ commit أو stash قبل تبديل الفروع."</item>
+        <item quantity="two">"هناك تغييران (%1$d) بلا commit. أنشئ commit أو stash قبل تبديل الفروع."</item>
+        <item quantity="zero">"التغييرات التي بلا commit:‏ %1$d. أنشئ commit أو stash قبل تبديل الفروع."</item>
     </plurals>
     <plurals name="git_m3_files">
-        <item quantity="few">"%1$d الملفات"</item>
-        <item quantity="many">"%1$d الملفات"</item>
+        <item quantity="few">"%1$d ملفات"</item>
+        <item quantity="many">"%1$d ملفًا"</item>
         <item quantity="one">"%1$d ملف"</item>
-        <item quantity="other">"%1$d الملفات"</item>
-        <item quantity="two">"%1$d الملفات"</item>
-        <item quantity="zero">"%1$d الملفات"</item>
+        <item quantity="other">"%1$d ملف"</item>
+        <item quantity="two">"ملفان (%1$d)"</item>
+        <item quantity="zero">"لا ملفات (%1$d)"</item>
     </plurals>
     <plurals name="git_m3_n_branches">
-        <item quantity="few">"%1$d الفروع"</item>
-        <item quantity="many">"%1$d الفروع"</item>
-        <item quantity="one">"فرع %1$d"</item>
-        <item quantity="other">"%1$d الفروع"</item>
-        <item quantity="two">"%1$d الفروع"</item>
-        <item quantity="zero">"%1$d الفروع"</item>
+        <item quantity="few">"%1$d فروع"</item>
+        <item quantity="many">"%1$d فرعًا"</item>
+        <item quantity="one">"فرع واحد (%1$d)"</item>
+        <item quantity="other">"%1$d فرع"</item>
+        <item quantity="two">"فرعان (%1$d)"</item>
+        <item quantity="zero">"لا فروع (%1$d)"</item>
     </plurals>
     <plurals name="git_m3_n_commits_history">
-        <item quantity="few">"%1$d يرتكب التاريخ"</item>
-        <item quantity="many">"%1$d يرتكب التاريخ"</item>
-        <item quantity="one">"%1$d التزام بالتاريخ"</item>
-        <item quantity="other">"%1$d يرتكب التاريخ"</item>
-        <item quantity="two">"%1$d يرتكب التاريخ"</item>
-        <item quantity="zero">"%1$d يرتكب التاريخ"</item>
+        <item quantity="few">"%1$d التزامات في السجل"</item>
+        <item quantity="many">"%1$d التزامًا في السجل"</item>
+        <item quantity="one">"التزام واحد (%1$d) في السجل"</item>
+        <item quantity="other">"%1$d التزام في السجل"</item>
+        <item quantity="two">"التزامان (%1$d) في السجل"</item>
+        <item quantity="zero">"لا التزامات (%1$d) في السجل"</item>
     </plurals>
     <plurals name="git_m3_n_stashes">
-        <item quantity="few">"%1$d المخابئ"</item>
-        <item quantity="many">"%1$d المخابئ"</item>
-        <item quantity="one">"%1$d المخبأ"</item>
-        <item quantity="other">"%1$d المخابئ"</item>
-        <item quantity="two">"%1$d المخابئ"</item>
-        <item quantity="zero">"%1$d المخابئ"</item>
+        <item quantity="few">"%1$d عناصر stash"</item>
+        <item quantity="many">"%1$d عنصر stash"</item>
+        <item quantity="one">"عنصر stash واحد (%1$d)"</item>
+        <item quantity="other">"%1$d عنصر stash"</item>
+        <item quantity="two">"عنصرا stash‏ (%1$d)"</item>
+        <item quantity="zero">"لا عناصر stash‏ (%1$d)"</item>
     </plurals>
     <plurals name="git_m3_n_tags">
-        <item quantity="few">"علامات %1$d"</item>
-        <item quantity="many">"علامات %1$d"</item>
-        <item quantity="one">"علامة %1$d"</item>
-        <item quantity="other">"علامات %1$d"</item>
-        <item quantity="two">"علامات %1$d"</item>
-        <item quantity="zero">"علامات %1$d"</item>
+        <item quantity="few">"%1$d وسوم"</item>
+        <item quantity="many">"%1$d وسمًا"</item>
+        <item quantity="one">"وسم واحد (%1$d)"</item>
+        <item quantity="other">"%1$d وسم"</item>
+        <item quantity="two">"وسمان (%1$d)"</item>
+        <item quantity="zero">"لا وسوم (%1$d)"</item>
     </plurals>
     <plurals name="git_m3_notes_attachments">
-        <item quantity="few">"%1$d الملاحظات والمرفقات"</item>
-        <item quantity="many">"%1$d الملاحظات والمرفقات"</item>
+        <item quantity="few">"%1$d ملاحظات ومرفقات"</item>
+        <item quantity="many">"%1$d ملاحظة ومرفقًا"</item>
         <item quantity="one">"%1$d ملاحظة أو مرفق"</item>
-        <item quantity="other">"%1$d الملاحظات والمرفقات"</item>
-        <item quantity="two">"%1$d الملاحظات والمرفقات"</item>
-        <item quantity="zero">"%1$d الملاحظات والمرفقات"</item>
+        <item quantity="other">"%1$d ملاحظة ومرفق"</item>
+        <item quantity="two">"ملاحظات ومرفقات: %1$d"</item>
+        <item quantity="zero">"لا ملاحظات أو مرفقات (%1$d)"</item>
     </plurals>
     <plurals name="git_m3_push_commits">
-        <item quantity="few">"دفع الالتزامات %1$d"</item>
-        <item quantity="many">"دفع الالتزامات %1$d"</item>
-        <item quantity="one">"اضغط على الالتزام %1$d"</item>
-        <item quantity="other">"دفع الالتزامات %1$d"</item>
-        <item quantity="two">"دفع الالتزامات %1$d"</item>
-        <item quantity="zero">"دفع الالتزامات %1$d"</item>
+        <item quantity="few">"دفع %1$d التزامات"</item>
+        <item quantity="many">"دفع %1$d التزامًا"</item>
+        <item quantity="one">"دفع التزام واحد (%1$d)"</item>
+        <item quantity="other">"دفع %1$d التزام"</item>
+        <item quantity="two">"دفع التزامين (%1$d)"</item>
+        <item quantity="zero">"دفع الالتزامات (%1$d)"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
         <item quantity="few">"تتم إعادة تشغيل التزاماتك المحلية %1$d على المنبع الذي تمت مراجعته ويمكن الحصول على معرفات جديدة. يبقى rebase على هذا الهاتف. الدفع هو خطوة منفصلة."</item>
@@ -2822,55 +2822,55 @@
         <item quantity="zero">"تتم إعادة تشغيل التزاماتك المحلية %1$d على المنبع الذي تمت مراجعته ويمكن الحصول على معرفات جديدة. يبقى rebase على هذا الهاتف. الدفع هو خطوة منفصلة."</item>
     </plurals>
     <plurals name="git_m3_rebase_done_meta">
-        <item quantity="few">"%1$d يتم الالتزام الآن فوق %2$s · المعرفات الجديدة · لم يتم دفعها"</item>
-        <item quantity="many">"%1$d يتم الالتزام الآن فوق %2$s · المعرفات الجديدة · لم يتم دفعها"</item>
-        <item quantity="one">"%1$d الالتزام الآن فوق %2$s · المعرفات الجديدة · لم يتم دفعها"</item>
-        <item quantity="other">"%1$d يتم الالتزام الآن فوق %2$s · المعرفات الجديدة · لم يتم دفعها"</item>
-        <item quantity="two">"يتم تنفيذ %1$d الآن فوق %2$s · المعرفات الجديدة · لم يتم دفعها"</item>
-        <item quantity="zero">"%1$d يتم الالتزام الآن فوق %2$s · المعرفات الجديدة · لم يتم دفعها"</item>
+        <item quantity="few">"%1$d التزامات الآن فوق %2$s · معرّفات جديدة · لم تُدفع"</item>
+        <item quantity="many">"%1$d التزامًا الآن فوق %2$s · معرّفات جديدة · لم تُدفع"</item>
+        <item quantity="one">"التزام واحد (%1$d) الآن فوق %2$s · معرّفات جديدة · لم تُدفع"</item>
+        <item quantity="other">"%1$d التزام الآن فوق %2$s · معرّفات جديدة · لم تُدفع"</item>
+        <item quantity="two">"التزامان (%1$d) الآن فوق %2$s · معرّفات جديدة · لم تُدفع"</item>
+        <item quantity="zero">"لا التزامات (%1$d) الآن فوق %2$s · معرّفات جديدة · لم تُدفع"</item>
     </plurals>
     <plurals name="git_m3_rebase_put_on_top">
-        <item quantity="few">"ضع التزاماتك %1$d أعلى جهاز التحكم عن بعد."</item>
-        <item quantity="many">"ضع التزاماتك %1$d أعلى جهاز التحكم عن بعد."</item>
-        <item quantity="one">"ضع التزامك %1$d أعلى جهاز التحكم عن بعد."</item>
-        <item quantity="other">"ضع التزاماتك %1$d أعلى جهاز التحكم عن بعد."</item>
-        <item quantity="two">"ضع التزاماتك %1$d أعلى جهاز التحكم عن بعد."</item>
-        <item quantity="zero">"ضع التزاماتك %1$d أعلى جهاز التحكم عن بعد."</item>
+        <item quantity="few">"ضع التزاماتك (%1$d) فوق المستودع البعيد."</item>
+        <item quantity="many">"ضع التزاماتك (%1$d) فوق المستودع البعيد."</item>
+        <item quantity="one">"ضع التزامك (%1$d) فوق المستودع البعيد."</item>
+        <item quantity="other">"ضع التزاماتك (%1$d) فوق المستودع البعيد."</item>
+        <item quantity="two">"ضع التزاماتك (%1$d) فوق المستودع البعيد."</item>
+        <item quantity="zero">"ضع التزاماتك (%1$d) فوق المستودع البعيد."</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="few">"تغييرات %1$d المخبأة"</item>
-        <item quantity="many">"تغييرات %1$d المخبأة"</item>
-        <item quantity="one">"تغيير مخبأ %1$d"</item>
-        <item quantity="other">"تغييرات %1$d المخبأة"</item>
-        <item quantity="two">"تغييرات %1$d المخبأة"</item>
-        <item quantity="zero">"تغييرات %1$d المخبأة"</item>
+        <item quantity="few">"Stash لـ %1$d تغييرات"</item>
+        <item quantity="many">"Stash لـ %1$d تغييرًا"</item>
+        <item quantity="one">"Stash لتغيير واحد (%1$d)"</item>
+        <item quantity="other">"Stash لـ %1$d تغيير"</item>
+        <item quantity="two">"Stash لتغييرين (%1$d)"</item>
+        <item quantity="zero">"Stash للتغييرات (%1$d)"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
-        <item quantity="few">"يتغير %1$d المخبأ إلى stash@{0}."</item>
-        <item quantity="many">"يتغير %1$d المخبأ إلى stash@{0}."</item>
-        <item quantity="one">"المخبأ %1$d يتغير إلى stash@{0}."</item>
-        <item quantity="other">"يتغير %1$d المخبأ إلى stash@{0}."</item>
-        <item quantity="two">"يتغير %1$d المخبأ إلى stash@{0}."</item>
-        <item quantity="zero">"يتغير %1$d المخبأ إلى stash@{0}."</item>
+        <item quantity="few">"حُفظت %1$d تغييرات في stash@{0}."</item>
+        <item quantity="many">"حُفظ %1$d تغييرًا في stash@{0}."</item>
+        <item quantity="one">"حُفظ تغيير واحد (%1$d) في stash@{0}."</item>
+        <item quantity="other">"حُفظ %1$d تغيير في stash@{0}."</item>
+        <item quantity="two">"حُفظ تغييران (%1$d) في stash@{0}."</item>
+        <item quantity="zero">"لم تُحفظ أي تغييرات (%1$d) في stash@{0}."</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
-        <item quantity="few">"%1$s التغييرات غير الملتزم بها"</item>
-        <item quantity="many">"%1$s التغييرات غير الملتزم بها"</item>
-        <item quantity="one">"%1$s التغيير المتاح"</item>
-        <item quantity="other">"%1$s التغييرات غير الملتزم بها"</item>
-        <item quantity="two">"%1$s التغييرات غير الملتزم بها"</item>
-        <item quantity="zero">"%1$s التغييرات غير الملتزم بها"</item>
+        <item quantity="few">"%1$s تغييرات بلا commit"</item>
+        <item quantity="many">"%1$s تغييرًا بلا commit"</item>
+        <item quantity="one">"%1$s تغيير بلا commit"</item>
+        <item quantity="other">"%1$s تغيير بلا commit"</item>
+        <item quantity="two">"%1$s من التغييرات بلا commit"</item>
+        <item quantity="zero">"%1$s تغيير بلا commit"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_plain">
-        <item quantity="few">"%1$d التعديلات غير الملتزم بها، كملفات عادية"</item>
-        <item quantity="many">"%1$d التعديلات غير الملتزم بها، كملفات عادية"</item>
-        <item quantity="one">"%1$d تحرير متاح، كملف عادي"</item>
-        <item quantity="other">"%1$d التعديلات غير الملتزم بها، كملفات عادية"</item>
-        <item quantity="two">"%1$d التعديلات غير الملتزم بها، كملفات عادية"</item>
-        <item quantity="zero">"%1$d التعديلات غير الملتزم بها، كملفات عادية"</item>
+        <item quantity="few">"%1$d تعديلات بلا commit، كملفات عادية"</item>
+        <item quantity="many">"%1$d تعديلًا بلا commit، كملفات عادية"</item>
+        <item quantity="one">"تعديل واحد (%1$d) بلا commit، كملف عادي"</item>
+        <item quantity="other">"%1$d تعديل بلا commit، كملفات عادية"</item>
+        <item quantity="two">"تعديلان (%1$d) بلا commit، كملفين عاديين"</item>
+        <item quantity="zero">"لا تعديلات (%1$d) بلا commit، كملفات عادية"</item>
     </plurals>
     <plurals name="gitops_merge_stopped_conflicts">
-        <item quantity="zero">"توقف الدمج: ⁨%1$s⁩ (%2$d تعارضات)"</item>
+        <item quantity="zero">"توقف الدمج: ⁨%1$s⁩ (لا تعارضات: %2$d)"</item>
         <item quantity="one">"توقف الدمج: ⁨%1$s⁩ (تعارض واحد: %2$d)"</item>
         <item quantity="two">"توقف الدمج: ⁨%1$s⁩ (تعارضان: %2$d)"</item>
         <item quantity="few">"توقف الدمج: ⁨%1$s⁩ (%2$d تعارضات)"</item>
@@ -2902,12 +2902,12 @@
         <item quantity="other">"%1$d ملف حالي يحتفظ بخيار التتبع المحدد له."</item>
     </plurals>
     <plurals name="lfs_m3_downloading">
-        <item quantity="few">"تنزيل ملفات %1$d"</item>
-        <item quantity="many">"تنزيل ملفات %1$d"</item>
-        <item quantity="one">"تنزيل ملف %1$d"</item>
-        <item quantity="other">"تنزيل ملفات %1$d"</item>
-        <item quantity="two">"تنزيل ملفات %1$d"</item>
-        <item quantity="zero">"تنزيل ملفات %1$d"</item>
+        <item quantity="few">"جارٍ تنزيل %1$d ملفات"</item>
+        <item quantity="many">"جارٍ تنزيل %1$d ملفًا"</item>
+        <item quantity="one">"جارٍ تنزيل ملف واحد (%1$d)"</item>
+        <item quantity="other">"جارٍ تنزيل %1$d ملف"</item>
+        <item quantity="two">"جارٍ تنزيل ملفين (%1$d)"</item>
+        <item quantity="zero">"جارٍ تنزيل الملفات (%1$d)"</item>
     </plurals>
     <plurals name="lfs_m3_endpoints_subtitle">
         <item quantity="few">"الإعدادات · %1$d تمت الموافقة عليها"</item>
@@ -2918,36 +2918,36 @@
         <item quantity="zero">"الإعدادات · %1$d تمت الموافقة عليها"</item>
     </plurals>
     <plurals name="lfs_m3_ext_affected">
-        <item quantity="few">"نقل ملفات %1$d إلى LFS"</item>
-        <item quantity="many">"نقل ملفات %1$d إلى LFS"</item>
-        <item quantity="one">"ينتقل ملف %1$d إلى LFS"</item>
-        <item quantity="other">"نقل ملفات %1$d إلى LFS"</item>
-        <item quantity="two">"نقل ملفات %1$d إلى LFS"</item>
-        <item quantity="zero">"نقل ملفات %1$d إلى LFS"</item>
+        <item quantity="few">"%1$d ملفات تنتقل إلى LFS"</item>
+        <item quantity="many">"%1$d ملفًا تنتقل إلى LFS"</item>
+        <item quantity="one">"ملف واحد (%1$d) ينتقل إلى LFS"</item>
+        <item quantity="other">"%1$d ملف تنتقل إلى LFS"</item>
+        <item quantity="two">"ملفان (%1$d) ينتقلان إلى LFS"</item>
+        <item quantity="zero">"لا ملفات (%1$d) تنتقل إلى LFS"</item>
     </plurals>
     <plurals name="lfs_m3_file_count">
-        <item quantity="few">"%1$d الملفات"</item>
-        <item quantity="many">"%1$d الملفات"</item>
+        <item quantity="few">"%1$d ملفات"</item>
+        <item quantity="many">"%1$d ملفًا"</item>
         <item quantity="one">"%1$d ملف"</item>
-        <item quantity="other">"%1$d الملفات"</item>
-        <item quantity="two">"%1$d الملفات"</item>
-        <item quantity="zero">"%1$d الملفات"</item>
+        <item quantity="other">"%1$d ملف"</item>
+        <item quantity="two">"ملفان (%1$d)"</item>
+        <item quantity="zero">"لا ملفات (%1$d)"</item>
     </plurals>
     <plurals name="lfs_m3_stored_files">
-        <item quantity="few">"في ملفات %1$d"</item>
-        <item quantity="many">"في ملفات %1$d"</item>
-        <item quantity="one">"في ملف %1$d"</item>
-        <item quantity="other">"في ملفات %1$d"</item>
-        <item quantity="two">"في ملفات %1$d"</item>
-        <item quantity="zero">"في ملفات %1$d"</item>
+        <item quantity="few">"في %1$d ملفات"</item>
+        <item quantity="many">"في %1$d ملفًا"</item>
+        <item quantity="one">"في ملف واحد (%1$d)"</item>
+        <item quantity="other">"في %1$d ملف"</item>
+        <item quantity="two">"في ملفين (%1$d)"</item>
+        <item quantity="zero">"في %1$d ملف"</item>
     </plurals>
     <plurals name="lfs_m3_track_files">
-        <item quantity="few">"تتبع ملفات %1$d باستخدام LFS"</item>
-        <item quantity="many">"تتبع ملفات %1$d باستخدام LFS"</item>
-        <item quantity="one">"تتبع ملف %1$d باستخدام LFS"</item>
-        <item quantity="other">"تتبع ملفات %1$d باستخدام LFS"</item>
-        <item quantity="two">"تتبع ملفات %1$d باستخدام LFS"</item>
-        <item quantity="zero">"تتبع ملفات %1$d باستخدام LFS"</item>
+        <item quantity="few">"تتبّع %1$d ملفات باستخدام LFS"</item>
+        <item quantity="many">"تتبّع %1$d ملفًا باستخدام LFS"</item>
+        <item quantity="one">"تتبّع ملف واحد (%1$d) باستخدام LFS"</item>
+        <item quantity="other">"تتبّع %1$d ملف باستخدام LFS"</item>
+        <item quantity="two">"تتبّع ملفين (%1$d) باستخدام LFS"</item>
+        <item quantity="zero">"تتبّع الملفات (%1$d) باستخدام LFS"</item>
     </plurals>
     <plurals name="lfs_restored_files">
         <item quantity="zero">"لم تُستعد أي ملفات (%1$d)."</item>
@@ -2966,51 +2966,51 @@
         <item quantity="other">"%1$d ملف"</item>
     </plurals>
     <plurals name="m3home_auth_waiting">
-        <item quantity="few">"%1$d الخزائن في انتظارك."</item>
-        <item quantity="many">"%1$d الخزائن في انتظارك."</item>
-        <item quantity="one">"%1$d المخزن في انتظار."</item>
-        <item quantity="other">"%1$d الخزائن في انتظارك."</item>
-        <item quantity="two">"%1$d الخزائن في انتظارك."</item>
-        <item quantity="zero">"%1$d الخزائن في انتظارك."</item>
+        <item quantity="few">"%1$d خزائن في الانتظار."</item>
+        <item quantity="many">"%1$d خزنة في الانتظار."</item>
+        <item quantity="one">"خزنة واحدة (%1$d) في الانتظار."</item>
+        <item quantity="other">"%1$d خزنة في الانتظار."</item>
+        <item quantity="two">"خزنتان (%1$d) في الانتظار."</item>
+        <item quantity="zero">"لا خزائن (%1$d) في الانتظار."</item>
     </plurals>
     <plurals name="m3home_badge_edited">
-        <item quantity="few">"%1$d تم التعديل"</item>
-        <item quantity="many">"%1$d تم التعديل"</item>
-        <item quantity="one">"%1$d تم التعديل"</item>
-        <item quantity="other">"%1$d تم التعديل"</item>
-        <item quantity="two">"%1$d تم التعديل"</item>
-        <item quantity="zero">"%1$d تم التعديل"</item>
+        <item quantity="few">"معدَّلة: %1$d"</item>
+        <item quantity="many">"معدَّلة: %1$d"</item>
+        <item quantity="one">"معدَّلة: %1$d"</item>
+        <item quantity="other">"معدَّلة: %1$d"</item>
+        <item quantity="two">"معدَّلة: %1$d"</item>
+        <item quantity="zero">"معدَّلة: %1$d"</item>
     </plurals>
     <plurals name="m3home_headline_attention">
-        <item quantity="few">"%1$d الخزائن"</item>
-        <item quantity="many">"%1$d الخزائن"</item>
-        <item quantity="one">"%1$d قبو"</item>
-        <item quantity="other">"%1$d الخزائن"</item>
-        <item quantity="two">"%1$d الخزائن"</item>
-        <item quantity="zero">"%1$d الخزائن"</item>
+        <item quantity="few">"%1$d خزائن"</item>
+        <item quantity="many">"%1$d خزنة"</item>
+        <item quantity="one">"خزنة واحدة (%1$d)"</item>
+        <item quantity="other">"%1$d خزنة"</item>
+        <item quantity="two">"خزنتان (%1$d)"</item>
+        <item quantity="zero">"لا خزائن (%1$d)"</item>
     </plurals>
     <plurals name="m3home_headline_attention_accent">
-        <item quantity="few">"%1$s أحتاجك."</item>
-        <item quantity="many">"%1$s أحتاجك."</item>
-        <item quantity="one">"%1$s يحتاج إليك."</item>
-        <item quantity="other">"%1$s أحتاجك."</item>
-        <item quantity="two">"%1$s أحتاجك."</item>
-        <item quantity="zero">"%1$s أحتاجك."</item>
+        <item quantity="few">"%1$s بحاجة إليك."</item>
+        <item quantity="many">"%1$s بحاجة إليك."</item>
+        <item quantity="one">"%1$s بحاجة إليك."</item>
+        <item quantity="other">"%1$s بحاجة إليك."</item>
+        <item quantity="two">"%1$s بحاجة إليك."</item>
+        <item quantity="zero">"%1$s بحاجة إليك."</item>
     </plurals>
     <plurals name="m3home_headline_ready">
-        <item quantity="few">"%1$d الخزائن"</item>
-        <item quantity="many">"%1$d الخزائن"</item>
-        <item quantity="one">"%1$d قبو"</item>
-        <item quantity="other">"%1$d الخزائن"</item>
-        <item quantity="two">"%1$d الخزائن"</item>
-        <item quantity="zero">"%1$d الخزائن"</item>
+        <item quantity="few">"%1$d خزائن"</item>
+        <item quantity="many">"%1$d خزنة"</item>
+        <item quantity="one">"خزنة واحدة (%1$d)"</item>
+        <item quantity="other">"%1$d خزنة"</item>
+        <item quantity="two">"خزنتان (%1$d)"</item>
+        <item quantity="zero">"لا خزائن (%1$d)"</item>
     </plurals>
     <plurals name="m3home_sync_nothing_local">
-        <item quantity="few">"لا يوجد شيء للمزامنة. هذه الخزائن %1$d محلية فقط (بدون جهاز تحكم عن بعد)."</item>
-        <item quantity="many">"لا يوجد شيء للمزامنة. هذه الخزائن %1$d محلية فقط (بدون جهاز تحكم عن بعد)."</item>
-        <item quantity="other">"لا يوجد شيء للمزامنة. هذه الخزائن %1$d محلية فقط (بدون جهاز تحكم عن بعد)."</item>
-        <item quantity="two">"لا يوجد شيء للمزامنة. هذه الخزائن %1$d محلية فقط (بدون جهاز تحكم عن بعد)."</item>
-        <item quantity="zero">"لا يوجد شيء للمزامنة. هذه الخزائن %1$d محلية فقط (بدون جهاز تحكم عن بعد)."</item>
+        <item quantity="few">"لا شيء للمزامنة. هذه %1$d خزائن محلية فقط (بلا مستودع بعيد)."</item>
+        <item quantity="many">"لا شيء للمزامنة. هذه %1$d خزنة محلية فقط (بلا مستودع بعيد)."</item>
+        <item quantity="other">"لا شيء للمزامنة. هذه %1$d خزنة محلية فقط (بلا مستودع بعيد)."</item>
+        <item quantity="two">"لا شيء للمزامنة. هاتان الخزنتان (%1$d) محليتان فقط (بلا مستودع بعيد)."</item>
+        <item quantity="zero">"لا شيء للمزامنة. الخزائن المحلية فقط (بلا مستودع بعيد): %1$d."</item>
         <item quantity="one">"لا شيء للمزامنة. الخزنة %1$d محلية فقط (لا توجد نسخة عن بُعد)."</item>
     </plurals>
     <plurals name="move_plan_summary">
@@ -3022,52 +3022,52 @@
         <item quantity="other">"%1$s ملف بما فيها بيانات Git الوصفية · %2$s"</item>
     </plurals>
     <plurals name="notification_m3_commits">
-        <item quantity="few">"%1$d تم سحب الالتزامات في الخلفية."</item>
-        <item quantity="many">"%1$d تم سحب الالتزامات في الخلفية."</item>
-        <item quantity="one">"تم سحب الالتزام %1$d في الخلفية."</item>
-        <item quantity="other">"%1$d تم سحب الالتزامات في الخلفية."</item>
-        <item quantity="two">"%1$d تم سحب الالتزامات في الخلفية."</item>
-        <item quantity="zero">"%1$d تم سحب الالتزامات في الخلفية."</item>
+        <item quantity="few">"تم سحب %1$d التزامات في الخلفية."</item>
+        <item quantity="many">"تم سحب %1$d التزامًا في الخلفية."</item>
+        <item quantity="one">"تم سحب التزام واحد (%1$d) في الخلفية."</item>
+        <item quantity="other">"تم سحب %1$d التزام في الخلفية."</item>
+        <item quantity="two">"تم سحب التزامين (%1$d) في الخلفية."</item>
+        <item quantity="zero">"لم تُسحب التزامات (%1$d) في الخلفية."</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="few">"%1$d الالتزامات من %2$s التي تم سحبها في الخلفية."</item>
-        <item quantity="many">"%1$d الالتزامات من %2$s التي تم سحبها في الخلفية."</item>
-        <item quantity="one">"%1$d الالتزام من %2$s الذي تم سحبه في الخلفية."</item>
-        <item quantity="other">"%1$d الالتزامات من %2$s التي تم سحبها في الخلفية."</item>
-        <item quantity="two">"%1$d الالتزامات من %2$s التي تم سحبها في الخلفية."</item>
-        <item quantity="zero">"%1$d الالتزامات من %2$s التي تم سحبها في الخلفية."</item>
+        <item quantity="few">"تم سحب %1$d التزامات من %2$s في الخلفية."</item>
+        <item quantity="many">"تم سحب %1$d التزامًا من %2$s في الخلفية."</item>
+        <item quantity="one">"تم سحب التزام واحد (%1$d) من %2$s في الخلفية."</item>
+        <item quantity="other">"تم سحب %1$d التزام من %2$s في الخلفية."</item>
+        <item quantity="two">"تم سحب التزامين (%1$d) من %2$s في الخلفية."</item>
+        <item quantity="zero">"لم تُسحب التزامات (%1$d) من %2$s في الخلفية."</item>
     </plurals>
     <plurals name="pullall_m3_checked_repositories">
-        <item quantity="few">"تم فحص %1$d من %2$d المستودعات"</item>
-        <item quantity="many">"تم فحص %1$d من %2$d المستودعات"</item>
-        <item quantity="one">"تم فحص %1$d لمستودع %2$d"</item>
-        <item quantity="other">"تم فحص %1$d من %2$d المستودعات"</item>
-        <item quantity="two">"تم فحص %1$d من %2$d المستودعات"</item>
-        <item quantity="zero">"تم فحص %1$d من %2$d المستودعات"</item>
+        <item quantity="few">"المستودعات المفحوصة: %1$d من %2$d"</item>
+        <item quantity="many">"المستودعات المفحوصة: %1$d من %2$d"</item>
+        <item quantity="one">"المستودعات المفحوصة: %1$d من %2$d"</item>
+        <item quantity="other">"المستودعات المفحوصة: %1$d من %2$d"</item>
+        <item quantity="two">"المستودعات المفحوصة: %1$d من %2$d"</item>
+        <item quantity="zero">"المستودعات المفحوصة: %1$d من %2$d"</item>
     </plurals>
     <plurals name="pullall_m3_checked_vaults">
-        <item quantity="few">"تم فحص %1$d من %2$d الخزائن"</item>
-        <item quantity="many">"تم فحص %1$d من %2$d الخزائن"</item>
-        <item quantity="one">"%1$d من %2$d تم فحص المخزن"</item>
-        <item quantity="other">"تم فحص %1$d من %2$d الخزائن"</item>
-        <item quantity="two">"تم فحص %1$d من %2$d الخزائن"</item>
-        <item quantity="zero">"تم فحص %1$d من %2$d الخزائن"</item>
+        <item quantity="few">"الخزائن المفحوصة: %1$d من %2$d"</item>
+        <item quantity="many">"الخزائن المفحوصة: %1$d من %2$d"</item>
+        <item quantity="one">"الخزائن المفحوصة: %1$d من %2$d"</item>
+        <item quantity="other">"الخزائن المفحوصة: %1$d من %2$d"</item>
+        <item quantity="two">"الخزائن المفحوصة: %1$d من %2$d"</item>
+        <item quantity="zero">"الخزائن المفحوصة: %1$d من %2$d"</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
-        <item quantity="few">"تم التحديث من جهاز التحكم عن بعد · ↓%1$d الالتزامات"</item>
-        <item quantity="many">"تم التحديث من جهاز التحكم عن بعد · ↓%1$d الالتزامات"</item>
-        <item quantity="one">"تم التحديث من جهاز التحكم عن بعد · ↓%1$d الالتزام"</item>
-        <item quantity="other">"تم التحديث من جهاز التحكم عن بعد · ↓%1$d الالتزامات"</item>
-        <item quantity="two">"تم التحديث من جهاز التحكم عن بعد · ↓%1$d الالتزامات"</item>
-        <item quantity="zero">"تم التحديث من جهاز التحكم عن بعد · ↓%1$d الالتزامات"</item>
+        <item quantity="few">"تم التحديث من المستودع البعيد · ↓%1$d التزامات"</item>
+        <item quantity="many">"تم التحديث من المستودع البعيد · ↓%1$d التزامًا"</item>
+        <item quantity="one">"تم التحديث من المستودع البعيد · ↓%1$d التزام"</item>
+        <item quantity="other">"تم التحديث من المستودع البعيد · ↓%1$d التزام"</item>
+        <item quantity="two">"تم التحديث من المستودع البعيد · ↓%1$d التزامان"</item>
+        <item quantity="zero">"تم التحديث من المستودع البعيد · ↓%1$d التزامات"</item>
     </plurals>
     <plurals name="pullall_m3_vaults">
-        <item quantity="few">"%1$d الخزائن"</item>
-        <item quantity="many">"%1$d الخزائن"</item>
-        <item quantity="one">"%1$d قبو"</item>
-        <item quantity="other">"%1$d الخزائن"</item>
-        <item quantity="two">"%1$d الخزائن"</item>
-        <item quantity="zero">"%1$d الخزائن"</item>
+        <item quantity="few">"%1$d خزائن"</item>
+        <item quantity="many">"%1$d خزنة"</item>
+        <item quantity="one">"خزنة واحدة (%1$d)"</item>
+        <item quantity="other">"%1$d خزنة"</item>
+        <item quantity="two">"خزنتان (%1$d)"</item>
+        <item quantity="zero">"لا خزائن (%1$d)"</item>
     </plurals>
     <plurals name="rebase_additional_blocked_paths">
         <item quantity="zero">"لا توجد مسارات محظورة إضافية غير معروضة (%1$d)."</item>
@@ -3110,71 +3110,71 @@
         <item quantity="other">"· %1$d مستودع"</item>
     </plurals>
     <plurals name="settings_m3_bg_included">
-        <item quantity="few">"%1$d الخزائن متضمنة"</item>
-        <item quantity="many">"%1$d الخزائن متضمنة"</item>
-        <item quantity="one">"%1$d يتضمن القبو"</item>
-        <item quantity="other">"%1$d الخزائن متضمنة"</item>
-        <item quantity="two">"%1$d الخزائن متضمنة"</item>
-        <item quantity="zero">"%1$d الخزائن متضمنة"</item>
+        <item quantity="few">"%1$d خزائن مضمّنة"</item>
+        <item quantity="many">"%1$d خزنة مضمّنة"</item>
+        <item quantity="one">"خزنة واحدة (%1$d) مضمّنة"</item>
+        <item quantity="other">"%1$d خزنة مضمّنة"</item>
+        <item quantity="two">"خزنتان (%1$d) مضمّنتان"</item>
+        <item quantity="zero">"لا خزائن (%1$d) مضمّنة"</item>
     </plurals>
     <plurals name="settings_m3_bg_run_quiet">
         <item quantity="few">"%1$d خزائن، لا شيء جديد"</item>
-        <item quantity="many">"%1$d خزائن، لا شيء جديد"</item>
-        <item quantity="one">"%1$d قبو، لا شيء جديد"</item>
-        <item quantity="other">"%1$d خزائن، لا شيء جديد"</item>
-        <item quantity="two">"%1$d خزائن، لا شيء جديد"</item>
-        <item quantity="zero">"%1$d خزائن، لا شيء جديد"</item>
+        <item quantity="many">"%1$d خزنة، لا شيء جديد"</item>
+        <item quantity="one">"خزنة واحدة (%1$d)، لا جديد"</item>
+        <item quantity="other">"%1$d خزنة، لا شيء جديد"</item>
+        <item quantity="two">"خزنتان (%1$d)، لا شيء جديد"</item>
+        <item quantity="zero">"لا خزائن (%1$d)، لا شيء جديد"</item>
     </plurals>
     <plurals name="settings_m3_debug_errors_day">
-        <item quantity="few">"أخطاء %1$d خلال 24 ساعة"</item>
-        <item quantity="many">"أخطاء %1$d خلال 24 ساعة"</item>
-        <item quantity="one">"خطأ %1$d خلال 24 ساعة"</item>
-        <item quantity="other">"أخطاء %1$d خلال 24 ساعة"</item>
-        <item quantity="two">"أخطاء %1$d خلال 24 ساعة"</item>
-        <item quantity="zero">"أخطاء %1$d خلال 24 ساعة"</item>
+        <item quantity="few">"%1$d أخطاء خلال 24 ساعة"</item>
+        <item quantity="many">"%1$d خطأً خلال 24 ساعة"</item>
+        <item quantity="one">"خطأ واحد (%1$d) خلال 24 ساعة"</item>
+        <item quantity="other">"%1$d خطأ خلال 24 ساعة"</item>
+        <item quantity="two">"خطآن (%1$d) خلال 24 ساعة"</item>
+        <item quantity="zero">"لا أخطاء (%1$d) خلال 24 ساعة"</item>
     </plurals>
     <plurals name="settings_m3_entries">
         <item quantity="few">"%1$d إدخالات"</item>
-        <item quantity="many">"%1$d إدخالات"</item>
-        <item quantity="one">"%1$d الإدخال"</item>
-        <item quantity="other">"%1$d إدخالات"</item>
-        <item quantity="two">"%1$d إدخالات"</item>
-        <item quantity="zero">"%1$d إدخالات"</item>
+        <item quantity="many">"%1$d إدخالًا"</item>
+        <item quantity="one">"إدخال واحد (%1$d)"</item>
+        <item quantity="other">"%1$d إدخال"</item>
+        <item quantity="two">"إدخالان (%1$d)"</item>
+        <item quantity="zero">"لا إدخالات (%1$d)"</item>
     </plurals>
     <plurals name="settings_m3_push_connections">
-        <item quantity="few">"%1$d GitHub الاتصالات · قيد التشغيل"</item>
-        <item quantity="many">"%1$d GitHub الاتصالات · قيد التشغيل"</item>
-        <item quantity="one">"%1$d GitHub اتصال · تشغيل"</item>
-        <item quantity="other">"%1$d GitHub الاتصالات · قيد التشغيل"</item>
-        <item quantity="two">"%1$d GitHub الاتصالات · قيد التشغيل"</item>
-        <item quantity="zero">"%1$d GitHub اتصالات · قيد التشغيل"</item>
+        <item quantity="few">"%1$d اتصالات GitHub · مفعّلة"</item>
+        <item quantity="many">"%1$d اتصالًا بـ GitHub · مفعّلة"</item>
+        <item quantity="one">"اتصال GitHub واحد (%1$d) · مفعّل"</item>
+        <item quantity="other">"%1$d اتصال GitHub · مفعّلة"</item>
+        <item quantity="two">"اتصالان (%1$d) بـ GitHub · مفعّلان"</item>
+        <item quantity="zero">"لا اتصالات GitHub ‏(%1$d) · مفعّلة"</item>
     </plurals>
     <plurals name="settings_m3_push_local_changes">
-        <item quantity="few">"%1$d التغييرات المحلية على هذا الهاتف"</item>
-        <item quantity="many">"%1$d التغييرات المحلية على هذا الهاتف"</item>
-        <item quantity="one">"%1$d التغيير المحلي على هذا الهاتف"</item>
-        <item quantity="other">"%1$d التغييرات المحلية على هذا الهاتف"</item>
-        <item quantity="two">"%1$d التغييرات المحلية على هذا الهاتف"</item>
-        <item quantity="zero">"%1$d التغييرات المحلية على هذا الهاتف"</item>
+        <item quantity="few">"%1$d تغييرات محلية على هذا الهاتف"</item>
+        <item quantity="many">"%1$d تغييرًا محليًا على هذا الهاتف"</item>
+        <item quantity="one">"تغيير محلي واحد (%1$d) على هذا الهاتف"</item>
+        <item quantity="other">"%1$d تغيير محلي على هذا الهاتف"</item>
+        <item quantity="two">"تغييران محليان (%1$d) على هذا الهاتف"</item>
+        <item quantity="zero">"لا تغييرات محلية (%1$d) على هذا الهاتف"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="few">"سحب كل عناصر واجهة المستخدم · اختصارات %1$d"</item>
-        <item quantity="many">"سحب كل عناصر واجهة المستخدم · اختصارات %1$d"</item>
-        <item quantity="one">"سحب كل عناصر واجهة المستخدم · اختصار %1$d"</item>
-        <item quantity="other">"سحب كل عناصر واجهة المستخدم · اختصارات %1$d"</item>
-        <item quantity="two">"سحب كل عناصر واجهة المستخدم · اختصارات %1$d"</item>
-        <item quantity="zero">"سحب كل عناصر واجهة المستخدم · اختصارات %1$d"</item>
+        <item quantity="few">"أداة «سحب الكل» · %1$d اختصارات"</item>
+        <item quantity="many">"أداة «سحب الكل» · %1$d اختصارًا"</item>
+        <item quantity="one">"أداة «سحب الكل» · اختصار واحد (%1$d)"</item>
+        <item quantity="other">"أداة «سحب الكل» · %1$d اختصار"</item>
+        <item quantity="two">"أداة «سحب الكل» · اختصاران (%1$d)"</item>
+        <item quantity="zero">"أداة «سحب الكل» · لا اختصارات (%1$d)"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
-        <item quantity="few">"الإعدادات · خوادم %1$d"</item>
-        <item quantity="many">"الإعدادات · خوادم %1$d"</item>
-        <item quantity="one">"الإعدادات · خادم %1$d"</item>
-        <item quantity="other">"الإعدادات · خوادم %1$d"</item>
-        <item quantity="two">"الإعدادات · خوادم %1$d"</item>
-        <item quantity="zero">"الإعدادات · خوادم %1$d"</item>
+        <item quantity="few">"الإعدادات · %1$d خوادم"</item>
+        <item quantity="many">"الإعدادات · %1$d خادمًا"</item>
+        <item quantity="one">"الإعدادات · خادم واحد (%1$d)"</item>
+        <item quantity="other">"الإعدادات · %1$d خادم"</item>
+        <item quantity="two">"الإعدادات · خادمان (%1$d)"</item>
+        <item quantity="zero">"الإعدادات · لا خوادم (%1$d)"</item>
     </plurals>
     <plurals name="tide_vault_changes_on_phone">
-        <item quantity="zero">"%1$s لا تغييرات على هذا الهاتف"</item>
+        <item quantity="zero">"%1$s تغيير على هذا الهاتف"</item>
         <item quantity="one">"%1$s تغيير على هذا الهاتف"</item>
         <item quantity="two">"%1$s تغييران على هذا الهاتف"</item>
         <item quantity="few">"%1$s تغييرات على هذا الهاتف"</item>
@@ -3190,12 +3190,12 @@
         <item quantity="other">"%1$s تعارض يجب حله"</item>
     </plurals>
     <plurals name="vault_m3_commit_title">
-        <item quantity="few">"تنفيذ ملفات %1$d"</item>
-        <item quantity="many">"تنفيذ ملفات %1$d"</item>
-        <item quantity="one">"تنفيذ ملف %1$d"</item>
-        <item quantity="other">"تنفيذ ملفات %1$d"</item>
-        <item quantity="two">"تنفيذ ملفات %1$d"</item>
-        <item quantity="zero">"تنفيذ ملفات %1$d"</item>
+        <item quantity="few">"Commit لـ %1$d ملفات"</item>
+        <item quantity="many">"Commit لـ %1$d ملفًا"</item>
+        <item quantity="one">"Commit لملف واحد (%1$d)"</item>
+        <item quantity="other">"Commit لـ %1$d ملف"</item>
+        <item quantity="two">"Commit لملفين (%1$d)"</item>
+        <item quantity="zero">"Commit للملفات (%1$d)"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
         <item quantity="few">"تجاهل %1$d"</item>
@@ -3206,83 +3206,83 @@
         <item quantity="zero">"تجاهل %1$d"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
-        <item quantity="few">"هل تريد تجاهل تغييرات %1$d؟"</item>
-        <item quantity="many">"هل تريد تجاهل تغييرات %1$d؟"</item>
-        <item quantity="one">"هل تريد تجاهل التغيير %1$d؟"</item>
-        <item quantity="other">"هل تريد تجاهل تغييرات %1$d؟"</item>
-        <item quantity="two">"هل تريد تجاهل تغييرات %1$d؟"</item>
-        <item quantity="zero">"هل تريد تجاهل تغييرات %1$d؟"</item>
+        <item quantity="few">"هل تريد تجاهل %1$d تغييرات؟"</item>
+        <item quantity="many">"هل تريد تجاهل %1$d تغييرًا؟"</item>
+        <item quantity="one">"هل تريد تجاهل تغيير واحد (%1$d)؟"</item>
+        <item quantity="other">"هل تريد تجاهل %1$d تغيير؟"</item>
+        <item quantity="two">"هل تريد تجاهل تغييرين (%1$d)؟"</item>
+        <item quantity="zero">"هل تريد تجاهل التغييرات (%1$d)؟"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
-        <item quantity="few">"−%1$d خطوط"</item>
-        <item quantity="many">"−%1$d خطوط"</item>
-        <item quantity="one">"−%1$d خط"</item>
-        <item quantity="other">"−%1$d خطوط"</item>
-        <item quantity="two">"−%1$d خطوط"</item>
-        <item quantity="zero">"−%1$d خطوط"</item>
+        <item quantity="few">"−%1$d أسطر"</item>
+        <item quantity="many">"−%1$d سطرًا"</item>
+        <item quantity="one">"−%1$d سطر"</item>
+        <item quantity="other">"−%1$d سطر"</item>
+        <item quantity="two">"−%1$d سطران"</item>
+        <item quantity="zero">"−%1$d أسطر"</item>
     </plurals>
     <plurals name="vault_m3_file_count">
-        <item quantity="few">"%1$d الملفات"</item>
-        <item quantity="many">"%1$d الملفات"</item>
+        <item quantity="few">"%1$d ملفات"</item>
+        <item quantity="many">"%1$d ملفًا"</item>
         <item quantity="one">"%1$d ملف"</item>
-        <item quantity="other">"%1$d الملفات"</item>
-        <item quantity="two">"%1$d الملفات"</item>
-        <item quantity="zero">"%1$d الملفات"</item>
+        <item quantity="other">"%1$d ملف"</item>
+        <item quantity="two">"ملفان (%1$d)"</item>
+        <item quantity="zero">"لا ملفات (%1$d)"</item>
     </plurals>
     <plurals name="vault_m3_overlap_title">
-        <item quantity="few">"تم تغيير ملفات %1$d على كلا الجانبين"</item>
-        <item quantity="many">"تم تغيير ملفات %1$d على كلا الجانبين"</item>
-        <item quantity="one">"تم تغيير ملف %1$d على كلا الجانبين"</item>
-        <item quantity="other">"تم تغيير ملفات %1$d على كلا الجانبين"</item>
-        <item quantity="two">"تم تغيير ملفات %1$d على كلا الجانبين"</item>
-        <item quantity="zero">"تم تغيير ملفات %1$d على كلا الجانبين"</item>
+        <item quantity="few">"%1$d ملفات تغيّرت على الطرفين"</item>
+        <item quantity="many">"%1$d ملفًا تغيّرت على الطرفين"</item>
+        <item quantity="one">"ملف واحد (%1$d) تغيّر على الطرفين"</item>
+        <item quantity="other">"%1$d ملف تغيّرت على الطرفين"</item>
+        <item quantity="two">"ملفان (%1$d) تغيّرا على الطرفين"</item>
+        <item quantity="zero">"لا ملفات (%1$d) تغيّرت على الطرفين"</item>
     </plurals>
     <plurals name="vault_m3_remote_new">
-        <item quantity="few">"جهاز التحكم عن بعد لديه %1$d التزامات جديدة"</item>
-        <item quantity="many">"جهاز التحكم عن بعد لديه %1$d التزامات جديدة"</item>
-        <item quantity="one">"جهاز التحكم عن بعد لديه %1$d التزام جديد"</item>
-        <item quantity="other">"جهاز التحكم عن بعد لديه %1$d التزامات جديدة"</item>
-        <item quantity="two">"جهاز التحكم عن بعد لديه %1$d التزامات جديدة"</item>
-        <item quantity="zero">"جهاز التحكم عن بعد لديه %1$d التزامات جديدة"</item>
+        <item quantity="few">"في المستودع البعيد %1$d التزامات جديدة"</item>
+        <item quantity="many">"في المستودع البعيد %1$d التزامًا جديدًا"</item>
+        <item quantity="one">"في المستودع البعيد التزام جديد واحد (%1$d)"</item>
+        <item quantity="other">"في المستودع البعيد %1$d التزام جديد"</item>
+        <item quantity="two">"في المستودع البعيد التزامان جديدان (%1$d)"</item>
+        <item quantity="zero">"في المستودع البعيد لا التزامات جديدة (%1$d)"</item>
     </plurals>
     <plurals name="vault_m3_step_commit">
-        <item quantity="few">"تنفيذ ملفات %1$d"</item>
-        <item quantity="many">"تنفيذ ملفات %1$d"</item>
-        <item quantity="one">"تنفيذ ملف %1$d"</item>
-        <item quantity="other">"تنفيذ ملفات %1$d"</item>
-        <item quantity="two">"تنفيذ ملفات %1$d"</item>
-        <item quantity="zero">"تنفيذ ملفات %1$d"</item>
+        <item quantity="few">"Commit لـ %1$d ملفات"</item>
+        <item quantity="many">"Commit لـ %1$d ملفًا"</item>
+        <item quantity="one">"Commit لملف واحد (%1$d)"</item>
+        <item quantity="other">"Commit لـ %1$d ملف"</item>
+        <item quantity="two">"Commit لملفين (%1$d)"</item>
+        <item quantity="zero">"Commit للملفات (%1$d)"</item>
     </plurals>
     <plurals name="vault_m3_step_lfs">
         <item quantity="few">"تحميل %1$d ملفات LFS · %2$s"</item>
-        <item quantity="many">"تحميل %1$d ملفات LFS · %2$s"</item>
+        <item quantity="many">"رفع %1$d ملف LFS · %2$s"</item>
         <item quantity="one">"تحميل %1$d ملف LFS · %2$s"</item>
-        <item quantity="other">"تحميل %1$d ملفات LFS · %2$s"</item>
-        <item quantity="two">"تحميل %1$d ملفات LFS · %2$s"</item>
-        <item quantity="zero">"تحميل %1$d ملفات LFS · %2$s"</item>
+        <item quantity="other">"رفع %1$d ملف LFS · %2$s"</item>
+        <item quantity="two">"رفع ملفي LFS‏ (%1$d) · %2$s"</item>
+        <item quantity="zero">"رفع ملفات LFS‏ (%1$d) · %2$s"</item>
     </plurals>
     <plurals name="vault_m3_suggest_files">
-        <item quantity="few">"تحديث ملفات %1$d"</item>
-        <item quantity="many">"تحديث ملفات %1$d"</item>
-        <item quantity="one">"تحديث ملف %1$d"</item>
-        <item quantity="other">"تحديث ملفات %1$d"</item>
-        <item quantity="two">"تحديث ملفات %1$d"</item>
-        <item quantity="zero">"تحديث ملفات %1$d"</item>
+        <item quantity="few">"تحديث %1$d ملفات"</item>
+        <item quantity="many">"تحديث %1$d ملفًا"</item>
+        <item quantity="one">"تحديث ملف واحد (%1$d)"</item>
+        <item quantity="other">"تحديث %1$d ملف"</item>
+        <item quantity="two">"تحديث ملفين (%1$d)"</item>
+        <item quantity="zero">"تحديث الملفات (%1$d)"</item>
     </plurals>
     <plurals name="vault_m3_uploading_lfs">
-        <item quantity="few">"تحميل ملفات %1$d LFS"</item>
-        <item quantity="many">"تحميل ملفات %1$d LFS"</item>
-        <item quantity="one">"تحميل ملف %1$d LFS"</item>
-        <item quantity="other">"تحميل ملفات %1$d LFS"</item>
-        <item quantity="two">"تحميل ملفات %1$d LFS"</item>
-        <item quantity="zero">"تحميل ملفات %1$d LFS"</item>
+        <item quantity="few">"جارٍ رفع %1$d ملفات LFS"</item>
+        <item quantity="many">"جارٍ رفع %1$d ملف LFS"</item>
+        <item quantity="one">"جارٍ رفع ملف LFS واحد (%1$d)"</item>
+        <item quantity="other">"جارٍ رفع %1$d ملف LFS"</item>
+        <item quantity="two">"جارٍ رفع ملفي LFS‏ (%1$d)"</item>
+        <item quantity="zero">"جارٍ رفع ملفات LFS‏ (%1$d)"</item>
     </plurals>
     <plurals name="widget_m3_changes_to_push">
-        <item quantity="few">"%1$s تغييرات على الدفع"</item>
-        <item quantity="many">"%1$s تغييرات على الدفع"</item>
-        <item quantity="one">"%1$s التغيير إلى الدفع"</item>
-        <item quantity="other">"%1$s تغييرات على الدفع"</item>
-        <item quantity="two">"%1$s تغييرات على الدفع"</item>
-        <item quantity="zero">"%1$s تغييرات على الدفع"</item>
+        <item quantity="few">"%1$s تغييرات بانتظار الدفع"</item>
+        <item quantity="many">"%1$s تغييرًا بانتظار الدفع"</item>
+        <item quantity="one">"%1$s تغيير بانتظار الدفع"</item>
+        <item quantity="other">"%1$s تغيير بانتظار الدفع"</item>
+        <item quantity="two">"%1$s من التغييرات بانتظار الدفع"</item>
+        <item quantity="zero">"%1$s تغيير بانتظار الدفع"</item>
     </plurals>
 </resources>

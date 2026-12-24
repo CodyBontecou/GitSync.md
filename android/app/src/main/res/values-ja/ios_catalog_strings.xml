@@ -112,7 +112,7 @@
     <string name="adaptive_commit_this_file" formatted="false">"このファイルをコミット"</string>
     <string name="adaptive_conflict" formatted="false">"コンフリクト"</string>
     <string name="adaptive_conflict_position">"コンフリクト %1$d / %2$d · %3$s"</string>
-    <string name="adaptive_cover_unfold" formatted="false">"変更リストの横にある差分を読むために展開してください。"</string>
+    <string name="adaptive_cover_unfold" formatted="false">"端末を開くと、変更リストの横で差分を読めます。"</string>
     <string name="adaptive_discard_all" formatted="false">"破棄"</string>
     <string name="adaptive_edited" formatted="false">"編集済み"</string>
     <string name="adaptive_include" formatted="false">"含める"</string>
@@ -268,7 +268,7 @@
     <string name="add_local_in">"%1$s に"</string>
     <string name="add_local_interrupted" formatted="false">"中断されたクローン"</string>
     <string name="add_local_interrupted_body" formatted="false">"フォルダと接続を確認してから、このクローンの追加を再試行してください。既存のファイルは保持されます。"</string>
-    <string name="add_local_intro" formatted="false">"この電話ですでに動作中の Git コピーを探し、Obsidian ボールトフォルダのように、再度クローンせずに追加してください。後でエントリを削除してもそのファイルは保持されます。"</string>
+    <string name="add_local_intro" formatted="false">"Obsidian の保管庫フォルダなど、この電話にすでにある Git の作業コピーを探し、再クローンせずに追加します。後で項目を削除してもファイルは保持されます。"</string>
     <string name="add_local_none_added" formatted="false">"リポジトリはまだ追加されていません。"</string>
     <string name="add_local_none_body">"%1$s 内に .git フォルダはありませんでした。ノートアプリが使用するフォルダを試すか、GitHub からクローンしてください。"</string>
     <string name="add_local_none_title" formatted="false">"作業中のコピーが見つかりません"</string>
@@ -391,7 +391,7 @@
     <string name="add_signin_sample_busy" formatted="false">"サンプルを開いています…"</string>
     <string name="add_signin_sample_hint" formatted="false">"本物のGit、オフライン。アカウントは不要。"</string>
     <string name="add_signin_token" formatted="false">"個人アクセストークン"</string>
-    <string name="add_signin_waiting" formatted="false">"ブラウザタブでGitHubを終了してください。すぐに戻ってきます。"</string>
+    <string name="add_signin_waiting" formatted="false">"ブラウザタブの GitHub で操作を完了してください。すぐにここに戻ります。"</string>
     <string name="add_ssh_import_failed" formatted="false">"そのキー ファイルを読み込めませんでした。"</string>
     <string name="add_ssh_import_key" formatted="false">"キーファイルをインポート"</string>
     <string name="add_test_clone" formatted="false">"テストしてクローン"</string>
@@ -729,7 +729,7 @@
     <string name="git_m3_both_edited_file" formatted="false">"両側でこのファイルが編集されました。"</string>
     <string name="git_m3_both_edited_section">"両側で「%1$s」が編集されました。"</string>
     <string name="git_m3_both_moved" formatted="false">"両側が進んでいます"</string>
-    <string name="git_m3_both_moved_body">"高速進行のみをプルするので、これらを結合することはできません。マージは両方の履歴を保持します。リベースはあなたの %1$d コミットを上に置きます。"</string>
+    <string name="git_m3_both_moved_body">"プルは fast-forward のみなので、これらを結合できません。マージは両方の履歴を保持します。リベースはあなたの %1$d 件のコミットを上に載せます。"</string>
     <string name="git_m3_both_moved_headline" formatted="false">"書いている間にリモートが進みました。"</string>
     <string name="git_m3_both_sides_edited" formatted="false">"両側でこのファイルが編集されました。"</string>
     <string name="git_m3_branch_name" formatted="false">"ブランチ名"</string>
@@ -753,7 +753,7 @@
     <string name="git_m3_current" formatted="false">"現在"</string>
     <string name="git_m3_current_branch" formatted="false">"現在のブランチ"</string>
     <string name="git_m3_delete" formatted="false">"削除"</string>
-    <string name="git_m3_delete_branch_body">"この電話で%1$sを削除します。GitHubは触れません。"</string>
+    <string name="git_m3_delete_branch_body">"この電話の %1$s を削除します。GitHub は変更されません。"</string>
     <string name="git_m3_delete_branch_cd">"ブランチ %1$s を削除"</string>
     <string name="git_m3_delete_branch_title" formatted="false">"ブランチを削除しますか？"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"この電話からフォルダを削除"</string>
@@ -762,7 +762,7 @@
     <string name="git_m3_delete_normal" formatted="false">"通常"</string>
     <string name="git_m3_delete_normal_help" formatted="false">"コミットがすでにマージされている場合のみブランチを削除します。"</string>
     <string name="git_m3_delete_tag" formatted="false">"タグを削除"</string>
-    <string name="git_m3_delete_tag_body">"タグはこの電話から消えます。コミット%1$sは残り、すでにGitHubにプッシュされたコピーは触れません。"</string>
+    <string name="git_m3_delete_tag_body">"タグはこの電話から消えます。コミット %1$s は残り、すでに GitHub にプッシュされたコピーは変更されません。"</string>
     <string name="git_m3_delete_tag_cd">"タグ %1$s を削除"</string>
     <string name="git_m3_delete_tag_title">"「%1$s」を削除しますか？"</string>
     <string name="git_m3_deleted_here_edited_there" formatted="false">"この電話で削除されました。相手側で編集されました。"</string>
@@ -819,7 +819,7 @@
     <string name="git_m3_merge_author">"マージ作成者: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"あなたのコミットはIDを保持します。両方の側が移動したため、これはマージコミットになります。両方の側で編集されたファイルは選択が必要な場合があります。"</string>
     <string name="git_m3_merge_current_body" formatted="false">"両方の側が一致しています。マージするものはありません。"</string>
-    <string name="git_m3_merge_ff_body" formatted="false">"リモートだけが移動したため、ブランチは高速で進みます。新しいコミットはありません。"</string>
+    <string name="git_m3_merge_ff_body" formatted="false">"リモートだけが進んだため、ブランチを fast-forward します。新しいコミットは作成されません。"</string>
     <string name="git_m3_merge_in_progress" formatted="false">"マージ進行中"</string>
     <string name="git_m3_merge_into">"%1$s にマージ"</string>
     <string name="git_m3_merge_locally" formatted="false">"ローカルでマージ"</string>
@@ -840,7 +840,7 @@
     <string name="git_m3_never_fetched" formatted="false">"まだ取得されていません"</string>
     <string name="git_m3_new_branch" formatted="false">"新しいブランチ"</string>
     <string name="git_m3_new_on_remote" formatted="false">"リモートに新規"</string>
-    <string name="git_m3_new_on_remote_body">"プルは高速進行で%1$sに一致させます。この電話のデータは失われません。"</string>
+    <string name="git_m3_new_on_remote_body">"プルすると %1$s が fast-forward されてリモートに一致します。この電話のデータは失われません。"</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"リモートには手元にないコミットがあります。"</string>
     <string name="git_m3_new_tag" formatted="false">"新しいタグ"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"バックアップなしでは、この電話のGitの履歴は完全に削除されます。GitHubにあるコミットは安全です。"</string>
@@ -866,12 +866,12 @@
     <string name="git_m3_plain_folder">"%1$s は今や単なるフォルダです。"</string>
     <string name="git_m3_plain_folder_body" formatted="false">"あなたのノートは以前の場所にあります。GitSync.md はこのフォルダを同期しなくなりました。"</string>
     <string name="git_m3_pop" formatted="false">"ポップ"</string>
-    <string name="git_m3_pop_help" formatted="false">"変更を元に戻し、スタッシュを削除します。"</string>
+    <string name="git_m3_pop_help" formatted="false">"変更を戻してスタッシュを削除します。"</string>
     <string name="git_m3_popped_toast">"%1$s をポップしました。あなたの変更は戻っています。"</string>
     <string name="git_m3_previously_added" formatted="false">"以前追加した項目"</string>
     <string name="git_m3_pull_n">"↓%1$d をプルする"</string>
     <string name="git_m3_pull_sub" formatted="false">"Fast-forward のみ"</string>
-    <string name="git_m3_pull_sub_blocked" formatted="false">"高速進行のみ。現在できません：両方の側が動きました"</string>
+    <string name="git_m3_pull_sub_blocked" formatted="false">"fast-forward のみ。現在は実行できません：両方に新しい変更があります"</string>
     <string name="git_m3_pulls_from">"%1$s のプル元とプッシュ先"</string>
     <string name="git_m3_push" formatted="false">"プッシュ"</string>
     <string name="git_m3_push_n">"↑%1$d をプッシュする"</string>
@@ -886,7 +886,7 @@
     <string name="git_m3_rebase_aborted" formatted="false">"リベースを中止しました"</string>
     <string name="git_m3_rebase_aborted_headline" formatted="false">"開始時の状態に戻りました。"</string>
     <string name="git_m3_rebase_begin_title" formatted="false">"ローカルコミットを書き換えますか？"</string>
-    <string name="git_m3_rebase_blocked_body" formatted="false">"Git にないファイルは次のコミットで上書きされます。安全な場所に移動させ、更新してから再試行してください。すでに再生されたコミットは保持されます。"</string>
+    <string name="git_m3_rebase_blocked_body" formatted="false">"Git にないファイルは次のコミットで上書きされます。安全な場所に移動させ、更新してから再試行してください。再適用済みのコミットは保持されます。"</string>
     <string name="git_m3_rebase_blocked_headline" formatted="false">"チェックアウトがブロックされているため、リベースは待機中です。"</string>
     <string name="git_m3_rebase_conflicts">"コンフリクト · %1$d / %2$d 件解決済み"</string>
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"両側で編集されたファイルでリベースが停止しました。"</string>
@@ -894,9 +894,9 @@
     <string name="git_m3_rebase_in_progress" formatted="false">"リベース中"</string>
     <string name="git_m3_rebase_initial" formatted="false">"リベースで何が動くかを見るために、まずフェッチしてください。"</string>
     <string name="git_m3_rebase_restored">"%1$s を %2$s に復元 · ↑%3$d ↓%4$d"</string>
-    <string name="git_m3_rebase_review_body">"コミットを %1$s の上に再生します。IDは変わることがあります。マージコミットは形を保持します。何もプッシュされません。"</string>
+    <string name="git_m3_rebase_review_body">"コミットを %1$s の上に再適用します。ID は変わることがあります。マージコミットは形を保持します。何もプッシュされません。"</string>
     <string name="git_m3_rebase_sides_note">"リベースでは、Git の “ours” が %1$s、あなたの %2$s が “theirs” になります。"</string>
-    <string name="git_m3_rebase_skip_body">"再生から %1$s を削除します。まず変更を確認してください。これにより、新しい履歴からあなたの作業が消えることがあります。"</string>
+    <string name="git_m3_rebase_skip_body">"%1$s を再適用から除外します。まず変更を確認してください。これにより、新しい履歴からあなたの作業が消えることがあります。"</string>
     <string name="git_m3_rebase_skip_title" formatted="false">"このローカルコミットをスキップしますか？"</string>
     <string name="git_m3_rebase_step">"%1$d / %2$d 件目のコミットで停止しました。"</string>
     <string name="git_m3_rebase_stopped" formatted="false">"リベースがあなたを待っています。"</string>
@@ -955,7 +955,7 @@
     <string name="git_m3_strategy_always" formatted="false">"常にマージコミットを使用"</string>
     <string name="git_m3_strategy_always_help">"%1$s が単に前進できる場合でもマージコミットを作成します。"</string>
     <string name="git_m3_strategy_ff" formatted="false">"Fast-forward のみ"</string>
-    <string name="git_m3_strategy_ff_help">"%1$s が %2$s の直前にある場合にのみマージします。履歴を一直線に保ちます。"</string>
+    <string name="git_m3_strategy_ff_help">"%1$s が %2$s より先に進んでいるだけの場合にのみマージします。履歴を一直線に保ちます。"</string>
     <string name="git_m3_strategy_prefer" formatted="false">"可能なら Fast-forward"</string>
     <string name="git_m3_strategy_prefer_help">"可能な場合は %1$s を前進させます。それ以外の場合はマージコミットを作成します。"</string>
     <string name="git_m3_subtitle">"%1$s · %2$s"</string>
@@ -966,7 +966,7 @@
     <string name="git_m3_tag_pushed">"%1$s をプッシュしました。"</string>
     <string name="git_m3_tag_target">"%1$s 上 · %2$s 上で最新"</string>
     <string name="git_m3_tags" formatted="false">"タグ"</string>
-    <string name="git_m3_tags_note" formatted="false">"コミット＆プッシュはタグを送信しません。タグを GitHub に載せたい時にそれぞれプッシュします。削除はこの電話からタグを削除します。"</string>
+    <string name="git_m3_tags_note" formatted="false">"コミット＆プッシュはタグを送信しません。タグを GitHub に載せたい時にそれぞれプッシュします。削除はこの電話のタグだけを削除します。"</string>
     <string name="git_m3_the_named_remote">"%1$s リモート"</string>
     <string name="git_m3_the_remote" formatted="false">"リモート"</string>
     <string name="git_m3_this_phone" formatted="false">"このスマートフォン"</string>
@@ -1014,7 +1014,7 @@
     <string name="gitops_committed_pushed" formatted="false">"コミットしてプッシュしました"</string>
     <string name="gitops_committed_pushing" formatted="false">"ローカルにコミットしました。プッシュ中…"</string>
     <string name="gitops_committed_ready" formatted="false">"ローカルにコミットしました。いつでもプッシュできます。"</string>
-    <string name="gitops_conflict_batch_choose" formatted="false">"一括解決には自分側か相手側を選んでください"</string>
+    <string name="gitops_conflict_batch_choose" formatted="false">"一括解決にはこちら側か相手側を選んでください"</string>
     <string name="gitops_conflict_changed_draft" formatted="false">"コンフリクトが変更されました。下書きは表示されたままです。残したいテキストをコピーしてから閉じ、現在のコンフリクトを確認してください。"</string>
     <string name="gitops_conflict_not_resolved" formatted="false">"コンフリクトを解決できませんでした"</string>
     <string name="gitops_conflicts_changed" formatted="false">"コンフリクトが変更されました。解決する前に更新してください。"</string>
@@ -1167,7 +1167,7 @@
     <string name="lfs_m3_ext_note_stage" formatted="false">"変更されるのは .gitattributes のみです。ファイルをステージしてポインタに変換してください。"</string>
     <string name="lfs_m3_ext_scope" formatted="false">"すべてのフォルダで現在および将来の一致するファイルをカバーします。大文字と小文字を区別します。"</string>
     <string name="lfs_m3_ext_title" formatted="false">"一致する拡張子を追跡しますか？"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"拡張子ルールが更新されました。.gitattributes ステージとそのファイルをコミットしてください。"</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"拡張子ルールを更新しました。.gitattributes とファイルをステージしてから、コミットしてください。"</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"LFS エンドポイント"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Git リモート"</string>
     <string name="lfs_m3_fact_repository" formatted="false">"リポジトリ"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"別の所有者のロックを強制解除しますか？"</string>
     <string name="lfs_m3_force_warning" formatted="false">"これにより、他の接続によって保持されているロックが解除されます。まず所有者に確認してください。"</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP は暗号化されていません。リポジトリのデータやユーザー名、トークンは送信中に読み取られる可能性があります。可能な場合は HTTPS を使用してください。"</string>
-    <string name="lfs_m3_keep_body" formatted="false">"明示的な正規表現Git ルールを追加します。内容はコミットに含まれます。100 MiB を超えるファイルは依然として LFS が必要です。"</string>
+    <string name="lfs_m3_keep_body" formatted="false">"通常の Git で扱う明示的なルールを追加します。内容はコミットに含まれます。100 MiB を超えるファイルは引き続き LFS が必要です。"</string>
     <string name="lfs_m3_keep_git" formatted="false">"通常の Git に保持"</string>
     <string name="lfs_m3_keep_title" formatted="false">"これらを通常の Git に保持しますか？"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"読み取り専用リスト"</string>
@@ -1327,7 +1327,7 @@
     <string name="m3home_start_with" formatted="false">"開始方法"</string>
     <string name="m3home_sync_all" formatted="false">"すべて同期"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"すべてのプルはすでに実行中です。終了したら再試行してください。"</string>
+    <string name="m3home_sync_busy" formatted="false">"「すべてプル」はすでに実行中です。終了したら再試行してください。"</string>
     <string name="m3home_sync_done">"同期済み · プル %1$d · プッシュ %2$d"</string>
     <string name="m3home_sync_failed">"%1$s の同期に失敗しました"</string>
     <string name="m3home_sync_start_failed" formatted="false">"すべての同期を開始できませんでした。設定でボールトリストを確認してください。"</string>
@@ -1495,39 +1495,39 @@
     <string name="pull_screen" formatted="false">"プル"</string>
     <string name="pullall_m3_again" formatted="false">"すべて再度プル"</string>
     <string name="pullall_m3_attention_blocked" formatted="false">"変更は保持されました。まずローカルの変更をコミットするか、スタッシュしてください。"</string>
-    <string name="pullall_m3_attention_failed" formatted="false">"安全に取得できませんでした。接続とフォルダへのアクセスを確認してください。"</string>
-    <string name="pullall_m3_attention_lfs" formatted="false">"取得完了。一部の Git LFS ファイルはまだダウンロードが必要です。"</string>
+    <string name="pullall_m3_attention_failed" formatted="false">"安全にプルできませんでした。接続とフォルダへのアクセスを確認してください。"</string>
+    <string name="pullall_m3_attention_lfs" formatted="false">"プルしました。一部の Git LFS ファイルはまだダウンロードが必要です。"</string>
     <string name="pullall_m3_background" formatted="false">"バックグラウンドですべてプル"</string>
     <string name="pullall_m3_blocked" formatted="false">"変更は保持されました。まずローカルの変更をコミットするかスタッシュするか、開いている Git 操作を完了してから、再試行してください。"</string>
     <string name="pullall_m3_clear" formatted="false">"バックグラウンド概要を消去"</string>
-    <string name="pullall_m3_clear_body" formatted="false">"これは最新の背景サマリーを削除します。あなたのボールトや設定はそのままです。中断された作業は自動的に再開されません。"</string>
+    <string name="pullall_m3_clear_body" formatted="false">"最新のバックグラウンド実行の概要を削除します。保管庫と設定はそのままです。中断された作業が自動で再開されることはありません。"</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"サマリーをクリア"</string>
     <string name="pullall_m3_clear_title" formatted="false">"バックグラウンド概要を消去しますか？"</string>
     <string name="pullall_m3_complete" formatted="false">"すべてプルが完了しました。保存済みの概要を確認してください。"</string>
     <string name="pullall_m3_control_failed" formatted="false">"それは変わりませんでした。この画面を再度開いてもう一度試してください。"</string>
-    <string name="pullall_m3_counts">"更新済み %1$d · 現在の %2$d · LFS %3$d · ブロック済み %4$d · 失敗 %5$d"</string>
+    <string name="pullall_m3_counts">"更新済み %1$d · 最新 %2$d · LFS %3$d · ブロック %4$d · 失敗 %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"受信する変更はありません"</string>
-    <string name="pullall_m3_empty" formatted="false">"プルするボールトがまだありません。まずはクローンするか追加してください。"</string>
-    <string name="pullall_m3_failed" formatted="false">"すべてのプルがエラーで停止しました。一部のプルは完了している場合があります。再度実行する前にサマリーと各ボールトを確認してください。"</string>
-    <string name="pullall_m3_help" formatted="false">"ホーム画面に「すべて取得」ウィジェットを追加するか、クイック設定にタイルを追加してください。どちらもアプリを開かずに一度だけ実行されます。結果を確認するにはここに戻ってきてください。"</string>
-    <string name="pullall_m3_interrupted" formatted="false">"「すべて取得」が中断され、自動で再開しません。先に取得が完了している場合があります。再実行する前に各ボールトを確認してください。"</string>
-    <string name="pullall_m3_item_failed" formatted="false">"安全に取得できませんでした。接続とフォルダのアクセスを確認し、その後 Git の差異を確認してください。"</string>
-    <string name="pullall_m3_lfs" formatted="false">"取得が完了しました。一部の Git LFS ファイルはまだダウンロードが必要です。再試行するには Git LFS を開いてください。"</string>
+    <string name="pullall_m3_empty" formatted="false">"プルする保管庫がまだありません。まずはクローンするか追加してください。"</string>
+    <string name="pullall_m3_failed" formatted="false">"「すべてプル」がエラーで停止しました。一部のプルは完了している場合があります。再度実行する前にサマリーと各保管庫を確認してください。"</string>
+    <string name="pullall_m3_help" formatted="false">"ホーム画面に「すべてプル」ウィジェットを追加するか、クイック設定にタイルを追加してください。どちらもアプリを開かずに一度だけ実行されます。結果を確認するにはここに戻ってきてください。"</string>
+    <string name="pullall_m3_interrupted" formatted="false">"「すべてプル」が中断されました。自動では再開しません。先にプルが完了している場合があります。再実行する前に各保管庫を確認してください。"</string>
+    <string name="pullall_m3_item_failed" formatted="false">"安全にプルできませんでした。接続とフォルダのアクセスを確認してから、Git で履歴の分岐を確認してください。"</string>
+    <string name="pullall_m3_lfs" formatted="false">"プルしました。一部の Git LFS ファイルはまだダウンロードが必要です。再試行するには Git LFS を開いてください。"</string>
     <string name="pullall_m3_not_run" formatted="false">"未実行"</string>
     <string name="pullall_m3_progress_cd" formatted="false">"「すべてプル」の進行状況"</string>
     <string name="pullall_m3_pulling" formatted="false">"プル中…"</string>
-    <string name="pullall_m3_running" formatted="false">"「すべて取得」はアプリを開かずに実行中です。停止をタップすると他は停止します。"</string>
-    <string name="pullall_m3_scope" formatted="false">"この電話上のすべてのボルトを取得して高速送りします。ステージされていない変更、コミット、プッシュをすべて取り込みます。"</string>
+    <string name="pullall_m3_running" formatted="false">"「すべてプル」はアプリを開かずに実行中です。停止をタップすると残りは実行されません。"</string>
+    <string name="pullall_m3_scope" formatted="false">"この電話のすべての保管庫をフェッチして fast-forward します。「すべてプル」が変更をステージ、コミット、プッシュすることはありません。"</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"ショートカット"</string>
     <string name="pullall_m3_source_tile" formatted="false">"タイル"</string>
     <string name="pullall_m3_source_widget" formatted="false">"ウィジェット"</string>
     <string name="pullall_m3_start" formatted="false">"すべてプル"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"すべてのプルを開始できませんでした。ボルトの設定を確認して、再試行してください。"</string>
+    <string name="pullall_m3_start_failed" formatted="false">"「すべてプル」を開始できませんでした。保管庫の設定を確認して、再試行してください。"</string>
     <string name="pullall_m3_stop" formatted="false">"すべてプルを停止"</string>
-    <string name="pullall_m3_stopped" formatted="false">"停止しました。すでにプル中のボルトが完了した可能性があるため、再試行する前にステータスを確認してください。残りは開始されませんでした。"</string>
+    <string name="pullall_m3_stopped" formatted="false">"停止しました。プル中だった保管庫は完了している可能性があるため、再試行する前にステータスを確認してください。残りは開始されませんでした。"</string>
     <string name="pullall_m3_stopping" formatted="false">"この保管庫の後に停止します…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"ウィジェットとクイック設定タイル"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nすべてをプル"</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nすべてプル"</string>
     <string name="pullall_m3_title" formatted="false">"すべてプル"</string>
     <string name="pullall_m3_unreadable" formatted="false">"保存されたバックグラウンドの概要を読み取ることができず、保持されました。別のバックグラウンド実行を開始する前にクリアしてください。"</string>
     <string name="pullall_m3_updated" formatted="false">"リモートから更新済み"</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_m3_bg_run_review">"%1$s をレビューする必要があります"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s をスキップしました: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s Wi-Fi待ち"</string>
-    <string name="settings_m3_bg_vault_missing" formatted="false">"フォルダは追加されなくなりました。忘れるか、ボールトを再度追加してください。"</string>
+    <string name="settings_m3_bg_vault_missing" formatted="false">"このフォルダは追加されていない状態になりました。登録を解除するか、保管庫をもう一度追加してください。"</string>
     <string name="settings_m3_bg_vault_not_included" formatted="false">"含めない"</string>
     <string name="settings_m3_bg_vaults" formatted="false">"保管庫"</string>
     <string name="settings_m3_bg_wifi" formatted="false">"Wi-Fi で"</string>
@@ -1763,10 +1763,10 @@
     <string name="settings_m3_license_subtitle" formatted="false">"Google Play での買い切り購入"</string>
     <string name="settings_m3_move_action" formatted="false">"Vaultを移動"</string>
     <string name="settings_m3_move_cancel_meta" formatted="false">"古いフォルダーにボールトを残します"</string>
-    <string name="settings_m3_move_confirm_guidance" formatted="false">"移動が終了するまで、Obsidian やその他のアプリを両方のフォルダーに入れないでください。"</string>
+    <string name="settings_m3_move_confirm_guidance" formatted="false">"移動が終わるまで、Obsidian やその他のアプリでどちらのフォルダーも操作しないでください。"</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"元のものはリカバリーコピーとして残ります。"</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"このボールトを移動しますか？"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"これは別のストレージボリュームに跨るため、GitSync.md はすべてのファイルをコピーして確認し、その後あなたが削除するまで元のものを移動リカバリーの下に保持します。"</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"これは別のストレージボリュームにまたがるため、GitSync.md はすべてのファイルをコピーして確認し、削除するまで元のファイルを「移動の復旧」に保持します。"</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"中断したところから再開します"</string>
     <string name="settings_m3_move_from" formatted="false">"から"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"移動が中断されました。見つかったすべてのコピーは、終了するまで保持されます。"</string>
@@ -1792,7 +1792,7 @@
     <string name="settings_m3_obsidian_error" formatted="false">"Obsidian が接続できませんでした。フォルダアクセス、GitHub HTTPS リモート、ボールトのアカウントを確認し、新しい接続を準備してください。"</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"接続されませんでした"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"接続を削除"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md は %1$s のために Obsidian への認証情報の提供を停止します。すでにインポートされた認証情報 Obsidian はそのまま残ります；それらは別途取り消してください。ファイルは元の場所に残ります。"</string>
+    <string name="settings_m3_obsidian_forget_body">"GitSync.md は %1$s の認証情報を Obsidian に渡すのを停止します。Obsidian がすでにインポートした認証情報は残るため、別途取り消してください。ファイルは元の場所に残ります。"</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"この接続を忘れますか？"</string>
     <string name="settings_m3_obsidian_intro" formatted="false">"Obsidian Git プラグインに、このボールトの GitHub アカウントでプッシュおよびプルをさせます。認証情報はコンパニオンプラグイン用に暗号化され、リンクに入れることはありません。"</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"接続を準備"</string>
@@ -1804,7 +1804,7 @@
     <string name="settings_m3_obsidian_req1_title" formatted="false">"Obsidian で同じフォルダを開きます"</string>
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git と GitSync.md Connect は、Obsidian › 設定 で。"</string>
     <string name="settings_m3_obsidian_req2_title" formatted="false">"2つのコミュニティプラグインをオンにする"</string>
-    <string name="settings_m3_obsidian_req3_body" formatted="false">"金庫の接続で選択されたGitHubアカウントを使用する。"</string>
+    <string name="settings_m3_obsidian_req3_body" formatted="false">"保管庫の接続で GitHub アカウントを選択していること。"</string>
     <string name="settings_m3_obsidian_req3_title" formatted="false">"HTTPS GitHubリモートを使用する"</string>
     <string name="settings_m3_obsidian_req4_body" formatted="false">"クレデンシャルのみを渡し、ファイルや履歴は渡さない。"</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"保管庫内は何も変わりません"</string>
@@ -1815,7 +1815,7 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidianを待機中"</string>
     <string name="settings_m3_off" formatted="false">"オフ"</string>
     <string name="settings_m3_on" formatted="false">"オン"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHubのプッシュは、数秒以内にアプリを促します。"</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub にプッシュがあると、数秒以内にアプリに通知が届きます。"</string>
     <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync で即時プル"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward のみ。いつもと違うことがあれば、あなたを待ちます。"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"バックグラウンドでプル"</string>
@@ -1845,19 +1845,19 @@
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"ブラウザタブが開きました。アカウントとアプリがアクセスできるリポジトリを選択してから戻ってください。この画面は戻ると再度確認します。"</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"GitHub で完了"</string>
-    <string name="settings_m3_push_intro" formatted="false">"GitSync.md GitHub App を接続し、GitHub にプッシュすると、この電話に数秒以内に通知が届きます。クリーンなボルトは自動で取得して進めます。通知をタップして再確認してください。"</string>
+    <string name="settings_m3_push_intro" formatted="false">"GitSync.md GitHub App を接続すると、GitHub へのプッシュが数秒以内にこの電話に通知されます。変更のない保管庫は自動でフェッチして fast-forward します。通知をタップすると再確認します。"</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync がしないこと"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"コミット"</string>
-    <string name="settings_m3_push_never_hint" formatted="false">"ローカルの変更と分割履歴がボルトで待っています。"</string>
+    <string name="settings_m3_push_never_hint" formatted="false">"ローカルの変更や分岐した履歴がある場合は、保管庫で対応してください。"</string>
     <string name="settings_m3_push_never_merge" formatted="false">"分割履歴をマージします"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"ブランチを切り替えます"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"変更をアップロードします"</string>
     <string name="settings_m3_push_no_connections" formatted="false">"GitHub のアカウントまたは組織を接続して、どのリポジトリが更新を送信できるかを選択します。"</string>
     <string name="settings_m3_push_open_vault" formatted="false">"保管庫を開く"</string>
-    <string name="settings_m3_push_permission" formatted="false">"Android の設定で GitSync.md の通知を許可し、次にプッシュ同期をオンにしてください。"</string>
+    <string name="settings_m3_push_permission" formatted="false">"Android の設定で GitSync.md の通知を許可してから、Push Sync をオンにしてください。"</string>
     <string name="settings_m3_push_registered" formatted="false">"この電話は通知用に登録されています"</string>
     <string name="settings_m3_push_remove" formatted="false">"削除"</string>
-    <string name="settings_m3_push_remove_body">"プッシュ同期は @%1$s からこの電話への更新ルートを停止します。GitHub App はインストールされたままです。アクセスを変更するかアンインストールするには GitHub の管理を使用してください。"</string>
+    <string name="settings_m3_push_remove_body">"Push Sync は @%1$s からこの電話への更新の配信を停止します。GitHub App はインストールされたままです。アクセスの変更やアンインストールには「GitHubで管理」を使用してください。"</string>
     <string name="settings_m3_push_remove_title" formatted="false">"この接続を削除しますか？"</string>
     <string name="settings_m3_push_result_updated" formatted="false">"GitHub から更新されました"</string>
     <string name="settings_m3_push_stop" formatted="false">"操作を停止"</string>
@@ -1890,7 +1890,7 @@
     <string name="settings_m3_sc_pinned" formatted="false">"固定済み"</string>
     <string name="settings_m3_sc_pull" formatted="false">"プル"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"すべてプル"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"タップするたびに、すべてのボールトを一度ずつプルします。コミットやプッシュは行われません。結果は「すべてプル」で待機します。"</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"タップするたびに、すべての保管庫を一度ずつプルします。コミットやプッシュは行われません。結果は「すべてプル」で確認できます。"</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"すべてのリポジトリをプル"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"アプリを開かずに「すべてプル」"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"取得とfast-forwardのみ"</string>
@@ -1901,7 +1901,7 @@
     <string name="settings_m3_sc_returns_to">"%1$s に戻ります"</string>
     <string name="settings_m3_sc_review_again" formatted="false">"再度確認"</string>
     <string name="settings_m3_sc_revoke" formatted="false">"取り消す"</string>
-    <string name="settings_m3_sc_revoke_body" formatted="false">"Git アクションの実行を停止します。ホーム画面にアイコンが残る場合がありますが、グレーアウトされますので、削除してください。新しいショートカットは再度承認が必要です。"</string>
+    <string name="settings_m3_sc_revoke_body" formatted="false">"Git 操作は実行されなくなります。削除するまで、アイコンがグレー表示でホーム画面に残る場合があります。新しいショートカットには再度承認が必要です。"</string>
     <string name="settings_m3_sc_revoke_link" formatted="false">"リンクの許可を取り消す"</string>
     <string name="settings_m3_sc_revoke_title" formatted="false">"このショートカットを取り消しますか？"</string>
     <string name="settings_m3_sc_revoked" formatted="false">"許可取り消し済み"</string>
@@ -1919,7 +1919,7 @@
     <string name="settings_m3_sc_waiting" formatted="false">"ランチャーを待機中"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"ホーム画面を長押し › ウィジェット › GitSync.md"</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"ウィジェット:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"すべての変更をステージングし、必要に応じてコミットしてからアップロード。コンフリクト、分割履歴、もしくは先に移動されたリモートは停止。アップロード失敗でも新しいコミットは保持される。"</string>
+    <string name="settings_m3_sc_writes" formatted="false">"すべての変更をステージし、必要に応じてコミットしてからアップロードします。コンフリクト、履歴の分岐、リモートが先に進んでいる場合は停止します。アップロードに失敗しても新しいコミットは保持されます。"</string>
     <string name="settings_m3_shortcuts" formatted="false">"ウィジェットとランチャーショートカット"</string>
     <string name="settings_m3_sign_out" formatted="false">"サインアウト"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"SSH サーバー"</string>
@@ -1934,7 +1934,7 @@
     <string name="settings_m3_title" formatted="false">"設定"</string>
     <string name="settings_m3_unlocked" formatted="false">"ロック解除済み"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"朝 Obsidian を開けば、すべてがそろっています。"</string>
-    <string name="settings_m3_upgrade_illustration" formatted="false">"GitHub を使ったロックされた携帯電話の一晩のプルとプッシュ"</string>
+    <string name="settings_m3_upgrade_illustration" formatted="false">"ロックされた電話が夜間に GitHub とプル・プッシュしている様子"</string>
     <string name="settings_m3_upgrade_last_run">"%1$s · プルされた %2$d · プッシュされた %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"ロックされた携帯電話"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"GitSync.md に含まれています。Android はバックグラウンド作業がいつ実行されるかを決定します；それはベストエフォートです。バッテリーセーバーはそれを遅らせることがあります。"</string>
@@ -1966,14 +1966,14 @@
     <string name="settings_m3_vault_remove" formatted="false">"保管庫を削除…"</string>
     <string name="settings_m3_vault_remove_action" formatted="false">"削除"</string>
     <string name="settings_m3_vault_remove_delete" formatted="false">"保管庫とファイルを削除…"</string>
-    <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md が表示されなくなります。フォルダは GitSync.md によって管理されていないため、そのファイルと Git の履歴はそのままの場所に残ります。"</string>
+    <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md での表示がなくなります。このフォルダは GitSync.md が管理しているものではないため、ファイルと Git の履歴はそのまま残ります。"</string>
     <string name="settings_m3_vault_remove_title" formatted="false">"このボールトを削除しますか？"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"ホームに追加"</string>
     <string name="settings_m3_vault_shortcut_sub" formatted="false">"ワンタップでプルまたはコミット＆プッシュ"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"追跡を解除 — ファイルは残す"</string>
     <string name="settings_m3_vault_title" formatted="false">"保管庫設定"</string>
     <string name="settings_m3_whats_new" formatted="false">"新機能"</string>
-    <string name="settings_m3_whats_new_hint" formatted="false">"これはアップデート後に一度だけ表示されます。いつでもここで見つけることができます。"</string>
+    <string name="settings_m3_whats_new_hint" formatted="false">"これはアップデート後にも一度表示されます。ここでいつでも確認できます。"</string>
     <string name="settings_m3_whats_new_subtitle">"%1$s のリリースノート"</string>
     <string name="shortcut_background_attention" formatted="false">"ショートカットの確認が必要です。再試行する前にリポジトリの操作を開き、状態を確認してください。"</string>
     <string name="shortcut_background_channel" formatted="false">"ショートカットの操作"</string>
@@ -2499,13 +2499,13 @@
     <string name="widget_m3_days_ago">"%1$d 日前"</string>
     <string name="widget_m3_hours_ago">"%1$d時間前"</string>
     <string name="widget_m3_in_sync" formatted="false">"同期済み"</string>
-    <string name="widget_m3_list_description" formatted="false">"各金庫がプッシュするものと、すべてプルするボタン"</string>
+    <string name="widget_m3_list_description" formatted="false">"各保管庫のプッシュ対象と、「すべてプル」ボタン"</string>
     <string name="widget_m3_list_name" formatted="false">"保管庫"</string>
     <string name="widget_m3_minutes_ago">"%1$d分前"</string>
-    <string name="widget_m3_no_vaults" formatted="false">"まだ金庫はありません。GitSync.md を開いて追加してください。"</string>
+    <string name="widget_m3_no_vaults" formatted="false">"まだ保管庫はありません。GitSync.md を開いて追加してください。"</string>
     <string name="widget_m3_now" formatted="false">"今"</string>
     <string name="widget_m3_pull_all_repositories" formatted="false">"すべてのリポジトリをプル"</string>
-    <string name="widget_m3_vault_description" formatted="false">"1つの金庫とプッシュする変更の数"</string>
+    <string name="widget_m3_vault_description" formatted="false">"1つの保管庫と、プッシュする変更の数"</string>
     <string name="widget_m3_vault_missing" formatted="false">"この保管庫はこの電話にはもうありません。"</string>
     <string name="widget_m3_vault_name" formatted="false">"保管庫"</string>
     <string name="widget_m3_vault_widget" formatted="false">"保管庫ウィジェット"</string>
@@ -2540,40 +2540,40 @@
         <item quantity="other">"%1$s このタブレットの変更"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="other">"%1$d の変更をコミット"</item>
+        <item quantity="other">"%1$d 件の変更をコミット"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
-        <item quantity="other">"%1$s と %2$d の競合が残っています"</item>
+        <item quantity="other">"%1$s をマージ中 · 残りの競合 %2$d 件"</item>
     </plurals>
     <plurals name="adaptive_merging_left_plain">
-        <item quantity="other">"マージ中 · %1$d の競合が残っています"</item>
+        <item quantity="other">"マージ中 · 残りの競合 %1$d 件"</item>
     </plurals>
     <plurals name="adaptive_split_editing">
-        <item quantity="other">"%1$d が編集中"</item>
+        <item quantity="other">"%1$d 件を編集中"</item>
     </plurals>
     <plurals name="adaptive_split_live">
         <item quantity="other">"%1$s 変更 · ライブ"</item>
     </plurals>
     <plurals name="adaptive_vaults_need_you">
-        <item quantity="other">"%1$d が必要です"</item>
+        <item quantity="other">"%1$d 件が対応待ち"</item>
     </plurals>
     <plurals name="add_accounts_signed_in">
-        <item quantity="other">"設定 · %1$d がサインイン済み"</item>
+        <item quantity="other">"設定 · %1$d 件サインイン済み"</item>
     </plurals>
     <plurals name="add_clone_files">
-        <item quantity="other">"%1$d のファイル"</item>
+        <item quantity="other">"%1$d ファイル"</item>
     </plurals>
     <plurals name="add_clone_lfs_files">
-        <item quantity="other">"%1$d のファイル"</item>
+        <item quantity="other">"%1$d ファイル"</item>
     </plurals>
     <plurals name="add_local_folders">
-        <item quantity="other">"%1$d のフォルダー"</item>
+        <item quantity="other">"%1$d フォルダー"</item>
     </plurals>
     <plurals name="add_way_github_repos">
-        <item quantity="other">"%1$d のリポジトリ · 非公開含む"</item>
+        <item quantity="other">"%1$d 件のリポジトリ · 非公開含む"</item>
     </plurals>
     <plurals name="add_way_github_repos_public">
-        <item quantity="other">"%1$d のリポジトリ"</item>
+        <item quantity="other">"%1$d 件のリポジトリ"</item>
     </plurals>
     <plurals name="dialogs_error_merge_conflicts">
         <item quantity="one">"マージに未解決のコンフリクトが %1$d 件あります。\n\nマージを完了する前に解決してください。"</item>
@@ -2587,19 +2587,19 @@
         <item quantity="other">"%1$d 行が変更されました"</item>
     </plurals>
     <plurals name="files_m3_items">
-        <item quantity="other">"%1$d の項目"</item>
+        <item quantity="other">"%1$d 項目"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
-        <item quantity="other">"%1$d が %2$s に新しいコミットがあります。この電話にはまだプッシュされていないコミットがあります。「変更」タブを開いてそれらを取り込みます。"</item>
+        <item quantity="other">"%2$s に新しいコミットが %1$d 件あり、この電話には未プッシュのコミットがあります。「変更」タブを開いて取り込んでください。"</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
-        <item quantity="other">"%1$d が %2$s に新しいコミットがあります。「変更」タブでローカルの変更をコミットするか破棄してから、再度同期してください。"</item>
+        <item quantity="other">"%2$s に新しいコミットが %1$d 件あります。「変更」タブでローカルの変更をコミットするか破棄してから、再度同期してください。"</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
-        <item quantity="other">"%1$s に切り替えると、この電話上のファイルが置き換えられます。%2$d の未コミットの変更にはまず安全な場所が必要です。"</item>
+        <item quantity="other">"%1$s に切り替えると、この電話上のファイルが置き換えられます。%2$d 件の未コミットの変更は、先に安全な場所へ退避する必要があります。"</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
-        <item quantity="other">"%1$d のコミットは %2$s にはありません"</item>
+        <item quantity="other">"%2$s にないコミット %1$d 件"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
         <item quantity="other">"解決が必要な競合が %1$d 件あります。"</item>
@@ -2608,25 +2608,25 @@
         <item quantity="other">"リベースを続行 · あと %1$d を解決"</item>
     </plurals>
     <plurals name="git_m3_dirty_note">
-        <item quantity="other">"%1$d の変更はまだコミットされていません。ブランチを切り替える前にコミットするか、スタッシュしてください。"</item>
+        <item quantity="other">"%1$d 件の変更がまだコミットされていません。ブランチを切り替える前にコミットするか、スタッシュしてください。"</item>
     </plurals>
     <plurals name="git_m3_files">
-        <item quantity="other">"%1$d のファイル"</item>
+        <item quantity="other">"%1$d ファイル"</item>
     </plurals>
     <plurals name="git_m3_n_branches">
         <item quantity="other">"%1$d ブランチ"</item>
     </plurals>
     <plurals name="git_m3_n_commits_history">
-        <item quantity="other">"%1$d の履歴コミット"</item>
+        <item quantity="other">"履歴のコミット %1$d 件"</item>
     </plurals>
     <plurals name="git_m3_n_stashes">
-        <item quantity="other">"%1$d のスタッシュ"</item>
+        <item quantity="other">"%1$d 件のスタッシュ"</item>
     </plurals>
     <plurals name="git_m3_n_tags">
         <item quantity="other">"%1$d タグ"</item>
     </plurals>
     <plurals name="git_m3_notes_attachments">
-        <item quantity="other">"%1$d のノートと添付ファイル"</item>
+        <item quantity="other">"ノートと添付ファイル %1$d 件"</item>
     </plurals>
     <plurals name="git_m3_push_commits">
         <item quantity="other">"%1$d コミットをプッシュ"</item>
@@ -2641,16 +2641,16 @@
         <item quantity="other">"あなたの %1$d コミットをリモートの上に置きます。"</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="other">"%1$d の変更をスタッシュ"</item>
+        <item quantity="other">"%1$d 件の変更をスタッシュ"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
-        <item quantity="other">"%1$d の変更を stash@{0} としてスタッシュしました。"</item>
+        <item quantity="other">"%1$d 件の変更を stash@{0} としてスタッシュしました。"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
         <item quantity="other">"%1$s コミットされていない変更"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_plain">
-        <item quantity="other">"%1$d コミットされていない編集、プレーンファイルとして"</item>
+        <item quantity="other">"未コミットの編集 %1$d 件（プレーンファイル）"</item>
     </plurals>
     <plurals name="gitops_merge_stopped_conflicts">
         <item quantity="one">"マージ停止: %1$s（コンフリクト %2$d 件）"</item>
@@ -2698,13 +2698,13 @@
         <item quantity="other">"%1$d 保管庫が待機中です。"</item>
     </plurals>
     <plurals name="m3home_badge_edited">
-        <item quantity="other">"%1$d が編集しました"</item>
+        <item quantity="other">"%1$d 件編集"</item>
     </plurals>
     <plurals name="m3home_headline_attention">
         <item quantity="other">"%1$d 保管庫"</item>
     </plurals>
     <plurals name="m3home_headline_attention_accent">
-        <item quantity="other">"%1$s あなたを必要としています。"</item>
+        <item quantity="other">"%1$s が対応を待っています。"</item>
     </plurals>
     <plurals name="m3home_headline_ready">
         <item quantity="other">"%1$d 保管庫"</item>
@@ -2720,13 +2720,13 @@
         <item quantity="other">"%1$d コミットがバックグラウンドで取得されました。"</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="other">"%1$d の %2$s からのコミットがバックグラウンドで取り込まれました。"</item>
+        <item quantity="other">"%2$s からのコミット %1$d 件をバックグラウンドでプルしました。"</item>
     </plurals>
     <plurals name="pullall_m3_checked_repositories">
-        <item quantity="other">"%2$d のリポジトリ %1$d 件を確認しました"</item>
+        <item quantity="other">"%2$d 件中 %1$d 件のリポジトリを確認しました"</item>
     </plurals>
     <plurals name="pullall_m3_checked_vaults">
-        <item quantity="other">"%2$d のボールト %1$d 件を確認しました"</item>
+        <item quantity="other">"%2$d 件中 %1$d 件の保管庫を確認しました"</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
         <item quantity="other">"リモートから更新 · ↓%1$d コミット"</item>
@@ -2761,7 +2761,7 @@
         <item quantity="other">"%1$d ボールト、新しいものはありません"</item>
     </plurals>
     <plurals name="settings_m3_debug_errors_day">
-        <item quantity="other">"過去24時間の %1$d エラー"</item>
+        <item quantity="other">"過去24時間のエラー %1$d 件"</item>
     </plurals>
     <plurals name="settings_m3_entries">
         <item quantity="other">"%1$d エントリ"</item>
@@ -2770,10 +2770,10 @@
         <item quantity="other">"GitHub 接続 %1$d 件 · オン"</item>
     </plurals>
     <plurals name="settings_m3_push_local_changes">
-        <item quantity="other">"この電話での %1$d ローカル変更"</item>
+        <item quantity="other">"この電話のローカル変更 %1$d 件"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="other">"全てをプルウィジェット · %1$d ショートカット"</item>
+        <item quantity="other">"「すべてプル」ウィジェット · ショートカット %1$d 件"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
         <item quantity="other">"設定 · %1$d サーバー"</item>
@@ -2793,7 +2793,7 @@
         <item quantity="other">"%1$d を破棄"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
-        <item quantity="other">"%1$d の変更を破棄しますか？"</item>
+        <item quantity="other">"%1$d 件の変更を破棄しますか？"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
         <item quantity="other">"−%1$d 行"</item>

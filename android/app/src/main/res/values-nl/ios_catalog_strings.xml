@@ -123,7 +123,7 @@
     <string name="adaptive_pull" formatted="false">"Pullen"</string>
     <string name="adaptive_pull_then_push" formatted="false">"Pull, dan push"</string>
     <string name="adaptive_push" formatted="false">"Pushen"</string>
-    <string name="adaptive_rejected" formatted="false">"De remote is verder gegaan. Haal eerst zijn commits op, push daarna die van jou."</string>
+    <string name="adaptive_rejected" formatted="false">"De remote is verdergegaan. Pull eerst de commits daarvan en push daarna die van jou."</string>
     <string name="adaptive_review_first" formatted="false">"Eerst controleren"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Automatisch committen wanneer ik 2 minuten pauzeer"</string>
     <string name="adaptive_split_committed">"↑%1$d gecommit"</string>
@@ -219,7 +219,7 @@
     <string name="add_clone_lfs_review" formatted="false">"Git LFS controleren"</string>
     <string name="add_clone_location" formatted="false">"Locatie van kloon"</string>
     <string name="add_clone_new_folder" formatted="false">"Nieuwe map"</string>
-    <string name="add_clone_nothing_yet" formatted="false">"Er wordt niets gedownload totdat je op Clonen tikt."</string>
+    <string name="add_clone_nothing_yet" formatted="false">"Er wordt niets gedownload totdat je op Klonen tikt."</string>
     <string name="add_clone_percent">"%1$d%%"</string>
     <string name="add_clone_preparing" formatted="false">"Verbinden"</string>
     <string name="add_clone_receiving" formatted="false">"Objecten ontvangen"</string>
@@ -268,9 +268,9 @@
     <string name="add_local_in">"in %1$s"</string>
     <string name="add_local_interrupted" formatted="false">"Onderbroken klonen"</string>
     <string name="add_local_interrupted_body" formatted="false">"Probeer deze kloon opnieuw toe te voegen nadat je de map en verbinding hebt beoordeeld. Bestaande bestanden blijven behouden."</string>
-    <string name="add_local_intro" formatted="false">"Zoek Git werkende kopieën die al op deze telefoon staan, zoals een Obsidian kluismap, en voeg ze toe zonder opnieuw te kopiëren. Het later verwijderen van een item houdt de bestanden."</string>
+    <string name="add_local_intro" formatted="false">"Zoek Git-werkkopieën die al op deze telefoon staan, zoals een Obsidian-kluismap, en voeg ze toe zonder opnieuw te klonen. Als je later een item verwijdert, blijven de bestanden bewaard."</string>
     <string name="add_local_none_added" formatted="false">"Nog geen repositories toegevoegd."</string>
-    <string name="add_local_none_body">"Niets in %1$s had een .git map. Probeer de map die je notitie-app gebruikt, of kopieer van GitHub."</string>
+    <string name="add_local_none_body">"Niets in %1$s had een .git-map. Probeer de map die je notitie-app gebruikt, of kloon vanaf GitHub."</string>
     <string name="add_local_none_title" formatted="false">"Geen werkende kopieën gevonden"</string>
     <string name="add_local_previous" formatted="false">"Eerder toegevoegd"</string>
     <string name="add_local_scan_app" formatted="false">"Appmappen scannen"</string>
@@ -310,7 +310,7 @@
     <string name="add_publish_check" formatted="false">"Oorspronkelijke bestemming controleren"</string>
     <string name="add_publish_choose" formatted="false">"Kies een map"</string>
     <string name="add_publish_confirm" formatted="false">"Publiceren"</string>
-    <string name="add_publish_confirm_body">"Dit maakt %1$s als een %2$s-repo en uploadt de opgeslagen eerste commit. Houd de app open. Een herhaalde poging controleert deze bestemming en maakt nooit een tweede commit."</string>
+    <string name="add_publish_confirm_body">"Dit maakt %1$s aan als repository (%2$s) en uploadt de opgeslagen eerste commit. Houd de app open. Een herhaalde poging controleert deze bestemming en maakt nooit een tweede commit."</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"Deze opgeslagen commit publiceren?"</string>
     <string name="add_publish_continue" formatted="false">"Opgeslagen publicatie voortzetten"</string>
@@ -386,7 +386,7 @@
     <string name="add_signin_head_1" formatted="false">"Uw notities."</string>
     <string name="add_signin_head_2" formatted="false">"Echte git."</string>
     <string name="add_signin_head_3" formatted="false">"Altijd in de pas."</string>
-    <string name="add_signin_rail" formatted="false">"Deze telefoon en GitHub bijeenkomst op één synchronisatiepunt"</string>
+    <string name="add_signin_rail" formatted="false">"Deze telefoon en GitHub komen samen in één synchronisatiepunt"</string>
     <string name="add_signin_sample" formatted="false">"Voorbeeldrepository proberen"</string>
     <string name="add_signin_sample_busy" formatted="false">"Voorbeeld openen…"</string>
     <string name="add_signin_sample_hint" formatted="false">"Echt Git, offline. Geen account nodig."</string>
@@ -729,7 +729,7 @@
     <string name="git_m3_both_edited_file" formatted="false">"Beide kanten hebben dit bestand bewerkt."</string>
     <string name="git_m3_both_edited_section">"Beide kanten hebben “%1$s” bewerkt."</string>
     <string name="git_m3_both_moved" formatted="false">"Beide kanten zijn veranderd"</string>
-    <string name="git_m3_both_moved_body">"Alleen fast-forwards ophalen, dus het kan deze niet combineren. Merge behoudt beide geschiedenissen. Rebase zet je %1$d commits bovenop."</string>
+    <string name="git_m3_both_moved_body">"Pull doet alleen een fast-forward en kan deze dus niet combineren. Merge behoudt beide geschiedenissen. Rebase zet je %1$d commits bovenop."</string>
     <string name="git_m3_both_moved_headline" formatted="false">"De remote is verdergegaan terwijl u schreef."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"Beide kanten hebben dit bestand bewerkt."</string>
     <string name="git_m3_branch_name" formatted="false">"Branchnaam"</string>
@@ -762,7 +762,7 @@
     <string name="git_m3_delete_normal" formatted="false">"Normaal"</string>
     <string name="git_m3_delete_normal_help" formatted="false">"Verwijdert de branch alleen als de commits al zijn samengevoegd."</string>
     <string name="git_m3_delete_tag" formatted="false">"Tag verwijderen"</string>
-    <string name="git_m3_delete_tag_body">"Het label verdwijnt van deze telefoon. Commit %1$s blijft, en een kopie die al naar GitHub is gepusht, wordt niet aangeraakt."</string>
+    <string name="git_m3_delete_tag_body">"De tag verdwijnt van deze telefoon. Commit %1$s blijft, en een kopie die al naar GitHub is gepusht, wordt niet aangeraakt."</string>
     <string name="git_m3_delete_tag_cd">"Tag %1$s verwijderen"</string>
     <string name="git_m3_delete_tag_title">"\"%1$s\" verwijderen?"</string>
     <string name="git_m3_deleted_here_edited_there" formatted="false">"Deze telefoon heeft het verwijderd. Aan de andere kant is het bewerkt."</string>
@@ -819,14 +819,14 @@
     <string name="git_m3_merge_author">"Samenvoegingsauteur: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"Uw commits behouden hun ID’s. Omdat beide zijden bewogen, maakt dit een merge-commit. Bestanden die aan beide kanten zijn bewerkt, kunnen vereisen dat u een keuze maakt."</string>
     <string name="git_m3_merge_current_body" formatted="false">"Beide zijden komen overeen. Er is niets om samen te voegen."</string>
-    <string name="git_m3_merge_ff_body" formatted="false">"Alleen de externe kant is vooruitgegaan, dus dit voert uw branch snel door. Er wordt niets nieuws gecommit."</string>
+    <string name="git_m3_merge_ff_body" formatted="false">"Alleen de remote is vooruitgegaan, dus dit fast-forwardt uw branch. Er wordt niets nieuws gecommit."</string>
     <string name="git_m3_merge_in_progress" formatted="false">"Samenvoeging in uitvoering"</string>
     <string name="git_m3_merge_into">"Samenvoegen in %1$s"</string>
     <string name="git_m3_merge_locally" formatted="false">"Lokaal samenvoegen"</string>
     <string name="git_m3_merge_message">"%1$s mergen"</string>
     <string name="git_m3_merge_named">"%1$s mergen"</string>
     <string name="git_m3_merge_pause_note" formatted="false">"Als beide takken hetzelfde bestand hebben gewijzigd, pauzeert de samenvoeging zodat je kunt kiezen wat je wilt behouden in Git."</string>
-    <string name="git_m3_merge_push_body">"Werkt %1$s bij met %2$s, en duwt vervolgens naar %3$s. Conflicten stoppen het pushen. Als de remote dit niet bevestigt, blijft de samenvoeging op deze telefoon en kun je het opnieuw proberen."</string>
+    <string name="git_m3_merge_push_body">"Werkt %1$s bij met %2$s en pusht vervolgens naar %3$s. Conflicten stoppen het pushen. Als de remote dit niet bevestigt, blijft de samenvoeging op deze telefoon en kun je het opnieuw proberen."</string>
     <string name="git_m3_merge_push_only_body" formatted="false">"Niets nieuws op de remote. Samenvoegen en pushen verstuurt je commits."</string>
     <string name="git_m3_merge_push_title" formatted="false">"Samenvoegen en pushen?"</string>
     <string name="git_m3_merge_ready" formatted="false">"Alle conflicten opgelost. Voltooi de samenvoeging."</string>
@@ -840,7 +840,7 @@
     <string name="git_m3_never_fetched" formatted="false">"nog niet opgehaald"</string>
     <string name="git_m3_new_branch" formatted="false">"Nieuwe branch"</string>
     <string name="git_m3_new_on_remote" formatted="false">"Nieuw op de remote"</string>
-    <string name="git_m3_new_on_remote_body">"Pull brengt %1$s snel bij om overeen te komen. Niets op deze telefoon gaat verloren."</string>
+    <string name="git_m3_new_on_remote_body">"Pull werkt %1$s via fast-forward bij. Niets op deze telefoon gaat verloren."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"De remote heeft commits die jij niet hebt."</string>
     <string name="git_m3_new_tag" formatted="false">"Nieuwe tag"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"Zonder een back-up wordt de Git geschiedenis van deze telefoon permanent verwijderd. Commits die al op GitHub staan, blijven veilig."</string>
@@ -924,7 +924,7 @@
     <string name="git_m3_result_merged" formatted="false">"De wijzigingen van de andere kant zijn opgenomen."</string>
     <string name="git_m3_result_merged_kicker" formatted="false">"Samengevoegd"</string>
     <string name="git_m3_result_push_confirmed" formatted="false">"GitHub heeft dit commit bevestigd."</string>
-    <string name="git_m3_result_push_unconfirmed" formatted="false">"De remote heeft de push niet bevestigd. Opnieuw proberen stuurt hetzelfde commit zonder opnieuw te mergen."</string>
+    <string name="git_m3_result_push_unconfirmed" formatted="false">"De remote heeft de push niet bevestigd. Opnieuw proberen stuurt dezelfde commit zonder opnieuw te mergen."</string>
     <string name="git_m3_result_saved_locally" formatted="false">"Mergecommit lokaal opgeslagen."</string>
     <string name="git_m3_result_unconfirmed" formatted="false">"Hier opgeslagen. Push is niet voltooid."</string>
     <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Samengevoegd · niet gepusht"</string>
@@ -966,7 +966,7 @@
     <string name="git_m3_tag_pushed">"%1$s gepusht."</string>
     <string name="git_m3_tag_target">"op %1$s · laatste op %2$s"</string>
     <string name="git_m3_tags" formatted="false">"Tags"</string>
-    <string name="git_m3_tags_note" formatted="false">"Commit &amp; push stuurt geen tags. Push er één wanneer je het op GitHub wilt hebben. Verwijderen verwijdert een tag alleen van deze telefoon."</string>
+    <string name="git_m3_tags_note" formatted="false">"Commit &amp; push stuurt geen tags. Push elke tag afzonderlijk wanneer je die op GitHub wilt hebben. Verwijderen verwijdert een tag alleen van deze telefoon."</string>
     <string name="git_m3_the_named_remote">"De %1$s remote"</string>
     <string name="git_m3_the_remote" formatted="false">"de remote"</string>
     <string name="git_m3_this_phone" formatted="false">"deze telefoon"</string>
@@ -983,7 +983,7 @@
     <string name="git_m3_uncommitted_plain_any" formatted="false">"Niet-gecommitteerde bewerkingen, als gewone bestanden"</string>
     <string name="git_m3_unresolved" formatted="false">"Onopgelost"</string>
     <string name="git_m3_update" formatted="false">"bijwerken"</string>
-    <string name="git_m3_upstream_body">"Kies van waar %1$s haalt en waar het naar pusht. Bestanden, commits en opgeslagen verbindingen blijven hetzelfde."</string>
+    <string name="git_m3_upstream_body">"Kies waarvandaan %1$s pullt en waarnaartoe het pusht. Bestanden, commits en opgeslagen verbindingen blijven hetzelfde."</string>
     <string name="git_m3_upstream_help" formatted="false">"Zonder een upstream, weten pull en push niet waarheen te gaan."</string>
     <string name="git_m3_use_branch">"Gebruik de %1$s versie"</string>
     <string name="git_m3_use_edited" formatted="false">"Gebruik mijn bewerkte versie"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"Vergrendeling van een andere eigenaar geforceerd vrijgeven?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"Dit verwijdert een vergrendeling die door een andere verbinding wordt gehouden. Controleer eerst bij de eigenaar."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP is niet versleuteld. Repositorygegevens en elke gebruikersnaam of token kunnen tijdens transport worden gelezen. Gebruik HTTPS waar mogelijk."</string>
-    <string name="lfs_m3_keep_body" formatted="false">"Voeg expliciete reguliere-Git-regels toe. De inhoud gaat in je commits. Bestanden groter dan 100 MiB hebben nog steeds LFS nodig."</string>
+    <string name="lfs_m3_keep_body" formatted="false">"Voegt expliciete reguliere-Git-regels toe. De inhoud gaat in je commits. Bestanden groter dan 100 MiB hebben nog steeds LFS nodig."</string>
     <string name="lfs_m3_keep_git" formatted="false">"Bewaar in reguliere Git"</string>
     <string name="lfs_m3_keep_title" formatted="false">"Deze in reguliere Git bewaren?"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"Alleen-lezen tonen"</string>
@@ -1189,7 +1189,7 @@
     <string name="lfs_m3_needs_choice" formatted="false">"Vereist een tracking-keuze"</string>
     <string name="lfs_m3_no_lockable" formatted="false">"Geen ontgrendelde vergrendelbare bestanden."</string>
     <string name="lfs_m3_no_tracked" formatted="false">"Er zijn nog geen bestanden opgeslagen in LFS op deze branch."</string>
-    <string name="lfs_m3_not_shared" formatted="false">"Je GitHub aanmelding wordt niet gedeeld met deze server. Gescheiden referenties zijn versleuteld op deze telefoon. Beheer ze in Instellingen › LFS-eindpunten."</string>
+    <string name="lfs_m3_not_shared" formatted="false">"Je GitHub-aanmelding wordt niet gedeeld met deze server. Aparte inloggegevens worden versleuteld op deze telefoon bewaard. Beheer ze in Instellingen › LFS-eindpunten."</string>
     <string name="lfs_m3_ok" formatted="false">"OK"</string>
     <string name="lfs_m3_owned_here" formatted="false">"Eigendom van deze verbinding"</string>
     <string name="lfs_m3_owner">"Eigenaar: %1$s"</string>
@@ -1327,7 +1327,7 @@
     <string name="m3home_start_with" formatted="false">"Beginnen met"</string>
     <string name="m3home_sync_all" formatted="false">"Alles synchroniseren"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"Alles ophalen is al bezig. Probeer het opnieuw als het klaar is."</string>
+    <string name="m3home_sync_busy" formatted="false">"Alles pullen is al bezig. Probeer het opnieuw als het klaar is."</string>
     <string name="m3home_sync_done">"Gesynchroniseerd · opgehaald %1$d · gepusht %2$d"</string>
     <string name="m3home_sync_failed">"Kon %1$s niet synchroniseren"</string>
     <string name="m3home_sync_start_failed" formatted="false">"Alles synchroniseren kon niet starten. Controleer je kluislijst in Instellingen."</string>
@@ -1477,57 +1477,57 @@
     <string name="publication_work_save" formatted="false">"Beoordeling opslaan…"</string>
     <string name="pull_all_attention" formatted="false">"Pull voltooid; sommige LFS-inhoud moet nog worden gedownload. Open Git LFS om het opnieuw te proberen."</string>
     <string name="pull_all_back" formatted="false">"Terug"</string>
-    <string name="pull_all_background_attention" formatted="false">"Alles ophalen heeft aandacht nodig. Tik om het opgeslagen overzicht te bekijken."</string>
-    <string name="pull_all_background_busy" formatted="false">"Alles ophalen is al bezig. Open Alles ophalen om te stoppen of de voortgang te bekijken."</string>
-    <string name="pull_all_background_complete" formatted="false">"Alles ophalen is voltooid. Bekijk het opgeslagen overzicht."</string>
+    <string name="pull_all_background_attention" formatted="false">"Alles pullen heeft aandacht nodig. Tik om het opgeslagen overzicht te bekijken."</string>
+    <string name="pull_all_background_busy" formatted="false">"Alles pullen is al bezig. Open Alles pullen om te stoppen of de voortgang te bekijken."</string>
+    <string name="pull_all_background_complete" formatted="false">"Alles pullen is voltooid. Bekijk het opgeslagen overzicht."</string>
     <string name="pull_all_background_counts">"Bijgewerkt: %1$d · Actueel: %2$d · LFS-aandacht: %3$d · Geblokkeerd: %4$d · Mislukt: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"Alles ophalen wordt uitgevoerd zonder de app te openen. Kies Stoppen om de overige repositories niet meer te starten."</string>
-    <string name="pull_all_background_title" formatted="false">"Alles op de achtergrond ophalen"</string>
+    <string name="pull_all_background_running" formatted="false">"Alles pullen wordt uitgevoerd zonder de app te openen. Kies Stoppen om de overige repositories niet meer te starten."</string>
+    <string name="pull_all_background_title" formatted="false">"Alles pullen op de achtergrond"</string>
     <string name="pull_all_current" formatted="false">"Geen inkomende wijzigingen"</string>
-    <string name="pull_all_empty" formatted="false">"Geen lokale repositories om op te halen. Kloon of importeer eerst een repository."</string>
-    <string name="pull_all_failed" formatted="false">"Alles ophalen kon niet starten. Controleer de repository-instellingen en probeer het opnieuw."</string>
+    <string name="pull_all_empty" formatted="false">"Geen lokale repositories om te pullen. Kloon of importeer eerst een repository."</string>
+    <string name="pull_all_failed" formatted="false">"Alles pullen kon niet starten. Controleer de repository-instellingen en probeer het opnieuw."</string>
     <string name="pull_all_progress">"Gecontroleerde repositories: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Alles ophalen stoppen"</string>
+    <string name="pull_all_stop" formatted="false">"Alles pullen stoppen"</string>
     <string name="pull_all_stopping" formatted="false">"Stopt na de huidige bewerking…"</string>
-    <string name="pull_all_title" formatted="false">"Alles ophalen"</string>
+    <string name="pull_all_title" formatted="false">"Alles pullen"</string>
     <string name="pull_all_widget_description" formatted="false">"Alle lokale repositories ophalen en via fast-forward bijwerken zonder GitSync.md te openen."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Alleen ophalen en fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pullen"</string>
-    <string name="pullall_m3_again" formatted="false">"Alles opnieuw ophalen"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"Ongewijzigd gelaten. Zet of stop eerst lokale wijzigingen."</string>
-    <string name="pullall_m3_attention_failed" formatted="false">"Kon niet veilig trekken. Controleer de verbinding en maptoegang."</string>
-    <string name="pullall_m3_attention_lfs" formatted="false">"Getrokken. Sommige Git LFS bestanden moeten nog gedownload worden."</string>
-    <string name="pullall_m3_background" formatted="false">"Alles op de achtergrond ophalen"</string>
-    <string name="pullall_m3_blocked" formatted="false">"Ongewijzigd gelaten. Commina of schuil lokale wijzigingen, of voltooi de open Git operatie en probeer het dan opnieuw."</string>
+    <string name="pullall_m3_again" formatted="false">"Alles opnieuw pullen"</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"Ongewijzigd gelaten. Commit of stash eerst lokale wijzigingen."</string>
+    <string name="pullall_m3_attention_failed" formatted="false">"Kon niet veilig pullen. Controleer de verbinding en maptoegang."</string>
+    <string name="pullall_m3_attention_lfs" formatted="false">"Gepulld. Sommige Git LFS-bestanden moeten nog worden gedownload."</string>
+    <string name="pullall_m3_background" formatted="false">"Alles pullen op de achtergrond"</string>
+    <string name="pullall_m3_blocked" formatted="false">"Ongewijzigd gelaten. Commit of stash lokale wijzigingen, of voltooi de openstaande Git-bewerking en probeer het opnieuw."</string>
     <string name="pullall_m3_clear" formatted="false">"Achtergrondoverzicht wissen"</string>
     <string name="pullall_m3_clear_body" formatted="false">"Dit verwijdert de laatste achtergrondsamenvatting. Je kluizen en instellingen blijven zoals ze zijn. Onderbroken werk wordt niet automatisch hervat."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"Samenvatting wissen"</string>
     <string name="pullall_m3_clear_title" formatted="false">"Achtergrondsamenvatting wissen?"</string>
-    <string name="pullall_m3_complete" formatted="false">"Alles ophalen is voltooid. Bekijk het opgeslagen overzicht."</string>
+    <string name="pullall_m3_complete" formatted="false">"Alles pullen is voltooid. Bekijk het opgeslagen overzicht."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Dat is niet veranderd. Open dit scherm opnieuw en probeer het nogmaals."</string>
-    <string name="pullall_m3_counts">"Bijgewerkt %1$d · Huidig %2$d · LFS %3$d · Geblokkeerd %4$d · Mislukt %5$d"</string>
+    <string name="pullall_m3_counts">"Bijgewerkt %1$d · Actueel %2$d · LFS %3$d · Geblokkeerd %4$d · Mislukt %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"Geen inkomende wijzigingen"</string>
-    <string name="pullall_m3_empty" formatted="false">"Nog geen kluizen om te trekken. Cloneer er eerst een of voeg er een toe."</string>
-    <string name="pullall_m3_failed" formatted="false">"Alle pulls gestopt vanwege een fout. Sommige pulls zijn mogelijk voltooid. Controleer de samenvatting en elke kluis voordat je het opnieuw uitvoert."</string>
-    <string name="pullall_m3_help" formatted="false">"Voeg de Pull all-widget toe aan je startscherm, of het tegel aan Snelinstellingen. Beide worden één keer uitgevoerd zonder de app te openen. Kom hier terug om te zien wat er is gebeurd."</string>
-    <string name="pullall_m3_interrupted" formatted="false">"Pull all is onderbroken en zal niet vanzelf opnieuw starten. Een pull kan als eerste zijn voltooid. Controleer elke kluis voordat je het opnieuw uitvoert."</string>
-    <string name="pullall_m3_item_failed" formatted="false">"Kon niet veilig ophalen. Controleer de verbinding en toegang tot de map, en bekijk vervolgens Git voor afwijkingen."</string>
-    <string name="pullall_m3_lfs" formatted="false">"Gehaald. Sommige Git LFS-bestanden moeten nog worden gedownload. Open Git LFS om het opnieuw te proberen."</string>
+    <string name="pullall_m3_empty" formatted="false">"Nog geen kluizen om te pullen. Kloon er eerst een of voeg er een toe."</string>
+    <string name="pullall_m3_failed" formatted="false">"Alles pullen is gestopt door een fout. Sommige pulls zijn mogelijk voltooid. Controleer de samenvatting en elke kluis voordat je het opnieuw uitvoert."</string>
+    <string name="pullall_m3_help" formatted="false">"Voeg de widget Alles pullen toe aan je startscherm, of de tegel aan Snelinstellingen. Beide worden één keer uitgevoerd zonder de app te openen. Kom hier terug om te zien wat er is gebeurd."</string>
+    <string name="pullall_m3_interrupted" formatted="false">"Alles pullen is onderbroken en zal niet vanzelf opnieuw starten. Mogelijk is eerst nog een pull voltooid. Controleer elke kluis voordat je het opnieuw uitvoert."</string>
+    <string name="pullall_m3_item_failed" formatted="false">"Kon niet veilig pullen. Controleer de verbinding en toegang tot de map, en kijk vervolgens in Git of de geschiedenissen uiteenlopen."</string>
+    <string name="pullall_m3_lfs" formatted="false">"Gepulld. Sommige Git LFS-bestanden moeten nog worden gedownload. Open Git LFS om het opnieuw te proberen."</string>
     <string name="pullall_m3_not_run" formatted="false">"Niet uitgevoerd"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Voortgang van Pull all"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Voortgang van Alles pullen"</string>
     <string name="pullall_m3_pulling" formatted="false">"Pullen…"</string>
-    <string name="pullall_m3_running" formatted="false">"Pull all wordt uitgevoerd zonder de app te openen. De rest stopt wanneer je op Stop tikt."</string>
-    <string name="pullall_m3_scope" formatted="false">"Haal op en spoel elke kluis op deze telefoon door. Haal alle niet-gestageerde, commits of push je wijzigingen."</string>
+    <string name="pullall_m3_running" formatted="false">"Alles pullen wordt uitgevoerd zonder de app te openen. De rest stopt wanneer je op Stop tikt."</string>
+    <string name="pullall_m3_scope" formatted="false">"Fetch en fast-forward elke kluis op deze telefoon. Alles pullen staget, commit of pusht je wijzigingen nooit."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"snelkoppeling"</string>
     <string name="pullall_m3_source_tile" formatted="false">"tegel"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
     <string name="pullall_m3_start" formatted="false">"Alles pullen"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"Ophalen van alles kon niet starten. Controleer je kluisinstellingen en probeer het opnieuw."</string>
-    <string name="pullall_m3_stop" formatted="false">"Alles ophalen stoppen"</string>
-    <string name="pullall_m3_stopped" formatted="false">"Gestopt. Een kluis die al werd opgehaald, kan klaar zijn, controleer dus de status voordat je het opnieuw probeert. De rest is niet gestart."</string>
+    <string name="pullall_m3_start_failed" formatted="false">"Alles pullen kon niet starten. Controleer je kluisinstellingen en probeer het opnieuw."</string>
+    <string name="pullall_m3_stop" formatted="false">"Alles pullen stoppen"</string>
+    <string name="pullall_m3_stopped" formatted="false">"Gestopt. Een kluis die al werd gepulld, kan klaar zijn; controleer dus de status voordat je het opnieuw probeert. De rest is niet gestart."</string>
     <string name="pullall_m3_stopping" formatted="false">"Stoppen na deze kluis…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget en snelle instellingen-tegel"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nHaal alles op"</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nAlles pullen"</string>
     <string name="pullall_m3_title" formatted="false">"Alles pullen"</string>
     <string name="pullall_m3_unreadable" formatted="false">"De opgeslagen achtergrondsamenvatting kan niet worden gelezen en is behouden. Maak deze leeg voordat je een andere achtergrondtaak start."</string>
     <string name="pullall_m3_updated" formatted="false">"Bijgewerkt vanuit de remote"</string>
@@ -1592,7 +1592,7 @@
     <string name="repository_actions_confirm" formatted="false">"Eenmaal uitvoeren"</string>
     <string name="repository_actions_destination">"Upstream: %1$s / %2$s"</string>
     <string name="repository_actions_destination_none" formatted="false">"Upstream: geen"</string>
-    <string name="repository_actions_dirty" formatted="false">"Lokale wijzigingen verhinderen het ophalen van binnenkomende commits. Commit ze eerst of zet ze in de stash."</string>
+    <string name="repository_actions_dirty" formatted="false">"Lokale wijzigingen verhinderen het pullen van binnenkomende commits. Commit ze eerst of zet ze in de stash."</string>
     <string name="repository_actions_diverged" formatted="false">"De lokale en externe geschiedenis lopen uiteen. Kies uitdrukkelijk merge of rebase via de Git-bediening."</string>
     <string name="repository_actions_failed" formatted="false">"De actie kon niet worden voltooid. Controleer verbinding, account, vertrouwen en maptoegang en bekijk de huidige status voordat je het opnieuw probeert."</string>
     <string name="repository_actions_local_saved" formatted="false">"Lokale commit opgeslagen; de upload is niet bevestigd. Controleer de huidige status en probeer die commit opnieuw te uploaden."</string>
@@ -1670,7 +1670,7 @@
     <string name="settings_m3_author_help_match" formatted="false">"Stem het e-mailadres af dat Git op je Mac gebruikt, zodat beide als jij verschijnen."</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"GitHub’s privé-adres, zodat je echte e-mail verborgen blijft."</string>
     <string name="settings_m3_author_intro" formatted="false">"Nieuwe commits in deze kluis gebruiken deze naam en e-mail. Commits die je al hebt gemaakt behouden hun auteur."</string>
-    <string name="settings_m3_author_intro_global" formatted="false">"Nieuwe commits in je kluizen gebruiken deze naam en e-mail, tenzij een kluis zijn eigen opslaat. Commits die je al hebt gemaakt behouden hun auteur."</string>
+    <string name="settings_m3_author_intro_global" formatted="false">"Nieuwe commits in je kluizen gebruiken deze naam en e-mail, tenzij voor een kluis eigen gegevens zijn opgeslagen. Commits die je al hebt gemaakt behouden hun auteur."</string>
     <string name="settings_m3_author_name" formatted="false">"Auteursnaam"</string>
     <string name="settings_m3_author_override" formatted="false">"Overschrijven"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"Update vanuit GitSync.md"</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_m3_bg_run_review">"%1$s moet worden beoordeeld"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s overgeslagen: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s wacht op Wi-Fi"</string>
-    <string name="settings_m3_bg_vault_missing" formatted="false">"Map niet langer toegevoegd. Verwijder het of voeg de kluis opnieuw toe."</string>
+    <string name="settings_m3_bg_vault_missing" formatted="false">"Map niet langer toegevoegd. Vergeet deze of voeg de kluis opnieuw toe."</string>
     <string name="settings_m3_bg_vault_not_included" formatted="false">"Niet opgenomen"</string>
     <string name="settings_m3_bg_vaults" formatted="false">"Kluizen"</string>
     <string name="settings_m3_bg_wifi" formatted="false">"Op Wi-Fi"</string>
@@ -1766,7 +1766,7 @@
     <string name="settings_m3_move_confirm_guidance" formatted="false">"Houd Obsidian en andere apps uit beide mappen totdat de verplaatsing is voltooid."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"Het origineel blijft als een herstelkopie."</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"Deze kluis verplaatsen?"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"Dit gaat over naar een ander opslagvolume, dus GitSync.md kopieert en controleert elk bestand, en bewaart het origineel onder Verplaats herstelkopieën totdat je het verwijdert."</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"Dit gaat naar een ander opslagvolume, dus GitSync.md kopieert en controleert elk bestand en bewaart het origineel onder Verplaatsingsherstel totdat je het verwijdert."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"Gaat verder waar het gestopt is"</string>
     <string name="settings_m3_move_from" formatted="false">"Van"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"Een verplaatsing werd onderbroken. Elke kopie die we hebben gevonden wordt bewaard totdat u het voltooit."</string>
@@ -1788,11 +1788,11 @@
     <string name="settings_m3_obsidian_before" formatted="false">"Voordat u begint"</string>
     <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: Verbind deze kluis"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"verbonden"</string>
-    <string name="settings_m3_obsidian_empty" formatted="false">"Voeg eerst een kluis toe aan of kloon een kluis in een apparaatmap. Kluisbestanden in app-opslag kunnen niet door Obsidian worden geopend."</string>
+    <string name="settings_m3_obsidian_empty" formatted="false">"Voeg eerst een kluis toe of kloon er een naar een apparaatmap. Kluizen in app-opslag kunnen niet door Obsidian worden geopend."</string>
     <string name="settings_m3_obsidian_error" formatted="false">"Obsidian kon geen verbinding maken. Controleer de toegang tot de map, de GitHub HTTPS-remote en het account van de kluis, en bereid vervolgens een nieuwe verbinding voor."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"Geen verbinding gemaakt"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Verbinding vergeten"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md stopt met het doorgeven van referenties aan Obsidian voor %1$s. Referenties Obsidian die al zijn geïmporteerd blijven daar; intrek deze afzonderlijk. Uw bestanden blijven op hun plaats."</string>
+    <string name="settings_m3_obsidian_forget_body">"GitSync.md stopt met het doorgeven van inloggegevens aan Obsidian voor %1$s. Inloggegevens die Obsidian al heeft geïmporteerd, blijven daar; trek die afzonderlijk in. Uw bestanden blijven op hun plaats."</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"Deze verbinding vergeten?"</string>
     <string name="settings_m3_obsidian_intro" formatted="false">"Laat de Obsidian Git plugin pushen en pullen met het GitHub account van deze kluis. Inloggegevens zijn versleuteld voor de begeleidende plugin en worden nooit in een link geplaatst."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Bereid verbinding voor"</string>
@@ -1815,7 +1815,7 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Wachten op Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"uit"</string>
     <string name="settings_m3_on" formatted="false">"aan"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Een GitHub push duwt de app binnen enkele seconden."</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"Een GitHub-push geeft de app binnen enkele seconden een seintje."</string>
     <string name="settings_m3_perk_nudge_title" formatted="false">"Directe pulls met Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Alleen fast-forward. Alles wat ongewoon is, wacht op u."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pullen op de achtergrond"</string>
@@ -1838,14 +1838,14 @@
     <string name="settings_m3_push_err_owner_title" formatted="false">"Aanmelding van eigenaar vereist"</string>
     <string name="settings_m3_push_example_cd" formatted="false">"Voorbeeldmelding"</string>
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · Repository-updates · nu"</string>
-    <string name="settings_m3_push_example_note" formatted="false">"Privé op het vergrendelscherm. Als de kluis schoon was, is deze al opgehaald tegen de tijd dat je dit ziet."</string>
+    <string name="settings_m3_push_example_note" formatted="false">"Privé op het vergrendelscherm. Als de kluis schoon was, is deze al gepulld tegen de tijd dat je dit ziet."</string>
     <string name="settings_m3_push_example_repo" formatted="false">"eigenaar/kluis"</string>
     <string name="settings_m3_push_example_title" formatted="false">"Een duwtje ziet er zo uit"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"Meld je aan als de eigenaar van het account of een eigenaar van de organisatie. De app behoudt zijn huidige repositorytoegang."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"Een browsertabblad geopend. Kies het account en welke repositories de app kan zien, en kom vervolgens terug. Dit scherm controleert opnieuw wanneer je terugkomt."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"Voltooi op GitHub"</string>
-    <string name="settings_m3_push_intro" formatted="false">"Verbind de GitSync.md GitHub App en een push naar GitHub en dit activeert dit telefoon binnen enkele seconden. Schone kluizen halen op en versnellen automatisch. Tik op de melding om opnieuw te controleren."</string>
+    <string name="settings_m3_push_intro" formatted="false">"Koppel de GitSync.md GitHub App, dan geeft een push naar GitHub deze telefoon binnen enkele seconden een seintje. Schone kluizen voeren zelf fetch en fast-forward uit. Tik op de melding om opnieuw te controleren."</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync nooit"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"Commits"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Lokale wijzigingen en gesplitste geschiedenis wachten op je in de kluis."</string>
@@ -1883,16 +1883,16 @@
     <string name="settings_m3_sc_new_title" formatted="false">"Nieuwe snelkoppeling voor één kluis"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Geen geautoriseerde links. Apps zoals Obsidian of Snelkoppelingen kunnen erom vragen."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"Nog geen launcher-snelkoppelingen. Kies hierboven een kluis en een actie."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Open Alles Ophalen"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"Alles pullen openen"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Haal nu elke kluis op en bekijk elk resultaat"</string>
     <string name="settings_m3_sc_pin_consent">"Elke tik voert dit één keer uit, zonder opnieuw te vragen. Het blijft gekoppeld aan %1$s, branch %2$s en dit account. Als een daarvan verandert, stopt de snelkoppeling en maak je een nieuwe. Intrekken kan hier altijd."</string>
     <string name="settings_m3_sc_pin_writes">"Voert commits uit met “%1$s” en uploadt elke wijziging bij elke tik."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Vastgezet"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pullen"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"Alles pullen"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"Elke tik haalt elke kluis één keer op. Niets wordt gecommit of gepusht. Resultaten wachten in Alles Ophalen."</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"Elke tik pullt elke kluis één keer. Niets wordt gecommit of gepusht. De resultaten staan in Alles pullen."</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"Alle repositories pullen"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Alles Ophalen, zonder de app te openen"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Alles pullen, zonder de app te openen"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Alleen ophalen en fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Committen en pushen"</string>
     <string name="settings_m3_sc_push_sub" formatted="false">"Commiteert elke wijziging en uploadt daarna"</string>
@@ -1912,14 +1912,14 @@
     <string name="settings_m3_sc_status_sub" formatted="false">"Geen netwerk. Laat zien wat veranderd is."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Synchroniseren"</string>
     <string name="settings_m3_sc_sync_sub" formatted="false">"Eerst ophalen, dan committen &amp; pushen"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"Veeg omlaag Snelle instellingen › Bewerken › sleep alles ophalen erin."</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"Veeg omlaag voor Snelinstellingen › Bewerken › sleep Alles pullen erin."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"Tegel:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widget &amp; snelkoppelingen"</string>
     <string name="settings_m3_sc_upstream">"Upstream %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Wachten op launcher"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"Houd je startscherm ingedrukt › Widgets › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Widget:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"Zet elke verandering in de staging, commit indien nodig, en upload dan. Conflicten, gesplitste geschiedenis of een remote die eerst is verplaatst stoppen het, en een mislukte upload houdt de nieuwe commit."</string>
+    <string name="settings_m3_sc_writes" formatted="false">"Zet elke verandering in de staging, commit indien nodig, en upload dan. Conflicten, gesplitste geschiedenis of een remote die intussen is gewijzigd stoppen het, en bij een mislukte upload blijft de nieuwe commit behouden."</string>
     <string name="settings_m3_shortcuts" formatted="false">"Widget- en launcher-snelkoppelingen"</string>
     <string name="settings_m3_sign_out" formatted="false">"Uitloggen"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"SSH servers"</string>
@@ -2422,7 +2422,7 @@
     <string name="vault_m3_committing" formatted="false">"Committen…"</string>
     <string name="vault_m3_days_ago">"%1$d d geleden"</string>
     <string name="vault_m3_deleted_path">"%1$s (verwijderd)"</string>
-    <string name="vault_m3_discard_body">"Deze bestanden gaan terug naar hoe ze waren in %1$s. Bewerking gemaakt op deze telefoon sinds toen zijn voorgoed verdwenen."</string>
+    <string name="vault_m3_discard_body">"Deze bestanden gaan terug naar hoe ze waren in %1$s. Bewerkingen die sindsdien op deze telefoon zijn gemaakt, zijn voorgoed weg."</string>
     <string name="vault_m3_dismiss" formatted="false">"Sluiten"</string>
     <string name="vault_m3_download_progress" formatted="false">"Downloadvoortgang"</string>
     <string name="vault_m3_effect_delete" formatted="false">"nieuw bestand verwijderen"</string>
@@ -2437,7 +2437,7 @@
     <string name="vault_m3_latest_commit" formatted="false">"Laatste commit"</string>
     <string name="vault_m3_leave_note" formatted="false">"Je kunt dit scherm verlaten. De synchronisatie gaat door en toont de voortgang in een melding."</string>
     <string name="vault_m3_merge" formatted="false">"merge"</string>
-    <string name="vault_m3_merge_conflicts" formatted="false">"Het ophalen heeft conflicten gevonden. Los ze op en push daarna."</string>
+    <string name="vault_m3_merge_conflicts" formatted="false">"Bij het pullen zijn conflicten gevonden. Los ze op en push daarna."</string>
     <string name="vault_m3_message" formatted="false">"Bericht"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
     <string name="vault_m3_minutes_ago">"%1$dm geleden"</string>
@@ -2449,7 +2449,7 @@
     <string name="vault_m3_objects_received">"%1$d van %2$d objecten ontvangen"</string>
     <string name="vault_m3_objects_sent">"%1$d van %2$d objecten verzonden"</string>
     <string name="vault_m3_only_on_phone" formatted="false">"Alleen op deze telefoon"</string>
-    <string name="vault_m3_overlap_body" formatted="false">"Beide partijen hebben dezelfde bestanden bewerkt. Het ophalen kan bij een conflict stoppen zodat je het kunt oplossen."</string>
+    <string name="vault_m3_overlap_body" formatted="false">"Beide kanten hebben dezelfde bestanden bewerkt. Pullen kan stoppen bij een conflict, dat je dan moet oplossen."</string>
     <string name="vault_m3_preparing" formatted="false">"Voorbereiden…"</string>
     <string name="vault_m3_pull" formatted="false">"Pullen"</string>
     <string name="vault_m3_pull_then_push" formatted="false">"Haal die van hen op en push dan"</string>
@@ -2499,7 +2499,7 @@
     <string name="widget_m3_days_ago">"%1$d d geleden"</string>
     <string name="widget_m3_hours_ago">"%1$d u geleden"</string>
     <string name="widget_m3_in_sync" formatted="false">"Gesynchroniseerd"</string>
-    <string name="widget_m3_list_description" formatted="false">"Je kluizen met wat elk moet pushen, en een Alles ophalen-knop."</string>
+    <string name="widget_m3_list_description" formatted="false">"Je kluizen met wat elk moet pushen, en een knop Alles pullen."</string>
     <string name="widget_m3_list_name" formatted="false">"Kluizen"</string>
     <string name="widget_m3_minutes_ago">"%1$dm geleden"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Nog geen kluizen. Open GitSync.md om er een toe te voegen."</string>
@@ -2542,8 +2542,8 @@
         <item quantity="other">"%1$s wijzigingen op deze tablet"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="one">"%1$d wijziging vastleggen"</item>
-        <item quantity="other">"%1$d wijzigingen vastleggen"</item>
+        <item quantity="one">"%1$d wijziging committen"</item>
+        <item quantity="other">"%1$d wijzigingen committen"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
         <item quantity="one">"%1$s samenvoegen · %2$d conflict over"</item>
@@ -2563,7 +2563,7 @@
     </plurals>
     <plurals name="adaptive_vaults_need_you">
         <item quantity="one">"%1$d heeft jou nodig"</item>
-        <item quantity="other">"%1$d heeft jou nodig"</item>
+        <item quantity="other">"%1$d hebben je nodig"</item>
     </plurals>
     <plurals name="add_accounts_signed_in">
         <item quantity="one">"Instellingen · %1$d ingelogd"</item>
@@ -2610,16 +2610,16 @@
         <item quantity="other">"%1$d nieuwe commits op %2$s, en deze telefoon heeft commits die nog niet zijn gepusht. Open het tabblad Wijzigingen om ze binnen te halen."</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
-        <item quantity="one">"%1$d nieuwe commit op %2$s. Commit of verwijder je lokale wijzigingen op het tabblad Wijzigingen en synchroniseer vervolgens opnieuw."</item>
-        <item quantity="other">"%1$d nieuwe commits op %2$s. Commit of verwijder je lokale wijzigingen op het tabblad Wijzigingen, en synchroniseer daarna opnieuw."</item>
+        <item quantity="one">"%1$d nieuwe commit op %2$s. Commit of verwerp je lokale wijzigingen op het tabblad Wijzigingen en synchroniseer vervolgens opnieuw."</item>
+        <item quantity="other">"%1$d nieuwe commits op %2$s. Commit of verwerp je lokale wijzigingen op het tabblad Wijzigingen, en synchroniseer daarna opnieuw."</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
-        <item quantity="one">"Schakelen naar %1$s zou de bestanden op deze telefoon vervangen. Je %2$d niet-gecomitte wijziging heeft eerst een veilige plek nodig."</item>
-        <item quantity="other">"Schakelen naar %1$s zou de bestanden op deze telefoon vervangen. Je %2$d niet-gecomitte wijzigingen hebben eerst een veilige plek nodig."</item>
+        <item quantity="one">"Schakelen naar %1$s zou de bestanden op deze telefoon vervangen. Je %2$d niet-gecommitte wijziging heeft eerst een veilige plek nodig."</item>
+        <item quantity="other">"Schakelen naar %1$s zou de bestanden op deze telefoon vervangen. Je %2$d niet-gecommitte wijzigingen hebben eerst een veilige plek nodig."</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
-        <item quantity="one">"%1$d commit %2$s heeft niet"</item>
-        <item quantity="other">"%1$d commits %2$s heeft niet"</item>
+        <item quantity="one">"%1$d commit die %2$s niet heeft"</item>
+        <item quantity="other">"%1$d commits die %2$s niet heeft"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
         <item quantity="one">"%1$d conflict op te lossen."</item>
@@ -2642,8 +2642,8 @@
         <item quantity="other">"%1$d branches"</item>
     </plurals>
     <plurals name="git_m3_n_commits_history">
-        <item quantity="one">"%1$d commit van geschiedenis"</item>
-        <item quantity="other">"%1$d commits van geschiedenis"</item>
+        <item quantity="one">"%1$d commit aan geschiedenis"</item>
+        <item quantity="other">"%1$d commits aan geschiedenis"</item>
     </plurals>
     <plurals name="git_m3_n_stashes">
         <item quantity="one">"%1$d stash"</item>
@@ -2662,8 +2662,8 @@
         <item quantity="other">"%1$d commits pushen"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
-        <item quantity="one">"Je %1$d lokale commit is opnieuw afgespeeld op de gereviewde upstream en kan een nieuwe ID krijgen. De rebase blijft op deze telefoon. Pushen is een aparte stap."</item>
-        <item quantity="other">"Je %1$d lokale commits zijn opnieuw afgespeeld op de gereviewde upstream en kunnen nieuwe ID\'s krijgen. De rebase blijft op deze telefoon. Pushen is een aparte stap."</item>
+        <item quantity="one">"Je %1$d lokale commit wordt opnieuw afgespeeld op de gereviewde upstream en kan een nieuwe ID krijgen. De rebase blijft op deze telefoon. Pushen is een aparte stap."</item>
+        <item quantity="other">"Je %1$d lokale commits worden opnieuw afgespeeld op de gereviewde upstream en kunnen nieuwe ID\'s krijgen. De rebase blijft op deze telefoon. Pushen is een aparte stap."</item>
     </plurals>
     <plurals name="git_m3_rebase_done_meta">
         <item quantity="one">"%1$d commit staat nu bovenop %2$s · nieuwe ID\'s · nog niet gepusht"</item>
@@ -2678,8 +2678,8 @@
         <item quantity="other">"Stash %1$d wijzigingen"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
-        <item quantity="one">"%1$d wijziging gestashed als stash@{0}."</item>
-        <item quantity="other">"%1$d wijzigingen gestashed als stash@{0}."</item>
+        <item quantity="one">"%1$d wijziging gestasht als stash@{0}."</item>
+        <item quantity="other">"%1$d wijzigingen gestasht als stash@{0}."</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
         <item quantity="one">"%1$s niet-gecommitte wijziging"</item>
@@ -2758,7 +2758,7 @@
         <item quantity="other">"%1$d kluizen"</item>
     </plurals>
     <plurals name="m3home_sync_nothing_local">
-        <item quantity="other">"Niets te synchroniseren. Deze %1$d kluizen zijn alleen lokaal (geen externe)."</item>
+        <item quantity="other">"Niets te synchroniseren. Deze %1$d kluizen zijn alleen lokaal (geen remote)."</item>
         <item quantity="one">"Niets om te synchroniseren. %1$d kluis is alleen lokaal (geen remote)."</item>
     </plurals>
     <plurals name="move_plan_summary">
@@ -2766,12 +2766,12 @@
         <item quantity="other">"%1$s bestanden inclusief Git-metadata · %2$s"</item>
     </plurals>
     <plurals name="notification_m3_commits">
-        <item quantity="one">"%1$d commit is op de achtergrond opgehaald."</item>
-        <item quantity="other">"%1$d commits zijn op de achtergrond opgehaald."</item>
+        <item quantity="one">"%1$d commit is op de achtergrond gepulld."</item>
+        <item quantity="other">"%1$d commits zijn op de achtergrond gepulld."</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="one">"%1$d commit van %2$s is op de achtergrond opgehaald."</item>
-        <item quantity="other">"%1$d commits van %2$s op de achtergrond opgehaald."</item>
+        <item quantity="one">"%1$d commit van %2$s is op de achtergrond gepulld."</item>
+        <item quantity="other">"%1$d commits van %2$s op de achtergrond gepulld."</item>
     </plurals>
     <plurals name="pullall_m3_checked_repositories">
         <item quantity="one">"%1$d van %2$d repository gecontroleerd"</item>
@@ -2822,8 +2822,8 @@
         <item quantity="other">"%1$d fouten in 24u"</item>
     </plurals>
     <plurals name="settings_m3_entries">
-        <item quantity="one">"%1$d invoer"</item>
-        <item quantity="other">"%1$d invoeren"</item>
+        <item quantity="one">"%1$d vermelding"</item>
+        <item quantity="other">"%1$d vermeldingen"</item>
     </plurals>
     <plurals name="settings_m3_push_connections">
         <item quantity="one">"%1$d GitHub verbinding · aan"</item>
@@ -2834,8 +2834,8 @@
         <item quantity="other">"%1$d lokale wijzigingen op deze telefoon"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="one">"Pull All-widget · %1$d snelkoppeling"</item>
-        <item quantity="other">"Pull All-widget · %1$d snelkoppelingen"</item>
+        <item quantity="one">"Widget Alles pullen · %1$d snelkoppeling"</item>
+        <item quantity="other">"Widget Alles pullen · %1$d snelkoppelingen"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
         <item quantity="one">"Instellingen · %1$d server"</item>
@@ -2854,12 +2854,12 @@
         <item quantity="other">"Commit %1$d bestanden"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
-        <item quantity="one">"Verwijder %1$d"</item>
-        <item quantity="other">"Verwijder %1$d"</item>
+        <item quantity="one">"%1$d verwerpen"</item>
+        <item quantity="other">"%1$d verwerpen"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
-        <item quantity="one">"Wijzigingen van %1$d verwijderen?"</item>
-        <item quantity="other">"Wijzigingen van %1$d verwijderen?"</item>
+        <item quantity="one">"%1$d wijziging verwerpen?"</item>
+        <item quantity="other">"%1$d wijzigingen verwerpen?"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
         <item quantity="one">"−%1$d regel"</item>
