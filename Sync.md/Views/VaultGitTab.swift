@@ -18,6 +18,7 @@ struct VaultGitTab: View {
     var onStopTrackingWorkspace: () -> Void = {}
 
     @State private var showBranchPicker = false
+    @State private var showResetToRemote = false
     @State private var showStopTracking = false
     @State private var trackedWorkspaceFiles: [String] = []
     @State private var lfsLockCount: Int?
@@ -51,6 +52,7 @@ struct VaultGitTab: View {
                 NavigationLink { VaultStashesScreen(repoID: repoID) } label: {
                     TideValueRow(title: String(localized: "Stashes"), value: "\(state.stashesByRepo[repoID]?.count ?? 0)")
                 }
+                .e2eIdentifier("gitTab.stashes")
                 TideRowDivider()
                 NavigationLink { VaultTagsScreen(repoID: repoID) } label: {
                     TideValueRow(title: String(localized: "Tags"), value: "\(state.tagsByRepo[repoID]?.count ?? 0)")
@@ -145,6 +147,18 @@ struct VaultGitTab: View {
             BranchPickerSheet(repoID: repoID)
                 .presentationDetents([.medium, .large])
         }
+        .fullScreenCover(isPresented: $showResetToRemote) {
+            if let upstream = currentBranch?.upstreamShortName {
+                ResetBranchModal(
+                    repoID: repoID,
+                    targetOID: nil,
+                    targetLabel: upstream,
+                    onFinished: { showResetToRemote = false },
+                    onCancel: { showResetToRemote = false }
+                )
+                .presentationBackground(.clear)
+            }
+        }
         .sheet(isPresented: $showStopTracking) {
             if let repo { RemoveGitTrackingView(repo: repo) } else { RemoveGitTrackingView() }
         }
@@ -234,8 +248,25 @@ struct VaultGitTab: View {
                     .accessibilityIdentifier("gitTab.switchBranch")
                 }
                 upstreamLine
+                if let upstream = currentBranch?.upstreamShortName, isDiverged {
+                    Button { showResetToRemote = true } label: {
+                        Text(String(localized: "Reset to \(upstream)…"))
+                            .font(TideFont.sans(14, .medium))
+                            .foregroundStyle(Tide.danger)
+                            .frame(minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(state.isSyncing)
+                    .accessibilityHint(String(localized: "Discard local commits and changes so this branch matches the remote"))
+                    .e2eIdentifier("gitTab.resetToRemote")
+                }
             }
         }
+    }
+
+    private var isDiverged: Bool {
+        (currentBranch?.aheadBy ?? 0) > 0 && (currentBranch?.behindBy ?? 0) > 0
     }
 
     @ViewBuilder
@@ -766,6 +797,7 @@ struct VaultStashesScreen: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(entry.message.isEmpty ? String(localized: "Stash \(entry.index)") : entry.message)
+                    .accessibilityIdentifier("stash.message.\(entry.index)")
                     .font(TideFont.body)
                     .foregroundStyle(Tide.ink)
                     .lineLimit(2)
@@ -1118,6 +1150,7 @@ struct CommitDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
     let repoID: UUID
     let commit: GitCommitSummary
+    @State private var showReset = false
 
     private var detail: GitCommitDetail? { state.commitDetailByRepo[repoID]?[commit.oid] }
 
@@ -1172,6 +1205,14 @@ struct CommitDetailSheet: View {
                             }
                         }
                     }
+                    Button { showReset = true } label: {
+                        TideValueRow(title: String(localized: "Reset branch to here…"), value: "", showsChevron: false)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(state.isSyncing)
+                    .e2eIdentifier("commit.resetBranch")
+                    .padding(.top, 18)
                 } else {
                     ProgressView().tint(Tide.ink).frame(maxWidth: .infinity, minHeight: 120)
                 }
@@ -1184,6 +1225,17 @@ struct CommitDetailSheet: View {
                 }
             }
             .task { await state.loadCommitDetail(repoID: repoID, oid: commit.oid) }
+        }
+        .overlay {
+            if showReset {
+                ResetBranchModal(
+                    repoID: repoID,
+                    targetOID: commit.oid,
+                    targetLabel: commit.shortOID,
+                    onFinished: { showReset = false; dismiss() },
+                    onCancel: { showReset = false }
+                )
+            }
         }
     }
 

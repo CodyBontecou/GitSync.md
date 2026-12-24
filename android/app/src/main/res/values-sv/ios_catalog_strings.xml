@@ -107,7 +107,7 @@
     <string name="adaptive_branch_local_only">"%1$s · ingen fjärr"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Avbryt"</string>
-    <string name="adaptive_commit_message" formatted="false">"– Verksamhetsmeddelande"</string>
+    <string name="adaptive_commit_message" formatted="false">"Commit-meddelande"</string>
     <string name="adaptive_commit_only" formatted="false">"Endast commit"</string>
     <string name="adaptive_commit_this_file" formatted="false">"Commita denna fil"</string>
     <string name="adaptive_conflict" formatted="false">"konflikt"</string>
@@ -120,10 +120,10 @@
     <string name="adaptive_new_file" formatted="false">"ny fil"</string>
     <string name="adaptive_no_changes" formatted="false">"Inga ändringar på den här enheten. Redigera en anteckning och den visas här."</string>
     <string name="adaptive_position">"%1$d av %2$d"</string>
-    <string name="adaptive_pull" formatted="false">"Hämta"</string>
-    <string name="adaptive_pull_then_push" formatted="false">"Hämta, sedan skicka"</string>
+    <string name="adaptive_pull" formatted="false">"Pull"</string>
+    <string name="adaptive_pull_then_push" formatted="false">"Pull, sedan push"</string>
     <string name="adaptive_push" formatted="false">"Pusha"</string>
-    <string name="adaptive_rejected" formatted="false">"Fjärren har gått vidare. Hämta dess commits först, sedan dina."</string>
+    <string name="adaptive_rejected" formatted="false">"Fjärren har gått vidare. Kör pull för dess commits först och pusha sedan dina."</string>
     <string name="adaptive_review_first" formatted="false">"Granska först"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Auto-commit när jag pausar i 2 minuter"</string>
     <string name="adaptive_split_committed">"↑%1$d committade"</string>
@@ -140,7 +140,7 @@
     <string name="add_access_enable" formatted="false">"Aktivera åtkomst"</string>
     <string name="add_access_note" formatted="false">"Inte nu? Du kan fortsätta använda applagring."</string>
     <string name="add_access_title" formatted="false">"Tillåt åtkomst till lokala mappar"</string>
-    <string name="add_accounts_add" formatted="false">"– Lägg till GitHub Kontonummer"</string>
+    <string name="add_accounts_add" formatted="false">"Lägg till GitHub-konto"</string>
     <string name="add_accounts_browsing" formatted="false">"Bläddrar med det här kontot"</string>
     <string name="add_accounts_cancel" formatted="false">"Avbryt"</string>
     <string name="add_accounts_empty_body" formatted="false">"Lokala arkiv förblir tillgängliga."</string>
@@ -154,8 +154,8 @@
     <string name="add_accounts_use" formatted="false">"Använd för att bläddra"</string>
     <string name="add_added" formatted="false">"Tillagd"</string>
     <string name="add_ago_days">"%1$d d sedan"</string>
-    <string name="add_ago_hours">"%1$dför h dagar"</string>
-    <string name="add_ago_minutes">"%1$dför m år sedan"</string>
+    <string name="add_ago_hours">"för %1$d h sedan"</string>
+    <string name="add_ago_minutes">"för %1$d min sedan"</string>
     <string name="add_ago_months">"%1$d månader sedan"</string>
     <string name="add_ago_now" formatted="false">"just nu"</string>
     <string name="add_ago_weeks">"%1$d veckor sedan"</string>
@@ -174,7 +174,7 @@
     <string name="add_check_checking" formatted="false">"Kontrollerar…"</string>
     <string name="add_check_clone" formatted="false">"Klona valv"</string>
     <string name="add_check_clone_obsidian" formatted="false">"Klona till Obsidian"</string>
-    <string name="add_check_clones_to" formatted="false">"Klona till"</string>
+    <string name="add_check_clones_to" formatted="false">"Klonas till"</string>
     <string name="add_check_head_blocked" formatted="false">"En sak behöver åtgärdas först."</string>
     <string name="add_check_head_checking" formatted="false">"Kontrollerar\nditt valv."</string>
     <string name="add_check_head_ready" formatted="false">"Ditt valv är redo."</string>
@@ -206,10 +206,10 @@
     <string name="add_check_write_access" formatted="false">"Skrivåtkomst"</string>
     <string name="add_clone" formatted="false">"Klona"</string>
     <string name="add_clone_app_storage" formatted="false">"Använd appens lagring"</string>
-    <string name="add_clone_busy" formatted="false">"Klonar förråd"</string>
+    <string name="add_clone_busy" formatted="false">"Klonar arkiv"</string>
     <string name="add_clone_bytes">"%1$s · %2$s"</string>
     <string name="add_clone_cancel" formatted="false">"Avbryt"</string>
-    <string name="add_clone_checkout" formatted="false">"Hämtar filer"</string>
+    <string name="add_clone_checkout" formatted="false">"Checkar ut filer"</string>
     <string name="add_clone_choose_folder" formatted="false">"Välj en annan mapp"</string>
     <string name="add_clone_cloned" formatted="false">"Klonat"</string>
     <string name="add_clone_continue" formatted="false">"Fortsätt"</string>
@@ -228,11 +228,11 @@
     <string name="add_clone_resolving" formatted="false">"Löser deltas"</string>
     <string name="add_clone_retry" formatted="false">"Försök igen"</string>
     <string name="add_clone_saved_default" formatted="false">"Använd sparat standardval"</string>
-    <string name="add_clone_start" formatted="false">"Klona förråd"</string>
-    <string name="add_clone_title_cloning" formatted="false">"Klonar förråd"</string>
+    <string name="add_clone_start" formatted="false">"Klona arkiv"</string>
+    <string name="add_clone_title_cloning" formatted="false">"Klonar arkiv"</string>
     <string name="add_clone_title_done" formatted="false">"Klonat"</string>
     <string name="add_clone_title_failed" formatted="false">"Kloningen misslyckades"</string>
-    <string name="add_clone_title_ready" formatted="false">"Klona förråd"</string>
+    <string name="add_clone_title_ready" formatted="false">"Klona arkiv"</string>
     <string name="add_clone_to">"→ %1$s"</string>
     <string name="add_cloning_name">"Klonar %1$s"</string>
     <string name="add_close" formatted="false">"Stäng"</string>
@@ -271,11 +271,11 @@
     <string name="add_local_intro" formatted="false">"Hitta Git arbetskopior redan på den här telefonen, som en Obsidian valv-mapp, och lägg till dem utan att klona igen. Att ta bort en post senare behåller dess filer."</string>
     <string name="add_local_none_added" formatted="false">"Inga repositories har lagts till ännu."</string>
     <string name="add_local_none_body">"Det fanns inget i %1$s som hade en .git mapp. Prova mappen som din anteckningsapp använder, eller klona från GitHub."</string>
-    <string name="add_local_none_title" formatted="false">"Inga fungerande kopior hittades"</string>
+    <string name="add_local_none_title" formatted="false">"Inga arbetskopior hittades"</string>
     <string name="add_local_previous" formatted="false">"Tidigare tillagda"</string>
     <string name="add_local_scan_app" formatted="false">"Skanna appmappar"</string>
     <string name="add_local_scan_app_label" formatted="false">"appmappar"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"Mappar GitSync.md är redan sparade"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"Mappar som GitSync.md redan lagrar"</string>
     <string name="add_local_scan_device" formatted="false">"Skanna en mapp på enheten"</string>
     <string name="add_local_scan_device_sub" formatted="false">"Välj en mapp, som Dokument eller Obsidian"</string>
     <string name="add_local_scanning">"Skannar %1$s"</string>
@@ -289,7 +289,7 @@
     <string name="add_location_label" formatted="false">"Nedladdningsplats"</string>
     <string name="add_meta_lfs">"%1$s LFS"</string>
     <string name="add_meta_private" formatted="false">"privat"</string>
-    <string name="add_meta_public" formatted="false">"– Offentligt"</string>
+    <string name="add_meta_public" formatted="false">"offentligt"</string>
     <string name="add_more_options" formatted="false">"Namn, branch och mapp"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
     <string name="add_none_hint" formatted="false">"För offentliga repos. GitSync.md skickar inga autentiseringsuppgifter."</string>
@@ -303,18 +303,18 @@
     <string name="add_picker_search" formatted="false">"Sök i arkiv"</string>
     <string name="add_picker_starred_failed" formatted="false">"Kunde inte ladda dina favoritmarkerade repos."</string>
     <string name="add_picker_title" formatted="false">"Välj ett arkiv"</string>
-    <string name="add_publish_account" formatted="false">"GitHub Kontonummer"</string>
+    <string name="add_publish_account" formatted="false">"GitHub-konto"</string>
     <string name="add_publish_author_email" formatted="false">"Författarens e-post"</string>
     <string name="add_publish_author_name" formatted="false">"Författarnamn"</string>
     <string name="add_publish_cancel" formatted="false">"Avbryt"</string>
     <string name="add_publish_check" formatted="false">"Kontrollera ursprunglig destination"</string>
     <string name="add_publish_choose" formatted="false">"Välj en mapp"</string>
     <string name="add_publish_confirm" formatted="false">"Publicera"</string>
-    <string name="add_publish_confirm_body">"Detta gör %1$s till ett %2$s-förråd och laddar upp den sparade första commiten. Håll appen öppen. Ett försök igen kontrollerar denna destination och skapar aldrig en andra commit."</string>
+    <string name="add_publish_confirm_body">"Detta skapar arkivet %1$s (synlighet: %2$s) och laddar upp den sparade första commiten. Håll appen öppen. Ett nytt försök kontrollerar samma destination och skapar aldrig en andra commit."</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"Publicera den här sparade committen?"</string>
     <string name="add_publish_continue" formatted="false">"Fortsätt sparad publicering"</string>
-    <string name="add_publish_creating" formatted="false">"Skapar förrådet…"</string>
+    <string name="add_publish_creating" formatted="false">"Skapar arkivet…"</string>
     <string name="add_publish_discard" formatted="false">"Kasta sparad granskning"</string>
     <string name="add_publish_file_ignored">"%1$s · Ignorerad"</string>
     <string name="add_publish_file_issue">"%1$s · %2$s"</string>
@@ -368,7 +368,7 @@
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, din egen server."</string>
-    <string name="add_remote_label" formatted="false">"Distanthämtnings-URL"</string>
+    <string name="add_remote_label" formatted="false">"Fjärr-URL"</string>
     <string name="add_remote_name_invalid" formatted="false">"Använd ett namn utan / eller \\, och inte “.” eller “..”."</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
@@ -391,7 +391,7 @@
     <string name="add_signin_sample_busy" formatted="false">"Öppnar exempel…"</string>
     <string name="add_signin_sample_hint" formatted="false">"Verklig Git, offline. Ingen konto behövs."</string>
     <string name="add_signin_token" formatted="false">"Personlig åtkomsttoken"</string>
-    <string name="add_signin_waiting" formatted="false">"Avsluta på GitHub i webbläsarfliken. Du kommer tillbaka direkt."</string>
+    <string name="add_signin_waiting" formatted="false">"Slutför på GitHub i webbläsarfliken. Du kommer tillbaka direkt."</string>
     <string name="add_ssh_import_failed" formatted="false">"Kunde inte läsa den nyckelfilen."</string>
     <string name="add_ssh_import_key" formatted="false">"Importera nyckelfil"</string>
     <string name="add_test_clone" formatted="false">"Testa och klona"</string>
@@ -413,14 +413,14 @@
     <string name="add_token_sign_in" formatted="false">"Logga in"</string>
     <string name="add_token_title" formatted="false">"Personlig åtkomsttoken"</string>
     <string name="add_token_user" formatted="false">"Användarnamn"</string>
-    <string name="add_unlock_rail">"%1$s · %2$s · markerad, redo att klonas"</string>
-    <string name="add_unlock_rail_cd">"%1$s, markerad och redo att klonas från GitHub till Obsidian"</string>
+    <string name="add_unlock_rail">"%1$s · %2$s · kontrollerad, redo att klonas"</string>
+    <string name="add_unlock_rail_cd">"%1$s, kontrollerat och redo att klonas från GitHub till Obsidian"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
-    <string name="add_unlock_rail_plain">"%1$s · markerad, redo att klonas"</string>
+    <string name="add_unlock_rail_plain">"%1$s · kontrollerad, redo att klonas"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
     <string name="add_url_hint" formatted="false">"HTTPS, SSH, git:// eller ägare/arkiv. Egen värd? Tryck på nyckeln."</string>
     <string name="add_url_key" formatted="false">"Inloggningsalternativ för andra värdar"</string>
-    <string name="add_url_label" formatted="false">"Förråds-URL"</string>
+    <string name="add_url_label" formatted="false">"Arkivets URL"</string>
     <string name="add_url_placeholder" formatted="false">"https://github.com/owner/repo"</string>
     <string name="add_url_section" formatted="false">"Eller klistra in en URL"</string>
     <string name="add_way_github" formatted="false">"Klona från GitHub"</string>
@@ -447,9 +447,9 @@
     <string name="background_push_detail" formatted="false">"GitSync.md kan lägga lokala ändringar i index, skapa incheckningar med varje arkivs författaridentitet och ladda upp dem för inkluderade arkiv på deras granskade gren. Appen gör aldrig force-push, slår inte ihop historik som gått isär och byter inte gren. Avstängning stoppar framtida steg; slutförda incheckningar och uppladdningar finns kvar."</string>
     <string name="background_queued" formatted="false">"Kontroll begärd. Väntar på Android och en anslutning."</string>
     <string name="background_reload" formatted="false">"Läs in igen"</string>
-    <string name="background_reset" formatted="false">"Återställ bakgrundssynkronisering"</string>
-    <string name="background_reset_detail" formatted="false">"Oläsbara inställningar för bakgrundssynkronisering kan inte godkänna arbete. Återställning tar bara bort sparade regler och status och stänger av båda automatiska lägena. Arkivfiler, konton och andra synkroniseringsfunktioner behålls. Granska varje arkiv innan du inkluderar det igen."</string>
-    <string name="background_run" formatted="false">"Kontrollera nu"</string>
+    <string name="background_reset" formatted="false">"Återställ inställningar för Background Sync"</string>
+    <string name="background_reset_detail" formatted="false">"Oläsbara Background Sync-inställningar kan inte godkänna arbete. Återställning tar bara bort sparade regler och status och stänger av båda automatiska lägena. Arkivfiler, konton och andra synkroniseringsfunktioner behålls. Granska varje arkiv innan du inkluderar det igen."</string>
+    <string name="background_run" formatted="false">"Kör nu"</string>
     <string name="background_running" formatted="false">"Kontrollerar arkiv…"</string>
     <string name="background_stop" formatted="false">"Stoppa kontroll"</string>
     <string name="background_stopped" formatted="false">"Kontroll stoppad"</string>
@@ -462,7 +462,7 @@
     <string name="callback_action" formatted="false">"Begärd åtgärd"</string>
     <string name="callback_authorized_scope" formatted="false">"Auktoriserade länkar utför den sparade åtgärden utan att fråga igen. Ändrade eller återkallade länkar stoppas här. Hantera behörigheter i Åtgärder för arkiv → Auktoriserade länkar."</string>
     <string name="callback_auto_return" formatted="false">"Återvänd automatiskt efter den här körningen"</string>
-    <string name="callback_background_attention" formatted="false">"Callback kräver uppmärksamhet. Granska det sparade resultatet under Repositoriåtgärder. Tryck för att returnera ett tillgängligt resultat."</string>
+    <string name="callback_background_attention" formatted="false">"Callback kräver uppmärksamhet. Granska det sparade resultatet under Åtgärder för arkiv. Tryck för att returnera ett tillgängligt resultat."</string>
     <string name="callback_background_busy" formatted="false">"En annan åtgärd kördes redan. Denna callback kördes inte. Använd länken igen när åtgärden är klar."</string>
     <string name="callback_background_channel" formatted="false">"Auktoriserade callback-åtgärder"</string>
     <string name="callback_background_complete" formatted="false">"Callback slutförd. Tryck för att returnera resultatet till den godkända anropande appen."</string>
@@ -665,8 +665,8 @@
     <string name="files_hide_hidden" formatted="false">"Dölj dolda filer"</string>
     <string name="files_m3_actions_for">"Åtgärder för %1$s"</string>
     <string name="files_m3_age_days">"%1$d d sedan"</string>
-    <string name="files_m3_age_hours">"%1$dför h dagar"</string>
-    <string name="files_m3_age_minutes">"%1$dför m år sedan"</string>
+    <string name="files_m3_age_hours">"för %1$d h sedan"</string>
+    <string name="files_m3_age_minutes">"för %1$d min sedan"</string>
     <string name="files_m3_age_months">"%1$d månader sedan"</string>
     <string name="files_m3_age_now" formatted="false">"just nu"</string>
     <string name="files_m3_age_weeks">"%1$d veckor sedan"</string>
@@ -675,7 +675,7 @@
     <string name="files_m3_delete" formatted="false">"Ta bort"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"Endast tomma mappar kan raderas här."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Radera mapp?"</string>
-    <string name="files_m3_fetch" formatted="false">"Få"</string>
+    <string name="files_m3_fetch" formatted="false">"Hämta"</string>
     <string name="files_m3_fetch_cd">"Hämta %1$s från fjärranslutningen"</string>
     <string name="files_m3_fetch_failed" formatted="false">"Kunde inte hämta den här filen från fjärranslutningen. Kontrollera din anslutning och inloggning, försök sedan igen."</string>
     <string name="files_m3_fetched">"Hämtade %1$s."</string>
@@ -685,11 +685,11 @@
     <string name="files_m3_lfs_pointer">"LFS-pekare · %1$s på remote"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"redigerad %1$s · %2$s"</string>
-    <string name="files_m3_new_file_cd" formatted="false">"– Ny fil"</string>
+    <string name="files_m3_new_file_cd" formatted="false">"Ny fil"</string>
     <string name="files_m3_open_in" formatted="false">"Öppna i…"</string>
     <string name="files_m3_open_in_chooser">"Öppna %1$s i…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"Ingen app på denna telefon kan öppna filen."</string>
-    <string name="files_m3_rename" formatted="false">"– Ändra namn"</string>
+    <string name="files_m3_rename" formatted="false">"Byt namn"</string>
     <string name="files_m3_rename_field" formatted="false">"Namn"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -700,13 +700,13 @@
     <string name="folder_picker_unavailable" formatted="false">"Ingen mappväljare är tillgänglig på den här enheten"</string>
     <string name="folder_settings_unavailable" formatted="false">"Androids lagringsinställningar är inte tillgängliga. Appens lagring är fortfarande tillgänglig."</string>
     <string name="folder_unusable" formatted="false">"Den här mappen kunde inte användas"</string>
-    <string name="git_fetch" formatted="false">"Få"</string>
+    <string name="git_fetch" formatted="false">"Hämta"</string>
     <string name="git_m3_abort" formatted="false">"Avbryt"</string>
     <string name="git_m3_abort_merge" formatted="false">"Avbryt merge"</string>
     <string name="git_m3_abort_merge_body">"Lägger tillbaka %1$s där det var innan sammanslagningen. Val som gjorts hittills kastas."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"Avbryta denna sammanslagning?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Avbryt rebase…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub Anslutning"</string>
+    <string name="git_m3_access_github" formatted="false">"GitHub-inloggning"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"lokal mapp"</string>
     <string name="git_m3_access_ssh" formatted="false">"SSH nyckel"</string>
@@ -714,8 +714,8 @@
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"%1$d d sedan"</string>
-    <string name="git_m3_ago_hours">"%1$dför h dagar"</string>
-    <string name="git_m3_ago_minutes">"%1$dför m år sedan"</string>
+    <string name="git_m3_ago_hours">"för %1$d h sedan"</string>
+    <string name="git_m3_ago_minutes">"för %1$d min sedan"</string>
     <string name="git_m3_ago_now" formatted="false">"just nu"</string>
     <string name="git_m3_ahead">"%1$d före"</string>
     <string name="git_m3_annotated" formatted="false">"annoterad"</string>
@@ -729,7 +729,7 @@
     <string name="git_m3_both_edited_file" formatted="false">"Båda sidor redigerade den här filen."</string>
     <string name="git_m3_both_edited_section">"Båda sidor redigerade “%1$s”."</string>
     <string name="git_m3_both_moved" formatted="false">"Båda sidor har ändrats"</string>
-    <string name="git_m3_both_moved_body">"Dra bara fast-framåt, så det kan inte kombinera dessa. Merge behåller båda historiker. Rebase lägger dina %1$d commits ovanpå."</string>
+    <string name="git_m3_both_moved_body">"Pull gör bara fast-forward och kan därför inte kombinera dessa. Merge behåller båda historikerna. Rebase lägger dina %1$d commits ovanpå."</string>
     <string name="git_m3_both_moved_headline" formatted="false">"Remote gick vidare medan du skrev."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"Båda sidor redigerade den här filen."</string>
     <string name="git_m3_branch_name" formatted="false">"Grennamn"</string>
@@ -768,19 +768,19 @@
     <string name="git_m3_deleted_here_edited_there" formatted="false">"Den här telefonen raderade det. Den andra sidan redigerade det."</string>
     <string name="git_m3_deleted_on_phone" formatted="false">"Raderad på den här telefonen."</string>
     <string name="git_m3_deleted_on_remote">"Raderad på %1$s."</string>
-    <string name="git_m3_detached">"Kopplades bort vid %1$s"</string>
+    <string name="git_m3_detached">"Frånkopplad HEAD vid %1$s"</string>
     <string name="git_m3_discard" formatted="false">"Kassera ändringar"</string>
     <string name="git_m3_disconnected" formatted="false">"Frånkopplad"</string>
     <string name="git_m3_drop" formatted="false">"Släng"</string>
-    <string name="git_m3_drop_cd">"Släpp %1$s"</string>
+    <string name="git_m3_drop_cd">"Släng %1$s"</string>
     <string name="git_m3_drop_help" formatted="false">"Tar bort stashen utan att tillämpa den."</string>
-    <string name="git_m3_dropped_toast">"Släppt %1$s."</string>
+    <string name="git_m3_dropped_toast">"Slängde %1$s."</string>
     <string name="git_m3_edit_by_hand" formatted="false">"Redigera för hand"</string>
     <string name="git_m3_edit_connection" formatted="false">"Redigera anslutning"</string>
     <string name="git_m3_edited_ago">"redigerad %1$s"</string>
     <string name="git_m3_edited_here_deleted_there" formatted="false">"Den här telefonen redigerade det. Den andra sidan tog bort det."</string>
     <string name="git_m3_fetch_again" formatted="false">"Hämta igen"</string>
-    <string name="git_m3_fetch_and_push">"Hämta och skjut: %1$s"</string>
+    <string name="git_m3_fetch_and_push">"Hämta och pusha: %1$s"</string>
     <string name="git_m3_fetch_hint" formatted="false">"för att se nya grenar som har skickats från dina andra enheter."</string>
     <string name="git_m3_fetch_review_again" formatted="false">"Hämta och granska igen"</string>
     <string name="git_m3_fetch_sub" formatted="false">"Kontrollera GitHub för nya commits"</string>
@@ -813,20 +813,20 @@
     <string name="git_m3_manage_vault" formatted="false">"Hantera valv"</string>
     <string name="git_m3_marker_end" formatted="false">"Slut på båda versionerna"</string>
     <string name="git_m3_marker_ours" formatted="false">"Den här telefonens version"</string>
-    <string name="git_m3_marker_theirs">"%1$s\'s version"</string>
+    <string name="git_m3_marker_theirs">"%1$ss version"</string>
     <string name="git_m3_merge" formatted="false">"Sammanfoga"</string>
     <string name="git_m3_merge_and_push" formatted="false">"Slå samman och pusha"</string>
     <string name="git_m3_merge_author">"Mergesförfattare: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"Dina commits behåller sina ID. Eftersom båda sidorna har flyttat gör detta en merge-commit. Filer som redigerats på båda sidor kan kräva att du väljer."</string>
     <string name="git_m3_merge_current_body" formatted="false">"Båda sidor matchar. Det finns inget att merge."</string>
-    <string name="git_m3_merge_ff_body" formatted="false">"Endast den fjärranslutna flyttade, vilket gör att din gren snabbframåtförs. Ingenting nytt är commitat."</string>
+    <string name="git_m3_merge_ff_body" formatted="false">"Bara fjärrarkivet har ändrats, så din gren flyttas fram med fast-forward. Ingen ny commit skapas."</string>
     <string name="git_m3_merge_in_progress" formatted="false">"Merge pågår"</string>
     <string name="git_m3_merge_into">"Slå ihop till %1$s"</string>
     <string name="git_m3_merge_locally" formatted="false">"Slå samman lokalt"</string>
     <string name="git_m3_merge_message">"Merge %1$s"</string>
     <string name="git_m3_merge_named">"Merge %1$s"</string>
     <string name="git_m3_merge_pause_note" formatted="false">"Om båda grenar ändrade samma fil, pausas sammanslagningen så att du kan välja vad som ska behållas i Git."</string>
-    <string name="git_m3_merge_push_body">"Uppdaterar %1$s med %2$s, sedan pushar till %3$s. Konflikter stoppar pushen. Om fjärren inte bekräftar det, stannar sammanslagningen på den här telefonen och du kan försöka igen."</string>
+    <string name="git_m3_merge_push_body">"Uppdaterar %1$s med %2$s och pushar sedan till %3$s. Konflikter stoppar pushen. Om fjärren inte bekräftar det stannar sammanslagningen på den här telefonen och du kan försöka igen."</string>
     <string name="git_m3_merge_push_only_body" formatted="false">"Inget nytt på fjärren. Sammanslagning och push skickar dina commits."</string>
     <string name="git_m3_merge_push_title" formatted="false">"Slå ihop och push?"</string>
     <string name="git_m3_merge_ready" formatted="false">"Alla konflikter lösta. Avsluta sammanslagningen."</string>
@@ -839,8 +839,8 @@
     <string name="git_m3_move_sub" formatted="false">"Välj en ny mapp"</string>
     <string name="git_m3_never_fetched" formatted="false">"inte hämtad än"</string>
     <string name="git_m3_new_branch" formatted="false">"Ny gren"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"Ny på fjärran"</string>
-    <string name="git_m3_new_on_remote_body">"Dra snabbspår framåt %1$s för att matcha. Ingenting på den här telefonen går förlorat."</string>
+    <string name="git_m3_new_on_remote" formatted="false">"Nytt på fjärren"</string>
+    <string name="git_m3_new_on_remote_body">"Pull snabbspolar %1$s framåt så att den matchar. Ingenting på den här telefonen går förlorat."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"Fjärrarkivet har commits som du saknar."</string>
     <string name="git_m3_new_tag" formatted="false">"Ny tagg"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"Utan säkerhetskopiering raderas den här telefonens Git-historik permanent. Commitar som redan finns på GitHub är säkra."</string>
@@ -869,7 +869,7 @@
     <string name="git_m3_pop_help" formatted="false">"Återför ändringarna och tar bort stashen."</string>
     <string name="git_m3_popped_toast">"Poppar %1$s. Dina ändringar är tillbaka."</string>
     <string name="git_m3_previously_added" formatted="false">"Tidigare tillagda"</string>
-    <string name="git_m3_pull_n">"Hämta ↓%1$d"</string>
+    <string name="git_m3_pull_n">"Pull ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Endast fast-forward"</string>
     <string name="git_m3_pull_sub_blocked" formatted="false">"Bara fast-forward. Kan inte nu: båda sidor har ändrats"</string>
     <string name="git_m3_pulls_from">"%1$s hämtar från och skickar till"</string>
@@ -916,7 +916,7 @@
     <string name="git_m3_remove_tracking_sub" formatted="false">"Behåller dina filer. Tar bort Git från den här mappen."</string>
     <string name="git_m3_replayed_commit" formatted="false">"återuppspelad commit"</string>
     <string name="git_m3_replayed_label">"Uppspelad lokalt commit · %1$s"</string>
-    <string name="git_m3_resolve" formatted="false">"Lösning"</string>
+    <string name="git_m3_resolve" formatted="false">"Lös"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"Lös konflikt"</string>
     <string name="git_m3_result_current" formatted="false">"Ingenting nytt att slå samman."</string>
     <string name="git_m3_result_current_kicker" formatted="false">"Uppdaterad"</string>
@@ -940,11 +940,11 @@
     <string name="git_m3_show_more">"Visa %1$d mer"</string>
     <string name="git_m3_skip_commit" formatted="false">"Hoppa över commit"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"Hoppa över commit…"</string>
-    <string name="git_m3_staged" formatted="false">"förberedd"</string>
+    <string name="git_m3_staged" formatted="false">"stagead"</string>
     <string name="git_m3_starts_from">"börjar från %1$s på %2$s · du stannar på %2$s"</string>
     <string name="git_m3_stash_changes" formatted="false">"Lägg undan ändringar"</string>
     <string name="git_m3_stash_explain">"Att lägga undan dem sparar dem och återställer dina filer till %1$s. Ta tillbaka dem när som helst."</string>
-    <string name="git_m3_stash_local_note" formatted="false">"Lagringar stannar på den här telefonen. De skickas aldrig till GitHub."</string>
+    <string name="git_m3_stash_local_note" formatted="false">"Stashar stannar på den här telefonen. De pushas aldrig till GitHub."</string>
     <string name="git_m3_stash_on">"På %1$s"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"Vad höll du på med?"</string>
     <string name="git_m3_stashed_older" formatted="false">"Den äldre är nu stash@{1}."</string>
@@ -966,9 +966,9 @@
     <string name="git_m3_tag_pushed">"Pushade %1$s."</string>
     <string name="git_m3_tag_target">"på %1$s · senaste på %2$s"</string>
     <string name="git_m3_tags" formatted="false">"Taggar"</string>
-    <string name="git_m3_tags_note" formatted="false">"Commit &amp; push skickar inte taggar. Push varje en när du vill ha den på GitHub. Delete tar bara bort en tagg från den här telefonen."</string>
-    <string name="git_m3_the_named_remote">"Den %1$s fjärranslutningen"</string>
-    <string name="git_m3_the_remote" formatted="false">"remote"</string>
+    <string name="git_m3_tags_note" formatted="false">"Commit &amp; push skickar inte taggar. Pusha varje tagg när du vill ha den på GitHub. Ta bort tar bara bort en tagg från den här telefonen."</string>
+    <string name="git_m3_the_named_remote">"Fjärren %1$s"</string>
+    <string name="git_m3_the_remote" formatted="false">"fjärren"</string>
     <string name="git_m3_this_phone" formatted="false">"den här telefonen"</string>
     <string name="git_m3_tracking">"spårar %1$s"</string>
     <string name="git_m3_tracking_backup_body" formatted="false">"GitSync.md kontrollerar en kopia och en ZIP av Git-data, och kopplar sedan bort den här mappen. Dina arbetsfiler förblir på plats."</string>
@@ -983,7 +983,7 @@
     <string name="git_m3_uncommitted_plain_any" formatted="false">"Okommitade ändringar, som vanliga filer"</string>
     <string name="git_m3_unresolved" formatted="false">"Olöst"</string>
     <string name="git_m3_update" formatted="false">"uppdatera"</string>
-    <string name="git_m3_upstream_body">"Välj var %1$s hämtar från och skickar till. Filer, commits och sparade anslutningar förblir samma."</string>
+    <string name="git_m3_upstream_body">"Välj varifrån %1$s kör pull och vart den pushar. Filer, commits och sparade anslutningar förblir samma."</string>
     <string name="git_m3_upstream_help" formatted="false">"Utan en upstream, vet inte pull och push vart de ska gå."</string>
     <string name="git_m3_use_branch">"Använd %1$s-versionen"</string>
     <string name="git_m3_use_edited" formatted="false">"Använd min redigerade version"</string>
@@ -1167,15 +1167,15 @@
     <string name="lfs_m3_ext_note_stage" formatted="false">"Endast .gitattributes ändras. Stagea filerna för att göra dem till pekare."</string>
     <string name="lfs_m3_ext_scope" formatted="false">"Täcker nuvarande och framtida matchande filer i varje mapp. Matchningen är skiftlägeskänslig."</string>
     <string name="lfs_m3_ext_title" formatted="false">"Spåra matchande filändelser?"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"Förlängningsregler uppdaterade. Etapp .gitattributes och filerna, sedan commit."</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"Reglerna för filändelser har uppdaterats. Lägg .gitattributes och filerna i stage och gör sedan commit."</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"LFS-ändpunkt"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Git-fjärrarkiv"</string>
-    <string name="lfs_m3_fact_repository" formatted="false">"Förråd"</string>
+    <string name="lfs_m3_fact_repository" formatted="false">"Arkiv"</string>
     <string name="lfs_m3_force_ack" formatted="false">"Jag förstår att någon fortfarande kan redigera denna fil."</string>
     <string name="lfs_m3_force_title" formatted="false">"Tvångsfrigöra en annan ägares lås?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"Detta tar bort ett lås som hålls av en annan anslutning. Kontrollera med dess ägare först."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP är okrypterat. Repositorydata och alla användarnamn eller token kan läsas under överföring. Använd HTTPS när du kan."</string>
-    <string name="lfs_m3_keep_body" formatted="false">"Lägger till explicita reguljära Git-regler. Innehållet går in i dina commits. Filer över 100 MiB behöver fortfarande LFS."</string>
+    <string name="lfs_m3_keep_body" formatted="false">"Lägger till uttryckliga regler för vanlig Git. Innehållet går in i dina commits. Filer över 100 MiB behöver fortfarande LFS."</string>
     <string name="lfs_m3_keep_git" formatted="false">"Behåll i vanlig Git"</string>
     <string name="lfs_m3_keep_title" formatted="false">"Behåll dessa i vanlig Git?"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"Lista skrivskyddad"</string>
@@ -1196,7 +1196,7 @@
     <string name="lfs_m3_public_access" formatted="false">"Offentlig åtkomst"</string>
     <string name="lfs_m3_refresh_required" formatted="false">"Det fungerade, men det nya LFS-tillståndet laddades inte. Ladda om innan du gör något annat."</string>
     <string name="lfs_m3_release_body" formatted="false">"Andra kan låsa och redigera det igen. Din lokala fil och dina commits förblir som de är."</string>
-    <string name="lfs_m3_release_review" formatted="false">"Släpp..."</string>
+    <string name="lfs_m3_release_review" formatted="false">"Frigör…"</string>
     <string name="lfs_m3_reload" formatted="false">"Ladda om LFS-status"</string>
     <string name="lfs_m3_reset_all" formatted="false">"Återställ alla LFS-ändpunktsgodkännanden"</string>
     <string name="lfs_m3_reset_body" formatted="false">"Tar bort alla anpassade slutpunktsgodkännanden och dess sparade autentiseringsuppgifter på den här telefonen. Varje slutpunkt och riktning behöver en ny granskning."</string>
@@ -1212,8 +1212,8 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"Återkalla uppladdningar"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Endast läslista · ägarskap ej verifierat"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"Ägarskap verifierat med denna anslutning"</string>
-    <string name="lfs_m3_secret" formatted="false">"-token eller lösenord"</string>
-    <string name="lfs_m3_separate_credentials" formatted="false">"Separata krypterade referenser"</string>
+    <string name="lfs_m3_secret" formatted="false">"token eller lösenord"</string>
+    <string name="lfs_m3_separate_credentials" formatted="false">"Separata krypterade inloggningsuppgifter"</string>
     <string name="lfs_m3_server">"LFS-server %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"Auktorisering från SSH"</string>
     <string name="lfs_m3_ssh_review" formatted="false">"Denna HTTP-slutpunkt får kortlivad auktorisering från den verifierade SSH-servern. Din SSH-nyckel stannar på denna telefon. Auktoriseringen kan läsas under överföring och sparas aldrig."</string>
@@ -1226,7 +1226,7 @@
     <string name="lfs_m3_tab_files" formatted="false">"Filer"</string>
     <string name="lfs_m3_tab_locks" formatted="false">"Lås"</string>
     <string name="lfs_m3_title" formatted="false">"Stora filer"</string>
-    <string name="lfs_m3_track_body" formatted="false">"Lägger till exakta-sökväg LFS-regler för nedanstående filer. Lager- och bandbreddsbegränsningar beror på din Git-värd. Fäst ändringarna, sedan commit."</string>
+    <string name="lfs_m3_track_body" formatted="false">"Lägger till LFS-regler med exakt sökväg för filerna nedan. Gränser för lagring och bandbredd beror på din Git-värd. Lägg ändringarna i stage och gör sedan commit."</string>
     <string name="lfs_m3_track_title" formatted="false">"Använd LFS för dessa filer?"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"Spårade filer"</string>
     <string name="lfs_m3_tracking_caption" formatted="false">"Endast .gitattributes ändras. Dina filer stannar kvar tills du gör en staging."</string>
@@ -1263,9 +1263,9 @@
     <string name="m3home_badge_to_pull">"↓%1$d att hämta"</string>
     <string name="m3home_badge_to_push">"↑%1$d att pusha"</string>
     <string name="m3home_badge_unreadable" formatted="false">"Kan inte läsa"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub Kontonummer"</string>
+    <string name="m3home_cred_github" formatted="false">"GitHub-konto"</string>
     <string name="m3home_cred_local" formatted="false">"på denna telefon"</string>
-    <string name="m3home_cred_public" formatted="false">"– Offentligt"</string>
+    <string name="m3home_cred_public" formatted="false">"offentligt"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH nyckel"</string>
     <string name="m3home_cred_token" formatted="false">"token"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Telefon och GitHub, inget att synkronisera än"</string>
@@ -1274,7 +1274,7 @@
     <string name="m3home_empty_title" formatted="false">"Inga valv än."</string>
     <string name="m3home_filter_all">"Alla %1$d"</string>
     <string name="m3home_filter_attention">"Kräver åtgärd %1$d"</string>
-    <string name="m3home_filter_empty_attention" formatted="false">"Ingen behöver dig. Alla valv är i synk."</string>
+    <string name="m3home_filter_empty_attention" formatted="false">"Inget kräver dig. Alla valv är i synk."</string>
     <string name="m3home_filter_empty_pinned" formatted="false">"Inga fästa valv än. Håll ned ett valv och välj Fäst överst."</string>
     <string name="m3home_filter_pinned" formatted="false">"Fäst"</string>
     <string name="m3home_headline_ready_accent" formatted="false">"i synk."</string>
@@ -1291,7 +1291,7 @@
     <string name="m3home_offline_fab" formatted="false">"Synkas när du är online"</string>
     <string name="m3home_offline_headline" formatted="false">"Fortsätt skriva."</string>
     <string name="m3home_offline_last_known" formatted="false">"senast känt: synkat"</string>
-    <string name="m3home_offline_last_known_behind">"sista kända: ↓%1$d"</string>
+    <string name="m3home_offline_last_known_behind">"senast känt: ↓%1$d"</string>
     <string name="m3home_offline_meta">"ingen anslutning · senast kontrollerad %1$s"</string>
     <string name="m3home_offline_meta_never" formatted="false">"ingen anslutning"</string>
     <string name="m3home_offline_queued">"↑%1$d i kö"</string>
@@ -1327,16 +1327,16 @@
     <string name="m3home_start_with" formatted="false">"Börja med"</string>
     <string name="m3home_sync_all" formatted="false">"Synka alla"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"Dra allt pågår redan. Försök igen när det är klart."</string>
-    <string name="m3home_sync_done">"Synkroniserad · drog %1$d · skickade %2$d"</string>
+    <string name="m3home_sync_busy" formatted="false">"Pull av alla pågår redan. Försök igen när det är klart."</string>
+    <string name="m3home_sync_done">"Synkat · pull: %1$d · push: %2$d"</string>
     <string name="m3home_sync_failed">"Kunde inte synkronisera %1$s"</string>
     <string name="m3home_sync_start_failed" formatted="false">"Synkronisera allt kunde inte starta. Kontrollera din valvlista i Inställningar."</string>
     <string name="m3home_syncing" formatted="false">"synkroniserar"</string>
     <string name="m3home_syncing_meta">"%1$d av %2$d"</string>
     <string name="m3home_time_days">"%1$d d sedan"</string>
-    <string name="m3home_time_hours">"%1$dför h dagar"</string>
+    <string name="m3home_time_hours">"för %1$d h sedan"</string>
     <string name="m3home_time_minutes_long">"%1$d min sedan"</string>
-    <string name="m3home_time_minutes_short">"%1$dför m år sedan"</string>
+    <string name="m3home_time_minutes_short">"för %1$d min sedan"</string>
     <string name="m3home_time_now" formatted="false">"just nu"</string>
     <string name="m3home_time_yesterday" formatted="false">"igår"</string>
     <string name="m3home_unpin" formatted="false">"Lossa"</string>
@@ -1444,7 +1444,7 @@
     <string name="paywall_unreachable_auth" formatted="false">"Fjärrarkivet nekade de här inloggningsuppgifterna. Kontrollera inloggningsmetoden och kontrollera sedan igen."</string>
     <string name="paywall_unreachable_network" formatted="false">"GitSync.md kunde inte nå fjärrarkivet. Kontrollera adressen och din anslutning och kontrollera sedan igen."</string>
     <string name="paywall_unreachable_not_found" formatted="false">"Det finns inget arkiv på den här adressen. Kontrollera URL:en och kontrollera sedan igen."</string>
-    <string name="publication_accounts" formatted="false">"GitHub Kontonummer"</string>
+    <string name="publication_accounts" formatted="false">"GitHub-konto"</string>
     <string name="publication_adopt" formatted="false">"Använd arkiv"</string>
     <string name="publication_adopt_title" formatted="false">"Använda det här arkivet?"</string>
     <string name="publication_adopt_warning">"GitHub har %1$s/%2$s (%3$s), arkiv-ID %4$d. Ett matchande namn bevisar inte att det här försöket skapade arkivet. Använda detta tomma arkiv för din sparade commit?\n\n%5$s"</string>
@@ -1462,7 +1462,7 @@
     <string name="publication_prepare_title" formatted="false">"Förbered den här ögonblicksbilden?"</string>
     <string name="publication_prepare_warning" formatted="false">"Detta skapar Git-metadata och gör en lokal commit av enbart de valda filerna. Arbetsfilerna stannar på sin plats. Uteslutna filer får lokala ignoreringsregler. Inget GitHub-arkiv skapas ännu. Filval, författare och konto låses när förberedelsen börjar. Namn och synlighet kan redigeras tills skapandet av arkivet börjar."</string>
     <string name="publication_private_label" formatted="false">"privat"</string>
-    <string name="publication_public_label" formatted="false">"– Offentligt"</string>
+    <string name="publication_public_label" formatted="false">"offentligt"</string>
     <string name="publication_save_close" formatted="false">"Spara och lämna"</string>
     <string name="publication_save_destination" formatted="false">"Spara destination"</string>
     <string name="publication_sensitive_title" formatted="false">"Inkludera känslig fil?"</string>
@@ -1477,62 +1477,62 @@
     <string name="publication_work_save" formatted="false">"Sparar granskningen…"</string>
     <string name="pull_all_attention" formatted="false">"Pull slutförd; visst LFS-innehåll behöver hämtas. Öppna Git LFS för att försöka igen."</string>
     <string name="pull_all_back" formatted="false">"Tillbaka"</string>
-    <string name="pull_all_background_attention" formatted="false">"Hämta alla behöver granskas. Tryck för att granska den sparade sammanfattningen."</string>
-    <string name="pull_all_background_busy" formatted="false">"Hämta alla körs redan. Öppna Hämta alla för att stoppa eller granska förloppet."</string>
-    <string name="pull_all_background_complete" formatted="false">"Hämta alla är klar. Granska den sparade sammanfattningen."</string>
+    <string name="pull_all_background_attention" formatted="false">"Pull av alla behöver granskas. Tryck för att granska den sparade sammanfattningen."</string>
+    <string name="pull_all_background_busy" formatted="false">"Pull av alla körs redan. Öppna Pull av alla för att stoppa eller granska förloppet."</string>
+    <string name="pull_all_background_complete" formatted="false">"Pull av alla är klar. Granska den sparade sammanfattningen."</string>
     <string name="pull_all_background_counts">"Uppdaterade: %1$d · Aktuella: %2$d · LFS att granska: %3$d · Blockerade: %4$d · Misslyckade: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"Hämta alla körs utan att öppna appen. Välj Stoppa så startas inga återstående arkiv."</string>
-    <string name="pull_all_background_title" formatted="false">"Hämta alla i bakgrunden"</string>
+    <string name="pull_all_background_running" formatted="false">"Pull av alla körs utan att öppna appen. Välj Stoppa så startas inga återstående arkiv."</string>
+    <string name="pull_all_background_title" formatted="false">"Pull av alla i bakgrunden"</string>
     <string name="pull_all_current" formatted="false">"Inga inkommande ändringar"</string>
-    <string name="pull_all_empty" formatted="false">"Inga lokala arkiv att hämta. Klona eller importera först ett arkiv."</string>
-    <string name="pull_all_failed" formatted="false">"Hämta alla kunde inte starta. Kontrollera arkivinställningarna och försök igen."</string>
+    <string name="pull_all_empty" formatted="false">"Inga lokala arkiv att köra pull för. Klona eller importera först ett arkiv."</string>
+    <string name="pull_all_failed" formatted="false">"Pull av alla kunde inte starta. Kontrollera arkivinställningarna och försök igen."</string>
     <string name="pull_all_progress">"Kontrollerade arkiv: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Stoppa hämtning av alla"</string>
+    <string name="pull_all_stop" formatted="false">"Stoppa Pull av alla"</string>
     <string name="pull_all_stopping" formatted="false">"Stoppar efter den aktuella åtgärden…"</string>
-    <string name="pull_all_title" formatted="false">"Hämta alla"</string>
+    <string name="pull_all_title" formatted="false">"Pull av alla"</string>
     <string name="pull_all_widget_description" formatted="false">"Hämta och fast-forward-uppdatera alla lokala arkiv utan att öppna GitSync.md."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Endast hämtning och fast-forward"</string>
-    <string name="pull_screen" formatted="false">"Hämta"</string>
-    <string name="pullall_m3_again" formatted="false">"Hämta alla igen"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"Oförändrad. Spara eller stash lokala ändringar först."</string>
-    <string name="pullall_m3_attention_failed" formatted="false">"Kunde inte hämta säkert. Kontrollera anslutningen och mappåtkomst."</string>
+    <string name="pull_screen" formatted="false">"Pull"</string>
+    <string name="pullall_m3_again" formatted="false">"Pull av alla igen"</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"Oförändrad. Gör commit eller stash av lokala ändringar först."</string>
+    <string name="pullall_m3_attention_failed" formatted="false">"Kunde inte göra pull på ett säkert sätt. Kontrollera anslutningen och mappåtkomsten."</string>
     <string name="pullall_m3_attention_lfs" formatted="false">"Hämtad. Vissa Git LFS-filer behöver fortfarande laddas ner."</string>
-    <string name="pullall_m3_background" formatted="false">"Hämta alla i bakgrunden"</string>
-    <string name="pullall_m3_blocked" formatted="false">"Oförändrad. Spara eller stash lokala ändringar, eller avsluta den öppna Git-operationen och försök sedan igen."</string>
+    <string name="pullall_m3_background" formatted="false">"Pull av alla i bakgrunden"</string>
+    <string name="pullall_m3_blocked" formatted="false">"Oförändrad. Gör commit eller stash av lokala ändringar, eller avsluta den öppna Git-åtgärden, och försök sedan igen."</string>
     <string name="pullall_m3_clear" formatted="false">"Rensa bakgrundssammanfattning"</string>
     <string name="pullall_m3_clear_body" formatted="false">"Detta raderar den senaste bakgrundssammanfattningen. Dina valv och inställningar förblir som de är. Avbrutet arbete startar inte om automatiskt."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"Rensa sammanfattning"</string>
     <string name="pullall_m3_clear_title" formatted="false">"Rensa bakgrundssammanfattning?"</string>
-    <string name="pullall_m3_complete" formatted="false">"Hämta alla är klar. Granska den sparade sammanfattningen."</string>
+    <string name="pullall_m3_complete" formatted="false">"Pull av alla är klar. Granska den sparade sammanfattningen."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Det ändrades inte. Öppna denna skärm igen och försök på nytt."</string>
-    <string name="pullall_m3_counts">"Uppdaterad %1$d · Nuvarande %2$d · LFS %3$d · Blockerad %4$d · Misslyckad %5$d"</string>
+    <string name="pullall_m3_counts">"Uppdaterad %1$d · Redan aktuell %2$d · LFS %3$d · Blockerad %4$d · Misslyckad %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"Inga inkommande ändringar"</string>
-    <string name="pullall_m3_empty" formatted="false">"Inga valv att hämta än. Klona eller lägg till ett först."</string>
-    <string name="pullall_m3_failed" formatted="false">"Hämtning av alla stoppades med ett fel. Vissa hämtningar kan ha slutförts. Kontrollera sammanfattningen och varje valv innan du kör igen."</string>
-    <string name="pullall_m3_help" formatted="false">"Lägg till widgeten Hämta alla på din startskärm, eller rutan i Snabbinställningar. Båda körs en gång utan att öppna appen. Kom tillbaka hit för att se vad som hände."</string>
-    <string name="pullall_m3_interrupted" formatted="false">"Hämta alla avbröts och startar inte om av sig själv. En hämtning kan ha slutförts först. Kontrollera varje valv innan du kör den igen."</string>
-    <string name="pullall_m3_item_failed" formatted="false">"Kunde inte hämta säkert. Kontrollera anslutningen och mappåtkomsten, och titta sedan på Git för avvikelse."</string>
+    <string name="pullall_m3_empty" formatted="false">"Inga valv att köra pull för än. Klona eller lägg till ett först."</string>
+    <string name="pullall_m3_failed" formatted="false">"Pull av alla stoppades med ett fel. Vissa pull-åtgärder kan ha slutförts. Kontrollera sammanfattningen och varje valv innan du kör igen."</string>
+    <string name="pullall_m3_help" formatted="false">"Lägg till widgeten Pull av alla på din startskärm, eller rutan i Snabbinställningar. Båda körs en gång utan att öppna appen. Kom tillbaka hit för att se vad som hände."</string>
+    <string name="pullall_m3_interrupted" formatted="false">"Pull av alla avbröts och startar inte om av sig själv. En pull kan ha slutförts först. Kontrollera varje valv innan du kör igen."</string>
+    <string name="pullall_m3_item_failed" formatted="false">"Kunde inte göra pull på ett säkert sätt. Kontrollera anslutningen och mappåtkomsten, och titta sedan i Git efter avvikelser."</string>
     <string name="pullall_m3_lfs" formatted="false">"Hämtad. Vissa Git LFS-filer behöver fortfarande laddas ner. Öppna Git LFS för att försöka igen."</string>
     <string name="pullall_m3_not_run" formatted="false">"Inte körd"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Framsteg för Hämta alla"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Förlopp för Pull av alla"</string>
     <string name="pullall_m3_pulling" formatted="false">"Hämtar…"</string>
-    <string name="pullall_m3_running" formatted="false">"Hämta alla körs utan att öppna appen. Resten stoppar när du trycker på Stop."</string>
-    <string name="pullall_m3_scope" formatted="false">"Hämta och snabbspola alla valv på den här telefonen. Dra alla aldrig stages, commits eller skicka dina ändringar."</string>
+    <string name="pullall_m3_running" formatted="false">"Pull av alla körs utan att öppna appen. Resten stoppas när du trycker på Stoppa."</string>
+    <string name="pullall_m3_scope" formatted="false">"Hämtar och gör fast-forward för alla valv på den här telefonen. Pull av alla lägger aldrig till i stage, gör aldrig commit och pushar aldrig dina ändringar."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"genväg"</string>
-    <string name="pullall_m3_source_tile" formatted="false">"kakel"</string>
+    <string name="pullall_m3_source_tile" formatted="false">"ruta"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">": Hämta alla"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"Dra alla kunde inte starta. Kontrollera dina valvinställningar och försök igen."</string>
-    <string name="pullall_m3_stop" formatted="false">"Stoppa hämtning av alla"</string>
-    <string name="pullall_m3_stopped" formatted="false">"Stoppad. Ett valv som redan dras kan ha avslutats, så kontrollera dess status innan du försöker igen. Resten startades inte."</string>
+    <string name="pullall_m3_start" formatted="false">"Pull av alla"</string>
+    <string name="pullall_m3_start_failed" formatted="false">"Pull av alla kunde inte starta. Kontrollera dina valvinställningar och försök igen."</string>
+    <string name="pullall_m3_stop" formatted="false">"Stoppa Pull av alla"</string>
+    <string name="pullall_m3_stopped" formatted="false">"Stoppad. En pull som redan pågick för ett valv kan ha slutförts, så kontrollera valvets status innan du försöker igen. Resten startades inte."</string>
     <string name="pullall_m3_stopping" formatted="false">"Stoppar efter detta valv…"</string>
-    <string name="pullall_m3_surfaces" formatted="false">"Widget och snabbinställningskakel"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nDra alla"</string>
-    <string name="pullall_m3_title" formatted="false">": Hämta alla"</string>
+    <string name="pullall_m3_surfaces" formatted="false">"Widget och ruta i Snabbinställningar"</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nPull av alla"</string>
+    <string name="pullall_m3_title" formatted="false">"Pull av alla"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Den sparade bakgrundssammanfattningen kan inte läsas och behölls. Rensa den innan du startar en annan bakgrundskörning."</string>
     <string name="pullall_m3_updated" formatted="false">"Uppdaterat från fjärrarkivet"</string>
     <string name="pullall_m3_when_source">"%1$s · från %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">": Hämta alla"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Pull av alla"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Endast hämtning och fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Alla arkiv, även framtida arkiv"</string>
     <string name="push_cancelled" formatted="false">"Anslutningen till GitHub avbröts."</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"Har du redan installerat GitHub-appen?"</string>
     <string name="push_existing_account" formatted="false">"GitHub-användarnamn eller organisation"</string>
     <string name="push_existing_connect" formatted="false">"Anslut befintlig installation"</string>
-    <string name="push_failed" formatted="false">"Push-synkronisering kunde inte slutföra åtgärden. Kontrollera aviseringar, nätverksanslutning och GitHub-åtkomst och uppdatera sedan anslutningen. Lokala filer har behållits."</string>
+    <string name="push_failed" formatted="false">"Push Sync kunde inte slutföra åtgärden. Kontrollera aviseringar, nätverksanslutning och GitHub-åtkomst och uppdatera sedan anslutningen. Lokala filer har behållits."</string>
     <string name="push_link" formatted="false">"Anslut GitHub"</string>
     <string name="push_manage_github" formatted="false">"Hantera på GitHub"</string>
     <string name="push_no_connections" formatted="false">"Anslut ett GitHub-konto eller en organisation för att välja vilka arkiv som får skicka uppdateringar."</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"Länken kunde inte öppnas. Kontrollera webbläsaren eller Android-inställningarna och försök igen."</string>
     <string name="push_open_settings" formatted="false">"Öppna aviseringsinställningar"</string>
     <string name="push_owner" formatted="false">"Logga in som ägare till det personliga kontot eller organisationen för att ansluta den här installationen."</string>
-    <string name="push_permission" formatted="false">"Tillåt aviseringar i Android-inställningarna innan du aktiverar push-synkronisering."</string>
+    <string name="push_permission" formatted="false">"Tillåt aviseringar i Android-inställningarna innan du aktiverar Push Sync."</string>
     <string name="push_refresh" formatted="false">"Uppdatera anslutning"</string>
     <string name="push_registered" formatted="false">"Enheten har registrerats för aviseringar."</string>
     <string name="push_registration_pending" formatted="false">"Registrering för aviseringar väntar. Uppdatera anslutningen när du är online."</string>
     <string name="push_result">"Kontrollerade: %1$d · Uppdaterade: %2$d · Behöver granskas: %3$d"</string>
     <string name="push_result_current" formatted="false">"Redan uppdaterad"</string>
     <string name="push_result_review" formatted="false">"Behöver granskas före uppdatering"</string>
-    <string name="push_scope" formatted="false">"Anslut GitSync.md:s GitHub-app för att ta emot uppdateringar för arkiv. Matchande arbetskopior utan lokala ändringar kan hämta och uppdateras med fast-forward i bakgrunden. Tryck på en avisering för att kontrollera igen. Push-synkronisering skapar inte commits, laddar inte upp ändringar och byter inte gren; lokala ändringar och historiker som gått isär behöver granskas av dig."</string>
+    <string name="push_scope" formatted="false">"Anslut GitSync.md:s GitHub-app för att ta emot uppdateringar för arkiv. Matchande arbetskopior utan lokala ändringar kan hämta och uppdateras med fast-forward i bakgrunden. Tryck på en avisering för att kontrollera igen. Push Sync skapar inte commits, laddar inte upp ändringar och byter inte gren; lokala ändringar och historiker som gått isär behöver granskas av dig."</string>
     <string name="push_selected_repositories" formatted="false">"Valda arkiv"</string>
     <string name="push_stopped" formatted="false">"Den här kontrollen stoppades. Åtgärder som redan skickats till Git kan ha slutförts; granska arkivet innan du försöker igen."</string>
     <string name="push_suspended" formatted="false">"GitHub-åtkomsten är pausad"</string>
-    <string name="push_title" formatted="false">"Push-synkronisering"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"Push-aviseringar är inte tillgängliga i den här versionen."</string>
     <string name="push_unlink" formatted="false">"Ta bort anslutning"</string>
-    <string name="push_unlink_scope" formatted="false">"Ta bort routningen för push-synkronisering för den här GitHub-installationen på den här enheten? GitHub-appen avinstalleras inte. Använd Hantera på GitHub för att ändra dess arkivåtkomst eller avinstallera den."</string>
+    <string name="push_unlink_scope" formatted="false">"Ta bort routningen för Push Sync för den här GitHub-installationen på den här enheten? GitHub-appen avinstalleras inte. Använd Hantera på GitHub för att ändra dess arkivåtkomst eller avinstallera den."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"Godkänn lokal borttagning"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"Godkänn borttagning från upstream"</string>
     <string name="rebase_checkout_review_required" formatted="false">"Återställningen av utcheckningen har ändrats eller kan inte läsas. Granska ditt lokala arbete innan du använder ett Git-verktyg eller avbryter ombaseringen."</string>
@@ -1592,7 +1592,7 @@
     <string name="repository_actions_confirm" formatted="false">"Kör en gång"</string>
     <string name="repository_actions_destination">"Uppströmsgren: %1$s / %2$s"</string>
     <string name="repository_actions_destination_none" formatted="false">"Uppströms: ingen"</string>
-    <string name="repository_actions_dirty" formatted="false">"Lokala ändringar förhindrar hämtning av inkommande commits. Gör en commit eller lägg ändringarna i stash först."</string>
+    <string name="repository_actions_dirty" formatted="false">"Lokala ändringar förhindrar pull av inkommande commits. Gör en commit eller lägg ändringarna i stash först."</string>
     <string name="repository_actions_diverged" formatted="false">"Lokal historik och fjärrhistorik har gått isär. Välj uttryckligen merge eller rebase i Git-kontrollerna."</string>
     <string name="repository_actions_failed" formatted="false">"Kunde inte slutföra åtgärden. Kontrollera anslutning, konto, tillit och mappåtkomst och granska sedan aktuellt läge innan du försöker igen."</string>
     <string name="repository_actions_local_saved" formatted="false">"Lokal commit sparad; uppladdningen bekräftades inte. Granska aktuellt läge och försök ladda upp denna commit igen."</string>
@@ -1647,14 +1647,14 @@
     <string name="repository_shortcut_revoked" formatted="false">"Genvägens behörighet återkallad"</string>
     <string name="repository_shortcut_unsupported" formatted="false">"Startskärmen kunde inte acceptera den här genvägen. Använd åtgärderna på den här skärmen."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Inte registrerat"</string>
-    <string name="resolve_local_action" formatted="false">"Lösning"</string>
-    <string name="resolve_local_body" formatted="false">"Vi applicerar dina lokala ändringar och kombinerar sedan med den fjerna versionen. Om det uppstår konflikter kan du lösa dem på nästa skärm."</string>
+    <string name="resolve_local_action" formatted="false">"Lös"</string>
+    <string name="resolve_local_body" formatted="false">"Vi gör en commit av dina lokala ändringar och slår sedan ihop med fjärrversionen. Om det uppstår konflikter kan du lösa dem på nästa skärm."</string>
     <string name="resolve_local_commit_merge" formatted="false">"Commit &amp; merge"</string>
-    <string name="resolve_local_committing" formatted="false">"Checkar in lokala ändringar…"</string>
+    <string name="resolve_local_committing" formatted="false">"Committar lokala ändringar…"</string>
     <string name="resolve_local_default_message" formatted="false">"Lokala ändringar från GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"– Verksamhetsmeddelande"</string>
+    <string name="resolve_local_message_label" formatted="false">"Commit-meddelande"</string>
     <string name="resolve_local_superseded" formatted="false">"Det valda repot har ändrats. Granska de lokala ändringarna igen."</string>
-    <string name="resolve_local_title" formatted="false">": Lokala redigeringar blockerar denna hämtning."</string>
+    <string name="resolve_local_title" formatted="false">"Lokala ändringar blockerar denna pull"</string>
     <string name="settings_folder_unavailable" formatted="false">"Åtkomsten till mappen kräver uppmärksamhet"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"GitHub-konton"</string>
@@ -1689,22 +1689,22 @@
     <string name="settings_m3_author_your_account" formatted="false">"ditt GitHub-konto"</string>
     <string name="settings_m3_background_on">"på · %1$d valv"</string>
     <string name="settings_m3_background_sync" formatted="false">"Background Sync"</string>
-    <string name="settings_m3_bg_attention_short" formatted="false">"Behöver granska"</string>
+    <string name="settings_m3_bg_attention_short" formatted="false">"Behöver granskas"</string>
     <string name="settings_m3_bg_charging" formatted="false">"Laddar"</string>
     <string name="settings_m3_bg_cond_any" formatted="false">"på vilken anslutning som helst"</string>
     <string name="settings_m3_bg_cond_both" formatted="false">"endast på Wi-Fi medan den laddas"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"endast medan den laddas"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"endast på Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Kör %1$s, som varje inkluderad valv."</string>
+    <string name="settings_m3_bg_conditions_apply">"Körs %1$s, precis som alla inkluderade valv."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Anslut"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Kunde inte synkronisera"</string>
     <string name="settings_m3_bg_include_cd">"Inkludera %1$s i Background Sync"</string>
-    <string name="settings_m3_bg_intro" formatted="false">"Android schemalägger kontroller ungefär var 15:e minut eller senare, beroende på anslutning, batteri och systembegränsningar. Bästa ansträngning, aldrig i realtid."</string>
+    <string name="settings_m3_bg_intro" formatted="false">"Android schemalägger kontroller ungefär var 15:e minut eller mer sällan, beroende på anslutning, batteri och systembegränsningar. Ingen garanti, aldrig i realtid."</string>
     <string name="settings_m3_bg_modes" formatted="false">"Lägen"</string>
     <string name="settings_m3_bg_never" formatted="false">"Den kommer aldrig att"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Inga körningar än. Android startar den första kontrollen inom cirka 15 minuter."</string>
     <string name="settings_m3_bg_nudge" formatted="false">"Få en påminnelse när GitHub ändras"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"Delta. Hämtningen kan starta direkt."</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"Valfritt. Pull kan starta direkt."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"Endast när"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Endast fast-forward"</string>
     <string name="settings_m3_bg_push_sub" formatted="false">"Stoppar om fjärren flyttade först"</string>
@@ -1726,10 +1726,10 @@
     <string name="settings_m3_debug_app" formatted="false">"App"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"– Klart"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Rensa"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Kopiera synliga poster"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
-    <string name="settings_m3_debug_error" formatted="false">"FEWER"</string>
+    <string name="settings_m3_debug_error" formatted="false">"FEL"</string>
     <string name="settings_m3_debug_errors_count">"Fel %1$d"</string>
     <string name="settings_m3_debug_info" formatted="false">"Visa felsökningsinformation"</string>
     <string name="settings_m3_debug_info_tag" formatted="false">"Information"</string>
@@ -1743,7 +1743,7 @@
     <string name="settings_m3_forget" formatted="false">"Glöm"</string>
     <string name="settings_m3_full_access" formatted="false">"GitSync.md full åtkomst"</string>
     <string name="settings_m3_group_app" formatted="false">"App"</string>
-    <string name="settings_m3_group_more" formatted="false">"Kontakter och hjälp"</string>
+    <string name="settings_m3_group_more" formatted="false">"Anslutningar och hjälp"</string>
     <string name="settings_m3_group_new_vaults" formatted="false">"Nya valv"</string>
     <string name="settings_m3_group_purchase" formatted="false">"Köp"</string>
     <string name="settings_m3_group_sync" formatted="false">"Synka"</string>
@@ -1766,7 +1766,7 @@
     <string name="settings_m3_move_confirm_guidance" formatted="false">"Håll Obsidian och andra appar utanför båda mappar tills flytten är klar."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"Det ursprungliga behålls som en återställningskopia."</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"Flytta detta valv?"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"Detta överförs till ett annat lagringsvolym, så GitSync.md kopierar och kontrollerar varje fil, och behåller sedan originalet under Flytta återställningar tills du tar bort det."</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"Detta går till en annan lagringsvolym, så GitSync.md kopierar och kontrollerar varje fil och behåller sedan originalet under Återställningar av flyttar tills du tar bort det."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"Fortsätter där det slutade"</string>
     <string name="settings_m3_move_from" formatted="false">"Från"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"En flytt avbröts. Varje kopia vi hittade behålls tills du slutför den."</string>
@@ -1792,9 +1792,9 @@
     <string name="settings_m3_obsidian_error" formatted="false">"Obsidian kunde inte ansluta. Kontrollera mappåtkomst, GitHub HTTPS-fjärr och valvets konto, och förbered sedan en ny anslutning."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"Kunde inte ansluta"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Glöm anslutning"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md slutar lämna ut autentiseringsuppgifter till Obsidian för %1$s. Inloggningsuppgifter som Obsidian redan har importerats stannar där; återkalla dessa separat. Dina filer förblir där de är."</string>
+    <string name="settings_m3_obsidian_forget_body">"GitSync.md slutar lämna ut inloggningsuppgifter till Obsidian för %1$s. Uppgifter som Obsidian redan har importerat finns kvar där; återkalla dem separat. Dina filer ligger kvar."</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"Glöm detta anslutning?"</string>
-    <string name="settings_m3_obsidian_intro" formatted="false">"Låt Obsidian Git-pluginen skicka och hämta med denna valvs GitHub-konto. Uppgifterna är krypterade för medföljande plugin och läggs aldrig i en länk."</string>
+    <string name="settings_m3_obsidian_intro" formatted="false">"Låt Obsidian Git-pluginet pusha och köra pull med det här valvets GitHub-konto. Uppgifterna krypteras för det medföljande pluginet och läggs aldrig i en länk."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Förbered anslutning"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"Anslutning förberedd."</string>
     <string name="settings_m3_obsidian_prepared_open">"Öppna %1$s i Obsidian och kör"</string>
@@ -1806,7 +1806,7 @@
     <string name="settings_m3_obsidian_req2_title" formatted="false">"Slå på två community-plugins"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"Med ett GitHub-konto valt i valvets anslutning."</string>
     <string name="settings_m3_obsidian_req3_title" formatted="false">"Använd en HTTPS GitHub-fjärranslutning"</string>
-    <string name="settings_m3_obsidian_req4_body" formatted="false">"Förbereder endast överlämning av referenser, inte filer eller historik."</string>
+    <string name="settings_m3_obsidian_req4_body" formatted="false">"Förberedelsen lämnar bara över inloggningsuppgifter, inte filer eller historik."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"Inget i valvet ändras"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian öppnades inte. Slå på GitSync.md Connect i Obsidian, försök sedan att återvända igen."</string>
     <string name="settings_m3_obsidian_subtitle" formatted="false">"Obsidian Git + GitSync.md Connect"</string>
@@ -1833,7 +1833,7 @@
     <string name="settings_m3_push_connection" formatted="false">"GitHub-anslutning"</string>
     <string name="settings_m3_push_err_cancelled" formatted="false">"GitHub-anslutningen avbröts. Inget ändrades. Anslut igen när du är redo."</string>
     <string name="settings_m3_push_err_cancelled_title" formatted="false">"Tillbaka från GitHub"</string>
-    <string name="settings_m3_push_err_not_selected" formatted="false">"Ingen valv på den här telefonen matchar detta GitHub-repo och gren. Lägg till repot i appens åtkomst på GitHub, eller kontrollera valvets anslutning och gren."</string>
+    <string name="settings_m3_push_err_not_selected" formatted="false">"Inget valv på den här telefonen matchar detta GitHub-repo och gren. Lägg till repot i appens åtkomst på GitHub, eller kontrollera valvets anslutning och gren."</string>
     <string name="settings_m3_push_err_not_selected_title" formatted="false">"Detta repo delas inte med appen"</string>
     <string name="settings_m3_push_err_owner_title" formatted="false">"Inloggning behövs för ägare"</string>
     <string name="settings_m3_push_example_cd" formatted="false">"Exempel på meddelande"</string>
@@ -1844,11 +1844,11 @@
     <string name="settings_m3_push_existing_scope" formatted="false">"Logga in som kontots ägare eller som ägare av organisationen. Appen behåller sin nuvarande repository-åtkomst."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"En webbläsarflik öppnades. Välj kontot och vilka repos appen kan se, sedan kom tillbaka. Den här skärmen kontrollerar igen när du återvänder."</string>
-    <string name="settings_m3_push_handoff_title" formatted="false">"Avsluta på GitHub"</string>
+    <string name="settings_m3_push_handoff_title" formatted="false">"Slutför på GitHub"</string>
     <string name="settings_m3_push_intro" formatted="false">"Anslut GitSync.md GitHub App och en push till GitHub signalerar denna telefon inom sekunder. Rena valv hämtar och spolar fram automatiskt. Tryck på notifikationen för att kontrollera igen."</string>
-    <string name="settings_m3_push_never" formatted="false">"Push-synkronisering aldrig"</string>
+    <string name="settings_m3_push_never" formatted="false">"Push Sync aldrig"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"Commits"</string>
-    <string name="settings_m3_push_never_hint" formatted="false">"Lokala ändringar och delade historiker väntar på dig i valvet."</string>
+    <string name="settings_m3_push_never_hint" formatted="false">"Lokala ändringar och isärgångna historiker väntar på dig i valvet."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"Slår ihop delade historiker"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"Byter grenar"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"Laddar upp ändringar"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"Resultaten hamnar här och i en avisering"</string>
     <string name="settings_m3_sc_branch">"Branch %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"Branch %1$s · granskad %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"– Klart"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Rensa"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Rensa sparade resultat"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Endast hämtning och fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1883,19 +1883,19 @@
     <string name="settings_m3_sc_new_title" formatted="false">"Ny genväg för ett valv"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Inga auktoriserade länkar. Appar som Obsidian eller Genvägar kan begära en."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"Inga startprogramsgenvägar än. Välj ett valv och en åtgärd ovan."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Öppna Dra Alla"</string>
-    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Dra varje valv nu och se varje resultat"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"Öppna Pull av alla"</string>
+    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Kör pull på alla valv nu och se varje resultat"</string>
     <string name="settings_m3_sc_pin_consent">"Varje tryck kör detta en gång, utan att fråga igen. Det förblir kopplat till %1$s, gren %2$s och detta konto. Om någon av dessa ändras, stoppas genvägen och du måste skapa en ny. Återkalla den här när som helst."</string>
     <string name="settings_m3_sc_pin_writes">"Committar med “%1$s” och laddar upp varje ändring vid varje tryck."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Fäst"</string>
-    <string name="settings_m3_sc_pull" formatted="false">"Hämta"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">": Hämta alla"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"Varje tryck drar varje valv en gång. Ingenting begås eller pushas. Resultaten väntar i Hämta alla."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": Hämta alla lagringsplatser"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Hämta alla, utan att öppna appen"</string>
+    <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Pull av alla"</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"Varje tryck kör pull för varje valv en gång. Ingen commit görs och ingenting pushas. Resultaten väntar i Pull av alla."</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull av alla arkiv"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Pull av alla, utan att öppna appen"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Endast hämtning och fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit och push"</string>
-    <string name="settings_m3_sc_push_sub" formatted="false">"Begår varje ändring, sedan laddar upp"</string>
+    <string name="settings_m3_sc_push_sub" formatted="false">"Committar varje ändring och laddar sedan upp"</string>
     <string name="settings_m3_sc_refresh" formatted="false">"Uppdatera"</string>
     <string name="settings_m3_sc_requested" formatted="false">"Genväg begärd. Godkänn den i din launcher, tryck sedan på Uppdatera nedan för att kontrollera den."</string>
     <string name="settings_m3_sc_returns_to">"återvänder till %1$s"</string>
@@ -1903,7 +1903,7 @@
     <string name="settings_m3_sc_revoke" formatted="false">"Återkalla"</string>
     <string name="settings_m3_sc_revoke_body" formatted="false">"Stoppar Git-åtgärder från att köras. Dess ikon kan ligga kvar på din startskärm, gråmarkerad, tills du tar bort den. En ny genväg behöver godkännande igen."</string>
     <string name="settings_m3_sc_revoke_link" formatted="false">"Återkalla länk"</string>
-    <string name="settings_m3_sc_revoke_title" formatted="false">"Ångra denna genväg?"</string>
+    <string name="settings_m3_sc_revoke_title" formatted="false">"Återkalla den här genvägen?"</string>
     <string name="settings_m3_sc_revoked" formatted="false">"Återkallad"</string>
     <string name="settings_m3_sc_run_once" formatted="false">"Kör en gång nu"</string>
     <string name="settings_m3_sc_runs_closed" formatted="false">"Kör utan att öppna GitSync.md"</string>
@@ -1911,19 +1911,19 @@
     <string name="settings_m3_sc_status" formatted="false">"Läs status"</string>
     <string name="settings_m3_sc_status_sub" formatted="false">"Ingen nätverk. Visar vad som ändrats."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Synka"</string>
-    <string name="settings_m3_sc_sync_sub" formatted="false">"Hämta först, sedan commit &amp; push"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"dra ner Snabbinställningar › Redigera › dra in Hämta alla."</string>
-    <string name="settings_m3_sc_tile_lead" formatted="false">"Kakel:"</string>
+    <string name="settings_m3_sc_sync_sub" formatted="false">"Pull först, sedan commit och push"</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"dra ner Snabbinställningar › Redigera › dra in Pull av alla."</string>
+    <string name="settings_m3_sc_tile_lead" formatted="false">"Ruta:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widget &amp; genvägar"</string>
     <string name="settings_m3_sc_upstream">"Upstream %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Väntar på launcher"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"långtryck på din startskärm › Widgets › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Widget:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"Stage:ar varje ändring, committar vid behov, sedan laddar upp. Konflikter, delad historik eller en remote som flyttade först stoppar det, och ett misslyckat uppladdning behåller den nya commiten."</string>
+    <string name="settings_m3_sc_writes" formatted="false">"Lägger alla ändringar i stage, gör commit vid behov och laddar sedan upp. Konflikter, isärgången historik eller ett fjärrarkiv som har ändrats först stoppar det, och en misslyckad uppladdning behåller den nya commiten."</string>
     <string name="settings_m3_shortcuts" formatted="false">"Widget- och startprogramsgenvägar"</string>
     <string name="settings_m3_sign_out" formatted="false">"Logga ut"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"SSH-servrar"</string>
-    <string name="settings_m3_storage_hint" formatted="false">"Telefonlagring och SD-kort fungerar. Molnmallar som Google Drive kan inte hålla ett Git-förråd."</string>
+    <string name="settings_m3_storage_hint" formatted="false">"Telefonlagring och SD-kort fungerar. Molnmappar som Google Drive kan inte innehålla ett Git-förråd."</string>
     <string name="settings_m3_storage_intro" formatted="false">"Välj mappen som nya kloner ska gå till. Valv som du redan har stannar där de är."</string>
     <string name="settings_m3_storage_move_title" formatted="false">"Flytta ett valv som du redan har"</string>
     <string name="settings_m3_system_default" formatted="false">"Systemstandard"</string>
@@ -1934,8 +1934,8 @@
     <string name="settings_m3_title" formatted="false">"Inställningar"</string>
     <string name="settings_m3_unlocked" formatted="false">"Upplåst"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"Öppna Obsidian på morgonen så finns allt redan där."</string>
-    <string name="settings_m3_upgrade_illustration" formatted="false">"Låst telefon som drar och skjuter med GitHub över natten"</string>
-    <string name="settings_m3_upgrade_last_run">"%1$s · drog %2$d · skickade %3$d"</string>
+    <string name="settings_m3_upgrade_illustration" formatted="false">"Låst telefon som kör pull och push mot GitHub över natten"</string>
+    <string name="settings_m3_upgrade_last_run">"%1$s · pull: %2$d · push: %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"låst telefon"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"Ingår med GitSync.md. Android bestämmer när bakgrundsarbete körs; det är bästa möjliga försök. Batterisparare kan fördröja det."</string>
     <string name="settings_m3_upgrade_pull" formatted="false">"Hämta i bakgrunden"</string>
@@ -1969,7 +1969,7 @@
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md slutar visa det. Mappen hanteras inte av GitSync.md, så dess filer och Git-historik stannar där de är."</string>
     <string name="settings_m3_vault_remove_title" formatted="false">"Ta bort detta valv?"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"Lägg till genväg på startskärmen"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Hämta eller begå &amp; skjut upp med ett tryck"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Pull eller commit och push med ett tryck"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"Sluta spåra – behåll filer"</string>
     <string name="settings_m3_vault_title" formatted="false">"Valvinställningar"</string>
     <string name="settings_m3_whats_new" formatted="false">"Nyheter"</string>
@@ -1983,10 +1983,10 @@
     <string name="shortcut_background_option" formatted="false">"Kör utan att öppna GitSync.md"</string>
     <string name="shortcut_background_running" formatted="false">"Genvägsåtgärd körs"</string>
     <string name="shortcut_m3_add_vault" formatted="false">"Lägg till ett valv"</string>
-    <string name="shortcut_m3_commit_push">"%1$s: Begå &amp; skjut upp"</string>
+    <string name="shortcut_m3_commit_push">"%1$s: Commit och push"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit och push"</string>
-    <string name="shortcut_m3_pull">"%1$s: Hämta"</string>
-    <string name="shortcut_m3_pull_short" formatted="false">"Hämta"</string>
+    <string name="shortcut_m3_pull">"%1$s: Pull"</string>
+    <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
     <string name="shortcut_results_clear_scope" formatted="false">"Ta bort sparade körresultat för genvägar och callbacks. Deras behörigheter ändras inte. Avbrutna åtgärder körs inte automatiskt igen."</string>
     <string name="shortcut_results_unavailable" formatted="false">"Sparade genvägsresultat kan inte läsas. Behörigheten hanteras separat."</string>
     <string name="ssh_hide_private_key" formatted="false">"Dölj privat nyckel"</string>
@@ -2019,8 +2019,8 @@
     <string name="ssh_trust_error_recovery" formatted="false">"Återställningen av SSH-tillit kunde inte sparas. Granska SSH-servertillit i Inställningar innan du försöker igen."</string>
     <string name="ssh_trust_error_remove" formatted="false">"Kunde inte ta bort SSH-servertillit. Granska den aktuella serverposten innan du försöker igen."</string>
     <string name="ssh_trust_error_reset" formatted="false">"Kunde inte rensa SSH-servertillit. Granska de sparade posterna innan du försöker igen."</string>
-    <string name="staged" formatted="false">"förberedd"</string>
-    <string name="stash_screen" formatted="false">"Gömma"</string>
+    <string name="staged" formatted="false">"stagead"</string>
+    <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"Nya kloner använder appens lagring"</string>
     <string name="storage_default_saved" formatted="false">"Standardplats för kloning sparad"</string>
     <string name="tide_git_branch_operation" formatted="false">"Grenåtgärd"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Välj versionen att behålla eller redigera resultatet för hand."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Omdöpt på två olika sätt."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Resultat"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"– detta är det som presenteras."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"det här är vad som stageas"</string>
     <string name="tide_merge_diff_added" formatted="false">"Tillagd"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Binärt innehåll kan inte visas som text."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Ändrad"</string>
@@ -2085,18 +2085,18 @@
     <string name="tide_vault_no_changes_body" formatted="false">"Ändringar du gör i Obsidian visas här."</string>
     <string name="tide_vault_no_changes_title" formatted="false">"Inga ändringar på den här telefonen"</string>
     <string name="tide_vault_reading" formatted="false">"Läser det här valvet…"</string>
-    <string name="tide_vault_resolve" formatted="false">"Lösning"</string>
+    <string name="tide_vault_resolve" formatted="false">"Lös"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"Commit skapad, inte pushad ännu"</string>
     <string name="tide_vault_sub_empty" formatted="false">"Lägg till en anteckning och skapa sedan en commit här."</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"Inget väntar på den här telefonen"</string>
     <string name="tide_vault_yours">"↑%1$d lokalt"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">": Hämta alla"</string>
-    <string name="tile_m3_pull_off" formatted="false">"Dra av"</string>
-    <string name="tile_m3_pull_on" formatted="false">"Dra på"</string>
-    <string name="tile_m3_push_off" formatted="false">"Tryck av"</string>
-    <string name="tile_m3_push_on" formatted="false">"Tryck på"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Pull av alla"</string>
+    <string name="tile_m3_pull_off" formatted="false">"Pull: av"</string>
+    <string name="tile_m3_pull_on" formatted="false">"Pull: på"</string>
+    <string name="tile_m3_push_off" formatted="false">"Push: av"</string>
+    <string name="tile_m3_push_on" formatted="false">"Push: på"</string>
     <string name="tracking_metadata_size">"Git-metadata: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"Ta bort Git-historiken permanent?"</string>
     <string name="tracking_removed_backup">"Git-spårning borttagen. Verifierad säkerhetskopia: %1$s"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"Om LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"Alla 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"Alla konfliktlösningar är förberedda. Fortsätt spela upp commits igen. Om Git rapporterar NOTHING_TO_COMMIT, granska om den tomma commiten ska hoppas över."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Alla lokala ändringar i denna fil kommer permanent att avskiljas."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Alla lokala ändringar i denna fil kommer att kasseras permanent."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"Tillåt åtkomst till lokala mappar"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"App"</string>
     <string name="ui_app_settings_da645334" formatted="false">"Appinställningar"</string>
@@ -2170,7 +2170,7 @@
     <string name="ui_delete_local_files_20424441" formatted="false">"Ta bort lokala filer"</string>
     <string name="ui_destination_1_s_0df94639">"Mål: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"Överordnad målmapp"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"Utarmad"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"Inaktiverad"</string>
     <string name="ui_discard_3_95e06aed" formatted="false">"Kassera 3"</string>
     <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"Kassera 3 ändringar?"</string>
     <string name="ui_discard_changes_85bcf416" formatted="false">"Kassera ändringar?"</string>
@@ -2190,7 +2190,7 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Hämta och granska ombasering"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"Filåtgärden misslyckades"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Slutför återställning av flytt"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub Anslutning"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub-inloggning"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md behöver åtkomst till delad lagring för att hantera riktiga Git-arbetskopior i enhetens mappar. Välj de mappar du vill använda efter att du har aktiverat åtkomst i Android-inställningarna."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Gå tillbaka och välj ett arkiv."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
@@ -2215,14 +2215,14 @@
     <string name="ui_move_repository_1c4a6083" formatted="false">"Flytta arkiv"</string>
     <string name="ui_name_in_gitsync_md_893ad211" formatted="false">"Namn i GitSync.md"</string>
     <string name="ui_new_commits_in_this_repository_will_use_th_ac4a98e2" formatted="false">"Nya commits i det här arkivet använder det här namnet och den här e-postadressen. Befintliga commits behåller sin ursprungliga författare."</string>
-    <string name="ui_new_file_44dedd0f" formatted="false">"– Ny fil"</string>
+    <string name="ui_new_file_44dedd0f" formatted="false">"Ny fil"</string>
     <string name="ui_new_token_or_password_fc54aafe" formatted="false">"Ny token eller nytt lösenord"</string>
     <string name="ui_no_changes_to_display_11be6ffc" formatted="false">"Inga ändringar att visa"</string>
-    <string name="ui_no_commits_found_64ccb533" formatted="false">"Inga incheckningar hittades"</string>
+    <string name="ui_no_commits_found_64ccb533" formatted="false">"Inga commits hittades"</string>
     <string name="ui_no_connected_accounts_local_repositories_r_cf41e629" formatted="false">"Inga anslutna konton. Lokala arkiv är fortfarande tillgängliga."</string>
     <string name="ui_no_local_changes_56319dc5" formatted="false">"Inga lokala ändringar"</string>
     <string name="ui_no_repository_555da78f" formatted="false">"Inget arkiv"</string>
-    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"Inga undanlagda ändringar hittades"</string>
+    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"Inga stashar hittades"</string>
     <string name="ui_no_tags_in_this_repository_3b060f73" formatted="false">"Inga taggar i detta arkiv"</string>
     <string name="ui_ok_565339bc" formatted="false">"OK"</string>
     <string name="ui_open_ed077f3d" formatted="false">"Öppna"</string>
@@ -2232,12 +2232,12 @@
     <string name="ui_owner_1_s_599ca9ce">"Ägare: %1$s"</string>
     <string name="ui_parents_1_s_914efbd0">"Föräldrar (%1$s)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"Sökväg"</string>
-    <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"Ren HTTP skickar referenser okrypterat."</string>
+    <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"Ren HTTP skickar inloggningsuppgifter okrypterat."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"Plattform"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">": Tvinga med ombasering"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull med rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push avvisades"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Pushad"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"– Rebase har slutförts framgångsfullt."</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase slutförd"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"Ombasering pågår"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"Ombasera på granskad upstream"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"Anslut igen"</string>
@@ -2263,15 +2263,15 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Ta bort sparade inloggningsuppgifter?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Ta bort det sparade originalet?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"Ta bort spårning"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"– Ändra namn"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">"– Byt namn på fil"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"Byt namn"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"Byt namn på fil"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Återspelad lokal commit"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Spelar upp lokala commits på konfigurerad upstream igen. Lokala commit-ID:n kan ändras. Den befintliga sammanslagningsstrukturen behålls. Inget pushas."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"Sökväg till repo"</string>
     <string name="ui_repositories_assigned_to_this_account_will_ecd1d245" formatted="false">"Arkiv som tilldelats det här kontot kräver att du loggar in igen eller väljer ett annat konto under Arkivanslutning. Dina lokala filer och commits bevaras."</string>
     <string name="ui_repository_connection_1188001b" formatted="false">"Arkivanslutning"</string>
     <string name="ui_repository_operation_failed_f1152917" formatted="false">"Arkivåtgärden misslyckades"</string>
-    <string name="ui_repository_url_c83db013" formatted="false">"Förråds-URL"</string>
+    <string name="ui_repository_url_c83db013" formatted="false">"Arkivets URL"</string>
     <string name="ui_resolve_1_s_94accfee">"Lös %1$s"</string>
     <string name="ui_resolve_and_stage_ebded3a7" formatted="false">"Lös och förbered"</string>
     <string name="ui_resolved_content_69213720" formatted="false">"Löst innehåll"</string>
@@ -2287,13 +2287,13 @@
     <string name="ui_save_1509f561" formatted="false">"Spara"</string>
     <string name="ui_save_author_1c24b32a" formatted="false">"Spara författare"</string>
     <string name="ui_save_connection_df24ef12" formatted="false">"Spara anslutning"</string>
-    <string name="ui_saved_credentials_are_encrypted_on_this_de_9320d5e0" formatted="false">"Sparade referenser är krypterade på denna enhet."</string>
+    <string name="ui_saved_credentials_are_encrypted_on_this_de_9320d5e0" formatted="false">"Sparade inloggningsuppgifter är krypterade på den här enheten."</string>
     <string name="ui_saving_uses_this_address_for_both_fetch_an_48c82edc" formatted="false">"När du sparar används den här adressen för både fetch och push. Kör fetch efteråt för att uppdatera fjärrstatus."</string>
     <string name="ui_selected_folder_0cf59bef" formatted="false">"Vald mapp"</string>
     <string name="ui_share_backup_archive_ee4ba873" formatted="false">"Dela säkerhetskopiearkiv"</string>
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"Viss diagnostik kunde inte läsas eller sparas. Befintliga data behölls. Rensa loggen för att börja registrera igen."</string>
     <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH Privat nyckel"</string>
-    <string name="ui_stage_de838855" formatted="false">"Förbered"</string>
+    <string name="ui_stage_de838855" formatted="false">"Lägg till i stage"</string>
     <string name="ui_stay_on_main_915a176c" formatted="false">"Stanna på main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"Det aktiva målet finns kvar. GitSync.md kontrollerar att det sparade originalet inte har några senare ändringar innan dess filer och Git-historik tas bort permanent."</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"Mappen kan flyttas direkt på den här lagringsvolymen."</string>
@@ -2305,7 +2305,7 @@
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"Detta tar bort en annan anslutnings lås. Kom överens med ägaren innan du fortsätter."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"Det här arkivet använder offentlig åtkomst tills du väljer autentisering igen. Ditt inloggade GitHub-konto används inte för det. Adresserna för fetch och push förblir oförändrade."</string>
     <string name="ui_unable_to_open_file_2787a028" formatted="false">"Kan inte öppna filen"</string>
-    <string name="ui_unstage_033f86f9" formatted="false">"Ta bort förberedelse"</string>
+    <string name="ui_unstage_033f86f9" formatted="false">"Ta bort från stage"</string>
     <string name="ui_update_the_address_or_authentication_for_t_f11e4ba2" formatted="false">"Uppdatera adressen eller autentiseringen för den här arbetskopian. Lokala filer, commits och ändringar i staging finns kvar."</string>
     <string name="ui_upstream_94adc696" formatted="false">"Upstream"</string>
     <string name="ui_upstream_deleted_this_file_40765116" formatted="false">"Upstream tog bort denna fil."</string>
@@ -2428,9 +2428,9 @@
     <string name="vault_m3_effect_delete" formatted="false">"radera ny fil"</string>
     <string name="vault_m3_effect_restore" formatted="false">"återställ"</string>
     <string name="vault_m3_effect_revert" formatted="false">"Ångra"</string>
-    <string name="vault_m3_effect_unstage" formatted="false">"Ta bort förberedelse"</string>
+    <string name="vault_m3_effect_unstage" formatted="false">"Ta bort från stage"</string>
     <string name="vault_m3_fetched_ago">"hämtad %1$s"</string>
-    <string name="vault_m3_hours_ago">"%1$dför h dagar"</string>
+    <string name="vault_m3_hours_ago">"för %1$d h sedan"</string>
     <string name="vault_m3_included" formatted="false">"Inkluderad"</string>
     <string name="vault_m3_just_now" formatted="false">"just nu"</string>
     <string name="vault_m3_keep_them" formatted="false">"Behåll dem"</string>
@@ -2440,7 +2440,7 @@
     <string name="vault_m3_merge_conflicts" formatted="false">"Pull hittade konflikter. Lös dem och tryck sedan på push."</string>
     <string name="vault_m3_message" formatted="false">"Meddelande"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
-    <string name="vault_m3_minutes_ago">"%1$dför m år sedan"</string>
+    <string name="vault_m3_minutes_ago">"för %1$d min sedan"</string>
     <string name="vault_m3_no_overlap_body" formatted="false">"Dina och deras ändringar berör olika filer, så det här bör gå att sammanfoga utan problem."</string>
     <string name="vault_m3_no_overlap_title" formatted="false">"Ingen överlappning hittades"</string>
     <string name="vault_m3_no_upstream" formatted="false">"Ingen upstream-branch"</string>
@@ -2451,7 +2451,7 @@
     <string name="vault_m3_only_on_phone" formatted="false">"Endast på denna telefon"</string>
     <string name="vault_m3_overlap_body" formatted="false">"Båda parter redigerade samma filer. Pull kan stoppas vid en konflikt för dig att lösa."</string>
     <string name="vault_m3_preparing" formatted="false">"Förbereder…"</string>
-    <string name="vault_m3_pull" formatted="false">"Hämta"</string>
+    <string name="vault_m3_pull" formatted="false">"Pull"</string>
     <string name="vault_m3_pull_then_push" formatted="false">"Pull deras, sedan push"</string>
     <string name="vault_m3_pulled">"Uppdaterad med %1$s"</string>
     <string name="vault_m3_pulling" formatted="false">"Hämtar…"</string>
@@ -2461,7 +2461,7 @@
     <string name="vault_m3_pushed_to">"Pushad till %1$s"</string>
     <string name="vault_m3_pushing" formatted="false">"Pushar…"</string>
     <string name="vault_m3_rejected_kicker" formatted="false">"Push gick inte igenom"</string>
-    <string name="vault_m3_remote_generic" formatted="false">"remote"</string>
+    <string name="vault_m3_remote_generic" formatted="false">"fjärren"</string>
     <string name="vault_m3_remote_is_here">"%1$s finns här"</string>
     <string name="vault_m3_remote_no_new" formatted="false">"Fjärrarkivet har inga nya commits"</string>
     <string name="vault_m3_remote_not_checked" formatted="false">"Fjärranslutning ej kontrollerad än"</string>
@@ -2481,7 +2481,7 @@
     <string name="vault_m3_suggest_delete">"Radera %1$s"</string>
     <string name="vault_m3_suggest_update">"Uppdatera %1$s"</string>
     <string name="vault_m3_suggested" formatted="false">"Föreslaget från skillnaden"</string>
-    <string name="vault_m3_sync_cancelled" formatted="false">"Synkronisering avbruten. Allt som redan har skickats ligger kvar på denna telefon."</string>
+    <string name="vault_m3_sync_cancelled" formatted="false">"Synkronisering avbruten. Allt som redan har committats ligger kvar på denna telefon."</string>
     <string name="vault_m3_sync_failed" formatted="false">"Synkronisering stoppad"</string>
     <string name="vault_m3_tap_for_diff" formatted="false">"tryck på en fil för att se skillnaden"</string>
     <string name="vault_m3_time_left">"~%1$s kvar"</string>
@@ -2493,18 +2493,18 @@
     <string name="vault_m3_who_yours" formatted="false">"dina"</string>
     <string name="vault_m3_yesterday" formatted="false">"Igår"</string>
     <string name="vault_open_in_files_failed" formatted="false">"Det gick inte att öppna mappen i Filer."</string>
-    <string name="vault_repository_fallback" formatted="false">"Förråd"</string>
+    <string name="vault_repository_fallback" formatted="false">"Arkiv"</string>
     <string name="vault_url_copied" formatted="false">"Kopierat!"</string>
     <string name="widget_m3_choose_vault" formatted="false">"Välj ett valv"</string>
     <string name="widget_m3_days_ago">"%1$d d sedan"</string>
-    <string name="widget_m3_hours_ago">"%1$dför h dagar"</string>
+    <string name="widget_m3_hours_ago">"för %1$d h sedan"</string>
     <string name="widget_m3_in_sync" formatted="false">"Synkat"</string>
-    <string name="widget_m3_list_description" formatted="false">"Dina valv med vad varje har att skicka, och en Knapp för Hämta allt."</string>
+    <string name="widget_m3_list_description" formatted="false">"Dina valv med vad varje har att pusha, och en knapp för Pull av alla."</string>
     <string name="widget_m3_list_name" formatted="false">"Valv"</string>
-    <string name="widget_m3_minutes_ago">"%1$dför m år sedan"</string>
+    <string name="widget_m3_minutes_ago">"för %1$d min sedan"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Inga valv än. Öppna GitSync.md för att lägga till ett."</string>
     <string name="widget_m3_now" formatted="false">"nu"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": Hämta alla lagringsplatser"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Pull av alla arkiv"</string>
     <string name="widget_m3_vault_description" formatted="false">"Ett valv och hur många ändringar det har att skicka."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Detta valv finns inte längre på denna telefon."</string>
     <string name="widget_m3_vault_name" formatted="false">"Valv"</string>
@@ -2542,8 +2542,8 @@
         <item quantity="other">"%1$s ändringar på denna surfplatta"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="one">"Bekräfta %1$d ändring"</item>
-        <item quantity="other">"Bekräfta %1$d ändringar"</item>
+        <item quantity="one">"Gör commit av %1$d ändring"</item>
+        <item quantity="other">"Gör commit av %1$d ändringar"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
         <item quantity="one">"Slår ihop %1$s · %2$d konflikt kvar"</item>
@@ -2567,7 +2567,7 @@
     </plurals>
     <plurals name="add_accounts_signed_in">
         <item quantity="one">"Inställningar · %1$d inloggad"</item>
-        <item quantity="other">"Inställningar · %1$d inloggad"</item>
+        <item quantity="other">"Inställningar · %1$d inloggade"</item>
     </plurals>
     <plurals name="add_clone_files">
         <item quantity="one">"%1$d fil"</item>
@@ -2583,11 +2583,11 @@
     </plurals>
     <plurals name="add_way_github_repos">
         <item quantity="one">"%1$d repo · privat inkluderad"</item>
-        <item quantity="other">"%1$d repos · privat inkluderad"</item>
+        <item quantity="other">"%1$d repon · privata inkluderade"</item>
     </plurals>
     <plurals name="add_way_github_repos_public">
         <item quantity="one">"%1$d repo"</item>
-        <item quantity="other">"%1$d repos"</item>
+        <item quantity="other">"%1$d repon"</item>
     </plurals>
     <plurals name="dialogs_error_merge_conflicts">
         <item quantity="one">"Sammanfogningen har %1$d olöst konflikt.\n\nLös den innan du slutför sammanfogningen."</item>
@@ -2606,11 +2606,11 @@
         <item quantity="other">"%1$d objekt"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
-        <item quantity="one">"%1$d nytt åtagande på %2$s, och denna telefon har åtaganden som den inte har pushat. Öppna fliken Ändringar för att hämta dem."</item>
-        <item quantity="other">"%1$d nya åtaganden på %2$s, och denna telefon har åtaganden som den inte har pushat. Öppna fliken Ändringar för att hämta dem."</item>
+        <item quantity="one">"%1$d ny commit på %2$s, och denna telefon har commits som inte har pushats. Öppna fliken Ändringar för att köra pull."</item>
+        <item quantity="other">"%1$d nya commits på %2$s, och denna telefon har commits som inte har pushats. Öppna fliken Ändringar för att köra pull."</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
-        <item quantity="one">"%1$d nytt åtagande på %2$s. Commit eller förkasta dina lokala ändringar på fliken Ändringar, och synkronisera sedan igen."</item>
+        <item quantity="one">"%1$d ny commit på %2$s. Committa eller kassera dina lokala ändringar på fliken Ändringar och synkronisera sedan igen."</item>
         <item quantity="other">"%1$d nya commits på %2$s. Committa eller kassera dina lokala ändringar på fliken Ändringar och synkronisera sedan igen."</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
@@ -2618,8 +2618,8 @@
         <item quantity="other">"Att byta till %1$s skulle ersätta filerna på denna telefon. Dina %2$d okommittade ändringar behöver först en säker plats."</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
-        <item quantity="one">"%1$d commit %2$s har inte"</item>
-        <item quantity="other">"%1$d commits %2$s har inte"</item>
+        <item quantity="one">"%1$d commit som %2$s inte har"</item>
+        <item quantity="other">"%1$d commits som %2$s inte har"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
         <item quantity="one">"%1$d konflikt att lösa."</item>
@@ -2647,7 +2647,7 @@
     </plurals>
     <plurals name="git_m3_n_stashes">
         <item quantity="one">"%1$d stash"</item>
-        <item quantity="other">"%1$d stashes"</item>
+        <item quantity="other">"%1$d stashar"</item>
     </plurals>
     <plurals name="git_m3_n_tags">
         <item quantity="one">"%1$d tagg"</item>
@@ -2658,8 +2658,8 @@
         <item quantity="other">"%1$d noteringar och bilagor"</item>
     </plurals>
     <plurals name="git_m3_push_commits">
-        <item quantity="one">"Skjut upp %1$d commit"</item>
-        <item quantity="other">"Skjut upp %1$d commits"</item>
+        <item quantity="one">"Pusha %1$d commit"</item>
+        <item quantity="other">"Pusha %1$d commits"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
         <item quantity="one">"Din %1$d lokala commit spelas upp på den granskade upstreamen och kan få ett nytt ID. Rebasen stannar på den här telefonen. Pushning är ett separat steg."</item>
@@ -2674,8 +2674,8 @@
         <item quantity="other">"Lägg dina %1$d commits ovanpå fjärrservern."</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="one">"Lägger undan %1$d ändring"</item>
-        <item quantity="other">"Lägger undan %1$d ändringar"</item>
+        <item quantity="one">"Stash av %1$d ändring"</item>
+        <item quantity="other">"Stash av %1$d ändringar"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
         <item quantity="one">"Lade undan %1$d ändring som stash@{0}."</item>
@@ -2711,7 +2711,7 @@
     </plurals>
     <plurals name="lfs_m3_endpoints_subtitle">
         <item quantity="one">"Inställningar · %1$d godkänd"</item>
-        <item quantity="other">"Inställningar · %1$d godkänd"</item>
+        <item quantity="other">"Inställningar · %1$d godkända"</item>
     </plurals>
     <plurals name="lfs_m3_ext_affected">
         <item quantity="one">"%1$d fil flyttas till LFS"</item>
@@ -2742,7 +2742,7 @@
         <item quantity="other">"%1$d valv väntar."</item>
     </plurals>
     <plurals name="m3home_badge_edited">
-        <item quantity="one">"%1$d redigerade"</item>
+        <item quantity="one">"%1$d redigerad"</item>
         <item quantity="other">"%1$d redigerade"</item>
     </plurals>
     <plurals name="m3home_headline_attention">
@@ -2774,16 +2774,16 @@
         <item quantity="other">"%1$d commits från %2$s hämtade i bakgrunden."</item>
     </plurals>
     <plurals name="pullall_m3_checked_repositories">
-        <item quantity="one">"%1$d av %2$d-förvaret kontrollerat"</item>
-        <item quantity="other">"%1$d av %2$d-förvaren kontrollerade"</item>
+        <item quantity="one">"%1$d av %2$d arkiv kontrollerat"</item>
+        <item quantity="other">"%1$d av %2$d arkiv kontrollerade"</item>
     </plurals>
     <plurals name="pullall_m3_checked_vaults">
-        <item quantity="one">"%1$d av %2$d-valvet kontrollerat"</item>
-        <item quantity="other">"%1$d av %2$d-valven kontrollerade"</item>
+        <item quantity="one">"%1$d av %2$d valv kontrollerat"</item>
+        <item quantity="other">"%1$d av %2$d valv kontrollerade"</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
-        <item quantity="one">"Uppdaterad från fjärran · ↓%1$d commit"</item>
-        <item quantity="other">"Uppdaterad från fjärran · ↓%1$d commits"</item>
+        <item quantity="one">"Uppdaterad från fjärrarkivet · ↓%1$d commit"</item>
+        <item quantity="other">"Uppdaterad från fjärrarkivet · ↓%1$d commits"</item>
     </plurals>
     <plurals name="pullall_m3_vaults">
         <item quantity="one">"%1$d valv"</item>
@@ -2806,8 +2806,8 @@
         <item quantity="other">"%1$d repon tillagda"</item>
     </plurals>
     <plurals name="repository_picker_count">
-        <item quantity="one">"· %1$d repository"</item>
-        <item quantity="other">"· %1$d repositories"</item>
+        <item quantity="one">"· %1$d arkiv"</item>
+        <item quantity="other">"· %1$d arkiv"</item>
     </plurals>
     <plurals name="settings_m3_bg_included">
         <item quantity="one">"%1$d valv inkluderat"</item>
@@ -2827,15 +2827,15 @@
     </plurals>
     <plurals name="settings_m3_push_connections">
         <item quantity="one">"%1$d GitHub anslutning · på"</item>
-        <item quantity="other">"%1$d GitHub anslutningar · på"</item>
+        <item quantity="other">"%1$d GitHub-anslutningar · på"</item>
     </plurals>
     <plurals name="settings_m3_push_local_changes">
         <item quantity="one">"%1$d lokal ändring på denna telefon"</item>
         <item quantity="other">"%1$d lokala ändringar på denna telefon"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="one">"Hämta alla widgetar · %1$d genväg"</item>
-        <item quantity="other">"Hämta alla widgetar · %1$d genvägar"</item>
+        <item quantity="one">"Widgeten Pull av alla · %1$d genväg"</item>
+        <item quantity="other">"Widgeten Pull av alla · %1$d genvägar"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
         <item quantity="one">"Inställningar · %1$d server"</item>
@@ -2850,8 +2850,8 @@
         <item quantity="other">"%1$s konflikter att lösa"</item>
     </plurals>
     <plurals name="vault_m3_commit_title">
-        <item quantity="one">"Kommitt %1$d fil"</item>
-        <item quantity="other">"Kommitt %1$d filer"</item>
+        <item quantity="one">"Commit av %1$d fil"</item>
+        <item quantity="other">"Commit av %1$d filer"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
         <item quantity="one">"Kassera %1$d"</item>
@@ -2878,8 +2878,8 @@
         <item quantity="other">"Fjärr har %1$d nya commits"</item>
     </plurals>
     <plurals name="vault_m3_step_commit">
-        <item quantity="one">"Kommitt %1$d fil"</item>
-        <item quantity="other">"Kommitt %1$d filer"</item>
+        <item quantity="one">"Commit av %1$d fil"</item>
+        <item quantity="other">"Commit av %1$d filer"</item>
     </plurals>
     <plurals name="vault_m3_step_lfs">
         <item quantity="one">"Ladda upp %1$d LFS-fil · %2$s"</item>

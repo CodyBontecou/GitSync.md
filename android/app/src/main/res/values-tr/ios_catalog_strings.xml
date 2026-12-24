@@ -104,14 +104,14 @@
     <string name="adaptive_badge_checking" formatted="false">"…"</string>
     <string name="adaptive_badge_edited">"%1$d düzenlendi"</string>
     <string name="adaptive_badge_in_sync" formatted="false">"✓"</string>
-    <string name="adaptive_branch_local_only">"%1$s · uzak yok"</string>
+    <string name="adaptive_branch_local_only">"%1$s · uzak depo yok"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Vazgeç"</string>
-    <string name="adaptive_commit_message" formatted="false">"Onay mesajı"</string>
-    <string name="adaptive_commit_only" formatted="false">"Sadece işle"</string>
-    <string name="adaptive_commit_this_file" formatted="false">"Bu dosyayı işle"</string>
+    <string name="adaptive_commit_message" formatted="false">"Commit mesajı"</string>
+    <string name="adaptive_commit_only" formatted="false">"Yalnızca commit et"</string>
+    <string name="adaptive_commit_this_file" formatted="false">"Bu dosyayı commit et"</string>
     <string name="adaptive_conflict" formatted="false">"çakışma"</string>
-    <string name="adaptive_conflict_position">"Çatışma %1$d ile %2$d · %3$s"</string>
+    <string name="adaptive_conflict_position">"Çakışma %1$d / %2$d · %3$s"</string>
     <string name="adaptive_cover_unfold" formatted="false">"Değişiklik listesinin yanındaki farkı görmek için açın."</string>
     <string name="adaptive_discard_all" formatted="false">"At"</string>
     <string name="adaptive_edited" formatted="false">"düzenlendi"</string>
@@ -123,10 +123,10 @@
     <string name="adaptive_pull" formatted="false">"Pull"</string>
     <string name="adaptive_pull_then_push" formatted="false">"Çek, sonra gönder"</string>
     <string name="adaptive_push" formatted="false">"Gönder"</string>
-    <string name="adaptive_rejected" formatted="false">"Uzak ilerledi. Önce onun işlemlerini çek, sonra kendi işlemlerini gönder."</string>
+    <string name="adaptive_rejected" formatted="false">"Uzak depo ilerledi. Önce oradaki commit\'leri pull et, sonra kendi commit\'lerini gönder."</string>
     <string name="adaptive_review_first" formatted="false">"Önce incele"</string>
-    <string name="adaptive_split_auto_commit" formatted="false">"2 dakika durakladığımda otomatik işle"</string>
-    <string name="adaptive_split_committed">"↑%1$d işlendi"</string>
+    <string name="adaptive_split_auto_commit" formatted="false">"2 dakika durakladığımda otomatik commit et"</string>
+    <string name="adaptive_split_committed">"↑%1$d commit edildi"</string>
     <string name="adaptive_split_typing" formatted="false">"yazılıyor…"</string>
     <string name="adaptive_split_watching">"%1$s izleniyor"</string>
     <string name="adaptive_sync_all" formatted="false">"Tümünü eşzamanla"</string>
@@ -140,7 +140,7 @@
     <string name="add_access_enable" formatted="false">"Erişimi etkinleştir"</string>
     <string name="add_access_note" formatted="false">"Şimdi değil mi? Uygulama depolamasını kullanmaya devam edebilirsiniz."</string>
     <string name="add_access_title" formatted="false">"Yerel klasör erişimine izin ver"</string>
-    <string name="add_accounts_add" formatted="false">"Ekle GitHub Hesap"</string>
+    <string name="add_accounts_add" formatted="false">"GitHub Hesabı Ekle"</string>
     <string name="add_accounts_browsing" formatted="false">"Bu hesapla göz atılıyor"</string>
     <string name="add_accounts_cancel" formatted="false">"Vazgeç"</string>
     <string name="add_accounts_empty_body" formatted="false">"Yerel depolar kullanılabilir durumda kalır."</string>
@@ -154,10 +154,10 @@
     <string name="add_accounts_use" formatted="false">"Göz atmak için kullan"</string>
     <string name="add_added" formatted="false">"Eklendi"</string>
     <string name="add_ago_days">"%1$d g önce"</string>
-    <string name="add_ago_hours">"%1$dh önce"</string>
-    <string name="add_ago_minutes">"%1$dm önce"</string>
+    <string name="add_ago_hours">"%1$d sa önce"</string>
+    <string name="add_ago_minutes">"%1$d dk önce"</string>
     <string name="add_ago_months">"%1$d ay önce"</string>
-    <string name="add_ago_now" formatted="false">"– şu anda"</string>
+    <string name="add_ago_now" formatted="false">"az önce"</string>
     <string name="add_ago_weeks">"%1$d hafta önce"</string>
     <string name="add_ago_years">"%1$d yıl önce"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
@@ -173,7 +173,7 @@
     <string name="add_check_app_missing">"GitSync.md’in GitHub App henüz %1$s üzerinde değil. Bunu bu depo ile GitHub üzerinde ekle, sonra geri gel."</string>
     <string name="add_check_checking" formatted="false">"Kontrol ediliyor…"</string>
     <string name="add_check_clone" formatted="false">"Kasayı klonla"</string>
-    <string name="add_check_clone_obsidian" formatted="false">"Obsidian içine kopyala"</string>
+    <string name="add_check_clone_obsidian" formatted="false">"Obsidian içine klonla"</string>
     <string name="add_check_clones_to" formatted="false">"Klonlama Konumu"</string>
     <string name="add_check_head_blocked" formatted="false">"Önce düzeltilmesi gereken bir şey var."</string>
     <string name="add_check_head_checking" formatted="false">"Kasanız\ndenetleniyor."</string>
@@ -184,7 +184,7 @@
     <string name="add_check_no_obsidian" formatted="false">"Henüz .obsidian/ klasörü yok"</string>
     <string name="add_check_note_blocked" formatted="false">"Hiçbir şey ödemediniz. Kilit açma yalnızca kasanız denetimi geçince görünür."</string>
     <string name="add_check_note_checking" formatted="false">"Yalnızca meta veriler okunur. Kilidi açana kadar hiçbir not indirilmez."</string>
-    <string name="add_check_note_ready" formatted="false">"Google Play onaylamadan önce fiyatı kendi para biriminde gösterir."</string>
+    <string name="add_check_note_ready" formatted="false">"Onaylamadan önce Google Play son fiyatı sizin para biriminizde gösterir."</string>
     <string name="add_check_note_ready_unlocked" formatted="false">"Full Access kilidi açıldı. Ödenecek başka bir şey yok."</string>
     <string name="add_check_obsidian_found" formatted="false">"Obsidian kasası bulundu"</string>
     <string name="add_check_obsidian_git" formatted="false">"Obsidian Git eklentisi yapılandırıldı"</string>
@@ -198,7 +198,7 @@
     <string name="add_check_stat_lfs" formatted="false">"Git LFS"</string>
     <string name="add_check_stat_size" formatted="false">"BOYUT"</string>
     <string name="add_check_step">"Adım %1$d / 3"</string>
-    <string name="add_check_sub_blocked" formatted="false">"GitSync.md bu depoyu okuyabilir ama üzerine yazamaz. Bunu GitHub üzerinde düzeltin, sonra tekrar kontrol edin."</string>
+    <string name="add_check_sub_blocked" formatted="false">"GitSync.md bu depoyu okuyabilir ama depoya push yapamaz. Bunu GitHub üzerinde düzeltin, sonra tekrar kontrol edin."</string>
     <string name="add_check_sub_checking" formatted="false">"Bir şey ödemeden önce GitSync.md’nin bu depoyu eşitleyebildiğinden emin oluyoruz."</string>
     <string name="add_check_sub_ready" formatted="false">"Her şey yolunda. Tek bir klonla Obsidian onu geçmişiyle birlikte açar."</string>
     <string name="add_check_title" formatted="false">"Kasa denetimi"</string>
@@ -209,7 +209,7 @@
     <string name="add_clone_busy" formatted="false">"Depo Klonlanıyor"</string>
     <string name="add_clone_bytes">"%1$s · %2$s"</string>
     <string name="add_clone_cancel" formatted="false">"Vazgeç"</string>
-    <string name="add_clone_checkout" formatted="false">"Dosyalar kontrol ediliyor"</string>
+    <string name="add_clone_checkout" formatted="false">"Dosyalar checkout ediliyor"</string>
     <string name="add_clone_choose_folder" formatted="false">"Başka bir klasör seç"</string>
     <string name="add_clone_cloned" formatted="false">"Klonlanmış"</string>
     <string name="add_clone_continue" formatted="false">"Devam"</string>
@@ -235,7 +235,7 @@
     <string name="add_clone_title_ready" formatted="false">"Depoyu Klonla"</string>
     <string name="add_clone_to">"→ %1$s"</string>
     <string name="add_cloning_name">"%1$s klonlanıyor"</string>
-    <string name="add_close" formatted="false">"Kapama"</string>
+    <string name="add_close" formatted="false">"Kapat"</string>
     <string name="add_connected_added" formatted="false">"Hesaplarınıza eklendi"</string>
     <string name="add_connected_title" formatted="false">"GitHub hesabı bağlandı"</string>
     <string name="add_continue" formatted="false">"Devam"</string>
@@ -258,7 +258,7 @@
     <string name="add_local_added" formatted="false">"Eklenen depolar"</string>
     <string name="add_local_already" formatted="false">"Zaten eklendi"</string>
     <string name="add_local_clean" formatted="false">"temiz"</string>
-    <string name="add_local_clone_instead" formatted="false">"Bunun yerine GitHub’dan kopyala"</string>
+    <string name="add_local_clone_instead" formatted="false">"Bunun yerine GitHub\'dan klonla"</string>
     <string name="add_local_destination">"Hedef: %1$s"</string>
     <string name="add_local_detached" formatted="false">"Ayrık HEAD veya henüz ilk commit yok"</string>
     <string name="add_local_dirty" formatted="false">"Yerel değişiklikler"</string>
@@ -268,14 +268,14 @@
     <string name="add_local_in">"%1$s içinde"</string>
     <string name="add_local_interrupted" formatted="false">"Kesintiye uğrayan klonlar"</string>
     <string name="add_local_interrupted_body" formatted="false">"Klasörünü ve bağlantısını inceledikten sonra bu klonu eklemeyi yeniden deneyin. Mevcut dosyalar korunur."</string>
-    <string name="add_local_intro" formatted="false">"Bu telefonda zaten çalışan Git kopyalarını, örneğin bir Obsidian kasa klasörünü bulun ve tekrar çoğaltmadan ekleyin. Daha sonra bir girişi kaldırmak dosyalarını silmez."</string>
+    <string name="add_local_intro" formatted="false">"Obsidian kasa klasörü gibi, bu telefonda zaten bulunan Git çalışma kopyalarını bulun ve yeniden klonlamadan ekleyin. Daha sonra bir girişi kaldırmak dosyalarını silmez."</string>
     <string name="add_local_none_added" formatted="false">"Henüz depo eklenmedi."</string>
-    <string name="add_local_none_body">"%1$s içinde .git klasörü yoktu. Notlar uygulamanızın kullandığı klasörü deneyin veya GitHub’den çoğaltın."</string>
+    <string name="add_local_none_body">"%1$s içinde .git klasörü yoktu. Notlar uygulamanızın kullandığı klasörü deneyin veya GitHub’dan klonlayın."</string>
     <string name="add_local_none_title" formatted="false">"Çalışan kopya bulunamadı"</string>
     <string name="add_local_previous" formatted="false">"Daha önce eklenenler"</string>
     <string name="add_local_scan_app" formatted="false">"Uygulama klasörlerini tara"</string>
     <string name="add_local_scan_app_label" formatted="false">"Uygulama klasörleri"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"Klasörler GitSync.md zaten kayıtlı"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"GitSync.md\'nin zaten sakladığı klasörler"</string>
     <string name="add_local_scan_device" formatted="false">"Cihazdaki bir klasörü tara"</string>
     <string name="add_local_scan_device_sub" formatted="false">"Belgeler veya Obsidian gibi bir klasör seçin"</string>
     <string name="add_local_scanning">"%1$s taranıyor"</string>
@@ -289,7 +289,7 @@
     <string name="add_location_label" formatted="false">"İndirme konumu"</string>
     <string name="add_meta_lfs">"%1$s LFS"</string>
     <string name="add_meta_private" formatted="false">"özel"</string>
-    <string name="add_meta_public" formatted="false">"– Genel"</string>
+    <string name="add_meta_public" formatted="false">"herkese açık"</string>
     <string name="add_more_options" formatted="false">"İsim, dal ve klasör"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
     <string name="add_none_hint" formatted="false">"Genel depolar için. GitSync.md hiçbir kimlik bilgisi göndermez."</string>
@@ -368,12 +368,12 @@
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, kendi sunucunuz."</string>
-    <string name="add_remote_label" formatted="false">"Uzaktan URL"</string>
+    <string name="add_remote_label" formatted="false">"Uzak depo URL\'si"</string>
     <string name="add_remote_name_invalid" formatted="false">"/ veya \\ içermeyen ve “.” veya “..” olmayan bir isim kullanın."</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
     <string name="add_remote_title" formatted="false">"Herhangi bir Git sunucusu"</string>
-    <string name="add_resume_meta">"%1$s · 3 adımın %2$d aşaması · kaydedildi"</string>
+    <string name="add_resume_meta">"%1$s · adım %2$d / 3 · kaydedildi"</string>
     <string name="add_resume_title" formatted="false">"Yayınlamayı sürdür"</string>
     <string name="add_saved_hint" formatted="false">"Bu depo için kaydedilen şifreli bağlantıyı tekrar kullanır."</string>
     <string name="add_sign_in_with" formatted="false">"Oturum açma yöntemi"</string>
@@ -397,10 +397,10 @@
     <string name="add_test_clone" formatted="false">"Test et ve klonla"</string>
     <string name="add_test_failed_auth" formatted="false">"Sunucu bu oturumu reddetti. Anahtarı veya token’ı ve repo erişimini kontrol et."</string>
     <string name="add_test_failed_branch">"Sunucuda %1$s adlı bir dal yok."</string>
-    <string name="add_test_failed_missing" formatted="false">"Bu adreste sunucu yok."</string>
+    <string name="add_test_failed_missing" formatted="false">"Sunucuda bu adreste bir depo yok."</string>
     <string name="add_test_failed_network" formatted="false">"Sunucuya ulaşılamadı. Adresi ve bağlantını kontrol et."</string>
-    <string name="add_test_host_key" formatted="false">"Sunucunun SSH anahtarını doğrula, sonra Tekrar Test Et &amp; Klonla seçeneğine dokun."</string>
-    <string name="add_testing" formatted="false">"Giriş yapmayı test et…"</string>
+    <string name="add_test_host_key" formatted="false">"Sunucunun SSH anahtarını doğrulayın, sonra tekrar “Test et ve klonla”ya dokunun."</string>
+    <string name="add_testing" formatted="false">"Oturum açma test ediliyor…"</string>
     <string name="add_title" formatted="false">"Kasa ekle"</string>
     <string name="add_token_body" formatted="false">"Depo erişimi olan bir GitHub token’ı yapıştırın."</string>
     <string name="add_token_create" formatted="false">"GitHub üzerinde bir token oluştur"</string>
@@ -413,10 +413,10 @@
     <string name="add_token_sign_in" formatted="false">"Giriş Yap"</string>
     <string name="add_token_title" formatted="false">"Kişisel erişim token\'ı"</string>
     <string name="add_token_user" formatted="false">"Kullanıcı Adı"</string>
-    <string name="add_unlock_rail">"%1$s · %2$s · işaretlendi, klonlamaya hazır"</string>
+    <string name="add_unlock_rail">"%1$s · %2$s · kontrol edildi, klonlamaya hazır"</string>
     <string name="add_unlock_rail_cd">"%1$s, işaretlendi ve GitHub’den Obsidian’e klonlamaya hazır"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
-    <string name="add_unlock_rail_plain">"%1$s · işaretlendi, klonlamaya hazır"</string>
+    <string name="add_unlock_rail_plain">"%1$s · kontrol edildi, klonlamaya hazır"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
     <string name="add_url_hint" formatted="false">"HTTPS, SSH, git:// veya owner/repo. Kendi sunucunuz mu? Anahtara dokunun."</string>
     <string name="add_url_key" formatted="false">"Diğer sunucular için giriş seçenekleri"</string>
@@ -449,7 +449,7 @@
     <string name="background_reload" formatted="false">"Yeniden yükle"</string>
     <string name="background_reset" formatted="false">"Arka plan eşitlemesini sıfırla"</string>
     <string name="background_reset_detail" formatted="false">"Okunamayan arka plan eşitleme ayarları çalışmaya izin veremez. Sıfırlama yalnızca kayıtlı ilke ve durumları kaldırır, iki otomatik modu da kapatır. Depo dosyaları, hesaplar ve diğer eşitleme özellikleri korunur. Her depoyu yeniden dahil etmeden önce inceleyin."</string>
-    <string name="background_run" formatted="false">"Şimdi kontrol et"</string>
+    <string name="background_run" formatted="false">"Şimdi çalıştır"</string>
     <string name="background_running" formatted="false">"Depolar kontrol ediliyor…"</string>
     <string name="background_stop" formatted="false">"Kontrolü durdur"</string>
     <string name="background_stopped" formatted="false">"Kontrol durduruldu"</string>
@@ -474,7 +474,7 @@
     <string name="callback_busy" formatted="false">"Bu istek açıkken başka bir istek geldi. Kuyruğa alınmadı veya çalıştırılmadı. Başka bir istek açmadan önce bu isteği tamamlayın veya kapatın."</string>
     <string name="callback_cancel" formatted="false">"İsteği iptal et"</string>
     <string name="callback_choose" formatted="false">"Birden fazla klasörün adı bu. İstenen çalışma kopyasını seçin."</string>
-    <string name="callback_close" formatted="false">"Kapama"</string>
+    <string name="callback_close" formatted="false">"Kapat"</string>
     <string name="callback_connection" formatted="false">"Bu deponun kayıtlı bağlantı, hesap ve yazar ayarlarını kullanır. İncelenen dalın veya bağlantının değişmesi bu isteği durdurur."</string>
     <string name="callback_copy_authorized" formatted="false">"Yetkilendir ve bağlantıyı kopyala"</string>
     <string name="callback_create_link" formatted="false">"Yetkilendirilmiş otomasyon bağlantısı oluştur"</string>
@@ -558,13 +558,13 @@
     <string name="diagnostics_empty" formatted="false">"Henüz tanılama kaydı yok. Git işlemleri burada görünür."</string>
     <string name="diagnostics_errors" formatted="false">"Hatalar"</string>
     <string name="diagnostics_filtered_empty" formatted="false">"Bu filtreyle eşleşen kayıt yok."</string>
-    <string name="diagnostics_operation_clone" formatted="false">"Klonlama"</string>
+    <string name="diagnostics_operation_clone" formatted="false">"Klonla"</string>
     <string name="diagnostics_operation_conflict" formatted="false">"Çakışma"</string>
-    <string name="diagnostics_operation_fetch" formatted="false">"Getirme"</string>
+    <string name="diagnostics_operation_fetch" formatted="false">"Fetch"</string>
     <string name="diagnostics_operation_lfs" formatted="false">"Git LFS"</string>
-    <string name="diagnostics_operation_push" formatted="false">"Gönderme"</string>
+    <string name="diagnostics_operation_push" formatted="false">"Push"</string>
     <string name="diagnostics_operation_rebase" formatted="false">"Rebase"</string>
-    <string name="diagnostics_operation_revert" formatted="false">"Geri alma"</string>
+    <string name="diagnostics_operation_revert" formatted="false">"Geri al"</string>
     <string name="diagnostics_operation_tag" formatted="false">"Etiket"</string>
     <string name="diagnostics_outcome_attention" formatted="false">"İlgilenilmesi gerekiyor"</string>
     <string name="diagnostics_outcome_cancelled" formatted="false">"İptal edildi"</string>
@@ -599,7 +599,7 @@
     <string name="dialogs_warning_title" formatted="false">"Uyarı"</string>
     <string name="diff_m3_binary" formatted="false">"Bu dosya metin değil, bu yüzden karşılaştırılacak satır yok."</string>
     <string name="diff_m3_changes" formatted="false">"Değişiklikler"</string>
-    <string name="diff_m3_deleted" formatted="false">"Bu dosya silindi. Atmayı geri al, onu son commit\'ten geri getirir."</string>
+    <string name="diff_m3_deleted" formatted="false">"Bu dosya silindi. Değişikliği atmak onu son commit\'ten geri getirir."</string>
     <string name="diff_m3_discard" formatted="false">"At"</string>
     <string name="diff_m3_hunk">"%1$s · satır %2$d"</string>
     <string name="diff_m3_hunk_line">"satır %1$d"</string>
@@ -631,7 +631,7 @@
     <string name="editor_m3_save_now" formatted="false">"Şimdi kaydet"</string>
     <string name="editor_m3_saved" formatted="false">"kaydedildi"</string>
     <string name="editor_m3_saved_changed">"Kaydedildi · %1$s"</string>
-    <string name="editor_m3_saving" formatted="false">"Kaydetme..."</string>
+    <string name="editor_m3_saving" formatted="false">"Kaydediliyor…"</string>
     <string name="editor_m3_subtitle">"%1$s / %2$s"</string>
     <string name="editor_m3_vault_ahead">"%1$s ↑%2$d"</string>
     <string name="file_clone_failure" formatted="false">"Yerel depo klonlanamadı. Kaynak klasörü, depolama erişimini ve dalı kontrol edin. Mevcut klasörler korundu."</string>
@@ -656,8 +656,8 @@
     <string name="file_renamed" formatted="false">"Yeniden adlandırıldı"</string>
     <string name="file_save_title" formatted="false">"Değişiklikler kaydedilsin mi?"</string>
     <string name="file_saved" formatted="false">"Kaydedildi"</string>
-    <string name="filehistory_m3_commits" formatted="false">"Gönderimler"</string>
-    <string name="filehistory_m3_empty" formatted="false">"Henüz bu dosyayı içeren bir gönderim yok."</string>
+    <string name="filehistory_m3_commits" formatted="false">"Commit\'ler"</string>
+    <string name="filehistory_m3_empty" formatted="false">"Henüz bu dosyayı içeren bir commit yok."</string>
     <string name="filehistory_m3_load_failed" formatted="false">"Bu dosyanın geçmişi okunamadı."</string>
     <string name="filehistory_m3_meta">"%1$s · %2$s · %3$s"</string>
     <string name="filehistory_m3_subtitle">"Geçmiş · %1$s"</string>
@@ -665,10 +665,10 @@
     <string name="files_hide_hidden" formatted="false">"Gizli dosyaları gizle"</string>
     <string name="files_m3_actions_for">"%1$s için eylemler"</string>
     <string name="files_m3_age_days">"%1$d g önce"</string>
-    <string name="files_m3_age_hours">"%1$dh önce"</string>
-    <string name="files_m3_age_minutes">"%1$dm önce"</string>
+    <string name="files_m3_age_hours">"%1$d sa önce"</string>
+    <string name="files_m3_age_minutes">"%1$d dk önce"</string>
     <string name="files_m3_age_months">"%1$d ay önce"</string>
-    <string name="files_m3_age_now" formatted="false">"– şu anda"</string>
+    <string name="files_m3_age_now" formatted="false">"az önce"</string>
     <string name="files_m3_age_weeks">"%1$d hafta önce"</string>
     <string name="files_m3_age_years">"%1$d yıl önce"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Değişiklikleri denetle"</string>
@@ -682,14 +682,14 @@
     <string name="files_m3_folder_path" formatted="false">"Klasör yolu"</string>
     <string name="files_m3_footnote" formatted="false">"İşlemler için herhangi bir dosyaya uzun basın."</string>
     <string name="files_m3_history" formatted="false">"Geçmiş"</string>
-    <string name="files_m3_lfs_pointer">"LFS işaretçisi · uzakta %1$s"</string>
+    <string name="files_m3_lfs_pointer">"LFS işaretçisi · uzak depoda %1$s"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"düzenlendi %1$s · %2$s"</string>
     <string name="files_m3_new_file_cd" formatted="false">"Yeni Dosya"</string>
     <string name="files_m3_open_in" formatted="false">"Şurada aç…"</string>
     <string name="files_m3_open_in_chooser">"%1$s aç…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"Bu dosyayı açabilecek bir uygulama bu telefonda yok."</string>
-    <string name="files_m3_rename" formatted="false">"Adı Değiştirme"</string>
+    <string name="files_m3_rename" formatted="false">"Yeniden Adlandır"</string>
     <string name="files_m3_rename_field" formatted="false">"Ad"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -714,22 +714,22 @@
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"%1$d g önce"</string>
-    <string name="git_m3_ago_hours">"%1$dh önce"</string>
-    <string name="git_m3_ago_minutes">"%1$dm önce"</string>
-    <string name="git_m3_ago_now" formatted="false">"– şu anda"</string>
+    <string name="git_m3_ago_hours">"%1$d sa önce"</string>
+    <string name="git_m3_ago_minutes">"%1$d dk önce"</string>
+    <string name="git_m3_ago_now" formatted="false">"az önce"</string>
     <string name="git_m3_ahead">"%1$d önde"</string>
     <string name="git_m3_annotated" formatted="false">"açıklamalı"</string>
     <string name="git_m3_applied_toast">"%1$s uygulandı. Stash hâlâ kaydedildi."</string>
     <string name="git_m3_apply" formatted="false">"Uygula"</string>
     <string name="git_m3_apply_help" formatted="false">"Değişiklikleri geri getirir ve stash’i korur."</string>
-    <string name="git_m3_back_to_remote" formatted="false">"Uzağa Dön"</string>
+    <string name="git_m3_back_to_remote" formatted="false">"Uzak Depoya Dön"</string>
     <string name="git_m3_backup_at">"Yedek: %1$s"</string>
     <string name="git_m3_behind">"%1$d geride"</string>
     <string name="git_m3_binary_side" formatted="false">"Bu dosya metin olarak gösterilemiyor. Tam bir sürüm seçin."</string>
     <string name="git_m3_both_edited_file" formatted="false">"İki taraf da bu dosyayı düzenledi."</string>
     <string name="git_m3_both_edited_section">"İki taraf da “%1$s” dosyasını düzenledi."</string>
     <string name="git_m3_both_moved" formatted="false">"İki taraf da ilerledi"</string>
-    <string name="git_m3_both_moved_body">"Sadece fast-forward çekilir, bu yüzden bunları birleştiremez. Merge her iki geçmişi de korur. Rebase %1$d commitlerinizi üstüne koyar."</string>
+    <string name="git_m3_both_moved_body">"Pull yalnızca fast-forward yapar, bu yüzden bunları birleştiremez. Merge her iki geçmişi de korur. Rebase %1$d commit\'inizi üste koyar."</string>
     <string name="git_m3_both_moved_headline" formatted="false">"Siz yazarken uzak depo ilerledi."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"İki taraf da bu dosyayı düzenledi."</string>
     <string name="git_m3_branch_name" formatted="false">"Dal adı"</string>
@@ -743,9 +743,9 @@
     <string name="git_m3_commit_as" formatted="false">"Şu kişi olarak commit"</string>
     <string name="git_m3_commit_first" formatted="false">"Önce commit yapın"</string>
     <string name="git_m3_commit_history" formatted="false">"Commit geçmişi"</string>
-    <string name="git_m3_commit_of">"%2$d içindeki %1$d commit"</string>
+    <string name="git_m3_commit_of">"commit %1$d / %2$d"</string>
     <string name="git_m3_conflict_body" formatted="false">"Tutulacak sürümü seçin ya da ikisini de tutup sonra düzenleyin."</string>
-    <string name="git_m3_conflict_progress">"Çatışma %1$d ile %2$d · %3$s"</string>
+    <string name="git_m3_conflict_progress">"Çakışma %1$d / %2$d · %3$s"</string>
     <string name="git_m3_connection" formatted="false">"Bağlantı"</string>
     <string name="git_m3_continue_retry_first" formatted="false">"Rebase işlemine devam et · önce tekrar dene"</string>
     <string name="git_m3_create" formatted="false">"Oluştur"</string>
@@ -753,7 +753,7 @@
     <string name="git_m3_current" formatted="false">"Mevcut"</string>
     <string name="git_m3_current_branch" formatted="false">"Geçerli dal"</string>
     <string name="git_m3_delete" formatted="false">"Sil"</string>
-    <string name="git_m3_delete_branch_body">"Bu telefondaki %1$s silinir. GitHub dokunulmaz."</string>
+    <string name="git_m3_delete_branch_body">"Bu telefondaki %1$s silinir. GitHub\'a dokunulmaz."</string>
     <string name="git_m3_delete_branch_cd">"%1$s dalını sil"</string>
     <string name="git_m3_delete_branch_title" formatted="false">"Dal silinsin mi?"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"Klasörü bu telefondan kaldırır"</string>
@@ -762,7 +762,7 @@
     <string name="git_m3_delete_normal" formatted="false">"Normal"</string>
     <string name="git_m3_delete_normal_help" formatted="false">"Sadece commit\'leri zaten birleştirilmişse dalı siler."</string>
     <string name="git_m3_delete_tag" formatted="false">"Etiketi sil"</string>
-    <string name="git_m3_delete_tag_body">"Etiket bu telefondan kaybolur. Commit %1$s kalır ve GitHub\'e zaten gönderilmiş bir kopya dokunulmaz."</string>
+    <string name="git_m3_delete_tag_body">"Etiket bu telefondan kaldırılır. Commit %1$s kalır ve GitHub\'a zaten gönderilmiş kopyaya dokunulmaz."</string>
     <string name="git_m3_delete_tag_cd">"%1$s etiketini sil"</string>
     <string name="git_m3_delete_tag_title">"\"%1$s\" silinsin mi?"</string>
     <string name="git_m3_deleted_here_edited_there" formatted="false">"Bu telefon onu sildi. Diğer taraf düzenledi."</string>
@@ -771,10 +771,10 @@
     <string name="git_m3_detached">"%1$s üzerinde ayrıldı"</string>
     <string name="git_m3_discard" formatted="false">"Değişiklikleri at"</string>
     <string name="git_m3_disconnected" formatted="false">"Bağlantı kesildi"</string>
-    <string name="git_m3_drop" formatted="false">"Bırak"</string>
-    <string name="git_m3_drop_cd">"%1$s düşürüldü"</string>
+    <string name="git_m3_drop" formatted="false">"Sil"</string>
+    <string name="git_m3_drop_cd">"%1$s öğesini sil"</string>
     <string name="git_m3_drop_help" formatted="false">"Stash\'i uygulamadan siler."</string>
-    <string name="git_m3_dropped_toast">"%1$s düşürüldü."</string>
+    <string name="git_m3_dropped_toast">"%1$s silindi."</string>
     <string name="git_m3_edit_by_hand" formatted="false">"Elle düzenle"</string>
     <string name="git_m3_edit_connection" formatted="false">"Bağlantıyı düzenle"</string>
     <string name="git_m3_edited_ago">"%1$s düzenlendi"</string>
@@ -787,7 +787,7 @@
     <string name="git_m3_fetched">"%1$s getirildi"</string>
     <string name="git_m3_finishing_merge" formatted="false">"Birleştirme tamamlanıyor…"</string>
     <string name="git_m3_folder_location" formatted="false">"Klasör ve konumu"</string>
-    <string name="git_m3_from" formatted="false">"Kimden"</string>
+    <string name="git_m3_from" formatted="false">"Kaynak"</string>
     <string name="git_m3_from_remote">"↓%1$d uzaktan"</string>
     <string name="git_m3_from_who">" %1$s kaynağından"</string>
     <string name="git_m3_github" formatted="false">"GitHub"</string>
@@ -795,16 +795,16 @@
     <string name="git_m3_hand_edited_ready" formatted="false">"Elle düzenlendi. Düzenlenmiş dosyanızı kullanın veya değiştirmek için bir tarafı seçin."</string>
     <string name="git_m3_how" formatted="false">"Nasıl"</string>
     <string name="git_m3_in_sync" formatted="false">"Eşzamanlı"</string>
-    <string name="git_m3_in_sync_headline" formatted="false">"Bu telefon uzakla eşleşiyor."</string>
-    <string name="git_m3_in_the_way" formatted="false">"Yolda"</string>
+    <string name="git_m3_in_sync_headline" formatted="false">"Bu telefon uzak depoyla aynı."</string>
+    <string name="git_m3_in_the_way" formatted="false">"Engel oluyor"</string>
     <string name="git_m3_in_this_vault" formatted="false">"Bu kasada"</string>
-    <string name="git_m3_its_remotes" formatted="false">"Onun uzakları"</string>
+    <string name="git_m3_its_remotes" formatted="false">"Uzak depoları"</string>
     <string name="git_m3_keep_backup" formatted="false">"Doğrulanmış bir yedek tutun"</string>
     <string name="git_m3_keep_backup_sub" formatted="false">".git klasörünün kopyası ve ZIP dosyası"</string>
     <string name="git_m3_keep_both" formatted="false">"İkisini de tut"</string>
     <string name="git_m3_kept_edit" formatted="false">"Elle çözüldü."</string>
     <string name="git_m3_kept_local" formatted="false">"Tekrarlanan yerel commit korundu."</string>
-    <string name="git_m3_kept_upstream" formatted="false">"Üst akım sürümü korundu."</string>
+    <string name="git_m3_kept_upstream" formatted="false">"Upstream sürümü korundu."</string>
     <string name="git_m3_lfs" formatted="false">"Büyük dosyalar (LFS)"</string>
     <string name="git_m3_lfs_none" formatted="false">"kullanılmıyor"</string>
     <string name="git_m3_lfs_value">"%1$s · %2$d kilitlendi"</string>
@@ -839,47 +839,47 @@
     <string name="git_m3_move_sub" formatted="false">"Yeni bir klasör seçin"</string>
     <string name="git_m3_never_fetched" formatted="false">"henüz alınmadı"</string>
     <string name="git_m3_new_branch" formatted="false">"Yeni dal"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"Uzaktan yenisi"</string>
-    <string name="git_m3_new_on_remote_body">"Hızlı ileri alma %1$s ile eşleşiyor. Bu telefondaki hiçbir şey kaybolmaz."</string>
+    <string name="git_m3_new_on_remote" formatted="false">"Uzak depodaki yenilikler"</string>
+    <string name="git_m3_new_on_remote_body">"Pull, eşleşmesi için %1$s dalını fast-forward yapar. Bu telefondaki hiçbir şey kaybolmaz."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"Uzak depoda sizde olmayan commit’ler var."</string>
     <string name="git_m3_new_tag" formatted="false">"Yeni etiket"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"Yedek olmadan, bu telefonun Git geçmişi tamamen silinir. Zaten GitHub üzerindeki commitler güvendedir."</string>
     <string name="git_m3_no_conflicts" formatted="false">"Çakışma kalmadı."</string>
-    <string name="git_m3_no_stashes" formatted="false">"Kaydedilmiş gizlemeler yok."</string>
-    <string name="git_m3_no_upstream" formatted="false">"sadece yerel · yukarı akış yok"</string>
-    <string name="git_m3_no_upstream_body" formatted="false">"Git ve push komutlarının nereye gideceğini bilmesi için bir yukarı akış seçin."</string>
+    <string name="git_m3_no_stashes" formatted="false">"Kayıtlı stash yok."</string>
+    <string name="git_m3_no_upstream" formatted="false">"yalnızca yerel · upstream yok"</string>
+    <string name="git_m3_no_upstream_body" formatted="false">"Pull ve push’un nereye gideceğini bilmesi için bir upstream seçin."</string>
     <string name="git_m3_no_upstream_headline" formatted="false">"Bu dal henüz bir uzak dalı takip etmiyor."</string>
-    <string name="git_m3_no_upstream_kicker" formatted="false">"Üst akış yok"</string>
+    <string name="git_m3_no_upstream_kicker" formatted="false">"Upstream yok"</string>
     <string name="git_m3_none" formatted="false">"Yok"</string>
     <string name="git_m3_not_set" formatted="false">"Ayarlanmadı"</string>
     <string name="git_m3_not_tracked">"%1$s · takip edilmiyor"</string>
     <string name="git_m3_notes_attachments_any" formatted="false">"Notlarınız ve ekleriniz"</string>
     <string name="git_m3_nothing_new">"%1$s\'un sahip olmadığı hiçbir şey"</string>
-    <string name="git_m3_nothing_to_stash" formatted="false">"Saklanacak bir şey yok."</string>
+    <string name="git_m3_nothing_to_stash" formatted="false">"Stash\'e alınacak bir şey yok."</string>
     <string name="git_m3_nothing_to_stash_body" formatted="false">"Bu telefonda yerel değişiklik yok. Bir notu düzenleyin ve ayırmak için geri gelin."</string>
     <string name="git_m3_ok" formatted="false">"Tamam"</string>
     <string name="git_m3_on_this_phone" formatted="false">"Bu telefonda"</string>
     <string name="git_m3_only_on">"Sadece %1$s\'da"</string>
     <string name="git_m3_open" formatted="false">"Aç"</string>
-    <string name="git_m3_open_rebase" formatted="false">"Açık rebase"</string>
+    <string name="git_m3_open_rebase" formatted="false">"Rebase\'i aç"</string>
     <string name="git_m3_open_sub" formatted="false">"Kasaya geri dön"</string>
     <string name="git_m3_plain_folder">"%1$s şimdi normal bir klasör."</string>
     <string name="git_m3_plain_folder_body" formatted="false">"Notlarınız olduğu yerde duruyor. GitSync.md artık bu klasörü senkronize etmiyor."</string>
-    <string name="git_m3_pop" formatted="false">"Çıkar"</string>
-    <string name="git_m3_pop_help" formatted="false">"Değişiklikleri geri getirir ve saklamayı kaldırır."</string>
+    <string name="git_m3_pop" formatted="false">"Pop"</string>
+    <string name="git_m3_pop_help" formatted="false">"Değişiklikleri geri getirir ve stash’i kaldırır."</string>
     <string name="git_m3_popped_toast">"%1$s açıldı. Değişiklikleriniz geri geldi."</string>
     <string name="git_m3_previously_added" formatted="false">"Daha önce eklenenler"</string>
     <string name="git_m3_pull_n">"Çek ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Yalnızca fast-forward"</string>
-    <string name="git_m3_pull_sub_blocked" formatted="false">"Sadece hızlı ileri. Şimdi yapılamıyor: her iki taraf da hareket etti"</string>
-    <string name="git_m3_pulls_from">"%1$s çeker ve gönderir"</string>
+    <string name="git_m3_pull_sub_blocked" formatted="false">"Yalnızca fast-forward. Şu an yapılamıyor: iki taraf da ilerledi"</string>
+    <string name="git_m3_pulls_from">"%1$s şuradan pull, şuraya push yapar"</string>
     <string name="git_m3_push" formatted="false">"Gönder"</string>
     <string name="git_m3_push_n">"Gönder ↑%1$d"</string>
     <string name="git_m3_push_tag_cd">"%1$s öğesini GitHub öğesine gönder"</string>
     <string name="git_m3_push_to">"%1$s öğesine gönder"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Push\'a hazır"</string>
-    <string name="git_m3_ready_to_push_body">"Gönder, %1$d taahhütlerinizi yollar. Uzaktaki taraf kabul edene kadar hiçbir şey değişmez."</string>
-    <string name="git_m3_ready_to_push_headline" formatted="false">"Uzaktaki taraf taahhütlerinizi henüz görmedi."</string>
+    <string name="git_m3_ready_to_push_body">"Gönder, %1$d commit\'inizi yollar. Uzak taraf kabul edene kadar orada hiçbir şey değişmez."</string>
+    <string name="git_m3_ready_to_push_headline" formatted="false">"Uzak depo commit\'lerinizi henüz görmedi."</string>
     <string name="git_m3_rebase" formatted="false">"Rebase"</string>
     <string name="git_m3_rebase_abort_body">"%1$s öğesini tekrar %2$s öğesine koyar. Bu yeniden temele alma sırasında yapılan düzenlemeler ve çatışma seçimleri atılır."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"Bu rebase iptal edilsin mi?"</string>
@@ -888,7 +888,7 @@
     <string name="git_m3_rebase_begin_title" formatted="false">"Yerel commit’ler yeniden yazılsın mı?"</string>
     <string name="git_m3_rebase_blocked_body" formatted="false">"Git içinde olmayan dosyalar bir sonraki commit ile üzerine yazılacaktır. Bunları güvenli bir yere taşıyın, yenileyin ve sonra tekrar deneyin. Zaten tekrar oynatılmış commitler korunur."</string>
     <string name="git_m3_rebase_blocked_headline" formatted="false">"Rebase, engellenmiş bir checkout işlemini bekliyor."</string>
-    <string name="git_m3_rebase_conflicts">"Çakışmalar · %1$d %2$d içinde çözüldü"</string>
+    <string name="git_m3_rebase_conflicts">"Çakışmalar · %1$d / %2$d çözüldü"</string>
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"Rebase, her iki tarafın da düzenlediği dosyalarda durdu."</string>
     <string name="git_m3_rebase_done_headline" formatted="false">"Rebase tamamlandı."</string>
     <string name="git_m3_rebase_in_progress" formatted="false">"Rebase sürüyor"</string>
@@ -898,25 +898,25 @@
     <string name="git_m3_rebase_sides_note">"Bir rebase sırasında %1$s, Git için “bizim” ve sizin %2$s “onların”dır."</string>
     <string name="git_m3_rebase_skip_body">"Tekrardan oynatmaktan %1$s çıkarılır. Önce değişikliklerini kontrol edin. Bu, çalışmanızı yeni geçmişten kaldırabilir."</string>
     <string name="git_m3_rebase_skip_title" formatted="false">"Bu yerel commit atlansın mı?"</string>
-    <string name="git_m3_rebase_step">"%2$d üzerindeki %1$d ta commit\'te durduruldu."</string>
+    <string name="git_m3_rebase_step">"%1$d / %2$d numaralı commit\'te durdu."</string>
     <string name="git_m3_rebase_stopped" formatted="false">"Rebase sizin için bekliyor."</string>
     <string name="git_m3_rebase_sub" formatted="false">"Commit\'lerinizi yeniden oynatın · bir rebase\'i devam ettirin"</string>
     <string name="git_m3_rebase_theirs">"%1$s üzerinde yeni · %2$d"</string>
     <string name="git_m3_rebase_yours">"Yeniden oynatılacak commit\'leriniz · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"Dallarını yenile"</string>
-    <string name="git_m3_remote" formatted="false">"Uzak"</string>
+    <string name="git_m3_remote" formatted="false">"Uzak depo"</string>
     <string name="git_m3_remote_access">"fetch ve push · %1$s"</string>
-    <string name="git_m3_remote_pill" formatted="false">"uzak"</string>
-    <string name="git_m3_remote_reading" formatted="false">"Bu kasanın uzaktan okuması…"</string>
+    <string name="git_m3_remote_pill" formatted="false">"uzak depo"</string>
+    <string name="git_m3_remote_reading" formatted="false">"Bu kasanın uzak deposu okunuyor…"</string>
     <string name="git_m3_remove" formatted="false">"Kaldır"</string>
     <string name="git_m3_remove_from_app" formatted="false">"Uygulamadan kaldır"</string>
     <string name="git_m3_remove_from_app_body" formatted="false">"Klasör ve Git geçmişi bu telefonda kalır. İstediğiniz zaman geri ekleyin."</string>
-    <string name="git_m3_remove_from_app_sub" formatted="false">"Dosyaları ve Git korur. İstediğiniz zaman geri ekleyin."</string>
+    <string name="git_m3_remove_from_app_sub" formatted="false">"Dosyaları ve Git\'i korur. İstediğiniz zaman geri ekleyin."</string>
     <string name="git_m3_remove_from_app_title">"%1$s uygulamadan kaldırılsın mı?"</string>
     <string name="git_m3_remove_tracking_sub" formatted="false">"Dosyalarınızı korur. Bu klasörden Git kaldırır."</string>
     <string name="git_m3_replayed_commit" formatted="false">"yeniden oynatılan commit"</string>
     <string name="git_m3_replayed_label">"Yerel commit yeniden oynatıldı · %1$s"</string>
-    <string name="git_m3_resolve" formatted="false">"Çözüm"</string>
+    <string name="git_m3_resolve" formatted="false">"Çöz"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"Çakışmayı çöz"</string>
     <string name="git_m3_result_current" formatted="false">"Birleştirilecek yeni bir şey yok."</string>
     <string name="git_m3_result_current_kicker" formatted="false">"Güncel"</string>
@@ -927,7 +927,7 @@
     <string name="git_m3_result_push_unconfirmed" formatted="false">"Uzak taraf push’ı doğrulamadı. Tekrar denemek, aynı commit’i tekrar birleştirmeden gönderir."</string>
     <string name="git_m3_result_saved_locally" formatted="false">"Birleştirme commiti yerel olarak kaydedildi."</string>
     <string name="git_m3_result_unconfirmed" formatted="false">"Burada kaydedildi. Push tamamlanmadı."</string>
-    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Birleştirildi · itilmeyen"</string>
+    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Birleştirildi · push edilmedi"</string>
     <string name="git_m3_retry_blocked" formatted="false">"Engellenen commit’i yeniden dene"</string>
     <string name="git_m3_retry_push" formatted="false">"Kaydedilen commiti göndermeyi yeniden dene"</string>
     <string name="git_m3_return_to_git" formatted="false">"Git’e dön"</string>
@@ -936,15 +936,15 @@
     <string name="git_m3_saved" formatted="false">"kaydedildi"</string>
     <string name="git_m3_saved_in" formatted="false">"Kayıt yeri"</string>
     <string name="git_m3_set_aside" formatted="false">"Bir kenara koy"</string>
-    <string name="git_m3_set_upstream" formatted="false">"Üst akışı ayarla"</string>
+    <string name="git_m3_set_upstream" formatted="false">"Upstream ayarla"</string>
     <string name="git_m3_show_more">"%1$d daha göster"</string>
     <string name="git_m3_skip_commit" formatted="false">"Commit’i atla"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"Commit’i atla…"</string>
     <string name="git_m3_staged" formatted="false">"hazırlanmış"</string>
     <string name="git_m3_starts_from">"%2$s üzerindeki %1$s’den başlar · sen %2$s’de kalırsın"</string>
-    <string name="git_m3_stash_changes" formatted="false">"Değişiklikleri sakla"</string>
-    <string name="git_m3_stash_explain">"Saklama, değişiklikleri kaldırır ve dosyalarını %1$s’a sıfırlar. İstediğin zaman geri alabilirsin."</string>
-    <string name="git_m3_stash_local_note" formatted="false">"Saklamalar bu telefonda kalır. Asla GitHub’a gönderilmez."</string>
+    <string name="git_m3_stash_changes" formatted="false">"Değişiklikleri stash\'e al"</string>
+    <string name="git_m3_stash_explain">"Stash\'e almak onları kenara koyar ve dosyalarını %1$s durumuna sıfırlar. İstediğin zaman geri getirebilirsin."</string>
+    <string name="git_m3_stash_local_note" formatted="false">"Stash kayıtları bu telefonda kalır. Asla GitHub’a gönderilmez."</string>
     <string name="git_m3_stash_on">"%1$s üzerinde"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"Neler yapıyordun?"</string>
     <string name="git_m3_stashed_older" formatted="false">"Daha eski olan şimdi stash@{1}."</string>
@@ -959,7 +959,7 @@
     <string name="git_m3_strategy_prefer" formatted="false">"Mümkünse fast-forward"</string>
     <string name="git_m3_strategy_prefer_help">"%1$s ilerleyebildiğinde ilerletir. Aksi takdirde birleştirme commit’i oluşturur."</string>
     <string name="git_m3_subtitle">"%1$s · %2$s"</string>
-    <string name="git_m3_switch" formatted="false">"Geçiş"</string>
+    <string name="git_m3_switch" formatted="false">"Geç"</string>
     <string name="git_m3_tag_kind_help" formatted="false">"Bir mesaj ile not eklenir. Hafif bir etiket için boş bırakın."</string>
     <string name="git_m3_tag_name" formatted="false">"Etiket adı"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"Geçerli bir Git etiketi adı girin."</string>
@@ -967,7 +967,7 @@
     <string name="git_m3_tag_target">"%1$s üzerinde · %2$s’de en son"</string>
     <string name="git_m3_tags" formatted="false">"Etiketler"</string>
     <string name="git_m3_tags_note" formatted="false">"Commit &amp; push etiketleri göndermez. Birini GitHub üzerinde istiyorsanız her birini ayrı gönderin. Silmek, etiketi yalnızca bu telefondan kaldırır."</string>
-    <string name="git_m3_the_named_remote">"%1$s uzak"</string>
+    <string name="git_m3_the_named_remote">"%1$s uzak deposu"</string>
     <string name="git_m3_the_remote" formatted="false">"uzak depo"</string>
     <string name="git_m3_this_phone" formatted="false">"bu telefon"</string>
     <string name="git_m3_tracking">"%1$s’i takip ediyor"</string>
@@ -978,13 +978,13 @@
     <string name="git_m3_tracking_removed" formatted="false">"Takip kaldırıldı"</string>
     <string name="git_m3_tracking_removed_backup_toast" formatted="false">"Git takibi kaldırıldı. Doğrulanmış yedek kaydedildi."</string>
     <string name="git_m3_tracking_removed_kept" formatted="false">"Git izleme kaldırıldı · çalışma dosyaları korundu"</string>
-    <string name="git_m3_tracking_review_body" formatted="false">"Dosyalarınız oldukları yerde kalır. Git’ın geçmişlerinin kopyası bu klasörden kaldırıldı."</string>
+    <string name="git_m3_tracking_review_body" formatted="false">"Dosyalarınız oldukları yerde kalır. Geçmişlerinin Git kopyası bu klasörden kaldırılır."</string>
     <string name="git_m3_tracking_stale" formatted="false">"İncelediğinizden beri klasör değişti. İptal et ve tekrar incele."</string>
-    <string name="git_m3_uncommitted_plain_any" formatted="false">"Taahhüt edilmemiş düzenlemeler, basit dosyalar olarak"</string>
+    <string name="git_m3_uncommitted_plain_any" formatted="false">"Commit edilmemiş düzenlemeler, düz dosyalar olarak"</string>
     <string name="git_m3_unresolved" formatted="false">"Çözülmemiş"</string>
     <string name="git_m3_update" formatted="false">"güncelle"</string>
-    <string name="git_m3_upstream_body">"%1$s’in nereden çekip nereye göndereceğini seçin. Dosyalar, taahhütler ve kaydedilmiş bağlantılar aynı kalır."</string>
-    <string name="git_m3_upstream_help" formatted="false">"Bir üst akış olmadan, çekme ve gönderme nereye gideceğini bilmez."</string>
+    <string name="git_m3_upstream_body">"%1$s’in nereden pull edip nereye push edeceğini seçin. Dosyalar, commit\'ler ve kaydedilmiş bağlantılar aynı kalır."</string>
+    <string name="git_m3_upstream_help" formatted="false">"Upstream olmadan pull ve push nereye gideceğini bilemez."</string>
     <string name="git_m3_use_branch">"%1$s sürümünü kullan"</string>
     <string name="git_m3_use_edited" formatted="false">"Düzenlenmiş sürümümü kullan"</string>
     <string name="git_m3_use_phone" formatted="false">"Bu telefonun sürümünü kullan"</string>
@@ -1142,7 +1142,7 @@
     <string name="lfs_m3_attention" formatted="false">"Git LFS ilgilenmenizi gerektiriyor"</string>
     <string name="lfs_m3_auth_new" formatted="false">"Ayrı kullanıcı adı ve belirteç"</string>
     <string name="lfs_m3_auth_reuse" formatted="false">"Kayıtlı uç nokta kimlik bilgilerini kullan"</string>
-    <string name="lfs_m3_branch_remote">"%1$s · uzak %2$s"</string>
+    <string name="lfs_m3_branch_remote">"%1$s · uzak depo %2$s"</string>
     <string name="lfs_m3_cache_missing" formatted="false">"Önbellekte yok"</string>
     <string name="lfs_m3_cache_verified" formatted="false">"Doğrulanmış önbellek"</string>
     <string name="lfs_m3_cancel" formatted="false">"Vazgeç"</string>
@@ -1158,16 +1158,16 @@
     <string name="lfs_m3_downloads" formatted="false">"İndirmeler"</string>
     <string name="lfs_m3_endpoint_auth" formatted="false">"Uç nokta kimlik doğrulaması"</string>
     <string name="lfs_m3_endpoints_empty" formatted="false">"Onaylı özel LFS uç noktası yok"</string>
-    <string name="lfs_m3_endpoints_intro" formatted="false">"Depolarınızın kullanabileceği ayrı LFS sunucuları. İptal etmek, gelecekteki aktarımı durdurur; zaten çalışan her şey tamamlanabilir."</string>
+    <string name="lfs_m3_endpoints_intro" formatted="false">"Depolarınızın kullanabileceği ayrı LFS sunucuları. İptal etmek, o yöndeki gelecek aktarımları durdurur; zaten çalışan her şey tamamlanabilir."</string>
     <string name="lfs_m3_endpoints_none" formatted="false">"Ayarlar · onaylanmış yok"</string>
     <string name="lfs_m3_endpoints_title" formatted="false">"LFS uç noktaları"</string>
     <string name="lfs_m3_error_changed" formatted="false">"İnceleme sırasında onaylar değiştirildi. Yeniden yükleyin ve aktarımı tekrar gözden geçirin."</string>
     <string name="lfs_m3_ext_note_existing" formatted="false">"Zaten kendi izleme seçeneğine sahip dosyalar bunu korur."</string>
     <string name="lfs_m3_ext_note_limits" formatted="false">"Yoksayılan dosyalar yoksayılan halinde kalır. Depolama sınırları Git sunucunuza bağlıdır."</string>
-    <string name="lfs_m3_ext_note_stage" formatted="false">"Sadece .gitattributes değişir. Dosyaları pointer haline getirmek için sahneleyin."</string>
+    <string name="lfs_m3_ext_note_stage" formatted="false">"Yalnızca .gitattributes değişir. Dosyaları pointer haline getirmek için hazırlama alanına ekleyin."</string>
     <string name="lfs_m3_ext_scope" formatted="false">"Her klasördeki mevcut ve gelecekteki eşleşen dosyaları kapsar. Eşleşme büyük/küçük harfe duyarlıdır."</string>
     <string name="lfs_m3_ext_title" formatted="false">"Eşleşen uzantılar izlensin mi?"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"Uzantı kuralları güncellendi. Dosyaları .gitattributes aşamasına getirin ve ardından commit yapın."</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"Uzantı kuralları güncellendi. .gitattributes ve dosyaları hazırlama alanına ekleyin, ardından commit yapın."</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"LFS uç noktası"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Git uzak deposu"</string>
     <string name="lfs_m3_fact_repository" formatted="false">"Depo"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"Başka bir sahibin kilidi zorla kaldırılsın mı?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"Bu, başka bir bağlantı tarafından tutulan kilidi kaldırır. Önce sahibine danışın."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP şifrelenmemiştir. Depo verileri ve herhangi bir kullanıcı adı veya token transit sırasında okunabilir. Mümkün olduğunda HTTPS kullanın."</string>
-    <string name="lfs_m3_keep_body" formatted="false">"Açık regular Git kuralları ekler. İçerikler commitlerinize gider. 100 MiB üzerindeki dosyalar hâlâ LFS gerektirir."</string>
+    <string name="lfs_m3_keep_body" formatted="false">"Dosyaların normal Git ile izlenmesi için açık kurallar ekler. İçerikler commit\'lerinize girer. 100 MiB üzerindeki dosyalar yine de LFS gerektirir."</string>
     <string name="lfs_m3_keep_git" formatted="false">"Regular Git içinde tut."</string>
     <string name="lfs_m3_keep_title" formatted="false">"Bunları regular Git içinde tutmalı mıyız?"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"Yalnızca okunur liste"</string>
@@ -1184,7 +1184,7 @@
     <string name="lfs_m3_locked" formatted="false">"kilitli"</string>
     <string name="lfs_m3_locked_on_server" formatted="false">"Sunucuda kilitlendi"</string>
     <string name="lfs_m3_locks_empty" formatted="false">"Bu dalda hiçbir şey kilitli değil."</string>
-    <string name="lfs_m3_locks_intro" formatted="false">"Kilidi değiştirmeden önce sahipliği kontrol edin. Kilitler sunucuda bulunur; dosyalarınız ve gönderimleriniz yerinde kalır."</string>
+    <string name="lfs_m3_locks_intro" formatted="false">"Kilidi değiştirmeden önce sahipliği kontrol edin. Kilitler sunucuda bulunur; dosyalarınız ve commit\'leriniz yerinde kalır."</string>
     <string name="lfs_m3_match_extensions" formatted="false">"Uzantıları eşleştir…"</string>
     <string name="lfs_m3_needs_choice" formatted="false">"Takip seçimi gerekiyor"</string>
     <string name="lfs_m3_no_lockable" formatted="false">"Kilidi açılmamış kilitlenebilir dosya yok."</string>
@@ -1230,7 +1230,7 @@
     <string name="lfs_m3_track_title" formatted="false">"Bu dosyalar için LFS kullanılsın mı?"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"Takip edilen dosyalar"</string>
     <string name="lfs_m3_tracking_caption" formatted="false">"Sadece .gitattributes değişiyor. Dosyalarınız onları hazırlayana kadar yerinde kalır."</string>
-    <string name="lfs_m3_tracking_updated" formatted="false">"İzleme kuralları güncellendi. .gitattributes ve dosyaları hazırlayın, ardından gönderin."</string>
+    <string name="lfs_m3_tracking_updated" formatted="false">"İzleme kuralları güncellendi. .gitattributes ve dosyaları hazırlayın, ardından commit yapın."</string>
     <string name="lfs_m3_unsupported" formatted="false">"Bu sunucu Git LFS kilitlerini desteklemiyor."</string>
     <string name="lfs_m3_upload_body" formatted="false">"Bu depo dosya içeriklerini ayrı bir LFS sunucusuna göndermek istiyor."</string>
     <string name="lfs_m3_upload_title" formatted="false">"LFS yüklemelerine izin verilsin mi?"</string>
@@ -1257,7 +1257,7 @@
     <string name="m3home_badge_checking" formatted="false">"Kontrol ediliyor"</string>
     <string name="m3home_badge_in_sync" formatted="false">"Eşzamanlı"</string>
     <string name="m3home_badge_local_only" formatted="false">"yalnızca yerel"</string>
-    <string name="m3home_badge_needs_you" formatted="false">"Sizden gerekli"</string>
+    <string name="m3home_badge_needs_you" formatted="false">"Sizi bekliyor"</string>
     <string name="m3home_badge_sync_failed" formatted="false">"Senkronize edilmedi"</string>
     <string name="m3home_badge_syncing" formatted="false">"senkronize ediliyor"</string>
     <string name="m3home_badge_to_pull">"↓%1$d pull bekliyor"</string>
@@ -1265,7 +1265,7 @@
     <string name="m3home_badge_unreadable" formatted="false">"Okunamıyor"</string>
     <string name="m3home_cred_github" formatted="false">"GitHub Hesap"</string>
     <string name="m3home_cred_local" formatted="false">"bu telefonda"</string>
-    <string name="m3home_cred_public" formatted="false">"– Genel"</string>
+    <string name="m3home_cred_public" formatted="false">"herkese açık"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH anahtar"</string>
     <string name="m3home_cred_token" formatted="false">"token"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Telefon ve GitHub, henüz senkronize edilecek bir şey yok"</string>
@@ -1274,7 +1274,7 @@
     <string name="m3home_empty_title" formatted="false">"Henüz kasa yok."</string>
     <string name="m3home_filter_all">"Tümü (%1$d)"</string>
     <string name="m3home_filter_attention">"Dikkat %1$d"</string>
-    <string name="m3home_filter_empty_attention" formatted="false">"Hiçbir şey sizden gerekli değil. Her kasa senkronize durumda."</string>
+    <string name="m3home_filter_empty_attention" formatted="false">"İlgilenmeniz gereken bir şey yok. Tüm kasalar senkronize."</string>
     <string name="m3home_filter_empty_pinned" formatted="false">"Henüz sabitlenmiş kasa yok. Bir kasaya uzun basın ve Üste Sabitle\'yi seçin."</string>
     <string name="m3home_filter_pinned" formatted="false">"Sabitlenenler"</string>
     <string name="m3home_headline_ready_accent" formatted="false">"senkronize edildi."</string>
@@ -1310,8 +1310,8 @@
     <string name="m3home_pinned" formatted="false">"Sabitlenenler"</string>
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"Telefon"</string>
-    <string name="m3home_rail_remote" formatted="false">"Uzak"</string>
-    <string name="m3home_remove" formatted="false">": kaldır GitSync.md"</string>
+    <string name="m3home_rail_remote" formatted="false">"Uzak depo"</string>
+    <string name="m3home_remove" formatted="false">"GitSync.md\'den Kaldır"</string>
     <string name="m3home_row_actions" formatted="false">"Kasa işlemleri"</string>
     <string name="m3home_session_dismiss" formatted="false">"Kapat"</string>
     <string name="m3home_settings" formatted="false">"Ayarlar"</string>
@@ -1327,17 +1327,17 @@
     <string name="m3home_start_with" formatted="false">"Başlangıç"</string>
     <string name="m3home_sync_all" formatted="false">"Tümünü eşzamanla"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"Tümünü çekme zaten çalışıyor. Bitirdiğinde tekrar deneyin."</string>
+    <string name="m3home_sync_busy" formatted="false">"Tümünü Pull Et zaten çalışıyor. Bittiğinde tekrar deneyin."</string>
     <string name="m3home_sync_done">"Senkronize edildi · %1$d çekildi · %2$d gönderildi"</string>
     <string name="m3home_sync_failed">"%1$s senkronize edilemedi"</string>
     <string name="m3home_sync_start_failed" formatted="false">"Tümünü senkronize etme başlatılamadı. Ayarlarda kasa listenizi kontrol edin."</string>
     <string name="m3home_syncing" formatted="false">"senkronize ediliyor"</string>
     <string name="m3home_syncing_meta">"%1$d / %2$d"</string>
     <string name="m3home_time_days">"%1$d g önce"</string>
-    <string name="m3home_time_hours">"%1$dh önce"</string>
+    <string name="m3home_time_hours">"%1$d sa önce"</string>
     <string name="m3home_time_minutes_long">"%1$d dk önce"</string>
-    <string name="m3home_time_minutes_short">"%1$dm önce"</string>
-    <string name="m3home_time_now" formatted="false">"– şu anda"</string>
+    <string name="m3home_time_minutes_short">"%1$d dk önce"</string>
+    <string name="m3home_time_now" formatted="false">"az önce"</string>
     <string name="m3home_time_yesterday" formatted="false">"dün"</string>
     <string name="m3home_unpin" formatted="false">"Sabitlemeyi kaldır"</string>
     <string name="modified" formatted="false">"Değiştirildi"</string>
@@ -1462,7 +1462,7 @@
     <string name="publication_prepare_title" formatted="false">"Bu anlık görüntü hazırlansın mı?"</string>
     <string name="publication_prepare_warning" formatted="false">"Bu işlem Git meta verileri oluşturur ve yalnızca seçilen dosyalardan yerel commit oluşturur. Çalışma dosyalarınız yerinde kalır. Hariç tutulan dosyalara yerel yok sayma kuralları eklenir. Henüz GitHub deposu oluşturulmaz. Hazırlık başladığında dosya seçimi, yazar ve hesap sabitlenir. Depo oluşturma başlayana kadar ad ve görünürlük düzenlenebilir."</string>
     <string name="publication_private_label" formatted="false">"özel"</string>
-    <string name="publication_public_label" formatted="false">"– Genel"</string>
+    <string name="publication_public_label" formatted="false">"herkese açık"</string>
     <string name="publication_save_close" formatted="false">"Kaydet ve çık"</string>
     <string name="publication_save_destination" formatted="false">"Hedefi kaydet"</string>
     <string name="publication_sensitive_title" formatted="false">"Hassas dosya eklensin mi?"</string>
@@ -1477,62 +1477,62 @@
     <string name="publication_work_save" formatted="false">"İncelemeniz kaydediliyor…"</string>
     <string name="pull_all_attention" formatted="false">"Pull tamamlandı; bazı LFS içeriklerinin indirilmesi gerekiyor. Yeniden denemek için Git LFS’yi açın."</string>
     <string name="pull_all_back" formatted="false">"Geri"</string>
-    <string name="pull_all_background_attention" formatted="false">"Tümünü al ilgilenmenizi gerektiriyor. Kayıtlı özeti incelemek için dokunun."</string>
-    <string name="pull_all_background_busy" formatted="false">"Tümünü al zaten çalışıyor. Durdurmak veya ilerlemeyi incelemek için Tümünü al’ı açın."</string>
-    <string name="pull_all_background_complete" formatted="false">"Tümünü al tamamlandı. Kayıtlı özeti inceleyin."</string>
+    <string name="pull_all_background_attention" formatted="false">"Tümünü Pull Et ilgilenmenizi gerektiriyor. Kayıtlı özeti incelemek için dokunun."</string>
+    <string name="pull_all_background_busy" formatted="false">"Tümünü Pull Et zaten çalışıyor. Durdurmak veya ilerlemeyi incelemek için Tümünü Pull Et’i açın."</string>
+    <string name="pull_all_background_complete" formatted="false">"Tümünü Pull Et tamamlandı. Kayıtlı özeti inceleyin."</string>
     <string name="pull_all_background_counts">"Güncellendi: %1$d · Güncel: %2$d · LFS incelemesi: %3$d · Engellendi: %4$d · Başarısız: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"Tümünü al uygulamayı açmadan çalışıyor. Kalan depoları başlatmamak için Durdur’u seçin."</string>
-    <string name="pull_all_background_title" formatted="false">"Arka planda tümünü al"</string>
+    <string name="pull_all_background_running" formatted="false">"Tümünü Pull Et uygulamayı açmadan çalışıyor. Durdur’u seçtiğinizde kalan depolar başlatılmaz."</string>
+    <string name="pull_all_background_title" formatted="false">"Arka planda Tümünü Pull Et"</string>
     <string name="pull_all_current" formatted="false">"Gelen değişiklik yok"</string>
     <string name="pull_all_empty" formatted="false">"Güncelleme alınacak yerel depo yok. Önce bir depoyu klonlayın veya içe aktarın."</string>
-    <string name="pull_all_failed" formatted="false">"Tümünü al başlatılamadı. Depo ayarlarını kontrol edip yeniden deneyin."</string>
+    <string name="pull_all_failed" formatted="false">"Tümünü Pull Et başlatılamadı. Depo ayarlarını kontrol edip yeniden deneyin."</string>
     <string name="pull_all_progress">"Kontrol edilen depolar: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Tümünü almayı durdur"</string>
+    <string name="pull_all_stop" formatted="false">"Tümünü Pull Et’i Durdur"</string>
     <string name="pull_all_stopping" formatted="false">"Geçerli işlemden sonra durduruluyor…"</string>
-    <string name="pull_all_title" formatted="false">"Tümünü al"</string>
+    <string name="pull_all_title" formatted="false">"Tümünü Pull Et"</string>
     <string name="pull_all_widget_description" formatted="false">"GitSync.md uygulamasını açmadan tüm yerel depolardan güncellemeleri alır ve fast-forward uygular."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Yalnızca alma ve fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
-    <string name="pullall_m3_again" formatted="false">"Tümünü yeniden al"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"Değişmeden bırakıldı. Önce yerel değişiklikleri işleyin veya saklayın."</string>
+    <string name="pullall_m3_again" formatted="false">"Tümünü Yeniden Pull Et"</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"Değişmeden bırakıldı. Önce yerel değişiklikleri commit edin veya stash\'e alın."</string>
     <string name="pullall_m3_attention_failed" formatted="false">"Güvenle çekilemedi. Bağlantıyı ve klasör erişimini kontrol edin."</string>
     <string name="pullall_m3_attention_lfs" formatted="false">"Çekildi. Bazı Git LFS dosyalarının hâlâ indirilmesi gerekiyor."</string>
-    <string name="pullall_m3_background" formatted="false">"Arka planda tümünü al"</string>
-    <string name="pullall_m3_blocked" formatted="false">"Değişmeden bırakıldı. Yerel değişiklikleri işleyin veya saklayın ya da açık Git işlemini tamamlayın, sonra tekrar deneyin."</string>
+    <string name="pullall_m3_background" formatted="false">"Arka planda Tümünü Pull Et"</string>
+    <string name="pullall_m3_blocked" formatted="false">"Değişmeden bırakıldı. Yerel değişiklikleri commit edin veya stash\'e alın ya da açık Git işlemini tamamlayın, sonra tekrar deneyin."</string>
     <string name="pullall_m3_clear" formatted="false">"Arka plan özetini temizle"</string>
     <string name="pullall_m3_clear_body" formatted="false">"Bu, en son arka plan özetini siler. Kasalarınız ve ayarlarınız olduğu gibi kalır. Kesintiye uğrayan iş kendi kendine yeniden başlamaz."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"Özeti temizle"</string>
     <string name="pullall_m3_clear_title" formatted="false">"Arka plan özeti temizlensin mi?"</string>
-    <string name="pullall_m3_complete" formatted="false">"Tümünü al tamamlandı. Kayıtlı özeti inceleyin."</string>
+    <string name="pullall_m3_complete" formatted="false">"Tümünü Pull Et tamamlandı. Kayıtlı özeti inceleyin."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Bu değişmedi. Bu ekranı tekrar açın ve tekrar deneyin."</string>
-    <string name="pullall_m3_counts">"Güncellendi %1$d · Mevcut %2$d · LFS %3$d · Engellendi %4$d · Başarısız %5$d"</string>
+    <string name="pullall_m3_counts">"Güncellendi %1$d · Güncel %2$d · LFS %3$d · Engellendi %4$d · Başarısız %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"Gelen değişiklik yok"</string>
-    <string name="pullall_m3_empty" formatted="false">"Henüz çekilecek kasa yok. Önce birini kopyalayın veya ekleyin."</string>
-    <string name="pullall_m3_failed" formatted="false">"Tüm çekme işlemi bir hatayla durduruldu. Bazı çekmeler tamamlanmış olabilir. Yeniden çalıştırmadan önce özet ve her kasayı kontrol edin."</string>
-    <string name="pullall_m3_help" formatted="false">"Tüm çekme aracını ana ekranınıza veya Hızlı Ayarlar\'a ekleyin. Her ikisi de uygulamayı açmadan bir kez çalışır. Ne olduğunu görmek için buraya geri dönün."</string>
-    <string name="pullall_m3_interrupted" formatted="false">"Tüm çekme işlemi kesildi ve kendi kendine yeniden başlamaz. Bir çekme işlemi önce tamamlanmış olabilir. Tekrar çalıştırmadan önce her kasayı kontrol edin."</string>
-    <string name="pullall_m3_item_failed" formatted="false">"Güvenli bir şekilde çekilemedi. Bağlantıyı ve klasör erişimini kontrol edin, ardından Git dosyasındaki farklılıklara bakın."</string>
-    <string name="pullall_m3_lfs" formatted="false">"Çekildi. Bazı Git LFS dosyalarının hâlâ indirilmeye ihtiyacı var. Yeniden denemek için Git LFS dosyasını açın."</string>
+    <string name="pullall_m3_empty" formatted="false">"Henüz pull yapılacak kasa yok. Önce bir kasa klonlayın veya ekleyin."</string>
+    <string name="pullall_m3_failed" formatted="false">"Tümünü Pull Et bir hatayla durdu. Bazı pull işlemleri tamamlanmış olabilir. Yeniden çalıştırmadan önce özeti ve her kasayı kontrol edin."</string>
+    <string name="pullall_m3_help" formatted="false">"Tümünü Pull Et widget\'ını ana ekranınıza veya kutucuğunu Hızlı Ayarlar\'a ekleyin. Her ikisi de uygulamayı açmadan bir kez çalışır. Ne olduğunu görmek için buraya geri dönün."</string>
+    <string name="pullall_m3_interrupted" formatted="false">"Tümünü Pull Et kesildi ve kendi kendine yeniden başlamaz. Öncesinde bir pull tamamlanmış olabilir. Tekrar çalıştırmadan önce her kasayı kontrol edin."</string>
+    <string name="pullall_m3_item_failed" formatted="false">"Güvenli bir şekilde pull yapılamadı. Bağlantıyı ve klasör erişimini kontrol edin, ardından ayrışma için Git bölümüne bakın."</string>
+    <string name="pullall_m3_lfs" formatted="false">"Pull edildi. Bazı Git LFS dosyalarının hâlâ indirilmesi gerekiyor. Yeniden denemek için Git LFS’yi açın."</string>
     <string name="pullall_m3_not_run" formatted="false">"Çalıştırılmadı"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Tüm çekme işlemi ilerlemesi"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Tümünü Pull Et ilerlemesi"</string>
     <string name="pullall_m3_pulling" formatted="false">"Pull yapılıyor…"</string>
-    <string name="pullall_m3_running" formatted="false">"Uygulamayı açmadan tüm çekme işlemi çalışıyor. Durdur\'a dokunduğunuzda geri kalan durur."</string>
-    <string name="pullall_m3_scope" formatted="false">"Bu telefondaki her kasayı fetch ve fast-forward yap. Henüz stage edilmemiş, commit edilmemiş veya push yapılmamış değişikliklerini çek."</string>
+    <string name="pullall_m3_running" formatted="false">"Tümünü Pull Et uygulamayı açmadan çalışıyor. Durdur\'a dokunduğunuzda geri kalanlar durur."</string>
+    <string name="pullall_m3_scope" formatted="false">"Bu telefondaki her kasada fetch ve fast-forward yapın. Tümünü Pull Et değişikliklerinizi asla stage etmez, commit etmez veya push etmez."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"kısayol"</string>
     <string name="pullall_m3_source_tile" formatted="false">"karo"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">"Tümünü Çeken"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"Tüm çekme işlemi başlatılamadı. Kasa ayarlarını kontrol edin ve tekrar deneyin."</string>
-    <string name="pullall_m3_stop" formatted="false">"Tümünü almayı durdur"</string>
+    <string name="pullall_m3_start" formatted="false">"Tümünü Pull Et"</string>
+    <string name="pullall_m3_start_failed" formatted="false">"Tümünü Pull Et başlatılamadı. Kasa ayarlarını kontrol edin ve tekrar deneyin."</string>
+    <string name="pullall_m3_stop" formatted="false">"Tümünü Pull Et’i Durdur"</string>
     <string name="pullall_m3_stopped" formatted="false">"Durduruldu. Çekilmekte olan bir kasa bitmiş olabilir, bu yüzden tekrar denemeden önce durumunu kontrol edin. Kalanlar başlatılmadı."</string>
     <string name="pullall_m3_stopping" formatted="false">"Bu kasadan sonra durduruluyor..."</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget ve Hızlı Ayarlar karosu"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nTümünü çek"</string>
-    <string name="pullall_m3_title" formatted="false">"Tümünü Çeken"</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nTümünü Pull Et"</string>
+    <string name="pullall_m3_title" formatted="false">"Tümünü Pull Et"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Kaydedilen arka plan özeti okunamıyor ve saklandı. Başka bir arka plan çalıştırmaya başlamadan önce temizleyin."</string>
     <string name="pullall_m3_updated" formatted="false">"Uzak depodan güncellendi"</string>
     <string name="pullall_m3_when_source">"%1$s · %2$s\'den"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"Tümünü Çeken"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Tümünü Pull Et"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Yalnızca alma ve fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Gelecekte oluşturulanlar dâhil tüm depolar"</string>
     <string name="push_cancelled" formatted="false">"GitHub bağlantısı iptal edildi."</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"GitHub Uygulaması zaten yüklü mü?"</string>
     <string name="push_existing_account" formatted="false">"GitHub kullanıcı adı veya kuruluş"</string>
     <string name="push_existing_connect" formatted="false">"Mevcut kurulumu bağla"</string>
-    <string name="push_failed" formatted="false">"Anlık bildirimlerle eşitleme bu işlemi tamamlayamadı. Bildirimleri, ağ bağlantısını ve GitHub erişimini kontrol edip bağlantıyı yenileyin. Yerel dosyalar korundu."</string>
+    <string name="push_failed" formatted="false">"Push Sync bu işlemi tamamlayamadı. Bildirimleri, ağ bağlantısını ve GitHub erişimini kontrol edip bağlantıyı yenileyin. Yerel dosyalar korundu."</string>
     <string name="push_link" formatted="false">"GitHub’ı bağla"</string>
     <string name="push_manage_github" formatted="false">"GitHub’da yönet"</string>
     <string name="push_no_connections" formatted="false">"Hangi depoların güncelleme gönderebileceğini seçmek için bir GitHub hesabı veya kuruluşu bağlayın."</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"Bu bağlantı açılamadı. Tarayıcıyı veya Android ayarlarını kontrol edip yeniden deneyin."</string>
     <string name="push_open_settings" formatted="false">"Bildirim ayarlarını aç"</string>
     <string name="push_owner" formatted="false">"Bu kurulumu bağlamak için kişisel hesabın veya kuruluşun sahibi olarak oturum açın."</string>
-    <string name="push_permission" formatted="false">"Anlık bildirimlerle eşitlemeyi etkinleştirmeden önce Android Ayarları’nda bildirimlere izin verin."</string>
+    <string name="push_permission" formatted="false">"Push Sync’i etkinleştirmeden önce Android Ayarları’nda bildirimlere izin verin."</string>
     <string name="push_refresh" formatted="false">"Bağlantıyı yenile"</string>
     <string name="push_registered" formatted="false">"Cihaz bildirimler için kaydedildi."</string>
     <string name="push_registration_pending" formatted="false">"Bildirim kaydı bekliyor. Ağa bağlandığınızda bağlantıyı yenileyin."</string>
     <string name="push_result">"Kontrol edilen: %1$d · Güncellenen: %2$d · İnceleme gereken: %3$d"</string>
     <string name="push_result_current" formatted="false">"Zaten güncel"</string>
     <string name="push_result_review" formatted="false">"Güncellemeden önce gözden geçirilmeli"</string>
-    <string name="push_scope" formatted="false">"Depo güncellemelerini almak için GitSync.md GitHub uygulamasını bağlayın. Eşleşen ve yerel değişiklik içermeyen çalışma kopyaları arka planda değişiklikleri alıp fast-forward güncellemesi yapabilir. Yeniden kontrol etmek için bir bildirime dokunun. Anlık bildirimlerle eşitleme hiçbir zaman commit oluşturmaz, değişiklik yüklemez veya dal değiştirmez; yerel değişiklikleri ve ayrışmış geçmişleri sizin gözden geçirmeniz gerekir."</string>
+    <string name="push_scope" formatted="false">"Depo güncellemelerini almak için GitSync.md GitHub uygulamasını bağlayın. Eşleşen ve yerel değişiklik içermeyen çalışma kopyaları arka planda değişiklikleri alıp fast-forward güncellemesi yapabilir. Yeniden kontrol etmek için bir bildirime dokunun. Push Sync hiçbir zaman commit oluşturmaz, değişiklik yüklemez veya dal değiştirmez; yerel değişiklikleri ve ayrışmış geçmişleri sizin gözden geçirmeniz gerekir."</string>
     <string name="push_selected_repositories" formatted="false">"Seçili depolar"</string>
     <string name="push_stopped" formatted="false">"Bu kontrol durduruldu. Git’e önceden gönderilen işlemler tamamlanmış olabilir; yeniden denemeden önce depoyu gözden geçirin."</string>
     <string name="push_suspended" formatted="false">"GitHub erişimi askıya alındı"</string>
-    <string name="push_title" formatted="false">"Anlık bildirimlerle eşitleme"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"Bu derlemede anlık bildirimler kullanılamıyor."</string>
     <string name="push_unlink" formatted="false">"Bağlantıyı kaldır"</string>
-    <string name="push_unlink_scope" formatted="false">"Bu cihazda bu GitHub kurulumu için anlık bildirimlerle eşitleme yönlendirmesi kaldırılsın mı? Bu işlem GitHub uygulamasını kaldırmaz. Depo erişimini değiştirmek veya uygulamayı kaldırmak için GitHub’da yönet seçeneğini kullanın."</string>
+    <string name="push_unlink_scope" formatted="false">"Bu cihazda bu GitHub kurulumu için Push Sync yönlendirmesi kaldırılsın mı? Bu işlem GitHub uygulamasını kaldırmaz. Depo erişimini değiştirmek veya uygulamayı kaldırmak için GitHub’da yönet seçeneğini kullanın."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"Yerel silmeyi kabul et"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"Upstream silmesini kabul et"</string>
     <string name="rebase_checkout_review_required" formatted="false">"Checkout kurtarma bilgileri değişti veya okunamıyor. Bir Git aracı kullanmadan ya da rebase’i iptal etmeden önce yerel çalışmanızı inceleyin."</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"Geçerli commit’i yeniden uygulamadan çıkarır. Atlamadan önce değişikliklerini inceleyin; bu işlem yerel çalışmayı ortaya çıkan geçmişten kaldırabilir."</string>
     <string name="rebase_use_local" formatted="false">"Yerel commit’i kullan"</string>
     <string name="rebase_use_upstream" formatted="false">"Upstream’i kullan"</string>
-    <string name="remote_address_formats" formatted="false">": HTTP/HTTPS kullanın, SSH, git://, file://, veya sahih/repo."</string>
+    <string name="remote_address_formats" formatted="false">"HTTP, HTTPS, SSH, git://, file:// veya owner/repo kullanın."</string>
     <string name="remote_merge_counts">"Yerel commitler: %1$d · Gelen commitler: %2$d"</string>
     <string name="remote_merge_destination">"Yerel dala: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"Git işlemi tamamlanıyor…"</string>
@@ -1591,7 +1591,7 @@
     <string name="repository_actions_changes">"Değişen yollar: %1$d"</string>
     <string name="repository_actions_confirm" formatted="false">"Bir kez çalıştır"</string>
     <string name="repository_actions_destination">"İzlenen dal: %1$s / %2$s"</string>
-    <string name="repository_actions_destination_none" formatted="false">"Yukarı Akış: yok"</string>
+    <string name="repository_actions_destination_none" formatted="false">"Upstream: yok"</string>
     <string name="repository_actions_dirty" formatted="false">"Yerel değişiklikler gelen commitlerin alınmasını engelliyor. Önce commit veya stash yapın."</string>
     <string name="repository_actions_diverged" formatted="false">"Yerel ve uzak geçmiş ayrıştı. Git denetimlerinde açıkça merge veya rebase seçin."</string>
     <string name="repository_actions_failed" formatted="false">"İşlem tamamlanamadı. Bağlantıyı, hesabı, güveni ve klasör erişimini kontrol edin; yeniden denemeden önce geçerli durumu inceleyin."</string>
@@ -1647,14 +1647,14 @@
     <string name="repository_shortcut_revoked" formatted="false">"Kısayol yetkisi iptal edildi"</string>
     <string name="repository_shortcut_unsupported" formatted="false">"Ana ekranınız bu kısayol isteğini kabul edemedi. Bu ekrandaki işlemleri kullanın."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Kaydedilmedi"</string>
-    <string name="resolve_local_action" formatted="false">"Çözüm"</string>
-    <string name="resolve_local_body" formatted="false">": Yerel değişikliklerinizi kaydedeceğiz ve ardından uzaktan veriyle birleştiricemiz; eğer çatışmalar varsa, bu çatışmaları sonraki ekran üzerinde çözebilirsiniz."</string>
-    <string name="resolve_local_commit_merge" formatted="false">"Onaylama ve birleştirme"</string>
+    <string name="resolve_local_action" formatted="false">"Çöz"</string>
+    <string name="resolve_local_body" formatted="false">"Yerel değişikliklerinizi commit edip uzak depoyla birleştireceğiz. Çakışma olursa sonraki ekranda çözebilirsiniz."</string>
+    <string name="resolve_local_commit_merge" formatted="false">"Commit ve birleştir"</string>
     <string name="resolve_local_committing" formatted="false">"Yerel değişiklikler commit ediliyor…"</string>
-    <string name="resolve_local_default_message" formatted="false">": Lokal değişiklikler GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"Onay mesajı"</string>
+    <string name="resolve_local_default_message" formatted="false">"GitSync.md\'den yerel değişiklikler"</string>
+    <string name="resolve_local_message_label" formatted="false">"Commit mesajı"</string>
     <string name="resolve_local_superseded" formatted="false">"Seçili depo değişti. Yerel değişiklikleri yeniden inceleyin."</string>
-    <string name="resolve_local_title" formatted="false">": Yerel düzenlemeler bu çekme işlemini engeller."</string>
+    <string name="resolve_local_title" formatted="false">"Yerel düzenlemeler bu pull işlemini engelliyor"</string>
     <string name="settings_folder_unavailable" formatted="false">"Klasör erişimi ilgilenmenizi gerektiriyor"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"GitHub hesapları"</string>
@@ -1662,14 +1662,14 @@
     <string name="settings_m3_author_account_meta">"%1$s · henüz bu kasada bir şey kaydedilmedi"</string>
     <string name="settings_m3_author_account_meta_global">"%1$s · henüz varsayılan kaydedilmedi"</string>
     <string name="settings_m3_author_changed" formatted="false">"Bu yazar GitSync.md dışında değiştirildi, belki Mac\'inizde Git tarafından. Şimdi ne dediğini görmek için yeniden yükleyin."</string>
-    <string name="settings_m3_author_default" formatted="false">"Mặcını"</string>
+    <string name="settings_m3_author_default" formatted="false">"VARSAYILAN"</string>
     <string name="settings_m3_author_email" formatted="false">"Yazar E-postası"</string>
     <string name="settings_m3_author_from_account" formatted="false">"GitHub hesabınızdan"</string>
     <string name="settings_m3_author_global_subtitle" formatted="false">"Kendi yazarı olmayan her kasa"</string>
     <string name="settings_m3_author_help_changed" formatted="false">"Kaydetmeden önce yeniden yükleyin, yoksa daha yeni yazarı değiştireceksiniz."</string>
-    <string name="settings_m3_author_help_match" formatted="false">"Hem sizin olarak görünmeleri için Mac\'inizde Git tarafından kullanılan e-postayla eşleştirin."</string>
+    <string name="settings_m3_author_help_match" formatted="false">"İkisi de siz olarak görünsün diye Mac\'inizde Git\'in kullandığı e-postayla aynısını girin."</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"GitHub’un özel adresi, böylece gerçek e-postanız gizli kalır."</string>
-    <string name="settings_m3_author_intro" formatted="false">"Bu kasadaki yeni taahhütler bu ad ve e-posta kullanılarak yapılır. Zaten yaptığınız taahhütler kendi yazarını korur."</string>
+    <string name="settings_m3_author_intro" formatted="false">"Bu kasadaki yeni commit\'ler bu adı ve e-postayı kullanır. Daha önce yaptığınız commit\'ler kendi yazarını korur."</string>
     <string name="settings_m3_author_intro_global" formatted="false">"Kasalarınızdaki yeni commitlemeler, bir kasa kendi bilgilerini kaydetmedikçe bu adı ve e-postayı kullanır. Zaten yaptığınız commitler yazarlarını korur."</string>
     <string name="settings_m3_author_name" formatted="false">"Yazar Adı"</string>
     <string name="settings_m3_author_override" formatted="false">"Geçersiz kıl"</string>
@@ -1678,7 +1678,7 @@
     <string name="settings_m3_author_preview_title" formatted="false">"Bir sonraki kaydınız şöyle olacak"</string>
     <string name="settings_m3_author_reading" formatted="false">"Bu kasanın Git yapılandırması okunuyor…"</string>
     <string name="settings_m3_author_save" formatted="false">"Yazarı kaydet"</string>
-    <string name="settings_m3_author_save_note" formatted="false">"Kaydetmek bu sayfayı kapatır. Hiçbir şey kaydedilmez."</string>
+    <string name="settings_m3_author_save_note" formatted="false">"Kaydetmek bu sayfayı kapatır. Hiçbir commit oluşturulmaz."</string>
     <string name="settings_m3_author_saved_global" formatted="false">"Tüm kasalar için kaydedildi"</string>
     <string name="settings_m3_author_saved_global_meta">"bu telefonda · %1$s üzerine yazıyor"</string>
     <string name="settings_m3_author_saved_vault" formatted="false">"Bu kasada kaydedildi"</string>
@@ -1699,15 +1699,15 @@
     <string name="settings_m3_bg_connect" formatted="false">"Bağlan"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Senkronize edilemedi"</string>
     <string name="settings_m3_bg_include_cd">"%1$s\'i Background Sync\'e dahil et"</string>
-    <string name="settings_m3_bg_intro" formatted="false">"Android her yaklaşık 15 dakikada bir veya daha sonra bağlantı, pil ve sistem kısıtlamalarına bağlı olarak kontrolleri planlar. En iyi çaba, asla gerçek zamanlı olmaz."</string>
+    <string name="settings_m3_bg_intro" formatted="false">"Android, bağlantı, pil ve sistem kısıtlamalarına bağlı olarak kontrolleri yaklaşık 15 dakikada bir veya daha seyrek planlar. Zamanlama garanti edilmez, asla gerçek zamanlı değildir."</string>
     <string name="settings_m3_bg_modes" formatted="false">"Modlar"</string>
-    <string name="settings_m3_bg_never" formatted="false">"Asla"</string>
+    <string name="settings_m3_bg_never" formatted="false">"Asla yapmayacakları"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Henüz çalıştırma yok. Android ilk kontrolü yaklaşık 15 dakika içinde başlatır."</string>
     <string name="settings_m3_bg_nudge" formatted="false">"GitHub değiştiğinde bir uyarı al"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"Katıl. Çekme işlemi hemen başlayabilir."</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"İsteğe bağlı. Pull hemen başlayabilir."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"Sadece ne zaman"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Yalnızca fast-forward"</string>
-    <string name="settings_m3_bg_push_sub" formatted="false">"Eğer uzaktan önce hareket ettiyse durur"</string>
+    <string name="settings_m3_bg_push_sub" formatted="false">"Uzak depo önce ilerlediyse durur"</string>
     <string name="settings_m3_bg_recent" formatted="false">"Son çalıştırmalar"</string>
     <string name="settings_m3_bg_run_failed">"%1$s senkronize edilemedi"</string>
     <string name="settings_m3_bg_run_local_edits">"%1$s atlandı: yerel düzenlemeler"</string>
@@ -1717,16 +1717,16 @@
     <string name="settings_m3_bg_run_review">"%1$s inceleme gerekli"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s atlandı: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s Wi-Fi bekliyor"</string>
-    <string name="settings_m3_bg_vault_missing" formatted="false">"Klasör artık eklenmedi. Unutun veya kasayı tekrar ekleyin."</string>
+    <string name="settings_m3_bg_vault_missing" formatted="false">"Klasör artık ekli değil. Kasayı unutun veya yeniden ekleyin."</string>
     <string name="settings_m3_bg_vault_not_included" formatted="false">"Dahil değil"</string>
     <string name="settings_m3_bg_vaults" formatted="false">"Kasalar"</string>
     <string name="settings_m3_bg_wifi" formatted="false">"Wi-Fi üzerinde"</string>
-    <string name="settings_m3_close" formatted="false">"Kapama"</string>
+    <string name="settings_m3_close" formatted="false">"Kapat"</string>
     <string name="settings_m3_commit_as" formatted="false">"Şu kişi olarak commit"</string>
     <string name="settings_m3_debug_app" formatted="false">"Uygulama"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">": Açık"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Temizle"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Görünür girişleri kopyala"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"Hata"</string>
@@ -1766,14 +1766,14 @@
     <string name="settings_m3_move_confirm_guidance" formatted="false">"Taşıma bitene kadar Obsidian ve diğer uygulamaları her iki klasörden de uzak tutun."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"Orijinali bir kurtarma kopyası olarak kalır."</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"Bu kasayı taşımak ister misiniz?"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"Bu başka bir depolama birimine geçer, bu yüzden GitSync.md her dosyayı kopyalar ve kontrol eder, ardından orijinali, kaldırana kadar Move kurtarmalarının altında tutar."</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"Bu işlem başka bir depolama birimine geçiş gerektirir; bu yüzden GitSync.md her dosyayı kopyalayıp kontrol eder, ardından orijinali siz kaldırana kadar Taşıma kurtarmaları bölümünde tutar."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"Durduğu yerden devam eder"</string>
-    <string name="settings_m3_move_from" formatted="false">"Kimden"</string>
+    <string name="settings_m3_move_from" formatted="false">"Kaynak"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"Bir taşıma işlemi kesintiye uğradı. Bulduğumuz her kopya, işlemi bitirene kadar saklanır."</string>
     <string name="settings_m3_move_into" formatted="false">"İçine"</string>
-    <string name="settings_m3_move_intro" formatted="false">"Tüm kasayı taşır: dosyalar, Git geçmişi ve sahnelenmiş değişiklikler. Hesabı ve commit yazarı da onunla birlikte taşınır."</string>
+    <string name="settings_m3_move_intro" formatted="false">"Tüm kasayı taşır: dosyalar, Git geçmişi ve hazırlama alanındaki değişiklikler. Hesabı ve commit yazarı da onunla birlikte taşınır."</string>
     <string name="settings_m3_move_moving_button" formatted="false">"Taşınıyor… GitSync.md açık tutun"</string>
-    <string name="settings_m3_move_progress" formatted="false">"Güvenlik kasası ayarları taşınıyor ve kaydediliyor…"</string>
+    <string name="settings_m3_move_progress" formatted="false">"Kasa ayarları taşınıyor ve kaydediliyor…"</string>
     <string name="settings_m3_move_title" formatted="false">"Kasayı taşı"</string>
     <string name="settings_m3_move_will_move_to" formatted="false">"Şuraya taşınacak"</string>
     <string name="settings_m3_never_force" formatted="false">"Force-push"</string>
@@ -1788,13 +1788,13 @@
     <string name="settings_m3_obsidian_before" formatted="false">"Başlamadan önce"</string>
     <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: Bu kasayı bağlayın"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"bağlı"</string>
-    <string name="settings_m3_obsidian_empty" formatted="false">"Önce bir cihaz klasörüne kasa ekleyin veya çoğaltın. Uygulama depolamasındaki kasalar Obsidian tarafından açılamaz."</string>
-    <string name="settings_m3_obsidian_error" formatted="false">"Obsidian bağlanamadı. Klasör erişimini, GitHub HTTPS uzaktan bağlantısını ve kasanın hesabını kontrol edin, ardından yeni bir bağlantı hazırlayın."</string>
+    <string name="settings_m3_obsidian_empty" formatted="false">"Önce bir cihaz klasörüne kasa ekleyin veya klonlayın. Uygulama depolamasındaki kasalar Obsidian tarafından açılamaz."</string>
+    <string name="settings_m3_obsidian_error" formatted="false">"Obsidian bağlanamadı. Klasör erişimini, GitHub HTTPS uzak deposunu ve kasanın hesabını kontrol edin, ardından yeni bir bağlantı hazırlayın."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"Bağlanamadı"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Bağlantıyı unut"</string>
-    <string name="settings_m3_obsidian_forget_body">"GitSync.md, %1$s için kimlik bilgilerini Obsidian\'ye iletmeyi durduruyor. Zaten içe aktarılan Obsidian kimlik bilgileri orada kalır; bunları ayrı olarak iptal edin. Dosyalarınız yerinde kalır."</string>
+    <string name="settings_m3_obsidian_forget_body">"GitSync.md, %1$s için kimlik bilgilerini Obsidian\'a iletmeyi durdurur. Obsidian\'ın daha önce içe aktardığı kimlik bilgileri orada kalır; bunları ayrıca iptal edin. Dosyalarınız yerinde kalır."</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"Bu bağlantıyı unutmak mı istiyorsunuz?"</string>
-    <string name="settings_m3_obsidian_intro" formatted="false">"Obsidian Git eklentisinin bu kasanın GitHub hesabıyla itip çekmesine izin verin. Kimlik bilgileri eşlik eden eklenti için şifrelenir ve asla bir bağlantıya konmaz."</string>
+    <string name="settings_m3_obsidian_intro" formatted="false">"Obsidian Git eklentisinin bu kasanın GitHub hesabıyla push ve pull yapmasına izin verin. Kimlik bilgileri eşlik eden eklenti için şifrelenir ve asla bir bağlantıya konmaz."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Bağlantıyı hazırlayın"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"Bağlantı hazır."</string>
     <string name="settings_m3_obsidian_prepared_open">"Obsidian içinde %1$s açın ve çalıştırın"</string>
@@ -1805,18 +1805,18 @@
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git ve GitSync.md Connect, Obsidian › Ayarlar."</string>
     <string name="settings_m3_obsidian_req2_title" formatted="false">"İki topluluk eklentisini açın"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"Kasadaki bağlantıda GitHub hesabı seçilmiş olarak."</string>
-    <string name="settings_m3_obsidian_req3_title" formatted="false">"HTTPS GitHub uzak kullanın"</string>
-    <string name="settings_m3_obsidian_req4_body" formatted="false">"Sadece kimlik bilgilerini verir, dosya veya geçmişi vermez."</string>
+    <string name="settings_m3_obsidian_req3_title" formatted="false">"HTTPS GitHub uzak deposu kullanın"</string>
+    <string name="settings_m3_obsidian_req4_body" formatted="false">"Hazırlama yalnızca kimlik bilgilerini aktarır; dosyaları veya geçmişi aktarmaz."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"Kasanın içeriğinde hiçbir şey değişmez"</string>
-    <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian açılmadı. Obsidian içindeki GitSync.md Connect’ı açın, sonra tekrar denemeyi deneyin."</string>
+    <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian açılmadı. Obsidian içinde GitSync.md Connect’i açın, sonra tekrar dönmeyi deneyin."</string>
     <string name="settings_m3_obsidian_subtitle" formatted="false">"Obsidian Git + GitSync.md Connect"</string>
     <string name="settings_m3_obsidian_this_vault" formatted="false">"Bu kasa"</string>
     <string name="settings_m3_obsidian_vaults" formatted="false">"Bu telefondaki kasalar"</string>
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidian bekleniyor"</string>
     <string name="settings_m3_off" formatted="false">"kapalı"</string>
     <string name="settings_m3_on" formatted="false">"açık"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Bir GitHub itmesi uygulamayı saniyeler içinde uyarır."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Push Senkronizasyon ile anlık çekmeler"</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"Bir GitHub push\'u uygulamayı saniyeler içinde uyarır."</string>
+    <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync ile anında pull"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Yalnızca fast-forward. Olağan dışı her şey sizi bekler."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Arka planda pull"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Varsayılan olarak kapalı. Hangi kasaların yayımlayacağını siz seçersiniz."</string>
@@ -1832,8 +1832,8 @@
     <string name="settings_m3_push_connected" formatted="false">"bağlı"</string>
     <string name="settings_m3_push_connection" formatted="false">"GitHub bağlantısı"</string>
     <string name="settings_m3_push_err_cancelled" formatted="false">"GitHub bağlantısı iptal edildi. Hiçbir şey değişmedi. Hazır olduğunda tekrar bağlan."</string>
-    <string name="settings_m3_push_err_cancelled_title" formatted="false">"GitHub tarafından geri dönüldü"</string>
-    <string name="settings_m3_push_err_not_selected" formatted="false">"Bu telefondaki hiçbiri GitHub deposu ve dalıyla eşleşmiyor. Depoyu GitHub üzerindeki uygulama erişimine ekleyin veya kasanın bağlantısını ve dalını kontrol edin."</string>
+    <string name="settings_m3_push_err_cancelled_title" formatted="false">"GitHub\'dan döndünüz"</string>
+    <string name="settings_m3_push_err_not_selected" formatted="false">"Bu telefondaki hiçbir kasa bu GitHub deposu ve dalıyla eşleşmiyor. Depoyu GitHub üzerindeki uygulama erişimine ekleyin veya kasanın bağlantısını ve dalını kontrol edin."</string>
     <string name="settings_m3_push_err_not_selected_title" formatted="false">"Bu depo uygulama ile paylaşılmamış"</string>
     <string name="settings_m3_push_err_owner_title" formatted="false">"Sahip girişi gerekli"</string>
     <string name="settings_m3_push_example_cd" formatted="false">"Örnek bildirim"</string>
@@ -1845,24 +1845,24 @@
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"Bir tarayıcı sekmesi açıldı. Hesabı ve uygulamanın hangi depoları görebileceğini seçin, sonra geri dönün. Bu ekran, döndüğünüzde tekrar kontrol eder."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"GitHub üzerinde bitir"</string>
-    <string name="settings_m3_push_intro" formatted="false">"GitSync.md GitHub App bağlayın ve GitHub\'ye bir gönderme, bu telefonu saniyeler içinde uyarır. Temiz kasalar kendi kendine verileri çeker ve ileri sarar. Tekrar kontrol etmek için bildirime dokunun."</string>
-    <string name="settings_m3_push_never" formatted="false">"Push Senkronizasyonu asla"</string>
-    <string name="settings_m3_push_never_commit" formatted="false">"Gönderimler"</string>
+    <string name="settings_m3_push_intro" formatted="false">"GitSync.md GitHub App\'i bağlayın; GitHub\'a yapılan bir push bu telefonu saniyeler içinde uyarır. Temiz kasalar kendiliğinden fetch ve fast-forward yapar. Yeniden kontrol etmek için bildirime dokunun."</string>
+    <string name="settings_m3_push_never" formatted="false">"Push Sync asla"</string>
+    <string name="settings_m3_push_never_commit" formatted="false">"Commit\'ler"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Yerel değişiklikler ve bölünmüş geçmişler kasada sizin için bekliyor."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"Bölünmüş geçmişleri birleştirir"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"Dalları değiştirir"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"Değişiklikleri yükler"</string>
     <string name="settings_m3_push_no_connections" formatted="false">"Hangi depoların güncellemeleri gönderebileceğini seçmek için bir GitHub hesabı veya organizasyonu bağlayın."</string>
     <string name="settings_m3_push_open_vault" formatted="false">"Kasayı aç"</string>
-    <string name="settings_m3_push_permission" formatted="false">"Android ayarlarında GitSync.md için bildirimlere izin verin, ardından Push Senkronizasyonu açın."</string>
+    <string name="settings_m3_push_permission" formatted="false">"Android ayarlarında GitSync.md için bildirimlere izin verin, ardından Push Sync\'i açın."</string>
     <string name="settings_m3_push_registered" formatted="false">"Bu telefon bildirimler için kaydedildi"</string>
     <string name="settings_m3_push_remove" formatted="false">"Kaldır"</string>
-    <string name="settings_m3_push_remove_body">"Push Senkronizasyonu, @%1$s\'dan bu telefona yönlendirilen güncellemeleri durdurur. GitHub App yüklü kalır. Erişimini değiştirmek veya kaldırmak için GitHub\'de Yönet\'i kullanın."</string>
+    <string name="settings_m3_push_remove_body">"Push Sync, @%1$s\'dan bu telefona güncelleme yönlendirmeyi durdurur. GitHub App yüklü kalır. Erişimini değiştirmek veya kaldırmak için GitHub\'da Yönet\'i kullanın."</string>
     <string name="settings_m3_push_remove_title" formatted="false">"Bu bağlantı kaldırılsın mı?"</string>
     <string name="settings_m3_push_result_updated" formatted="false">"GitHub\'dan güncellendi"</string>
     <string name="settings_m3_push_stop" formatted="false">"İşlemi durdur"</string>
     <string name="settings_m3_push_suspended" formatted="false">"Askıya alındı"</string>
-    <string name="settings_m3_push_sync" formatted="false">"GitHub\'dan Push Senkronizasyonu"</string>
+    <string name="settings_m3_push_sync" formatted="false">"GitHub\'dan Push Sync"</string>
     <string name="settings_m3_push_this_phone" formatted="false">"bu telefon"</string>
     <string name="settings_m3_push_title" formatted="false">"Push Sync"</string>
     <string name="settings_m3_push_waiting" formatted="false">"GitHub bekleniyor"</string>
@@ -1871,8 +1871,8 @@
     <string name="settings_m3_sc_authorized" formatted="false">"Yetkili"</string>
     <string name="settings_m3_sc_background_sub" formatted="false">"Sonuçlar burada ve bir bildirimde görünür"</string>
     <string name="settings_m3_sc_branch">"Dal %1$s"</string>
-    <string name="settings_m3_sc_branch_reviewed">"%1$s Şubesi · %2$s gözden geçirildi"</string>
-    <string name="settings_m3_sc_clear" formatted="false">": Açık"</string>
+    <string name="settings_m3_sc_branch_reviewed">"Dal %1$s · %2$s incelendi"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Temizle"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Kaydedilmiş sonuçları temizle"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Yalnızca alma ve fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1883,16 +1883,16 @@
     <string name="settings_m3_sc_new_title" formatted="false">"Bir kasa için yeni kısayol"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Yetkili link yok. Obsidian veya Kısayollar gibi uygulamalar bir link isteyebilir."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"Henüz başlatıcı kısayolu yok. Yukarıdan bir kasa ve bir işlem seçin."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Tümünü Çek\'i Aç"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"Tümünü Pull Et’i Aç"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Şimdi her kasayı çek ve her sonucu gör"</string>
     <string name="settings_m3_sc_pin_consent">"Her dokunuş bunu bir kez çalıştırır, tekrar sormadan. Bu, %1$s, %2$s dalı ve bu hesap ile bağlı kalır. Bunlardan herhangi biri değişirse, kısayol durur ve yenisini oluşturmanız gerekir. Her zaman buradan iptal edebilirsiniz."</string>
-    <string name="settings_m3_sc_pin_writes">"\"%1$s\" ile işlemleri yapar ve her dokunuşta her değişikliği yükler."</string>
+    <string name="settings_m3_sc_pin_writes">"Her dokunuşta “%1$s” ile commit eder ve tüm değişiklikleri yükler."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Sabitlenenler"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"Tümünü Çeken"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"Her dokunuş, her kasayı bir kez çeker. Hiçbir şey kaydedilmez veya yüklenmez. Sonuçlar Tümünü Çek\'te bekler."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": Tüm depoları çekin"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Uygulamayı açmadan Tümünü Çek"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Tümünü Pull Et"</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"Her dokunuş, her kasayı bir kez pull eder. Hiçbir şey commit veya push edilmez. Sonuçlar Tümünü Pull Et bölümünde bekler."</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Tüm Depoları Pull Et"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Uygulamayı açmadan Tümünü Pull Et"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Yalnızca alma ve fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit ve push"</string>
     <string name="settings_m3_sc_push_sub" formatted="false">"Her değişikliği kaydeder, sonra yükler"</string>
@@ -1912,14 +1912,14 @@
     <string name="settings_m3_sc_status_sub" formatted="false">"Ağ yok. Ne değiştiğini gösterir."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Eşzamanla"</string>
     <string name="settings_m3_sc_sync_sub" formatted="false">"Önce çek, sonra commit &amp; push yap"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"Hızlı Ayarları aşağı çek › Düzenle › Hepsini Çek\'i sürükle."</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"Hızlı Ayarları aşağı çek › Düzenle › Tümünü Pull Et\'i sürükle."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"Karo:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widget ve kısayollar"</string>
-    <string name="settings_m3_sc_upstream">"Yukarı Akış %1$s / %2$s"</string>
+    <string name="settings_m3_sc_upstream">"Upstream %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Başlatıcı bekleniyor"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"Ana ekranınıza uzun bas › Widgetlar › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Widget:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"Her değişikliği sahneye alır, gerekirse commit yapar, sonra yükler. Çakışmalar, bölünmüş geçmiş veya ilk hareket eden bir uzak depolama durdurur ve başarısız bir yükleme yeni commit\'i tutar."</string>
+    <string name="settings_m3_sc_writes" formatted="false">"Her değişikliği hazırlama alanına ekler, gerekirse commit yapar, sonra yükler. Çakışmalar, ayrışmış geçmiş veya önce ilerlemiş bir uzak depo işlemi durdurur; yükleme başarısız olursa yeni commit korunur."</string>
     <string name="settings_m3_shortcuts" formatted="false">"Widget ve başlatıcı kısayolları"</string>
     <string name="settings_m3_sign_out" formatted="false">"Oturumu kapat"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"SSH sunucuları"</string>
@@ -1956,7 +1956,7 @@
     <string name="settings_m3_vault_health_attention" formatted="false">"İnceleme gerekiyor"</string>
     <string name="settings_m3_vault_health_good" formatted="false">"iyi"</string>
     <string name="settings_m3_vault_include" formatted="false">"Background Sync kapsamına al"</string>
-    <string name="settings_m3_vault_include_review" formatted="false">"Önce dalı ve uzaktaki sunucuyu inceler"</string>
+    <string name="settings_m3_vault_include_review" formatted="false">"Önce dalı ve uzak depoyu inceler"</string>
     <string name="settings_m3_vault_include_sub">"Sadece %1$s dalı, %2$s/%3$s izleniyor"</string>
     <string name="settings_m3_vault_include_title" formatted="false">"Background Sync\'a dahil edilsin mi?"</string>
     <string name="settings_m3_vault_last_check">"Son arka plan kontrolü %1$s · %2$s"</string>
@@ -1969,7 +1969,7 @@
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md artık göstermeyi bırakıyor. Klasör GitSync.md tarafından yönetilmiyor, bu yüzden dosyaları ve Git geçmişi bulundukları yerde kalır."</string>
     <string name="settings_m3_vault_remove_title" formatted="false">"Bu kasayı kaldırmak ister misiniz?"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"Ana ekrana kısayol ekle"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Tek dokunuşla çek veya gönder &amp; it"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Tek dokunuşla pull veya commit ve push"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"Takibi bırak — dosyaları koru"</string>
     <string name="settings_m3_vault_title" formatted="false">"Kasa ayarları"</string>
     <string name="settings_m3_whats_new" formatted="false">"Yenilikler"</string>
@@ -1983,7 +1983,7 @@
     <string name="shortcut_background_option" formatted="false">"GitSync.md açılmadan çalıştır"</string>
     <string name="shortcut_background_running" formatted="false">"Kısayol işlemi çalışıyor"</string>
     <string name="shortcut_m3_add_vault" formatted="false">"Kasa ekle"</string>
-    <string name="shortcut_m3_commit_push">"%1$s: Gönder &amp; it"</string>
+    <string name="shortcut_m3_commit_push">"%1$s: Commit ve push"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit ve push"</string>
     <string name="shortcut_m3_pull">"%1$s: Çek"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
@@ -2020,7 +2020,7 @@
     <string name="ssh_trust_error_remove" formatted="false">"SSH sunucusu güveni kaldırılamadı. Yeniden denemeden önce geçerli sunucu kaydını inceleyin."</string>
     <string name="ssh_trust_error_reset" formatted="false">"SSH sunucusu güveni temizlenemedi. Yeniden denemeden önce kayıtlı girdileri inceleyin."</string>
     <string name="staged" formatted="false">"hazırlanmış"</string>
-    <string name="stash_screen" formatted="false">"Sakla"</string>
+    <string name="stash_screen" formatted="false">"Stash\'e al"</string>
     <string name="storage_app_saved" formatted="false">"Yeni klonlar uygulama depolamasını kullanacak"</string>
     <string name="storage_default_saved" formatted="false">"Varsayılan klon konumu kaydedildi"</string>
     <string name="tide_git_branch_operation" formatted="false">"Dal işlemi"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Korunacak sürümü seçin veya sonucu elle düzenleyin."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"İki farklı biçimde yeniden adlandırıldı."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Sonuç"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">": Bu, sunum için kullanılır."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"hazırlama alanına eklenecek olan bu"</string>
     <string name="tide_merge_diff_added" formatted="false">"Eklendi"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"İkili içerik metin olarak gösterilemez."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Değişen"</string>
@@ -2071,32 +2071,32 @@
     <string name="tide_vault_eyebrow_conflict" formatted="false">"Çakışma"</string>
     <string name="tide_vault_eyebrow_empty" formatted="false">"Boş depo"</string>
     <string name="tide_vault_eyebrow_in_sync" formatted="false">"Eşitlenmiş"</string>
-    <string name="tide_vault_eyebrow_new_on_remote" formatted="false">"Uzakta yeni içerik"</string>
+    <string name="tide_vault_eyebrow_new_on_remote" formatted="false">"Uzak depoda yeni içerik"</string>
     <string name="tide_vault_eyebrow_ready_to_commit" formatted="false">"Commit için hazır"</string>
     <string name="tide_vault_eyebrow_ready_to_push" formatted="false">"Push için hazır"</string>
     <string name="tide_vault_eyebrow_unreadable" formatted="false">"Okunamadı"</string>
     <string name="tide_vault_files_section" formatted="false">"Dosyalar"</string>
     <string name="tide_vault_from_remote">"↓%1$d uzaktan"</string>
     <string name="tide_vault_git" formatted="false">"Git"</string>
-    <string name="tide_vault_headline_behind">"Uzakta yeni: %1$d"</string>
+    <string name="tide_vault_headline_behind">"Uzak depoda yeni: %1$d"</string>
     <string name="tide_vault_headline_unreadable" formatted="false">"Bu kasa okunamadı."</string>
     <string name="tide_vault_more" formatted="false">"Diğer kasa seçenekleri"</string>
     <string name="tide_vault_moved_on" formatted="false">"Siz yazarken uzak depo ilerledi."</string>
     <string name="tide_vault_no_changes_body" formatted="false">"Obsidian’da yaptığınız düzenlemeler burada görünür."</string>
     <string name="tide_vault_no_changes_title" formatted="false">"Bu telefonda değişiklik yok"</string>
     <string name="tide_vault_reading" formatted="false">"Bu kasa okunuyor…"</string>
-    <string name="tide_vault_resolve" formatted="false">"Çözüm"</string>
+    <string name="tide_vault_resolve" formatted="false">"Çöz"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"Commit edildi, henüz push yapılmadı"</string>
     <string name="tide_vault_sub_empty" formatted="false">"Bir not ekleyin, ardından buradan commit edin."</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"Bu telefonda bekleyen bir şey yok"</string>
     <string name="tide_vault_yours">"↑%1$d yerel"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"Tümünü Çeken"</string>
-    <string name="tile_m3_pull_off" formatted="false">"Çek"</string>
-    <string name="tile_m3_pull_on" formatted="false">"Kok"</string>
-    <string name="tile_m3_push_off" formatted="false">"İt kapalı"</string>
-    <string name="tile_m3_push_on" formatted="false">"İt açık"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Tümünü Pull Et"</string>
+    <string name="tile_m3_pull_off" formatted="false">"Pull kapalı"</string>
+    <string name="tile_m3_pull_on" formatted="false">"Pull açık"</string>
+    <string name="tile_m3_push_off" formatted="false">"Push kapalı"</string>
+    <string name="tile_m3_push_on" formatted="false">"Push açık"</string>
     <string name="tracking_metadata_size">"Git meta verileri: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"Git geçmişi kalıcı olarak kaldırılsın mı?"</string>
     <string name="tracking_removed_backup">"Git izlemesi kaldırıldı. Doğrulanmış yedek: %1$s"</string>
@@ -2108,8 +2108,8 @@
     <string name="ui_1_s_lines_2_s_bytes_c30a0cd1">"Satır: %1$s, bayt: %2$s"</string>
     <string name="ui_1_s_local_commits_2_s_upstream_commits_77dc6fa8">"%1$s yerel commit · %2$s upstream commit"</string>
     <string name="ui_1_vault_c39776f1" formatted="false">"1 kasa"</string>
-    <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"3 işlemin 2\'si gönderildi"</string>
-    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 değişiklik henüz işlenmedi. Şubeler arasında geçiş yapmadan önce bunları işleyin veya saklayın."</string>
+    <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"3 commit\'ten 2\'si gönderildi"</string>
+    <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 değişiklik henüz commit edilmedi. Dal değiştirmeden önce commit edin veya stash\'e alın."</string>
     <string name="ui_3_held_f454ab2b" formatted="false">"↑3 beklemede"</string>
     <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 gönderilecek"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 senkronize · 2 dakika önce kontrol edildi"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"LFS hakkında"</string>
     <string name="ui_all_5_8907f196" formatted="false">"Hepsi 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"Tüm çakışma çözümleri hazırlama alanında. Commit’leri yeniden uygulamaya devam edin. Git NOTHING_TO_COMMIT bildirirse boş commit’in atlanıp atlanmayacağını inceleyin."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": Bu dosyaya ilişkin tüm yerel değişiklikler sonsuza kadar silinecektir."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Bu dosyadaki tüm yerel değişiklikler kalıcı olarak atılacak."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"Yerel klasör erişimine izin ver"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"Uygulama"</string>
     <string name="ui_app_settings_da645334" formatted="false">"Uygulama Ayarları"</string>
@@ -2150,14 +2150,14 @@
     <string name="ui_clone_again_e05eb495" formatted="false">"Yeniden klonla"</string>
     <string name="ui_clone_again_review_the_previous_branch_and_33cba147" formatted="false">"Yeniden klonla · başlamadan önce önceki dalı ve bağlantıyı gözden geçirin."</string>
     <string name="ui_clone_storage_47cafc8a" formatted="false">"Klon depolama alanı"</string>
-    <string name="ui_cloning_and_preparing_the_working_copy_6fe864ff" formatted="false">"Çoğaltma ve çalışma kopyasını hazırlama"</string>
-    <string name="ui_commit_3_files_959a8528" formatted="false">"3 dosyayı işleme gönder"</string>
+    <string name="ui_cloning_and_preparing_the_working_copy_6fe864ff" formatted="false">"Klonlanıyor ve çalışma kopyası hazırlanıyor"</string>
+    <string name="ui_commit_3_files_959a8528" formatted="false">"3 dosyayı commit et"</string>
     <string name="ui_commit_author_e9376b3a" formatted="false">"Commit Yazarı"</string>
     <string name="ui_commit_message_a4b361b7" formatted="false">"Commit mesajı…"</string>
     <string name="ui_commit_sha_d0bc6028" formatted="false">"Commit SHA"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"Onayla"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"Çatışma 1/2 · ideas/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">": Devam edilen Rebase"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"Rebase işlemine devam et"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"Yeni ile bir dosya veya klasör oluşturun."</string>
     <string name="ui_current_default_d914f86e" formatted="false">"Geçerli varsayılan"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"Geçerli ayrı push adresi: %1$s"</string>
@@ -2166,16 +2166,16 @@
     <string name="ui_delete_1_s_6474596f">"\"%1$s\" silinsin mi?"</string>
     <string name="ui_delete_e2d0a549" formatted="false">"Sil"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"Dosyayı sil"</string>
-    <string name="ui_delete_local_files_09697434" formatted="false">": Yerel dosyaları silmek mi?"</string>
-    <string name="ui_delete_local_files_20424441" formatted="false">": Yerel Dosyaları Silmek"</string>
+    <string name="ui_delete_local_files_09697434" formatted="false">"Yerel Dosyalar Silinsin mi?"</string>
+    <string name="ui_delete_local_files_20424441" formatted="false">"Yerel Dosyaları Sil"</string>
     <string name="ui_destination_1_s_0df94639">"Hedef: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"Hedef üst klasör"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"Engelli"</string>
-    <string name="ui_discard_3_95e06aed" formatted="false">"3\'ünü iptal et"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"Devre dışı"</string>
+    <string name="ui_discard_3_95e06aed" formatted="false">"3\'ünü at"</string>
     <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"3 değişiklik iptal edilsin mi?"</string>
     <string name="ui_discard_changes_85bcf416" formatted="false">"Değişiklikler iptal edilsin mi?"</string>
     <string name="ui_discard_draft_cb30147e" formatted="false">"Taslağı sil"</string>
-    <string name="ui_discard_eb1a70e3" formatted="false">"Vazgeç"</string>
+    <string name="ui_discard_eb1a70e3" formatted="false">"At"</string>
     <string name="ui_discard_resolution_draft_47c16148" formatted="false">"Çözüm taslağı silinsin mi?"</string>
     <string name="ui_dismiss_48845bff" formatted="false">"Kapat"</string>
     <string name="ui_edit_commit_author_443f376d" formatted="false">"Commit yazarını düzenle"</string>
@@ -2194,7 +2194,7 @@
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md, cihaz klasörlerinde gerçek Git çalışma kopyalarını yönetmek için paylaşılan depolama erişimine ihtiyaç duyar. Android Ayarları’nda erişimi etkinleştirdikten sonra kullanmak istediğiniz klasörleri seçin."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Geri dönüp bir depo seçin."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
-    <string name="ui_health_md_f72119f5" formatted="false">"sağlık-md"</string>
+    <string name="ui_health_md_f72119f5" formatted="false">"health-md"</string>
     <string name="ui_https_ssh_git_or_file_e79ef5ea" formatted="false">"HTTPS, SSH, git:// veya file://."</string>
     <string name="ui_i_understand_that_another_owner_may_still_b4a12b2d" formatted="false">"Başka bir sahibin bu dosyayı hâlâ düzenliyor olabileceğini anlıyorum."</string>
     <string name="ui_include_the_ssh_username_in_the_address_gi_beb09b5a" formatted="false">"Adrese SSH kullanıcı adını ekleyin: git@host:team/repo.git veya ssh://git@host:2222/team/repo.git."</string>
@@ -2222,19 +2222,19 @@
     <string name="ui_no_connected_accounts_local_repositories_r_cf41e629" formatted="false">"Bağlı hesap yok. Yerel depolar kullanılabilir durumda kalır."</string>
     <string name="ui_no_local_changes_56319dc5" formatted="false">"Yerel değişiklik yok"</string>
     <string name="ui_no_repository_555da78f" formatted="false">"Depo yok"</string>
-    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"Zulalanmış değişiklik bulunamadı"</string>
+    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"Stash bulunamadı"</string>
     <string name="ui_no_tags_in_this_repository_3b060f73" formatted="false">"Bu depoda etiket yok"</string>
     <string name="ui_ok_565339bc" formatted="false">"Tamam"</string>
     <string name="ui_open_ed077f3d" formatted="false">"Aç"</string>
     <string name="ui_open_git_lfs_f7aff155" formatted="false">"Git LFS aç"</string>
-    <string name="ui_open_in_files_e1d250d0" formatted="false">"Dosyalara Açmak"</string>
+    <string name="ui_open_in_files_e1d250d0" formatted="false">"Dosyalar\'da Aç"</string>
     <string name="ui_opening_file_de0df916" formatted="false">"Dosya açılıyor…"</string>
     <string name="ui_owner_1_s_599ca9ce">"Sahip: %1$s"</string>
-    <string name="ui_parents_1_s_914efbd0">"Ebeveynler (%1$s)"</string>
+    <string name="ui_parents_1_s_914efbd0">"Üst commit\'ler (%1$s)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"Yol"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"Düz HTTP kimlik bilgilerini şifrelemeden gönderir."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"Platform"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">": Rebase ile çekme"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Rebase ile pull"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Gönderim reddedildi"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Push edildi"</string>
     <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase işlemi başarıyla tamamlandı."</string>
@@ -2247,14 +2247,14 @@
     <string name="ui_reload_author_18a711d8" formatted="false">"Yazarı yeniden yükle"</string>
     <string name="ui_reload_connection_ceed2dae" formatted="false">"Bağlantıyı yeniden yükle"</string>
     <string name="ui_reload_from_disk_d4288839" formatted="false">"Diskten yeniden yükle"</string>
-    <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"Uzaktaki depo yeni hiçbir taahhüt (commit) içermiyor · 2 dk önce alındı"</string>
+    <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"Uzak depoda yeni commit yok · 2 dk önce fetch yapıldı"</string>
     <string name="ui_remove_1_s_e4dd7c24">"%1$s kaldırılsın mı?"</string>
     <string name="ui_remove_1_s_this_removes_it_from_gitsync_md_0a6b198d">"“%1$s” kaldırılsın mı?\n\nBu işlem onu GitSync.md uygulamasından kaldırır. Tüm yerel dosyalar ve Git geçmişi bu cihazda kalır; daha sonra yeniden bağlayabilirsiniz. Uzak deponuz etkilenmez."</string>
     <string name="ui_remove_all_custom_endpoint_approvals_and_t_ffc30a9e" formatted="false">"Bu cihazdaki tüm özel uç nokta onaylarını ve kayıtlı kimlik bilgilerini kaldırın. Her uç nokta ve aktarım yönü için yeni inceleme gerekecek."</string>
     <string name="ui_remove_c3812fc4" formatted="false">"Kaldır"</string>
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"Kimlik bilgilerini kaldır"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"Uygulamadan kaldır"</string>
-    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">": kaldır GitSync.md?"</string>
+    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"GitSync.md\'den Kaldırılsın mı?"</string>
     <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"Git izleme kaldırılsın mı?"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"Git takibini kaldır"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"Kurtarma kopyasını kaldır"</string>
@@ -2263,8 +2263,8 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Kayıtlı kimlik bilgileri kaldırılsın mı?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Saklanan özgün kopya kaldırılsın mı?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"İzlemeyi kaldır"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"Adı Değiştirme"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">"Dosyanın Adını Değiştirme"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"Yeniden Adlandır"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"Dosyayı Yeniden Adlandır"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Yeniden uygulanan yerel commit"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Yerel commit’leri yapılandırılmış upstream üzerine yeniden uygular. Yerel commit kimlikleri değişebilir. Mevcut birleştirme yapısı korunur. Hiçbir şey push edilmez."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"Depo yolu"</string>
@@ -2408,7 +2408,7 @@
     <string name="vault_l10n_volume_unavailable" formatted="false">"Bu depolama birimi kullanılamıyor"</string>
     <string name="vault_l10n_volume_unavailable_reconnect" formatted="false">"Bu depolama birimi kullanılamıyor. Yeniden bağlayın ve klasörü tekrar seçin."</string>
     <string name="vault_m3_as_author">"%1$s · %2$s olarak"</string>
-    <string name="vault_m3_branch_pushed">"Commits\'lerinizi yeni %1$s dalına gönderdiniz"</string>
+    <string name="vault_m3_branch_pushed">"Commit\'leriniz yeni %1$s dalına gönderildi"</string>
     <string name="vault_m3_cancel" formatted="false">"Vazgeç"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"Değişiklikleri denetle"</string>
     <string name="vault_m3_checking" formatted="false">"Kontrol ediliyor…"</string>
@@ -2430,9 +2430,9 @@
     <string name="vault_m3_effect_revert" formatted="false">"Geri al"</string>
     <string name="vault_m3_effect_unstage" formatted="false">"Hazırlığı geri al"</string>
     <string name="vault_m3_fetched_ago">"%1$s getirildi"</string>
-    <string name="vault_m3_hours_ago">"%1$dh önce"</string>
+    <string name="vault_m3_hours_ago">"%1$d sa önce"</string>
     <string name="vault_m3_included" formatted="false">"Dahil"</string>
-    <string name="vault_m3_just_now" formatted="false">"– şu anda"</string>
+    <string name="vault_m3_just_now" formatted="false">"az önce"</string>
     <string name="vault_m3_keep_them" formatted="false">"Onları tut"</string>
     <string name="vault_m3_latest_commit" formatted="false">"Son commit"</string>
     <string name="vault_m3_leave_note" formatted="false">"Bu ekranı kapatabilirsiniz. Senkronizasyon devam eder ve ilerlemesini bir bildirimde gösterir."</string>
@@ -2440,11 +2440,11 @@
     <string name="vault_m3_merge_conflicts" formatted="false">"Çekme sırasında çakışmalar bulundu. Önce çözün, sonra gönderin."</string>
     <string name="vault_m3_message" formatted="false">"Mesaj"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
-    <string name="vault_m3_minutes_ago">"%1$dm önce"</string>
+    <string name="vault_m3_minutes_ago">"%1$d dk önce"</string>
     <string name="vault_m3_no_overlap_body" formatted="false">"Sizin ve onların düzenlemeleri farklı dosyalara dokunuyor, bu yüzden sorunsuz birleşmeli."</string>
     <string name="vault_m3_no_overlap_title" formatted="false">"Çakışma alanı bulunamadı"</string>
     <string name="vault_m3_no_upstream" formatted="false">"Upstream dal yok"</string>
-    <string name="vault_m3_notify_channel" formatted="false">"Vault senkronizasyonu"</string>
+    <string name="vault_m3_notify_channel" formatted="false">"Kasa eşzamanlaması"</string>
     <string name="vault_m3_notify_title">"%1$s · %2$s"</string>
     <string name="vault_m3_objects_received">"%1$d / %2$d nesne alındı"</string>
     <string name="vault_m3_objects_sent">"%1$d / %2$d nesne gönderildi"</string>
@@ -2464,7 +2464,7 @@
     <string name="vault_m3_remote_generic" formatted="false">"uzak depo"</string>
     <string name="vault_m3_remote_is_here">"%1$s burada"</string>
     <string name="vault_m3_remote_no_new" formatted="false">"Uzak depoda yeni commit yok"</string>
-    <string name="vault_m3_remote_not_checked" formatted="false">"Uzaktan henüz kontrol edilmedi"</string>
+    <string name="vault_m3_remote_not_checked" formatted="false">"Uzak depo henüz kontrol edilmedi"</string>
     <string name="vault_m3_review_first" formatted="false">"Önce incele"</string>
     <string name="vault_m3_seconds">"%1$ds"</string>
     <string name="vault_m3_stash_first" formatted="false">"Ne olur ne olmaz, önce bir kopyayı stash\'e al"</string>
@@ -2481,7 +2481,7 @@
     <string name="vault_m3_suggest_delete">"%1$s sil"</string>
     <string name="vault_m3_suggest_update">"%1$s güncelle"</string>
     <string name="vault_m3_suggested" formatted="false">"Diff\'ten önerildi"</string>
-    <string name="vault_m3_sync_cancelled" formatted="false">"Senkronizasyon iptal edildi. Zaten gönderilmiş olanlar bu telefonda kalır."</string>
+    <string name="vault_m3_sync_cancelled" formatted="false">"Senkronizasyon iptal edildi. Zaten commit edilmiş olanlar bu telefonda kalır."</string>
     <string name="vault_m3_sync_failed" formatted="false">"Senkronizasyon durduruldu"</string>
     <string name="vault_m3_tap_for_diff" formatted="false">"Farkı görmek için bir dosyaya dokunun"</string>
     <string name="vault_m3_time_left">"~%1$s kaldı"</string>
@@ -2497,14 +2497,14 @@
     <string name="vault_url_copied" formatted="false">"Kopyalandı!"</string>
     <string name="widget_m3_choose_vault" formatted="false">"Bir kasa seçin"</string>
     <string name="widget_m3_days_ago">"%1$d g önce"</string>
-    <string name="widget_m3_hours_ago">"%1$dh önce"</string>
+    <string name="widget_m3_hours_ago">"%1$d sa önce"</string>
     <string name="widget_m3_in_sync" formatted="false">"Eşzamanlı"</string>
-    <string name="widget_m3_list_description" formatted="false">"Her birinin göndereceği ile birlikte kasalarınız ve Tümünü Çek düğmesi."</string>
+    <string name="widget_m3_list_description" formatted="false">"Her birinin göndereceği değişikliklerle birlikte kasalarınız ve bir Tümünü Pull Et düğmesi."</string>
     <string name="widget_m3_list_name" formatted="false">"Kasalar"</string>
-    <string name="widget_m3_minutes_ago">"%1$dm önce"</string>
+    <string name="widget_m3_minutes_ago">"%1$d dk önce"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Henüz kasa yok. Eklemek için GitSync.md açın."</string>
     <string name="widget_m3_now" formatted="false">"şimdi"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": Tüm depoları çekin"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Tüm Depoları Pull Et"</string>
     <string name="widget_m3_vault_description" formatted="false">"Bir kasa ve göndermesi gereken değişiklik sayısı."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Bu kasa artık bu telefonda değil."</string>
     <string name="widget_m3_vault_name" formatted="false">"Kasa"</string>
@@ -2535,23 +2535,23 @@
     </plurals>
     <plurals name="adaptive_changes_on_phone">
         <item quantity="one">"%1$s bu telefonda değişiklik"</item>
-        <item quantity="other">"%1$s Bu telefondaki değişiklikler"</item>
+        <item quantity="other">"%1$s değişiklik bu telefonda"</item>
     </plurals>
     <plurals name="adaptive_changes_on_tablet">
         <item quantity="one">"%1$s bu tablette değişiklik"</item>
-        <item quantity="other">"%1$s bu tablette değişiklikler"</item>
+        <item quantity="other">"%1$s değişiklik bu tablette"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="one">"%1$d değişikliğini işle"</item>
-        <item quantity="other">"%1$d değişikliklerini işle"</item>
+        <item quantity="one">"%1$d değişikliği commit et"</item>
+        <item quantity="other">"%1$d değişikliği commit et"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
-        <item quantity="one">"%1$s · %2$d birleştiriliyor, kalan çakışma"</item>
-        <item quantity="other">"%1$s · %2$d birleştiriliyor, kalan çakışmalar"</item>
+        <item quantity="one">"%1$s birleştiriliyor · %2$d çakışma kaldı"</item>
+        <item quantity="other">"%1$s birleştiriliyor · %2$d çakışma kaldı"</item>
     </plurals>
     <plurals name="adaptive_merging_left_plain">
-        <item quantity="one">"%1$d birleştiriliyor, kalan çakışma"</item>
-        <item quantity="other">"%1$d birleştiriliyor, kalan çakışmalar"</item>
+        <item quantity="one">"Birleştiriliyor · %1$d çakışma kaldı"</item>
+        <item quantity="other">"Birleştiriliyor · %1$d çakışma kaldı"</item>
     </plurals>
     <plurals name="adaptive_split_editing">
         <item quantity="one">"%1$d düzenleniyor"</item>
@@ -2559,7 +2559,7 @@
     </plurals>
     <plurals name="adaptive_split_live">
         <item quantity="one">"%1$s değişiklik · canlı"</item>
-        <item quantity="other">"%1$s değişiklikler · canlı"</item>
+        <item quantity="other">"%1$s değişiklik · canlı"</item>
     </plurals>
     <plurals name="adaptive_vaults_need_you">
         <item quantity="one">"%1$d sana ihtiyaç duyuyor"</item>
@@ -2571,23 +2571,23 @@
     </plurals>
     <plurals name="add_clone_files">
         <item quantity="one">"%1$d dosya"</item>
-        <item quantity="other">"%1$d dosyalar"</item>
+        <item quantity="other">"%1$d dosya"</item>
     </plurals>
     <plurals name="add_clone_lfs_files">
         <item quantity="one">"%1$d dosya"</item>
-        <item quantity="other">"%1$d dosyalar"</item>
+        <item quantity="other">"%1$d dosya"</item>
     </plurals>
     <plurals name="add_local_folders">
         <item quantity="one">"%1$d klasör"</item>
-        <item quantity="other">"%1$d klasörler"</item>
+        <item quantity="other">"%1$d klasör"</item>
     </plurals>
     <plurals name="add_way_github_repos">
         <item quantity="one">"%1$d depo · özel dahil"</item>
-        <item quantity="other">"%1$d depolar · özel dahil"</item>
+        <item quantity="other">"%1$d depo · özel dahil"</item>
     </plurals>
     <plurals name="add_way_github_repos_public">
         <item quantity="one">"%1$d depo"</item>
-        <item quantity="other">"%1$d depolar"</item>
+        <item quantity="other">"%1$d depo"</item>
     </plurals>
     <plurals name="dialogs_error_merge_conflicts">
         <item quantity="one">"Birleştirmede %1$d çözülmemiş çakışma var.\n\nBirleştirmeyi tamamlamadan önce bunu çözün."</item>
@@ -2599,27 +2599,27 @@
     </plurals>
     <plurals name="editor_m3_lines_changed">
         <item quantity="one">"%1$d satır değişti"</item>
-        <item quantity="other">"%1$d satırlar değişti"</item>
+        <item quantity="other">"%1$d satır değişti"</item>
     </plurals>
     <plurals name="files_m3_items">
         <item quantity="one">"%1$d öğe"</item>
-        <item quantity="other">"%1$d öğeler"</item>
+        <item quantity="other">"%1$d öğe"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
-        <item quantity="one">"%1$d %2$s üzerinde yeni bir commit yaptı ve bu telefonun henüz göndermediği commitleri var. Onları almak için Değişiklikler sekmesini açın."</item>
-        <item quantity="other">"%1$d %2$s üzerinde yeni commitler yaptı ve bu telefonun henüz göndermediği commitleri var. Onları almak için Değişiklikler sekmesini açın."</item>
+        <item quantity="one">"%2$s üzerinde %1$d yeni commit var ve bu telefonda henüz gönderilmemiş commit\'ler var. Onları almak için Değişiklikler sekmesini açın."</item>
+        <item quantity="other">"%2$s üzerinde %1$d yeni commit var ve bu telefonda henüz gönderilmemiş commit\'ler var. Onları almak için Değişiklikler sekmesini açın."</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
-        <item quantity="one">"%1$d %2$s üzerinde yeni bir commit yaptı. Local değişikliklerinizi Değişiklikler sekmesinde commitleyin veya iptal edin, sonra tekrar senkronize edin."</item>
-        <item quantity="other">"%1$d üzerinde %2$s yeni commit var. Değişiklikler sekmesinde yerel değişikliklerinizi commit edin veya iptal edin, sonra yeniden senkronize edin."</item>
+        <item quantity="one">"%2$s üzerinde %1$d yeni commit var. Değişiklikler sekmesinde yerel değişikliklerinizi commit edin veya atın, sonra yeniden senkronize edin."</item>
+        <item quantity="other">"%2$s üzerinde %1$d yeni commit var. Değişiklikler sekmesinde yerel değişikliklerinizi commit edin veya atın, sonra yeniden senkronize edin."</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
-        <item quantity="one">"%1$s’a geçiş yapmak bu telefondaki dosyaları değiştirecektir. %2$d’deki commit edilmemiş değişikliğiniz için önce güvenli bir yer gerekiyor."</item>
-        <item quantity="other">"%1$s’a geçiş yapmak bu telefondaki dosyaları değiştirecektir. %2$d’deki commit edilmemiş değişiklikleriniz için önce güvenli bir yer gerekiyor."</item>
+        <item quantity="one">"%1$s dalına geçmek bu telefondaki dosyaları değiştirecek. Commit edilmemiş %2$d değişikliğiniz için önce güvenli bir yer gerekiyor."</item>
+        <item quantity="other">"%1$s dalına geçmek bu telefondaki dosyaları değiştirecek. Commit edilmemiş %2$d değişikliğiniz için önce güvenli bir yer gerekiyor."</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
-        <item quantity="one">"%1$d commit %2$s yok."</item>
-        <item quantity="other">"%1$d commits %2$s yok."</item>
+        <item quantity="one">"%2$s üzerinde %1$d commit eksik"</item>
+        <item quantity="other">"%2$s üzerinde %1$d commit eksik"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
         <item quantity="one">"Çözülmesi gereken %1$d çakışma var."</item>
@@ -2627,67 +2627,67 @@
     </plurals>
     <plurals name="git_m3_continue_resolve">
         <item quantity="one">"Rebase işlemine devam et · %1$d tane daha çöz."</item>
-        <item quantity="other">"Rebase işlemine devam et · %1$d öğesini çöz"</item>
+        <item quantity="other">"Rebase işlemine devam et · %1$d tane daha çöz"</item>
     </plurals>
     <plurals name="git_m3_dirty_note">
-        <item quantity="one">"%1$d değişikliği henüz kaydedilmedi. Dalları değiştirmeden önce kaydedin veya saklayın."</item>
-        <item quantity="other">"%1$d değişiklikleri henüz kaydedilmedi. Dalları değiştirmeden önce kaydedin veya saklayın."</item>
+        <item quantity="one">"%1$d değişiklik henüz commit edilmedi. Dal değiştirmeden önce commit edin veya stash\'e alın."</item>
+        <item quantity="other">"%1$d değişiklik henüz commit edilmedi. Dal değiştirmeden önce commit edin veya stash\'e alın."</item>
     </plurals>
     <plurals name="git_m3_files">
         <item quantity="one">"%1$d dosya"</item>
-        <item quantity="other">"%1$d dosyalar"</item>
+        <item quantity="other">"%1$d dosya"</item>
     </plurals>
     <plurals name="git_m3_n_branches">
-        <item quantity="one">"%1$d dalı"</item>
-        <item quantity="other">"%1$d dalları"</item>
+        <item quantity="one">"%1$d dal"</item>
+        <item quantity="other">"%1$d dal"</item>
     </plurals>
     <plurals name="git_m3_n_commits_history">
         <item quantity="one">"%1$d geçmiş kaydı"</item>
-        <item quantity="other">"%1$d geçmiş kayıtları"</item>
+        <item quantity="other">"%1$d geçmiş kaydı"</item>
     </plurals>
     <plurals name="git_m3_n_stashes">
-        <item quantity="one">"%1$d yedek"</item>
-        <item quantity="other">"%1$d yedekler"</item>
+        <item quantity="one">"%1$d stash kaydı"</item>
+        <item quantity="other">"%1$d stash kaydı"</item>
     </plurals>
     <plurals name="git_m3_n_tags">
         <item quantity="one">"%1$d etiket"</item>
-        <item quantity="other">"%1$d etiketler"</item>
+        <item quantity="other">"%1$d etiket"</item>
     </plurals>
     <plurals name="git_m3_notes_attachments">
         <item quantity="one">"%1$d not veya ek"</item>
-        <item quantity="other">"%1$d notlar ve ekler"</item>
+        <item quantity="other">"%1$d not ve ek"</item>
     </plurals>
     <plurals name="git_m3_push_commits">
-        <item quantity="one">"%1$d commit\'ini gönder"</item>
-        <item quantity="other">"%1$d commit\'lerini gönder"</item>
+        <item quantity="one">"%1$d commit gönder"</item>
+        <item quantity="other">"%1$d commit gönder"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
-        <item quantity="one">"Senin %1$d yerel commit\'in incelenmiş üst akışa yeniden oynatıldı ve yeni bir kimlik alabilir. Rebase bu telefonda kalır. Gönderme ayrı bir adımdır."</item>
-        <item quantity="other">"Senin %1$d yerel commit\'lerin incelenmiş üst akışa yeniden oynatıldı ve yeni kimlikler alabilir. Rebase bu telefonda kalır. Gönderme ayrı bir adımdır."</item>
+        <item quantity="one">"%1$d yerel commit\'in incelenmiş upstream üzerine yeniden uygulanacak ve yeni bir kimlik alabilir. Rebase bu telefonda kalır. Gönderme ayrı bir adımdır."</item>
+        <item quantity="other">"%1$d yerel commit\'in incelenmiş upstream üzerine yeniden uygulanacak ve yeni kimlikler alabilir. Rebase bu telefonda kalır. Gönderme ayrı bir adımdır."</item>
     </plurals>
     <plurals name="git_m3_rebase_done_meta">
         <item quantity="one">"%1$d commit şimdi %2$s üstünde · yeni kimlikler · gönderilmedi"</item>
-        <item quantity="other">"%1$d commit\'leri şimdi %2$s üstünde · yeni kimlikler · gönderilmedi"</item>
+        <item quantity="other">"%1$d commit şimdi %2$s üstünde · yeni kimlikler · gönderilmedi"</item>
     </plurals>
     <plurals name="git_m3_rebase_put_on_top">
         <item quantity="one">"%1$d commit\'ini uzaktakinin üstüne koy"</item>
-        <item quantity="other">"%1$d commit\'lerini uzaktakinin üstüne koy"</item>
+        <item quantity="other">"%1$d commit\'ini uzaktakinin üstüne koy"</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="one">"%1$d değişikliğini sakla"</item>
-        <item quantity="other">"%1$d değişikliklerini sakla"</item>
+        <item quantity="one">"%1$d değişikliği stash\'e al"</item>
+        <item quantity="other">"%1$d değişikliği stash\'e al"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
-        <item quantity="one">"%1$d değişikliği stash@{0} olarak saklandı."</item>
-        <item quantity="other">"%1$d değişiklikleri stash@{0} olarak saklandı."</item>
+        <item quantity="one">"%1$d değişiklik stash@{0} olarak saklandı."</item>
+        <item quantity="other">"%1$d değişiklik stash@{0} olarak saklandı."</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
         <item quantity="one">"%1$s işlenmemiş değişiklik"</item>
-        <item quantity="other">"%1$s işlenmemiş değişiklikler"</item>
+        <item quantity="other">"%1$s işlenmemiş değişiklik"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_plain">
         <item quantity="one">"%1$d işlenmemiş düzenleme, düz dosya olarak"</item>
-        <item quantity="other">"%1$d işlenmemiş düzenlemeler, düz dosyalar olarak"</item>
+        <item quantity="other">"%1$d işlenmemiş düzenleme, düz dosya olarak"</item>
     </plurals>
     <plurals name="gitops_merge_stopped_conflicts">
         <item quantity="one">"Merge durdu: %1$s (%2$d çakışma)"</item>
@@ -2706,28 +2706,28 @@
         <item quantity="other">"Mevcut %1$d dosya açıkça belirlenmiş izleme seçimini korur."</item>
     </plurals>
     <plurals name="lfs_m3_downloading">
-        <item quantity="one">"%1$d dosyası indiriliyor"</item>
-        <item quantity="other">"%1$d dosyaları indiriliyor"</item>
+        <item quantity="one">"%1$d dosya indiriliyor"</item>
+        <item quantity="other">"%1$d dosya indiriliyor"</item>
     </plurals>
     <plurals name="lfs_m3_endpoints_subtitle">
         <item quantity="one">"Ayarlar · %1$d onaylandı"</item>
         <item quantity="other">"Ayarlar · %1$d onaylandı"</item>
     </plurals>
     <plurals name="lfs_m3_ext_affected">
-        <item quantity="one">"%1$d dosyası LFS\'ye taşınıyor"</item>
-        <item quantity="other">"%1$d dosyaları LFS\'ye taşınıyor"</item>
+        <item quantity="one">"%1$d dosya LFS\'ye taşınıyor"</item>
+        <item quantity="other">"%1$d dosya LFS\'ye taşınıyor"</item>
     </plurals>
     <plurals name="lfs_m3_file_count">
-        <item quantity="one">"%1$d dosyası"</item>
-        <item quantity="other">"%1$d dosyaları"</item>
+        <item quantity="one">"%1$d dosya"</item>
+        <item quantity="other">"%1$d dosya"</item>
     </plurals>
     <plurals name="lfs_m3_stored_files">
-        <item quantity="one">"%1$d dosyasında"</item>
-        <item quantity="other">"%1$d dosyalarında"</item>
+        <item quantity="one">"%1$d dosyada"</item>
+        <item quantity="other">"%1$d dosyada"</item>
     </plurals>
     <plurals name="lfs_m3_track_files">
-        <item quantity="one">"%1$d dosyasını LFS ile takip et"</item>
-        <item quantity="other">"%1$d dosyalarını LFS ile takip et"</item>
+        <item quantity="one">"%1$d dosyayı LFS ile takip et"</item>
+        <item quantity="other">"%1$d dosyayı LFS ile takip et"</item>
     </plurals>
     <plurals name="lfs_restored_files">
         <item quantity="one">"%1$d dosya geri yüklendi."</item>
@@ -2738,8 +2738,8 @@
         <item quantity="other">"%1$d dosya"</item>
     </plurals>
     <plurals name="m3home_auth_waiting">
-        <item quantity="one">"%1$d kasası bekliyor."</item>
-        <item quantity="other">"%1$d kasaları bekliyor."</item>
+        <item quantity="one">"%1$d kasa bekliyor."</item>
+        <item quantity="other">"%1$d kasa bekliyor."</item>
     </plurals>
     <plurals name="m3home_badge_edited">
         <item quantity="one">"%1$d düzenlendi"</item>
@@ -2747,7 +2747,7 @@
     </plurals>
     <plurals name="m3home_headline_attention">
         <item quantity="one">"%1$d kasa"</item>
-        <item quantity="other">"%1$d kasalar"</item>
+        <item quantity="other">"%1$d kasa"</item>
     </plurals>
     <plurals name="m3home_headline_attention_accent">
         <item quantity="one">"%1$s sana ihtiyaç duyuyor."</item>
@@ -2755,39 +2755,39 @@
     </plurals>
     <plurals name="m3home_headline_ready">
         <item quantity="one">"%1$d kasa"</item>
-        <item quantity="other">"%1$d kasalar"</item>
+        <item quantity="other">"%1$d kasa"</item>
     </plurals>
     <plurals name="m3home_sync_nothing_local">
-        <item quantity="other">"Senkronize edilecek bir şey yok. Bu %1$d kasalar sadece yerel (uzak yok)."</item>
-        <item quantity="one">"Eşlenecek bir şey yok. %1$d kasası yalnızca yerel (uzaktan değil)."</item>
+        <item quantity="other">"Senkronize edilecek bir şey yok. Bu %1$d kasa yalnızca yerel (uzak depo yok)."</item>
+        <item quantity="one">"Eşlenecek bir şey yok. %1$d kasa yalnızca yerel (uzak depo yok)."</item>
     </plurals>
     <plurals name="move_plan_summary">
         <item quantity="one">"Git meta verileri dahil %1$s dosya · %2$s"</item>
         <item quantity="other">"Git meta verileri dahil %1$s dosya · %2$s"</item>
     </plurals>
     <plurals name="notification_m3_commits">
-        <item quantity="one">"%1$d değişikliği arka planda çekildi."</item>
-        <item quantity="other">"%1$d değişiklikleri arka planda çekildi."</item>
+        <item quantity="one">"%1$d commit arka planda çekildi."</item>
+        <item quantity="other">"%1$d commit arka planda çekildi."</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="one">"%1$d değişikliği %2$s\'den arka planda çekildi."</item>
-        <item quantity="other">"%1$d yaptığı %2$s tekrarları arka planda çekildi."</item>
+        <item quantity="one">"%2$s kaynağından %1$d commit arka planda çekildi."</item>
+        <item quantity="other">"%2$s kaynağından %1$d commit arka planda çekildi."</item>
     </plurals>
     <plurals name="pullall_m3_checked_repositories">
-        <item quantity="one">"%2$d deposunun %1$d kontrol edildi"</item>
-        <item quantity="other">"%2$d depolarının %1$d kontrol edildi"</item>
+        <item quantity="one">"%2$d deponun %1$d tanesi kontrol edildi"</item>
+        <item quantity="other">"%2$d deponun %1$d tanesi kontrol edildi"</item>
     </plurals>
     <plurals name="pullall_m3_checked_vaults">
-        <item quantity="one">"%2$d kasasının %1$d kontrol edildi"</item>
-        <item quantity="other">"%2$d kasalarının %1$d kontrol edildi"</item>
+        <item quantity="one">"%2$d kasanın %1$d tanesi kontrol edildi"</item>
+        <item quantity="other">"%2$d kasanın %1$d tanesi kontrol edildi"</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
-        <item quantity="one">"Uzak sunucudan güncellendi · ↓%1$d tekrar"</item>
-        <item quantity="other">"Uzak sunucudan güncellendi · ↓%1$d tekrarlar"</item>
+        <item quantity="one">"Uzak sunucudan güncellendi · ↓%1$d commit"</item>
+        <item quantity="other">"Uzak sunucudan güncellendi · ↓%1$d commit"</item>
     </plurals>
     <plurals name="pullall_m3_vaults">
         <item quantity="one">"%1$d kasa"</item>
-        <item quantity="other">"%1$d kasalar"</item>
+        <item quantity="other">"%1$d kasa"</item>
     </plurals>
     <plurals name="rebase_additional_blocked_paths">
         <item quantity="one">"%1$d ek engellenen yol gösterilmiyor."</item>
@@ -2811,90 +2811,90 @@
     </plurals>
     <plurals name="settings_m3_bg_included">
         <item quantity="one">"%1$d kasa dahil"</item>
-        <item quantity="other">"%1$d kasalar dahil"</item>
+        <item quantity="other">"%1$d kasa dahil"</item>
     </plurals>
     <plurals name="settings_m3_bg_run_quiet">
         <item quantity="one">"%1$d kasa, yeni bir şey yok"</item>
-        <item quantity="other">"%1$d kasalar, yeni bir şey yok"</item>
+        <item quantity="other">"%1$d kasa, yeni bir şey yok"</item>
     </plurals>
     <plurals name="settings_m3_debug_errors_day">
         <item quantity="one">"24 saatte %1$d hata"</item>
-        <item quantity="other">"24 saatte %1$d hatalar"</item>
+        <item quantity="other">"24 saatte %1$d hata"</item>
     </plurals>
     <plurals name="settings_m3_entries">
-        <item quantity="one">"%1$d girişi"</item>
-        <item quantity="other">"%1$d girişleri"</item>
+        <item quantity="one">"%1$d giriş"</item>
+        <item quantity="other">"%1$d giriş"</item>
     </plurals>
     <plurals name="settings_m3_push_connections">
         <item quantity="one">"%1$d GitHub bağlantısı · açık"</item>
-        <item quantity="other">"%1$d GitHub bağlantıları · açık"</item>
+        <item quantity="other">"%1$d GitHub bağlantısı · açık"</item>
     </plurals>
     <plurals name="settings_m3_push_local_changes">
         <item quantity="one">"Bu telefonda %1$d yerel değişiklik"</item>
-        <item quantity="other">"Bu telefonda %1$d yerel değişiklikler"</item>
+        <item quantity="other">"Bu telefonda %1$d yerel değişiklik"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="one">"Tümünü Çek widget · %1$d kısayol"</item>
-        <item quantity="other">"Tümünü Çek widget · %1$d kısayollar"</item>
+        <item quantity="one">"Tümünü Pull Et widget\'ı · %1$d kısayol"</item>
+        <item quantity="other">"Tümünü Pull Et widget\'ı · %1$d kısayol"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
         <item quantity="one">"Ayarlar · %1$d sunucu"</item>
-        <item quantity="other">"Ayarlar · %1$d sunucular"</item>
+        <item quantity="other">"Ayarlar · %1$d sunucu"</item>
     </plurals>
     <plurals name="tide_vault_changes_on_phone">
-        <item quantity="one">"%1$s bu telefondaki değişiklik"</item>
-        <item quantity="other">"%1$s bu telefondaki değişiklik"</item>
+        <item quantity="one">"%1$s değişiklik bu telefonda"</item>
+        <item quantity="other">"%1$s değişiklik bu telefonda"</item>
     </plurals>
     <plurals name="tide_vault_conflicts_to_resolve">
         <item quantity="one">"%1$s çözülecek çakışma"</item>
         <item quantity="other">"%1$s çözülecek çakışma"</item>
     </plurals>
     <plurals name="vault_m3_commit_title">
-        <item quantity="one">"%1$d dosyayı işleme al"</item>
-        <item quantity="other">"%1$d dosyaları işleme al"</item>
+        <item quantity="one">"%1$d dosyayı commit et"</item>
+        <item quantity="other">"%1$d dosyayı commit et"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
-        <item quantity="one">"%1$d iptal et"</item>
-        <item quantity="other">"%1$d iptal et"</item>
+        <item quantity="one">"%1$d değişikliği at"</item>
+        <item quantity="other">"%1$d değişikliği at"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
-        <item quantity="one">"%1$d değişikliği iptal et?"</item>
-        <item quantity="other">"%1$d değişiklikleri iptal et?"</item>
+        <item quantity="one">"%1$d değişiklik atılsın mı?"</item>
+        <item quantity="other">"%1$d değişiklik atılsın mı?"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
         <item quantity="one">"−%1$d satır"</item>
-        <item quantity="other">"−%1$d satırlar"</item>
+        <item quantity="other">"−%1$d satır"</item>
     </plurals>
     <plurals name="vault_m3_file_count">
-        <item quantity="one">"%1$d dosyası"</item>
-        <item quantity="other">"%1$d dosyaları"</item>
+        <item quantity="one">"%1$d dosya"</item>
+        <item quantity="other">"%1$d dosya"</item>
     </plurals>
     <plurals name="vault_m3_overlap_title">
-        <item quantity="one">"%1$d dosyası her iki tarafta değiştirildi"</item>
-        <item quantity="other">"%1$d dosyaları her iki tarafta değiştirildi"</item>
+        <item quantity="one">"%1$d dosya her iki tarafta değiştirildi"</item>
+        <item quantity="other">"%1$d dosya her iki tarafta değiştirildi"</item>
     </plurals>
     <plurals name="vault_m3_remote_new">
         <item quantity="one">"Uzakta %1$d yeni commit var"</item>
-        <item quantity="other">"Uzakta %1$d yeni commitler var"</item>
+        <item quantity="other">"Uzakta %1$d yeni commit var"</item>
     </plurals>
     <plurals name="vault_m3_step_commit">
-        <item quantity="one">"%1$d dosyayı işleme al"</item>
-        <item quantity="other">"%1$d dosyaları işleme al"</item>
+        <item quantity="one">"%1$d dosyayı commit et"</item>
+        <item quantity="other">"%1$d dosyayı commit et"</item>
     </plurals>
     <plurals name="vault_m3_step_lfs">
-        <item quantity="one">"%1$d LFS dosyasını yükle · %2$s"</item>
-        <item quantity="other">"%1$d LFS dosyalarını yükle · %2$s"</item>
+        <item quantity="one">"%1$d LFS dosyası yükle · %2$s"</item>
+        <item quantity="other">"%1$d LFS dosyası yükle · %2$s"</item>
     </plurals>
     <plurals name="vault_m3_suggest_files">
-        <item quantity="one">"%1$d dosyasını güncelle"</item>
-        <item quantity="other">"%1$d dosyalarını güncelle"</item>
+        <item quantity="one">"%1$d dosyayı güncelle"</item>
+        <item quantity="other">"%1$d dosyayı güncelle"</item>
     </plurals>
     <plurals name="vault_m3_uploading_lfs">
         <item quantity="one">"%1$d LFS dosyası yükleniyor"</item>
-        <item quantity="other">"%1$d LFS dosyaları yükleniyor"</item>
+        <item quantity="other">"%1$d LFS dosyası yükleniyor"</item>
     </plurals>
     <plurals name="widget_m3_changes_to_push">
-        <item quantity="one">"%1$s itmek için değişiklik"</item>
-        <item quantity="other">"%1$s itmek için değişiklikler"</item>
+        <item quantity="one">"%1$s değişiklik gönderilecek"</item>
+        <item quantity="other">"%1$s değişiklik gönderilecek"</item>
     </plurals>
 </resources>

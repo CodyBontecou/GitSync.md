@@ -10,7 +10,7 @@
     <string name="account_choose_location_again" formatted="false">"Виберіть розташування клону ще раз"</string>
     <string name="account_choose_public_access" formatted="false">"Виберіть доступ без мережевих облікових даних для цієї адреси"</string>
     <string name="account_choose_ssh_or_https" formatted="false">"Виберіть приватний ключ SSH для SSH-адреси або HTTPS-автентифікацію для HTTPS-адреси."</string>
-    <string name="account_choose_storage" formatted="false">"Виберіть сховище в Налаштуваннях"</string>
+    <string name="account_choose_storage" formatted="false">"Виберіть місце зберігання в Налаштуваннях"</string>
     <string name="account_cleanup_failed" formatted="false">"Вхід у GitHub зашифровано, але старі локальні налаштування не вдалося очистити. Повторіть спробу, коли сховище буде доступне."</string>
     <string name="account_clone_credentials_changed" formatted="false">"Збережені облікові дані змінилися під час клонування. Перегляньте підключення, перш ніж повторити спробу."</string>
     <string name="account_clone_destination_changed" formatted="false">"Місце призначення клону змінилося; його підключення збережено"</string>
@@ -104,14 +104,14 @@
     <string name="adaptive_badge_checking" formatted="false">"…"</string>
     <string name="adaptive_badge_edited">"%1$d відредаговано"</string>
     <string name="adaptive_badge_in_sync" formatted="false">"✓"</string>
-    <string name="adaptive_branch_local_only">"%1$s · немає віддаленого"</string>
+    <string name="adaptive_branch_local_only">"%1$s · немає віддаленого репозиторію"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Скасувати"</string>
-    <string name="adaptive_commit_message" formatted="false">"– повідомлення про комітинг"</string>
+    <string name="adaptive_commit_message" formatted="false">"Повідомлення коміту"</string>
     <string name="adaptive_commit_only" formatted="false">"Лише коміт"</string>
-    <string name="adaptive_commit_this_file" formatted="false">"Зафіксувати цей файл"</string>
+    <string name="adaptive_commit_this_file" formatted="false">"Зробити коміт цього файлу"</string>
     <string name="adaptive_conflict" formatted="false">"конфлікт"</string>
-    <string name="adaptive_conflict_position">"Конфлікт %1$d у %2$d · %3$s"</string>
+    <string name="adaptive_conflict_position">"Конфлікт %1$d з %2$d · %3$s"</string>
     <string name="adaptive_cover_unfold" formatted="false">"Розгорніть, щоб прочитати зміни поруч зі списком змін."</string>
     <string name="adaptive_discard_all" formatted="false">"Відхилити"</string>
     <string name="adaptive_edited" formatted="false">"відредаговано"</string>
@@ -126,7 +126,7 @@
     <string name="adaptive_rejected" formatted="false">"Віддалений репозиторій змінився. Спочатку отримайте його коміти, потім надсилайте свої."</string>
     <string name="adaptive_review_first" formatted="false">"Спершу переглянути"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Автоматичний коміт, якщо я роблю паузу 2 хв"</string>
-    <string name="adaptive_split_committed">"↑%1$d зафіксовано"</string>
+    <string name="adaptive_split_committed">"закомічено: ↑%1$d"</string>
     <string name="adaptive_split_typing" formatted="false">"введення…"</string>
     <string name="adaptive_split_watching">"стеження за %1$s"</string>
     <string name="adaptive_sync_all" formatted="false">"Синхронізувати все"</string>
@@ -140,7 +140,7 @@
     <string name="add_access_enable" formatted="false">"Увімкнути доступ"</string>
     <string name="add_access_note" formatted="false">"Не зараз? Ви можете продовжувати користуватися сховищем додатка."</string>
     <string name="add_access_title" formatted="false">"Дозволити доступ до локальних папок"</string>
-    <string name="add_accounts_add" formatted="false">"Додати GitHub — рахунок"</string>
+    <string name="add_accounts_add" formatted="false">"Додати обліковий запис GitHub"</string>
     <string name="add_accounts_browsing" formatted="false">"Перегляд із цим обліковим записом"</string>
     <string name="add_accounts_cancel" formatted="false">"Скасувати"</string>
     <string name="add_accounts_empty_body" formatted="false">"Локальні репозиторії залишаються доступними."</string>
@@ -154,10 +154,10 @@
     <string name="add_accounts_use" formatted="false">"Використовувати для перегляду"</string>
     <string name="add_added" formatted="false">"Додано"</string>
     <string name="add_ago_days">"%1$d дн. тому"</string>
-    <string name="add_ago_hours">"%1$dh тому"</string>
-    <string name="add_ago_minutes">"%1$dm тому"</string>
+    <string name="add_ago_hours">"%1$d год тому"</string>
+    <string name="add_ago_minutes">"%1$d хв тому"</string>
     <string name="add_ago_months">"%1$d місяців тому"</string>
-    <string name="add_ago_now" formatted="false">"— зараз"</string>
+    <string name="add_ago_now" formatted="false">"щойно"</string>
     <string name="add_ago_weeks">"%1$d тижнів тому"</string>
     <string name="add_ago_years">"%1$d років тому"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
@@ -170,7 +170,7 @@
     <string name="add_check_add_on_github" formatted="false">"Додати репозиторій на GitHub"</string>
     <string name="add_check_again" formatted="false">"Перевірити ще раз"</string>
     <string name="add_check_app_callout">"GitHub App встановлено на %1$s, але цей репозиторій не вибрано. Додайте його на GitHub, потім поверніться."</string>
-    <string name="add_check_app_missing">"GitSync.md’s GitHub App ще не на %1$s. Додайте його на GitHub з цим репозиторієм, потім поверніться."</string>
+    <string name="add_check_app_missing">"GitHub App GitSync.md ще не встановлено в %1$s. Додайте його на GitHub з цим репозиторієм, потім поверніться."</string>
     <string name="add_check_checking" formatted="false">"Перевірка…"</string>
     <string name="add_check_clone" formatted="false">"Клонувати сховище"</string>
     <string name="add_check_clone_obsidian" formatted="false">"Клонувати в Obsidian"</string>
@@ -209,7 +209,7 @@
     <string name="add_clone_busy" formatted="false">"Клонування репозиторію"</string>
     <string name="add_clone_bytes">"%1$s · %2$s"</string>
     <string name="add_clone_cancel" formatted="false">"Скасувати"</string>
-    <string name="add_clone_checkout" formatted="false">"Вивантаження файлів"</string>
+    <string name="add_clone_checkout" formatted="false">"Витягування файлів"</string>
     <string name="add_clone_choose_folder" formatted="false">"Вибрати іншу папку"</string>
     <string name="add_clone_cloned" formatted="false">"Клонований"</string>
     <string name="add_clone_continue" formatted="false">"Продовжити"</string>
@@ -226,7 +226,7 @@
     <string name="add_clone_register_failed" formatted="false">"Не вдалося додати клонований репозиторій. Його файли збережено. Повторіть додавання або знову підключіть його папку через Локальні репозиторії."</string>
     <string name="add_clone_register_retry" formatted="false">"Додати клонований репозиторій"</string>
     <string name="add_clone_resolving" formatted="false">"Вирішення дельт"</string>
-    <string name="add_clone_retry" formatted="false">"Запуск повторно"</string>
+    <string name="add_clone_retry" formatted="false">"Повторити"</string>
     <string name="add_clone_saved_default" formatted="false">"Використати збережений типовий варіант"</string>
     <string name="add_clone_start" formatted="false">"Клонувати репозиторій"</string>
     <string name="add_clone_title_cloning" formatted="false">"Клонування репозиторію"</string>
@@ -268,14 +268,14 @@
     <string name="add_local_in">"у %1$s"</string>
     <string name="add_local_interrupted" formatted="false">"Перервані клонування"</string>
     <string name="add_local_interrupted_body" formatted="false">"Перевірте папку й підключення, а потім повторіть додавання цього клону. Наявні файли зберігаються."</string>
-    <string name="add_local_intro" formatted="false">"Знайдіть на цьому телефоні вже працюючі копії Git, наприклад, папку сховища Obsidian, і додайте їх без повторного клонування. Видалення запису пізніше зберігає його файли."</string>
+    <string name="add_local_intro" formatted="false">"Знайдіть робочі копії Git, які вже є на цьому телефоні, наприклад папку сховища Obsidian, і додайте їх без повторного клонування. Видалення запису пізніше зберігає його файли."</string>
     <string name="add_local_none_added" formatted="false">"Репозиторії ще не додано."</string>
     <string name="add_local_none_body">"У %1$s не було папки .git. Спробуйте папку, яку використовує ваш додаток для нотаток, або клонувати з GitHub."</string>
     <string name="add_local_none_title" formatted="false">"Робочих копій не знайдено"</string>
     <string name="add_local_previous" formatted="false">"Додані раніше"</string>
     <string name="add_local_scan_app" formatted="false">"Сканувати папки застосунку"</string>
     <string name="add_local_scan_app_label" formatted="false">"папки додатків"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"Папки GitSync.md вже збережені"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"Папки, які GitSync.md уже зберігає"</string>
     <string name="add_local_scan_device" formatted="false">"Сканувати папку пристрою"</string>
     <string name="add_local_scan_device_sub" formatted="false">"Виберіть папку, наприклад Documents або Obsidian"</string>
     <string name="add_local_scanning">"Сканування %1$s"</string>
@@ -289,7 +289,7 @@
     <string name="add_location_label" formatted="false">"Місце завантаження"</string>
     <string name="add_meta_lfs">"%1$s LFS"</string>
     <string name="add_meta_private" formatted="false">"приватний"</string>
-    <string name="add_meta_public" formatted="false">"– публічний"</string>
+    <string name="add_meta_public" formatted="false">"публічний"</string>
     <string name="add_more_options" formatted="false">"Ім\'я, гілка та папка"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
     <string name="add_none_hint" formatted="false">"Для публічних репозиторіїв. GitSync.md не передає жодних облікових даних."</string>
@@ -303,14 +303,14 @@
     <string name="add_picker_search" formatted="false">"Пошук репозиторіїв"</string>
     <string name="add_picker_starred_failed" formatted="false">"Не вдалося завантажити ваші відмічені зіркою репозиторії."</string>
     <string name="add_picker_title" formatted="false">"Виберіть репозиторій"</string>
-    <string name="add_publish_account" formatted="false">"GitHub — рахунок"</string>
-    <string name="add_publish_author_email" formatted="false">"Ел. пошта автора"</string>
+    <string name="add_publish_account" formatted="false">"Обліковий запис GitHub"</string>
+    <string name="add_publish_author_email" formatted="false">"Email автора"</string>
     <string name="add_publish_author_name" formatted="false">"Ім\'я автора"</string>
     <string name="add_publish_cancel" formatted="false">"Скасувати"</string>
     <string name="add_publish_check" formatted="false">"Перевірити початкове призначення"</string>
     <string name="add_publish_choose" formatted="false">"Вибрати папку"</string>
     <string name="add_publish_confirm" formatted="false">"Опублікувати"</string>
-    <string name="add_publish_confirm_body">"Це робить %1$s як репозиторій %2$s і завантажує збережений перший коміт. Тримайте додаток відкритим. Повторна спроба перевіряє це місце призначення і ніколи не робить другого коміту."</string>
+    <string name="add_publish_confirm_body">"Буде створено репозиторій %1$s, тип: %2$s, і до нього буде завантажено збережений перший коміт. Не закривайте застосунок. Повторна спроба перевіряє це місце призначення й ніколи не створює другий коміт."</string>
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"Опублікувати цей збережений коміт?"</string>
     <string name="add_publish_continue" formatted="false">"Продовжити збережену публікацію"</string>
@@ -368,7 +368,7 @@
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, ваш власний сервер."</string>
-    <string name="add_remote_label" formatted="false">"— віддалений URL"</string>
+    <string name="add_remote_label" formatted="false">"URL віддаленого репозиторію"</string>
     <string name="add_remote_name_invalid" formatted="false">"Використовуйте ім’я без / або \\, і не «.» або «..»."</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
@@ -395,7 +395,7 @@
     <string name="add_ssh_import_failed" formatted="false">"Не вдалося прочитати цей файл ключа."</string>
     <string name="add_ssh_import_key" formatted="false">"Імпортувати файл ключа"</string>
     <string name="add_test_clone" formatted="false">"Перевірити й клонувати"</string>
-    <string name="add_test_failed_auth" formatted="false">"Хост відмовився від цього входу. Перевірте ключ або токен та його доступ до репозиторію."</string>
+    <string name="add_test_failed_auth" formatted="false">"Хост відхилив цей вхід. Перевірте ключ або токен та його доступ до репозиторію."</string>
     <string name="add_test_failed_branch">"У хоста немає гілки з назвою %1$s."</string>
     <string name="add_test_failed_missing" formatted="false">"У хоста немає репозиторію за цією адресою."</string>
     <string name="add_test_failed_network" formatted="false">"Не вдалося дістатися хоста. Перевірте адресу та ваше підключення."</string>
@@ -447,9 +447,9 @@
     <string name="background_push_detail" formatted="false">"GitSync.md може індексувати локальні зміни, створювати коміти з даними автора кожного репозиторію й надсилати їх для доданих репозиторіїв до перевіреної гілки. Застосунок ніколи не виконує примусове надсилання, не зливає розбіжні історії й не перемикає гілки. Вимкнення зупиняє майбутні кроки; завершені коміти й надсилання зберігаються."</string>
     <string name="background_queued" formatted="false">"Перевірку запитано. Очікування Android і з’єднання."</string>
     <string name="background_reload" formatted="false">"Завантажити знову"</string>
-    <string name="background_reset" formatted="false">"Скинути фонову синхронізацію"</string>
+    <string name="background_reset" formatted="false">"Скинути налаштування Background Sync"</string>
     <string name="background_reset_detail" formatted="false">"Нечитабельні налаштування фонової синхронізації не дозволяють роботу. Скидання вилучає лише її збережені правила та стани й вимикає обидва автоматичні режими. Файли репозиторіїв, облікові записи й інші функції синхронізації зберігаються. Перевірте кожен репозиторій перед повторним додаванням."</string>
-    <string name="background_run" formatted="false">"Перевірити зараз"</string>
+    <string name="background_run" formatted="false">"Запустити зараз"</string>
     <string name="background_running" formatted="false">"Перевірка репозиторіїв…"</string>
     <string name="background_stop" formatted="false">"Зупинити перевірку"</string>
     <string name="background_stopped" formatted="false">"Перевірку зупинено"</string>
@@ -599,7 +599,7 @@
     <string name="dialogs_warning_title" formatted="false">"Попередження"</string>
     <string name="diff_m3_binary" formatted="false">"Цей файл не є текстовим, тому порівнювати рядки немає сенсу."</string>
     <string name="diff_m3_changes" formatted="false">"Зміни"</string>
-    <string name="diff_m3_deleted" formatted="false">"Цей файл було видалено. Скидання відновлює його з останнього коміту."</string>
+    <string name="diff_m3_deleted" formatted="false">"Цей файл було видалено. «Відхилити» відновлює його з останнього коміту."</string>
     <string name="diff_m3_discard" formatted="false">"Відхилити"</string>
     <string name="diff_m3_hunk">"%1$s · рядок %2$d"</string>
     <string name="diff_m3_hunk_line">"рядок %1$d"</string>
@@ -665,31 +665,31 @@
     <string name="files_hide_hidden" formatted="false">"Сховати приховані файли"</string>
     <string name="files_m3_actions_for">"Дії для %1$s"</string>
     <string name="files_m3_age_days">"%1$d дн. тому"</string>
-    <string name="files_m3_age_hours">"%1$dh тому"</string>
-    <string name="files_m3_age_minutes">"%1$dm тому"</string>
+    <string name="files_m3_age_hours">"%1$d год тому"</string>
+    <string name="files_m3_age_minutes">"%1$d хв тому"</string>
     <string name="files_m3_age_months">"%1$d місяців тому"</string>
-    <string name="files_m3_age_now" formatted="false">"— зараз"</string>
+    <string name="files_m3_age_now" formatted="false">"щойно"</string>
     <string name="files_m3_age_weeks">"%1$d тижнів тому"</string>
     <string name="files_m3_age_years">"%1$d років тому"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Перевірити зміни"</string>
     <string name="files_m3_delete" formatted="false">"Видалити"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"Тут можна видаляти лише порожні папки."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Видалити папку?"</string>
-    <string name="files_m3_fetch" formatted="false">"– Загрузка"</string>
+    <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Отримати %1$s з віддаленого сервера"</string>
     <string name="files_m3_fetch_failed" formatted="false">"Не вдалося отримати цей файл з віддаленого сервера. Перевірте ваше з\'єднання та вхід, а потім спробуйте знову."</string>
     <string name="files_m3_fetched">"%1$s отримано."</string>
     <string name="files_m3_folder_path" formatted="false">"Шлях до папки"</string>
     <string name="files_m3_footnote" formatted="false">"Натисніть і утримуйте будь-який файл для дій."</string>
     <string name="files_m3_history" formatted="false">"Історія"</string>
-    <string name="files_m3_lfs_pointer">"Вказівник LFS · %1$s на віддаленому"</string>
+    <string name="files_m3_lfs_pointer">"Вказівник LFS · %1$s у віддаленому репозиторії"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"відредаговано %1$s · %2$s"</string>
-    <string name="files_m3_new_file_cd" formatted="false">"– Новий файл"</string>
+    <string name="files_m3_new_file_cd" formatted="false">"Новий файл"</string>
     <string name="files_m3_open_in" formatted="false">"Відкрити в…"</string>
     <string name="files_m3_open_in_chooser">"Відкрити %1$s у…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"Жоден додаток на цьому телефоні не може відкрити цей файл."</string>
-    <string name="files_m3_rename" formatted="false">"— Змінити назву"</string>
+    <string name="files_m3_rename" formatted="false">"Перейменувати"</string>
     <string name="files_m3_rename_field" formatted="false">"Ім\'я"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -700,7 +700,7 @@
     <string name="folder_picker_unavailable" formatted="false">"На цьому пристрої немає засобу вибору папок"</string>
     <string name="folder_settings_unavailable" formatted="false">"Налаштування сховища Android недоступні. Сховище застосунку залишається доступним."</string>
     <string name="folder_unusable" formatted="false">"Не вдалося використати цю папку"</string>
-    <string name="git_fetch" formatted="false">"– Загрузка"</string>
+    <string name="git_fetch" formatted="false">"Fetch"</string>
     <string name="git_m3_abort" formatted="false">"Перервати"</string>
     <string name="git_m3_abort_merge" formatted="false">"Перервати злиття"</string>
     <string name="git_m3_abort_merge_body">"Повертає %1$s на місце перед злиттям. Всі зроблені вибори скидаються."</string>
@@ -714,22 +714,22 @@
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"%1$d дн. тому"</string>
-    <string name="git_m3_ago_hours">"%1$dh тому"</string>
-    <string name="git_m3_ago_minutes">"%1$dm тому"</string>
-    <string name="git_m3_ago_now" formatted="false">"— зараз"</string>
+    <string name="git_m3_ago_hours">"%1$d год тому"</string>
+    <string name="git_m3_ago_minutes">"%1$d хв тому"</string>
+    <string name="git_m3_ago_now" formatted="false">"щойно"</string>
     <string name="git_m3_ahead">"Попереду: %1$d"</string>
     <string name="git_m3_annotated" formatted="false">"анотований"</string>
-    <string name="git_m3_applied_toast">"Застосовано %1$s. Сховище все ще збережене."</string>
+    <string name="git_m3_applied_toast">"Застосовано %1$s. Stash досі збережено."</string>
     <string name="git_m3_apply" formatted="false">"Застосувати"</string>
-    <string name="git_m3_apply_help" formatted="false">"Повертає зміни назад і зберігає сховище."</string>
-    <string name="git_m3_back_to_remote" formatted="false">"Назад до Remote"</string>
+    <string name="git_m3_apply_help" formatted="false">"Повертає зміни й зберігає stash."</string>
+    <string name="git_m3_back_to_remote" formatted="false">"Назад до віддаленого репозиторію"</string>
     <string name="git_m3_backup_at">"Резервна копія: %1$s"</string>
     <string name="git_m3_behind">"Позаду: %1$d"</string>
     <string name="git_m3_binary_side" formatted="false">"Цей файл не можна показати як текст. Виберіть повну версію."</string>
     <string name="git_m3_both_edited_file" formatted="false">"Обидві сторони змінили цей файл."</string>
     <string name="git_m3_both_edited_section">"Обидві сторони змінили «%1$s»."</string>
     <string name="git_m3_both_moved" formatted="false">"Обидві сторони пішли вперед"</string>
-    <string name="git_m3_both_moved_body">"Витягувати лише швидкі оновлення, тому це не може об’єднати ці зміни. Злиття зберігає обидві історії. Rebase ставить ваші %1$d коміти зверху."</string>
+    <string name="git_m3_both_moved_body">"Pull виконує лише fast-forward, тому не може об’єднати ці зміни. Злиття зберігає обидві історії. Rebase ставить ваші коміти (%1$d) зверху."</string>
     <string name="git_m3_both_moved_headline" formatted="false">"Віддалений репозиторій пішов уперед, поки ви писали."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"Обидві сторони змінили цей файл."</string>
     <string name="git_m3_branch_name" formatted="false">"Назва гілки"</string>
@@ -737,7 +737,7 @@
     <string name="git_m3_branches" formatted="false">"Гілки"</string>
     <string name="git_m3_branches_stashes_tags" formatted="false">"Гілки, сховища та теги"</string>
     <string name="git_m3_cancel" formatted="false">"Скасувати"</string>
-    <string name="git_m3_cant_switch_note" formatted="false">"Незатверджені файли, які інша гілка перезаписала б, також блокують перемикання. Поки що нічого не змінено."</string>
+    <string name="git_m3_cant_switch_note" formatted="false">"Невідстежувані файли, які інша гілка перезаписала б, також блокують перемикання. Поки що нічого не змінено."</string>
     <string name="git_m3_cant_switch_title" formatted="false">"Ще не можна перемикатися"</string>
     <string name="git_m3_check_changes" formatted="false">"Перевірити зміни"</string>
     <string name="git_m3_commit_as" formatted="false">"Commit від імені"</string>
@@ -745,9 +745,9 @@
     <string name="git_m3_commit_history" formatted="false">"Історія комітів"</string>
     <string name="git_m3_commit_of">"коміт %1$d із %2$d"</string>
     <string name="git_m3_conflict_body" formatted="false">"Виберіть версію, яку залишити, або залиште обидві й наведіть лад потім."</string>
-    <string name="git_m3_conflict_progress">"Конфлікт %1$d у %2$d · %3$s"</string>
+    <string name="git_m3_conflict_progress">"Конфлікт %1$d з %2$d · %3$s"</string>
     <string name="git_m3_connection" formatted="false">"Підключення"</string>
-    <string name="git_m3_continue_retry_first" formatted="false">"Продовжити перезаснування · повторити спочатку"</string>
+    <string name="git_m3_continue_retry_first" formatted="false">"Продовжити rebase · спершу повторіть"</string>
     <string name="git_m3_create" formatted="false">"Створити"</string>
     <string name="git_m3_create_tag" formatted="false">"Створити тег"</string>
     <string name="git_m3_current" formatted="false">"Поточна"</string>
@@ -768,12 +768,12 @@
     <string name="git_m3_deleted_here_edited_there" formatted="false">"Цей телефон його видалив. Інший бік редагував його."</string>
     <string name="git_m3_deleted_on_phone" formatted="false">"Видалено на цьому телефоні."</string>
     <string name="git_m3_deleted_on_remote">"Видалено на %1$s."</string>
-    <string name="git_m3_detached">"Від\'єднано на %1$s"</string>
+    <string name="git_m3_detached">"HEAD від’єднано на %1$s"</string>
     <string name="git_m3_discard" formatted="false">"Відхилити зміни"</string>
     <string name="git_m3_disconnected" formatted="false">"Відключено"</string>
     <string name="git_m3_drop" formatted="false">"Видалити"</string>
-    <string name="git_m3_drop_cd">"Відкинуто %1$s"</string>
-    <string name="git_m3_drop_help" formatted="false">"Видаляє сховище без його застосування."</string>
+    <string name="git_m3_drop_cd">"Видалити %1$s"</string>
+    <string name="git_m3_drop_help" formatted="false">"Видаляє stash без його застосування."</string>
     <string name="git_m3_dropped_toast">"Відкинуто %1$s."</string>
     <string name="git_m3_edit_by_hand" formatted="false">"Редагувати вручну"</string>
     <string name="git_m3_edit_connection" formatted="false">"Редагувати з’єднання"</string>
@@ -788,17 +788,17 @@
     <string name="git_m3_finishing_merge" formatted="false">"Завершення злиття…"</string>
     <string name="git_m3_folder_location" formatted="false">"Папка та її розташування"</string>
     <string name="git_m3_from" formatted="false">"Від"</string>
-    <string name="git_m3_from_remote">"↓%1$d з віддаленого"</string>
+    <string name="git_m3_from_remote">"↓%1$d з віддаленого репозиторію"</string>
     <string name="git_m3_from_who">" з %1$s"</string>
     <string name="git_m3_github" formatted="false">"GitHub"</string>
     <string name="git_m3_hand_edited_markers" formatted="false">"У файлі все ще є маркери конфлікту. Видаліть їх у редакторі, потім поверніться."</string>
     <string name="git_m3_hand_edited_ready" formatted="false">"Відредаговано вручну. Використайте ваш відредагований файл або виберіть одну сторону для заміни."</string>
     <string name="git_m3_how" formatted="false">"Як"</string>
     <string name="git_m3_in_sync" formatted="false">"Синхронізовано"</string>
-    <string name="git_m3_in_sync_headline" formatted="false">"Цей телефон відповідає віддаленому."</string>
-    <string name="git_m3_in_the_way" formatted="false">"На шляху"</string>
+    <string name="git_m3_in_sync_headline" formatted="false">"Цей телефон збігається з віддаленим репозиторієм."</string>
+    <string name="git_m3_in_the_way" formatted="false">"Заважає"</string>
     <string name="git_m3_in_this_vault" formatted="false">"У цьому сховищі"</string>
-    <string name="git_m3_its_remotes" formatted="false">"Його віддалені"</string>
+    <string name="git_m3_its_remotes" formatted="false">"Його віддалені репозиторії"</string>
     <string name="git_m3_keep_backup" formatted="false">"Збережіть перевірену резервну копію"</string>
     <string name="git_m3_keep_backup_sub" formatted="false">"копію та ZIP папки .git"</string>
     <string name="git_m3_keep_both" formatted="false">"Залишити обидва"</string>
@@ -818,10 +818,10 @@
     <string name="git_m3_merge_and_push" formatted="false">"Злити й надіслати"</string>
     <string name="git_m3_merge_author">"Автор злиття: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"Ваші коміти зберігають свої ID. Оскільки обидві сторони перемістилися, це створює коміт злиття. Файли, редаговані з обох сторін, можуть вимагати вашого вибору."</string>
-    <string name="git_m3_merge_current_body" formatted="false">"Обидві сторони збігаються. Злиттю нічого не загрожує."</string>
+    <string name="git_m3_merge_current_body" formatted="false">"Обидві сторони збігаються. Зливати нічого."</string>
     <string name="git_m3_merge_ff_body" formatted="false">"Перемістилася лише віддалена сторона, тож це швидко пересуває вашу гілку. Нових комітів не додано."</string>
     <string name="git_m3_merge_in_progress" formatted="false">"Злиття в процесі"</string>
-    <string name="git_m3_merge_into">"Злиття в %1$s"</string>
+    <string name="git_m3_merge_into">"Злити в %1$s"</string>
     <string name="git_m3_merge_locally" formatted="false">"Злити локально"</string>
     <string name="git_m3_merge_message">"Злити %1$s"</string>
     <string name="git_m3_merge_named">"Злити %1$s"</string>
@@ -834,13 +834,13 @@
     <string name="git_m3_merge_sub" formatted="false">"Отримати, переглянути, а потім злити"</string>
     <string name="git_m3_merging">"%1$s · злиття з %2$s"</string>
     <string name="git_m3_message_optional" formatted="false">"Повідомлення (необов’язково)"</string>
-    <string name="git_m3_more_files">"%1$d більше"</string>
+    <string name="git_m3_more_files">"Ще %1$d"</string>
     <string name="git_m3_move_repository" formatted="false">"Перемістити репозиторій"</string>
     <string name="git_m3_move_sub" formatted="false">"Виберіть нову папку"</string>
     <string name="git_m3_never_fetched" formatted="false">"ще не отримано"</string>
     <string name="git_m3_new_branch" formatted="false">"Нова гілка"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"Нова на віддаленому сервері"</string>
-    <string name="git_m3_new_on_remote_body">"Pull швидко оновлює %1$s, щоб відповідати. Нічого на цьому телефоні не загублено."</string>
+    <string name="git_m3_new_on_remote" formatted="false">"Нове у віддаленому репозиторії"</string>
+    <string name="git_m3_new_on_remote_body">"Pull виконає fast-forward %1$s до відповідності. Нічого на цьому телефоні не втратиться."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"У віддаленому репозиторії є коміти, яких у вас немає."</string>
     <string name="git_m3_new_tag" formatted="false">"Новий тег"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"Без резервної копії історія Git цього телефону видаляється назавжди. Коміти, що вже на GitHub, у безпеці."</string>
@@ -866,20 +866,20 @@
     <string name="git_m3_plain_folder">"%1$s тепер звичайна папка."</string>
     <string name="git_m3_plain_folder_body" formatted="false">"Ваші нотатки на тих самих місцях. GitSync.md більше не синхронізує цю папку."</string>
     <string name="git_m3_pop" formatted="false">"Витягнути"</string>
-    <string name="git_m3_pop_help" formatted="false">"Повертає зміни і видаляє відкладене."</string>
+    <string name="git_m3_pop_help" formatted="false">"Повертає зміни й видаляє stash."</string>
     <string name="git_m3_popped_toast">"Витягнуто %1$s. Ваші зміни повернуті."</string>
     <string name="git_m3_previously_added" formatted="false">"Додані раніше"</string>
-    <string name="git_m3_pull_n">"Потягніть ↓%1$d"</string>
+    <string name="git_m3_pull_n">"Pull ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Лише fast-forward"</string>
-    <string name="git_m3_pull_sub_blocked" formatted="false">"Тільки fast-forward. Зараз не можна: обидві сторони рухалися"</string>
-    <string name="git_m3_pulls_from">"%1$s тягне та відправляє"</string>
+    <string name="git_m3_pull_sub_blocked" formatted="false">"Лише fast-forward. Зараз неможливо: змінилися обидві сторони"</string>
+    <string name="git_m3_pulls_from">"%1$s синхронізується з"</string>
     <string name="git_m3_push" formatted="false">"Надіслати"</string>
-    <string name="git_m3_push_n">"Виштовхнути ↑%1$d"</string>
+    <string name="git_m3_push_n">"Push ↑%1$d"</string>
     <string name="git_m3_push_tag_cd">"Відправити %1$s на GitHub"</string>
     <string name="git_m3_push_to">"відправити на %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Готово до push"</string>
-    <string name="git_m3_ready_to_push_body">"Відправлення надсилає ваші коміти %1$d. Нічого на віддаленому не змінюється, поки вони не приймуть їх."</string>
-    <string name="git_m3_ready_to_push_headline" formatted="false">"Віддалений ще не бачив ваших комітів."</string>
+    <string name="git_m3_ready_to_push_body">"«Надіслати» передасть ваші коміти (%1$d). У віддаленому репозиторії нічого не зміниться, доки він їх не прийме."</string>
+    <string name="git_m3_ready_to_push_headline" formatted="false">"Віддалений репозиторій ще не бачив ваших комітів."</string>
     <string name="git_m3_rebase" formatted="false">"Rebase"</string>
     <string name="git_m3_rebase_abort_body">"Повертає %1$s назад на %2$s. Зміни та вибір вирішених конфліктів, зроблені під час цього rebase, відкидаються."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"Скасувати це перебазування?"</string>
@@ -887,12 +887,12 @@
     <string name="git_m3_rebase_aborted_headline" formatted="false">"Повернення до початкового стану."</string>
     <string name="git_m3_rebase_begin_title" formatted="false">"Переписати локальні коміти?"</string>
     <string name="git_m3_rebase_blocked_body" formatted="false">"Файли, які не знаходяться в Git, будуть перезаписані наступним комітом. Перемістіть їх у безпечне місце, оновіть, а потім спробуйте знову. Коміти, які вже відтворені, зберігаються."</string>
-    <string name="git_m3_rebase_blocked_headline" formatted="false">"Rebase очікує на заблокований checkout."</string>
+    <string name="git_m3_rebase_blocked_headline" formatted="false">"Rebase чекає: checkout заблоковано."</string>
     <string name="git_m3_rebase_conflicts">"Конфлікти · %1$d із %2$d вирішено"</string>
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"Rebase зупинився на файлах, змінених з обох сторін."</string>
     <string name="git_m3_rebase_done_headline" formatted="false">"Rebase завершено."</string>
     <string name="git_m3_rebase_in_progress" formatted="false">"Триває перебазування"</string>
-    <string name="git_m3_rebase_initial" formatted="false">"Спершу звантажте, щоб побачити, що пересунеться під час ребейзу."</string>
+    <string name="git_m3_rebase_initial" formatted="false">"Спершу виконайте Fetch, щоб побачити, що перемістить rebase."</string>
     <string name="git_m3_rebase_restored">"%1$s відновлено до %2$s · ↑%3$d ↓%4$d"</string>
     <string name="git_m3_rebase_review_body">"Відтворює ваші коміти поверх %1$s. Їхні ідентифікатори можуть змінитися. Merge-коміти зберігають свою форму. Нічого не відправляється."</string>
     <string name="git_m3_rebase_sides_note">"У ребейзі %1$s є «наш» для Git, а ваш %2$s — «їхній»."</string>
@@ -904,10 +904,10 @@
     <string name="git_m3_rebase_theirs">"Нове в %1$s · %2$d"</string>
     <string name="git_m3_rebase_yours">"Ваші коміти для відтворення · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"Оновити гілки"</string>
-    <string name="git_m3_remote" formatted="false">"Віддалений"</string>
+    <string name="git_m3_remote" formatted="false">"Віддалений репозиторій"</string>
     <string name="git_m3_remote_access">"отримати та надіслати · %1$s"</string>
-    <string name="git_m3_remote_pill" formatted="false">"віддалений"</string>
-    <string name="git_m3_remote_reading" formatted="false">"Зчитування віддаленого сховища цього сейфу…"</string>
+    <string name="git_m3_remote_pill" formatted="false">"віддалений репозиторій"</string>
+    <string name="git_m3_remote_reading" formatted="false">"Читання віддаленого репозиторію цього сховища…"</string>
     <string name="git_m3_remove" formatted="false">"Видалити"</string>
     <string name="git_m3_remove_from_app" formatted="false">"Прибрати із застосунку"</string>
     <string name="git_m3_remove_from_app_body" formatted="false">"Папка та її історія Git залишаються на цьому телефоні. Додайте її назад у будь-який час."</string>
@@ -916,7 +916,7 @@
     <string name="git_m3_remove_tracking_sub" formatted="false">"Зберігає ваші файли. Видаляє Git з цієї папки."</string>
     <string name="git_m3_replayed_commit" formatted="false">"відтворений коміт"</string>
     <string name="git_m3_replayed_label">"Повторено локальний коміт · %1$s"</string>
-    <string name="git_m3_resolve" formatted="false">"Розв\'язання"</string>
+    <string name="git_m3_resolve" formatted="false">"Розв’язати"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"Розв’язати конфлікт"</string>
     <string name="git_m3_result_current" formatted="false">"Нічого нового для злиття."</string>
     <string name="git_m3_result_current_kicker" formatted="false">"Актуально"</string>
@@ -936,15 +936,15 @@
     <string name="git_m3_saved" formatted="false">"Збережено"</string>
     <string name="git_m3_saved_in" formatted="false">"Збережено в"</string>
     <string name="git_m3_set_aside" formatted="false">"Відкласти"</string>
-    <string name="git_m3_set_upstream" formatted="false">"Встановити віддалену гілку"</string>
+    <string name="git_m3_set_upstream" formatted="false">"Задати відстежувану гілку"</string>
     <string name="git_m3_show_more">"Показати ще %1$d"</string>
     <string name="git_m3_skip_commit" formatted="false">"Пропустити коміт"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"Пропустити коміт…"</string>
-    <string name="git_m3_staged" formatted="false">"підготовлено"</string>
+    <string name="git_m3_staged" formatted="false">"в індексі"</string>
     <string name="git_m3_starts_from">"починається з %1$s на %2$s · ви залишаєтесь на %2$s"</string>
-    <string name="git_m3_stash_changes" formatted="false">"Зберегти зміни"</string>
-    <string name="git_m3_stash_explain">"Збереження ховає їх і скидає ваші файли до %1$s. Повернути їх можна будь-коли."</string>
-    <string name="git_m3_stash_local_note" formatted="false">"Збереження залишається на цьому телефоні. Вони ніколи не відправляються на GitHub."</string>
+    <string name="git_m3_stash_changes" formatted="false">"Зберегти в stash"</string>
+    <string name="git_m3_stash_explain">"Stash відкладає зміни й скидає ваші файли до %1$s. Повернути їх можна будь-коли."</string>
+    <string name="git_m3_stash_local_note" formatted="false">"Stash залишаються на цьому телефоні. Їх ніколи не надсилають на GitHub."</string>
     <string name="git_m3_stash_on">"На %1$s"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"Чим ви займалися?"</string>
     <string name="git_m3_stashed_older" formatted="false">"Старіший тепер stash@{1}."</string>
@@ -953,11 +953,11 @@
     <string name="git_m3_stays_on_disk" formatted="false">"Залишається на диску"</string>
     <string name="git_m3_stop_tracking" formatted="false">"Припинити відстеження…"</string>
     <string name="git_m3_strategy_always" formatted="false">"Завжди використовувати коміт злиття"</string>
-    <string name="git_m3_strategy_always_help">"Створює злитий коміт навіть тоді, коли %1$s просто може рухатися вперед."</string>
+    <string name="git_m3_strategy_always_help">"Створює коміт злиття, навіть якщо %1$s міг би просто пересунутися вперед."</string>
     <string name="git_m3_strategy_ff" formatted="false">"Лише fast-forward"</string>
     <string name="git_m3_strategy_ff_help">"Зливає лише тоді, коли %1$s безпосередньо попереду %2$s. Зберігає історію в прямій лінії."</string>
     <string name="git_m3_strategy_prefer" formatted="false">"Fast-forward, якщо можливо"</string>
-    <string name="git_m3_strategy_prefer_help">"Рухається вперед %1$s, коли це можливо. В іншому випадку створює злитий коміт."</string>
+    <string name="git_m3_strategy_prefer_help">"Пересуває %1$s уперед, коли це можливо. Інакше створює коміт злиття."</string>
     <string name="git_m3_subtitle">"%1$s · %2$s"</string>
     <string name="git_m3_switch" formatted="false">"Перемкнути"</string>
     <string name="git_m3_tag_kind_help" formatted="false">"З повідомленням він анотований. Залиште порожнім для легкого тегу."</string>
@@ -967,7 +967,7 @@
     <string name="git_m3_tag_target">"на %1$s · останнє на %2$s"</string>
     <string name="git_m3_tags" formatted="false">"Теги"</string>
     <string name="git_m3_tags_note" formatted="false">"Коміт і пуш не відправляють теги. Відправляйте кожен окремо, коли хочете бачити його на GitHub. Видалення видаляє тег тільки з цього телефону."</string>
-    <string name="git_m3_the_named_remote">"Віддалений %1$s"</string>
+    <string name="git_m3_the_named_remote">"Віддалений репозиторій %1$s"</string>
     <string name="git_m3_the_remote" formatted="false">"віддалений репозиторій"</string>
     <string name="git_m3_this_phone" formatted="false">"цей телефон"</string>
     <string name="git_m3_tracking">"відстеження %1$s"</string>
@@ -978,9 +978,9 @@
     <string name="git_m3_tracking_removed" formatted="false">"Відстеження видалено"</string>
     <string name="git_m3_tracking_removed_backup_toast" formatted="false">"Відстеження Git видалено. Перевірена резервна копія збережена."</string>
     <string name="git_m3_tracking_removed_kept" formatted="false">"Git вимкнено · робочі файли збережено"</string>
-    <string name="git_m3_tracking_review_body" formatted="false">"Ваші файли залишаються на місці. Копія їх історії Git видалена з цієї папки."</string>
-    <string name="git_m3_tracking_stale" formatted="false">"Папка змінилася після того, як ви її переглянули. Скасувати та переглянути знову."</string>
-    <string name="git_m3_uncommitted_plain_any" formatted="false">"Незавершені зміни у вигляді простих файлів"</string>
+    <string name="git_m3_tracking_review_body" formatted="false">"Ваші файли залишаються на місці. Копію їхньої історії, яку веде Git, буде прибрано з цієї папки."</string>
+    <string name="git_m3_tracking_stale" formatted="false">"Папка змінилася після того, як ви її переглянули. Скасуйте та перегляньте знову."</string>
+    <string name="git_m3_uncommitted_plain_any" formatted="false">"Незакомічені зміни у вигляді звичайних файлів"</string>
     <string name="git_m3_unresolved" formatted="false">"Не розв’язано"</string>
     <string name="git_m3_update" formatted="false">"оновити"</string>
     <string name="git_m3_upstream_body">"Виберіть, звідки %1$s отримує та куди відправляє. Файли, коміти та збережені підключення залишаються без змін."</string>
@@ -1073,7 +1073,7 @@
     <string name="help_email_copied" formatted="false">"Адресу підтримки скопійовано"</string>
     <string name="help_feedback" formatted="false">"Надіслати відгук"</string>
     <string name="help_open_failed" formatted="false">"Жоден застосунок не може відкрити це посилання. Можна скопіювати адресу підтримки."</string>
-    <string name="help_title" formatted="false">"— Допомога"</string>
+    <string name="help_title" formatted="false">"Довідка"</string>
     <string name="history_screen" formatted="false">"Історія"</string>
     <string name="http_transport_warning" formatted="false">"HTTP не зашифровано. Дані репозиторію, введене ім’я користувача або токен можуть бути прочитані під час передавання. За можливості використовуйте HTTPS."</string>
     <string name="l10n_a11y_pair">"%1$s, %2$s"</string>
@@ -1126,7 +1126,7 @@
     <string name="lfs_locks_check" formatted="false">"Перевірити власників блокувань"</string>
     <string name="lfs_locks_empty" formatted="false">"У цій гілці немає блокувань сервера."</string>
     <string name="lfs_locks_intro" formatted="false">"Перевірте власника на сервері перед зміною блокувань. Блокування змінює метадані сервера; локальні файли, зміни в індексі й коміти зберігаються."</string>
-    <string name="lfs_locks_list" formatted="false">"Список блокувань із доступом для читання"</string>
+    <string name="lfs_locks_list" formatted="false">"Показати блокування з доступом на читання"</string>
     <string name="lfs_locks_read_only" formatted="false">"Список лише для читання · власника не перевірено"</string>
     <string name="lfs_locks_refreshed" formatted="false">"Блокування сервера оновлено."</string>
     <string name="lfs_locks_remote">"Віддалений репозиторій: %1$s"</string>
@@ -1137,18 +1137,18 @@
     <string name="lfs_m3_allow_uploads" formatted="false">"Дозволити надсилання"</string>
     <string name="lfs_m3_apply_rules" formatted="false">"Застосувати правила"</string>
     <string name="lfs_m3_apply_tracking" formatted="false">"Застосувати вибір відстеження"</string>
-    <string name="lfs_m3_approval_scope" formatted="false">"Перевірте цю адресу у власника репозиторію. Затвердження охоплює лише цей репозиторій, віддалене сховище, кінцеву точку та напрямок на цьому телефоні."</string>
+    <string name="lfs_m3_approval_scope" formatted="false">"Перевірте цю адресу у власника репозиторію. Затвердження охоплює лише цей репозиторій, віддалений репозиторій, кінцеву точку та напрямок на цьому телефоні."</string>
     <string name="lfs_m3_approvals_title" formatted="false">"Дозволи для кінцевих точок LFS"</string>
     <string name="lfs_m3_attention" formatted="false">"Git LFS потребує уваги"</string>
     <string name="lfs_m3_auth_new" formatted="false">"Окремі ім’я користувача й токен"</string>
     <string name="lfs_m3_auth_reuse" formatted="false">"Використати збережені облікові дані кінцевої точки"</string>
-    <string name="lfs_m3_branch_remote">"%1$s · віддалене %2$s"</string>
+    <string name="lfs_m3_branch_remote">"%1$s · віддалений репозиторій %2$s"</string>
     <string name="lfs_m3_cache_missing" formatted="false">"Немає в кеші"</string>
     <string name="lfs_m3_cache_verified" formatted="false">"Перевірений кеш"</string>
     <string name="lfs_m3_cancel" formatted="false">"Скасувати"</string>
     <string name="lfs_m3_candidate_changed">"%1$s · змінено, ще не відстежується"</string>
     <string name="lfs_m3_candidate_new">"%1$s · нове, ще не відстежується"</string>
-    <string name="lfs_m3_check_ownership" formatted="false">"Перевірте власність"</string>
+    <string name="lfs_m3_check_ownership" formatted="false">"Перевірити власника"</string>
     <string name="lfs_m3_create_body" formatted="false">"Інші підключення бачать це як заблоковане, поки ви не звільните його. На цьому телефоні нічого не змінюється."</string>
     <string name="lfs_m3_download_body" formatted="false">"Цей репозиторій хоче завантажити вміст файлів із окремого LFS-сервера."</string>
     <string name="lfs_m3_download_missing" formatted="false">"Завантажити відсутній вміст"</string>
@@ -1159,15 +1159,15 @@
     <string name="lfs_m3_endpoint_auth" formatted="false">"Автентифікація кінцевої точки"</string>
     <string name="lfs_m3_endpoints_empty" formatted="false">"Немає схвалених власних кінцевих точок LFS"</string>
     <string name="lfs_m3_endpoints_intro" formatted="false">"Окремі сервери LFS, які можуть використовувати ваші репозиторії. Відкликання зупиняє майбутні передачі в цьому напрямку; все, що вже виконується, може завершитися."</string>
-    <string name="lfs_m3_endpoints_none" formatted="false">"Налаштування · немає схвалено"</string>
+    <string name="lfs_m3_endpoints_none" formatted="false">"Налаштування · нічого не схвалено"</string>
     <string name="lfs_m3_endpoints_title" formatted="false">"LFS кінцеві точки"</string>
     <string name="lfs_m3_error_changed" formatted="false">"Схвалення змінені під час перегляду. Перезавантажте їх і перегляньте передачу ще раз."</string>
     <string name="lfs_m3_ext_note_existing" formatted="false">"Файли, які вже мають власний вибір відстеження, зберігають його."</string>
     <string name="lfs_m3_ext_note_limits" formatted="false">"Ігноровані файли залишаються ігнорованими. Обмеження зберігання залежать від вашого хоста Git."</string>
-    <string name="lfs_m3_ext_note_stage" formatted="false">"Лише зміни .gitattributes. Стадіюйте файли, щоб перетворити їх на покажчики."</string>
+    <string name="lfs_m3_ext_note_stage" formatted="false">"Змінюється лише .gitattributes. Додайте файли до індексу, щоб перетворити їх на вказівники."</string>
     <string name="lfs_m3_ext_scope" formatted="false">"Покриває поточні та майбутні відповідні файли в кожній папці. Порівняння чутливе до регістру."</string>
     <string name="lfs_m3_ext_title" formatted="false">"Відстежувати відповідні розширення?"</string>
-    <string name="lfs_m3_extensions_updated" formatted="false">"Правила розширення оновлено. Стадія .gitattributes і файли, потім зафіксуйте коміт."</string>
+    <string name="lfs_m3_extensions_updated" formatted="false">"Правила розширень оновлено. Додайте .gitattributes і файли до індексу, а потім зробіть коміт."</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"Кінцева точка LFS"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Віддалений репозиторій Git"</string>
     <string name="lfs_m3_fact_repository" formatted="false">"Репозиторій"</string>
@@ -1175,7 +1175,7 @@
     <string name="lfs_m3_force_title" formatted="false">"Примусово зняти блокування іншого власника?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"Це видаляє блокування, утримуване іншим підключенням. Спочатку перевірте з його власником."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP незашифрований. Дані репозиторію та будь-яке ім’я користувача чи токен можуть бути прочитані під час передачі. Використовуйте HTTPS, коли це можливо."</string>
-    <string name="lfs_m3_keep_body" formatted="false">"Додає явні правила регулярних Git. Зміст потрапляє у ваші коміти. Файли більші за 100 МіБ все ще потребують LFS."</string>
+    <string name="lfs_m3_keep_body" formatted="false">"Додає явні правила звичайного Git. Вміст потрапляє у ваші коміти. Файли, більші за 100 МіБ, все ще потребують LFS."</string>
     <string name="lfs_m3_keep_git" formatted="false">"Залишати у звичайному Git"</string>
     <string name="lfs_m3_keep_title" formatted="false">"Залишити їх у звичайному Git?"</string>
     <string name="lfs_m3_list_read_only" formatted="false">"Список лише для читання"</string>
@@ -1184,12 +1184,12 @@
     <string name="lfs_m3_locked" formatted="false">"заблоковано"</string>
     <string name="lfs_m3_locked_on_server" formatted="false">"Заблоковано на сервері"</string>
     <string name="lfs_m3_locks_empty" formatted="false">"На цій гілці нічого не заблоковано."</string>
-    <string name="lfs_m3_locks_intro" formatted="false">"Перевірте власність, перш ніж змінювати блокування. Блокування зберігаються на сервері; ваші файли та коміти залишаються на місці."</string>
-    <string name="lfs_m3_match_extensions" formatted="false">"Відповідність розширень…"</string>
+    <string name="lfs_m3_locks_intro" formatted="false">"Перевірте, кому належить блокування, перш ніж його змінювати. Блокування зберігаються на сервері; ваші файли та коміти залишаються на місці."</string>
+    <string name="lfs_m3_match_extensions" formatted="false">"Вибрати за розширеннями…"</string>
     <string name="lfs_m3_needs_choice" formatted="false">"Потрібен вибір відстеження"</string>
     <string name="lfs_m3_no_lockable" formatted="false">"Немає розблокованих файлів, доступних для блокування."</string>
     <string name="lfs_m3_no_tracked" formatted="false">"Жодні файли ще не збережені в LFS на цій гілці."</string>
-    <string name="lfs_m3_not_shared" formatted="false">"Вхід у GitHub не поділяється з цим сервером. Окремі облікові дані зашифровані на цьому телефоні. Керуйте ними у Налаштування › LFS endpoints."</string>
+    <string name="lfs_m3_not_shared" formatted="false">"Ваш вхід у GitHub не передається цьому серверу. Окремі облікові дані зашифровано на цьому телефоні. Керуйте ними в розділі Налаштування › Кінцеві точки LFS."</string>
     <string name="lfs_m3_ok" formatted="false">"OK"</string>
     <string name="lfs_m3_owned_here" formatted="false">"Належить цьому підключенню"</string>
     <string name="lfs_m3_owner">"Власник: %1$s"</string>
@@ -1204,10 +1204,10 @@
     <string name="lfs_m3_reset_title" formatted="false">"Скинути всі схвалення кінцевих точок LFS?"</string>
     <string name="lfs_m3_review_changed" formatted="false">"Блокування змінилися після того, як ви відкрили це. Скасуйте і перевірте власність знову."</string>
     <string name="lfs_m3_revoke" formatted="false">"Відкликати"</string>
-    <string name="lfs_m3_revoke_download_body">"Майбутні завантаження з %1$s потребуватимуть нового перегляду. Схвалення завантаження та його збережені облікові дані залишаються."</string>
+    <string name="lfs_m3_revoke_download_body">"Майбутні завантаження з %1$s потребуватимуть нової перевірки. Схвалення на вивантаження та його збережені облікові дані залишаються."</string>
     <string name="lfs_m3_revoke_download_title" formatted="false">"Відкликати дозвіл на завантаження?"</string>
     <string name="lfs_m3_revoke_downloads" formatted="false">"Відкликати завантаження"</string>
-    <string name="lfs_m3_revoke_upload_body">"Майбутні завантаження до %1$s потребуватимуть нового перегляду. Схвалення завантаження та його збережені облікові дані залишаються."</string>
+    <string name="lfs_m3_revoke_upload_body">"Майбутні вивантаження на %1$s потребуватимуть нової перевірки. Схвалення на завантаження та його збережені облікові дані залишаються."</string>
     <string name="lfs_m3_revoke_upload_title" formatted="false">"Відкликати дозвіл на надсилання?"</string>
     <string name="lfs_m3_revoke_uploads" formatted="false">"Відкликати надсилання"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Список лише для читання · власність не підтверджена"</string>
@@ -1226,13 +1226,13 @@
     <string name="lfs_m3_tab_files" formatted="false">"Файли"</string>
     <string name="lfs_m3_tab_locks" formatted="false">"Блокування"</string>
     <string name="lfs_m3_title" formatted="false">"Великі файли"</string>
-    <string name="lfs_m3_track_body" formatted="false">"Додає точні правила шляху LFS для наведених нижче файлів. Обмеження на зберігання та пропускну здатність залежать від вашого хоста Git. Спершу підготуйте зміни, а потім зробіть коміт."</string>
+    <string name="lfs_m3_track_body" formatted="false">"Додає точні правила шляху LFS для наведених нижче файлів. Обмеження на зберігання та пропускну здатність залежать від вашого хоста Git. Додайте зміни до індексу, а потім зробіть коміт."</string>
     <string name="lfs_m3_track_title" formatted="false">"Використовувати LFS для цих файлів?"</string>
     <string name="lfs_m3_tracked_files" formatted="false">"Відстежувані файли"</string>
-    <string name="lfs_m3_tracking_caption" formatted="false">"Лише .gitattributes змінюється. Ваші файли залишаються на місці, поки ви їх не підготуєте."</string>
-    <string name="lfs_m3_tracking_updated" formatted="false">"Правила відстеження оновлено. Підготуйте .gitattributes та файли, потім виконайте коміт."</string>
+    <string name="lfs_m3_tracking_caption" formatted="false">"Змінюється лише .gitattributes. Ваші файли залишаються на місці, доки ви не додасте їх до індексу."</string>
+    <string name="lfs_m3_tracking_updated" formatted="false">"Правила відстеження оновлено. Додайте .gitattributes і файли до індексу, а потім зробіть коміт."</string>
     <string name="lfs_m3_unsupported" formatted="false">"Цей сервер не підтримує блокування Git LFS."</string>
-    <string name="lfs_m3_upload_body" formatted="false">"Це сховище хоче надіслати вміст файлів на окремий LFS сервер."</string>
+    <string name="lfs_m3_upload_body" formatted="false">"Цей репозиторій хоче надіслати вміст файлів на окремий LFS-сервер."</string>
     <string name="lfs_m3_upload_title" formatted="false">"Дозволити надсилання LFS?"</string>
     <string name="lfs_m3_uploads" formatted="false">"Завантаження"</string>
     <string name="lfs_m3_username" formatted="false">"Ім’я користувача кінцевої точки LFS"</string>
@@ -1263,9 +1263,9 @@
     <string name="m3home_badge_to_pull">"↓%1$d для pull"</string>
     <string name="m3home_badge_to_push">"↑%1$d для push"</string>
     <string name="m3home_badge_unreadable" formatted="false">"Не можу прочитати"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub — рахунок"</string>
+    <string name="m3home_cred_github" formatted="false">"Обліковий запис GitHub"</string>
     <string name="m3home_cred_local" formatted="false">"на цьому телефоні"</string>
-    <string name="m3home_cred_public" formatted="false">"– публічний"</string>
+    <string name="m3home_cred_public" formatted="false">"публічний"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH ключ"</string>
     <string name="m3home_cred_token" formatted="false">"токен"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Телефон та GitHub, синхронізація ще не потрібна"</string>
@@ -1274,7 +1274,7 @@
     <string name="m3home_empty_title" formatted="false">"Сховищ поки немає."</string>
     <string name="m3home_filter_all">"Усі (%1$d)"</string>
     <string name="m3home_filter_attention">"Увага: %1$d"</string>
-    <string name="m3home_filter_empty_attention" formatted="false">"Вам нічого не потрібно. Кожен сейф синхронізовано."</string>
+    <string name="m3home_filter_empty_attention" formatted="false">"Ніщо не потребує вашої уваги. Усі сховища синхронізовано."</string>
     <string name="m3home_filter_empty_pinned" formatted="false">"Поки немає закріплених сховищ. Натисніть і тримайте сховище та виберіть «Закріпити вгорі»."</string>
     <string name="m3home_filter_pinned" formatted="false">"Закріплено"</string>
     <string name="m3home_headline_ready_accent" formatted="false">"синхронізовано."</string>
@@ -1288,7 +1288,7 @@
     <string name="m3home_meta_not_synced" formatted="false">"ще не синхронізовано"</string>
     <string name="m3home_meta_unreadable" formatted="false">"не вдалося прочитати цю папку"</string>
     <string name="m3home_offline_accent" formatted="false">"Ми надолужимо."</string>
-    <string name="m3home_offline_fab" formatted="false">"Синхронізація онлайн"</string>
+    <string name="m3home_offline_fab" formatted="false">"Синхронізується, коли з’явиться мережа"</string>
     <string name="m3home_offline_headline" formatted="false">"Пишіть далі."</string>
     <string name="m3home_offline_last_known" formatted="false">"останнє відоме: синхронізовано"</string>
     <string name="m3home_offline_last_known_behind">"останнє відоме: ↓%1$d"</string>
@@ -1310,7 +1310,7 @@
     <string name="m3home_pinned" formatted="false">"Закріплено"</string>
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"Телефон"</string>
-    <string name="m3home_rail_remote" formatted="false">"Віддалений"</string>
+    <string name="m3home_rail_remote" formatted="false">"Віддалений репозиторій"</string>
     <string name="m3home_remove" formatted="false">"Видалити з GitSync.md"</string>
     <string name="m3home_row_actions" formatted="false">"Дії зі сховищем"</string>
     <string name="m3home_session_dismiss" formatted="false">"Закрити"</string>
@@ -1327,17 +1327,17 @@
     <string name="m3home_start_with" formatted="false">"Почати з"</string>
     <string name="m3home_sync_all" formatted="false">"Синхронізувати все"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
-    <string name="m3home_sync_busy" formatted="false">"Pull all вже запущено. Спробуйте знову, коли завершиться."</string>
+    <string name="m3home_sync_busy" formatted="false">"«Pull усіх» уже виконується. Спробуйте знову, коли виконання завершиться."</string>
     <string name="m3home_sync_done">"Синхронізовано · витягнуто %1$d · надіслано %2$d"</string>
     <string name="m3home_sync_failed">"Не вдалося синхронізувати %1$s"</string>
     <string name="m3home_sync_start_failed" formatted="false">"Не вдалося запустити Sync all. Перевірте свій список сховищ у Налаштуваннях."</string>
     <string name="m3home_syncing" formatted="false">"синхронізація"</string>
     <string name="m3home_syncing_meta">"%1$d з %2$d"</string>
     <string name="m3home_time_days">"%1$d дн. тому"</string>
-    <string name="m3home_time_hours">"%1$dh тому"</string>
+    <string name="m3home_time_hours">"%1$d год тому"</string>
     <string name="m3home_time_minutes_long">"%1$d хв тому"</string>
-    <string name="m3home_time_minutes_short">"%1$dm тому"</string>
-    <string name="m3home_time_now" formatted="false">"— зараз"</string>
+    <string name="m3home_time_minutes_short">"%1$d хв тому"</string>
+    <string name="m3home_time_now" formatted="false">"щойно"</string>
     <string name="m3home_time_yesterday" formatted="false">"учора"</string>
     <string name="m3home_unpin" formatted="false">"Відкріпити"</string>
     <string name="modified" formatted="false">"Змінено"</string>
@@ -1444,7 +1444,7 @@
     <string name="paywall_unreachable_auth" formatted="false">"Віддалений репозиторій відхилив ці облікові дані. Перевірте спосіб входу, а потім перевірте ще раз."</string>
     <string name="paywall_unreachable_network" formatted="false">"GitSync.md не вдалося зв’язатися з віддаленим репозиторієм. Перевірте адресу й підключення, а потім перевірте ще раз."</string>
     <string name="paywall_unreachable_not_found" formatted="false">"За цією адресою немає репозиторію. Перевірте URL, а потім перевірте ще раз."</string>
-    <string name="publication_accounts" formatted="false">"GitHub — рахунок"</string>
+    <string name="publication_accounts" formatted="false">"Обліковий запис GitHub"</string>
     <string name="publication_adopt" formatted="false">"Використати репозиторій"</string>
     <string name="publication_adopt_title" formatted="false">"Використати цей репозиторій?"</string>
     <string name="publication_adopt_warning">"У GitHub є %1$s/%2$s (%3$s), ідентифікатор репозиторію %4$d. Збіг назви не доводить, що його створила ця спроба. Використати цей порожній репозиторій для збереженого коміту?\n\n%5$s"</string>
@@ -1462,7 +1462,7 @@
     <string name="publication_prepare_title" formatted="false">"Підготувати цей знімок?"</string>
     <string name="publication_prepare_warning" formatted="false">"Буде створено метадані Git і локальний коміт лише з вибраними файлами. Робочі файли залишаються на місці. Виключені файли отримують локальні правила ігнорування. Репозиторій GitHub ще не створюється. Вибір файлів, автор і обліковий запис фіксуються з початком підготовки. Назву й видимість можна змінювати до початку створення репозиторію."</string>
     <string name="publication_private_label" formatted="false">"приватний"</string>
-    <string name="publication_public_label" formatted="false">"– публічний"</string>
+    <string name="publication_public_label" formatted="false">"публічний"</string>
     <string name="publication_save_close" formatted="false">"Зберегти й вийти"</string>
     <string name="publication_save_destination" formatted="false">"Зберегти призначення"</string>
     <string name="publication_sensitive_title" formatted="false">"Додати конфіденційний файл?"</string>
@@ -1477,62 +1477,62 @@
     <string name="publication_work_save" formatted="false">"Збереження перевірки…"</string>
     <string name="pull_all_attention" formatted="false">"Pull завершено; частину вмісту LFS ще потрібно завантажити. Відкрийте Git LFS для повтору."</string>
     <string name="pull_all_back" formatted="false">"Назад"</string>
-    <string name="pull_all_background_attention" formatted="false">"Отримати все потребує уваги. Торкніться, щоб переглянути збережене зведення."</string>
-    <string name="pull_all_background_busy" formatted="false">"Отримати все вже виконується. Відкрийте Отримати все, щоб зупинити виконання чи переглянути перебіг."</string>
-    <string name="pull_all_background_complete" formatted="false">"Отримати все завершено. Перегляньте збережене зведення."</string>
+    <string name="pull_all_background_attention" formatted="false">"«Pull усіх» потребує уваги. Торкніться, щоб переглянути збережене зведення."</string>
+    <string name="pull_all_background_busy" formatted="false">"«Pull усіх» уже виконується. Відкрийте «Pull усіх», щоб зупинити виконання чи переглянути перебіг."</string>
+    <string name="pull_all_background_complete" formatted="false">"«Pull усіх» завершено. Перегляньте збережене зведення."</string>
     <string name="pull_all_background_counts">"Оновлено: %1$d · Актуально: %2$d · LFS потребує уваги: %3$d · Заблоковано: %4$d · Помилки: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"Отримати все виконується без відкриття застосунку. Виберіть Зупинити, щоб не запускати решту репозиторіїв."</string>
-    <string name="pull_all_background_title" formatted="false">"Отримати все у фоні"</string>
+    <string name="pull_all_background_running" formatted="false">"«Pull усіх» виконується без відкриття застосунку. Виберіть Зупинити, щоб не запускати решту репозиторіїв."</string>
+    <string name="pull_all_background_title" formatted="false">"Pull усіх у фоні"</string>
     <string name="pull_all_current" formatted="false">"Немає вхідних змін"</string>
     <string name="pull_all_empty" formatted="false">"Немає локальних репозиторіїв для отримання змін. Спочатку клонуйте або імпортуйте репозиторій."</string>
-    <string name="pull_all_failed" formatted="false">"Не вдалося запустити Отримати все. Перевірте налаштування репозиторіїв і спробуйте знову."</string>
+    <string name="pull_all_failed" formatted="false">"Не вдалося запустити «Pull усіх». Перевірте налаштування репозиторіїв і спробуйте знову."</string>
     <string name="pull_all_progress">"Перевірено репозиторіїв: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Зупинити отримання"</string>
+    <string name="pull_all_stop" formatted="false">"Зупинити Pull усіх"</string>
     <string name="pull_all_stopping" formatted="false">"Зупинка після поточної операції…"</string>
-    <string name="pull_all_title" formatted="false">"Отримати все"</string>
+    <string name="pull_all_title" formatted="false">"Pull усіх"</string>
     <string name="pull_all_widget_description" formatted="false">"Отримує оновлення й виконує fast-forward усіх локальних репозиторіїв без відкриття GitSync.md."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Лише отримання й fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
-    <string name="pullall_m3_again" formatted="false">"Отримати все знову"</string>
-    <string name="pullall_m3_attention_blocked" formatted="false">"Залишено без змін. Спершу зафіксуйте або сховайте локальні зміни."</string>
-    <string name="pullall_m3_attention_failed" formatted="false">"Неможливо безпечно завантажити. Перевірте з\'єднання та доступ до папки."</string>
-    <string name="pullall_m3_attention_lfs" formatted="false">"Завантажено. Деякі файли Git LFS ще потребують завантаження."</string>
-    <string name="pullall_m3_background" formatted="false">"Отримати все у фоні"</string>
-    <string name="pullall_m3_blocked" formatted="false">"Залишено без змін. Спершу зафіксуйте або сховайте локальні зміни, або завершіть відкриту операцію Git, потім повторіть."</string>
+    <string name="pullall_m3_again" formatted="false">"Pull усіх знову"</string>
+    <string name="pullall_m3_attention_blocked" formatted="false">"Залишено без змін. Спершу зробіть коміт або приберіть локальні зміни в stash."</string>
+    <string name="pullall_m3_attention_failed" formatted="false">"Не вдалося безпечно виконати pull. Перевірте з’єднання та доступ до папки."</string>
+    <string name="pullall_m3_attention_lfs" formatted="false">"Pull виконано. Деякі файли Git LFS ще потрібно завантажити."</string>
+    <string name="pullall_m3_background" formatted="false">"Pull усіх у фоні"</string>
+    <string name="pullall_m3_blocked" formatted="false">"Залишено без змін. Спершу зробіть коміт або приберіть локальні зміни в stash, або завершіть відкриту операцію Git, потім повторіть."</string>
     <string name="pullall_m3_clear" formatted="false">"Очистити фонове зведення"</string>
-    <string name="pullall_m3_clear_body" formatted="false">"Це видаляє останнє резюме фону. Ваші сховища та налаштування залишаються без змін. Перервану роботу не буде відновлено автоматично."</string>
+    <string name="pullall_m3_clear_body" formatted="false">"Це видалить останнє зведення фонової роботи. Ваші сховища та налаштування залишаться без змін. Перервану роботу не буде відновлено автоматично."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"Очистити резюме"</string>
-    <string name="pullall_m3_clear_title" formatted="false">"Очистити резюме фону?"</string>
-    <string name="pullall_m3_complete" formatted="false">"Отримати все завершено. Перегляньте збережене зведення."</string>
+    <string name="pullall_m3_clear_title" formatted="false">"Очистити фонове зведення?"</string>
+    <string name="pullall_m3_complete" formatted="false">"«Pull усіх» завершено. Перегляньте збережене зведення."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Це не змінилося. Знову відкрийте цей екран і спробуйте ще раз."</string>
-    <string name="pullall_m3_counts">"Оновлено %1$d · Поточний %2$d · LFS %3$d · Заблоковано %4$d · Не вдалося %5$d"</string>
+    <string name="pullall_m3_counts">"Оновлено %1$d · Актуально %2$d · LFS %3$d · Заблоковано %4$d · Не вдалося %5$d"</string>
     <string name="pullall_m3_current" formatted="false">"Немає вхідних змін"</string>
-    <string name="pullall_m3_empty" formatted="false">"Ще немає сховищ для витягування. Спершу клонуте або додайте одне."</string>
-    <string name="pullall_m3_failed" formatted="false">"Витягування всіх зупинено через помилку. Деякі витягування могли закінчитись. Перевірте резюме та кожне сховище перед повторним запуском."</string>
-    <string name="pullall_m3_help" formatted="false">"Додайте віджет «Витягти все» на головний екран або плитку в швидких налаштуваннях. Обидва запускаються один раз без відкриття додатка. Поверніться сюди, щоб побачити, що сталося."</string>
-    <string name="pullall_m3_interrupted" formatted="false">"Витягування всього було перервано і не запуститься автоматично. Можливе попереднє завершення одного з витягувань. Перевірте кожне сховище перед повторним запуском."</string>
-    <string name="pullall_m3_item_failed" formatted="false">"Не вдалося безпечно витягнути. Перевірте з’єднання та доступ до папки, а потім перегляньте Git на наявність розбіжностей."</string>
-    <string name="pullall_m3_lfs" formatted="false">"Витягнуто. Деякі файли Git LFS ще потрібно завантажити. Відкрийте Git LFS, щоб спробувати знову."</string>
+    <string name="pullall_m3_empty" formatted="false">"Ще немає сховищ для pull. Спершу клонуйте або додайте одне."</string>
+    <string name="pullall_m3_failed" formatted="false">"«Pull усіх» зупинено через помилку. Деякі pull могли завершитися. Перевірте зведення та кожне сховище перед повторним запуском."</string>
+    <string name="pullall_m3_help" formatted="false">"Додайте віджет «Pull усіх» на головний екран або плитку в швидких налаштуваннях. Обидва запускаються один раз без відкриття застосунку. Поверніться сюди, щоб побачити, що сталося."</string>
+    <string name="pullall_m3_interrupted" formatted="false">"«Pull усіх» було перервано, і він не запуститься автоматично. Можливо, якийсь pull встиг завершитися. Перевірте кожне сховище перед повторним запуском."</string>
+    <string name="pullall_m3_item_failed" formatted="false">"Не вдалося безпечно виконати pull. Перевірте з’єднання та доступ до папки, а потім перегляньте Git на наявність розбіжностей."</string>
+    <string name="pullall_m3_lfs" formatted="false">"Pull виконано. Деякі файли Git LFS ще потрібно завантажити. Відкрийте Git LFS, щоб спробувати знову."</string>
     <string name="pullall_m3_not_run" formatted="false">"Не запускалося"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Прогрес витягування всього"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Перебіг pull усіх репозиторіїв"</string>
     <string name="pullall_m3_pulling" formatted="false">"Виконується pull…"</string>
-    <string name="pullall_m3_running" formatted="false">"Витягування всього виконується без відкриття додатка. Решта зупиняється, коли ви натискаєте «Зупинити»."</string>
-    <string name="pullall_m3_scope" formatted="false">"Отримайте та перемотайте вперед усі сховища на цьому телефоні. Витягніть всі неопубліковані стадії, коміти або натисніть ваші зміни."</string>
+    <string name="pullall_m3_running" formatted="false">"«Pull усіх» виконується без відкриття застосунку. Решта зупиняється, коли ви натискаєте «Зупинити»."</string>
+    <string name="pullall_m3_scope" formatted="false">"Виконує fetch і fast-forward усіх сховищ на цьому телефоні. «Pull усіх» ніколи не індексує, не комітить і не надсилає ваші зміни."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"ярлик"</string>
     <string name="pullall_m3_source_tile" formatted="false">"плитка"</string>
     <string name="pullall_m3_source_widget" formatted="false">"віджет"</string>
-    <string name="pullall_m3_start" formatted="false">"«Виконати всі операції»"</string>
-    <string name="pullall_m3_start_failed" formatted="false">"Не вдалося витягти все. Перевірте налаштування сховища і спробуйте ще раз."</string>
-    <string name="pullall_m3_stop" formatted="false">"Зупинити отримання"</string>
-    <string name="pullall_m3_stopped" formatted="false">"Зупинено. Можливо, витягування сховища, яке вже виконувалося, завершилось, тому перевірте його стан перед повторною спробою. Інші не були запущені."</string>
+    <string name="pullall_m3_start" formatted="false">"Pull усіх"</string>
+    <string name="pullall_m3_start_failed" formatted="false">"Не вдалося запустити «Pull усіх». Перевірте налаштування сховища і спробуйте ще раз."</string>
+    <string name="pullall_m3_stop" formatted="false">"Зупинити Pull усіх"</string>
+    <string name="pullall_m3_stopped" formatted="false">"Зупинено. Уже запущений pull сховища міг завершитися, тому перевірте його стан перед повторною спробою. Інші не були запущені."</string>
     <string name="pullall_m3_stopping" formatted="false">"Зупинка після цього сховища…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Віджет та плитка швидких налаштувань"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nВитягти все"</string>
-    <string name="pullall_m3_title" formatted="false">"«Виконати всі операції»"</string>
-    <string name="pullall_m3_unreadable" formatted="false">"Збережене резюме фону не може бути прочитане і збережене. Очистіть його перед тим, як почати іншого фоновий запуск."</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nPull усіх"</string>
+    <string name="pullall_m3_title" formatted="false">"Pull усіх"</string>
+    <string name="pullall_m3_unreadable" formatted="false">"Збережене зведення фонової роботи не вдається прочитати, тому його залишено. Очистіть його, перш ніж почати новий фоновий запуск."</string>
     <string name="pullall_m3_updated" formatted="false">"Оновлено з віддаленого репозиторію"</string>
     <string name="pullall_m3_when_source">"%1$s · від %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"«Виконати всі операції»"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Pull усіх"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Лише отримання й fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Усі репозиторії, зокрема майбутні"</string>
     <string name="push_cancelled" formatted="false">"Підключення до GitHub скасовано."</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"Застосунок GitHub уже встановлено?"</string>
     <string name="push_existing_account" formatted="false">"Ім’я користувача або організація GitHub"</string>
     <string name="push_existing_connect" formatted="false">"Під’єднати наявне встановлення"</string>
-    <string name="push_failed" formatted="false">"Синхронізація через push-сповіщення не змогла завершити цю дію. Перевірте сповіщення, мережеве з’єднання та доступ до GitHub, а потім оновіть підключення. Локальні файли збережено."</string>
+    <string name="push_failed" formatted="false">"Push Sync не вдалося завершити цю дію. Перевірте сповіщення, мережеве з’єднання та доступ до GitHub, а потім оновіть підключення. Локальні файли збережено."</string>
     <string name="push_link" formatted="false">"Підключити GitHub"</string>
     <string name="push_manage_github" formatted="false">"Керувати на GitHub"</string>
     <string name="push_no_connections" formatted="false">"Підключіть обліковий запис або організацію GitHub, щоб вибрати репозиторії, які можуть надсилати оновлення."</string>
@@ -1557,11 +1557,11 @@
     <string name="push_result">"Перевірено: %1$d · Оновлено: %2$d · Потребують перевірки: %3$d"</string>
     <string name="push_result_current" formatted="false">"Уже актуально"</string>
     <string name="push_result_review" formatted="false">"Потребує перевірки перед оновленням"</string>
-    <string name="push_scope" formatted="false">"Підключіть застосунок GitHub від GitSync.md, щоб отримувати оновлення репозиторіїв. Відповідні робочі копії без локальних змін можуть отримувати оновлення та виконувати fast-forward у фоні. Торкніться сповіщення, щоб перевірити знову. Синхронізація через push-сповіщення ніколи не створює комітів, не надсилає змін і не перемикає гілки; локальні зміни та розбіжні історії потребують вашої перевірки."</string>
+    <string name="push_scope" formatted="false">"Підключіть застосунок GitHub від GitSync.md, щоб отримувати оновлення репозиторіїв. Відповідні робочі копії без локальних змін можуть отримувати оновлення та виконувати fast-forward у фоні. Торкніться сповіщення, щоб перевірити знову. Push Sync ніколи не створює комітів, не надсилає змін і не перемикає гілки; локальні зміни та розбіжні історії потребують вашої перевірки."</string>
     <string name="push_selected_repositories" formatted="false">"Вибрані репозиторії"</string>
     <string name="push_stopped" formatted="false">"Цю перевірку зупинено. Дії, вже передані до Git, могли завершитися; перевірте репозиторій перед повторною спробою."</string>
     <string name="push_suspended" formatted="false">"Доступ до GitHub призупинено"</string>
-    <string name="push_title" formatted="false">"Синхронізація через push-сповіщення"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"Push-сповіщення недоступні в цій збірці."</string>
     <string name="push_unlink" formatted="false">"Видалити підключення"</string>
     <string name="push_unlink_scope" formatted="false">"Видалити маршрутизацію синхронізації через push-сповіщення для цієї інсталяції GitHub на цьому пристрої? Це не видаляє застосунок GitHub. Скористайтеся пунктом Керувати на GitHub, щоб змінити його доступ до репозиторіїв або видалити його."</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"Виключає поточний коміт із перенесення. Перевірте його зміни перед пропуском: це може прибрати локальну роботу з підсумкової історії."</string>
     <string name="rebase_use_local" formatted="false">"Використати локальний коміт"</string>
     <string name="rebase_use_upstream" formatted="false">"Використати відстежувану гілку"</string>
-    <string name="remote_address_formats" formatted="false">": використовуйте HTTP/HTTPS. SSH, git://, file://, або власник/репозиторій."</string>
+    <string name="remote_address_formats" formatted="false">"Використовуйте HTTP, HTTPS, SSH, git://, file:// або owner/repo."</string>
     <string name="remote_merge_counts">"Локальні коміти: %1$d · Вхідні коміти: %2$d"</string>
     <string name="remote_merge_destination">"До локальної гілки: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"Завершення дії Git…"</string>
@@ -1591,7 +1591,7 @@
     <string name="repository_actions_changes">"Змінені шляхи: %1$d"</string>
     <string name="repository_actions_confirm" formatted="false">"Виконати один раз"</string>
     <string name="repository_actions_destination">"Відстежувана гілка: %1$s / %2$s"</string>
-    <string name="repository_actions_destination_none" formatted="false">"Джерело: відсутнє"</string>
+    <string name="repository_actions_destination_none" formatted="false">"Відстежувана гілка: немає"</string>
     <string name="repository_actions_dirty" formatted="false">"Локальні зміни заважають отримати вхідні коміти. Спершу зробіть коміт або збережіть зміни в stash."</string>
     <string name="repository_actions_diverged" formatted="false">"Локальна й віддалена історії розійшлися. Явно виберіть merge або rebase в елементах керування Git."</string>
     <string name="repository_actions_failed" formatted="false">"Не вдалося завершити дію. Перевірте з’єднання, обліковий запис, довіру й доступ до папки, а потім поточний стан перед повторною спробою."</string>
@@ -1640,21 +1640,21 @@
     <string name="repository_shortcut_inactive" formatted="false">"Неактивний. Підтвердження на головному екрані може очікуватися або дозвіл відкликано."</string>
     <string name="repository_shortcut_manage" formatted="false">"Ярлики головного екрана"</string>
     <string name="repository_shortcut_refresh" formatted="false">"Оновити ярлики"</string>
-    <string name="repository_shortcut_request" formatted="false">"Запросити ярлик"</string>
+    <string name="repository_shortcut_request" formatted="false">"Запитати ярлик"</string>
     <string name="repository_shortcut_requested" formatted="false">"Ярлик запрошено. Підтвердьте його на головному екрані, а потім оновіть ярлики, щоб перевірити стан."</string>
     <string name="repository_shortcut_revoke" formatted="false">"Відкликати дозвіл"</string>
     <string name="repository_shortcut_revoke_scope" formatted="false">"Цей ярлик припинить виконувати дії Git. Його значок на головному екрані може залишатися вимкненим, доки ви його не видалите. Новий ярлик потребує нового підтвердження."</string>
     <string name="repository_shortcut_revoked" formatted="false">"Дозвіл ярлика відкликано"</string>
     <string name="repository_shortcut_unsupported" formatted="false">"Головний екран не зміг прийняти цей запит ярлика. Скористайтеся діями на цьому екрані."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Не записано"</string>
-    <string name="resolve_local_action" formatted="false">"Розв\'язання"</string>
-    <string name="resolve_local_body" formatted="false">"Ми заховатимемо ваші місцеві зміни, а потім об\'єднаємо їх із дистанційним репозиторієм. Якщо виникнуть конфлікти, ви можете їх вирішити на наступному екрані."</string>
-    <string name="resolve_local_commit_merge" formatted="false">": Коміт та об\'єднання"</string>
-    <string name="resolve_local_committing" formatted="false">"Фіксація локальних змін…"</string>
+    <string name="resolve_local_action" formatted="false">"Розв’язати"</string>
+    <string name="resolve_local_body" formatted="false">"Ми створимо коміт ваших локальних змін, а потім об’єднаємо їх із віддаленим репозиторієм. Якщо виникнуть конфлікти, ви зможете вирішити їх на наступному екрані."</string>
+    <string name="resolve_local_commit_merge" formatted="false">"Коміт і злиття"</string>
+    <string name="resolve_local_committing" formatted="false">"Коміт локальних змін…"</string>
     <string name="resolve_local_default_message" formatted="false">"Місцеві зміни з GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"– повідомлення про комітинг"</string>
+    <string name="resolve_local_message_label" formatted="false">"Повідомлення коміту"</string>
     <string name="resolve_local_superseded" formatted="false">"Вибраний репозиторій змінено. Перевірте локальні зміни ще раз."</string>
-    <string name="resolve_local_title" formatted="false">": місцеві зміни блокують цей запит."</string>
+    <string name="resolve_local_title" formatted="false">"Локальні правки блокують pull"</string>
     <string name="settings_folder_unavailable" formatted="false">"Доступ до папки потребує уваги"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"Облікові записи GitHub"</string>
@@ -1663,26 +1663,26 @@
     <string name="settings_m3_author_account_meta_global">"%1$s · ще не збережено за замовчуванням"</string>
     <string name="settings_m3_author_changed" formatted="false">"Цього автора було змінено поза GitSync.md, можливо, Git на вашому Mac. Перезавантажте, щоб побачити, що він каже зараз."</string>
     <string name="settings_m3_author_default" formatted="false">"ЗА ЗАМОВЧУВАННЯМ"</string>
-    <string name="settings_m3_author_email" formatted="false">"Ел. пошта автора"</string>
+    <string name="settings_m3_author_email" formatted="false">"Email автора"</string>
     <string name="settings_m3_author_from_account" formatted="false">"З вашого облікового запису GitHub"</string>
     <string name="settings_m3_author_global_subtitle" formatted="false">"Кожне сховище без власного автора"</string>
     <string name="settings_m3_author_help_changed" formatted="false">"Перезавантажте перед збереженням, або ви заміните нового автора."</string>
-    <string name="settings_m3_author_help_match" formatted="false">"Зіставте електронну адресу, яку використовує Git на вашому Mac, щоб обидві відображалися як ви."</string>
+    <string name="settings_m3_author_help_match" formatted="false">"Укажіть ту саму електронну адресу, яку Git використовує на вашому Mac, щоб в обох випадках автором були ви."</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"Приватна адреса GitHub, щоб ваша справжня електронна пошта залишалася прихованою."</string>
     <string name="settings_m3_author_intro" formatted="false">"Нові коміти в цьому сховищі використовують це ім\'я та електронну адресу. Коміти, які ви вже зробили, зберігають свого автора."</string>
-    <string name="settings_m3_author_intro_global" formatted="false">"Нові коміти у ваших сейфах використовують це ім’я та електронну пошту, якщо сейф сам не зберігає своїх. Коміти, які ви вже зробили, зберігають свого автора."</string>
+    <string name="settings_m3_author_intro_global" formatted="false">"Нові коміти у ваших сховищах використовують це ім’я та електронну пошту, якщо сховище не зберігає власні. Коміти, які ви вже зробили, зберігають свого автора."</string>
     <string name="settings_m3_author_name" formatted="false">"Ім\'я автора"</string>
     <string name="settings_m3_author_override" formatted="false">"Перевизначити"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"Оновлення з GitSync.md"</string>
     <string name="settings_m3_author_preview_meta">"%1$s &lt;%2$s&gt; · зараз"</string>
-    <string name="settings_m3_author_preview_title" formatted="false">"Ваш наступний коміт прочитається"</string>
+    <string name="settings_m3_author_preview_title" formatted="false">"Ваш наступний коміт матиме вигляд"</string>
     <string name="settings_m3_author_reading" formatted="false">"Читання конфігурації Git цього сховища…"</string>
     <string name="settings_m3_author_save" formatted="false">"Зберегти автора"</string>
     <string name="settings_m3_author_save_note" formatted="false">"Збереження закриває цю сторінку. Нічого не комітовано."</string>
     <string name="settings_m3_author_saved_global" formatted="false">"Збережено для всіх сховищ"</string>
-    <string name="settings_m3_author_saved_global_meta">"на цьому телефоні · перезаписує %1$s"</string>
+    <string name="settings_m3_author_saved_global_meta">"на цьому телефоні · перевизначає %1$s"</string>
     <string name="settings_m3_author_saved_vault" formatted="false">"Збережено в цьому сховищі"</string>
-    <string name="settings_m3_author_saved_vault_meta">".git/config · перезаписує %1$s"</string>
+    <string name="settings_m3_author_saved_vault_meta">".git/config · перевизначає %1$s"</string>
     <string name="settings_m3_author_scope" formatted="false">"Змінюється лише це сховище. Інші ваші сховища зберігають власного автора або використовують обліковий запис GitHub, з яким вони синхронізуються."</string>
     <string name="settings_m3_author_scope_global" formatted="false">"Сховища з автором, збереженим у їхньому власному .git/config, зберігають його. Ви все ще можете змінити окреме сховище в його налаштуваннях сховища."</string>
     <string name="settings_m3_author_use_account" formatted="false">"Використати замість цього мій обліковий запис GitHub"</string>
@@ -1695,19 +1695,19 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"тільки через Wi-Fi під час заряджання"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"тільки під час заряджання"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"тільки через Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Запускає %1$s, як і кожен включений сховище."</string>
+    <string name="settings_m3_bg_conditions_apply">"Запускається %1$s, як і всі включені сховища."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Підключити"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Не вдалося синхронізувати"</string>
     <string name="settings_m3_bg_include_cd">"Включити %1$s у Background Sync"</string>
-    <string name="settings_m3_bg_intro" formatted="false">"Android планує перевірки приблизно кожні 15 хвилин або пізніше, залежно від підключення, заряду батареї та системних обмежень. Максимальні зусилля, ніколи в реальному часі."</string>
+    <string name="settings_m3_bg_intro" formatted="false">"Android планує перевірки приблизно кожні 15 хвилин або пізніше, залежно від підключення, заряду батареї та системних обмежень. Без гарантій і не в реальному часі."</string>
     <string name="settings_m3_bg_modes" formatted="false">"Режими"</string>
     <string name="settings_m3_bg_never" formatted="false">"Ніколи не"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Запусків ще не було. Android починає першу перевірку приблизно через 15 хвилин."</string>
     <string name="settings_m3_bg_nudge" formatted="false">"Отримайте нагадування, коли змінюється GitHub"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"Підписатися. Передача може початися негайно."</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"За бажанням. Pull може початися одразу."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"Лише коли"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Лише fast-forward"</string>
-    <string name="settings_m3_bg_push_sub" formatted="false">"Зупиняється, якщо віддалений пристрій змінився першим"</string>
+    <string name="settings_m3_bg_push_sub" formatted="false">"Зупиняється, якщо віддалений репозиторій змінився першим"</string>
     <string name="settings_m3_bg_recent" formatted="false">"Останні запуски"</string>
     <string name="settings_m3_bg_run_failed">"%1$s не вдалося синхронізувати"</string>
     <string name="settings_m3_bg_run_local_edits">"%1$s пропущено: локальні зміни"</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_m3_bg_run_review">"%1$s потребує перегляду"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s пропущено: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s чекає Wi-Fi"</string>
-    <string name="settings_m3_bg_vault_missing" formatted="false">"Папку більше не додано. Забути або додати сховище знову."</string>
+    <string name="settings_m3_bg_vault_missing" formatted="false">"Папку більше не додано. Забудьте її або додайте сховище знову."</string>
     <string name="settings_m3_bg_vault_not_included" formatted="false">"Не включено"</string>
     <string name="settings_m3_bg_vaults" formatted="false">"Сховища"</string>
     <string name="settings_m3_bg_wifi" formatted="false">"По Wi-Fi"</string>
@@ -1726,13 +1726,13 @@
     <string name="settings_m3_debug_app" formatted="false">"Застосунок"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"– Чисто"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Очистити"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Скопіювати видимі записи"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
-    <string name="settings_m3_debug_error" formatted="false">": Помилка"</string>
+    <string name="settings_m3_debug_error" formatted="false">"ПОМИЛКА"</string>
     <string name="settings_m3_debug_errors_count">"Помилки: %1$d"</string>
     <string name="settings_m3_debug_info" formatted="false">"Показати налагоджувальну інформацію"</string>
-    <string name="settings_m3_debug_info_tag" formatted="false">"Info"</string>
+    <string name="settings_m3_debug_info_tag" formatted="false">"Відомості"</string>
     <string name="settings_m3_debug_log" formatted="false">"Журнал налагодження"</string>
     <string name="settings_m3_debug_removed_vault" formatted="false">"сховище видалено"</string>
     <string name="settings_m3_debug_share" formatted="false">"Поділитися діагностикою"</string>
@@ -1762,11 +1762,11 @@
     <string name="settings_m3_license" formatted="false">"Ліцензія"</string>
     <string name="settings_m3_license_subtitle" formatted="false">"Одноразова покупка через Google Play"</string>
     <string name="settings_m3_move_action" formatted="false">"Перемістити сховище"</string>
-    <string name="settings_m3_move_cancel_meta" formatted="false">"Залишається сховищем у старій папці"</string>
+    <string name="settings_m3_move_cancel_meta" formatted="false">"Залишає сховище в старій папці"</string>
     <string name="settings_m3_move_confirm_guidance" formatted="false">"Тримайте Obsidian та інші додатки подалі від обох папок до завершення переміщення."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"Оригінал залишається як резервна копія."</string>
     <string name="settings_m3_move_confirm_title" formatted="false">"Перемістити це сховище?"</string>
-    <string name="settings_m3_move_copy_note" formatted="false">"Це переноситься на інший обсяг зберігання, тому GitSync.md копіює та перевіряє кожен файл, а потім зберігає оригінал під Move recoveries, доки ви його не видалите."</string>
+    <string name="settings_m3_move_copy_note" formatted="false">"Це перенесення на інший том сховища, тому GitSync.md копіює та перевіряє кожен файл, а потім зберігає оригінал у розділі «Відновлення переміщень», доки ви його не видалите."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"Продовжує з того місця, де зупинився"</string>
     <string name="settings_m3_move_from" formatted="false">"Від"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"Переміщення було перерване. Всі знайдені копії зберігаються, поки ви не завершите процес."</string>
@@ -1788,13 +1788,13 @@
     <string name="settings_m3_obsidian_before" formatted="false">"Перш ніж почати"</string>
     <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: Підключіть це сховище"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"підключено"</string>
-    <string name="settings_m3_obsidian_empty" formatted="false">"Спершу додайте або клонувати сховище у папку пристрою. Сховища в сховищі додатку не можна відкрити через Obsidian."</string>
+    <string name="settings_m3_obsidian_empty" formatted="false">"Спершу додайте або клонуйте сховище в папку пристрою. Сховища у сховищі застосунку не можна відкрити через Obsidian."</string>
     <string name="settings_m3_obsidian_error" formatted="false">"Не вдалося підключитися до Obsidian. Перевірте доступ до папки, HTTPS-адресу GitHub та обліковий запис сховища, а потім підготуйте нове підключення."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"Не підключено"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Забути підключення"</string>
     <string name="settings_m3_obsidian_forget_body">"GitSync.md припиняє передачу облікових даних до Obsidian для %1$s. Облікові дані, які Obsidian вже імпортував, залишаються на місці; відкликайте їх окремо. Ваші файли залишаються на місці."</string>
     <string name="settings_m3_obsidian_forget_title" formatted="false">"Забути це підключення?"</string>
-    <string name="settings_m3_obsidian_intro" formatted="false">"Дозволити плагіну Obsidian Git передавати та отримувати дані з облікового запису GitHub цього сховища. Облікові дані зашифровані для плагіна-компаньйона і ніколи не вставляються в посилання."</string>
+    <string name="settings_m3_obsidian_intro" formatted="false">"Дозвольте плагіну Obsidian Git виконувати push і pull з обліковим записом GitHub цього сховища. Облікові дані зашифровані для плагіна-компаньйона і ніколи не вставляються в посилання."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Підготувати підключення"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"Підключення підготовлено."</string>
     <string name="settings_m3_obsidian_prepared_open">"Відкрийте %1$s у Obsidian і запустіть"</string>
@@ -1805,7 +1805,7 @@
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git та GitSync.md Connect, в Obsidian › Налаштування."</string>
     <string name="settings_m3_obsidian_req2_title" formatted="false">"Увімкніть два плагіни спільноти"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"З обліковим записом GitHub, обраним у сховищі."</string>
-    <string name="settings_m3_obsidian_req3_title" formatted="false">"Використовуйте віддалений HTTPS GitHub"</string>
+    <string name="settings_m3_obsidian_req3_title" formatted="false">"Використовуйте віддалений репозиторій GitHub через HTTPS"</string>
     <string name="settings_m3_obsidian_req4_body" formatted="false">"Підготовка передає лише облікові дані, а не файли або історію."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"У сховищі нічого не змінюється"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian не відкрився. Увімкніть GitSync.md Connect у Obsidian, а потім спробуйте повернутися знову."</string>
@@ -1815,8 +1815,8 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Очікування на Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"вимк."</string>
     <string name="settings_m3_on" formatted="false">"увімк."</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Пуш GitHub штовхає додаток протягом кількох секунд."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Миттєві витягування з Push Sync"</string>
+    <string name="settings_m3_perk_nudge_body" formatted="false">"Push у GitHub підштовхує застосунок за лічені секунди."</string>
+    <string name="settings_m3_perk_nudge_title" formatted="false">"Миттєвий pull з Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Лише fast-forward. Усе незвичне чекає на вас."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull у фоні"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Типово вимкнено. Ви вибираєте, які сховища публікуються."</string>
@@ -1838,14 +1838,14 @@
     <string name="settings_m3_push_err_owner_title" formatted="false">"Необхідний вхід власника"</string>
     <string name="settings_m3_push_example_cd" formatted="false">"Приклад повідомлення"</string>
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · Оновлення репозиторію · зараз"</string>
-    <string name="settings_m3_push_example_note" formatted="false">"Приватно на екрані блокування. Якщо сховище було чистим, воно вже витягнуто до того, як ви це побачите."</string>
+    <string name="settings_m3_push_example_note" formatted="false">"Приватно на екрані блокування. Якщо сховище було чистим, pull уже виконано до того, як ви це побачите."</string>
     <string name="settings_m3_push_example_repo" formatted="false">"власник/сховище"</string>
     <string name="settings_m3_push_example_title" formatted="false">"Підштовхування виглядає так"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"Увійдіть як власник облікового запису або один із власників організації. Застосунок зберігає поточний доступ до репозиторію."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
     <string name="settings_m3_push_handoff_body" formatted="false">"Відкрито вкладку браузера. Виберіть акаунт та які репозиторії застосунок може бачити, потім поверніться. Цей екран перевіряється знову, коли ви повертаєтесь."</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"Завершити на GitHub"</string>
-    <string name="settings_m3_push_intro" formatted="false">"Підключення GitSync.md GitHub App та відправка на GitHub спонукає цей телефон протягом секунд. Чисті сховища отримують і швидко просуваються самостійно. Торкніться сповіщення, щоб перевірити знову."</string>
+    <string name="settings_m3_push_intro" formatted="false">"Підключіть GitSync.md GitHub App, і push на GitHub сповістить цей телефон за лічені секунди. Чисті сховища самі виконують fetch і fast-forward. Торкніться сповіщення, щоб перевірити знову."</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync ніколи"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"Коміти"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Локальні зміни та розділені історії чекають на вас у сховищі."</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"Результати з’являються тут і в сповіщенні"</string>
     <string name="settings_m3_sc_branch">"Гілка %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"Гілка %1$s · переглянуто %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"– Чисто"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Очистити"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Очистити збережені результати"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Лише отримання й fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1880,22 +1880,22 @@
     <string name="settings_m3_sc_link_identity">"Посилання %1$s · Створено %2$s"</string>
     <string name="settings_m3_sc_link_private" formatted="false">"Будь-хто з цим посиланням може його запустити. Тримайте його приватним."</string>
     <string name="settings_m3_sc_links" formatted="false">"Авторизовані посилання"</string>
-    <string name="settings_m3_sc_new_title" formatted="false">"Нова ярлик для одного сейфу"</string>
+    <string name="settings_m3_sc_new_title" formatted="false">"Новий ярлик для одного сховища"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Жодних авторизованих посилань. Додатки, як Obsidian або Shortcuts, можуть запросити одне."</string>
-    <string name="settings_m3_sc_no_shortcuts" formatted="false">"Поки немає ярликів запуску. Виберіть сейф і дію вище."</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"Відкрити Pull All"</string>
-    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Зараз витягти всі сейфи та переглянути кожен результат"</string>
+    <string name="settings_m3_sc_no_shortcuts" formatted="false">"Поки немає ярликів запуску. Виберіть сховище й дію вище."</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"Відкрити «Pull усіх»"</string>
+    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Виконати pull усіх сховищ зараз і переглянути кожен результат"</string>
     <string name="settings_m3_sc_pin_consent">"Кожне натискання запускає це один раз, без повторного запиту. Воно залишається прив\'язаним до %1$s, гілки %2$s та цього облікового запису. Якщо будь-який з них зміниться, ярлик зупиняється і ви створюєте новий. Відкличте його тут у будь-який час."</string>
-    <string name="settings_m3_sc_pin_writes">"Коміти з \"%1$s\" та завантажує всі зміни при кожному натисканні."</string>
+    <string name="settings_m3_sc_pin_writes">"Кожне натискання створює коміт із \"%1$s\" і надсилає всі зміни."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Закріплено"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"«Виконати всі операції»"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"Кожне натискання витягує кожен сейф одноразово. Нічого не зафіксовано і не надіслано. Результати очікують у «Витягти все»."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": Вибрати всі репозиторії"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Витягти все, не відкриваючи застосунок"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Pull усіх"</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"Кожне натискання один раз виконує pull усіх сховищ. Нічого не комітиться й не надсилається. Результати чекають у «Pull усіх»."</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull усіх репозиторіїв"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Pull усіх без відкриття застосунку"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Лише отримання й fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit і push"</string>
-    <string name="settings_m3_sc_push_sub" formatted="false">"Фіксує всі зміни, потім завантажує"</string>
+    <string name="settings_m3_sc_push_sub" formatted="false">"Робить коміт усіх змін, потім надсилає"</string>
     <string name="settings_m3_sc_refresh" formatted="false">"Оновити"</string>
     <string name="settings_m3_sc_requested" formatted="false">"Запитано ярлик. Схваліть його у своєму лаунчері, потім торкніться «Оновити» нижче, щоб перевірити його."</string>
     <string name="settings_m3_sc_returns_to">"повертається до %1$s"</string>
@@ -1911,21 +1911,21 @@
     <string name="settings_m3_sc_status" formatted="false">"Прочитати стан"</string>
     <string name="settings_m3_sc_status_sub" formatted="false">"Немає мережі. Показує, що змінилося."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Синхронізувати"</string>
-    <string name="settings_m3_sc_sync_sub" formatted="false">"Спочатку витягнути, потім коміт і відправка"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"Опустіть Швидкі налаштування › Редагувати › перетягніть у Витягти все."</string>
+    <string name="settings_m3_sc_sync_sub" formatted="false">"Спочатку pull, потім commit і push"</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"Опустіть Швидкі налаштування › Редагувати › перетягніть «Pull усіх»."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"Плитка:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Віджет і ярлики"</string>
-    <string name="settings_m3_sc_upstream">"Вихідний %1$s / %2$s"</string>
+    <string name="settings_m3_sc_upstream">"Відстежувана гілка %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Очікування на запуск"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"довге натискання на домашньому екрані › Віджети › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Віджет:"</string>
-    <string name="settings_m3_sc_writes" formatted="false">"Стадії кожної зміни, комітить при необхідності, а потім завантажує. Конфлікти, розділена історія або віддалений, який перемістився першим, зупиняють його, а невдала завантаження зберігає новий коміт."</string>
+    <string name="settings_m3_sc_writes" formatted="false">"Додає всі зміни до індексу, за потреби створює коміт, а потім надсилає. Конфлікти, розбіжність історій або віддалений репозиторій, що змінився першим, зупиняють дію; у разі невдалого надсилання новий коміт зберігається."</string>
     <string name="settings_m3_shortcuts" formatted="false">"Віджети та ярлики запуску"</string>
     <string name="settings_m3_sign_out" formatted="false">"Вийти"</string>
     <string name="settings_m3_ssh_hosts" formatted="false">"Сервери SSH"</string>
     <string name="settings_m3_storage_hint" formatted="false">"Пам’ять телефону та SD-карти працюють. Хмарні папки, такі як Google Drive, не можуть містити репозиторій Git."</string>
-    <string name="settings_m3_storage_intro" formatted="false">"Виберіть папку, куди потраплятимуть нові клони. Сейфи, які у вас вже є, залишаються там, де вони є."</string>
-    <string name="settings_m3_storage_move_title" formatted="false">"Перемістити сейф, який у вас уже є"</string>
+    <string name="settings_m3_storage_intro" formatted="false">"Виберіть папку, куди потраплятимуть нові клони. Сховища, які у вас уже є, залишаються на місці."</string>
+    <string name="settings_m3_storage_move_title" formatted="false">"Перемістити сховище, яке у вас уже є"</string>
     <string name="settings_m3_system_default" formatted="false">"Системне за замовчуванням"</string>
     <string name="settings_m3_terms" formatted="false">"Умови"</string>
     <string name="settings_m3_theme" formatted="false">"Тема"</string>
@@ -1959,17 +1959,17 @@
     <string name="settings_m3_vault_include_review" formatted="false">"Спочатку перевіряє гілку та віддалений репозиторій"</string>
     <string name="settings_m3_vault_include_sub">"Лише гілка %1$s, відстежує %2$s/%3$s"</string>
     <string name="settings_m3_vault_include_title" formatted="false">"Включити у Background Sync?"</string>
-    <string name="settings_m3_vault_last_check">"остання перевірка фону %1$s · %2$s"</string>
+    <string name="settings_m3_vault_last_check">"остання фонова перевірка %1$s · %2$s"</string>
     <string name="settings_m3_vault_lfs" formatted="false">"LFS"</string>
-    <string name="settings_m3_vault_no_check" formatted="false">"перевірка фону ще не проводилася"</string>
+    <string name="settings_m3_vault_no_check" formatted="false">"фонової перевірки ще не було"</string>
     <string name="settings_m3_vault_pin" formatted="false">"Закріпити вгорі головного екрана"</string>
     <string name="settings_m3_vault_remove" formatted="false">"Видалити сховище…"</string>
     <string name="settings_m3_vault_remove_action" formatted="false">"Видалити"</string>
     <string name="settings_m3_vault_remove_delete" formatted="false">"Видалити сховище та файли…"</string>
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md перестає це показувати. Папка не керується GitSync.md, тому її файли та історія Git залишаються на місці."</string>
-    <string name="settings_m3_vault_remove_title" formatted="false">"Видалити цей сейф?"</string>
+    <string name="settings_m3_vault_remove_title" formatted="false">"Видалити це сховище?"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"Додати ярлик на головний екран"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Витягти або зафіксувати &amp; відправити одним дотиком"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Pull або commit і push одним дотиком"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"Припинити відстеження — зберегти файли"</string>
     <string name="settings_m3_vault_title" formatted="false">"Налаштування сховища"</string>
     <string name="settings_m3_whats_new" formatted="false">"Що нового"</string>
@@ -1983,9 +1983,9 @@
     <string name="shortcut_background_option" formatted="false">"Виконувати без відкриття GitSync.md"</string>
     <string name="shortcut_background_running" formatted="false">"Дія ярлика виконується"</string>
     <string name="shortcut_m3_add_vault" formatted="false">"Додати сховище"</string>
-    <string name="shortcut_m3_commit_push">"%1$s: Зафіксувати &amp; відправити"</string>
+    <string name="shortcut_m3_commit_push">"%1$s: Commit і push"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit і push"</string>
-    <string name="shortcut_m3_pull">"%1$s: Витягти"</string>
+    <string name="shortcut_m3_pull">"%1$s: Pull"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
     <string name="shortcut_results_clear_scope" formatted="false">"Видаліть збережені результати виконання ярликів і зворотних викликів. Їхні дозволи залишаться незмінними. Перервані дії не повторяться автоматично."</string>
     <string name="shortcut_results_unavailable" formatted="false">"Не вдалося прочитати збережені результати ярликів. Дозвіл зберігається окремо."</string>
@@ -1994,14 +1994,14 @@
     <string name="ssh_m3_changed_warning" formatted="false">"Змінений ключ може означати, що хтось видає себе за сервер. Перевірте новий відбиток у власника перед тим, як замінювати довіру."</string>
     <string name="ssh_m3_compare" formatted="false">"Порівняйте його з ключем хоста SSH, який публікує власник сервера, перш ніж довіряти."</string>
     <string name="ssh_m3_empty" formatted="false">"Немає довірених SSH-серверів"</string>
-    <string name="ssh_m3_error_save" formatted="false">"Не вдалося зберегти довіру до сервера SSH. Перевірте відбиток пальця ще раз, перш ніж повторити спробу."</string>
+    <string name="ssh_m3_error_save" formatted="false">"Не вдалося зберегти довіру до сервера SSH. Перевірте відбиток ключа ще раз, перш ніж повторити спробу."</string>
     <string name="ssh_m3_forget" formatted="false">"Забути"</string>
     <string name="ssh_m3_forget_body">"%1$s потребує перевірки відбитка пальця перед повторним підключенням."</string>
     <string name="ssh_m3_forget_cd">"Забути %1$s"</string>
     <string name="ssh_m3_forget_server" formatted="false">"Забути сервер"</string>
     <string name="ssh_m3_forget_title" formatted="false">"Забути SSH-сервер?"</string>
-    <string name="ssh_m3_intro" formatted="false">"Збережені відбитки пальців, яким ви довіряли, знаходяться на цьому телефоні. Забудьте один і ви перевірите його знову при наступному підключенні. Ваші ключі SSH залишаться збереженими."</string>
-    <string name="ssh_m3_none" formatted="false">"Налаштування · жоден не довірено"</string>
+    <string name="ssh_m3_intro" formatted="false">"Довірені вами відбитки ключів збережено на цьому телефоні. Якщо забути якийсь, під час наступного підключення ви перевірите його знову. Ваші ключі SSH залишаться збереженими."</string>
+    <string name="ssh_m3_none" formatted="false">"Налаштування · немає довірених"</string>
     <string name="ssh_m3_previous">"Раніше довірений відбиток: %1$s"</string>
     <string name="ssh_m3_replace" formatted="false">"Замінити довіру й під’єднатися"</string>
     <string name="ssh_m3_reset_all" formatted="false">"Скинути всю довіру SSH"</string>
@@ -2019,8 +2019,8 @@
     <string name="ssh_trust_error_recovery" formatted="false">"Не вдалося зберегти відновлення довіри SSH. Перевірте довіру до SSH-серверів у налаштуваннях перед повторною спробою."</string>
     <string name="ssh_trust_error_remove" formatted="false">"Не вдалося видалити довіру до SSH-сервера. Перевірте поточний запис сервера перед повторною спробою."</string>
     <string name="ssh_trust_error_reset" formatted="false">"Не вдалося очистити довіру до SSH-серверів. Перевірте збережені записи перед повторною спробою."</string>
-    <string name="staged" formatted="false">"підготовлено"</string>
-    <string name="stash_screen" formatted="false">"Сховок"</string>
+    <string name="staged" formatted="false">"в індексі"</string>
+    <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"Нові клони використовуватимуть сховище застосунку"</string>
     <string name="storage_default_saved" formatted="false">"Типове місце клонування збережено"</string>
     <string name="tide_git_branch_operation" formatted="false">"Операція з гілкою"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Виберіть версію для збереження або відредагуйте результат вручну."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Перейменовано двома різними способами."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Результат"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"– саме це виконується на етапі."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"саме це потрапить до індексу"</string>
     <string name="tide_merge_diff_added" formatted="false">"Додано"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Двійковий вміст не можна показати як текст."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Змінено"</string>
@@ -2050,7 +2050,7 @@
     <string name="tide_merge_rebase_ready_headline" formatted="false">"Перевірте цей крок перед продовженням."</string>
     <string name="tide_merge_side_deleted" formatted="false">"видалено"</string>
     <string name="tide_merge_theirs" formatted="false">"Їхнє"</string>
-    <string name="tide_merge_theirs_count">"З віддаленого: ↓%1$d"</string>
+    <string name="tide_merge_theirs_count">"З віддаленого репозиторію: ↓%1$d"</string>
     <string name="tide_merge_theirs_filename" formatted="false">"Їхнє"</string>
     <string name="tide_merge_upstream_loading" formatted="false">"Читання налаштувань гілки…"</string>
     <string name="tide_merge_upstream_section" formatted="false">"Відстеження"</string>
@@ -2071,12 +2071,12 @@
     <string name="tide_vault_eyebrow_conflict" formatted="false">"Конфлікт"</string>
     <string name="tide_vault_eyebrow_empty" formatted="false">"Порожній репозиторій"</string>
     <string name="tide_vault_eyebrow_in_sync" formatted="false">"Синхронізовано"</string>
-    <string name="tide_vault_eyebrow_new_on_remote" formatted="false">"Нове на віддаленому боці"</string>
+    <string name="tide_vault_eyebrow_new_on_remote" formatted="false">"Нове у віддаленому репозиторії"</string>
     <string name="tide_vault_eyebrow_ready_to_commit" formatted="false">"Готово до коміту"</string>
     <string name="tide_vault_eyebrow_ready_to_push" formatted="false">"Готово до надсилання"</string>
     <string name="tide_vault_eyebrow_unreadable" formatted="false">"Не вдалося прочитати"</string>
     <string name="tide_vault_files_section" formatted="false">"Файли"</string>
-    <string name="tide_vault_from_remote">"З віддаленого: ↓%1$d"</string>
+    <string name="tide_vault_from_remote">"З віддаленого репозиторію: ↓%1$d"</string>
     <string name="tide_vault_git" formatted="false">"Git"</string>
     <string name="tide_vault_headline_behind">"Нових на віддаленому боці: %1$d"</string>
     <string name="tide_vault_headline_unreadable" formatted="false">"Не вдалося прочитати це сховище."</string>
@@ -2085,18 +2085,18 @@
     <string name="tide_vault_no_changes_body" formatted="false">"Зміни з Obsidian з’являться тут."</string>
     <string name="tide_vault_no_changes_title" formatted="false">"На цьому телефоні немає змін"</string>
     <string name="tide_vault_reading" formatted="false">"Читання цього сховища…"</string>
-    <string name="tide_vault_resolve" formatted="false">"Розв\'язання"</string>
+    <string name="tide_vault_resolve" formatted="false">"Розв’язати"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"Коміт створено, ще не надіслано"</string>
     <string name="tide_vault_sub_empty" formatted="false">"Додайте нотатку, а потім створіть коміт тут."</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"На цьому телефоні нічого не очікує"</string>
     <string name="tide_vault_yours">"Локальні: ↑%1$d"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"«Виконати всі операції»"</string>
-    <string name="tile_m3_pull_off" formatted="false">"Забрати"</string>
-    <string name="tile_m3_pull_on" formatted="false">"Підтягнути"</string>
-    <string name="tile_m3_push_off" formatted="false">"Відштовхнути"</string>
-    <string name="tile_m3_push_on" formatted="false">"Натиснути"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Pull усіх"</string>
+    <string name="tile_m3_pull_off" formatted="false">"Pull вимк."</string>
+    <string name="tile_m3_pull_on" formatted="false">"Pull увімк."</string>
+    <string name="tile_m3_push_off" formatted="false">"Push вимк."</string>
+    <string name="tile_m3_push_on" formatted="false">"Push увімк."</string>
     <string name="tracking_metadata_size">"Метадані Git: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"Видалити історію Git назавжди?"</string>
     <string name="tracking_removed_backup">"Відстеження Git вилучено. Перевірена резервна копія: %1$s"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"Про LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"Усі 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"Усі розв’язання конфліктів додано до індексу. Продовжуйте перенесення комітів. Якщо Git повідомляє NOTHING_TO_COMMIT, вирішіть, чи потрібно пропустити порожній коміт."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": Усі локальні зміни в цьому файлі будуть під час виконання постійно видалені."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Усі локальні зміни в цьому файлі буде безповоротно відкинуто."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"Дозволити доступ до локальних папок"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"Застосунок"</string>
     <string name="ui_app_settings_da645334" formatted="false">"Налаштування застосунку"</string>
@@ -2151,13 +2151,13 @@
     <string name="ui_clone_again_review_the_previous_branch_and_33cba147" formatted="false">"Клонувати знову · перед початком перевірте попередню гілку та з’єднання."</string>
     <string name="ui_clone_storage_47cafc8a" formatted="false">"Сховище клонів"</string>
     <string name="ui_cloning_and_preparing_the_working_copy_6fe864ff" formatted="false">"Клонування та підготовка робочої копії"</string>
-    <string name="ui_commit_3_files_959a8528" formatted="false">"Застосувати 3 файли"</string>
+    <string name="ui_commit_3_files_959a8528" formatted="false">"Commit 3 файлів"</string>
     <string name="ui_commit_author_e9376b3a" formatted="false">"Автор commit"</string>
     <string name="ui_commit_message_a4b361b7" formatted="false">"Повідомлення коміту…"</string>
     <string name="ui_commit_sha_d0bc6028" formatted="false">"Commit SHA"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"Підтвердити"</string>
-    <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"Конфлікт 1 з 2 · ідеї/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">"Продовжити переоблік"</string>
+    <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"Конфлікт 1 з 2 · ideas/"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"Продовжити rebase"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"Створіть файл або папку за допомогою кнопки «Створити»."</string>
     <string name="ui_current_default_d914f86e" formatted="false">"Поточна типова папка"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"Поточна окрема адреса push: %1$s"</string>
@@ -2167,10 +2167,10 @@
     <string name="ui_delete_e2d0a549" formatted="false">"Видалити"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"Видалити файл"</string>
     <string name="ui_delete_local_files_09697434" formatted="false">"Ви хочете видалити локальні файли?"</string>
-    <string name="ui_delete_local_files_20424441" formatted="false">": Видалення локальних файлів"</string>
+    <string name="ui_delete_local_files_20424441" formatted="false">"Видалити локальні файли"</string>
     <string name="ui_destination_1_s_0df94639">"Призначення: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"Батьківська папка призначення"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"Недійсний"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"Вимкнено"</string>
     <string name="ui_discard_3_95e06aed" formatted="false">"Відхилити 3"</string>
     <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"Відхилити 3 зміни?"</string>
     <string name="ui_discard_changes_85bcf416" formatted="false">"Відхилити зміни?"</string>
@@ -2182,7 +2182,7 @@
     <string name="ui_edit_connection_047f9f95" formatted="false">"Редагувати з’єднання"</string>
     <string name="ui_edit_resolution_9a6cda88" formatted="false">"Редагувати розв’язання"</string>
     <string name="ui_edit_the_content_here_to_manually_resolve_1985871d" formatted="false">"Відредагуйте вміст тут, щоб розв’язати конфлікт вручну"</string>
-    <string name="ui_email_969ccbd3" formatted="false">"Ел. пошта"</string>
+    <string name="ui_email_969ccbd3" formatted="false">"Email"</string>
     <string name="ui_empty_folder_ca1fd454" formatted="false">"Порожня папка"</string>
     <string name="ui_enable_access_9d7caf64" formatted="false">"Увімкнути доступ"</string>
     <string name="ui_enter_credentials_again_or_choose_public_a_40a9f45f" formatted="false">"Введіть облікові дані знову або виберіть публічний доступ для нової адреси."</string>
@@ -2215,7 +2215,7 @@
     <string name="ui_move_repository_1c4a6083" formatted="false">"Перемістити репозиторій"</string>
     <string name="ui_name_in_gitsync_md_893ad211" formatted="false">"Назва в GitSync.md"</string>
     <string name="ui_new_commits_in_this_repository_will_use_th_ac4a98e2" formatted="false">"Нові коміти в цьому репозиторії використовуватимуть це ім’я та електронну адресу. Наявні коміти зберігають початкового автора."</string>
-    <string name="ui_new_file_44dedd0f" formatted="false">"– Новий файл"</string>
+    <string name="ui_new_file_44dedd0f" formatted="false">"Новий файл"</string>
     <string name="ui_new_token_or_password_fc54aafe" formatted="false">"Новий токен або пароль"</string>
     <string name="ui_no_changes_to_display_11be6ffc" formatted="false">"Немає змін для показу"</string>
     <string name="ui_no_commits_found_64ccb533" formatted="false">"Коміти не знайдено"</string>
@@ -2234,10 +2234,10 @@
     <string name="ui_path_62fa5a5b" formatted="false">"Шлях"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"Простий HTTP надсилає облікові дані незашифрованими."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"Платформа"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">": Підтягування з перерахуванням"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull з rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push було відхилено"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Надіслано"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": переоблік бази успішно завершено."</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase успішно виконано"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"Триває перебазування"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"Перебазувати на перевірену гілку"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"Перепідключити"</string>
@@ -2255,16 +2255,16 @@
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"Видалити облікові дані"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"Прибрати із застосунку"</string>
     <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"Видалити з GitSync.md?"</string>
-    <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"Вимкнути Git?"</string>
+    <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"Видалити відстеження Git?"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"Вилучити відстеження Git"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"Видалити копію для відновлення"</string>
     <string name="ui_remove_repository_fc68168b" formatted="false">"Прибрати репозиторій"</string>
     <string name="ui_remove_saved_credentials_31ce2de8" formatted="false">"Видалити збережені облікові дані"</string>
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Видалити збережені облікові дані?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Видалити збережений оригінал?"</string>
-    <string name="ui_remove_tracking_4b40d72c" formatted="false">"Вимкнути Git"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"— Змінити назву"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">": Змінити назву файлу"</string>
+    <string name="ui_remove_tracking_4b40d72c" formatted="false">"Видалити відстеження"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"Перейменувати"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"Перейменувати файл"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Локальний коміт, що переноситься"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Переносить локальні коміти на налаштовану відстежувану гілку. Ідентифікатори локальних комітів можуть змінитися. Наявна структура злиттів зберігається. Нічого не надсилається."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"Шлях до репозиторію"</string>
@@ -2279,7 +2279,7 @@
     <string name="ui_resolving_1_s_5e8ada92">"Розв’язання: %1$s"</string>
     <string name="ui_restore_as_a_separate_repository_6253e37c" formatted="false">"Відновити як окремий репозиторій"</string>
     <string name="ui_retained_original_1_s_61bc9b73">"Збережений оригінал: %1$s"</string>
-    <string name="ui_retry_942087cc" formatted="false">"Запуск повторно"</string>
+    <string name="ui_retry_942087cc" formatted="false">"Повторити"</string>
     <string name="ui_return_to_repositories_c97a4463" formatted="false">"Повернутися до репозиторіїв"</string>
     <string name="ui_revert_commit_a2d355f7" formatted="false">"Скасувати коміт через revert"</string>
     <string name="ui_review_destination_59808b00" formatted="false">"Перевірити призначення"</string>
@@ -2293,19 +2293,19 @@
     <string name="ui_share_backup_archive_ee4ba873" formatted="false">"Поділитися архівом резервної копії"</string>
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"Не вдалося прочитати або зберегти частину діагностики. Наявні дані збережено. Очистьте журнал, щоб відновити записування."</string>
     <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH – приватний ключ"</string>
-    <string name="ui_stage_de838855" formatted="false">"Підготувати"</string>
+    <string name="ui_stage_de838855" formatted="false">"До індексу"</string>
     <string name="ui_stay_on_main_915a176c" formatted="false">"Залишитися на main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"Активна папка призначення залишиться на місці. GitSync.md перевірить, що збережений оригінал не містить пізніших змін, перш ніж назавжди видалити його файли та історію Git."</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"Папку можна перемістити безпосередньо в межах цього тому."</string>
     <string name="ui_the_previous_github_account_is_disconnecte_628a1f8c" formatted="false">"Попередній обліковий запис GitHub від’єднано. Виберіть підключений обліковий запис або інший спосіб автентифікації."</string>
     <string name="ui_the_replayed_local_commit_deletes_this_fil_ab00656d" formatted="false">"Локальний коміт, що переноситься, видаляє цей файл."</string>
     <string name="ui_the_review_changed_cancel_and_refresh_serv_c7ee804c" formatted="false">"Перевірені дані змінилися. Скасуйте дію й оновіть блокування сервера."</string>
-    <string name="ui_these_files_go_back_to_how_they_were_in_a4_02e3cd66" formatted="false">"Ці файли повертаються до того стану, в якому вони були в a41c9e2."</string>
+    <string name="ui_these_files_go_back_to_how_they_were_in_a4_02e3cd66" formatted="false">"Ці файли повернуться до стану в a41c9e2."</string>
     <string name="ui_this_history_entry_is_unavailable_c2c9f4e0" formatted="false">"Цей запис історії недоступний."</string>
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"Це зніме блокування іншого підключення. Узгодьте дію з власником, перш ніж продовжити."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"Цей репозиторій використовуватиме публічний доступ, доки ви знову не виберете автентифікацію. Ваш обліковий запис GitHub, у який виконано вхід, не використовуватиметься для нього. Адреси fetch і push залишаться без змін."</string>
     <string name="ui_unable_to_open_file_2787a028" formatted="false">"Не вдалося відкрити файл"</string>
-    <string name="ui_unstage_033f86f9" formatted="false">"Скасувати підготовку"</string>
+    <string name="ui_unstage_033f86f9" formatted="false">"Прибрати з індексу"</string>
     <string name="ui_update_the_address_or_authentication_for_t_f11e4ba2" formatted="false">"Оновіть адресу або автентифікацію цієї робочої копії. Локальні файли, коміти й підготовлені зміни залишаться на місці."</string>
     <string name="ui_upstream_94adc696" formatted="false">"Відстежувана гілка"</string>
     <string name="ui_upstream_deleted_this_file_40765116" formatted="false">"Відстежувана гілка видалила цей файл."</string>
@@ -2360,7 +2360,7 @@
     <string name="vault_l10n_folder_retain_access_failed" formatted="false">"Не вдалося зберегти доступ на читання й запис до цієї папки"</string>
     <string name="vault_l10n_folder_unavailable" formatted="false">"Вибрана папка недоступна"</string>
     <string name="vault_l10n_github_user" formatted="false">"Користувач GitHub"</string>
-    <string name="vault_l10n_history_changed_clone_kept" formatted="false">"Історія репозиторіїв змінилася. Завершений клон збережено; перегляньте його в розділі Локальні репозиторії."</string>
+    <string name="vault_l10n_history_changed_clone_kept" formatted="false">"Історія репозиторію змінилася. Завершений клон збережено; перегляньте його в розділі Локальні репозиторії."</string>
     <string name="vault_l10n_last_sync_value">"Остання синхронізація: %1$s"</string>
     <string name="vault_l10n_local_remote" formatted="false">"Локальний віддалений репозиторій"</string>
     <string name="vault_l10n_local_remote_named">"Локальний віддалений репозиторій: %1$s"</string>
@@ -2408,13 +2408,13 @@
     <string name="vault_l10n_volume_unavailable" formatted="false">"Цей том сховища недоступний"</string>
     <string name="vault_l10n_volume_unavailable_reconnect" formatted="false">"Цей том сховища недоступний. Під’єднайте його знову й виберіть папку ще раз."</string>
     <string name="vault_m3_as_author">"як %1$s · %2$s"</string>
-    <string name="vault_m3_branch_pushed">"Відправив ваші коміти в нову гілку %1$s"</string>
+    <string name="vault_m3_branch_pushed">"Ваші коміти надіслано в нову гілку %1$s"</string>
     <string name="vault_m3_cancel" formatted="false">"Скасувати"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"Перевірити зміни"</string>
     <string name="vault_m3_checking" formatted="false">"Перевірка…"</string>
     <string name="vault_m3_checking_remote">"Перевірка %1$s на наявність нових комітів"</string>
     <string name="vault_m3_chip_theirs">"↓%1$d з %2$s · %3$s"</string>
-    <string name="vault_m3_chip_theirs_plain">"↓%1$d з віддаленого"</string>
+    <string name="vault_m3_chip_theirs_plain">"↓%1$d з віддаленого репозиторію"</string>
     <string name="vault_m3_chip_yours">"↑%1$d ваших"</string>
     <string name="vault_m3_commit_locally" formatted="false">"Створити локальний коміт"</string>
     <string name="vault_m3_commit_push" formatted="false">"Commit і push"</string>
@@ -2422,25 +2422,25 @@
     <string name="vault_m3_committing" formatted="false">"Створення commit…"</string>
     <string name="vault_m3_days_ago">"%1$d дн. тому"</string>
     <string name="vault_m3_deleted_path">"%1$s (видалено)"</string>
-    <string name="vault_m3_discard_body">"Ці файли повертаються до того стану, в якому вони були в %1$s. Зміни, зроблені на цьому телефоні після цього, втрачені назавжди."</string>
+    <string name="vault_m3_discard_body">"Ці файли повернуться до стану в %1$s. Зміни, зроблені на цьому телефоні відтоді, буде втрачено назавжди."</string>
     <string name="vault_m3_dismiss" formatted="false">"Закрити"</string>
     <string name="vault_m3_download_progress" formatted="false">"Прогрес завантаження"</string>
     <string name="vault_m3_effect_delete" formatted="false">"видалити новий файл"</string>
     <string name="vault_m3_effect_restore" formatted="false">"відновити"</string>
     <string name="vault_m3_effect_revert" formatted="false">"Скасувати"</string>
-    <string name="vault_m3_effect_unstage" formatted="false">"Скасувати підготовку"</string>
+    <string name="vault_m3_effect_unstage" formatted="false">"Прибрати з індексу"</string>
     <string name="vault_m3_fetched_ago">"отримано %1$s"</string>
-    <string name="vault_m3_hours_ago">"%1$dh тому"</string>
+    <string name="vault_m3_hours_ago">"%1$d год тому"</string>
     <string name="vault_m3_included" formatted="false">"Включено"</string>
-    <string name="vault_m3_just_now" formatted="false">"— зараз"</string>
+    <string name="vault_m3_just_now" formatted="false">"щойно"</string>
     <string name="vault_m3_keep_them" formatted="false">"Залишити їх"</string>
     <string name="vault_m3_latest_commit" formatted="false">"Останній commit"</string>
     <string name="vault_m3_leave_note" formatted="false">"Ви можете залишити цей екран. Синхронізація продовжується і показує свій прогрес у сповіщенні."</string>
     <string name="vault_m3_merge" formatted="false">"злиття"</string>
-    <string name="vault_m3_merge_conflicts" formatted="false">"Під час отримання знайдені конфлікти. Вирішіть їх, а потім відправте."</string>
+    <string name="vault_m3_merge_conflicts" formatted="false">"Pull виявив конфлікти. Вирішіть їх, а потім натисніть «Надіслати»."</string>
     <string name="vault_m3_message" formatted="false">"Повідомлення"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
-    <string name="vault_m3_minutes_ago">"%1$dm тому"</string>
+    <string name="vault_m3_minutes_ago">"%1$d хв тому"</string>
     <string name="vault_m3_no_overlap_body" formatted="false">"Ваші та їхні правки стосуються різних файлів, тож злиття має пройти чисто."</string>
     <string name="vault_m3_no_overlap_title" formatted="false">"Перетинів не знайдено"</string>
     <string name="vault_m3_no_upstream" formatted="false">"Немає upstream-гілки"</string>
@@ -2497,14 +2497,14 @@
     <string name="vault_url_copied" formatted="false">"Скопійовано!"</string>
     <string name="widget_m3_choose_vault" formatted="false">"Виберіть сховище"</string>
     <string name="widget_m3_days_ago">"%1$d дн. тому"</string>
-    <string name="widget_m3_hours_ago">"%1$dh тому"</string>
+    <string name="widget_m3_hours_ago">"%1$d год тому"</string>
     <string name="widget_m3_in_sync" formatted="false">"Синхронізовано"</string>
-    <string name="widget_m3_list_description" formatted="false">"Ваші сховища з тим, що кожне має відправити, та кнопка «Витягти все»."</string>
+    <string name="widget_m3_list_description" formatted="false">"Ваші сховища з тим, що кожне має відправити, та кнопка «Pull усіх»."</string>
     <string name="widget_m3_list_name" formatted="false">"Сховища"</string>
-    <string name="widget_m3_minutes_ago">"%1$dm тому"</string>
+    <string name="widget_m3_minutes_ago">"%1$d хв тому"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Сховищ ще немає. Відкрийте GitSync.md, щоб додати."</string>
     <string name="widget_m3_now" formatted="false">"зараз"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": Вибрати всі репозиторії"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Pull усіх репозиторіїв"</string>
     <string name="widget_m3_vault_description" formatted="false">"Одне сховище та скільки змін воно має відправити."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Це сховище більше не знаходиться на цьому телефоні."</string>
     <string name="widget_m3_vault_name" formatted="false">"Сховище"</string>
@@ -2547,30 +2547,30 @@
     </plurals>
     <plurals name="adaptive_changes_on_phone">
         <item quantity="few">"%1$s зміни на цьому телефоні"</item>
-        <item quantity="many">"%1$s зміни на цьому телефоні"</item>
+        <item quantity="many">"%1$s змін на цьому телефоні"</item>
         <item quantity="one">"%1$s зміна на цьому телефоні"</item>
         <item quantity="other">"%1$s зміни на цьому телефоні"</item>
     </plurals>
     <plurals name="adaptive_changes_on_tablet">
         <item quantity="few">"%1$s зміни на цьому планшеті"</item>
-        <item quantity="many">"%1$s зміни на цьому планшеті"</item>
+        <item quantity="many">"%1$s змін на цьому планшеті"</item>
         <item quantity="one">"%1$s зміна на цьому планшеті"</item>
         <item quantity="other">"%1$s зміни на цьому планшеті"</item>
     </plurals>
     <plurals name="adaptive_commit_changes">
-        <item quantity="few">"Зафіксувати зміни %1$d"</item>
-        <item quantity="many">"Зафіксувати зміни %1$d"</item>
-        <item quantity="one">"Зафіксувати зміну %1$d"</item>
-        <item quantity="other">"Зафіксувати зміни %1$d"</item>
+        <item quantity="few">"Зафіксувати %1$d зміни"</item>
+        <item quantity="many">"Зафіксувати %1$d змін"</item>
+        <item quantity="one">"Зафіксувати %1$d зміну"</item>
+        <item quantity="other">"Зафіксувати %1$d зміни"</item>
     </plurals>
     <plurals name="adaptive_merging_left">
-        <item quantity="few">"Об\'єднання %1$s · залишилось конфліктів %2$d"</item>
-        <item quantity="many">"Об\'єднання %1$s · залишилось конфліктів %2$d"</item>
-        <item quantity="one">"Об\'єднання %1$s · залишився конфлікт %2$d"</item>
-        <item quantity="other">"Об\'єднання %1$s · залишилось конфліктів %2$d"</item>
+        <item quantity="few">"Злиття %1$s · залишилося %2$d конфлікти"</item>
+        <item quantity="many">"Злиття %1$s · залишилося %2$d конфліктів"</item>
+        <item quantity="one">"Злиття %1$s · залишився %2$d конфлікт"</item>
+        <item quantity="other">"Злиття %1$s · залишилося %2$d конфлікту"</item>
     </plurals>
     <plurals name="adaptive_merging_left_plain">
-        <item quantity="few">"Об\'єднання · залишились конфлікти %1$d"</item>
+        <item quantity="few">"Злиття · залишилося %1$d конфлікти"</item>
         <item quantity="many">"Злиття · залишилось %1$d конфліктів"</item>
         <item quantity="one">"Злиття · залишився %1$d конфлікт"</item>
         <item quantity="other">"Злиття · залишилось %1$d конфліктів"</item>
@@ -2582,50 +2582,50 @@
         <item quantity="other">"%1$d редагується"</item>
     </plurals>
     <plurals name="adaptive_split_live">
-        <item quantity="few">"%1$s зміни · в прямому ефірі"</item>
-        <item quantity="many">"%1$s зміни · в прямому ефірі"</item>
-        <item quantity="one">"%1$s зміна · в прямому ефірі"</item>
-        <item quantity="other">"%1$s зміни · в прямому ефірі"</item>
+        <item quantity="few">"%1$s зміни · наживо"</item>
+        <item quantity="many">"%1$s змін · наживо"</item>
+        <item quantity="one">"%1$s зміна · наживо"</item>
+        <item quantity="other">"%1$s зміни · наживо"</item>
     </plurals>
     <plurals name="adaptive_vaults_need_you">
-        <item quantity="few">"%1$d потрібен тобі"</item>
-        <item quantity="many">"%1$d потрібен тобі"</item>
-        <item quantity="one">"%1$d потрібен\nto you"</item>
-        <item quantity="other">"%1$d потрібен тобі"</item>
+        <item quantity="few">"%1$d потребують вас"</item>
+        <item quantity="many">"%1$d потребують вас"</item>
+        <item quantity="one">"%1$d потребує вас"</item>
+        <item quantity="other">"%1$d потребують вас"</item>
     </plurals>
     <plurals name="add_accounts_signed_in">
-        <item quantity="few">"Налаштування · %1$d увійшов"</item>
-        <item quantity="many">"Налаштування · %1$d увійшов"</item>
-        <item quantity="one">"Налаштування · %1$d увійшов"</item>
-        <item quantity="other">"Налаштування · %1$d увійшов"</item>
+        <item quantity="few">"Налаштування · виконано вхід: %1$d"</item>
+        <item quantity="many">"Налаштування · виконано вхід: %1$d"</item>
+        <item quantity="one">"Налаштування · виконано вхід: %1$d"</item>
+        <item quantity="other">"Налаштування · виконано вхід: %1$d"</item>
     </plurals>
     <plurals name="add_clone_files">
-        <item quantity="few">"файли %1$d"</item>
-        <item quantity="many">"файли %1$d"</item>
-        <item quantity="one">"файл %1$d"</item>
-        <item quantity="other">"файли %1$d"</item>
+        <item quantity="few">"%1$d файли"</item>
+        <item quantity="many">"%1$d файлів"</item>
+        <item quantity="one">"%1$d файл"</item>
+        <item quantity="other">"%1$d файлу"</item>
     </plurals>
     <plurals name="add_clone_lfs_files">
-        <item quantity="few">"файли %1$d"</item>
-        <item quantity="many">"файли %1$d"</item>
-        <item quantity="one">"файл %1$d"</item>
-        <item quantity="other">"файли %1$d"</item>
+        <item quantity="few">"%1$d файли"</item>
+        <item quantity="many">"%1$d файлів"</item>
+        <item quantity="one">"%1$d файл"</item>
+        <item quantity="other">"%1$d файлу"</item>
     </plurals>
     <plurals name="add_local_folders">
-        <item quantity="few">"папки %1$d"</item>
-        <item quantity="many">"папки %1$d"</item>
-        <item quantity="one">"папка %1$d"</item>
-        <item quantity="other">"папки %1$d"</item>
+        <item quantity="few">"%1$d папки"</item>
+        <item quantity="many">"%1$d папок"</item>
+        <item quantity="one">"%1$d папка"</item>
+        <item quantity="other">"%1$d папки"</item>
     </plurals>
     <plurals name="add_way_github_repos">
-        <item quantity="few">"репозиторії %1$d · включно приватні"</item>
-        <item quantity="many">"репозиторії %1$d · включно приватні"</item>
-        <item quantity="one">"репозиторій %1$d · включно приватний"</item>
-        <item quantity="other">"репозиторії %1$d · включно приватні"</item>
+        <item quantity="few">"%1$d репозиторії · включно з приватними"</item>
+        <item quantity="many">"%1$d репозиторіїв · включно з приватними"</item>
+        <item quantity="one">"%1$d репозиторій · включно з приватними"</item>
+        <item quantity="other">"%1$d репозиторію · включно з приватними"</item>
     </plurals>
     <plurals name="add_way_github_repos_public">
-        <item quantity="few">"репозиторії %1$d"</item>
-        <item quantity="many">"%1$d репозиторії"</item>
+        <item quantity="few">"%1$d репозиторії"</item>
+        <item quantity="many">"%1$d репозиторіїв"</item>
         <item quantity="one">"%1$d репозиторій"</item>
         <item quantity="other">"%1$d репозиторії"</item>
     </plurals>
@@ -2643,42 +2643,42 @@
     </plurals>
     <plurals name="editor_m3_lines_changed">
         <item quantity="few">"%1$d змінені рядки"</item>
-        <item quantity="many">"%1$d змінені рядки"</item>
+        <item quantity="many">"%1$d змінених рядків"</item>
         <item quantity="one">"%1$d змінений рядок"</item>
         <item quantity="other">"%1$d змінені рядки"</item>
     </plurals>
     <plurals name="files_m3_items">
         <item quantity="few">"%1$d елементи"</item>
-        <item quantity="many">"%1$d елементи"</item>
+        <item quantity="many">"%1$d елементів"</item>
         <item quantity="one">"%1$d елемент"</item>
         <item quantity="other">"%1$d елементи"</item>
     </plurals>
     <plurals name="files_m3_sync_diverged">
         <item quantity="few">"%1$d нові коміти на %2$s, і на цьому телефоні є коміти, які він ще не надіслав. Відкрийте вкладку Зміни, щоб отримати їх."</item>
-        <item quantity="many">"%1$d нові коміти на %2$s, і на цьому телефоні є коміти, які він ще не надіслав. Відкрийте вкладку Зміни, щоб отримати їх."</item>
+        <item quantity="many">"%1$d нових комітів на %2$s, і на цьому телефоні є коміти, які він ще не надіслав. Відкрийте вкладку Зміни, щоб отримати їх."</item>
         <item quantity="one">"%1$d новий коміт на %2$s, і на цьому телефоні є коміти, які він ще не надіслав. Відкрийте вкладку Зміни, щоб їх підтягнути."</item>
         <item quantity="other">"%1$d нові коміти на %2$s, і на цьому телефоні є коміти, які він ще не надіслав. Відкрийте вкладку Зміни, щоб їх підтягнути."</item>
     </plurals>
     <plurals name="files_m3_sync_local_changes">
         <item quantity="few">"%1$d нові коміти на %2$s. Зробіть коміт або відхиліть свої локальні зміни на вкладці Зміни, потім синхронізуйте знову."</item>
-        <item quantity="many">"%1$d нові коміти на %2$s. Зробіть коміт або відхиліть свої локальні зміни на вкладці Зміни, потім синхронізуйте знову."</item>
+        <item quantity="many">"%1$d нових комітів на %2$s. Зробіть коміт або відхиліть свої локальні зміни на вкладці Зміни, потім синхронізуйте знову."</item>
         <item quantity="one">"%1$d новий коміт на %2$s. Зробіть коміт або відхиліть свої локальні зміни на вкладці Зміни, потім синхронізуйте знову."</item>
         <item quantity="other">"%1$d нові коміти у %2$s. Закомітьте або відкиньте ваші локальні зміни на вкладці Зміни, а потім синхронізуйте знову."</item>
     </plurals>
     <plurals name="git_m3_cant_switch_body">
-        <item quantity="few">"Перемикання на %1$s замінить файли на цьому телефоні. Ваші незакінчені зміни у %2$d потребують безпечного місця спершу."</item>
-        <item quantity="many">"Перемикання на %1$s замінить файли на цьому телефоні. Ваші незакінчені зміни у %2$d потребують безпечного місця спершу."</item>
-        <item quantity="one">"Перемикання на %1$s замінить файли на цьому телефоні. Ваша незакінчена зміна у %2$d потребує безпечного місця спершу."</item>
-        <item quantity="other">"Перемикання на %1$s замінить файли на цьому телефоні. Ваші незакінчені зміни у %2$d потребують безпечного місця спершу."</item>
+        <item quantity="few">"Перемикання на %1$s замінить файли на цьому телефоні. Спершу потрібно безпечно зберегти %2$d незакомічені зміни."</item>
+        <item quantity="many">"Перемикання на %1$s замінить файли на цьому телефоні. Спершу потрібно безпечно зберегти %2$d незакомічених змін."</item>
+        <item quantity="one">"Перемикання на %1$s замінить файли на цьому телефоні. Спершу потрібно безпечно зберегти %2$d незакомічену зміну."</item>
+        <item quantity="other">"Перемикання на %1$s замінить файли на цьому телефоні. Спершу потрібно безпечно зберегти %2$d незакоміченої зміни."</item>
     </plurals>
     <plurals name="git_m3_commits_missing">
-        <item quantity="few">"%1$d зобов’язання, яких немає у %2$s"</item>
-        <item quantity="many">"%1$d зобов’язання, яких немає у %2$s"</item>
-        <item quantity="one">"%1$d зобов’язання, яких немає у %2$s"</item>
-        <item quantity="other">"%1$d зобов’язання, яких немає у %2$s"</item>
+        <item quantity="few">"%1$d коміти, яких немає в %2$s"</item>
+        <item quantity="many">"%1$d комітів, яких немає в %2$s"</item>
+        <item quantity="one">"%1$d коміт, якого немає в %2$s"</item>
+        <item quantity="other">"%1$d коміту, яких немає в %2$s"</item>
     </plurals>
     <plurals name="git_m3_conflicts_left">
-        <item quantity="few">"%1$d конфліктів для вирішення."</item>
+        <item quantity="few">"%1$d конфлікти для вирішення."</item>
         <item quantity="many">"%1$d конфліктів для вирішення."</item>
         <item quantity="one">"%1$d конфлікт для вирішення."</item>
         <item quantity="other">"%1$d конфліктів для вирішення."</item>
@@ -2690,92 +2690,92 @@
         <item quantity="other">"Продовжити перебазування · вирішити ще %1$d"</item>
     </plurals>
     <plurals name="git_m3_dirty_note">
-        <item quantity="few">"Зміни %1$d ще не зафіксовані. Зафіксуйте або сховайте їх перед тим, як переключитися на іншу гілку."</item>
-        <item quantity="many">"Зміни %1$d ще не зафіксовані. Зафіксуйте або сховайте їх перед тим, як переключитися на іншу гілку."</item>
-        <item quantity="one">"Зміна %1$d ще не зафіксована. Зафіксуйте або сховайте її перед тим, як переключитися на іншу гілку."</item>
-        <item quantity="other">"Зміни %1$d ще не зафіксовані. Зафіксуйте або сховайте їх перед тим, як переключитися на іншу гілку."</item>
+        <item quantity="few">"%1$d зміни ще не закомічені. Зробіть коміт або приберіть їх у stash, перш ніж переключитися на іншу гілку."</item>
+        <item quantity="many">"%1$d змін ще не закомічено. Зробіть коміт або приберіть їх у stash, перш ніж переключитися на іншу гілку."</item>
+        <item quantity="one">"%1$d зміна ще не закомічена. Зробіть коміт або приберіть її в stash, перш ніж переключитися на іншу гілку."</item>
+        <item quantity="other">"%1$d зміни ще не закомічено. Зробіть коміт або приберіть їх у stash, перш ніж переключитися на іншу гілку."</item>
     </plurals>
     <plurals name="git_m3_files">
-        <item quantity="few">"файли %1$d"</item>
-        <item quantity="many">"файли %1$d"</item>
-        <item quantity="one">"файл %1$d"</item>
-        <item quantity="other">"файли %1$d"</item>
+        <item quantity="few">"%1$d файли"</item>
+        <item quantity="many">"%1$d файлів"</item>
+        <item quantity="one">"%1$d файл"</item>
+        <item quantity="other">"%1$d файлу"</item>
     </plurals>
     <plurals name="git_m3_n_branches">
-        <item quantity="few">"Гілки %1$d"</item>
-        <item quantity="many">"Гілки %1$d"</item>
-        <item quantity="one">"Гілка %1$d"</item>
-        <item quantity="other">"Гілки %1$d"</item>
+        <item quantity="few">"%1$d гілки"</item>
+        <item quantity="many">"%1$d гілок"</item>
+        <item quantity="one">"%1$d гілка"</item>
+        <item quantity="other">"%1$d гілки"</item>
     </plurals>
     <plurals name="git_m3_n_commits_history">
-        <item quantity="few">"Фіксації історії %1$d"</item>
-        <item quantity="many">"Фіксації історії %1$d"</item>
-        <item quantity="one">"Фіксація історії %1$d"</item>
-        <item quantity="other">"%1$d коміти історії"</item>
+        <item quantity="few">"%1$d коміти в історії"</item>
+        <item quantity="many">"%1$d комітів в історії"</item>
+        <item quantity="one">"%1$d коміт в історії"</item>
+        <item quantity="other">"%1$d коміту в історії"</item>
     </plurals>
     <plurals name="git_m3_n_stashes">
         <item quantity="few">"%1$d тимчасові збереження"</item>
-        <item quantity="many">"%1$d тимчасові збереження"</item>
+        <item quantity="many">"%1$d тимчасових збережень"</item>
         <item quantity="one">"%1$d тимчасове збереження"</item>
         <item quantity="other">"%1$d тимчасові збереження"</item>
     </plurals>
     <plurals name="git_m3_n_tags">
         <item quantity="few">"%1$d теги"</item>
-        <item quantity="many">"%1$d теги"</item>
+        <item quantity="many">"%1$d тегів"</item>
         <item quantity="one">"%1$d тег"</item>
         <item quantity="other">"%1$d теги"</item>
     </plurals>
     <plurals name="git_m3_notes_attachments">
         <item quantity="few">"%1$d нотатки та вкладення"</item>
-        <item quantity="many">"%1$d нотатки та вкладення"</item>
+        <item quantity="many">"%1$d нотаток і вкладень"</item>
         <item quantity="one">"%1$d нотатка або вкладення"</item>
         <item quantity="other">"%1$d нотатки та вкладення"</item>
     </plurals>
     <plurals name="git_m3_push_commits">
         <item quantity="few">"Надіслати %1$d коміти"</item>
-        <item quantity="many">"Надіслати %1$d коміти"</item>
+        <item quantity="many">"Надіслати %1$d комітів"</item>
         <item quantity="one">"Надіслати %1$d коміт"</item>
-        <item quantity="other">"Надіслати %1$d коміти"</item>
+        <item quantity="other">"Надіслати %1$d коміту"</item>
     </plurals>
     <plurals name="git_m3_rebase_begin_body">
-        <item quantity="few">"Ваші локальні коміти %1$d відтворюються на перевіреному upstream і можуть отримати нові ID. Rebase залишається на цьому телефоні. Виштовхування є окремим кроком."</item>
-        <item quantity="many">"Ваші локальні коміти %1$d відтворюються на перевіреному upstream і можуть отримати нові ID. Rebase залишається на цьому телефоні. Виштовхування є окремим кроком."</item>
-        <item quantity="one">"Ваш локальний коміт %1$d відтворюється на перевіреному upstream і може отримати новий ID. Rebase залишається на цьому телефоні. Виштовхування є окремим кроком."</item>
-        <item quantity="other">"Ваші локальні коміти %1$d відтворюються на перевіреному upstream і можуть отримати нові ID. Rebase залишається на цьому телефоні. Виштовхування є окремим кроком."</item>
+        <item quantity="few">"Буде перенесено %1$d локальні коміти на перевірений upstream; вони можуть отримати нові ID. Rebase залишається на цьому телефоні. Надсилання — окремий крок."</item>
+        <item quantity="many">"Буде перенесено %1$d локальних комітів на перевірений upstream; вони можуть отримати нові ID. Rebase залишається на цьому телефоні. Надсилання — окремий крок."</item>
+        <item quantity="one">"Буде перенесено %1$d локальний коміт на перевірений upstream; він може отримати новий ID. Rebase залишається на цьому телефоні. Надсилання — окремий крок."</item>
+        <item quantity="other">"Буде перенесено %1$d локального коміту на перевірений upstream; вони можуть отримати нові ID. Rebase залишається на цьому телефоні. Надсилання — окремий крок."</item>
     </plurals>
     <plurals name="git_m3_rebase_done_meta">
-        <item quantity="few">"Коміти %1$d тепер на вершині %2$s · нові ID · не виштовхнуті"</item>
-        <item quantity="many">"%1$d тепер комітиться поверх %2$s · нові ID · не відправлено"</item>
-        <item quantity="one">"%1$d тепер комітиться поверх %2$s · нові ID · не відправлено"</item>
-        <item quantity="other">"%1$d тепер комітиться поверх %2$s · нові ID · не відправлено"</item>
+        <item quantity="few">"%1$d коміти тепер поверх %2$s · нові ID · не надіслано"</item>
+        <item quantity="many">"%1$d комітів тепер поверх %2$s · нові ID · не надіслано"</item>
+        <item quantity="one">"%1$d коміт тепер поверх %2$s · нові ID · не надіслано"</item>
+        <item quantity="other">"%1$d коміту тепер поверх %2$s · нові ID · не надіслано"</item>
     </plurals>
     <plurals name="git_m3_rebase_put_on_top">
-        <item quantity="few">"Покладіть ваші коміти %1$d на верх віддаленого репозиторію."</item>
-        <item quantity="many">"Покладіть ваші коміти %1$d на верх віддаленого репозиторію."</item>
-        <item quantity="one">"Покладіть ваш коміт %1$d на верх віддаленого репозиторію."</item>
-        <item quantity="other">"Покладіть ваші коміти %1$d на верх віддаленого репозиторію."</item>
+        <item quantity="few">"Перемістіть %1$d ваші коміти поверх віддаленої гілки."</item>
+        <item quantity="many">"Перемістіть %1$d ваших комітів поверх віддаленої гілки."</item>
+        <item quantity="one">"Перемістіть %1$d ваш коміт поверх віддаленої гілки."</item>
+        <item quantity="other">"Перемістіть %1$d вашого коміту поверх віддаленої гілки."</item>
     </plurals>
     <plurals name="git_m3_stash_n">
-        <item quantity="few">"Тимчасово збережіть зміни %1$d"</item>
-        <item quantity="many">"Тимчасово збережіть зміни %1$d"</item>
-        <item quantity="one">"Тимчасово збережіть зміну %1$d"</item>
-        <item quantity="other">"Тимчасово збережіть зміни %1$d"</item>
+        <item quantity="few">"Прибрати в stash %1$d зміни"</item>
+        <item quantity="many">"Прибрати в stash %1$d змін"</item>
+        <item quantity="one">"Прибрати в stash %1$d зміну"</item>
+        <item quantity="other">"Прибрати в stash %1$d зміни"</item>
     </plurals>
     <plurals name="git_m3_stashed_toast">
-        <item quantity="few">"Збережено зміни %1$d як stash@{0}."</item>
-        <item quantity="many">"Збережено зміни %1$d як stash@{0}."</item>
-        <item quantity="one">"Збережено зміну %1$d як stash@{0}."</item>
-        <item quantity="other">"Збережено зміни %1$d як stash@{0}."</item>
+        <item quantity="few">"%1$d зміни прибрано в stash@{0}."</item>
+        <item quantity="many">"%1$d змін прибрано в stash@{0}."</item>
+        <item quantity="one">"%1$d зміну прибрано в stash@{0}."</item>
+        <item quantity="other">"%1$d зміни прибрано в stash@{0}."</item>
     </plurals>
     <plurals name="git_m3_uncommitted_changes">
         <item quantity="few">"%1$s незакомічені зміни"</item>
-        <item quantity="many">"%1$s незакомічені зміни"</item>
+        <item quantity="many">"%1$s незакомічених змін"</item>
         <item quantity="one">"%1$s незакомічена зміна"</item>
         <item quantity="other">"%1$s незакомічені зміни"</item>
     </plurals>
     <plurals name="git_m3_uncommitted_plain">
         <item quantity="few">"%1$d незакомічені правки, як прості файли"</item>
-        <item quantity="many">"%1$d незакомічені правки, як прості файли"</item>
+        <item quantity="many">"%1$d незакомічених правок, як прості файли"</item>
         <item quantity="one">"%1$d незакомічена правка, як простий файл"</item>
         <item quantity="other">"%1$d незакомічені правки, як прості файли"</item>
     </plurals>
@@ -2804,10 +2804,10 @@
         <item quantity="other">"%1$d наявних файлів зберігають явно вибрані способи відстеження."</item>
     </plurals>
     <plurals name="lfs_m3_downloading">
-        <item quantity="few">"Завантаження файлів %1$d"</item>
-        <item quantity="many">"Завантаження файлів %1$d"</item>
-        <item quantity="one">"Завантаження файлу %1$d"</item>
-        <item quantity="other">"Завантаження файлів %1$d"</item>
+        <item quantity="few">"Завантаження %1$d файлів"</item>
+        <item quantity="many">"Завантаження %1$d файлів"</item>
+        <item quantity="one">"Завантаження %1$d файлу"</item>
+        <item quantity="other">"Завантаження %1$d файлу"</item>
     </plurals>
     <plurals name="lfs_m3_endpoints_subtitle">
         <item quantity="few">"Налаштування · %1$d затверджено"</item>
@@ -2816,28 +2816,28 @@
         <item quantity="other">"Налаштування · %1$d затверджено"</item>
     </plurals>
     <plurals name="lfs_m3_ext_affected">
-        <item quantity="few">"Файли %1$d переміщено в LFS"</item>
-        <item quantity="many">"Файли %1$d переміщено в LFS"</item>
-        <item quantity="one">"Файл %1$d переміщено в LFS"</item>
-        <item quantity="other">"Файли %1$d переміщено в LFS"</item>
+        <item quantity="few">"%1$d файли буде переміщено в LFS"</item>
+        <item quantity="many">"%1$d файлів буде переміщено в LFS"</item>
+        <item quantity="one">"%1$d файл буде переміщено в LFS"</item>
+        <item quantity="other">"%1$d файлу буде переміщено в LFS"</item>
     </plurals>
     <plurals name="lfs_m3_file_count">
-        <item quantity="few">"Файли %1$d"</item>
-        <item quantity="many">"Файли %1$d"</item>
-        <item quantity="one">"Файл %1$d"</item>
-        <item quantity="other">"Файли %1$d"</item>
+        <item quantity="few">"%1$d файли"</item>
+        <item quantity="many">"%1$d файлів"</item>
+        <item quantity="one">"%1$d файл"</item>
+        <item quantity="other">"%1$d файлу"</item>
     </plurals>
     <plurals name="lfs_m3_stored_files">
-        <item quantity="few">"у файлах %1$d"</item>
-        <item quantity="many">"у файлах %1$d"</item>
-        <item quantity="one">"у файлі %1$d"</item>
-        <item quantity="other">"у файлах %1$d"</item>
+        <item quantity="few">"у %1$d файлах"</item>
+        <item quantity="many">"у %1$d файлах"</item>
+        <item quantity="one">"у %1$d файлі"</item>
+        <item quantity="other">"у %1$d файлах"</item>
     </plurals>
     <plurals name="lfs_m3_track_files">
-        <item quantity="few">"Відстежувати файли %1$d за допомогою LFS"</item>
-        <item quantity="many">"Відстежувати файли %1$d за допомогою LFS"</item>
-        <item quantity="one">"Відстежувати файл %1$d за допомогою LFS"</item>
-        <item quantity="other">"Відстежувати файли %1$d за допомогою LFS"</item>
+        <item quantity="few">"Відстежувати %1$d файли за допомогою LFS"</item>
+        <item quantity="many">"Відстежувати %1$d файлів за допомогою LFS"</item>
+        <item quantity="one">"Відстежувати %1$d файл за допомогою LFS"</item>
+        <item quantity="other">"Відстежувати %1$d файлу за допомогою LFS"</item>
     </plurals>
     <plurals name="lfs_restored_files">
         <item quantity="one">"Відновлено %1$d файл."</item>
@@ -2849,13 +2849,13 @@
         <item quantity="one">"%1$d файл"</item>
         <item quantity="few">"%1$d файли"</item>
         <item quantity="many">"%1$d файлів"</item>
-        <item quantity="other">"%1$d файла"</item>
+        <item quantity="other">"%1$d файлу"</item>
     </plurals>
     <plurals name="m3home_auth_waiting">
-        <item quantity="few">"Сховища %1$d очікують."</item>
-        <item quantity="many">"Сховища %1$d очікують."</item>
-        <item quantity="one">"Сховище %1$d очікує."</item>
-        <item quantity="other">"Сховища %1$d очікують."</item>
+        <item quantity="few">"%1$d сховища очікують."</item>
+        <item quantity="many">"%1$d сховищ очікують."</item>
+        <item quantity="one">"%1$d сховище очікує."</item>
+        <item quantity="other">"%1$d сховища очікують."</item>
     </plurals>
     <plurals name="m3home_badge_edited">
         <item quantity="few">"%1$d відредаговано"</item>
@@ -2864,10 +2864,10 @@
         <item quantity="other">"%1$d відредаговано"</item>
     </plurals>
     <plurals name="m3home_headline_attention">
-        <item quantity="few">"Сховища %1$d"</item>
-        <item quantity="many">"Сховища %1$d"</item>
-        <item quantity="one">"Сховище %1$d"</item>
-        <item quantity="other">"Сховища %1$d"</item>
+        <item quantity="few">"%1$d сховища"</item>
+        <item quantity="many">"%1$d сховищ"</item>
+        <item quantity="one">"%1$d сховище"</item>
+        <item quantity="other">"%1$d сховища"</item>
     </plurals>
     <plurals name="m3home_headline_attention_accent">
         <item quantity="few">"%1$s потребують вас."</item>
@@ -2876,16 +2876,16 @@
         <item quantity="other">"%1$s потребують вас."</item>
     </plurals>
     <plurals name="m3home_headline_ready">
-        <item quantity="few">"Сховища %1$d"</item>
-        <item quantity="many">"Сховища %1$d"</item>
-        <item quantity="one">"Сховище %1$d"</item>
-        <item quantity="other">"Сховища %1$d"</item>
+        <item quantity="few">"%1$d сховища"</item>
+        <item quantity="many">"%1$d сховищ"</item>
+        <item quantity="one">"%1$d сховище"</item>
+        <item quantity="other">"%1$d сховища"</item>
     </plurals>
     <plurals name="m3home_sync_nothing_local">
-        <item quantity="few">"Немає нічого для синхронізації. Ці %1$d сховища локальні (немає віддалених)."</item>
-        <item quantity="many">"Немає нічого для синхронізації. Ці %1$d сховища локальні (немає віддалених)."</item>
-        <item quantity="other">"Немає нічого для синхронізації. Ці %1$d сховища локальні (немає віддалених)."</item>
-        <item quantity="one">"Нічого синхронізувати. Сховище %1$d лише локальне (немає віддаленого доступу)."</item>
+        <item quantity="few">"Немає нічого для синхронізації. Ці %1$d сховища лише локальні (без віддаленого репозиторію)."</item>
+        <item quantity="many">"Немає нічого для синхронізації. Ці %1$d сховищ лише локальні (без віддаленого репозиторію)."</item>
+        <item quantity="other">"Немає нічого для синхронізації. Ці %1$d сховища лише локальні (без віддаленого репозиторію)."</item>
+        <item quantity="one">"Нічого синхронізувати. %1$d сховище лише локальне (без віддаленого репозиторію)."</item>
     </plurals>
     <plurals name="move_plan_summary">
         <item quantity="one">"%1$s файл із метаданими Git · %2$s"</item>
@@ -2894,13 +2894,13 @@
         <item quantity="other">"%1$s файлу з метаданими Git · %2$s"</item>
     </plurals>
     <plurals name="notification_m3_commits">
-        <item quantity="few">"%1$d коміти витягнуті у фоновому режимі."</item>
-        <item quantity="many">"%1$d коміти витягнуті у фоновому режимі."</item>
-        <item quantity="one">"%1$d коміт витягнутий у фоновому режимі."</item>
-        <item quantity="other">"%1$d коміти витягнуті у фоновому режимі."</item>
+        <item quantity="few">"%1$d коміти отримано у фоні."</item>
+        <item quantity="many">"%1$d комітів отримано у фоні."</item>
+        <item quantity="one">"%1$d коміт отримано у фоні."</item>
+        <item quantity="other">"%1$d коміту отримано у фоні."</item>
     </plurals>
     <plurals name="notification_m3_commits_from">
-        <item quantity="few">"%1$d коміти з %2$s витягнуті у фоновому режимі."</item>
+        <item quantity="few">"%1$d коміти з %2$s отримано у фоні."</item>
         <item quantity="many">"%1$d комітів з %2$s завантажено у фоновому режимі."</item>
         <item quantity="one">"%1$d коміт з %2$s завантажено у фоновому режимі."</item>
         <item quantity="other">"%1$d комітів з %2$s завантажено у фоновому режимі."</item>
@@ -2908,7 +2908,7 @@
     <plurals name="pullall_m3_checked_repositories">
         <item quantity="few">"Перевірено %1$d з %2$d репозиторіїв."</item>
         <item quantity="many">"Перевірено %1$d з %2$d репозиторіїв."</item>
-        <item quantity="one">"Перевірено %1$d з %2$d репозиторіїв."</item>
+        <item quantity="one">"Перевірено %1$d з %2$d репозиторію."</item>
         <item quantity="other">"Перевірено %1$d з %2$d репозиторіїв."</item>
     </plurals>
     <plurals name="pullall_m3_checked_vaults">
@@ -2918,13 +2918,13 @@
         <item quantity="other">"Перевірено %1$d з %2$d сховищ."</item>
     </plurals>
     <plurals name="pullall_m3_updated_commits">
-        <item quantity="few">"Оновлено з віддаленого · ↓%1$d комітів"</item>
+        <item quantity="few">"Оновлено з віддаленого · ↓%1$d коміти"</item>
         <item quantity="many">"Оновлено з віддаленого · ↓%1$d комітів"</item>
         <item quantity="one">"Оновлено з віддаленого · ↓%1$d коміт"</item>
         <item quantity="other">"Оновлено з віддаленого · ↓%1$d комітів"</item>
     </plurals>
     <plurals name="pullall_m3_vaults">
-        <item quantity="few">"%1$d сховищ"</item>
+        <item quantity="few">"%1$d сховища"</item>
         <item quantity="many">"%1$d сховищ"</item>
         <item quantity="one">"%1$d сховище"</item>
         <item quantity="other">"%1$d сховищ"</item>
@@ -2960,52 +2960,52 @@
         <item quantity="other">"· %1$d репозиторію"</item>
     </plurals>
     <plurals name="settings_m3_bg_included">
-        <item quantity="few">"%1$d включених сховищ"</item>
+        <item quantity="few">"%1$d включені сховища"</item>
         <item quantity="many">"%1$d включених сховищ"</item>
         <item quantity="one">"%1$d включене сховище"</item>
         <item quantity="other">"%1$d включених сховищ"</item>
     </plurals>
     <plurals name="settings_m3_bg_run_quiet">
-        <item quantity="few">"%1$d сховищ, нічого нового"</item>
+        <item quantity="few">"%1$d сховища, нічого нового"</item>
         <item quantity="many">"%1$d сховищ, нічого нового"</item>
         <item quantity="one">"%1$d сховище, нічого нового"</item>
         <item quantity="other">"%1$d сховищ, нічого нового"</item>
     </plurals>
     <plurals name="settings_m3_debug_errors_day">
-        <item quantity="few">"%1$d помилок за 24 години"</item>
+        <item quantity="few">"%1$d помилки за 24 години"</item>
         <item quantity="many">"%1$d помилок за 24 години"</item>
         <item quantity="one">"%1$d помилка за 24 години"</item>
         <item quantity="other">"%1$d помилок за 24 години"</item>
     </plurals>
     <plurals name="settings_m3_entries">
-        <item quantity="few">"%1$d записів"</item>
+        <item quantity="few">"%1$d записи"</item>
         <item quantity="many">"%1$d записів"</item>
         <item quantity="one">"%1$d запис"</item>
         <item quantity="other">"%1$d записів"</item>
     </plurals>
     <plurals name="settings_m3_push_connections">
-        <item quantity="few">"%1$d GitHub підключень · увімкнено"</item>
+        <item quantity="few">"%1$d підключення GitHub · увімкнено"</item>
         <item quantity="many">"%1$d GitHub підключень · увімкнено"</item>
         <item quantity="one">"%1$d GitHub підключення · увімкнено"</item>
         <item quantity="other">"%1$d GitHub підключень · увімкнено"</item>
     </plurals>
     <plurals name="settings_m3_push_local_changes">
         <item quantity="few">"%1$d локальні зміни на цьому телефоні"</item>
-        <item quantity="many">"%1$d локальні зміни на цьому телефоні"</item>
+        <item quantity="many">"%1$d локальних змін на цьому телефоні"</item>
         <item quantity="one">"%1$d локальна зміна на цьому телефоні"</item>
         <item quantity="other">"%1$d локальні зміни на цьому телефоні"</item>
     </plurals>
     <plurals name="settings_m3_sc_subtitle">
-        <item quantity="few">"Віджет \"Витягти все\" · %1$d ярликів"</item>
-        <item quantity="many">"Віджет \"Витягти все\" · %1$d ярликів"</item>
-        <item quantity="one">"Віджет \"Витягти все\" · %1$d ярлик"</item>
-        <item quantity="other">"Віджет \"Витягти все\" · %1$d ярликів"</item>
+        <item quantity="few">"Віджет \"Pull усіх\" · %1$d ярлики"</item>
+        <item quantity="many">"Віджет \"Pull усіх\" · %1$d ярликів"</item>
+        <item quantity="one">"Віджет \"Pull усіх\" · %1$d ярлик"</item>
+        <item quantity="other">"Віджет \"Pull усіх\" · %1$d ярлика"</item>
     </plurals>
     <plurals name="ssh_m3_subtitle">
-        <item quantity="few">"Налаштування · сервери %1$d"</item>
-        <item quantity="many">"Налаштування · сервери %1$d"</item>
-        <item quantity="one">"Налаштування · сервер %1$d"</item>
-        <item quantity="other">"Налаштування · сервери %1$d"</item>
+        <item quantity="few">"Налаштування · %1$d сервери"</item>
+        <item quantity="many">"Налаштування · %1$d серверів"</item>
+        <item quantity="one">"Налаштування · %1$d сервер"</item>
+        <item quantity="other">"Налаштування · %1$d сервера"</item>
     </plurals>
     <plurals name="tide_vault_changes_on_phone">
         <item quantity="one">"%1$s зміна на цьому телефоні"</item>
@@ -3020,10 +3020,10 @@
         <item quantity="other">"%1$s конфлікту для вирішення"</item>
     </plurals>
     <plurals name="vault_m3_commit_title">
-        <item quantity="few">"Застосувати файли %1$d"</item>
-        <item quantity="many">"Застосувати файли %1$d"</item>
-        <item quantity="one">"Застосувати файл %1$d"</item>
-        <item quantity="other">"Застосувати файли %1$d"</item>
+        <item quantity="few">"Закомітити %1$d файли"</item>
+        <item quantity="many">"Закомітити %1$d файлів"</item>
+        <item quantity="one">"Закомітити %1$d файл"</item>
+        <item quantity="other">"Закомітити %1$d файлу"</item>
     </plurals>
     <plurals name="vault_m3_discard_n">
         <item quantity="few">"Відкинути %1$d"</item>
@@ -3032,62 +3032,62 @@
         <item quantity="other">"Відкинути %1$d"</item>
     </plurals>
     <plurals name="vault_m3_discard_title">
-        <item quantity="few">"Відкинути зміни %1$d?"</item>
-        <item quantity="many">"Відкинути зміни %1$d?"</item>
-        <item quantity="one">"Відкинути зміну %1$d?"</item>
-        <item quantity="other">"Відкинути зміни %1$d?"</item>
+        <item quantity="few">"Відхилити %1$d зміни?"</item>
+        <item quantity="many">"Відхилити %1$d змін?"</item>
+        <item quantity="one">"Відхилити %1$d зміну?"</item>
+        <item quantity="other">"Відхилити %1$d зміни?"</item>
     </plurals>
     <plurals name="vault_m3_effect_lines">
-        <item quantity="few">"−%1$d рядків"</item>
+        <item quantity="few">"−%1$d рядки"</item>
         <item quantity="many">"−%1$d рядків"</item>
         <item quantity="one">"−%1$d рядок"</item>
         <item quantity="other">"−%1$d рядків"</item>
     </plurals>
     <plurals name="vault_m3_file_count">
-        <item quantity="few">"Файли %1$d"</item>
-        <item quantity="many">"Файли %1$d"</item>
-        <item quantity="one">"Файл %1$d"</item>
-        <item quantity="other">"Файли %1$d"</item>
+        <item quantity="few">"%1$d файли"</item>
+        <item quantity="many">"%1$d файлів"</item>
+        <item quantity="one">"%1$d файл"</item>
+        <item quantity="other">"%1$d файлу"</item>
     </plurals>
     <plurals name="vault_m3_overlap_title">
-        <item quantity="few">"%1$d файлів змінено з обох сторін"</item>
+        <item quantity="few">"%1$d файли змінено з обох сторін"</item>
         <item quantity="many">"%1$d файлів змінено з обох сторін"</item>
         <item quantity="one">"%1$d файл змінено з обох сторін"</item>
         <item quantity="other">"%1$d файлів змінено з обох сторін"</item>
     </plurals>
     <plurals name="vault_m3_remote_new">
-        <item quantity="few">"Віддалений репозиторій має %1$d нових комітів"</item>
+        <item quantity="few">"Віддалений репозиторій має %1$d нові коміти"</item>
         <item quantity="many">"Віддалений репозиторій має %1$d нових комітів"</item>
         <item quantity="one">"Віддалений репозиторій має %1$d новий коміт"</item>
         <item quantity="other">"Віддалений репозиторій має %1$d нових комітів"</item>
     </plurals>
     <plurals name="vault_m3_step_commit">
-        <item quantity="few">"Коміт %1$d файлів"</item>
-        <item quantity="many">"Коміт %1$d файлів"</item>
-        <item quantity="one">"Коміт %1$d файл"</item>
-        <item quantity="other">"Закомітити файли %1$d"</item>
+        <item quantity="few">"Закомітити %1$d файли"</item>
+        <item quantity="many">"Закомітити %1$d файлів"</item>
+        <item quantity="one">"Закомітити %1$d файл"</item>
+        <item quantity="other">"Закомітити %1$d файлу"</item>
     </plurals>
     <plurals name="vault_m3_step_lfs">
-        <item quantity="few">"Завантажити файли LFS %1$d · %2$s"</item>
-        <item quantity="many">"Завантажити файли LFS %1$d · %2$s"</item>
-        <item quantity="one">"Завантажити файл %1$d LFS · %2$s"</item>
-        <item quantity="other">"Завантажити файли LFS %1$d · %2$s"</item>
+        <item quantity="few">"Завантажити %1$d файли LFS · %2$s"</item>
+        <item quantity="many">"Завантажити %1$d файлів LFS · %2$s"</item>
+        <item quantity="one">"Завантажити %1$d файл LFS · %2$s"</item>
+        <item quantity="other">"Завантажити %1$d файлу LFS · %2$s"</item>
     </plurals>
     <plurals name="vault_m3_suggest_files">
-        <item quantity="few">"Оновити файли %1$d"</item>
-        <item quantity="many">"Оновити файли %1$d"</item>
-        <item quantity="one">"Оновити файл %1$d"</item>
-        <item quantity="other">"Оновити файли %1$d"</item>
+        <item quantity="few">"Оновити %1$d файли"</item>
+        <item quantity="many">"Оновити %1$d файлів"</item>
+        <item quantity="one">"Оновити %1$d файл"</item>
+        <item quantity="other">"Оновити %1$d файлу"</item>
     </plurals>
     <plurals name="vault_m3_uploading_lfs">
-        <item quantity="few">"Завантаження файлів %1$d LFS"</item>
-        <item quantity="many">"Завантаження файлів %1$d LFS"</item>
-        <item quantity="one">"Завантаження файлу %1$d LFS"</item>
-        <item quantity="other">"Завантаження файлів %1$d LFS"</item>
+        <item quantity="few">"Завантаження %1$d файлів LFS"</item>
+        <item quantity="many">"Завантаження %1$d файлів LFS"</item>
+        <item quantity="one">"Завантаження %1$d файлу LFS"</item>
+        <item quantity="other">"Завантаження %1$d файлу LFS"</item>
     </plurals>
     <plurals name="widget_m3_changes_to_push">
         <item quantity="few">"%1$s зміни для відправки"</item>
-        <item quantity="many">"%1$s зміни для відправки"</item>
+        <item quantity="many">"%1$s змін для відправки"</item>
         <item quantity="one">"%1$s зміна для відправки"</item>
         <item quantity="other">"%1$s зміни для відправки"</item>
     </plurals>

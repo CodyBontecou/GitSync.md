@@ -7078,6 +7078,124 @@ extension LocalGitService {
         }.value
     }
 
+    // MARK: Reset
+
+    /// What a reset would do, shown before the person confirms.
+    struct ResetPreview: Sendable, Equatable {
+        /// Commits on the current branch that are not reachable from the target.
+        let droppedCommitCount: Int
+        /// True when any dropped commit is already on the remote-tracking branch.
+        let dropsPushedCommits: Bool
+    }
+
+    /// Counts what moving the current branch to `targetSHA` would drop.
+    func resetPreview(to targetSHA: String) async throws -> ResetPreview {
+        let path = self.localURL.path
+        return try await Task.detached { () throws -> ResetPreview in
+            var repo: OpaquePointer?
+            defer { if let repo { git_repository_free(repo) } }
+            try git2Check(git_repository_open(&repo, path), context: "Open repo")
+            var target = try Self.oid(hex: targetSHA, context: "Read reset target")
+            var head: OpaquePointer?
+            defer { if let head { git_reference_free(head) } }
+            try git2Check(git_repository_head(&head, repo), context: "Read HEAD")
+            guard let headPtr = git_reference_target(head) else {
+                throw LocalGitError.repositoryCorrupted(String(localized: "Could not resolve HEAD"))
+            }
+            var headOID = headPtr.pointee
+            var walk: OpaquePointer?
+            defer { if let walk { git_revwalk_free(walk) } }
+            try git2Check(git_revwalk_new(&walk, repo), context: "Walk history")
+            try git2Check(git_revwalk_push(walk, &headOID), context: "Walk history")
+            _ = git_revwalk_hide(walk, &target)
+            var dropped: [git_oid] = []
+            var oid = git_oid()
+            while dropped.count < 1000, git_revwalk_next(&oid, walk) == 0 { dropped.append(oid) }
+
+            var pushed = false
+            let branch = git_reference_shorthand(head).map { String(cString: $0) } ?? ""
+            var upstream: OpaquePointer?
+            defer { if let upstream { git_reference_free(upstream) } }
+            if git_reference_lookup(&upstream, repo, "refs/remotes/origin/\(branch)") == 0,
+               let upstreamOID = git_reference_target(upstream) {
+                for var commit in dropped {
+                    if git_oid_equal(upstreamOID, &commit) != 0
+                        || git_graph_descendant_of(repo, upstreamOID, &commit) == 1 {
+                        pushed = true
+                        break
+                    }
+                }
+            }
+            return ResetPreview(droppedCommitCount: dropped.count, dropsPushedCommits: pushed)
+        }.value
+    }
+
+    /// `git reset --soft|--mixed|--hard <commit>` on the current branch.
+    func resetCurrentBranch(to targetSHA: String, mode: GitResetMode) async throws {
+        try await performReset(targetSHA: targetSHA, mode: mode, toRemote: false)
+    }
+
+    /// `git reset --hard origin/<branch>`: makes the branch match the last
+    /// fetched remote state. Does not fetch.
+    func resetToRemote() async throws {
+        try await performReset(targetSHA: nil, mode: .hard, toRemote: true)
+    }
+
+    private func performReset(targetSHA: String?, mode: GitResetMode, toRemote: Bool) async throws {
+        let localURL = self.localURL
+        let cancellationSignal = LocalGitCancellationSignal()
+        try await withTaskCancellationHandler {
+            try await Task.detached {
+                try cancellationSignal.checkCancellation()
+                var repo: OpaquePointer?
+                defer { if let repo { git_repository_free(repo) } }
+                try git2Check(git_repository_open(&repo, localURL.path), context: "Open repo")
+                if git_repository_head_detached(repo) == 1 { throw LocalGitError.detachedHead }
+                if git_repository_state(repo) != Int32(GIT_REPOSITORY_STATE_NONE.rawValue) {
+                    throw LocalGitError.commitFailed(
+                        String(localized: "Finish or abort the merge or rebase in progress before resetting.")
+                    )
+                }
+                var index: OpaquePointer?
+                defer { if let index { git_index_free(index) } }
+                try git2Check(git_repository_index(&index, repo), context: "Get index")
+                let indexLock = try await GitIndexFileLock.acquire(
+                    index: index, waitTimeout: 2, cancellationSignal: cancellationSignal, journalsItself: true
+                )
+                defer { indexLock.release() }
+                try git2Check(git_index_read(index, 1), context: "Refresh index for reset")
+
+                var targetOID: git_oid
+                if toRemote {
+                    let (_, remote, _) = try Self.headAndUpstream(repo: repo)
+                    targetOID = remote
+                } else {
+                    targetOID = try Self.oid(hex: targetSHA ?? "", context: "Read reset target")
+                }
+                var commit: OpaquePointer?
+                defer { if let commit { git_commit_free(commit) } }
+                guard git_commit_lookup(&commit, repo, &targetOID) == 0 else {
+                    throw LocalGitError.commitFailed(String(localized: "That commit isn't in this repository."))
+                }
+                try cancellationSignal.checkCancellation()
+                // git_reset takes the index lock itself; ours is released first.
+                indexLock.release()
+                var opts = git_checkout_options()
+                git_checkout_options_init(&opts, UInt32(GIT_CHECKOUT_OPTIONS_VERSION))
+                opts.checkout_strategy = GIT_CHECKOUT_FORCE.rawValue
+                let resetType: git_reset_t
+                switch mode {
+                case .soft: resetType = GIT_RESET_SOFT
+                case .mixed: resetType = GIT_RESET_MIXED
+                case .hard: resetType = GIT_RESET_HARD
+                }
+                try git2Check(git_reset(repo, commit, resetType, &opts), context: "Reset branch")
+            }.value
+        } onCancel: {
+            cancellationSignal.cancel()
+        }
+    }
+
     // MARK: Helpers
 
     private static func headAndUpstream(repo: OpaquePointer?) throws -> (git_oid, git_oid, String) {
