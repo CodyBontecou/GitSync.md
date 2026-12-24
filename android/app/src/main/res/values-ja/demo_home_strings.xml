@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">デモモード</string>
+    <string name="m3home_demo_exit">終了</string>
+    <string name="m3home_demo_title">自分のノートを使う準備はできましたか?</string>
+    <string name="m3home_demo_detail">デモを終了して、GitHub、トークン、または SSH で Vault を接続します。</string>
+    <string name="m3home_demo_use_own">自分のリポジトリを使う</string>
+</resources>

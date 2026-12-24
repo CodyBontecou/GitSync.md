@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Demoläge</string>
+    <string name="m3home_demo_exit">Avsluta</string>
+    <string name="m3home_demo_title">Redo för dina egna anteckningar?</string>
+    <string name="m3home_demo_detail">Lämna demot för att ansluta ditt valv med GitHub, en token eller SSH.</string>
+    <string name="m3home_demo_use_own">Använd mitt eget repo</string>
+</resources>

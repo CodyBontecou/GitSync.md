@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Demotilstand</string>
+    <string name="m3home_demo_exit">Afslut</string>
+    <string name="m3home_demo_title">Klar til dine egne noter?</string>
+    <string name="m3home_demo_detail">Forlad demoen for at forbinde dit vault med GitHub, et token eller SSH.</string>
+    <string name="m3home_demo_use_own">Brug mit eget repo</string>
+</resources>
