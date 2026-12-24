@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Mode demo</string>
+    <string name="m3home_demo_exit">Keluar</string>
+    <string name="m3home_demo_title">Siap untuk catatan Anda sendiri?</string>
+    <string name="m3home_demo_detail">Keluar dari demo untuk menghubungkan vault Anda dengan GitHub, token, atau SSH.</string>
+    <string name="m3home_demo_use_own">Gunakan repo saya sendiri</string>
+</resources>

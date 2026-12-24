@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Demó mód</string>
+    <string name="m3home_demo_exit">Kilépés</string>
+    <string name="m3home_demo_title">Készen állsz a saját jegyzeteidre?</string>
+    <string name="m3home_demo_detail">Lépj ki a demóból, és kapcsold össze a tárolódat GitHubbal, tokennel vagy SSH-val.</string>
+    <string name="m3home_demo_use_own">Saját tároló használata</string>
+</resources>

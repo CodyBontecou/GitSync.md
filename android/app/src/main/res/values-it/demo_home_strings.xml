@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Modalità demo</string>
+    <string name="m3home_demo_exit">Esci</string>
+    <string name="m3home_demo_title">Pronto per le tue note?</string>
+    <string name="m3home_demo_detail">Esci dalla demo per collegare il tuo vault con GitHub, un token o SSH.</string>
+    <string name="m3home_demo_use_own">Usa il mio repository</string>
+</resources>

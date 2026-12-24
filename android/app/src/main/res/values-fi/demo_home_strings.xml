@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Demotila</string>
+    <string name="m3home_demo_exit">Poistu</string>
+    <string name="m3home_demo_title">Valmiina omille muistiinpanoillesi?</string>
+    <string name="m3home_demo_detail">Poistu demosta ja yhdistä holvisi GitHubin, tokenin tai SSH:n avulla.</string>
+    <string name="m3home_demo_use_own">Käytä omaa repoa</string>
+</resources>

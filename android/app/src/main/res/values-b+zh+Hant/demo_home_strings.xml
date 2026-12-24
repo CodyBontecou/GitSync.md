@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">示範模式</string>
+    <string name="m3home_demo_exit">結束</string>
+    <string name="m3home_demo_title">準備好使用你自己的筆記了嗎？</string>
+    <string name="m3home_demo_detail">結束示範,以 GitHub、權杖或 SSH 連接你的保險庫。</string>
+    <string name="m3home_demo_use_own">使用我自己的儲存庫</string>
+</resources>

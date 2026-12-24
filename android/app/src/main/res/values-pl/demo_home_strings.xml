@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Tryb demo</string>
+    <string name="m3home_demo_exit">Wyjdź</string>
+    <string name="m3home_demo_title">Gotowy na własne notatki?</string>
+    <string name="m3home_demo_detail">Opuść wersję demo, aby połączyć swój sejf przez GitHub, token lub SSH.</string>
+    <string name="m3home_demo_use_own">Użyj mojego repozytorium</string>
+</resources>
