@@ -706,7 +706,7 @@
     <string name="git_m3_abort_merge_body">"Повертає %1$s на місце перед злиттям. Всі зроблені вибори скидаються."</string>
     <string name="git_m3_abort_merge_title" formatted="false">"Перервати це злиття?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"Скасувати rebase…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub – вход\nУ"</string>
+    <string name="git_m3_access_github" formatted="false">"Вхід у GitHub"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"локальна папка"</string>
     <string name="git_m3_access_ssh" formatted="false">"SSH ключ"</string>
@@ -2190,7 +2190,7 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"Отримати дані й перевірити перебазування"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"Не вдалося виконати операцію з файлом"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"Завершити відновлення переміщення"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub – вход\nУ"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"Вхід у GitHub"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md потрібен доступ до спільного сховища для керування справжніми робочими копіями Git у папках пристрою. Виберіть потрібні папки після ввімкнення доступу в налаштуваннях Android."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Поверніться та виберіть репозиторій."</string>
     <string name="ui_hash_a9106914" formatted="false">"Хеш"</string>
