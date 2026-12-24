@@ -164,7 +164,7 @@
     <string name="add_auth_none" formatted="false">"لا يوجد"</string>
     <string name="add_auth_saved" formatted="false">"تم الحفظ"</string>
     <string name="add_auth_ssh" formatted="false">"مفتاح SSH"</string>
-    <string name="add_auth_token" formatted="false">": الرمز"</string>
+    <string name="add_auth_token" formatted="false">"الرمز المميز"</string>
     <string name="add_check_access_ro" formatted="false">"للقراءة فقط"</string>
     <string name="add_check_access_rw" formatted="false">"قراءة · كتابة"</string>
     <string name="add_check_add_on_github" formatted="false">"إضافة الريبو على GitHub"</string>
@@ -406,9 +406,9 @@
     <string name="add_token_create" formatted="false">"قم بإنشاء رمز مميز على GitHub"</string>
     <string name="add_token_hide" formatted="false">"إخفاء"</string>
     <string name="add_token_hint" formatted="false">"تم تشفير الرمز المميز على هذا الهاتف وإرساله فقط إلى هذا المضيف."</string>
-    <string name="add_token_label" formatted="false">": الرمز"</string>
+    <string name="add_token_label" formatted="false">"الرمز المميز"</string>
     <string name="add_token_scopes" formatted="false">"النطاقات: repo و user:email. الرمز مشفر على هذا الهاتف."</string>
-    <string name="add_token_secret" formatted="false">": الرمز"</string>
+    <string name="add_token_secret" formatted="false">"الرمز المميز"</string>
     <string name="add_token_show" formatted="false">"إظهار"</string>
     <string name="add_token_sign_in" formatted="false">"تسجيل الدخول"</string>
     <string name="add_token_title" formatted="false">"رمز الوصول الشخصي"</string>
@@ -1729,7 +1729,7 @@
     <string name="settings_m3_debug_clear" formatted="false">"واضح"</string>
     <string name="settings_m3_debug_copy" formatted="false">"نسخ الإدخالات المرئية"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
-    <string name="settings_m3_debug_error" formatted="false">"يتم دعم المفاتيح الخاصة"</string>
+    <string name="settings_m3_debug_error" formatted="false">"خطأ"</string>
     <string name="settings_m3_debug_errors_count">"الأخطاء %1$d"</string>
     <string name="settings_m3_debug_info" formatted="false">"عرض معلومات التصحيح"</string>
     <string name="settings_m3_debug_info_tag" formatted="false">"معلومات"</string>
@@ -2237,7 +2237,7 @@
     <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"السحب مع إعادة التأسيس"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"تم رفض الدفع"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"تم push"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"بنجاح"</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"اكتملت إعادة التأسيس بنجاح"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"إعادة التأسيس قيد التنفيذ"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"إعادة التأسيس على الفرع المتتبَّع الذي تمت مراجعته"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"إعادة الاتصال"</string>

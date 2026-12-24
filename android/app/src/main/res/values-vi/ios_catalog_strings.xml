@@ -107,7 +107,7 @@
     <string name="adaptive_branch_local_only">"%1$s · không có từ xa"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Huỷ"</string>
-    <string name="adaptive_commit_message" formatted="false">"– Thông điệp commit"</string>
+    <string name="adaptive_commit_message" formatted="false">"Thông điệp commit"</string>
     <string name="adaptive_commit_only" formatted="false">"Chỉ cam kết"</string>
     <string name="adaptive_commit_this_file" formatted="false">"Cam kết tập tin này"</string>
     <string name="adaptive_conflict" formatted="false">"xung đột"</string>
@@ -157,7 +157,7 @@
     <string name="add_ago_hours">"%1$dtrước h ngày"</string>
     <string name="add_ago_minutes">"%1$dtrước m ngày"</string>
     <string name="add_ago_months">"%1$d trước"</string>
-    <string name="add_ago_now" formatted="false">"– Ngay lúc này"</string>
+    <string name="add_ago_now" formatted="false">"vừa xong"</string>
     <string name="add_ago_weeks">"%1$d tuần trước"</string>
     <string name="add_ago_years">"%1$d năm trước"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
@@ -211,7 +211,7 @@
     <string name="add_clone_cancel" formatted="false">"Huỷ"</string>
     <string name="add_clone_checkout" formatted="false">"Đang kiểm tra các tập tin"</string>
     <string name="add_clone_choose_folder" formatted="false">"Chọn thư mục khác"</string>
-    <string name="add_clone_cloned" formatted="false">"– Đã sao chép"</string>
+    <string name="add_clone_cloned" formatted="false">"Đã clone"</string>
     <string name="add_clone_continue" formatted="false">"Tiếp tục"</string>
     <string name="add_clone_finishing" formatted="false">"Đang hoàn tất"</string>
     <string name="add_clone_finishing_body">"Thêm %1$s vào kho của bạn và kiểm tra các tập tin Git LFS của nó."</string>
@@ -230,7 +230,7 @@
     <string name="add_clone_saved_default" formatted="false">"Dùng mặc định đã lưu"</string>
     <string name="add_clone_start" formatted="false">"Sao chép kho lưu trữ"</string>
     <string name="add_clone_title_cloning" formatted="false">"Đang sao chép kho lưu trữ"</string>
-    <string name="add_clone_title_done" formatted="false">"– Đã sao chép"</string>
+    <string name="add_clone_title_done" formatted="false">"Đã clone"</string>
     <string name="add_clone_title_failed" formatted="false">"Clone thất bại"</string>
     <string name="add_clone_title_ready" formatted="false">"Sao chép kho lưu trữ"</string>
     <string name="add_clone_to">"→ %1$s"</string>
@@ -288,7 +288,7 @@
     <string name="add_location_head_muted" formatted="false">"vị trí."</string>
     <string name="add_location_label" formatted="false">"Vị trí tải xuống"</string>
     <string name="add_meta_lfs">"%1$s LFS"</string>
-    <string name="add_meta_private" formatted="false">"– riêng tư"</string>
+    <string name="add_meta_private" formatted="false">"riêng tư"</string>
     <string name="add_meta_public" formatted="false">"công khai"</string>
     <string name="add_more_options" formatted="false">"Tên, nhánh và thư mục"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
@@ -668,7 +668,7 @@
     <string name="files_m3_age_hours">"%1$dtrước h ngày"</string>
     <string name="files_m3_age_minutes">"%1$dtrước m ngày"</string>
     <string name="files_m3_age_months">"%1$d trước"</string>
-    <string name="files_m3_age_now" formatted="false">"– Ngay lúc này"</string>
+    <string name="files_m3_age_now" formatted="false">"vừa xong"</string>
     <string name="files_m3_age_weeks">"%1$d tuần trước"</string>
     <string name="files_m3_age_years">"%1$d năm trước"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Kiểm tra thay đổi"</string>
@@ -689,7 +689,7 @@
     <string name="files_m3_open_in" formatted="false">"Mở bằng…"</string>
     <string name="files_m3_open_in_chooser">"Mở %1$s trong…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"Không có ứng dụng nào trên điện thoại này có thể mở tệp này."</string>
-    <string name="files_m3_rename" formatted="false">"– Thay đổi tên"</string>
+    <string name="files_m3_rename" formatted="false">"Đổi tên"</string>
     <string name="files_m3_rename_field" formatted="false">"Tên"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -716,7 +716,7 @@
     <string name="git_m3_ago_days">"%1$d ngày trước"</string>
     <string name="git_m3_ago_hours">"%1$dtrước h ngày"</string>
     <string name="git_m3_ago_minutes">"%1$dtrước m ngày"</string>
-    <string name="git_m3_ago_now" formatted="false">"– Ngay lúc này"</string>
+    <string name="git_m3_ago_now" formatted="false">"vừa xong"</string>
     <string name="git_m3_ahead">"Đi trước %1$d"</string>
     <string name="git_m3_annotated" formatted="false">"có chú thích"</string>
     <string name="git_m3_applied_toast">"Đã áp dụng %1$s. Bản lưu trữ vẫn được giữ."</string>
@@ -1212,7 +1212,7 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"Thu hồi tải lên"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Danh sách chỉ đọc · quyền sở hữu chưa được xác minh"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"Quyền sở hữu được xác minh với kết nối này"</string>
-    <string name="lfs_m3_secret" formatted="false">": mã token hoặc mật khẩu"</string>
+    <string name="lfs_m3_secret" formatted="false">"token hoặc mật khẩu"</string>
     <string name="lfs_m3_separate_credentials" formatted="false">"Thông tin đăng nhập mã hóa riêng biệt"</string>
     <string name="lfs_m3_server">"Máy chủ LFS %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"Ủy quyền từ SSH"</string>
@@ -1337,7 +1337,7 @@
     <string name="m3home_time_hours">"%1$dtrước h ngày"</string>
     <string name="m3home_time_minutes_long">"%1$d phút trước"</string>
     <string name="m3home_time_minutes_short">"%1$dtrước m ngày"</string>
-    <string name="m3home_time_now" formatted="false">"– Ngay lúc này"</string>
+    <string name="m3home_time_now" formatted="false">"vừa xong"</string>
     <string name="m3home_time_yesterday" formatted="false">"hôm qua"</string>
     <string name="m3home_unpin" formatted="false">"Bỏ ghim"</string>
     <string name="modified" formatted="false">"Đã sửa"</string>
@@ -1461,7 +1461,7 @@
     <string name="publication_phase_preparing" formatted="false">"Tiếp tục chuẩn bị cục bộ"</string>
     <string name="publication_prepare_title" formatted="false">"Chuẩn bị ảnh chụp này?"</string>
     <string name="publication_prepare_warning" formatted="false">"Thao tác này tạo siêu dữ liệu Git và chỉ tạo commit cục bộ cho các tệp đã chọn. Các tệp làm việc vẫn ở nguyên vị trí. Tệp bị loại được thêm quy tắc bỏ qua cục bộ. Chưa tạo kho GitHub. Lựa chọn tệp, tác giả và tài khoản được cố định khi bắt đầu chuẩn bị. Tên và chế độ hiển thị vẫn chỉnh sửa được cho đến khi bắt đầu tạo kho."</string>
-    <string name="publication_private_label" formatted="false">"– riêng tư"</string>
+    <string name="publication_private_label" formatted="false">"riêng tư"</string>
     <string name="publication_public_label" formatted="false">"công khai"</string>
     <string name="publication_save_close" formatted="false">"Lưu và thoát"</string>
     <string name="publication_save_destination" formatted="false">"Lưu đích"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"lối tắt"</string>
     <string name="pullall_m3_source_tile" formatted="false">"ô"</string>
     <string name="pullall_m3_source_widget" formatted="false">"tiện ích"</string>
-    <string name="pullall_m3_start" formatted="false">": Thu hút tất cả"</string>
+    <string name="pullall_m3_start" formatted="false">"Pull tất cả"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Không thể kéo tất cả. Kiểm tra cài đặt kho của bạn và thử lại."</string>
     <string name="pullall_m3_stop" formatted="false">"Dừng kéo tất cả"</string>
     <string name="pullall_m3_stopped" formatted="false">"Đã dừng. Một kho đang được kéo có thể đã hoàn thành, vì vậy hãy kiểm tra trạng thái của nó trước khi thử lại. Phần còn lại chưa được bắt đầu."</string>
     <string name="pullall_m3_stopping" formatted="false">"Dừng sau kho này…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Tiện ích và ô Cài đặt Nhanh"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nKéo tất cả"</string>
-    <string name="pullall_m3_title" formatted="false">": Thu hút tất cả"</string>
+    <string name="pullall_m3_title" formatted="false">"Pull tất cả"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Không thể đọc tóm tắt nền đã lưu và nó đã được giữ lại. Xóa nó trước khi bạn bắt đầu một lượt chạy nền khác."</string>
     <string name="pullall_m3_updated" formatted="false">"Đã cập nhật từ kho từ xa"</string>
     <string name="pullall_m3_when_source">"%1$s · từ %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">": Thu hút tất cả"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Pull tất cả"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Chỉ lấy dữ liệu và fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Tất cả kho lưu trữ, kể cả kho được tạo sau này"</string>
     <string name="push_cancelled" formatted="false">"Đã hủy kết nối GitHub."</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"Loại commit hiện tại khỏi quá trình áp dụng lại. Xem xét các thay đổi trước khi bỏ qua; thao tác này có thể xóa công việc cục bộ khỏi lịch sử kết quả."</string>
     <string name="rebase_use_local" formatted="false">"Dùng commit cục bộ"</string>
     <string name="rebase_use_upstream" formatted="false">"Dùng upstream"</string>
-    <string name="remote_address_formats" formatted="false">": Sử dụng HTTP/HTTPS, SSH, git://, file://, hoặc chủ sở hữu/repo."</string>
+    <string name="remote_address_formats" formatted="false">"Dùng HTTP, HTTPS, SSH, git://, file:// hoặc owner/repo."</string>
     <string name="remote_merge_counts">"Commit cục bộ: %1$d · Commit đưa vào: %2$d"</string>
     <string name="remote_merge_destination">"Vào nhánh cục bộ: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"Đang hoàn tất thao tác Git…"</string>
@@ -1652,9 +1652,9 @@
     <string name="resolve_local_commit_merge" formatted="false">"Commit &amp; merge"</string>
     <string name="resolve_local_committing" formatted="false">"Đang commit các thay đổi cục bộ…"</string>
     <string name="resolve_local_default_message" formatted="false">"Các thay đổi cục bộ từ GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"– Thông điệp commit"</string>
+    <string name="resolve_local_message_label" formatted="false">"Thông điệp commit"</string>
     <string name="resolve_local_superseded" formatted="false">"Kho đã chọn đã thay đổi. Hãy xem lại các thay đổi cục bộ."</string>
-    <string name="resolve_local_title" formatted="false">": Các chỉnh sửa cục bộ đang ngăn chặn thao tác tải này."</string>
+    <string name="resolve_local_title" formatted="false">"Chỉnh sửa cục bộ đang chặn lần pull này"</string>
     <string name="settings_folder_unavailable" formatted="false">"Cần kiểm tra quyền truy cập thư mục"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"Tài khoản GitHub"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"Ứng dụng"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"– Rõ ràng"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Xóa"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Sao chép các mục hiển thị"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"LỖI"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"Kết quả chuyển đến đây và trong một thông báo"</string>
     <string name="settings_m3_sc_branch">"Nhánh %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"Nhánh %1$s · đã xem xét %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"– Rõ ràng"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Xóa"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Xóa kết quả đã lưu"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Chỉ lấy dữ liệu và fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"Cam kết với “%1$s” và tải lên mọi thay đổi mỗi lần nhấn."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Đã ghim"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">": Thu hút tất cả"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Pull tất cả"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Mỗi lần nhấn sẽ kéo từng kho một lần. Không có gì được cam kết hay đẩy lên. Kết quả sẽ đợi trong \'Kéo Tất cả\'."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": Thu thập tất cả kho dữ liệu"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull tất cả kho"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Kéo tất cả mà không mở ứng dụng"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Chỉ lấy dữ liệu và fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit &amp; push"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Chọn phiên bản cần giữ hoặc chỉnh sửa kết quả bằng tay."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Được đổi thành hai tên khác nhau."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Kết quả"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"– đây là nội dung được đưa vào staging."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"đây là nội dung sẽ được stage"</string>
     <string name="tide_merge_diff_added" formatted="false">"Đã thêm"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Không thể hiển thị nội dung nhị phân dưới dạng văn bản."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Đã thay đổi"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"Cục bộ: ↑%1$d"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">": Thu hút tất cả"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Pull tất cả"</string>
     <string name="tile_m3_pull_off" formatted="false">"Kéo xuống"</string>
     <string name="tile_m3_pull_on" formatted="false">"Kéo lên"</string>
     <string name="tile_m3_push_off" formatted="false">"Đẩy xuống"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"Về LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"Tất cả 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"Tất cả cách giải quyết xung đột đã được đưa vào vùng chờ. Tiếp tục áp dụng lại các commit. Nếu Git báo NOTHING_TO_COMMIT, hãy xem có nên bỏ qua commit rỗng hay không."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": Tất cả thay đổi cục bộ đối với tệp này sẽ bị xóa vĩnh viễn."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Mọi thay đổi cục bộ của tệp này sẽ bị bỏ vĩnh viễn."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"Cho phép truy cập thư mục cục bộ"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"Ứng dụng"</string>
     <string name="ui_app_settings_da645334" formatted="false">"Cài đặt ứng dụng"</string>
@@ -2234,10 +2234,10 @@
     <string name="ui_path_62fa5a5b" formatted="false">"Đường dẫn"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"HTTP thô gửi thông tin đăng nhập không mã hoá."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"Nền tảng"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">": Thu hút với cơ chế tái định giá"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull kèm rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Đẩy bị từ chối"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Đã push"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": Quá trình Rebase đã hoàn tất thành công"</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Đã rebase thành công"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"Đang rebase"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"Rebase lên upstream đã xem xét"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"Kết nối lại"</string>
@@ -2263,8 +2263,8 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Xóa thông tin xác thực đã lưu?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Xóa bản gốc được giữ lại?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"Gỡ theo dõi"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"– Thay đổi tên"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">": Chuyển đổi tên tệp"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"Đổi tên"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"Đổi tên tệp"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Commit cục bộ được áp dụng lại"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Áp dụng lại các commit cục bộ lên upstream đã cấu hình. ID commit cục bộ có thể thay đổi. Cấu trúc hợp nhất hiện có được giữ nguyên. Không push gì cả."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"Đường dẫn kho"</string>
@@ -2432,7 +2432,7 @@
     <string name="vault_m3_fetched_ago">"đã fetch %1$s"</string>
     <string name="vault_m3_hours_ago">"%1$dtrước h ngày"</string>
     <string name="vault_m3_included" formatted="false">"Đã bao gồm"</string>
-    <string name="vault_m3_just_now" formatted="false">"– Ngay lúc này"</string>
+    <string name="vault_m3_just_now" formatted="false">"vừa xong"</string>
     <string name="vault_m3_keep_them" formatted="false">"Giữ lại"</string>
     <string name="vault_m3_latest_commit" formatted="false">"Commit mới nhất"</string>
     <string name="vault_m3_leave_note" formatted="false">"Bạn có thể rời khỏi màn hình này. Đồng bộ vẫn tiếp tục và hiển thị tiến trình trong một thông báo."</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dtrước m ngày"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Chưa có kho lưu trữ nào. Mở GitSync.md để thêm một cái."</string>
     <string name="widget_m3_now" formatted="false">"bây giờ"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": Thu thập tất cả kho dữ liệu"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Pull tất cả kho"</string>
     <string name="widget_m3_vault_description" formatted="false">"Một kho lưu trữ và số thay đổi nó cần đẩy."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Kho lưu trữ này không còn trên điện thoại này nữa."</string>
     <string name="widget_m3_vault_name" formatted="false">"Vault"</string>

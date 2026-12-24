@@ -157,7 +157,7 @@
     <string name="add_ago_hours">"%1$dh 전"</string>
     <string name="add_ago_minutes">"%1$dm 전"</string>
     <string name="add_ago_months">"%1$d개월 전"</string>
-    <string name="add_ago_now" formatted="false">"— 최근"</string>
+    <string name="add_ago_now" formatted="false">"방금"</string>
     <string name="add_ago_weeks">"%1$d주 전"</string>
     <string name="add_ago_years">"%1$d년 전"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
@@ -668,7 +668,7 @@
     <string name="files_m3_age_hours">"%1$dh 전"</string>
     <string name="files_m3_age_minutes">"%1$dm 전"</string>
     <string name="files_m3_age_months">"%1$d개월 전"</string>
-    <string name="files_m3_age_now" formatted="false">"— 최근"</string>
+    <string name="files_m3_age_now" formatted="false">"방금"</string>
     <string name="files_m3_age_weeks">"%1$d주 전"</string>
     <string name="files_m3_age_years">"%1$d년 전"</string>
     <string name="files_m3_check_for_changes" formatted="false">"변경 사항 확인"</string>
@@ -716,7 +716,7 @@
     <string name="git_m3_ago_days">"%1$d일 전"</string>
     <string name="git_m3_ago_hours">"%1$dh 전"</string>
     <string name="git_m3_ago_minutes">"%1$dm 전"</string>
-    <string name="git_m3_ago_now" formatted="false">"— 최근"</string>
+    <string name="git_m3_ago_now" formatted="false">"방금"</string>
     <string name="git_m3_ahead">"%1$d개 앞섬"</string>
     <string name="git_m3_annotated" formatted="false">"주석"</string>
     <string name="git_m3_applied_toast">"%1$s을(를) 적용했습니다. 스태시는 여전히 저장되어 있습니다."</string>
@@ -1337,7 +1337,7 @@
     <string name="m3home_time_hours">"%1$dh 전"</string>
     <string name="m3home_time_minutes_long">"%1$d분 전"</string>
     <string name="m3home_time_minutes_short">"%1$dm 전"</string>
-    <string name="m3home_time_now" formatted="false">"— 최근"</string>
+    <string name="m3home_time_now" formatted="false">"방금"</string>
     <string name="m3home_time_yesterday" formatted="false">"어제"</string>
     <string name="m3home_unpin" formatted="false">"고정 해제"</string>
     <string name="modified" formatted="false">"수정됨"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"단축키"</string>
     <string name="pullall_m3_source_tile" formatted="false">"타일"</string>
     <string name="pullall_m3_source_widget" formatted="false">"위젯"</string>
-    <string name="pullall_m3_start" formatted="false">"전체 선택"</string>
+    <string name="pullall_m3_start" formatted="false">"모두 풀"</string>
     <string name="pullall_m3_start_failed" formatted="false">"모든 가져오기를 시작할 수 없습니다. 금고 설정을 확인하고 다시 시도하세요."</string>
     <string name="pullall_m3_stop" formatted="false">"모두 가져오기 중지"</string>
     <string name="pullall_m3_stopped" formatted="false">"중지됨. 이미 가져오는 중인 금고가 완료되었을 수 있으므로 다시 시도하기 전에 상태를 확인하세요. 나머지는 시작되지 않았습니다."</string>
     <string name="pullall_m3_stopping" formatted="false">"이 금고 이후로 중지 중…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"위젯 및 빠른 설정 타일"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\n모두 가져오기"</string>
-    <string name="pullall_m3_title" formatted="false">"전체 선택"</string>
+    <string name="pullall_m3_title" formatted="false">"모두 풀"</string>
     <string name="pullall_m3_unreadable" formatted="false">"저장된 백그라운드 요약을 읽을 수 없어 유지되었습니다. 다른 백그라운드 실행을 시작하기 전에 지우세요."</string>
     <string name="pullall_m3_updated" formatted="false">"원격에서 업데이트됨"</string>
     <string name="pullall_m3_when_source">"%1$s · %2$s에서"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"전체 선택"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"모두 풀"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"가져오기와 패스트포워드만"</string>
     <string name="push_all_repositories" formatted="false">"앞으로 생성되는 저장소를 포함한 모든 저장소"</string>
     <string name="push_cancelled" formatted="false">"GitHub 연결이 취소되었습니다."</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"현재 커밋을 재적용에서 제외합니다. 건너뛰기 전에 변경 내용을 검토하세요. 결과 기록에서 로컬 작업이 제거될 수 있습니다."</string>
     <string name="rebase_use_local" formatted="false">"로컬 커밋 사용"</string>
     <string name="rebase_use_upstream" formatted="false">"업스트림 사용"</string>
-    <string name="remote_address_formats" formatted="false">": HTTP/HTTPS 사용 SSH, git://, file://, 또는 소유자/저장소."</string>
+    <string name="remote_address_formats" formatted="false">"HTTP, HTTPS, SSH, git://, file:// 또는 owner/repo를 사용하세요."</string>
     <string name="remote_merge_counts">"로컬 커밋: %1$d · 들어오는 커밋: %2$d"</string>
     <string name="remote_merge_destination">"대상 로컬 브랜치: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"Git 작업 마무리 중…"</string>
@@ -1648,13 +1648,13 @@
     <string name="repository_shortcut_unsupported" formatted="false">"홈 화면에서 이 바로가기 요청을 수락할 수 없습니다. 이 화면의 작업을 사용하세요."</string>
     <string name="repository_sync_not_recorded" formatted="false">"기록되지 않음"</string>
     <string name="resolve_local_action" formatted="false">"해결"</string>
-    <string name="resolve_local_body" formatted="false">": 귀하의 로컬 변경 사항을 적용한 후, 원격 저장소와 통합합니다. 충돌이 발생할 경우, 다음 화면에서 이를 해결할 수 있습니다."</string>
+    <string name="resolve_local_body" formatted="false">"로컬 변경 사항을 커밋한 다음 원격과 병합합니다. 충돌이 있으면 다음 화면에서 해결할 수 있습니다."</string>
     <string name="resolve_local_commit_merge" formatted="false">"커밋 및 통합"</string>
     <string name="resolve_local_committing" formatted="false">"로컬 변경 사항 커밋 중…"</string>
-    <string name="resolve_local_default_message" formatted="false">": 원본에서의 지역 변경 사항 GitSync.md"</string>
+    <string name="resolve_local_default_message" formatted="false">"GitSync.md의 로컬 변경 사항"</string>
     <string name="resolve_local_message_label" formatted="false">"커밋 메시지"</string>
     <string name="resolve_local_superseded" formatted="false">"선택한 저장소가 변경되었습니다. 로컬 변경 사항을 다시 검토하세요."</string>
-    <string name="resolve_local_title" formatted="false">": 로컬 편집이 이 패ulling을 차단합니다."</string>
+    <string name="resolve_local_title" formatted="false">"로컬 편집 내용 때문에 풀할 수 없음"</string>
     <string name="settings_folder_unavailable" formatted="false">"폴더 접근 권한을 확인하세요"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"GitHub 계정"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"앱"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">": 비어 있음"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"지우기"</string>
     <string name="settings_m3_debug_copy" formatted="false">"표시된 항목 복사"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"오류"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"결과가 여기와 알림에 표시됩니다."</string>
     <string name="settings_m3_sc_branch">"브랜치 %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"브랜치 %1$s · %2$s 검토됨"</string>
-    <string name="settings_m3_sc_clear" formatted="false">": 비어 있음"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"지우기"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"저장된 결과 지우기"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"가져오기와 패스트포워드만"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"\'%1$s\'으로 커밋하고 매번 누를 때마다 모든 변경 사항을 업로드합니다."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"고정됨"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"전체 선택"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"모두 풀"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"각 탭은 모든 금고를 한 번씩 가져옵니다. 아무 것도 커밋되거나 푸시되지 않습니다. 결과는 \'모두 가져오기\'에서 기다립니다."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": 모든 저장소 가져오기"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"모든 저장소 풀"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"앱을 열지 않고 모두 가져오기"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"가져오기와 패스트포워드만"</string>
     <string name="settings_m3_sc_push" formatted="false">"커밋 및 푸시"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"유지할 버전을 선택하거나 결과를 직접 편집하세요."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"서로 다른 두 이름으로 변경했습니다."</string>
     <string name="tide_merge_conflict_result" formatted="false">"결과"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">": 이 내용이 스테이징됩니다."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"이 내용이 스테이징됩니다"</string>
     <string name="tide_merge_diff_added" formatted="false">"추가"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"바이너리 내용은 텍스트로 표시할 수 없습니다."</string>
     <string name="tide_merge_diff_changed" formatted="false">"변경됨"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"로컬: ↑%1$d"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"전체 선택"</string>
+    <string name="tile_m3_pull_all" formatted="false">"모두 풀"</string>
     <string name="tile_m3_pull_off" formatted="false">"끌어오기 해제"</string>
     <string name="tile_m3_pull_on" formatted="false">"끌어오기"</string>
     <string name="tile_m3_push_off" formatted="false">"밀기 해제"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"LFS 정보"</string>
     <string name="ui_all_5_8907f196" formatted="false">"모두 5개"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"모든 충돌 해결 내용이 스테이징되었습니다. 커밋 재적용을 계속하세요. Git이 NOTHING_TO_COMMIT을 보고하면 빈 커밋을 건너뛸지 검토하세요."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": 이 파일에 대한 모든 지역 변경 사항은 영구적으로 무효화됩니다."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"이 파일의 모든 로컬 변경 사항이 영구적으로 버려집니다."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"로컬 폴더 접근 허용"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"앱"</string>
     <string name="ui_app_settings_da645334" formatted="false">"앱 설정"</string>
@@ -2157,7 +2157,7 @@
     <string name="ui_commit_sha_d0bc6028" formatted="false">"커밋 SHA"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"확인"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"충돌 1/2 · ideas/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">": 재기준화 계속"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"리베이스 계속"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"새로 만들기로 파일이나 폴더를 만드세요."</string>
     <string name="ui_current_default_d914f86e" formatted="false">"현재 기본 폴더"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"현재 별도 푸시 주소: %1$s"</string>
@@ -2166,8 +2166,8 @@
     <string name="ui_delete_1_s_6474596f">"\"%1$s\"을(를) 삭제할까요?"</string>
     <string name="ui_delete_e2d0a549" formatted="false">"삭제"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"파일 삭제"</string>
-    <string name="ui_delete_local_files_09697434" formatted="false">": 로컬 파일 삭제 여부?"</string>
-    <string name="ui_delete_local_files_20424441" formatted="false">": 로컬 파일 삭제"</string>
+    <string name="ui_delete_local_files_09697434" formatted="false">"로컬 파일을 삭제하시겠습니까?"</string>
+    <string name="ui_delete_local_files_20424441" formatted="false">"로컬 파일 삭제"</string>
     <string name="ui_destination_1_s_0df94639">"대상: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"대상 상위 폴더"</string>
     <string name="ui_disabled_75081b59" formatted="false">"장애 지원"</string>
@@ -2234,7 +2234,7 @@
     <string name="ui_path_62fa5a5b" formatted="false">"경로"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"일반 HTTP는 자격 증명을 암호화하지 않고 전송합니다."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"플랫폼"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">": 재기준화 시의 당김"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"리베이스로 풀"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"푸시가 거부됨"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"푸시됨"</string>
     <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"재기준화 작업이 성공적으로 완료되었습니다."</string>
@@ -2254,7 +2254,7 @@
     <string name="ui_remove_c3812fc4" formatted="false">"삭제"</string>
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"인증 정보 제거"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"앱에서 제거"</string>
-    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">": 제거 GitSync.md?"</string>
+    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"GitSync.md에서 제거하시겠습니까?"</string>
     <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"Git 추적을 제거할까요?"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"Git 추적 제거"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"복구 사본 삭제"</string>
@@ -2432,7 +2432,7 @@
     <string name="vault_m3_fetched_ago">"%1$s fetch함"</string>
     <string name="vault_m3_hours_ago">"%1$dh 전"</string>
     <string name="vault_m3_included" formatted="false">"포함됨"</string>
-    <string name="vault_m3_just_now" formatted="false">"— 최근"</string>
+    <string name="vault_m3_just_now" formatted="false">"방금"</string>
     <string name="vault_m3_keep_them" formatted="false">"유지"</string>
     <string name="vault_m3_latest_commit" formatted="false">"최신 커밋"</string>
     <string name="vault_m3_leave_note" formatted="false">"이 화면을 떠나도 됩니다. 동기화는 계속되며 진행 상황을 알림에서 보여줍니다."</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dm 전"</string>
     <string name="widget_m3_no_vaults" formatted="false">"아직 금고가 없습니다. 추가하려면 GitSync.md를 여세요."</string>
     <string name="widget_m3_now" formatted="false">"지금"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": 모든 저장소 가져오기"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"모든 저장소 풀"</string>
     <string name="widget_m3_vault_description" formatted="false">"하나의 금고와 푸시해야 할 변경 사항 수"</string>
     <string name="widget_m3_vault_missing" formatted="false">"이 금고는 더 이상 이 전화기에 없습니다."</string>
     <string name="widget_m3_vault_name" formatted="false">"보관함"</string>

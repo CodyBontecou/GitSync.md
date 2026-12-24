@@ -1648,7 +1648,7 @@
     <string name="repository_shortcut_unsupported" formatted="false">"Din startskærm kunne ikke acceptere anmodningen om genvejen. Brug handlingerne på denne skærm i stedet."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Ikke registreret"</string>
     <string name="resolve_local_action" formatted="false">"Løs"</string>
-    <string name="resolve_local_body" formatted="false">"Vi foretager dine lokale ændringer og fusionerer derefter med fjernbetjeningen. Hvis der er konflikter, kan du løse dem på næste skærmbillede."</string>
+    <string name="resolve_local_body" formatted="false">"Vi committer dine lokale ændringer og merger derefter med det eksterne repository. Hvis der er konflikter, kan du løse dem på den næste skærm."</string>
     <string name="resolve_local_commit_merge" formatted="false">"Forpligt og flet"</string>
     <string name="resolve_local_committing" formatted="false">"Committer lokale ændringer…"</string>
     <string name="resolve_local_default_message" formatted="false">"Lokale ændringer fra GitSync.md"</string>
@@ -2124,7 +2124,7 @@
     <string name="ui_app_settings_da645334" formatted="false">"Appindstillinger"</string>
     <string name="ui_apply_tracking_choice_47a2e187" formatted="false">"Anvend sporingsvalg"</string>
     <string name="ui_attention_1_fa1ea5dc" formatted="false">"Bemærk 1"</string>
-    <string name="ui_authentication_66880d2d" formatted="false">"-godkendelse"</string>
+    <string name="ui_authentication_66880d2d" formatted="false">"Godkendelse"</string>
     <string name="ui_back_639807a2" formatted="false">"TILBAGE"</string>
     <string name="ui_back_aceb696a" formatted="false">"← Tilbage"</string>
     <string name="ui_back_f645ed02" formatted="false">"←  TILBAGE"</string>
@@ -2317,7 +2317,7 @@
     <string name="ui_your_edits_have_not_been_saved_625899a4" formatted="false">"Dine ændringer er ikke gemt."</string>
     <string name="ui_your_unsubmitted_text_will_be_discarded_th_15717285" formatted="false">"Din ikke-indsendte tekst kasseres. Arbejdsfilen forbliver uændret."</string>
     <string name="untracked" formatted="false">"Usporet"</string>
-    <string name="upstream_branch" formatted="false">"- afdelingen"</string>
+    <string name="upstream_branch" formatted="false">"Gren"</string>
     <string name="upstream_local_branch">"Lokal gren: %1$s"</string>
     <string name="upstream_remote" formatted="false">"Fjernlager"</string>
     <string name="upstream_title" formatted="false">"Upstream-gren"</string>

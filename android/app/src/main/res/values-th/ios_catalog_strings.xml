@@ -211,7 +211,7 @@
     <string name="add_clone_cancel" formatted="false">"ยกเลิก"</string>
     <string name="add_clone_checkout" formatted="false">"กำลังเช็คเอาท์ไฟล์"</string>
     <string name="add_clone_choose_folder" formatted="false">"เลือกโฟลเดอร์อื่น"</string>
-    <string name="add_clone_cloned" formatted="false">": โคลน"</string>
+    <string name="add_clone_cloned" formatted="false">"โคลนแล้ว"</string>
     <string name="add_clone_continue" formatted="false">"ดำเนินการต่อ"</string>
     <string name="add_clone_finishing" formatted="false">"กำลังดำเนินการขั้นสุดท้าย"</string>
     <string name="add_clone_finishing_body">"กำลังเพิ่ม %1$s ไปยัง vault ของคุณและตรวจสอบไฟล์ Git LFS ของมัน"</string>
@@ -230,7 +230,7 @@
     <string name="add_clone_saved_default" formatted="false">"ใช้ค่าเริ่มต้นที่บันทึกไว้"</string>
     <string name="add_clone_start" formatted="false">"โคลน Repository"</string>
     <string name="add_clone_title_cloning" formatted="false">"กำลังโคลน Repository"</string>
-    <string name="add_clone_title_done" formatted="false">": โคลน"</string>
+    <string name="add_clone_title_done" formatted="false">"โคลนแล้ว"</string>
     <string name="add_clone_title_failed" formatted="false">"Clone ล้มเหลว"</string>
     <string name="add_clone_title_ready" formatted="false">"โคลน Repository"</string>
     <string name="add_clone_to">"→ %1$s"</string>
@@ -689,7 +689,7 @@
     <string name="files_m3_open_in" formatted="false">"เปิดใน…"</string>
     <string name="files_m3_open_in_chooser">"เปิด %1$s ใน…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"ไม่มีแอปบนโทรศัพท์นี้ที่สามารถเปิดไฟล์นี้ได้"</string>
-    <string name="files_m3_rename" formatted="false">": ชื่อเปลี่ยน"</string>
+    <string name="files_m3_rename" formatted="false">"เปลี่ยนชื่อ"</string>
     <string name="files_m3_rename_field" formatted="false">"ชื่อ"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"ทางลัด"</string>
     <string name="pullall_m3_source_tile" formatted="false">"แผ่นกระเบื้อง"</string>
     <string name="pullall_m3_source_widget" formatted="false">"วิดเจ็ต"</string>
-    <string name="pullall_m3_start" formatted="false">"ดึงทั้งหมด"</string>
+    <string name="pullall_m3_start" formatted="false">"พูลทั้งหมด"</string>
     <string name="pullall_m3_start_failed" formatted="false">"ดึงทั้งหมดไม่สามารถเริ่มได้ ตรวจสอบการตั้งค่าตู้เก็บของของคุณแล้วลองอีกครั้ง"</string>
     <string name="pullall_m3_stop" formatted="false">"หยุดดึงทั้งหมด"</string>
     <string name="pullall_m3_stopped" formatted="false">"หยุดแล้ว ตู้เก็บของที่กำลังถูกดึงอาจเสร็จสมบูรณ์แล้ว ดังนั้นตรวจสอบสถานะก่อนลองอีกครั้ง ส่วนที่เหลือยังไม่ได้เริ่ม"</string>
     <string name="pullall_m3_stopping" formatted="false">"กำลังหยุดหลังจากตู้เก็บของนี้…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"วิดเจ็ตและแผ่นกระเบื้องการตั้งค่าอย่างรวดเร็ว"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nดึงทั้งหมด"</string>
-    <string name="pullall_m3_title" formatted="false">"ดึงทั้งหมด"</string>
+    <string name="pullall_m3_title" formatted="false">"พูลทั้งหมด"</string>
     <string name="pullall_m3_unreadable" formatted="false">"สรุปพื้นหลังที่บันทึกไว้ไม่สามารถอ่านได้และถูกเก็บไว้ เคลียร์มันก่อนที่คุณจะเริ่มรันพื้นหลังอีกครั้ง"</string>
     <string name="pullall_m3_updated" formatted="false">"อัปเดตจากระยะไกลแล้ว"</string>
     <string name="pullall_m3_when_source">"%1$s · จาก %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"ดึงทั้งหมด"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"พูลทั้งหมด"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"ดึงข้อมูลและ fast-forward เท่านั้น"</string>
     <string name="push_all_repositories" formatted="false">"ที่เก็บทั้งหมด รวมถึงที่เก็บที่จะสร้างในอนาคต"</string>
     <string name="push_cancelled" formatted="false">"ยกเลิกการเชื่อมต่อ GitHub แล้ว"</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"ตัดคอมมิตปัจจุบันออกจากการนำกลับมาใช้ ตรวจสอบการเปลี่ยนแปลงก่อนข้าม เพราะอาจทำให้งานในเครื่องหายไปจากประวัติที่ได้"</string>
     <string name="rebase_use_local" formatted="false">"ใช้คอมมิตในเครื่อง"</string>
     <string name="rebase_use_upstream" formatted="false">"ใช้อัปสตรีม"</string>
-    <string name="remote_address_formats" formatted="false">": ใช้ HTTP/HTTPS SSH, git://, file://, หรือ owner/repo"</string>
+    <string name="remote_address_formats" formatted="false">"ใช้ HTTP, HTTPS, SSH, git://, file:// หรือ owner/repo"</string>
     <string name="remote_merge_counts">"คอมมิตในเครื่อง: %1$d · คอมมิตที่เข้ามา: %2$d"</string>
     <string name="remote_merge_destination">"ไปยังสาขาในเครื่อง: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"กำลังทำการดำเนินการ Git ให้เสร็จ…"</string>
@@ -1654,7 +1654,7 @@
     <string name="resolve_local_default_message" formatted="false">"การเปลี่ยนแปลงในระดับท้องถิ่นจาก GitSync.md"</string>
     <string name="resolve_local_message_label" formatted="false">"ข้อความการยืนยัน"</string>
     <string name="resolve_local_superseded" formatted="false">"รีโพที่เลือกเปลี่ยนไป โปรดตรวจสอบการเปลี่ยนแปลงในเครื่องอีกครั้ง"</string>
-    <string name="resolve_local_title" formatted="false">": การแก้ไขท้องถิ่นได้ขัดขวางการดึงข้อมูลนี้"</string>
+    <string name="resolve_local_title" formatted="false">"การแก้ไขในเครื่องขัดขวางการพูลนี้"</string>
     <string name="settings_folder_unavailable" formatted="false">"ต้องตรวจสอบสิทธิ์การเข้าถึงโฟลเดอร์"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"บัญชี GitHub"</string>
@@ -1701,7 +1701,7 @@
     <string name="settings_m3_bg_include_cd">"รวม %1$s ใน Background Sync"</string>
     <string name="settings_m3_bg_intro" formatted="false">"Android กำหนดตรวจสอบประมาณทุก 15 นาทีหรือมากกว่า ขึ้นอยู่กับการเชื่อมต่อ แบตเตอรี่ และข้อจำกัดของระบบ พยายามให้ดีที่สุด ไม่ใช่แบบเรียลไทม์"</string>
     <string name="settings_m3_bg_modes" formatted="false">"โหมด"</string>
-    <string name="settings_m3_bg_never" formatted="false">"จะไม่"</string>
+    <string name="settings_m3_bg_never" formatted="false">"จะไม่มีวัน"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"ยังไม่มีการรันเลย Android จะเริ่มตรวจสอบครั้งแรกประมาณ 15 นาที"</string>
     <string name="settings_m3_bg_nudge" formatted="false">"รับการแจ้งเตือนเมื่อ GitHub เปลี่ยนแปลง"</string>
     <string name="settings_m3_bg_nudge_sub" formatted="false">"เลือกเข้าร่วม การดึงสามารถเริ่มได้ทันที"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"ทำการ commit ด้วย “%1$s” และอัปโหลดทุกการเปลี่ยนแปลงทุกครั้งที่แตะ"</string>
     <string name="settings_m3_sc_pinned" formatted="false">"ปักหมุดแล้ว"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"ดึงทั้งหมด"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"พูลทั้งหมด"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"แต่ละครั้งที่แตะจะดึงทุกคลังเก็บครั้งหนึ่ง ไม่ได้บันทึกหรือผลักไปที่ไหน ผลลัพธ์รอดูได้ใน ดึงทั้งหมด"</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">"ดึงทั้งคลังข้อมูล"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"พูลรีโพทั้งหมด"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"ดึงทั้งหมด โดยไม่ต้องเปิดแอป"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"ดึงข้อมูลและ fast-forward เท่านั้น"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit และ push"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"เลือกเวอร์ชันที่จะเก็บไว้ หรือแก้ไขผลลัพธ์ด้วยตนเอง"</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"เปลี่ยนชื่อเป็นสองชื่อที่ต่างกัน"</string>
     <string name="tide_merge_conflict_result" formatted="false">"ผลลัพธ์"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">": นี่คือสิ่งที่ถูกจัดวาง"</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"นี่คือสิ่งที่จะถูกสเตจ"</string>
     <string name="tide_merge_diff_added" formatted="false">"เพิ่มแล้ว"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"ไม่สามารถแสดงเนื้อหาไบนารีเป็นข้อความได้"</string>
     <string name="tide_merge_diff_changed" formatted="false">"เปลี่ยนแปลง"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"ในเครื่อง: ↑%1$d"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"ดึงทั้งหมด"</string>
+    <string name="tile_m3_pull_all" formatted="false">"พูลทั้งหมด"</string>
     <string name="tile_m3_pull_off" formatted="false">"ดึงออก"</string>
     <string name="tile_m3_pull_on" formatted="false">"ดึงเข้า"</string>
     <string name="tile_m3_push_off" formatted="false">"ผลักออก"</string>
@@ -2167,7 +2167,7 @@
     <string name="ui_delete_e2d0a549" formatted="false">"ลบ"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"ลบไฟล์"</string>
     <string name="ui_delete_local_files_09697434" formatted="false">"ลบไฟล์ท้องถิ่นหรือไม่?"</string>
-    <string name="ui_delete_local_files_20424441" formatted="false">": ลบไฟล์ท้องถิ่น"</string>
+    <string name="ui_delete_local_files_20424441" formatted="false">"ลบไฟล์ในเครื่อง"</string>
     <string name="ui_destination_1_s_0df94639">"ปลายทาง: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"โฟลเดอร์หลักปลายทาง"</string>
     <string name="ui_disabled_75081b59" formatted="false">"ผู้พิการ"</string>
@@ -2237,7 +2237,7 @@
     <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull พร้อม rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"การส่งถูกปฏิเสธ"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Push แล้ว"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": การปรับฐานข้อมูลเสร็จสิ้นอย่างประสบความสำเร็จ"</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"รีเบสสำเร็จแล้ว"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"กำลังรีเบส"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"รีเบสบนอัปสตรีมที่ตรวจสอบแล้ว"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"เชื่อมต่อใหม่"</string>
@@ -2263,8 +2263,8 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"ลบข้อมูลรับรองที่บันทึกไว้หรือไม่?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"ลบต้นฉบับที่เก็บไว้หรือไม่?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"นำการติดตามออก"</string>
-    <string name="ui_rename_3064d79a" formatted="false">": ชื่อเปลี่ยน"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">": ตั้งชื่อไฟล์"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"เปลี่ยนชื่อ"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"เปลี่ยนชื่อไฟล์"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"คอมมิตในเครื่องที่นำกลับมาใช้"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"นำคอมมิตในเครื่องกลับมาใช้บนอัปสตรีมที่กำหนดไว้ ID คอมมิตในเครื่องอาจเปลี่ยนแปลง โครงสร้างการผสานเดิมจะคงอยู่ และไม่มีการพุช"</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"พาธของรีโพ"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dm ที่ผ่านมา"</string>
     <string name="widget_m3_no_vaults" formatted="false">"ยังไม่มีคลัง เปิด GitSync.md เพื่อเพิ่มคลัง"</string>
     <string name="widget_m3_now" formatted="false">"ตอนนี้"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">"ดึงทั้งคลังข้อมูล"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"พูลรีโพทั้งหมด"</string>
     <string name="widget_m3_vault_description" formatted="false">"หนึ่งคลังและจำนวนการเปลี่ยนแปลงที่ต้องดัน"</string>
     <string name="widget_m3_vault_missing" formatted="false">"คลังนี้ไม่ได้อยู่บนโทรศัพท์เครื่องนี้แล้ว"</string>
     <string name="widget_m3_vault_name" formatted="false">"Vault"</string>

@@ -1212,7 +1212,7 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"Peru lähetyslupa"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Vain luku -luettelo · Omistajuus ei vahvistettu"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"Omistajuus vahvistettu tällä yhteydellä"</string>
-    <string name="lfs_m3_secret" formatted="false">"tunnus tai salasana:"</string>
+    <string name="lfs_m3_secret" formatted="false">"token tai salasana"</string>
     <string name="lfs_m3_separate_credentials" formatted="false">"Erilliset salatut tunnistetiedot"</string>
     <string name="lfs_m3_server">"LFS-palvelin %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"SSH-palvelimen valtuutus"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"pikakuvake"</string>
     <string name="pullall_m3_source_tile" formatted="false">"laatta"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">"Vedä kaikki"</string>
+    <string name="pullall_m3_start" formatted="false">"Tee pull kaikista"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Vedä kaikki ei voinut käynnistyä. Tarkista holvin asetukset ja yritä uudelleen."</string>
     <string name="pullall_m3_stop" formatted="false">"Pysäytä kaikkien haku"</string>
     <string name="pullall_m3_stopped" formatted="false">"Pysäytetty. Jo vedettävä holvi saattaa olla valmis, joten tarkista sen tila ennen kuin yrität uudelleen. Loput eivät alkaneet."</string>
     <string name="pullall_m3_stopping" formatted="false">"Pysähtyy tämän holvin jälkeen…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget- ja pika-asetukset-ruutu"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nVedä kaikki"</string>
-    <string name="pullall_m3_title" formatted="false">"Vedä kaikki"</string>
+    <string name="pullall_m3_title" formatted="false">"Tee pull kaikista"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Tallennettua taustayhteenvetoa ei voi lukea, ja se säilytettiin. Tyhjennä se ennen kuin aloitat uuden tausta-ajon."</string>
     <string name="pullall_m3_updated" formatted="false">"Päivitetty etätietovarastosta"</string>
     <string name="pullall_m3_when_source">"%1$s · alkaen %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"Vedä kaikki"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Tee pull kaikista"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Vain haku ja fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Kaikki tietovarastot, myös tulevat"</string>
     <string name="push_cancelled" formatted="false">"GitHub-yhteyden muodostaminen peruutettiin."</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"Jättää nykyisen commitin pois toistosta. Tarkista sen muutokset ennen ohittamista; paikallista työtä voi poistua syntyvästä historiasta."</string>
     <string name="rebase_use_local" formatted="false">"Käytä paikallista committia"</string>
     <string name="rebase_use_upstream" formatted="false">"Käytä ylävirtaa"</string>
-    <string name="remote_address_formats" formatted="false">"-käyttö HTTP/HTTPS, SSH, git://, file://, tai omistaja/repo."</string>
+    <string name="remote_address_formats" formatted="false">"Käytä muotoa HTTP, HTTPS, SSH, git://, file:// tai owner/repo."</string>
     <string name="remote_merge_counts">"Paikalliset commitit: %1$d · Saapuvat commitit: %2$d"</string>
     <string name="remote_merge_destination">"Paikalliseen haaraan: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"Viimeistellään Git-toimintoa…"</string>
@@ -1648,7 +1648,7 @@
     <string name="repository_shortcut_unsupported" formatted="false">"Aloitusnäyttösi ei voinut hyväksyä pikakuvakepyyntöä. Käytä tämän näkymän toimintoja."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Ei tallennettu"</string>
     <string name="resolve_local_action" formatted="false">"Ratkaise"</string>
-    <string name="resolve_local_body" formatted="false">"Toteutamme paikalliset muutokset ja yhdistämme sitten kaukosäätimeen. Jos on ristiriitoja, voit ratkaista ne seuraavassa näytössä."</string>
+    <string name="resolve_local_body" formatted="false">"Teemme paikallisista muutoksistasi commitin ja yhdistämme sen sitten etähaaraan. Jos ristiriitoja tulee, voit ratkaista ne seuraavassa näkymässä."</string>
     <string name="resolve_local_commit_merge" formatted="false">"Commit &amp; yhdisty"</string>
     <string name="resolve_local_committing" formatted="false">"Tehdään paikallisten muutosten committia…"</string>
     <string name="resolve_local_default_message" formatted="false">"Paikalliset muutokset GitSync.md"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"Sitoutuu \"%1$s\":lla ja lataa kaikki muutokset jokaisella napautuksella."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Kiinnitetyt"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Nouda"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"Vedä kaikki"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Tee pull kaikista"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Jokainen napa vetää jokaisen holvin kerran. Mikään ei ole sitoutunut tai pakotettu. Tulokset odottavat Vedä kaikki."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Vedä kaikki versiot"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Tee pull kaikista tietovarastoista"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Vedä kaikki avaamatta sovellusta"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Vain haku ja fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commitoi ja lähetä"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Valitse säilytettävä versio tai muokkaa tulosta käsin."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Nimetty uudelleen kahdella eri tavalla."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Tulos"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"– tämä on se, mitä vaiheessa käsitellään."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"tämä lisätään indeksiin"</string>
     <string name="tide_merge_diff_added" formatted="false">"Lisätty"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Binaarisisältöä ei voi näyttää tekstinä."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Muutettu"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"Paikalliset: ↑%1$d"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"Vedä kaikki"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Tee pull kaikista"</string>
     <string name="tile_m3_pull_off" formatted="false">"Vedä pois"</string>
     <string name="tile_m3_pull_on" formatted="false">"Vedä päälle"</string>
     <string name="tile_m3_push_off" formatted="false">"Työnnä pois"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dm sitten"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Ei vielä varastoja. Avaa GitSync.md ja lisää yksi."</string>
     <string name="widget_m3_now" formatted="false">"nyt"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">"Vedä kaikki versiot"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Tee pull kaikista tietovarastoista"</string>
     <string name="widget_m3_vault_description" formatted="false">"Yksi holvi ja kuinka monta muutosta sen on painettava."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Tämä holvi ei ole enää tässä puhelimessa."</string>
     <string name="widget_m3_vault_name" formatted="false">"Holvi"</string>

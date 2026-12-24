@@ -685,11 +685,11 @@
     <string name="files_m3_lfs_pointer">"LFS-pointer · %1$s op remote"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"bewerkt %1$s · %2$s"</string>
-    <string name="files_m3_new_file_cd" formatted="false">"– Nieuwe bestand"</string>
+    <string name="files_m3_new_file_cd" formatted="false">"Nieuw bestand"</string>
     <string name="files_m3_open_in" formatted="false">"Openen in…"</string>
     <string name="files_m3_open_in_chooser">"Open %1$s in…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"Geen app op deze telefoon kan dit bestand openen."</string>
-    <string name="files_m3_rename" formatted="false">": Naam wijzigen"</string>
+    <string name="files_m3_rename" formatted="false">"Hernoemen"</string>
     <string name="files_m3_rename_field" formatted="false">"Naam"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -734,7 +734,7 @@
     <string name="git_m3_both_sides_edited" formatted="false">"Beide kanten hebben dit bestand bewerkt."</string>
     <string name="git_m3_branch_name" formatted="false">"Branchnaam"</string>
     <string name="git_m3_branch_placeholder" formatted="false">"bv. draft/winter"</string>
-    <string name="git_m3_branches" formatted="false">"-takken"</string>
+    <string name="git_m3_branches" formatted="false">"Branches"</string>
     <string name="git_m3_branches_stashes_tags" formatted="false">"Branches, stashes en tags"</string>
     <string name="git_m3_cancel" formatted="false">"Annuleren"</string>
     <string name="git_m3_cant_switch_note" formatted="false">"Niet-getrackte bestanden die door de andere branch zouden worden overschreven blokkeren ook de switch. Er is nog niets veranderd."</string>
@@ -1212,7 +1212,7 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"Uploads intrekken"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Alleen-lezen lijst · eigendom niet geverifieerd"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"Eigendom geverifieerd met deze verbinding"</string>
-    <string name="lfs_m3_secret" formatted="false">"-token of wachtwoord"</string>
+    <string name="lfs_m3_secret" formatted="false">"token of wachtwoord"</string>
     <string name="lfs_m3_separate_credentials" formatted="false">"Gescheiden versleutelde referenties"</string>
     <string name="lfs_m3_server">"LFS-server %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"Autorisatie via SSH"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"snelkoppeling"</string>
     <string name="pullall_m3_source_tile" formatted="false">"tegel"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">"Alle selecteren"</string>
+    <string name="pullall_m3_start" formatted="false">"Alles pullen"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Ophalen van alles kon niet starten. Controleer je kluisinstellingen en probeer het opnieuw."</string>
     <string name="pullall_m3_stop" formatted="false">"Alles ophalen stoppen"</string>
     <string name="pullall_m3_stopped" formatted="false">"Gestopt. Een kluis die al werd opgehaald, kan klaar zijn, controleer dus de status voordat je het opnieuw probeert. De rest is niet gestart."</string>
     <string name="pullall_m3_stopping" formatted="false">"Stoppen na deze kluis…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget en snelle instellingen-tegel"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nHaal alles op"</string>
-    <string name="pullall_m3_title" formatted="false">"Alle selecteren"</string>
+    <string name="pullall_m3_title" formatted="false">"Alles pullen"</string>
     <string name="pullall_m3_unreadable" formatted="false">"De opgeslagen achtergrondsamenvatting kan niet worden gelezen en is behouden. Maak deze leeg voordat je een andere achtergrondtaak start."</string>
     <string name="pullall_m3_updated" formatted="false">"Bijgewerkt vanuit de remote"</string>
     <string name="pullall_m3_when_source">"%1$s · van de %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"Alle selecteren"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Alles pullen"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Alleen ophalen en fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Alle repository’s, ook toekomstige"</string>
     <string name="push_cancelled" formatted="false">"De verbinding met GitHub is geannuleerd."</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"Laat de huidige commit weg uit het opnieuw toepassen. Controleer de wijzigingen voordat je overslaat; dit kan lokaal werk uit de resulterende geschiedenis verwijderen."</string>
     <string name="rebase_use_local" formatted="false">"Lokale commit gebruiken"</string>
     <string name="rebase_use_upstream" formatted="false">"Upstream gebruiken"</string>
-    <string name="remote_address_formats" formatted="false">": Gebruik HTTP/HTTPS SSH, git://, file://, of eigenaar/repo."</string>
+    <string name="remote_address_formats" formatted="false">"Gebruik HTTP, HTTPS, SSH, git://, file:// of owner/repo."</string>
     <string name="remote_merge_counts">"Lokale commits: %1$d · Inkomende commits: %2$d"</string>
     <string name="remote_merge_destination">"Naar lokale branch: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"Git-actie afronden…"</string>
@@ -1648,13 +1648,13 @@
     <string name="repository_shortcut_unsupported" formatted="false">"Je startscherm kon deze snelkoppeling niet accepteren. Gebruik de acties op dit scherm."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Niet vastgelegd"</string>
     <string name="resolve_local_action" formatted="false">"Oplossen"</string>
-    <string name="resolve_local_body" formatted="false">": We zullen uw lokale wijzigingen opslaan en vervolgens met de remote versie mengen. Indien er conflicten optreden, kunt u deze op het volgende scherm oplossen."</string>
+    <string name="resolve_local_body" formatted="false">"We committen je lokale wijzigingen en mergen daarna met de remote. Als er conflicten zijn, kun je ze in het volgende scherm oplossen."</string>
     <string name="resolve_local_commit_merge" formatted="false">"Commit &amp; merge"</string>
     <string name="resolve_local_committing" formatted="false">"Lokale wijzigingen committen…"</string>
     <string name="resolve_local_default_message" formatted="false">"Lokale wijzigingen van GitSync.md"</string>
     <string name="resolve_local_message_label" formatted="false">"Verplichtingsbericht"</string>
     <string name="resolve_local_superseded" formatted="false">"De geselecteerde repository is gewijzigd. Controleer de lokale wijzigingen opnieuw."</string>
-    <string name="resolve_local_title" formatted="false">": Lokaal bewerken blokkeert deze pull."</string>
+    <string name="resolve_local_title" formatted="false">"Lokale bewerkingen blokkeren deze pull"</string>
     <string name="settings_folder_unavailable" formatted="false">"Toegang tot de map vereist aandacht"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"GitHub-accounts"</string>
@@ -1726,10 +1726,10 @@
     <string name="settings_m3_debug_app" formatted="false">"App"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">": Ongecompileerd"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Wissen"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Kopieer zichtbare items"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
-    <string name="settings_m3_debug_error" formatted="false">"-fout"</string>
+    <string name="settings_m3_debug_error" formatted="false">"FOUT"</string>
     <string name="settings_m3_debug_errors_count">"Fouten %1$d"</string>
     <string name="settings_m3_debug_info" formatted="false">"Toon debug-informatie"</string>
     <string name="settings_m3_debug_info_tag" formatted="false">"Informatie"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"Resultaten komen hier en in een melding terecht"</string>
     <string name="settings_m3_sc_branch">"Branch %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"Tak %1$s · beoordeeld %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">": Ongecompileerd"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Wissen"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Wis opgeslagen resultaten"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Alleen ophalen en fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"Voert commits uit met “%1$s” en uploadt elke wijziging bij elke tik."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Vastgezet"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pullen"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"Alle selecteren"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Alles pullen"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Elke tik haalt elke kluis één keer op. Niets wordt gecommit of gepusht. Resultaten wachten in Alles Ophalen."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Alle repositories ophalen"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Alle repositories pullen"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Alles Ophalen, zonder de app te openen"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Alleen ophalen en fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Committen en pushen"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Kies de versie die je wilt behouden of bewerk het resultaat met de hand."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Op twee verschillende manieren hernoemd."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Resultaat"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">": dit wordt op het podium gepresenteerd."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"dit wordt gestaged"</string>
     <string name="tide_merge_diff_added" formatted="false">"Toegevoegd"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Binaire inhoud kan niet als tekst worden weergegeven."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Gewijzigd"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"↑%1$d lokaal"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"Alle selecteren"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Alles pullen"</string>
     <string name="tile_m3_pull_off" formatted="false">"Ophalen"</string>
     <string name="tile_m3_pull_on" formatted="false">"Binnenhalen"</string>
     <string name="tile_m3_push_off" formatted="false">"Uitschakelen"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"Over LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"Alle 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"Alle conflictoplossingen zijn klaargezet. Ga door met het opnieuw toepassen van commits. Als Git NOTHING_TO_COMMIT meldt, bekijk dan of je de lege commit moet overslaan."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": Alle lokale wijzigingen in deze bestand worden permanent verwijderd."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Alle lokale wijzigingen in dit bestand worden permanent verworpen."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"Toegang tot lokale mappen toestaan"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"App"</string>
     <string name="ui_app_settings_da645334" formatted="false">"App-instellingen"</string>
@@ -2157,7 +2157,7 @@
     <string name="ui_commit_sha_d0bc6028" formatted="false">"Commit SHA"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"Bevestigen"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"Conflict 1 van 2 · ideeën/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">": Verderrebaseeringsproces"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"Doorgaan met rebase"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"Maak een bestand of map met Nieuw."</string>
     <string name="ui_current_default_d914f86e" formatted="false">"Huidige standaardmap"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"Huidig afzonderlijk pushadres: %1$s"</string>
@@ -2167,7 +2167,7 @@
     <string name="ui_delete_e2d0a549" formatted="false">"Verwijderen"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"Bestand verwijderen"</string>
     <string name="ui_delete_local_files_09697434" formatted="false">"Lokale bestanden verwijderen?"</string>
-    <string name="ui_delete_local_files_20424441" formatted="false">": Lokale bestanden verwijderen"</string>
+    <string name="ui_delete_local_files_20424441" formatted="false">"Lokale bestanden verwijderen"</string>
     <string name="ui_destination_1_s_0df94639">"Bestemming: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"Bovenliggende doelmap"</string>
     <string name="ui_disabled_75081b59" formatted="false">"Geblokkeerd"</string>
@@ -2215,7 +2215,7 @@
     <string name="ui_move_repository_1c4a6083" formatted="false">"Repository verplaatsen"</string>
     <string name="ui_name_in_gitsync_md_893ad211" formatted="false">"Naam in GitSync.md"</string>
     <string name="ui_new_commits_in_this_repository_will_use_th_ac4a98e2" formatted="false">"Nieuwe commits in deze repository gebruiken deze naam en dit e-mailadres. Bestaande commits behouden hun oorspronkelijke auteur."</string>
-    <string name="ui_new_file_44dedd0f" formatted="false">"– Nieuwe bestand"</string>
+    <string name="ui_new_file_44dedd0f" formatted="false">"Nieuw bestand"</string>
     <string name="ui_new_token_or_password_fc54aafe" formatted="false">"Nieuw token of wachtwoord"</string>
     <string name="ui_no_changes_to_display_11be6ffc" formatted="false">"Geen wijzigingen om te tonen"</string>
     <string name="ui_no_commits_found_64ccb533" formatted="false">"Geen commits gevonden"</string>
@@ -2237,7 +2237,7 @@
     <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Draaien met rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push werd geweigerd"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Gepusht"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": Rebase is succesvol voltooid."</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase is voltooid"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"Rebase wordt uitgevoerd"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"Rebasen op gecontroleerde upstream"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"Opnieuw verbinden"</string>
@@ -2263,8 +2263,8 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Opgeslagen inloggegevens verwijderen?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Bewaard origineel verwijderen?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"Tracking verwijderen"</string>
-    <string name="ui_rename_3064d79a" formatted="false">": Naam wijzigen"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">": Bestand herbenoemen"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"Hernoemen"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"Bestand hernoemen"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Opnieuw toegepaste lokale commit"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Past lokale commits opnieuw toe op de ingestelde upstream. Lokale commit-ID’s kunnen veranderen. De bestaande samenvoegstructuur blijft behouden. Er wordt niets gepusht."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"Repo-pad"</string>
@@ -2317,7 +2317,7 @@
     <string name="ui_your_edits_have_not_been_saved_625899a4" formatted="false">"Je wijzigingen zijn niet opgeslagen."</string>
     <string name="ui_your_unsubmitted_text_will_be_discarded_th_15717285" formatted="false">"Je niet-ingediende tekst wordt verworpen. Het werkbestand blijft ongewijzigd."</string>
     <string name="untracked" formatted="false">"Niet gevolgd"</string>
-    <string name="upstream_branch" formatted="false">"-tak"</string>
+    <string name="upstream_branch" formatted="false">"Branch"</string>
     <string name="upstream_local_branch">"Lokale branch: %1$s"</string>
     <string name="upstream_remote" formatted="false">"Remote"</string>
     <string name="upstream_title" formatted="false">"Gevolgde branch"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dm geleden"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Nog geen kluizen. Open GitSync.md om er een toe te voegen."</string>
     <string name="widget_m3_now" formatted="false">"nu"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">"Alle repositories ophalen"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Alle repositories pullen"</string>
     <string name="widget_m3_vault_description" formatted="false">"Één kluis en hoeveel wijzigingen het moet pushen."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Deze kluis staat niet meer op deze telefoon."</string>
     <string name="widget_m3_vault_name" formatted="false">"Kluis"</string>

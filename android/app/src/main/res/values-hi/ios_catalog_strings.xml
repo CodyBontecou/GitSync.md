@@ -107,7 +107,7 @@
     <string name="adaptive_branch_local_only">"%1$s · कोई रिमोट नहीं"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"रद्द करें"</string>
-    <string name="adaptive_commit_message" formatted="false">"– कमिट संदेश"</string>
+    <string name="adaptive_commit_message" formatted="false">"कमिट संदेश"</string>
     <string name="adaptive_commit_only" formatted="false">"केवल प्रतिबद्ध करें"</string>
     <string name="adaptive_commit_this_file" formatted="false">"इस फ़ाइल को प्रतिबद्ध करें"</string>
     <string name="adaptive_conflict" formatted="false">"कॉन्फ़्लिक्ट"</string>
@@ -157,7 +157,7 @@
     <string name="add_ago_hours">"%1$dहाल ही में"</string>
     <string name="add_ago_minutes">"%1$dm पहले"</string>
     <string name="add_ago_months">"%1$dmo पहले"</string>
-    <string name="add_ago_now" formatted="false">"– अभी।"</string>
+    <string name="add_ago_now" formatted="false">"अभी-अभी"</string>
     <string name="add_ago_weeks">"%1$dw पहले"</string>
     <string name="add_ago_years">"%1$dy पहले"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
@@ -211,7 +211,7 @@
     <string name="add_clone_cancel" formatted="false">"रद्द करें"</string>
     <string name="add_clone_checkout" formatted="false">"फ़ाइलों की जाँच करना"</string>
     <string name="add_clone_choose_folder" formatted="false">"दूसरा फ़ोल्डर चुनें"</string>
-    <string name="add_clone_cloned" formatted="false">"– क्लोन किया गया"</string>
+    <string name="add_clone_cloned" formatted="false">"क्लोन किया गया"</string>
     <string name="add_clone_continue" formatted="false">"जारी रखें"</string>
     <string name="add_clone_finishing" formatted="false">"पूरा किया जा रहा है"</string>
     <string name="add_clone_finishing_body">"अपने वॉल्ट में %1$s जोड़ना और इसकी Git LFS फ़ाइलों की जाँच करना।"</string>
@@ -230,7 +230,7 @@
     <string name="add_clone_saved_default" formatted="false">"सहेजा हुआ डिफ़ॉल्ट इस्तेमाल करें"</string>
     <string name="add_clone_start" formatted="false">"रिपॉज़िटरी क्लोन करें"</string>
     <string name="add_clone_title_cloning" formatted="false">"रिपॉज़िटरी क्लोन हो रही है"</string>
-    <string name="add_clone_title_done" formatted="false">"– क्लोन किया गया"</string>
+    <string name="add_clone_title_done" formatted="false">"क्लोन किया गया"</string>
     <string name="add_clone_title_failed" formatted="false">"क्लोन विफल"</string>
     <string name="add_clone_title_ready" formatted="false">"रिपॉज़िटरी क्लोन करें"</string>
     <string name="add_clone_to">"→ %1$s"</string>
@@ -288,8 +288,8 @@
     <string name="add_location_head_muted" formatted="false">"स्थान।"</string>
     <string name="add_location_label" formatted="false">"डाउनलोड स्थान"</string>
     <string name="add_meta_lfs">"%1$s LFS"</string>
-    <string name="add_meta_private" formatted="false">"– निजी"</string>
-    <string name="add_meta_public" formatted="false">"– सार्वजनिक"</string>
+    <string name="add_meta_private" formatted="false">"निजी"</string>
+    <string name="add_meta_public" formatted="false">"सार्वजनिक"</string>
     <string name="add_more_options" formatted="false">"नाम, शाखा और फ़ोल्डर"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
     <string name="add_none_hint" formatted="false">"सार्वजनिक रिपो के लिए। GitSync.md कोई क्रेडेंशियल नहीं भेजता।"</string>
@@ -668,11 +668,11 @@
     <string name="files_m3_age_hours">"%1$dहाल ही में"</string>
     <string name="files_m3_age_minutes">"%1$dm पहले"</string>
     <string name="files_m3_age_months">"%1$dmo पहले"</string>
-    <string name="files_m3_age_now" formatted="false">"– अभी।"</string>
+    <string name="files_m3_age_now" formatted="false">"अभी-अभी"</string>
     <string name="files_m3_age_weeks">"%1$dw पहले"</string>
     <string name="files_m3_age_years">"%1$dy पहले"</string>
     <string name="files_m3_check_for_changes" formatted="false">"बदलाव जाँचें"</string>
-    <string name="files_m3_delete" formatted="false">"– हटाएँ"</string>
+    <string name="files_m3_delete" formatted="false">"हटाएँ"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"यहां केवल खाली फ़ोल्डर्स को हटाया जा सकता है।"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"फ़ोल्डर हटाएं?"</string>
     <string name="files_m3_fetch" formatted="false">"फ़ीच"</string>
@@ -685,11 +685,11 @@
     <string name="files_m3_lfs_pointer">"LFS पॉइंटर · remote पर %1$s"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"संपादित %1$s · %2$s"</string>
-    <string name="files_m3_new_file_cd" formatted="false">"– नया फ़ाइल"</string>
+    <string name="files_m3_new_file_cd" formatted="false">"नई फ़ाइल"</string>
     <string name="files_m3_open_in" formatted="false">"इसमें खोलें…"</string>
     <string name="files_m3_open_in_chooser">"%1$s खोलें…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"इस फ़ोन पर कोई भी ऐप इस फ़ाइल को नहीं खोल सकता है।"</string>
-    <string name="files_m3_rename" formatted="false">"– नाम परिवर्तन"</string>
+    <string name="files_m3_rename" formatted="false">"नाम बदलें"</string>
     <string name="files_m3_rename_field" formatted="false">"नाम"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -716,7 +716,7 @@
     <string name="git_m3_ago_days">"%1$d दिन पहले"</string>
     <string name="git_m3_ago_hours">"%1$dहाल ही में"</string>
     <string name="git_m3_ago_minutes">"%1$dm पहले"</string>
-    <string name="git_m3_ago_now" formatted="false">"– अभी।"</string>
+    <string name="git_m3_ago_now" formatted="false">"अभी-अभी"</string>
     <string name="git_m3_ahead">"%1$d आगे"</string>
     <string name="git_m3_annotated" formatted="false">"एनोटेटेड"</string>
     <string name="git_m3_applied_toast">"लागू %1$s। भंडार अभी भी बचा हुआ है."</string>
@@ -752,7 +752,7 @@
     <string name="git_m3_create_tag" formatted="false">"टैग बनाएं"</string>
     <string name="git_m3_current" formatted="false">"वर्तमान"</string>
     <string name="git_m3_current_branch" formatted="false">"वर्तमान ब्रांच"</string>
-    <string name="git_m3_delete" formatted="false">"– हटाएँ"</string>
+    <string name="git_m3_delete" formatted="false">"हटाएँ"</string>
     <string name="git_m3_delete_branch_body">"इस फ़ोन पर %1$s को हटाता है। GitHub को छुआ नहीं गया है।"</string>
     <string name="git_m3_delete_branch_cd">"ब्रांच %1$s हटाएँ"</string>
     <string name="git_m3_delete_branch_title" formatted="false">"ब्रांच हटाएँ?"</string>
@@ -916,7 +916,7 @@
     <string name="git_m3_remove_tracking_sub" formatted="false">"आपकी फ़ाइलें रखता है। इस फ़ोल्डर से Git हटाता है।"</string>
     <string name="git_m3_replayed_commit" formatted="false">"दोबारा चलाया गया कमिट"</string>
     <string name="git_m3_replayed_label">"स्थानीय प्रतिबद्धता दोबारा चलाई गई · %1$s"</string>
-    <string name="git_m3_resolve" formatted="false">"– समाधान"</string>
+    <string name="git_m3_resolve" formatted="false">"हल करें"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"कॉन्फ़्लिक्ट सुलझाएँ"</string>
     <string name="git_m3_result_current" formatted="false">"विलय में कुछ भी नया नहीं है।"</string>
     <string name="git_m3_result_current_kicker" formatted="false">"अपडेटेड"</string>
@@ -1265,7 +1265,7 @@
     <string name="m3home_badge_unreadable" formatted="false">"पढ़ नहीं सकता"</string>
     <string name="m3home_cred_github" formatted="false">"GitHub खाता"</string>
     <string name="m3home_cred_local" formatted="false">"इस फोन पर"</string>
-    <string name="m3home_cred_public" formatted="false">"– सार्वजनिक"</string>
+    <string name="m3home_cred_public" formatted="false">"सार्वजनिक"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH कुंजी"</string>
     <string name="m3home_cred_token" formatted="false">"टोकन"</string>
     <string name="m3home_empty_rail_description" formatted="false">"फ़ोन और GitHub, अभी तक सिंक करने के लिए कुछ भी नहीं"</string>
@@ -1311,7 +1311,7 @@
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"फ़ोन"</string>
     <string name="m3home_rail_remote" formatted="false">"Remote"</string>
-    <string name="m3home_remove" formatted="false">": से हटाएँ GitSync.md"</string>
+    <string name="m3home_remove" formatted="false">"GitSync.md से निकालें"</string>
     <string name="m3home_row_actions" formatted="false">"वॉल्ट क्रियाएँ"</string>
     <string name="m3home_session_dismiss" formatted="false">"खारिज करें"</string>
     <string name="m3home_settings" formatted="false">"सेटिंग्स"</string>
@@ -1337,7 +1337,7 @@
     <string name="m3home_time_hours">"%1$dहाल ही में"</string>
     <string name="m3home_time_minutes_long">"%1$d मिनट पहले"</string>
     <string name="m3home_time_minutes_short">"%1$dm पहले"</string>
-    <string name="m3home_time_now" formatted="false">"– अभी।"</string>
+    <string name="m3home_time_now" formatted="false">"अभी-अभी"</string>
     <string name="m3home_time_yesterday" formatted="false">"कल"</string>
     <string name="m3home_unpin" formatted="false">"अनपिन करें"</string>
     <string name="modified" formatted="false">"संशोधित"</string>
@@ -1461,8 +1461,8 @@
     <string name="publication_phase_preparing" formatted="false">"स्थानीय तैयारी फिर शुरू करें"</string>
     <string name="publication_prepare_title" formatted="false">"यह स्नैपशॉट तैयार करें?"</string>
     <string name="publication_prepare_warning" formatted="false">"इससे Git मेटाडेटा बनता है और केवल चुनी गई फ़ाइलों का स्थानीय कमिट होता है। आपकी वर्किंग फ़ाइलें अपने स्थान पर रहती हैं। बाहर रखी गई फ़ाइलों के लिए स्थानीय इग्नोर नियम बनते हैं। अभी कोई GitHub रिपॉज़िटरी नहीं बनती। तैयारी शुरू होने के बाद फ़ाइल चयन, लेखक और खाता स्थिर हो जाते हैं। रिपॉज़िटरी बननी शुरू होने तक नाम और दृश्यता बदली जा सकती है।"</string>
-    <string name="publication_private_label" formatted="false">"– निजी"</string>
-    <string name="publication_public_label" formatted="false">"– सार्वजनिक"</string>
+    <string name="publication_private_label" formatted="false">"निजी"</string>
+    <string name="publication_public_label" formatted="false">"सार्वजनिक"</string>
     <string name="publication_save_close" formatted="false">"सेव करके बाहर जाएँ"</string>
     <string name="publication_save_destination" formatted="false">"गंतव्य सहेजें"</string>
     <string name="publication_sensitive_title" formatted="false">"संवेदनशील फ़ाइल शामिल करें?"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"शॉर्टकट"</string>
     <string name="pullall_m3_source_tile" formatted="false">"टाइल"</string>
     <string name="pullall_m3_source_widget" formatted="false">"विजेट"</string>
-    <string name="pullall_m3_start" formatted="false">": सभी निकालें"</string>
+    <string name="pullall_m3_start" formatted="false">"सभी पुल करें"</string>
     <string name="pullall_m3_start_failed" formatted="false">"सभी खींचें प्रारंभ नहीं हो सकीं। अपनी वॉल्ट सेटिंग जांचें और पुनः प्रयास करें।"</string>
     <string name="pullall_m3_stop" formatted="false">"सभी पुल करना रोकें"</string>
     <string name="pullall_m3_stopped" formatted="false">"रुका हुआ। हो सकता है कि पहले से खींची जा रही तिजोरी समाप्त हो गई हो, इसलिए पुनः प्रयास करने से पहले उसकी स्थिति जांच लें। बाकी शुरू नहीं हुए थे."</string>
     <string name="pullall_m3_stopping" formatted="false">"इस वॉल्ट के बाद रुकना..."</string>
     <string name="pullall_m3_surfaces" formatted="false">"विजेट और त्वरित सेटिंग्स टाइल"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nसभी खींचें"</string>
-    <string name="pullall_m3_title" formatted="false">": सभी निकालें"</string>
+    <string name="pullall_m3_title" formatted="false">"सभी पुल करें"</string>
     <string name="pullall_m3_unreadable" formatted="false">"सहेजा गया पृष्ठभूमि सारांश पढ़ा नहीं जा सकता और रखा गया था। दूसरा बैकग्राउंड रन शुरू करने से पहले इसे साफ़ करें।"</string>
     <string name="pullall_m3_updated" formatted="false">"रिमोट से अपडेट किया गया"</string>
     <string name="pullall_m3_when_source">"%1$s · %2$s से"</string>
-    <string name="pullall_m3_widget_name" formatted="false">": सभी निकालें"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"सभी पुल करें"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"केवल फ़ेच और फ़ास्ट-फ़ॉरवर्ड"</string>
     <string name="push_all_repositories" formatted="false">"भविष्य में बनने वाली सहित सभी रिपॉज़िटरी"</string>
     <string name="push_cancelled" formatted="false">"GitHub से कनेक्शन रद्द किया गया।"</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"मौजूदा कमिट को दोबारा लागू किए जाने से बाहर करता है। छोड़ने से पहले उसके बदलावों की समीक्षा करें; इससे परिणामी इतिहास से स्थानीय काम हट सकता है।"</string>
     <string name="rebase_use_local" formatted="false">"स्थानीय कमिट इस्तेमाल करें"</string>
     <string name="rebase_use_upstream" formatted="false">"अपस्ट्रीम इस्तेमाल करें"</string>
-    <string name="remote_address_formats" formatted="false">": HTTP/HTTPS का उपयोग करें। SSH, git://, file://, या मालिक/रिपॉजिटरी।"</string>
+    <string name="remote_address_formats" formatted="false">"HTTP, HTTPS, SSH, git://, file:// या owner/repo इस्तेमाल करें।"</string>
     <string name="remote_merge_counts">"स्थानीय कमिट: %1$d · आने वाले कमिट: %2$d"</string>
     <string name="remote_merge_destination">"स्थानीय ब्रांच में: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"Git कार्रवाई पूरी हो रही है…"</string>
@@ -1647,14 +1647,14 @@
     <string name="repository_shortcut_revoked" formatted="false">"शॉर्टकट की अनुमति वापस ली गई"</string>
     <string name="repository_shortcut_unsupported" formatted="false">"आपकी होम स्क्रीन इस शॉर्टकट अनुरोध को स्वीकार नहीं कर सकी। इस स्क्रीन की कार्रवाइयों का उपयोग करें।"</string>
     <string name="repository_sync_not_recorded" formatted="false">"दर्ज नहीं"</string>
-    <string name="resolve_local_action" formatted="false">"– समाधान"</string>
-    <string name="resolve_local_body" formatted="false">": हम आपके स्थानीय परिवर्तनों को संग्रहित करेंगे और फिर उन्हें रिमोट से मर्ज करेंगे। यदि कोई संघर्ष है, तो आप अगले स्क्रीन पर उन्हें हल कर सकते हैं।"</string>
-    <string name="resolve_local_commit_merge" formatted="false">": कमिट एवं मर्ज"</string>
+    <string name="resolve_local_action" formatted="false">"हल करें"</string>
+    <string name="resolve_local_body" formatted="false">"हम आपके स्थानीय बदलाव कमिट करेंगे, फिर रिमोट के साथ मर्ज करेंगे। कॉन्फ़्लिक्ट होने पर आप उन्हें अगली स्क्रीन पर हल कर सकते हैं।"</string>
+    <string name="resolve_local_commit_merge" formatted="false">"कमिट और मर्ज करें"</string>
     <string name="resolve_local_committing" formatted="false">"स्थानीय बदलाव कमिट किए जा रहे हैं…"</string>
-    <string name="resolve_local_default_message" formatted="false">": \'from\' से स्थानीय परिवर्तन GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"– कमिट संदेश"</string>
+    <string name="resolve_local_default_message" formatted="false">"GitSync.md से स्थानीय बदलाव"</string>
+    <string name="resolve_local_message_label" formatted="false">"कमिट संदेश"</string>
     <string name="resolve_local_superseded" formatted="false">"चुनी गई रिपॉज़िटरी बदल गई है। स्थानीय बदलावों की फिर से समीक्षा करें।"</string>
-    <string name="resolve_local_title" formatted="false">": स्थानीय संपादन इस पुल को रोकते हैं।"</string>
+    <string name="resolve_local_title" formatted="false">"स्थानीय बदलाव इस पुल को रोक रहे हैं"</string>
     <string name="settings_folder_unavailable" formatted="false">"फ़ोल्डर की पहुँच पर ध्यान देना आवश्यक है"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"GitHub खाते"</string>
@@ -1662,7 +1662,7 @@
     <string name="settings_m3_author_account_meta">"%1$s · इस तिजोरी में अभी तक कुछ भी सहेजा नहीं गया है"</string>
     <string name="settings_m3_author_account_meta_global">"%1$s · अभी तक कोई डिफ़ॉल्ट सहेजा नहीं गया"</string>
     <string name="settings_m3_author_changed" formatted="false">"इस लेखक को GitSync.md के बाहर बदल दिया गया था, शायद आपके Mac पर Git द्वारा। अब यह क्या कहता है यह देखने के लिए पुनः लोड करें।"</string>
-    <string name="settings_m3_author_default" formatted="false">": डिफ़ॉल्ट"</string>
+    <string name="settings_m3_author_default" formatted="false">"डिफ़ॉल्ट"</string>
     <string name="settings_m3_author_email" formatted="false">"लेखक का ईमेल"</string>
     <string name="settings_m3_author_from_account" formatted="false">"आपके GitHub खाते से"</string>
     <string name="settings_m3_author_global_subtitle" formatted="false">"प्रत्येक वॉल्ट का अपना लेखक नहीं होता"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"ऐप"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"– स्पष्ट"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"साफ़ करें"</string>
     <string name="settings_m3_debug_copy" formatted="false">"दृश्यमान प्रविष्टियों की प्रतिलिपि बनाएँ"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"त्रुटि"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"परिणाम यहाँ और एक सूचना में आते हैं"</string>
     <string name="settings_m3_sc_branch">"ब्रांच %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"ब्रांच %1$s · समीक्षा की गई %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"– स्पष्ट"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"साफ़ करें"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"सहेजे गए परिणाम साफ़ करें"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"केवल फ़ेच और फ़ास्ट-फ़ॉरवर्ड"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"“%1$s” के साथ कमिट करता है और प्रत्येक टैप पर हर परिवर्तन अपलोड करता है।"</string>
     <string name="settings_m3_sc_pinned" formatted="false">"पिन किया गया"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">": सभी निकालें"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"सभी पुल करें"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"प्रत्येक टैप हर वॉल्ट को एक बार खींचता है। कुछ भी कमिट या पुश नहीं होता। परिणाम Pull All में प्रतीक्षा करते हैं।"</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": सभी रिपॉजिटरियों को पुल करें"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"सभी रिपॉज़िटरी पुल करें"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"ऐप खोले बिना Pull All"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"केवल फ़ेच और फ़ास्ट-फ़ॉरवर्ड"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit और push"</string>
@@ -1943,7 +1943,7 @@
     <string name="settings_m3_upgrade_title" formatted="false">"आपके सोते समय\nसिंक।"</string>
     <string name="settings_m3_upgrade_turn_on" formatted="false">"Background Sync चालू करें"</string>
     <string name="settings_m3_vault_check_ok" formatted="false">"ठीक है"</string>
-    <string name="settings_m3_vault_delete_action" formatted="false">"– हटाएँ"</string>
+    <string name="settings_m3_vault_delete_action" formatted="false">"हटाएँ"</string>
     <string name="settings_m3_vault_delete_body" formatted="false">"इस फ़ोल्डर, इसके फ़ाइलें और इसके Git इतिहास को इस फ़ोन से हटा देता है। GitHub पर नहीं भेजी गई कोई भी चीज़ खो जाएगी।"</string>
     <string name="settings_m3_vault_delete_title" formatted="false">"वॉल्ट हटाएं और फ़ाइलें मिटाएं?"</string>
     <string name="settings_m3_vault_display_name" formatted="false">"प्रदर्शित नाम"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"रखने वाला संस्करण चुनें, या परिणाम को हाथ से संपादित करें।"</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"दो अलग-अलग नाम दिए गए।"</string>
     <string name="tide_merge_conflict_result" formatted="false">"परिणाम"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"— यही वह चीज़ है जो स्टेज किया जाता है।"</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"यही स्टेज किया जाएगा"</string>
     <string name="tide_merge_diff_added" formatted="false">"जोड़ा गया"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"बाइनरी सामग्री को टेक्स्ट के रूप में नहीं दिखाया जा सकता।"</string>
     <string name="tide_merge_diff_changed" formatted="false">"बदला गया"</string>
@@ -2085,14 +2085,14 @@
     <string name="tide_vault_no_changes_body" formatted="false">"Obsidian में किए गए संपादन यहाँ दिखेंगे।"</string>
     <string name="tide_vault_no_changes_title" formatted="false">"इस फ़ोन पर कोई बदलाव नहीं"</string>
     <string name="tide_vault_reading" formatted="false">"यह वॉल्ट पढ़ा जा रहा है…"</string>
-    <string name="tide_vault_resolve" formatted="false">"– समाधान"</string>
+    <string name="tide_vault_resolve" formatted="false">"हल करें"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"कमिट हो गया, अभी पुश नहीं हुआ"</string>
     <string name="tide_vault_sub_empty" formatted="false">"नोट जोड़ें, फिर यहीं से उसका कमिट बनाएँ।"</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"इस फ़ोन पर कुछ लंबित नहीं"</string>
     <string name="tide_vault_yours">"↑%1$d स्थानीय"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">": सभी निकालें"</string>
+    <string name="tile_m3_pull_all" formatted="false">"सभी पुल करें"</string>
     <string name="tile_m3_pull_off" formatted="false">"खींचें बंद"</string>
     <string name="tile_m3_pull_on" formatted="false">"खींचें चालू"</string>
     <string name="tile_m3_push_off" formatted="false">"धक्का बंद"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"LFS के बारे में"</string>
     <string name="ui_all_5_8907f196" formatted="false">"सभी 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"सभी विरोधों के समाधान स्टेज हो चुके हैं। कमिट दोबारा लागू करना जारी रखें। यदि Git NOTHING_TO_COMMIT बताए, तो जाँचें कि खाली कमिट को छोड़ना चाहिए या नहीं।"</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": इस फ़ाइल में किए गए सभी स्थानीय परिवर्तन स्थायी रूप से खारिज कर दिए जाएंगे।"</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"इस फ़ाइल के सभी स्थानीय बदलाव स्थायी रूप से हटा दिए जाएँगे।"</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"स्थानीय फ़ोल्डर ऐक्सेस की अनुमति दें"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"ऐप"</string>
     <string name="ui_app_settings_da645334" formatted="false">"ऐप सेटिंग्स"</string>
@@ -2157,17 +2157,17 @@
     <string name="ui_commit_sha_d0bc6028" formatted="false">"Commit SHA"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"पुष्टि करें"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"2 में से 1 संघर्ष · विचार/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">": रीबेसिंग जारी रखें"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"रीबेस जारी रखें"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"नया विकल्प से फ़ाइल या फ़ोल्डर बनाएँ।"</string>
     <string name="ui_current_default_d914f86e" formatted="false">"वर्तमान डिफ़ॉल्ट"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"मौजूदा अलग पुश पता: %1$s"</string>
     <string name="ui_daily_new_file_42_31057cdf" formatted="false">"दैनिक · नई फ़ाइल · +42"</string>
     <string name="ui_debug_info_697b4941" formatted="false">"डिबग जानकारी"</string>
     <string name="ui_delete_1_s_6474596f">"क्या \"%1$s\" हटाएँ?"</string>
-    <string name="ui_delete_e2d0a549" formatted="false">"– हटाएँ"</string>
+    <string name="ui_delete_e2d0a549" formatted="false">"हटाएँ"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"फ़ाइल हटाएँ"</string>
-    <string name="ui_delete_local_files_09697434" formatted="false">": स्थानीय फ़ाइलों को हटाएँ?"</string>
-    <string name="ui_delete_local_files_20424441" formatted="false">": स्थानीय फ़ाइलों को हटाएँ"</string>
+    <string name="ui_delete_local_files_09697434" formatted="false">"स्थानीय फ़ाइलें हटाएँ?"</string>
+    <string name="ui_delete_local_files_20424441" formatted="false">"स्थानीय फ़ाइलें हटाएँ"</string>
     <string name="ui_destination_1_s_0df94639">"गंतव्य: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"गंतव्य का पैरेंट फ़ोल्डर"</string>
     <string name="ui_disabled_75081b59" formatted="false">"अक्षम"</string>
@@ -2215,7 +2215,7 @@
     <string name="ui_move_repository_1c4a6083" formatted="false">"रिपॉज़िटरी स्थानांतरित करें"</string>
     <string name="ui_name_in_gitsync_md_893ad211" formatted="false">"GitSync.md में नाम"</string>
     <string name="ui_new_commits_in_this_repository_will_use_th_ac4a98e2" formatted="false">"इस रिपॉज़िटरी के नए कमिट में यह नाम और ईमेल इस्तेमाल होंगे। मौजूदा कमिट में मूल लेखक बना रहेगा।"</string>
-    <string name="ui_new_file_44dedd0f" formatted="false">"– नया फ़ाइल"</string>
+    <string name="ui_new_file_44dedd0f" formatted="false">"नई फ़ाइल"</string>
     <string name="ui_new_token_or_password_fc54aafe" formatted="false">"नया टोकन या पासवर्ड"</string>
     <string name="ui_no_changes_to_display_11be6ffc" formatted="false">"दिखाने के लिए कोई बदलाव नहीं"</string>
     <string name="ui_no_commits_found_64ccb533" formatted="false">"कोई कमिट नहीं मिला"</string>
@@ -2227,17 +2227,17 @@
     <string name="ui_ok_565339bc" formatted="false">"ठीक है"</string>
     <string name="ui_open_ed077f3d" formatted="false">"खोलें"</string>
     <string name="ui_open_git_lfs_f7aff155" formatted="false">"Git LFS खोलें"</string>
-    <string name="ui_open_in_files_e1d250d0" formatted="false">": फ़ाइलों में खोलें"</string>
+    <string name="ui_open_in_files_e1d250d0" formatted="false">"फ़ाइल ऐप में खोलें"</string>
     <string name="ui_opening_file_de0df916" formatted="false">"फ़ाइल खुल रही है…"</string>
     <string name="ui_owner_1_s_599ca9ce">"स्वामी: %1$s"</string>
     <string name="ui_parents_1_s_914efbd0">"पैरेंट (%1$s)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"पथ"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"साधारण HTTP क्रेडेंशियल्स को अविनcrypted भेजता है।"</string>
     <string name="ui_platform_c78ffe19" formatted="false">"प्लैटफ़ॉर्म"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">": रीबेस के साथ पुल"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"रीबेस के साथ पुल करें"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"पुश को अस्वीकार कर दिया गया"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"push हुआ"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": रीबेसिंग सफलतापूर्वक पूरा किया गया है।"</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"रीबेस सफलतापूर्वक पूरा हुआ"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"रीबेस जारी है"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"समीक्षित अपस्ट्रीम पर रीबेस करें"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"फिर से कनेक्ट करें"</string>
@@ -2254,7 +2254,7 @@
     <string name="ui_remove_c3812fc4" formatted="false">"हटाएँ"</string>
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"क्रेडेंशियल हटाएँ"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"ऐप से हटाएँ"</string>
-    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">": से हटाएँ GitSync.md?"</string>
+    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"GitSync.md से निकालें?"</string>
     <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"Git ट्रैकिंग हटाएँ?"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"Git ट्रैकिंग हटाएँ"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"पुनर्प्राप्ति प्रति हटाएँ"</string>
@@ -2263,8 +2263,8 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"सहेजे गए क्रेडेंशियल हटाएँ?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"रखी गई मूल प्रति हटाएँ?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"ट्रैकिंग हटाएँ"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"– नाम परिवर्तन"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">": फ़ाइल का नाम बदलें"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"नाम बदलें"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"फ़ाइल का नाम बदलें"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"दोबारा लागू किया गया स्थानीय कमिट"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"स्थानीय कमिट को कॉन्फ़िगर किए गए अपस्ट्रीम पर दोबारा लागू करता है। स्थानीय कमिट के पहचानकर्ता बदल सकते हैं। मौजूदा मर्ज संरचना बनी रहती है। कुछ भी पुश नहीं किया जाता।"</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"रिपॉज़िटरी पथ"</string>
@@ -2432,7 +2432,7 @@
     <string name="vault_m3_fetched_ago">"%1$s fetch हुआ"</string>
     <string name="vault_m3_hours_ago">"%1$dहाल ही में"</string>
     <string name="vault_m3_included" formatted="false">"शामिल"</string>
-    <string name="vault_m3_just_now" formatted="false">"– अभी।"</string>
+    <string name="vault_m3_just_now" formatted="false">"अभी-अभी"</string>
     <string name="vault_m3_keep_them" formatted="false">"इन्हें रखें"</string>
     <string name="vault_m3_latest_commit" formatted="false">"नवीनतम commit"</string>
     <string name="vault_m3_leave_note" formatted="false">"आप इस स्क्रीन को छोड़ सकते हैं। सिंक जारी रहता है और इसकी प्रगति अधिसूचना में दिखाई देती है।"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dm पहले"</string>
     <string name="widget_m3_no_vaults" formatted="false">"अभी तक कोई वॉल्ट नहीं। एक जोड़ने के लिए GitSync.md खोलें।"</string>
     <string name="widget_m3_now" formatted="false">"अभी"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": सभी रिपॉजिटरियों को पुल करें"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"सभी रिपॉज़िटरी पुल करें"</string>
     <string name="widget_m3_vault_description" formatted="false">"एक वॉल्ट और इसमें कितनी बदलावों को पुश करना है।"</string>
     <string name="widget_m3_vault_missing" formatted="false">"यह वॉल्ट अब इस फोन पर नहीं है।"</string>
     <string name="widget_m3_vault_name" formatted="false">"वॉल्ट"</string>
