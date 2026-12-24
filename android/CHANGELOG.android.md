@@ -17,6 +17,22 @@ shows a version only once it runs that versionName or newer, so notes can land b
 date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
 (scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
+## [1.1.7] - 2026-12-24
+
+### Added
+- The demo vault on the Home screen now has a "Use my own repo" card for when you're ready to switch to your own notes.
+
+### Changed
+- Corrected short labels that said the wrong thing, such as Private Key reading as Public key in French.
+- Corrected longer messages and plurals that had the wrong meaning in 25 languages.
+- Git terms and button names are now consistent within each language, so what a button does is clearer.
+
+### Fixed
+- Fixed garbled or cut-off labels in 13 languages, like the French Delete button and "SSH key".
+- Repaired thousands of damaged translations that had stray characters, broken sentences or odd wording.
+- Fixed button names like Push Current Branch, Pull All Repositories and Pull Repository that made no sense in several languages.
+- Safety warnings, such as the ones for changed SSH host keys and for Pull All never committing or pushing, now read correctly in every language.
+
 ## [1.1.6] - 2026-12-23
 
 ### Added
