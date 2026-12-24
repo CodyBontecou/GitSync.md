@@ -21,7 +21,7 @@
     <string name="account_clone_storage_note">"%1$s\n\nKloneplaceringen er fastlåst til appens lager i Android/media af hensyn til kompatibilitet med Obsidian."</string>
     <string name="account_configuration_changed" formatted="false">"Arkivets konfiguration er ændret. Genindlæs, før du fjerner loginoplysninger."</string>
     <string name="account_connection_recovery_failed" formatted="false">"Forbindelsen kunne ikke gemmes, og gendannelse af loginoplysninger kunne ikke gemmes. Angiv loginoplysningerne igen."</string>
-    <string name="account_connection_save_failed" formatted="false">"Kunne ikke gemme arkivforbindelsen"</string>
+    <string name="account_connection_save_failed" formatted="false">"Kunne ikke gemme repositoryforbindelsen"</string>
     <string name="account_connection_unreadable" formatted="false">"Den gemte forbindelse kan ikke åbnes. Angiv arkivets loginoplysninger igen."</string>
     <string name="account_credentials_changed_reload" formatted="false">"Gemte loginoplysninger er ændret. Genindlæs før du gemmer."</string>
     <string name="account_destination_exists" formatted="false">"Destinationen findes allerede. Forbind den igen fra Lokale arkiver, eller vælg en ny tom placering. Ingen filer blev slettet."</string>
@@ -31,8 +31,8 @@
     <string name="account_enter_valid_url" formatted="false">"Angiv en gyldig arkiv-URL med loginoplysningerne i de separate felter."</string>
     <string name="account_finish_migration" formatted="false">"Fuldfør GitHub-login for at afslutte overførslen af tidligere loginoplysninger."</string>
     <string name="account_github_requires_https" formatted="false">"Adgang med GitHub-konto kræver en github.com-HTTPS-adresse"</string>
-    <string name="account_invalid_repository_name" formatted="false">"Ugyldigt GitHub-arkivnavn"</string>
-    <string name="account_invalid_repository_url" formatted="false">"Ugyldig arkiv-URL"</string>
+    <string name="account_invalid_repository_name" formatted="false">"Ugyldigt GitHub-repositorynavn"</string>
+    <string name="account_invalid_repository_url" formatted="false">"Ugyldig repository-URL"</string>
     <string name="account_load_author_failed" formatted="false">"Kunne ikke indlæse forfatteridentitet"</string>
     <string name="account_load_failed" formatted="false">"Kunne ikke indlæse GitHub-data"</string>
     <string name="account_migration_changed" formatted="false">"Gemte loginoplysninger er ændret. Genindlæs overførslen."</string>
@@ -46,8 +46,8 @@
     <string name="account_move_verify_failed" formatted="false">"Flyttede arkivloginoplysninger kunne ikke bekræftes"</string>
     <string name="account_no_alternative" formatted="false">"Der er ingen alternative loginoplysninger gemt til denne adresse"</string>
     <string name="account_no_backup_folder" formatted="false">"Der er ingen app-backupmappe på dette arkivs lagerenhed. Din arbejdskopi blev bevaret."</string>
-    <string name="account_no_matching_repositories">"Ingen arkiver matcher \"%1$s\""</string>
-    <string name="account_no_remote" formatted="false">"Der er ikke konfigureret noget fjernarkiv"</string>
+    <string name="account_no_matching_repositories">"Ingen repositories matcher \"%1$s\""</string>
+    <string name="account_no_remote" formatted="false">"Der er ikke konfigureret nogen remote"</string>
     <string name="account_no_url_credentials" formatted="false">"Ingen understøttede URL-loginoplysninger at overføre"</string>
     <string name="account_not_authenticated" formatted="false">"Ikke godkendt — log ind først."</string>
     <string name="account_open_connection_failed" formatted="false">"Kunne ikke åbne forbindelsen"</string>
@@ -58,7 +58,7 @@
     <string name="account_publication_conflict" formatted="false">"Denne mappe har allerede en anden gemt forbindelse. Eksisterende loginoplysninger blev bevaret."</string>
     <string name="account_publication_recovery" formatted="false">"Publiceringsloginoplysningerne skal gendannes. Mappen blev bevaret."</string>
     <string name="account_publication_verify_failed" formatted="false">"Kunne ikke kontrollere publiceringsforbindelsen"</string>
-    <string name="account_reenter_credentials" formatted="false">"Angiv arkivets loginoplysninger igen"</string>
+    <string name="account_reenter_credentials" formatted="false">"Angiv repositoryets loginoplysninger igen"</string>
     <string name="account_reload_public_access" formatted="false">"Genindlæs den gemte forbindelse med offentlig adgang"</string>
     <string name="account_remote_url_changed" formatted="false">"Fjern-URL\'en er ændret. Gennemgå arkivforbindelsen før godkendelse."</string>
     <string name="account_removal_subject" formatted="false">"denne konto"</string>
@@ -77,7 +77,7 @@
     <string name="account_select_failed" formatted="false">"Kunne ikke vælge GitHub-kontoen. Prøv igen, når lageret er tilgængeligt."</string>
     <string name="account_select_github_account" formatted="false">"Vælg en GitHub-konto"</string>
     <string name="account_select_repository_account" formatted="false">"Vælg en GitHub-konto til dette arkiv"</string>
-    <string name="account_select_repository_github_account" formatted="false">"Vælg arkivets GitHub-konto"</string>
+    <string name="account_select_repository_github_account" formatted="false">"Vælg repositoryets GitHub-konto"</string>
     <string name="account_session_open_failed" formatted="false">"Sikkert GitHub-lager kunne ikke åbnes. Log ind igen for at gendanne sessionen."</string>
     <string name="account_session_recovery_failed" formatted="false">"Gendannelse af sikkert GitHub-lager mislykkedes. Prøv at logge ind igen, når lageret er tilgængeligt."</string>
     <string name="account_session_save_failed" formatted="false">"Sikkert GitHub-lager kunne ikke gemmes. Prøv at logge ind igen."</string>
@@ -104,12 +104,12 @@
     <string name="adaptive_badge_checking" formatted="false">"…"</string>
     <string name="adaptive_badge_edited">"%1$d redigeret"</string>
     <string name="adaptive_badge_in_sync" formatted="false">"✓"</string>
-    <string name="adaptive_branch_local_only">"%1$s · ingen fjernbetjening"</string>
+    <string name="adaptive_branch_local_only">"%1$s · ingen remote"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Annuller"</string>
-    <string name="adaptive_commit_message" formatted="false">"Bekræft besked"</string>
-    <string name="adaptive_commit_only" formatted="false">"Kun forpligtelse"</string>
-    <string name="adaptive_commit_this_file" formatted="false">"Overfør denne fil"</string>
+    <string name="adaptive_commit_message" formatted="false">"Commit-besked"</string>
+    <string name="adaptive_commit_only" formatted="false">"Kun commit"</string>
+    <string name="adaptive_commit_this_file" formatted="false">"Commit denne fil"</string>
     <string name="adaptive_conflict" formatted="false">"konflikt"</string>
     <string name="adaptive_conflict_position">"Konflikt %1$d af %2$d · %3$s"</string>
     <string name="adaptive_cover_unfold" formatted="false">"Fold ud for at læse forskellen ved siden af ændringslisten."</string>
@@ -121,16 +121,16 @@
     <string name="adaptive_no_changes" formatted="false">"Ingen ændringer på denne enhed. Rediger en note, og den vises her."</string>
     <string name="adaptive_position">"%1$d af %2$d"</string>
     <string name="adaptive_pull" formatted="false">"Pull"</string>
-    <string name="adaptive_pull_then_push" formatted="false">"Træk, og skub derefter"</string>
+    <string name="adaptive_pull_then_push" formatted="false">"Pull, og push derefter"</string>
     <string name="adaptive_push" formatted="false">"Push"</string>
     <string name="adaptive_rejected" formatted="false">"Fjernbetjeningen flyttede videre. Træk først dens commits, og skub derefter dine."</string>
     <string name="adaptive_review_first" formatted="false">"Gennemgå først"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Auto-commit, når jeg holder pause i 2 min"</string>
-    <string name="adaptive_split_committed">"↑%1$d forpligtet"</string>
+    <string name="adaptive_split_committed">"↑%1$d committet"</string>
     <string name="adaptive_split_typing" formatted="false">"skriver…"</string>
     <string name="adaptive_split_watching">"holder øje med %1$s"</string>
     <string name="adaptive_sync_all" formatted="false">"Synkroniser alle"</string>
-    <string name="adaptive_sync_all_to_push">"Synkroniser alle, %1$d for at trykke"</string>
+    <string name="adaptive_sync_all_to_push">"Synkroniser alle, %1$d at pushe"</string>
     <string name="adaptive_this_tablet" formatted="false">"Denne tablet"</string>
     <string name="adaptive_vaults" formatted="false">"Vaults"</string>
     <string name="adaptive_view" formatted="false">"Vis"</string>
@@ -143,7 +143,7 @@
     <string name="add_accounts_add" formatted="false">"Tilføj GitHub konto"</string>
     <string name="add_accounts_browsing" formatted="false">"Gennemser med denne konto"</string>
     <string name="add_accounts_cancel" formatted="false">"Annuller"</string>
-    <string name="add_accounts_empty_body" formatted="false">"Lokale depoter forbliver tilgængelige."</string>
+    <string name="add_accounts_empty_body" formatted="false">"Lokale repositories forbliver tilgængelige."</string>
     <string name="add_accounts_empty_title" formatted="false">"Ingen tilsluttede konti"</string>
     <string name="add_accounts_intro" formatted="false">"Vælg den konto, der bruges til at gennemse GitHub. Hvert depot fører sin egen konto; ændre det i Repository-forbindelse."</string>
     <string name="add_accounts_none_signed_in" formatted="false">"Indstillinger · ingen logget ind"</string>
@@ -156,10 +156,10 @@
     <string name="add_ago_days">"%1$d d siden"</string>
     <string name="add_ago_hours">"%1$dh siden"</string>
     <string name="add_ago_minutes">"%1$dm siden"</string>
-    <string name="add_ago_months">"%1$dmo siden"</string>
+    <string name="add_ago_months">"%1$d md. siden"</string>
     <string name="add_ago_now" formatted="false">"lige nu"</string>
-    <string name="add_ago_weeks">"%1$dw siden"</string>
-    <string name="add_ago_years">"%1$dy siden"</string>
+    <string name="add_ago_weeks">"%1$d u siden"</string>
+    <string name="add_ago_years">"%1$d år siden"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Ingen"</string>
     <string name="add_auth_saved" formatted="false">"gemt"</string>
@@ -172,11 +172,11 @@
     <string name="add_check_app_callout">"GitHub App er installeret på %1$s, men denne repo er ikke valgt. Tilføj det på GitHub, og kom så tilbage."</string>
     <string name="add_check_app_missing">"GitSync.mds GitHub App er ikke på %1$s endnu. Tilføj det på GitHub med denne repo, og kom så tilbage."</string>
     <string name="add_check_checking" formatted="false">"Kontrollerer…"</string>
-    <string name="add_check_clone" formatted="false">"Klon boks"</string>
+    <string name="add_check_clone" formatted="false">"Klon vault"</string>
     <string name="add_check_clone_obsidian" formatted="false">"Klon ind i Obsidian"</string>
     <string name="add_check_clones_to" formatted="false">"Klon til"</string>
     <string name="add_check_head_blocked" formatted="false">"Én ting skal rettes først."</string>
-    <string name="add_check_head_checking" formatted="false">"Tjekker\ndin boks."</string>
+    <string name="add_check_head_checking" formatted="false">"Tjekker\ndin vault."</string>
     <string name="add_check_head_ready" formatted="false">"Din vault er klar."</string>
     <string name="add_check_lfs_none" formatted="false">"ingen"</string>
     <string name="add_check_lfs_used" formatted="false">"i brug"</string>
@@ -201,7 +201,7 @@
     <string name="add_check_sub_blocked" formatted="false">"GitSync.md kan læse denne repo, men kan ikke skubbe til den. Ret det på GitHub, og tjek derefter igen."</string>
     <string name="add_check_sub_checking" formatted="false">"Vi sikrer, at GitSync.md kan synkronisere dette arkiv, før du betaler noget."</string>
     <string name="add_check_sub_ready" formatted="false">"Alt ser fint ud. Én kloning, og Obsidian åbner den med historikken intakt."</string>
-    <string name="add_check_title" formatted="false">"Tjek af boks"</string>
+    <string name="add_check_title" formatted="false">"Vault-tjek"</string>
     <string name="add_check_unknown" formatted="false">"—"</string>
     <string name="add_check_write_access" formatted="false">"Skriveadgang"</string>
     <string name="add_clone" formatted="false">"Klon"</string>
@@ -209,10 +209,10 @@
     <string name="add_clone_busy" formatted="false">"Kloner repository"</string>
     <string name="add_clone_bytes">"%1$s · %2$s"</string>
     <string name="add_clone_cancel" formatted="false">"Annuller"</string>
-    <string name="add_clone_checkout" formatted="false">"Tjek filer ud"</string>
+    <string name="add_clone_checkout" formatted="false">"Tjekker filer ud"</string>
     <string name="add_clone_choose_folder" formatted="false">"Vælg en anden mappe"</string>
     <string name="add_clone_cloned" formatted="false">"Klonet"</string>
-    <string name="add_clone_continue" formatted="false">"Fortsaet"</string>
+    <string name="add_clone_continue" formatted="false">"Fortsæt"</string>
     <string name="add_clone_finishing" formatted="false">"Afslutter"</string>
     <string name="add_clone_finishing_body">"Tilføjelse af %1$s til dine hvælvinger og kontrol af dens Git LFS filer."</string>
     <string name="add_clone_lfs" formatted="false">"Kloningen er fuldført. Nogle Git LFS-filer skal stadig gennemgås eller downloades. Din klon og dine lokale ændringer er bevaret."</string>
@@ -238,9 +238,9 @@
     <string name="add_close" formatted="false">"Luk"</string>
     <string name="add_connected_added" formatted="false">"Tilføjet til dine konti"</string>
     <string name="add_connected_title" formatted="false">"GitHub-konto forbundet"</string>
-    <string name="add_continue" formatted="false">"Fortsaet"</string>
+    <string name="add_continue" formatted="false">"Fortsæt"</string>
     <string name="add_default_branch" formatted="false">"Standardgren"</string>
-    <string name="add_done" formatted="false">"Udfort"</string>
+    <string name="add_done" formatted="false">"Udført"</string>
     <string name="add_github_hint" formatted="false">"Bruger GitHub-kontoens login til github.com."</string>
     <string name="add_group_notes" formatted="false">"Ligner noter"</string>
     <string name="add_group_other" formatted="false">"Alt andet"</string>
@@ -275,10 +275,10 @@
     <string name="add_local_previous" formatted="false">"Tidligere tilføjet"</string>
     <string name="add_local_scan_app" formatted="false">"Scan appmapper"</string>
     <string name="add_local_scan_app_label" formatted="false">"app-mapper"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"Mapper GitSync.md lagres allerede"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"Mapper, som GitSync.md allerede gemmer"</string>
     <string name="add_local_scan_device" formatted="false">"Scan en mappe på enheden"</string>
     <string name="add_local_scan_device_sub" formatted="false">"Vælg en mappe, f.eks. Dokumenter eller Obsidian"</string>
-    <string name="add_local_scanning">"Scanning %1$s"</string>
+    <string name="add_local_scanning">"Scanner %1$s"</string>
     <string name="add_local_staged">"Midlertidig kopi: %1$s"</string>
     <string name="add_local_title" formatted="false">"Lokale repositories"</string>
     <string name="add_local_tracking_removed" formatted="false">"Git sporing fjernet · filer opbevares"</string>
@@ -290,7 +290,7 @@
     <string name="add_meta_lfs">"%1$s LFS"</string>
     <string name="add_meta_private" formatted="false">"privat"</string>
     <string name="add_meta_public" formatted="false">"offentlig"</string>
-    <string name="add_more_options" formatted="false">"Navn, filial og mappe"</string>
+    <string name="add_more_options" formatted="false">"Navn, gren og mappe"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
     <string name="add_none_hint" formatted="false">"Til offentlige repos. GitSync.md sender ingen legitimationsoplysninger."</string>
     <string name="add_not_signed_in" formatted="false">"Ikke logget ind"</string>
@@ -314,7 +314,7 @@
     <string name="add_publish_confirm_dest">"%1$s · %2$s\n%3$s · %4$s · %5$s"</string>
     <string name="add_publish_confirm_title" formatted="false">"Udgiv dette gemte commit?"</string>
     <string name="add_publish_continue" formatted="false">"Fortsæt gemt udgivelse"</string>
-    <string name="add_publish_creating" formatted="false">"Opretter lageret..."</string>
+    <string name="add_publish_creating" formatted="false">"Opretter repositoryet..."</string>
     <string name="add_publish_discard" formatted="false">"Kassér gemt gennemgang"</string>
     <string name="add_publish_file_ignored">"%1$s · Ignoreret"</string>
     <string name="add_publish_file_issue">"%1$s · %2$s"</string>
@@ -337,7 +337,7 @@
     <string name="add_publish_phase_review" formatted="false">"Gennemgå filer og destination"</string>
     <string name="add_publish_phase_unknown" formatted="false">"Oprettelse af repository skal gennemgås"</string>
     <string name="add_publish_prepare" formatted="false">"Forbered lokalt commit"</string>
-    <string name="add_publish_preparing" formatted="false">"Forbereder den lokale forpligtelse..."</string>
+    <string name="add_publish_preparing" formatted="false">"Forbereder det lokale commit..."</string>
     <string name="add_publish_private" formatted="false">"Privat repository"</string>
     <string name="add_publish_private_off" formatted="false">"Alle kan læse de valgte filer og historikken."</string>
     <string name="add_publish_private_on" formatted="false">"Kun personer, du giver adgang, kan læse det."</string>
@@ -349,7 +349,7 @@
     <string name="add_publish_publish" formatted="false">"Udgiv på GitHub"</string>
     <string name="add_publish_reconnect" formatted="false">"Forbind oprindelig mappe igen"</string>
     <string name="add_publish_refresh" formatted="false">"Opdater filer"</string>
-    <string name="add_publish_registering" formatted="false">"Tilføjer lageret..."</string>
+    <string name="add_publish_registering" formatted="false">"Tilføjer repositoryet..."</string>
     <string name="add_publish_reload" formatted="false">"Genindlæs gemt fremdrift"</string>
     <string name="add_publish_repo_name" formatted="false">"Repositorynavn"</string>
     <string name="add_publish_save_review" formatted="false">"Gem gennemgang"</string>
@@ -368,7 +368,7 @@
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, din egen server."</string>
-    <string name="add_remote_label" formatted="false">"Fjern-URL"</string>
+    <string name="add_remote_label" formatted="false">"Remote-URL"</string>
     <string name="add_remote_name_invalid" formatted="false">"Brug et navn uden / eller \\ og ikke \".\" eller \"...\"."</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
@@ -387,7 +387,7 @@
     <string name="add_signin_head_2" formatted="false">"Ægte Git."</string>
     <string name="add_signin_head_3" formatted="false">"Altid i takt."</string>
     <string name="add_signin_rail" formatted="false">"Denne telefon og GitHub mødes på ét synkroniseringspunkt"</string>
-    <string name="add_signin_sample" formatted="false">"Prøv eksempelarkiv"</string>
+    <string name="add_signin_sample" formatted="false">"Prøv eksempel-repository"</string>
     <string name="add_signin_sample_busy" formatted="false">"Åbner eksempel…"</string>
     <string name="add_signin_sample_hint" formatted="false">"Ægte Git, offline. Ingen konto nødvendig."</string>
     <string name="add_signin_token" formatted="false">"Personligt adgangstoken"</string>
@@ -413,14 +413,14 @@
     <string name="add_token_sign_in" formatted="false">"Log ind"</string>
     <string name="add_token_title" formatted="false">"Personligt adgangstoken"</string>
     <string name="add_token_user" formatted="false">"Brugernavn"</string>
-    <string name="add_unlock_rail">"%1$s · %2$s · markeret, klar til at klone"</string>
+    <string name="add_unlock_rail">"%1$s · %2$s · kontrolleret, klar til at klone"</string>
     <string name="add_unlock_rail_cd">"%1$s, kontrolleret og klar til at klone fra GitHub til Obsidian"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
-    <string name="add_unlock_rail_plain">"%1$s · markeret, klar til at klone"</string>
+    <string name="add_unlock_rail_plain">"%1$s · kontrolleret, klar til at klone"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
     <string name="add_url_hint" formatted="false">"HTTPS, SSH, git:// eller owner/repo. Selvhostet? Tryk på nøglen."</string>
     <string name="add_url_key" formatted="false">"Indlogningsmuligheder for andre værter"</string>
-    <string name="add_url_label" formatted="false">"lager- urle"</string>
+    <string name="add_url_label" formatted="false">"Repository-URL"</string>
     <string name="add_url_placeholder" formatted="false">"https://github.com/owner/repo"</string>
     <string name="add_url_section" formatted="false">"Eller indsæt en URL"</string>
     <string name="add_way_github" formatted="false">"Klon fra GitHub"</string>
@@ -436,21 +436,21 @@
     <string name="background_binding">"Kun grenen %1$s, der følger %2$s/%3$s. Ændring af gren, mappe, forbindelse eller konto kræver en ny gennemgang."</string>
     <string name="background_changed" formatted="false">"Mappe, gren eller forbindelse ændret. Gennemgå igen."</string>
     <string name="background_current" formatted="false">"Opdateret"</string>
-    <string name="background_empty" formatted="false">"Ingen lokale arkiver er registreret."</string>
+    <string name="background_empty" formatted="false">"Ingen lokale repositories er registreret."</string>
     <string name="background_error" formatted="false">"Handlingen kunne ikke fuldføres. Genindlæs, og gennemgå det aktuelle arkiv og indstillingerne."</string>
     <string name="background_forget" formatted="false">"Fjern gemt politik"</string>
-    <string name="background_include" formatted="false">"Medtag dette arkiv"</string>
+    <string name="background_include" formatted="false">"Medtag dette repository"</string>
     <string name="background_never" formatted="false">"Ikke kontrolleret endnu"</string>
-    <string name="background_pull" formatted="false">"Hent automatisk fjernændringer"</string>
+    <string name="background_pull" formatted="false">"Pull automatisk remote-ændringer"</string>
     <string name="background_push" formatted="false">"Commit og push automatisk lokale ændringer"</string>
     <string name="background_push_confirm" formatted="false">"Tillad automatisk udgivelse?"</string>
     <string name="background_push_detail" formatted="false">"GitSync.md kan stage lokale ændringer, oprette commits med hvert arkivs forfatteridentitet og uploade dem for medtagne arkiver på deres gennemgåede gren. Appen udfører aldrig force-push, fletter ikke afvigende historik og skifter ikke gren. Deaktivering stopper fremtidige trin; færdige commits og uploads bevares."</string>
     <string name="background_queued" formatted="false">"Kontrol anmodet. Venter på Android og en forbindelse."</string>
     <string name="background_reload" formatted="false">"Genindlæs"</string>
-    <string name="background_reset" formatted="false">"Nulstil baggrundssynkronisering"</string>
+    <string name="background_reset" formatted="false">"Nulstil indstillingerne for Background Sync"</string>
     <string name="background_reset_detail" formatted="false">"Ulæselige indstillinger for baggrundssynkronisering kan ikke godkende arbejde. Nulstilling fjerner kun gemte politikker og status og slår begge automatiske tilstande fra. Arkivfiler, konti og andre synkroniseringsfunktioner bevares. Gennemgå hvert arkiv, før du medtager det igen."</string>
-    <string name="background_run" formatted="false">"Kontrollér nu"</string>
-    <string name="background_running" formatted="false">"Kontrollerer arkiver…"</string>
+    <string name="background_run" formatted="false">"Kør nu"</string>
+    <string name="background_running" formatted="false">"Kontrollerer repositories…"</string>
     <string name="background_stop" formatted="false">"Stop kontrollen"</string>
     <string name="background_stopped" formatted="false">"Kontrol stoppet"</string>
     <string name="background_unavailable" formatted="false">"Denne arbejdskopi er ikke længere registreret. Tilslut den igen, og gennemgå dens politik på ny."</string>
@@ -502,7 +502,7 @@
     <string name="callback_result_branch">"Gren: %1$s"</string>
     <string name="callback_result_changes">"Ændrede filer: %1$s"</string>
     <string name="callback_result_commit">"Commit: %1$s"</string>
-    <string name="callback_result_pulled" formatted="false">"Fjernændringer blev hentet."</string>
+    <string name="callback_result_pulled" formatted="false">"Remote-ændringer blev hentet."</string>
     <string name="callback_result_saved" formatted="false">"Dit commit er gemt lokalt. Uploaden blev ikke bekræftet."</string>
     <string name="callback_result_skipped" formatted="false">"Ingen lokale ændringer skulle uploades."</string>
     <string name="callback_return" formatted="false">"Send resultat til den kaldende app"</string>
@@ -547,7 +547,7 @@
     <string name="connection_url_credentials_body" formatted="false">"Flyt understøttede HTTPS-legitimationsoplysninger til krypteret lager, og fjern dem fra Git-fjern-URL’er. Separate adresser til hentning og upload bevares."</string>
     <string name="connection_url_credentials_migrate" formatted="false">"Flyt URL-legitimationsoplysninger til sikkert lager"</string>
     <string name="connection_url_credentials_preserve" formatted="false">"Eksisterende sikre legitimationsoplysninger og udtrykkelige valg af offentlig adgang har forrang. URL-brugernavne og tokens vises aldrig her."</string>
-    <string name="connection_url_credentials_title" formatted="false">"Legitimationsoplysninger i fjern-URL’er"</string>
+    <string name="connection_url_credentials_title" formatted="false">"Loginoplysninger i remote-URL’er"</string>
     <string name="connection_use_alternative" formatted="false">"Brug alternative gemte legitimationsoplysninger"</string>
     <string name="diagnostics_action_failed" formatted="false">"Diagnostik kunne ikke fuldføre handlingen. Eksisterende poster blev bevaret."</string>
     <string name="diagnostics_all" formatted="false">"Alle"</string>
@@ -564,7 +564,7 @@
     <string name="diagnostics_operation_lfs" formatted="false">"Git LFS"</string>
     <string name="diagnostics_operation_push" formatted="false">"Push"</string>
     <string name="diagnostics_operation_rebase" formatted="false">"Rebase"</string>
-    <string name="diagnostics_operation_revert" formatted="false">"Tilbageførsel"</string>
+    <string name="diagnostics_operation_revert" formatted="false">"Tilbagefør"</string>
     <string name="diagnostics_operation_tag" formatted="false">"Tag"</string>
     <string name="diagnostics_outcome_attention" formatted="false">"Kræver opmærksomhed"</string>
     <string name="diagnostics_outcome_cancelled" formatted="false">"Annulleret"</string>
@@ -656,27 +656,27 @@
     <string name="file_renamed" formatted="false">"Omdøbt"</string>
     <string name="file_save_title" formatted="false">"Gem ændringer?"</string>
     <string name="file_saved" formatted="false">"Gemt"</string>
-    <string name="filehistory_m3_commits" formatted="false">"Forpligter"</string>
-    <string name="filehistory_m3_empty" formatted="false">"Ingen forpligtelser inkluderer denne fil endnu."</string>
+    <string name="filehistory_m3_commits" formatted="false">"Commits"</string>
+    <string name="filehistory_m3_empty" formatted="false">"Ingen commits inkluderer denne fil endnu."</string>
     <string name="filehistory_m3_load_failed" formatted="false">"Kunne ikke læse denne fils historie."</string>
     <string name="filehistory_m3_meta">"%1$s · %2$s · %3$s"</string>
-    <string name="filehistory_m3_subtitle">"Historie · %1$s"</string>
+    <string name="filehistory_m3_subtitle">"Historik · %1$s"</string>
     <string name="files_folder" formatted="false">"Mappe"</string>
     <string name="files_hide_hidden" formatted="false">"Skjul skjulte filer"</string>
     <string name="files_m3_actions_for">"Handlinger for %1$s"</string>
     <string name="files_m3_age_days">"%1$d d siden"</string>
     <string name="files_m3_age_hours">"%1$dh siden"</string>
     <string name="files_m3_age_minutes">"%1$dm siden"</string>
-    <string name="files_m3_age_months">"%1$dmo siden"</string>
+    <string name="files_m3_age_months">"%1$d md. siden"</string>
     <string name="files_m3_age_now" formatted="false">"lige nu"</string>
-    <string name="files_m3_age_weeks">"%1$dw siden"</string>
-    <string name="files_m3_age_years">"%1$dy siden"</string>
+    <string name="files_m3_age_weeks">"%1$d u siden"</string>
+    <string name="files_m3_age_years">"%1$d år siden"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Søg efter ændringer"</string>
     <string name="files_m3_delete" formatted="false">"Slet"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"Kun tomme mapper kan slettes her."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Slet mappe?"</string>
     <string name="files_m3_fetch" formatted="false">"Hent"</string>
-    <string name="files_m3_fetch_cd">"Hent %1$s fra fjernbetjeningen"</string>
+    <string name="files_m3_fetch_cd">"Hent %1$s fra remote"</string>
     <string name="files_m3_fetch_failed" formatted="false">"Denne fil kunne ikke hentes fra fjernbetjeningen. Tjek din forbindelse og log ind, og prøv derefter igen."</string>
     <string name="files_m3_fetched">"Hentet %1$s."</string>
     <string name="files_m3_folder_path" formatted="false">"Mappesti"</string>
@@ -719,10 +719,10 @@
     <string name="git_m3_ago_now" formatted="false">"lige nu"</string>
     <string name="git_m3_ahead">"%1$d foran"</string>
     <string name="git_m3_annotated" formatted="false">"annoteret"</string>
-    <string name="git_m3_applied_toast">"Anvendt %1$s. Opbevaringen er stadig gemt."</string>
+    <string name="git_m3_applied_toast">"Anvendt %1$s. Stashen er stadig gemt."</string>
     <string name="git_m3_apply" formatted="false">"Anvend"</string>
     <string name="git_m3_apply_help" formatted="false">"Bringer ændringerne tilbage og beholder gemmerne."</string>
-    <string name="git_m3_back_to_remote" formatted="false">"Tilbage til fjernbetjening"</string>
+    <string name="git_m3_back_to_remote" formatted="false">"Tilbage til Remote"</string>
     <string name="git_m3_backup_at">"Sikkerhedskopi: %1$s"</string>
     <string name="git_m3_behind">"%1$d bagud"</string>
     <string name="git_m3_binary_side" formatted="false">"Denne fil kan ikke vises som tekst. Vælg en hel version."</string>
@@ -733,17 +733,17 @@
     <string name="git_m3_both_moved_headline" formatted="false">"Remote er rykket videre, mens du skrev."</string>
     <string name="git_m3_both_sides_edited" formatted="false">"Begge sider har redigeret denne fil."</string>
     <string name="git_m3_branch_name" formatted="false">"Grennavn"</string>
-    <string name="git_m3_branch_placeholder" formatted="false">"f.eks. træk/vinter"</string>
+    <string name="git_m3_branch_placeholder" formatted="false">"f.eks. kladde/vinter"</string>
     <string name="git_m3_branches" formatted="false">"Grene"</string>
-    <string name="git_m3_branches_stashes_tags" formatted="false">"Grene, gemmer og tags"</string>
+    <string name="git_m3_branches_stashes_tags" formatted="false">"Grene, stashes og tags"</string>
     <string name="git_m3_cancel" formatted="false">"Annuller"</string>
     <string name="git_m3_cant_switch_note" formatted="false">"Usporede filer, som den anden gren ville overskrive, blokerer også switchen. Intet har ændret sig endnu."</string>
     <string name="git_m3_cant_switch_title" formatted="false">"Kan ikke skifte endnu"</string>
     <string name="git_m3_check_changes" formatted="false">"Søg efter ændringer"</string>
     <string name="git_m3_commit_as" formatted="false">"Commit som"</string>
-    <string name="git_m3_commit_first" formatted="false">"Forpligt først"</string>
+    <string name="git_m3_commit_first" formatted="false">"Commit først"</string>
     <string name="git_m3_commit_history" formatted="false">"Commit historie"</string>
-    <string name="git_m3_commit_of">"begå %1$d af %2$d"</string>
+    <string name="git_m3_commit_of">"commit %1$d af %2$d"</string>
     <string name="git_m3_conflict_body" formatted="false">"Vælg den version, der skal beholdes, eller behold begge og ryd op bagefter."</string>
     <string name="git_m3_conflict_progress">"Konflikt %1$d af %2$d · %3$s"</string>
     <string name="git_m3_connection" formatted="false">"Forbindelse"</string>
@@ -767,20 +767,20 @@
     <string name="git_m3_delete_tag_title">"Slet \"%1$s\"?"</string>
     <string name="git_m3_deleted_here_edited_there" formatted="false">"Denne telefon slettede den. Den anden side redigerede det."</string>
     <string name="git_m3_deleted_on_phone" formatted="false">"Slettet på denne telefon."</string>
-    <string name="git_m3_deleted_on_remote">"Slettet den %1$s."</string>
-    <string name="git_m3_detached">"Fritstillet ved %1$s"</string>
+    <string name="git_m3_deleted_on_remote">"Slettet på %1$s."</string>
+    <string name="git_m3_detached">"Frakoblet ved %1$s"</string>
     <string name="git_m3_discard" formatted="false">"Kassér ændringer"</string>
     <string name="git_m3_disconnected" formatted="false">"Afbrudt"</string>
     <string name="git_m3_drop" formatted="false">"Drop"</string>
     <string name="git_m3_drop_cd">"Drop %1$s"</string>
-    <string name="git_m3_drop_help" formatted="false">"Sletter gemmerne uden at anvende det."</string>
+    <string name="git_m3_drop_help" formatted="false">"Sletter stashen uden at anvende den."</string>
     <string name="git_m3_dropped_toast">"Droppet %1$s."</string>
     <string name="git_m3_edit_by_hand" formatted="false">"Rediger manuelt"</string>
     <string name="git_m3_edit_connection" formatted="false">"Rediger forbindelse"</string>
     <string name="git_m3_edited_ago">"redigeret %1$s"</string>
     <string name="git_m3_edited_here_deleted_there" formatted="false">"Denne telefon redigerede den. Den anden side slettede det."</string>
     <string name="git_m3_fetch_again" formatted="false">"Hent igen"</string>
-    <string name="git_m3_fetch_and_push">"Hent og tryk: %1$s"</string>
+    <string name="git_m3_fetch_and_push">"Hent og push: %1$s"</string>
     <string name="git_m3_fetch_hint" formatted="false">"for at se nye filialer skubbet fra dine andre enheder."</string>
     <string name="git_m3_fetch_review_again" formatted="false">"Hent og gennemgå igen"</string>
     <string name="git_m3_fetch_sub" formatted="false">"Tjek GitHub for nye commits"</string>
@@ -795,10 +795,10 @@
     <string name="git_m3_hand_edited_ready" formatted="false">"Redigeret i hånden. Brug din redigerede fil, eller vælg en side for at erstatte den."</string>
     <string name="git_m3_how" formatted="false">"Hvordan"</string>
     <string name="git_m3_in_sync" formatted="false">"Synkroniseret"</string>
-    <string name="git_m3_in_sync_headline" formatted="false">"Denne telefon matcher fjernbetjeningen."</string>
+    <string name="git_m3_in_sync_headline" formatted="false">"Denne telefon matcher det eksterne repository."</string>
     <string name="git_m3_in_the_way" formatted="false">"I vejen"</string>
-    <string name="git_m3_in_this_vault" formatted="false">"I denne boks"</string>
-    <string name="git_m3_its_remotes" formatted="false">"Dens fjernbetjeninger"</string>
+    <string name="git_m3_in_this_vault" formatted="false">"I denne vault"</string>
+    <string name="git_m3_its_remotes" formatted="false">"Dets remotes"</string>
     <string name="git_m3_keep_backup" formatted="false">"Behold en verificeret sikkerhedskopi"</string>
     <string name="git_m3_keep_backup_sub" formatted="false">"kopi og ZIP af mappen .git"</string>
     <string name="git_m3_keep_both" formatted="false">"Behold begge"</string>
@@ -816,7 +816,7 @@
     <string name="git_m3_marker_theirs">"%1$ss version"</string>
     <string name="git_m3_merge" formatted="false">"Flet"</string>
     <string name="git_m3_merge_and_push" formatted="false">"Flet og upload"</string>
-    <string name="git_m3_merge_author">"Flet forfatter: %1$s"</string>
+    <string name="git_m3_merge_author">"Merge-forfatter: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"Dine tilsagn beholder deres id\'er. Fordi begge sider flyttede sig, foretager dette en fusionsforpligtelse. Filer redigeret på begge sider skal muligvis vælges."</string>
     <string name="git_m3_merge_current_body" formatted="false">"Begge sider matcher. Der er ikke noget at slå sammen."</string>
     <string name="git_m3_merge_ff_body" formatted="false">"Kun fjernbetjeningen flyttede sig, så dette spoler din gren frem. Der er ikke begået noget nyt."</string>
@@ -828,7 +828,7 @@
     <string name="git_m3_merge_pause_note" formatted="false">"Hvis begge grene ændrede den samme fil, sættes sammenfletningen på pause, så du kan vælge, hvad du vil beholde i Git."</string>
     <string name="git_m3_merge_push_body">"Opdaterer %1$s med %2$s og skubber derefter til %3$s. Konflikter stopper presset. Hvis fjernbetjeningen ikke bekræfter det, forbliver sammenfletningen på denne telefon, og du kan prøve igen."</string>
     <string name="git_m3_merge_push_only_body" formatted="false">"Intet nyt på fjernbetjeningen. Merge og push sender dine commits."</string>
-    <string name="git_m3_merge_push_title" formatted="false">"Flet og skub?"</string>
+    <string name="git_m3_merge_push_title" formatted="false">"Flet og push?"</string>
     <string name="git_m3_merge_ready" formatted="false">"Alle konflikter er løst. Afslut fusionen."</string>
     <string name="git_m3_merge_reviewing" formatted="false">"Henter og gennemgår, hvad fjernbetjeningen har..."</string>
     <string name="git_m3_merge_sub" formatted="false">"Hent, gennemgå, og flet derefter"</string>
@@ -838,48 +838,48 @@
     <string name="git_m3_move_repository" formatted="false">"Flyt repository"</string>
     <string name="git_m3_move_sub" formatted="false">"Vælg en ny mappe"</string>
     <string name="git_m3_never_fetched" formatted="false">"ikke hentet endnu"</string>
-    <string name="git_m3_new_branch" formatted="false">"Ny filial"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"Ny på fjernbetjeningen"</string>
+    <string name="git_m3_new_branch" formatted="false">"Ny gren"</string>
+    <string name="git_m3_new_on_remote" formatted="false">"Nyt på remote"</string>
     <string name="git_m3_new_on_remote_body">"Træk hurtig frem %1$s for at matche. Intet på denne telefon går tabt."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"Det eksterne repository har commits, du ikke har."</string>
     <string name="git_m3_new_tag" formatted="false">"Nyt tag"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"Uden en sikkerhedskopi slettes denne telefons Git historie for altid. Forpligtelser allerede på GitHub er sikre."</string>
     <string name="git_m3_no_conflicts" formatted="false">"Ingen konflikter tilbage."</string>
-    <string name="git_m3_no_stashes" formatted="false">"Ingen gemmer gemt."</string>
-    <string name="git_m3_no_upstream" formatted="false">"kun lokal · ingen opstrøms"</string>
+    <string name="git_m3_no_stashes" formatted="false">"Ingen stashes gemt."</string>
+    <string name="git_m3_no_upstream" formatted="false">"kun lokalt · ingen upstream"</string>
     <string name="git_m3_no_upstream_body" formatted="false">"Vælg en opstrøms, så træk og skub ved, hvor du skal hen."</string>
     <string name="git_m3_no_upstream_headline" formatted="false">"Denne gren sporer ikke en fjerngren endnu."</string>
-    <string name="git_m3_no_upstream_kicker" formatted="false">"Ingen opstrøms"</string>
+    <string name="git_m3_no_upstream_kicker" formatted="false">"Ingen upstream"</string>
     <string name="git_m3_none" formatted="false">"Ingen"</string>
     <string name="git_m3_not_set" formatted="false">"Ikke angivet"</string>
     <string name="git_m3_not_tracked">"%1$s · ikke sporet"</string>
     <string name="git_m3_notes_attachments_any" formatted="false">"Dine noter og vedhæftede filer"</string>
-    <string name="git_m3_nothing_new">"intet %1$s har"</string>
-    <string name="git_m3_nothing_to_stash" formatted="false">"Intet at gemme."</string>
+    <string name="git_m3_nothing_new">"intet, %1$s ikke har"</string>
+    <string name="git_m3_nothing_to_stash" formatted="false">"Intet at stashe."</string>
     <string name="git_m3_nothing_to_stash_body" formatted="false">"Ingen lokale ændringer på denne telefon. Rediger en note, og vend tilbage for at lægge den til side."</string>
     <string name="git_m3_ok" formatted="false">"OK"</string>
     <string name="git_m3_on_this_phone" formatted="false">"På denne telefon"</string>
     <string name="git_m3_only_on">"Kun på %1$s"</string>
     <string name="git_m3_open" formatted="false">"Åbn"</string>
     <string name="git_m3_open_rebase" formatted="false">"Åbn rebase"</string>
-    <string name="git_m3_open_sub" formatted="false">"Tilbage til hvælvingen"</string>
+    <string name="git_m3_open_sub" formatted="false">"Tilbage til vaulten"</string>
     <string name="git_m3_plain_folder">"%1$s er en almindelig mappe nu."</string>
     <string name="git_m3_plain_folder_body" formatted="false">"Dine noter er, hvor de var. GitSync.md synkroniserer ikke længere denne mappe."</string>
     <string name="git_m3_pop" formatted="false">"Pop"</string>
     <string name="git_m3_pop_help" formatted="false">"Bringer ændringerne tilbage og fjerner gemmerne."</string>
     <string name="git_m3_popped_toast">"Poppede %1$s. Dine ændringer er tilbage."</string>
     <string name="git_m3_previously_added" formatted="false">"Tidligere tilføjet"</string>
-    <string name="git_m3_pull_n">"Træk ↓%1$d"</string>
+    <string name="git_m3_pull_n">"Pull ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Kun fast-forward"</string>
     <string name="git_m3_pull_sub_blocked" formatted="false">"Spol kun frem. Kan ikke nu: begge sider flyttede sig"</string>
-    <string name="git_m3_pulls_from">"%1$s trækker fra og skubber til"</string>
+    <string name="git_m3_pulls_from">"%1$s puller fra og pusher til"</string>
     <string name="git_m3_push" formatted="false">"Push"</string>
-    <string name="git_m3_push_n">"Skub ↑%1$d"</string>
-    <string name="git_m3_push_tag_cd">"Skub %1$s til GitHub"</string>
-    <string name="git_m3_push_to">"tryk til %1$s"</string>
+    <string name="git_m3_push_n">"Push ↑%1$d"</string>
+    <string name="git_m3_push_tag_cd">"Push %1$s til GitHub"</string>
+    <string name="git_m3_push_to">"push til %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"Klar til push"</string>
     <string name="git_m3_ready_to_push_body">"Push sender dine %1$d commits. Intet på fjernbetjeningen ændrer sig, før den accepterer dem."</string>
-    <string name="git_m3_ready_to_push_headline" formatted="false">"Fjernbetjeningen har ikke set dine commits endnu."</string>
+    <string name="git_m3_ready_to_push_headline" formatted="false">"Det eksterne repository har ikke set dine commits endnu."</string>
     <string name="git_m3_rebase" formatted="false">"Rebase"</string>
     <string name="git_m3_rebase_abort_body">"Sætter %1$s tilbage på %2$s. Redigeringer og konfliktvalg foretaget under denne rebase bliver smidt væk."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"Afbryd denne rebase?"</string>
@@ -902,12 +902,12 @@
     <string name="git_m3_rebase_stopped" formatted="false">"Rebasen venter på dig."</string>
     <string name="git_m3_rebase_sub" formatted="false">"Gentag dine commits øverst · genoptag en rebase"</string>
     <string name="git_m3_rebase_theirs">"Ny på %1$s · %2$d"</string>
-    <string name="git_m3_rebase_yours">"Din forpligtelse til at genspille · %1$d"</string>
+    <string name="git_m3_rebase_yours">"Dine commits, der skal afspilles igen · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"Opdater grene"</string>
     <string name="git_m3_remote" formatted="false">"Remote"</string>
-    <string name="git_m3_remote_access">"hent og skub · %1$s"</string>
+    <string name="git_m3_remote_access">"hent og push · %1$s"</string>
     <string name="git_m3_remote_pill" formatted="false">"remote"</string>
-    <string name="git_m3_remote_reading" formatted="false">"Læser denne bokss fjernbetjening..."</string>
+    <string name="git_m3_remote_reading" formatted="false">"Læser denne vaults remote..."</string>
     <string name="git_m3_remove" formatted="false">"Fjern"</string>
     <string name="git_m3_remove_from_app" formatted="false">"Fjern fra appen"</string>
     <string name="git_m3_remove_from_app_body" formatted="false">"Mappen og dens Git historie forbliver på denne telefon. Tilføj det tilbage når som helst."</string>
@@ -923,11 +923,11 @@
     <string name="git_m3_result_local_only" formatted="false">"Resultatet er kun på denne telefon. Skub, når du er klar."</string>
     <string name="git_m3_result_merged" formatted="false">"De eksterne ændringer er med."</string>
     <string name="git_m3_result_merged_kicker" formatted="false">"Flettet"</string>
-    <string name="git_m3_result_push_confirmed" formatted="false">"GitHub anerkendte denne forpligtelse."</string>
+    <string name="git_m3_result_push_confirmed" formatted="false">"GitHub har bekræftet dette commit."</string>
     <string name="git_m3_result_push_unconfirmed" formatted="false">"Fjernbetjeningen bekræftede ikke trykket. Prøv igen sender den samme commit uden at flette igen."</string>
     <string name="git_m3_result_saved_locally" formatted="false">"Flettecommit gemt lokalt."</string>
     <string name="git_m3_result_unconfirmed" formatted="false">"Gemt her. Push blev ikke færdig."</string>
-    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Sammenlagt · ikke skubbet"</string>
+    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"Flettet · ikke pushet"</string>
     <string name="git_m3_retry_blocked" formatted="false">"Prøv blokeret commit igen"</string>
     <string name="git_m3_retry_push" formatted="false">"Prøv at uploade det gemte commit igen"</string>
     <string name="git_m3_return_to_git" formatted="false">"Tilbage til Git"</string>
@@ -939,13 +939,13 @@
     <string name="git_m3_set_upstream" formatted="false">"Indstil opstrøms"</string>
     <string name="git_m3_show_more">"Vis %1$d mere"</string>
     <string name="git_m3_skip_commit" formatted="false">"Spring commit over"</string>
-    <string name="git_m3_skip_commit_ask" formatted="false">"Spring forpligtelse over..."</string>
-    <string name="git_m3_staged" formatted="false">"klargjort"</string>
+    <string name="git_m3_skip_commit_ask" formatted="false">"Spring commit over..."</string>
+    <string name="git_m3_staged" formatted="false">"staget"</string>
     <string name="git_m3_starts_from">"starter fra %1$s den %2$s · du bliver på %2$s"</string>
-    <string name="git_m3_stash_changes" formatted="false">"Gem ændringer"</string>
+    <string name="git_m3_stash_changes" formatted="false">"Stash ændringer"</string>
     <string name="git_m3_stash_explain">"Stashing lægger dem væk og nulstiller dine filer til %1$s. Bring dem tilbage når som helst."</string>
     <string name="git_m3_stash_local_note" formatted="false">"Stashes bliver på denne telefon. De bliver aldrig skubbet til GitHub."</string>
-    <string name="git_m3_stash_on">"Til %1$s"</string>
+    <string name="git_m3_stash_on">"På %1$s"</string>
     <string name="git_m3_stash_placeholder" formatted="false">"Hvad var du midt i?"</string>
     <string name="git_m3_stashed_older" formatted="false">"Den ældre er nu stash@{1}."</string>
     <string name="git_m3_stashes" formatted="false">"Stashes"</string>
@@ -963,11 +963,11 @@
     <string name="git_m3_tag_kind_help" formatted="false">"Med en besked er den kommenteret. Lad den stå tom for et let mærke."</string>
     <string name="git_m3_tag_name" formatted="false">"Tagnavn"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"Indtast et gyldigt Git-tagnavn."</string>
-    <string name="git_m3_tag_pushed">"Skubbet %1$s."</string>
-    <string name="git_m3_tag_target">"på %1$s · senest den %2$s"</string>
+    <string name="git_m3_tag_pushed">"Pushet %1$s."</string>
+    <string name="git_m3_tag_target">"på %1$s · seneste på %2$s"</string>
     <string name="git_m3_tags" formatted="false">"Tags"</string>
     <string name="git_m3_tags_note" formatted="false">"Commit &amp; push sender ikke tags. Skub hver enkelt, når du vil have det på GitHub. Slet fjerner kun et tag fra denne telefon."</string>
-    <string name="git_m3_the_named_remote">"%1$s fjernbetjeningen"</string>
+    <string name="git_m3_the_named_remote">"Remoten %1$s"</string>
     <string name="git_m3_the_remote" formatted="false">"remote"</string>
     <string name="git_m3_this_phone" formatted="false">"denne telefon"</string>
     <string name="git_m3_tracking">"sporing %1$s"</string>
@@ -980,7 +980,7 @@
     <string name="git_m3_tracking_removed_kept" formatted="false">"Git-sporing fjernet · arbejdsfiler bevaret"</string>
     <string name="git_m3_tracking_review_body" formatted="false">"Dine filer bliver, hvor de er. Gits kopi af deres historie fjernes fra denne mappe."</string>
     <string name="git_m3_tracking_stale" formatted="false">"Mappen er ændret, siden du har gennemgået den. Annuller og anmeld igen."</string>
-    <string name="git_m3_uncommitted_plain_any" formatted="false">"Uforpligtede redigeringer, som almindelige filer"</string>
+    <string name="git_m3_uncommitted_plain_any" formatted="false">"Ucommittede redigeringer, som almindelige filer"</string>
     <string name="git_m3_unresolved" formatted="false">"Uløst"</string>
     <string name="git_m3_update" formatted="false">"opdater"</string>
     <string name="git_m3_upstream_body">"Vælg, hvor %1$s trækker fra og skubber til. Filer, commits og gemte forbindelser forbliver de samme."</string>
@@ -1059,7 +1059,7 @@
     <string name="guide_back" formatted="false">"Tilbage"</string>
     <string name="guide_clone_body" formatted="false">"Klon GitHub-repositories, offentlige eller selvhostede repositories samt repositories via SSH. Hver arbejdskopi beholder sin egen forbindelse og gren."</string>
     <string name="guide_clone_title" formatted="false">"Dine repositories på Android"</string>
-    <string name="guide_continue" formatted="false">"Fortsaet"</string>
+    <string name="guide_continue" formatted="false">"Fortsæt"</string>
     <string name="guide_edit_body" formatted="false">"Gennemse og rediger filer her, eller vælg en mappe på enheden til en anden editor som Obsidian. Gennemgå mappeadgang i Indstillinger, før du kloner."</string>
     <string name="guide_edit_title" formatted="false">"Rediger der, hvor du arbejder"</string>
     <string name="guide_git_body" formatted="false">"Undersøg forskelle, læg valgte ændringer i staging, og opret lokale commits. Push, når du er klar. Grene, historik, tags, konfliktløsning og Git LFS findes på repositoryskærmen."</string>
@@ -1082,14 +1082,14 @@
     <string name="l10n_clone_preview_error" formatted="false">"Godkendelse mislykkedes. Log ind igen, og prøv igen."</string>
     <string name="l10n_count">"%1$d"</string>
     <string name="l10n_meta_pair">"%1$s · %2$s"</string>
-    <string name="l10n_not_vault_file" formatted="false">"Ikke en fil i denne boks"</string>
-    <string name="l10n_push_local_branch" formatted="false">"Skift til en lokal filial, før du trykker"</string>
+    <string name="l10n_not_vault_file" formatted="false">"Ikke en fil i denne vault"</string>
+    <string name="l10n_push_local_branch" formatted="false">"Skift til en lokal gren, før du pusher"</string>
     <string name="l10n_removed_count">"−%1$d"</string>
     <string name="l10n_save_conditions" formatted="false">"Kunne ikke gemme Background Sync betingelser"</string>
     <string name="l10n_save_default_author" formatted="false">"Kunne ikke gemme standardforfatteren"</string>
     <string name="l10n_save_ssh_key" formatted="false">"Kunne ikke gemme denne telefons SSH nøgle"</string>
     <string name="l10n_save_theme" formatted="false">"Kunne ikke gemme temaet"</string>
-    <string name="l10n_save_vault_preferences" formatted="false">"Kunne ikke gemme bokspræferencer"</string>
+    <string name="l10n_save_vault_preferences" formatted="false">"Kunne ikke gemme vault-præferencer"</string>
     <string name="l10n_unsupported_vault_preference" formatted="false">"Ikke-understøttet vault-præference"</string>
     <string name="l10n_vault_settings_failed" formatted="false">"Vault-indstillingerne kunne ikke opdateres"</string>
     <string name="language_settings_legacy" formatted="false">"Før Android 13 bruger denne app enhedens sprog."</string>
@@ -1142,7 +1142,7 @@
     <string name="lfs_m3_attention" formatted="false">"Git LFS kræver opmærksomhed"</string>
     <string name="lfs_m3_auth_new" formatted="false">"Separat brugernavn og token"</string>
     <string name="lfs_m3_auth_reuse" formatted="false">"Brug gemte endpoint-legitimationsoplysninger"</string>
-    <string name="lfs_m3_branch_remote">"%1$s · fjernbetjening %2$s"</string>
+    <string name="lfs_m3_branch_remote">"%1$s · remote %2$s"</string>
     <string name="lfs_m3_cache_missing" formatted="false">"Ikke i cache"</string>
     <string name="lfs_m3_cache_verified" formatted="false">"Verificeret cache"</string>
     <string name="lfs_m3_cancel" formatted="false">"Annuller"</string>
@@ -1170,15 +1170,15 @@
     <string name="lfs_m3_extensions_updated" formatted="false">"Udvidelsesregler opdateret. Trin .gitattributes og filerne, commit."</string>
     <string name="lfs_m3_fact_endpoint" formatted="false">"LFS-endpoint"</string>
     <string name="lfs_m3_fact_remote" formatted="false">"Git-remote"</string>
-    <string name="lfs_m3_fact_repository" formatted="false">"lagerName"</string>
+    <string name="lfs_m3_fact_repository" formatted="false">"Repository"</string>
     <string name="lfs_m3_force_ack" formatted="false">"Jeg forstår, at nogen muligvis stadig redigerer denne fil."</string>
     <string name="lfs_m3_force_title" formatted="false">"Tvangsfrigiv en anden ejers lås?"</string>
     <string name="lfs_m3_force_warning" formatted="false">"Dette fjerner en lås, der holdes af en anden forbindelse. Tjek først med ejeren."</string>
     <string name="lfs_m3_http_warning" formatted="false">"HTTP er ukrypteret. Lagerdata og ethvert brugernavn eller token kan læses under transport. Brug HTTPS, når du kan."</string>
     <string name="lfs_m3_keep_body" formatted="false">"Tilføjer eksplicitte regulære-Git-regler. Indholdet går ind i dine commits. Filer over 100 MiB har stadig brug for LFS."</string>
-    <string name="lfs_m3_keep_git" formatted="false">"Behold regelmæssigt Git"</string>
+    <string name="lfs_m3_keep_git" formatted="false">"Behold i almindelig Git"</string>
     <string name="lfs_m3_keep_title" formatted="false">"Holde disse i almindelig Git?"</string>
-    <string name="lfs_m3_list_read_only" formatted="false">"Liste skrivebeskyttet"</string>
+    <string name="lfs_m3_list_read_only" formatted="false">"Vis skrivebeskyttet"</string>
     <string name="lfs_m3_lock_a_file" formatted="false">"Lås en fil"</string>
     <string name="lfs_m3_lockable_caption" formatted="false">"Kun filer, der er markeret som låsbare i .gitattributes, vises her."</string>
     <string name="lfs_m3_locked" formatted="false">"låst"</string>
@@ -1196,7 +1196,7 @@
     <string name="lfs_m3_public_access" formatted="false">"Offentlig adgang"</string>
     <string name="lfs_m3_refresh_required" formatted="false">"Det virkede, men den nye LFS-tilstand blev ikke indlæst. Genindlæs før du gør noget andet."</string>
     <string name="lfs_m3_release_body" formatted="false">"Andre kan låse og redigere det igen. Din lokale fil og commits forbliver som de er."</string>
-    <string name="lfs_m3_release_review" formatted="false">"Udgivelse..."</string>
+    <string name="lfs_m3_release_review" formatted="false">"Frigiv…"</string>
     <string name="lfs_m3_reload" formatted="false">"Genindlæs LFS-status"</string>
     <string name="lfs_m3_reset_all" formatted="false">"Nulstil alle LFS-endpointgodkendelser"</string>
     <string name="lfs_m3_reset_body" formatted="false">"Fjerner enhver tilpasset slutpunktsgodkendelse og dens gemte legitimationsoplysninger på denne telefon. Hvert endepunkt og hver retning skal have en ny gennemgang."</string>
@@ -1298,15 +1298,15 @@
     <string name="m3home_offline_row_meta">"%1$s · synkroniseret %2$s"</string>
     <string name="m3home_onboarding_accent" formatted="false">"Altid i takt."</string>
     <string name="m3home_onboarding_body" formatted="false">"Klon et repository, skriv i Obsidian eller en anden app, og synkroniser med ét tryk."</string>
-    <string name="m3home_onboarding_demo" formatted="false">"Se dig omkring med en demoboks"</string>
+    <string name="m3home_onboarding_demo" formatted="false">"Se dig omkring med en demo-vault"</string>
     <string name="m3home_onboarding_github" formatted="false">"Fortsæt med GitHub"</string>
-    <string name="m3home_onboarding_headline" formatted="false">"Dine noter.\nReal git."</string>
+    <string name="m3home_onboarding_headline" formatted="false">"Dine noter.\nÆgte Git."</string>
     <string name="m3home_onboarding_other" formatted="false">"SSH, token eller en anden vært"</string>
     <string name="m3home_onboarding_rail" formatted="false">"Noter på din telefon og commits på GitHub, der mødes i ét synkroniseringspunkt"</string>
     <string name="m3home_onboarding_save_error" formatted="false">"Dit valg kunne ikke gemmes. Prøv igen."</string>
     <string name="m3home_onboarding_this_phone" formatted="false">"denne telefon"</string>
     <string name="m3home_pin" formatted="false">"Fastgør øverst"</string>
-    <string name="m3home_pin_failed" formatted="false">"Kunne ikke gemme pinkoden. Prøv igen."</string>
+    <string name="m3home_pin_failed" formatted="false">"Kunne ikke gemme fastgørelsen. Prøv igen."</string>
     <string name="m3home_pinned" formatted="false">"Fastgjort"</string>
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"Telefon"</string>
@@ -1328,7 +1328,7 @@
     <string name="m3home_sync_all" formatted="false">"Synkroniser alle"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
     <string name="m3home_sync_busy" formatted="false">"Pull all kører allerede. Prøv igen, når det er færdigt."</string>
-    <string name="m3home_sync_done">"Synkroniseret · trak %1$d · skubbet %2$d"</string>
+    <string name="m3home_sync_done">"Synkroniseret · pullet %1$d · pushet %2$d"</string>
     <string name="m3home_sync_failed">"Kunne ikke synkronisere %1$s"</string>
     <string name="m3home_sync_start_failed" formatted="false">"Synkronisering kunne ikke starte. Tjek din boksliste i Indstillinger."</string>
     <string name="m3home_syncing" formatted="false">"synkroniserer"</string>
@@ -1387,8 +1387,8 @@
     <string name="notes_version">"Android %1$s · build %2$d"</string>
     <string name="notes_workflow_body" formatted="false">"Gennemse og rediger filer, gennemgå staged og unstaged diffs, lav lokale commits, upload eksisterende commits, og arbejd med grene, historik, tags og rebase."</string>
     <string name="notes_workflow_title" formatted="false">"Repositoryets arbejdsgang"</string>
-    <string name="notification_m3_open_obsidian" formatted="false">"Åben om Obsidian"</string>
-    <string name="notification_m3_pulled" formatted="false">"Nye ændringer trukket i baggrunden."</string>
+    <string name="notification_m3_open_obsidian" formatted="false">"Åbn i Obsidian"</string>
+    <string name="notification_m3_pulled" formatted="false">"Nye ændringer pullet i baggrunden."</string>
     <string name="notification_m3_see_changes" formatted="false">"Se ændringer"</string>
     <string name="notification_m3_updated">"%1$s blev opdateret"</string>
     <string name="obsidian_forgotten" formatted="false">"Fremtidige overførsler er deaktiveret. Forbered en ny forbindelse for at forbinde denne mappe igen."</string>
@@ -1403,8 +1403,8 @@
     <string name="paywall_check_cant_connect" formatted="false">"kan ikke forbinde"</string>
     <string name="paywall_check_confirm_key" formatted="false">"bekræft nøgle ved kloning"</string>
     <string name="paywall_check_connected" formatted="false">"forbundet"</string>
-    <string name="paywall_check_headline_ready" formatted="false">"Din boks\ner klar."</string>
-    <string name="paywall_check_headline_unreachable" formatted="false">"Kan ikke nå\ndette arkiv."</string>
+    <string name="paywall_check_headline_ready" formatted="false">"Din vault\ner klar."</string>
+    <string name="paywall_check_headline_unreachable" formatted="false">"Kan ikke nå\ndette repository."</string>
     <string name="paywall_check_lfs_none" formatted="false">"ingen"</string>
     <string name="paywall_check_lfs_used" formatted="false">"bruges · understøttet"</string>
     <string name="paywall_check_no_obsidian" formatted="false">"ingen .obsidian endnu"</string>
@@ -1435,7 +1435,7 @@
     <string name="paywall_row_branch" formatted="false">"Gren"</string>
     <string name="paywall_row_checking" formatted="false">"tjekker"</string>
     <string name="paywall_row_lfs" formatted="false">"Git LFS-filer"</string>
-    <string name="paywall_row_obsidian" formatted="false">"Obsidian-boks"</string>
+    <string name="paywall_row_obsidian" formatted="false">"Obsidian-vault"</string>
     <string name="paywall_row_size" formatted="false">"Størrelse og antal filer"</string>
     <string name="paywall_terms" formatted="false">"Vilkår"</string>
     <string name="paywall_unlock_subtitle" formatted="false">"Lås op for at tilføje din boks. Derfra kan Obsidian Git-pluginnet tage over."</string>
@@ -1477,31 +1477,31 @@
     <string name="publication_work_save" formatted="false">"Gemmer din gennemgang…"</string>
     <string name="pull_all_attention" formatted="false">"Pull er afsluttet; noget LFS-indhold skal downloades. Åbn Git LFS for at prøve igen."</string>
     <string name="pull_all_back" formatted="false">"Tilbage"</string>
-    <string name="pull_all_background_attention" formatted="false">"Hent alle kræver opmærksomhed. Tryk for at gennemgå den gemte oversigt."</string>
-    <string name="pull_all_background_busy" formatted="false">"Hent alle kører allerede. Åbn Hent alle for at stoppe eller se fremskridt."</string>
-    <string name="pull_all_background_complete" formatted="false">"Hent alle er afsluttet. Gennemgå den gemte oversigt."</string>
+    <string name="pull_all_background_attention" formatted="false">"Pull alle kræver opmærksomhed. Tryk for at gennemgå den gemte oversigt."</string>
+    <string name="pull_all_background_busy" formatted="false">"Pull alle kører allerede. Åbn Pull alle for at stoppe eller se fremskridt."</string>
+    <string name="pull_all_background_complete" formatted="false">"Pull alle er afsluttet. Gennemgå den gemte oversigt."</string>
     <string name="pull_all_background_counts">"Opdateret: %1$d · Ajour: %2$d · LFS kræver tilsyn: %3$d · Blokeret: %4$d · Fejl: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"Hent alle kører uden at åbne appen. Vælg Stop for at undlade at starte de resterende arkiver."</string>
-    <string name="pull_all_background_title" formatted="false">"Hent alle i baggrunden"</string>
+    <string name="pull_all_background_running" formatted="false">"Pull alle kører uden at åbne appen. Vælg Stop for at undlade at starte de resterende arkiver."</string>
+    <string name="pull_all_background_title" formatted="false">"Pull alle i baggrunden"</string>
     <string name="pull_all_current" formatted="false">"Ingen indgående ændringer"</string>
     <string name="pull_all_empty" formatted="false">"Ingen lokale arkiver at hente. Klon eller importer først et arkiv."</string>
-    <string name="pull_all_failed" formatted="false">"Hent alle kunne ikke starte. Tjek arkivindstillingerne, og prøv igen."</string>
-    <string name="pull_all_progress">"Kontrollerede arkiver: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"Stop hentning af alle"</string>
+    <string name="pull_all_failed" formatted="false">"Pull alle kunne ikke starte. Tjek arkivindstillingerne, og prøv igen."</string>
+    <string name="pull_all_progress">"Kontrollerede repositories: %1$d / %2$d"</string>
+    <string name="pull_all_stop" formatted="false">"Stop Pull alle"</string>
     <string name="pull_all_stopping" formatted="false">"Stopper efter den aktuelle handling…"</string>
-    <string name="pull_all_title" formatted="false">"Hent alle"</string>
+    <string name="pull_all_title" formatted="false">"Pull alle"</string>
     <string name="pull_all_widget_description" formatted="false">"Hent og fast-forward-opdater alle lokale arkiver uden at åbne GitSync.md."</string>
     <string name="pull_all_widget_subtitle" formatted="false">"Kun hentning og fast-forward"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
-    <string name="pullall_m3_again" formatted="false">"Hent alle igen"</string>
+    <string name="pullall_m3_again" formatted="false">"Pull alle igen"</string>
     <string name="pullall_m3_attention_blocked" formatted="false">"Holdes uændret. Bekræft eller gem lokale ændringer først."</string>
     <string name="pullall_m3_attention_failed" formatted="false">"Kunne ikke trække sikkert. Tjek forbindelsen og mappeadgang."</string>
     <string name="pullall_m3_attention_lfs" formatted="false">"Træk. Nogle Git LFS filer skal stadig downloades."</string>
-    <string name="pullall_m3_background" formatted="false">"Hent alle i baggrunden"</string>
+    <string name="pullall_m3_background" formatted="false">"Pull alle i baggrunden"</string>
     <string name="pullall_m3_blocked" formatted="false">"Holdes uændret. Bekræft eller gem lokale ændringer, eller afslut den åbne Git-operation, og prøv derefter igen."</string>
     <string name="pullall_m3_clear" formatted="false">"Ryd baggrundsoversigt"</string>
     <string name="pullall_m3_clear_body" formatted="false">"Dette sletter den seneste baggrundsoversigt. Dine hvælvinger og indstillinger forbliver, som de er. Afbrudt arbejde genstarter ikke af sig selv."</string>
-    <string name="pullall_m3_clear_confirm" formatted="false">"Klar oversigt"</string>
+    <string name="pullall_m3_clear_confirm" formatted="false">"Ryd oversigt"</string>
     <string name="pullall_m3_clear_title" formatted="false">"Ryd baggrundsoversigt?"</string>
     <string name="pullall_m3_complete" formatted="false">"Hent alle er afsluttet. Gennemgå den gemte oversigt."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Det ændrede sig ikke. Åbn denne skærm igen, og prøv igen."</string>
@@ -1514,34 +1514,34 @@
     <string name="pullall_m3_item_failed" formatted="false">"Kunne ikke trække sikkert. Kontroller forbindelsen og mappeadgang, og se derefter på Git for divergens."</string>
     <string name="pullall_m3_lfs" formatted="false">"Træk. Nogle Git LFS filer skal stadig downloades. Åbn Git LFS for at prøve igen."</string>
     <string name="pullall_m3_not_run" formatted="false">"Ikke kørt"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Træk alle fremskridt"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Fremdrift for Pull alle"</string>
     <string name="pullall_m3_pulling" formatted="false">"Puller…"</string>
     <string name="pullall_m3_running" formatted="false">"Pull all kører uden at åbne appen. Resten stopper, når du trykker på Stop."</string>
     <string name="pullall_m3_scope" formatted="false">"Hent og spol frem hver boks på denne telefon. Træk alle aldrig stadier, forpligter eller skubber til dine ændringer."</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"genvej"</string>
     <string name="pullall_m3_source_tile" formatted="false">"flise"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">"Træk alle"</string>
+    <string name="pullall_m3_start" formatted="false">"Pull alle"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Pull all kunne ikke starte. Tjek dine boksindstillinger, og prøv igen."</string>
-    <string name="pullall_m3_stop" formatted="false">"Stop hentning af alle"</string>
+    <string name="pullall_m3_stop" formatted="false">"Stop Pull alle"</string>
     <string name="pullall_m3_stopped" formatted="false">"Stoppet. En boks, der allerede trækkes, kan være færdig, så tjek dens status, før du prøver igen. Resten var ikke startet."</string>
-    <string name="pullall_m3_stopping" formatted="false">"Stopper efter denne boks..."</string>
+    <string name="pullall_m3_stopping" formatted="false">"Stopper efter denne vault..."</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget og Hurtige indstillinger flise"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nTræk alle"</string>
-    <string name="pullall_m3_title" formatted="false">"Træk alle"</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nPull alle"</string>
+    <string name="pullall_m3_title" formatted="false">"Pull alle"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Den gemte baggrundsoversigt kan ikke læses og blev gemt. Ryd det, før du starter en anden baggrundskørsel."</string>
-    <string name="pullall_m3_updated" formatted="false">"Opdateret fra fjernarkivet"</string>
+    <string name="pullall_m3_updated" formatted="false">"Opdateret fra det eksterne repository"</string>
     <string name="pullall_m3_when_source">"%1$s · fra %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"Træk alle"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Pull alle"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Kun hentning og fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Alle arkiver, også fremtidige arkiver"</string>
     <string name="push_cancelled" formatted="false">"Forbindelsen til GitHub blev annulleret."</string>
-    <string name="push_channel" formatted="false">"Arkivopdateringer"</string>
+    <string name="push_channel" formatted="false">"Repository-opdateringer"</string>
     <string name="push_enable" formatted="false">"Giv besked om ændringer på GitHub"</string>
     <string name="push_existing" formatted="false">"Har du allerede installeret GitHub-appen?"</string>
     <string name="push_existing_account" formatted="false">"GitHub-brugernavn eller organisation"</string>
     <string name="push_existing_connect" formatted="false">"Forbind eksisterende installation"</string>
-    <string name="push_failed" formatted="false">"Push-synkronisering kunne ikke fuldføre handlingen. Tjek notifikationer, netværksforbindelse og adgang til GitHub, og opdater derefter forbindelsen. Lokale filer blev bevaret."</string>
+    <string name="push_failed" formatted="false">"Push Sync kunne ikke fuldføre handlingen. Tjek notifikationer, netværksforbindelse og adgang til GitHub, og opdater derefter forbindelsen. Lokale filer blev bevaret."</string>
     <string name="push_link" formatted="false">"Forbind GitHub"</string>
     <string name="push_manage_github" formatted="false">"Administrer på GitHub"</string>
     <string name="push_no_connections" formatted="false">"Forbind en GitHub-konto eller organisation for at vælge, hvilke arkiver der må sende opdateringer."</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"Linket kunne ikke åbnes. Tjek browseren eller Android-indstillingerne, og prøv igen."</string>
     <string name="push_open_settings" formatted="false">"Åbn notifikationsindstillinger"</string>
     <string name="push_owner" formatted="false">"Log ind som ejer af den personlige konto eller som ejer af organisationen for at forbinde installationen."</string>
-    <string name="push_permission" formatted="false">"Tillad notifikationer i Android-indstillinger, før du aktiverer push-synkronisering."</string>
+    <string name="push_permission" formatted="false">"Tillad notifikationer i Android-indstillinger, før du aktiverer Push Sync."</string>
     <string name="push_refresh" formatted="false">"Opdater forbindelse"</string>
     <string name="push_registered" formatted="false">"Enheden er registreret til notifikationer."</string>
     <string name="push_registration_pending" formatted="false">"Registrering til notifikationer afventer. Opdater forbindelsen, når du er online."</string>
     <string name="push_result">"Kontrolleret: %1$d · Opdateret: %2$d · Kræver gennemgang: %3$d"</string>
     <string name="push_result_current" formatted="false">"Allerede opdateret"</string>
     <string name="push_result_review" formatted="false">"Kræver gennemgang før opdatering"</string>
-    <string name="push_scope" formatted="false">"Forbind GitHub-appen fra GitSync.md for at modtage opdateringer til arkiver. Matchende arbejdskopier uden lokale ændringer kan hente og fast-forward-opdatere i baggrunden. Tryk på en notifikation for at tjekke igen. Push-synkronisering opretter ikke commits, uploader ikke ændringer og skifter ikke gren; lokale ændringer og divergerende historikker kræver din gennemgang."</string>
-    <string name="push_selected_repositories" formatted="false">"Valgte arkiver"</string>
+    <string name="push_scope" formatted="false">"Forbind GitHub-appen fra GitSync.md for at modtage opdateringer til arkiver. Matchende arbejdskopier uden lokale ændringer kan hente og fast-forward-opdatere i baggrunden. Tryk på en notifikation for at tjekke igen. Push Sync opretter ikke commits, uploader ikke ændringer og skifter ikke gren; lokale ændringer og divergerende historikker kræver din gennemgang."</string>
+    <string name="push_selected_repositories" formatted="false">"Valgte repositories"</string>
     <string name="push_stopped" formatted="false">"Denne kontrol blev stoppet. Arbejde, der allerede er sendt til Git, kan være afsluttet; gennemgå arkivet, før du prøver igen."</string>
     <string name="push_suspended" formatted="false">"Adgangen til GitHub er suspenderet"</string>
-    <string name="push_title" formatted="false">"Push-synkronisering"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"Push-notifikationer er ikke tilgængelige i denne version."</string>
     <string name="push_unlink" formatted="false">"Fjern forbindelse"</string>
-    <string name="push_unlink_scope" formatted="false">"Vil du fjerne push-synkroniseringens routing for denne GitHub-installation på denne enhed? Det afinstallerer ikke GitHub-appen. Brug Administrer på GitHub til at ændre dens arkivadgang eller afinstallere den."</string>
+    <string name="push_unlink_scope" formatted="false">"Vil du fjerne Push Syncs routing for denne GitHub-installation på denne enhed? Det afinstallerer ikke GitHub-appen. Brug Administrer på GitHub til at ændre dens arkivadgang eller afinstallere den."</string>
     <string name="rebase_accept_local_deletion" formatted="false">"Acceptér lokal sletning"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"Acceptér upstream-sletning"</string>
     <string name="rebase_checkout_review_required" formatted="false">"Gendannelsen af checkout er ændret eller kan ikke læses. Gennemgå dit lokale arbejde, før du bruger et Git-værktøj eller afbryder rebase."</string>
@@ -1581,10 +1581,10 @@
     <string name="remote_merge_in_flight" formatted="false">"Afslutter Git-handlingen…"</string>
     <string name="remote_merge_incoming_oid">"Indgående commit: %1$s"</string>
     <string name="remote_merge_local_oid">"Lokalt commit: %1$s"</string>
-    <string name="remote_merge_title" formatted="false">"Flet med fjernrepository"</string>
+    <string name="remote_merge_title" formatted="false">"Flet med det eksterne repository"</string>
     <string name="remote_merge_upstream">"Fra upstream: %1$s"</string>
-    <string name="remote_normalized_target">"Arkivets adresse: %1$s"</string>
-    <string name="repository_actions_behind" formatted="false">"Hent indgående commits, før du sender."</string>
+    <string name="remote_normalized_target">"Repositoryets adresse: %1$s"</string>
+    <string name="repository_actions_behind" formatted="false">"Pull indgående commits, før du pusher."</string>
     <string name="repository_actions_blocked" formatted="false">"Handlingen kræver din opmærksomhed"</string>
     <string name="repository_actions_branch">"Gren: %1$s\nGennemgået commit: %2$s"</string>
     <string name="repository_actions_cancel" formatted="false">"Annuller"</string>
@@ -1600,7 +1600,7 @@
     <string name="repository_actions_no_changes" formatted="false">"Ingen commits at uploade"</string>
     <string name="repository_actions_pull" formatted="false">"Pull i repository"</string>
     <string name="repository_actions_pulled" formatted="false">"Indgående ændringer hentet"</string>
-    <string name="repository_actions_push" formatted="false">"Push fra repository"</string>
+    <string name="repository_actions_push" formatted="false">"Push repository"</string>
     <string name="repository_actions_pushed" formatted="false">"Commit uploadet"</string>
     <string name="repository_actions_reload" formatted="false">"Genindlæs repositories"</string>
     <string name="repository_actions_remote_missing" formatted="false">"Den konfigurerede upstream-gren mangler på serveren. Gennemgå Git-kontrollerne."</string>
@@ -1611,7 +1611,7 @@
     <string name="repository_actions_stop" formatted="false">"Stop handling"</string>
     <string name="repository_actions_stopped" formatted="false">"Stoppet. En Git-handling kan allerede være fuldført eller uploadet. Gennemgå den aktuelle tilstand, før du prøver igen; gemte commits og filer er bevaret."</string>
     <string name="repository_actions_sync" formatted="false">"Synkroniser repository"</string>
-    <string name="repository_actions_synced" formatted="false">"Hentet og sendt"</string>
+    <string name="repository_actions_synced" formatted="false">"Pullet og pushet"</string>
     <string name="repository_actions_title" formatted="false">"Handlinger for repository"</string>
     <string name="repository_actions_unconfigured" formatted="false">"Konfigurér en ekstern upstream-gren i Git-kontrollerne, før du kører denne handling."</string>
     <string name="repository_actions_unsafe" formatted="false">"Skift til en lokal gren, og afslut først den aktive Git-handling eller konflikt."</string>
@@ -1649,23 +1649,23 @@
     <string name="repository_sync_not_recorded" formatted="false">"Ikke registreret"</string>
     <string name="resolve_local_action" formatted="false">"Løs"</string>
     <string name="resolve_local_body" formatted="false">"Vi committer dine lokale ændringer og merger derefter med det eksterne repository. Hvis der er konflikter, kan du løse dem på den næste skærm."</string>
-    <string name="resolve_local_commit_merge" formatted="false">"Forpligt og flet"</string>
+    <string name="resolve_local_commit_merge" formatted="false">"Commit og merge"</string>
     <string name="resolve_local_committing" formatted="false">"Committer lokale ændringer…"</string>
     <string name="resolve_local_default_message" formatted="false">"Lokale ændringer fra GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"Bekræft besked"</string>
+    <string name="resolve_local_message_label" formatted="false">"Commit-besked"</string>
     <string name="resolve_local_superseded" formatted="false">"Det valgte repository er ændret. Gennemgå de lokale ændringer igen."</string>
     <string name="resolve_local_title" formatted="false">"Lokale redigeringer blokerer denne pull"</string>
     <string name="settings_folder_unavailable" formatted="false">"Adgang til mappen kræver din opmærksomhed"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"GitHub-konti"</string>
     <string name="settings_m3_app_storage" formatted="false">"App-lager"</string>
-    <string name="settings_m3_author_account_meta">"%1$s · intet gemt i denne boks endnu"</string>
+    <string name="settings_m3_author_account_meta">"%1$s · intet gemt i denne vault endnu"</string>
     <string name="settings_m3_author_account_meta_global">"%1$s · ingen standard er gemt endnu"</string>
     <string name="settings_m3_author_changed" formatted="false">"Denne forfatter blev ændret uden for GitSync.md, måske af Git på din Mac. Genindlæs for at se, hvad der står nu."</string>
     <string name="settings_m3_author_default" formatted="false">"STANDARD"</string>
     <string name="settings_m3_author_email" formatted="false">"Forfatter-e-mail"</string>
     <string name="settings_m3_author_from_account" formatted="false">"Fra din GitHub konto"</string>
-    <string name="settings_m3_author_global_subtitle" formatted="false">"Hver hvælving uden sin egen forfatter"</string>
+    <string name="settings_m3_author_global_subtitle" formatted="false">"Hver vault uden sin egen forfatter"</string>
     <string name="settings_m3_author_help_changed" formatted="false">"Genindlæs før du gemmer, eller du vil erstatte den nyere forfatter."</string>
     <string name="settings_m3_author_help_match" formatted="false">"Match den e-mail, Git bruger på din Mac, så begge dukker op som dig."</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"GitHubs private adresse, så din rigtige e-mail forbliver skjult."</string>
@@ -1675,13 +1675,13 @@
     <string name="settings_m3_author_override" formatted="false">"Tilsidesæt"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"Opdatering fra GitSync.md"</string>
     <string name="settings_m3_author_preview_meta">"%1$s &lt;%2$s&gt; · nu"</string>
-    <string name="settings_m3_author_preview_title" formatted="false">"Din næste commit vil læse"</string>
-    <string name="settings_m3_author_reading" formatted="false">"Læser denne bokss Git-konfiguration..."</string>
+    <string name="settings_m3_author_preview_title" formatted="false">"Dit næste commit vil lyde"</string>
+    <string name="settings_m3_author_reading" formatted="false">"Læser denne vaults Git-konfiguration..."</string>
     <string name="settings_m3_author_save" formatted="false">"Gem forfatter"</string>
     <string name="settings_m3_author_save_note" formatted="false">"Gem lukker denne side. Intet er forpligtet."</string>
-    <string name="settings_m3_author_saved_global" formatted="false">"Gemt for alle hvælvinger"</string>
+    <string name="settings_m3_author_saved_global" formatted="false">"Gemt for alle vaults"</string>
     <string name="settings_m3_author_saved_global_meta">"på denne telefon · tilsidesætter %1$s"</string>
-    <string name="settings_m3_author_saved_vault" formatted="false">"Gemt i denne boks"</string>
+    <string name="settings_m3_author_saved_vault" formatted="false">"Gemt i denne vault"</string>
     <string name="settings_m3_author_saved_vault_meta">".git/config · tilsidesætter %1$s"</string>
     <string name="settings_m3_author_scope" formatted="false">"Kun denne boks ændres. Dine andre bokse beholder deres egen forfatter, eller brug den GitHub-konto, de synkroniserer med."</string>
     <string name="settings_m3_author_scope_global" formatted="false">"Vaults med en forfatter gemt i deres egen .git/config beholder den. Du kan stadig ændre en enkelt boks i dens Vault-indstillinger."</string>
@@ -1695,7 +1695,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"kun på Wi-Fi under opladning"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"kun under opladning"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"kun på Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Kører %1$s, som alle inkluderede hvælvinger."</string>
+    <string name="settings_m3_bg_conditions_apply">"Kører %1$s, som alle inkluderede vaults."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Forbind"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Kunne ikke synkronisere"</string>
     <string name="settings_m3_bg_include_cd">"Inkluder %1$s i Background Sync"</string>
@@ -1704,16 +1704,16 @@
     <string name="settings_m3_bg_never" formatted="false">"Den vil aldrig"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Ingen kørsler endnu. Android starter den første kontrol inden for ca. 15 minutter."</string>
     <string name="settings_m3_bg_nudge" formatted="false">"Få et skub, når GitHub ændres"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"Tilmeld. Trækket kan starte med det samme."</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"Tilvalg. Pullet kan starte med det samme."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"Kun når"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Kun fast-forward"</string>
-    <string name="settings_m3_bg_push_sub" formatted="false">"Stopper, hvis fjernbetjeningen flyttede sig først"</string>
+    <string name="settings_m3_bg_push_sub" formatted="false">"Stopper, hvis det eksterne repository flyttede sig først"</string>
     <string name="settings_m3_bg_recent" formatted="false">"Seneste kørsler"</string>
     <string name="settings_m3_bg_run_failed">"%1$s kunne ikke synkronisere"</string>
     <string name="settings_m3_bg_run_local_edits">"%1$s sprunget over: lokale redigeringer"</string>
     <string name="settings_m3_bg_run_offline">"%1$s venter på en forbindelse"</string>
     <string name="settings_m3_bg_run_power">"%1$s venter på opladning"</string>
-    <string name="settings_m3_bg_run_pushed" formatted="false">"↑ skubbet"</string>
+    <string name="settings_m3_bg_run_pushed" formatted="false">"↑ pushet"</string>
     <string name="settings_m3_bg_run_review">"%1$s skal gennemgås"</string>
     <string name="settings_m3_bg_run_skipped">"%1$s sprunget over: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s venter på Wi-Fi"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"App"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"Klar"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Ryd"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Kopier synlige poster"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"FEJL"</string>
@@ -1734,11 +1734,11 @@
     <string name="settings_m3_debug_info" formatted="false">"Vis fejlretningsoplysninger"</string>
     <string name="settings_m3_debug_info_tag" formatted="false">"information"</string>
     <string name="settings_m3_debug_log" formatted="false">"Fejlfindingslog"</string>
-    <string name="settings_m3_debug_removed_vault" formatted="false">"fjernet hvælving"</string>
+    <string name="settings_m3_debug_removed_vault" formatted="false">"fjernet vault"</string>
     <string name="settings_m3_debug_share" formatted="false">"Del diagnostik"</string>
     <string name="settings_m3_debug_warn" formatted="false">"ADVARSEL"</string>
     <string name="settings_m3_discord" formatted="false">"Deltag på Discord"</string>
-    <string name="settings_m3_done" formatted="false">"Udfort"</string>
+    <string name="settings_m3_done" formatted="false">"Udført"</string>
     <string name="settings_m3_feedback_subtitle" formatted="false">"Åbner din e-mail-app"</string>
     <string name="settings_m3_forget" formatted="false">"Glem"</string>
     <string name="settings_m3_full_access" formatted="false">"GitSync.md fuld adgang"</string>
@@ -1762,10 +1762,10 @@
     <string name="settings_m3_license" formatted="false">"Licens"</string>
     <string name="settings_m3_license_subtitle" formatted="false">"Engangskøb via Google Play"</string>
     <string name="settings_m3_move_action" formatted="false">"Flyt vault"</string>
-    <string name="settings_m3_move_cancel_meta" formatted="false">"Efterlader hvælvingen i sin gamle mappe"</string>
+    <string name="settings_m3_move_cancel_meta" formatted="false">"Efterlader vaulten i dens gamle mappe"</string>
     <string name="settings_m3_move_confirm_guidance" formatted="false">"Hold Obsidian og andre apps ude af begge mapper, indtil flytningen er færdig."</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"Den oprindelige forbliver som en gendannelseskopi."</string>
-    <string name="settings_m3_move_confirm_title" formatted="false">"Flytte denne boks?"</string>
+    <string name="settings_m3_move_confirm_title" formatted="false">"Flytte denne vault?"</string>
     <string name="settings_m3_move_copy_note" formatted="false">"Dette krydser til et andet lagervolumen, så GitSync.md kopierer og kontrollerer hver fil, hvorefter den beholder originalen under Flyt gendannelser, indtil du fjerner den."</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"Optager, hvor den stoppede"</string>
     <string name="settings_m3_move_from" formatted="false">"Fra"</string>
@@ -1786,14 +1786,14 @@
     <string name="settings_m3_obsidian" formatted="false">"Obsidian-forbindelser"</string>
     <string name="settings_m3_obsidian_add_vault" formatted="false">"Tilføj en vault"</string>
     <string name="settings_m3_obsidian_before" formatted="false">"Før du starter"</string>
-    <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: Tilslut denne boks"</string>
+    <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: Tilslut denne vault"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"forbundet"</string>
     <string name="settings_m3_obsidian_empty" formatted="false">"Tilføj eller klon en boks til en enhedsmappe først. Vaults i app-lageret kan ikke åbnes af Obsidian."</string>
     <string name="settings_m3_obsidian_error" formatted="false">"Obsidian kunne ikke oprette forbindelse. Tjek mappeadgang, GitHub HTTPS-fjernbetjeningen og boksens konto, og klargør derefter en ny forbindelse."</string>
     <string name="settings_m3_obsidian_failed" formatted="false">"Der blev ikke oprettet forbindelse"</string>
     <string name="settings_m3_obsidian_forget_action" formatted="false">"Glem forbindelse"</string>
     <string name="settings_m3_obsidian_forget_body">"GitSync.md holder op med at give legitimationsoplysninger til Obsidian for %1$s. Legitimationsoplysninger Obsidian allerede importeret bliver der; tilbagekalde dem separat. Dine filer bliver siddende."</string>
-    <string name="settings_m3_obsidian_forget_title" formatted="false">"Har du glemt denne forbindelse?"</string>
+    <string name="settings_m3_obsidian_forget_title" formatted="false">"Glem denne forbindelse?"</string>
     <string name="settings_m3_obsidian_intro" formatted="false">"Lad Obsidian Git plugin skubbe og trække med denne bokss GitHub konto. Legitimationsoplysninger er krypteret til det ledsagende plugin og lægges aldrig i et link."</string>
     <string name="settings_m3_obsidian_prepare" formatted="false">"Forbered forbindelse"</string>
     <string name="settings_m3_obsidian_prepared_lead" formatted="false">"Forbindelse forberedt."</string>
@@ -1805,9 +1805,9 @@
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git og GitSync.md Connect, i Obsidian › Indstillinger."</string>
     <string name="settings_m3_obsidian_req2_title" formatted="false">"Slå to community-plugins til"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"Med en GitHub konto valgt i boksens forbindelse."</string>
-    <string name="settings_m3_obsidian_req3_title" formatted="false">"Brug en HTTPS GitHub fjernbetjening"</string>
+    <string name="settings_m3_obsidian_req3_title" formatted="false">"Brug en GitHub-remote med HTTPS"</string>
     <string name="settings_m3_obsidian_req4_body" formatted="false">"Forberedelse kun afleverer legitimationsoplysninger, ikke filer eller historik."</string>
-    <string name="settings_m3_obsidian_req4_title" formatted="false">"Intet i boksen ændres"</string>
+    <string name="settings_m3_obsidian_req4_title" formatted="false">"Intet i vaulten ændres"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian åbnede ikke. Slå GitSync.md Connect til i Obsidian, og prøv derefter at vende tilbage igen."</string>
     <string name="settings_m3_obsidian_subtitle" formatted="false">"Obsidian Git + GitSync.md Connect"</string>
     <string name="settings_m3_obsidian_this_vault" formatted="false">"Denne vault"</string>
@@ -1816,15 +1816,15 @@
     <string name="settings_m3_off" formatted="false">"fra"</string>
     <string name="settings_m3_on" formatted="false">"til"</string>
     <string name="settings_m3_perk_nudge_body" formatted="false">"Et GitHub push skubber appen inden for få sekunder."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Øjeblikkelige træk med Push Sync"</string>
+    <string name="settings_m3_perk_nudge_title" formatted="false">"Øjeblikkelige pulls med Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Kun fast-forward. Alt usædvanligt venter på dig."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull i baggrunden"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Slået fra som standard. Du vælger, hvilke vaults der udgiver."</string>
     <string name="settings_m3_perk_push_title" formatted="false">"Commit og push ændringer"</string>
-    <string name="settings_m3_privacy" formatted="false">"Anonymitet"</string>
+    <string name="settings_m3_privacy" formatted="false">"Privatliv"</string>
     <string name="settings_m3_privacy_policy" formatted="false">"Privatlivspolitik"</string>
     <string name="settings_m3_push_active" formatted="false">"Aktiv"</string>
-    <string name="settings_m3_push_all_repos" formatted="false">"Alle depoter, inklusive nye"</string>
+    <string name="settings_m3_push_all_repos" formatted="false">"Alle repositories, inklusive nye"</string>
     <string name="settings_m3_push_channel_sub" formatted="false">"Bruger meddelelseskanalen for lageropdateringer"</string>
     <string name="settings_m3_push_checked">"Kontrolleret %1$d · opdateret %2$d · skal gennemgås %3$d"</string>
     <string name="settings_m3_push_connect_again" formatted="false">"Tilslut GitHub igen"</string>
@@ -1839,7 +1839,7 @@
     <string name="settings_m3_push_example_cd" formatted="false">"Eksempelmeddelelse"</string>
     <string name="settings_m3_push_example_meta" formatted="false">"GitSync.md · Repository-opdateringer · nu"</string>
     <string name="settings_m3_push_example_note" formatted="false">"Privat på låseskærmen. Hvis hvælvingen var ren, er den allerede trukket, når du ser dette."</string>
-    <string name="settings_m3_push_example_repo" formatted="false">"ejer/hvælving"</string>
+    <string name="settings_m3_push_example_repo" formatted="false">"ejer/vault"</string>
     <string name="settings_m3_push_example_title" formatted="false">"Et skub ser sådan ud"</string>
     <string name="settings_m3_push_existing_scope" formatted="false">"Log ind som kontoejer eller en ejer af organisationen. Appen beholder sin nuværende lageradgang."</string>
     <string name="settings_m3_push_github_app" formatted="false">"GitHub App"</string>
@@ -1847,13 +1847,13 @@
     <string name="settings_m3_push_handoff_title" formatted="false">"Afslut på GitHub"</string>
     <string name="settings_m3_push_intro" formatted="false">"Tilslut GitSync.md GitHub App og et tryk på GitHub skubber denne telefon inden for få sekunder. Rene hvælvinger henter og spole frem på egen hånd. Tryk på notifikationen for at tjekke igen."</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync aldrig"</string>
-    <string name="settings_m3_push_never_commit" formatted="false">"Forpligter"</string>
+    <string name="settings_m3_push_never_commit" formatted="false">"Commits"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Lokale ændringer og delte historier venter på dig i boksen."</string>
-    <string name="settings_m3_push_never_merge" formatted="false">"Fletter opdelte historier"</string>
+    <string name="settings_m3_push_never_merge" formatted="false">"Fletter opdelte historikker"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"Skifter grene"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"Uploader ændringer"</string>
     <string name="settings_m3_push_no_connections" formatted="false">"Tilslut en GitHub konto eller organisation for at vælge, hvilke reposer der kan sende opdateringer."</string>
-    <string name="settings_m3_push_open_vault" formatted="false">"Åbn boks"</string>
+    <string name="settings_m3_push_open_vault" formatted="false">"Åbn vault"</string>
     <string name="settings_m3_push_permission" formatted="false">"Tillad meddelelser for GitSync.md i Android-indstillingerne, og slå derefter Push Sync til."</string>
     <string name="settings_m3_push_registered" formatted="false">"Denne telefon er registreret til meddelelser"</string>
     <string name="settings_m3_push_remove" formatted="false">"Fjern"</string>
@@ -1871,8 +1871,8 @@
     <string name="settings_m3_sc_authorized" formatted="false">"Autoriseret"</string>
     <string name="settings_m3_sc_background_sub" formatted="false">"Resultater lander her og i en notifikation"</string>
     <string name="settings_m3_sc_branch">"Gren %1$s"</string>
-    <string name="settings_m3_sc_branch_reviewed">"Filial %1$s · anmeldt %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"Klar"</string>
+    <string name="settings_m3_sc_branch_reviewed">"Gren %1$s · gennemgået %2$s"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Ryd"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Ryd gemte resultater"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Kun hentning og fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1880,22 +1880,22 @@
     <string name="settings_m3_sc_link_identity">"Link %1$s · Oprettet %2$s"</string>
     <string name="settings_m3_sc_link_private" formatted="false">"Alle med dette link kan køre det. Hold det privat."</string>
     <string name="settings_m3_sc_links" formatted="false">"Godkendte links"</string>
-    <string name="settings_m3_sc_new_title" formatted="false">"Ny genvej til én boks"</string>
+    <string name="settings_m3_sc_new_title" formatted="false">"Ny genvej til én vault"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"Ingen autoriserede links. Apps som Obsidian eller genveje kan bede om en."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"Ingen launcher-genveje endnu. Vælg en boks og en handling ovenfor."</string>
     <string name="settings_m3_sc_open_pull_all" formatted="false">"Åbn Pull All"</string>
-    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Træk hver boks nu og se hvert resultat"</string>
+    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Pull hver vault nu og se hvert resultat"</string>
     <string name="settings_m3_sc_pin_consent">"Hvert tryk kører denne ene gang uden at spørge igen. Den forbliver bundet til %1$s, gren %2$s og denne konto. Hvis nogen af ​​disse ændrer sig, stopper genvejen, og du laver en ny. Tilbagekald det her til enhver tid."</string>
     <string name="settings_m3_sc_pin_writes">"Forpligter med \"%1$s\" og uploader hver ændring ved hvert tryk."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Fastgjort"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"Træk alle"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Pull alle"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Hvert tryk trækker hver hvælving én gang. Intet er forpligtet eller skubbet. Resultater venter i Træk alle."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Træk alle lagre"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Træk alle uden at åbne appen"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull alle repositories"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Pull alle uden at åbne appen"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Kun hentning og fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit og push"</string>
-    <string name="settings_m3_sc_push_sub" formatted="false">"Forpligter hver ændring og uploader derefter"</string>
+    <string name="settings_m3_sc_push_sub" formatted="false">"Committer hver ændring og uploader derefter"</string>
     <string name="settings_m3_sc_refresh" formatted="false">"Opdater"</string>
     <string name="settings_m3_sc_requested" formatted="false">"Genvej anmodet. Godkend det i din launcher, og tryk derefter på Opdater nedenfor for at kontrollere det."</string>
     <string name="settings_m3_sc_returns_to">"vender tilbage til %1$s"</string>
@@ -1911,7 +1911,7 @@
     <string name="settings_m3_sc_status" formatted="false">"Læs status"</string>
     <string name="settings_m3_sc_status_sub" formatted="false">"Intet netværk. Viser, hvad der er ændret."</string>
     <string name="settings_m3_sc_sync" formatted="false">"Synkroniser"</string>
-    <string name="settings_m3_sc_sync_sub" formatted="false">"Træk først, derefter begå og skub"</string>
+    <string name="settings_m3_sc_sync_sub" formatted="false">"Pull først, derefter commit og push"</string>
     <string name="settings_m3_sc_tile_how" formatted="false">"træk ned Hurtige indstillinger › Rediger › træk i Træk alle."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"Flise:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Widget og genveje"</string>
@@ -1925,7 +1925,7 @@
     <string name="settings_m3_ssh_hosts" formatted="false">"SSH servere"</string>
     <string name="settings_m3_storage_hint" formatted="false">"Telefonlager og SD-kort fungerer. Cloud-mapper såsom Google Drev kan ikke indeholde et Git-lager."</string>
     <string name="settings_m3_storage_intro" formatted="false">"Vælg den mappe, nye kloner går ind i. Hvælvinger, du allerede har, bliver, hvor de er."</string>
-    <string name="settings_m3_storage_move_title" formatted="false">"Flyt en boks, du allerede har"</string>
+    <string name="settings_m3_storage_move_title" formatted="false">"Flyt en vault, du allerede har"</string>
     <string name="settings_m3_system_default" formatted="false">"Systemstandard"</string>
     <string name="settings_m3_terms" formatted="false">"Vilkår"</string>
     <string name="settings_m3_theme" formatted="false">"Tema"</string>
@@ -1935,7 +1935,7 @@
     <string name="settings_m3_unlocked" formatted="false">"Låst op"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"Åbn Obsidian om morgenen, og alt er der allerede."</string>
     <string name="settings_m3_upgrade_illustration" formatted="false">"Låst telefon trækker og skubber med GitHub natten over"</string>
-    <string name="settings_m3_upgrade_last_run">"%1$s · trak %2$d · skubbet %3$d"</string>
+    <string name="settings_m3_upgrade_last_run">"%1$s · pullet %2$d · pushet %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"låst telefon"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"Inkluderet med GitSync.md. Android bestemmer, hvornår baggrundsarbejde kører; det er bedste indsats. Batterisparer kan forsinke det."</string>
     <string name="settings_m3_upgrade_pull" formatted="false">"Pull i baggrunden"</string>
@@ -1945,9 +1945,9 @@
     <string name="settings_m3_vault_check_ok" formatted="false">"OK"</string>
     <string name="settings_m3_vault_delete_action" formatted="false">"Slet"</string>
     <string name="settings_m3_vault_delete_body" formatted="false">"Sletter denne mappe, dens filer og dens Git historie fra denne telefon. Alt, der ikke er skubbet til GitHub, går tabt."</string>
-    <string name="settings_m3_vault_delete_title" formatted="false">"Fjerne hvælving og slette filer?"</string>
+    <string name="settings_m3_vault_delete_title" formatted="false">"Fjerne vault og slette filer?"</string>
     <string name="settings_m3_vault_display_name" formatted="false">"Vist navn"</string>
-    <string name="settings_m3_vault_display_name_hint" formatted="false">"Lad stå tomt for at bruge hvælvingens eget navn."</string>
+    <string name="settings_m3_vault_display_name_hint" formatted="false">"Lad stå tomt for at bruge vaultens eget navn."</string>
     <string name="settings_m3_vault_errors" formatted="false">"fejl · 7 d"</string>
     <string name="settings_m3_vault_files" formatted="false">"filer"</string>
     <string name="settings_m3_vault_folder" formatted="false">"Mappe"</string>
@@ -1956,7 +1956,7 @@
     <string name="settings_m3_vault_health_attention" formatted="false">"Kræver et kig"</string>
     <string name="settings_m3_vault_health_good" formatted="false">"god"</string>
     <string name="settings_m3_vault_include" formatted="false">"Medtag i Background Sync"</string>
-    <string name="settings_m3_vault_include_review" formatted="false">"Gennemgå grenen og fjernbetjeningen først"</string>
+    <string name="settings_m3_vault_include_review" formatted="false">"Gennemgår først grenen og remote"</string>
     <string name="settings_m3_vault_include_sub">"Kun gren %1$s, sporing %2$s/%3$s"</string>
     <string name="settings_m3_vault_include_title" formatted="false">"Inkluder i Background Sync?"</string>
     <string name="settings_m3_vault_last_check">"sidste baggrundstjek %1$s · %2$s"</string>
@@ -1965,11 +1965,11 @@
     <string name="settings_m3_vault_pin" formatted="false">"Fastgør øverst på Hjem"</string>
     <string name="settings_m3_vault_remove" formatted="false">"Fjern vault..."</string>
     <string name="settings_m3_vault_remove_action" formatted="false">"Fjern"</string>
-    <string name="settings_m3_vault_remove_delete" formatted="false">"Fjern hvælving og slet filer..."</string>
+    <string name="settings_m3_vault_remove_delete" formatted="false">"Fjern vault og slet filer..."</string>
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md holder op med at vise det. Mappen administreres ikke af GitSync.md, så dens filer og Git-historik forbliver, hvor de er."</string>
-    <string name="settings_m3_vault_remove_title" formatted="false">"Vil du fjerne denne boks?"</string>
+    <string name="settings_m3_vault_remove_title" formatted="false">"Vil du fjerne denne vault?"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"Tilføj genvej på startskærmen"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Træk eller begå og skub med et enkelt tryk"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Pull eller commit og push med et enkelt tryk"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"Stop sporing – behold filer"</string>
     <string name="settings_m3_vault_title" formatted="false">"Vault-indstillinger"</string>
     <string name="settings_m3_whats_new" formatted="false">"Nyheder"</string>
@@ -1985,7 +1985,7 @@
     <string name="shortcut_m3_add_vault" formatted="false">"Tilføj en vault"</string>
     <string name="shortcut_m3_commit_push">"%1$s: Commit &amp; push"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit og push"</string>
-    <string name="shortcut_m3_pull">"%1$s: Træk"</string>
+    <string name="shortcut_m3_pull">"%1$s: Pull"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
     <string name="shortcut_results_clear_scope" formatted="false">"Slet de gemte resultater fra genvejs- og callback-kørsler. Deres godkendelser ændres ikke. Afbrudte handlinger kører ikke automatisk igen."</string>
     <string name="shortcut_results_unavailable" formatted="false">"Gemte genvejsresultater kan ikke læses. Godkendelsen er uafhængig af resultaterne."</string>
@@ -2001,7 +2001,7 @@
     <string name="ssh_m3_forget_server" formatted="false">"Glem server"</string>
     <string name="ssh_m3_forget_title" formatted="false">"Glem SSH-server?"</string>
     <string name="ssh_m3_intro" formatted="false">"Fingeraftryk, du har tillid til, gemmes på denne telefon. Glem en, og du vil bekræfte den igen, næste gang du opretter forbindelse. Dine SSH nøgler forbliver gemt."</string>
-    <string name="ssh_m3_none" formatted="false">"Indstillinger · ingen pålidelige"</string>
+    <string name="ssh_m3_none" formatted="false">"Indstillinger · ingen betroede"</string>
     <string name="ssh_m3_previous">"Tidligere betroet: %1$s"</string>
     <string name="ssh_m3_replace" formatted="false">"Erstat tillid og forbind"</string>
     <string name="ssh_m3_reset_all" formatted="false">"Nulstil al SSH-servertillid"</string>
@@ -2019,8 +2019,8 @@
     <string name="ssh_trust_error_recovery" formatted="false">"Gendannelse af SSH-tillid kunne ikke gemmes. Gennemgå SSH-servertillid i Indstillinger, før du prøver igen."</string>
     <string name="ssh_trust_error_remove" formatted="false">"Kunne ikke fjerne tillid til SSH-serveren. Gennemgå den aktuelle serverpost, før du prøver igen."</string>
     <string name="ssh_trust_error_reset" formatted="false">"Kunne ikke rydde SSH-servertillid. Gennemgå de gemte poster, før du prøver igen."</string>
-    <string name="staged" formatted="false">"klargjort"</string>
-    <string name="stash_screen" formatted="false">"Gemme"</string>
+    <string name="staged" formatted="false">"staget"</string>
+    <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"Nye kloner vil bruge appens lager"</string>
     <string name="storage_default_saved" formatted="false">"Standardplacering til kloning gemt"</string>
     <string name="tide_git_branch_operation" formatted="false">"Grenhandling"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Vælg den version, der skal beholdes, eller rediger resultatet manuelt."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Omdøbt på to forskellige måder."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Resultat"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"dette er, hvad der bliver iscenesat"</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"dette er, hvad der bliver staget"</string>
     <string name="tide_merge_diff_added" formatted="false">"Tilføjet"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Binært indhold kan ikke vises som tekst."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Ændret"</string>
@@ -2079,12 +2079,12 @@
     <string name="tide_vault_from_remote">"↓%1$d eksternt"</string>
     <string name="tide_vault_git" formatted="false">"Git"</string>
     <string name="tide_vault_headline_behind">"Nye eksternt: %1$d"</string>
-    <string name="tide_vault_headline_unreadable" formatted="false">"Kunne ikke læse denne boks."</string>
-    <string name="tide_vault_more" formatted="false">"Flere boksindstillinger"</string>
+    <string name="tide_vault_headline_unreadable" formatted="false">"Kunne ikke læse denne vault."</string>
+    <string name="tide_vault_more" formatted="false">"Flere vault-indstillinger"</string>
     <string name="tide_vault_moved_on" formatted="false">"Det eksterne repository ændrede sig, mens du skrev."</string>
     <string name="tide_vault_no_changes_body" formatted="false">"Ændringer, du laver i Obsidian, vises her."</string>
     <string name="tide_vault_no_changes_title" formatted="false">"Ingen ændringer på denne telefon"</string>
-    <string name="tide_vault_reading" formatted="false">"Læser denne boks…"</string>
+    <string name="tide_vault_reading" formatted="false">"Læser denne vault…"</string>
     <string name="tide_vault_resolve" formatted="false">"Løs"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"Committet, men endnu ikke pushet"</string>
     <string name="tide_vault_sub_empty" formatted="false">"Tilføj en note, og lav derefter en commit herfra."</string>
@@ -2092,11 +2092,11 @@
     <string name="tide_vault_yours">"↑%1$d lokalt"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"Træk alle"</string>
-    <string name="tile_m3_pull_off" formatted="false">"Træk af"</string>
-    <string name="tile_m3_pull_on" formatted="false">"Træk på"</string>
-    <string name="tile_m3_push_off" formatted="false">"Skub af"</string>
-    <string name="tile_m3_push_on" formatted="false">"Tryk på"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Pull alle"</string>
+    <string name="tile_m3_pull_off" formatted="false">"Pull slået fra"</string>
+    <string name="tile_m3_pull_on" formatted="false">"Pull slået til"</string>
+    <string name="tile_m3_push_off" formatted="false">"Push slået fra"</string>
+    <string name="tile_m3_push_on" formatted="false">"Push slået til"</string>
     <string name="tracking_metadata_size">"Git-metadata: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"Fjern Git-historik permanent?"</string>
     <string name="tracking_removed_backup">"Git-sporing fjernet. Bekræftet sikkerhedskopi: %1$s"</string>
@@ -2111,7 +2111,7 @@
     <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"2 af 3 commits sendt"</string>
     <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"3 ændringer er ikke begået endnu. Forpligt eller gem dem, før du skifter gren."</string>
     <string name="ui_3_held_f454ab2b" formatted="false">"↑3 holdt"</string>
-    <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 for at skubbe"</string>
+    <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 at pushe"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 synkroniserede · tjekket for 2 minutter siden"</string>
     <string name="ui_abort_rebase_fd5cfc32" formatted="false">"Afbryd rebase…"</string>
     <string name="ui_about_4efca0d1" formatted="false">"Om"</string>
@@ -2170,7 +2170,7 @@
     <string name="ui_delete_local_files_20424441" formatted="false">"Slet lokale filer"</string>
     <string name="ui_destination_1_s_0df94639">"Destination: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"Overordnet destinationsmappe"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"Udnyttet"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"Deaktiveret"</string>
     <string name="ui_discard_3_95e06aed" formatted="false">"Kassér 3"</string>
     <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"Vil du kassere 3 ændringer?"</string>
     <string name="ui_discard_changes_85bcf416" formatted="false">"Vil du kassere ændringer?"</string>
@@ -2194,7 +2194,7 @@
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md skal have adgang til delt lager for at administrere rigtige Git-arbejdskopier i enhedens mapper. Vælg de ønskede mapper, når du har aktiveret adgangen i Android-indstillingerne."</string>
     <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"Gå tilbage, og vælg et repository."</string>
     <string name="ui_hash_a9106914" formatted="false">"Hash"</string>
-    <string name="ui_health_md_f72119f5" formatted="false">"sundhed-md"</string>
+    <string name="ui_health_md_f72119f5" formatted="false">"health-md"</string>
     <string name="ui_https_ssh_git_or_file_e79ef5ea" formatted="false">"HTTPS, SSH, git:// eller file://."</string>
     <string name="ui_i_understand_that_another_owner_may_still_b4a12b2d" formatted="false">"Jeg forstår, at en anden ejer muligvis stadig redigerer denne fil."</string>
     <string name="ui_include_the_ssh_username_in_the_address_gi_beb09b5a" formatted="false">"Medtag SSH-brugernavnet i adressen: git@host:team/repo.git eller ssh://git@host:2222/team/repo.git."</string>
@@ -2230,11 +2230,11 @@
     <string name="ui_open_in_files_e1d250d0" formatted="false">"Åbn i filer"</string>
     <string name="ui_opening_file_de0df916" formatted="false">"Åbner fil…"</string>
     <string name="ui_owner_1_s_599ca9ce">"Ejer: %1$s"</string>
-    <string name="ui_parents_1_s_914efbd0">"Forældre (%1$s)"</string>
+    <string name="ui_parents_1_s_914efbd0">"Overordnede commits (%1$s)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"Sti"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"Almindelig HTTP sender legitimationsoplysninger ukrypteret."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"Platform"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Træk med rebase"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull med rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push blev afvist"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Pushet"</string>
     <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase gennemført"</string>
@@ -2271,9 +2271,9 @@
     <string name="ui_repositories_assigned_to_this_account_will_ecd1d245" formatted="false">"Repositories knyttet til denne konto kræver, at du logger ind igen eller vælger en anden konto under Repository-forbindelse. Dine lokale filer og commits bevares."</string>
     <string name="ui_repository_connection_1188001b" formatted="false">"Repositoryforbindelse"</string>
     <string name="ui_repository_operation_failed_f1152917" formatted="false">"Repository-handlingen mislykkedes"</string>
-    <string name="ui_repository_url_c83db013" formatted="false">"lager- urle"</string>
+    <string name="ui_repository_url_c83db013" formatted="false">"Repository-URL"</string>
     <string name="ui_resolve_1_s_94accfee">"Løs %1$s"</string>
-    <string name="ui_resolve_and_stage_ebded3a7" formatted="false">"Løs og klargør"</string>
+    <string name="ui_resolve_and_stage_ebded3a7" formatted="false">"Løs og stage"</string>
     <string name="ui_resolved_content_69213720" formatted="false">"Løst indhold"</string>
     <string name="ui_resolved_contents_55ceff37" formatted="false">"Løst indhold"</string>
     <string name="ui_resolving_1_s_5e8ada92">"Løser: %1$s"</string>
@@ -2293,8 +2293,8 @@
     <string name="ui_share_backup_archive_ee4ba873" formatted="false">"Del sikkerhedskopiarkiv"</string>
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"Noget diagnostik kunne ikke læses eller gemmes. Eksisterende data blev bevaret. Ryd loggen for at starte registrering igen."</string>
     <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH Privat nøgle"</string>
-    <string name="ui_stage_de838855" formatted="false">"Klargør"</string>
-    <string name="ui_stay_on_main_915a176c" formatted="false">"Bliv på hovedet"</string>
+    <string name="ui_stage_de838855" formatted="false">"Stage"</string>
+    <string name="ui_stay_on_main_915a176c" formatted="false">"Bliv på main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"Den aktive destination bliver på sin plads. GitSync.md kontrollerer, at den bevarede original ikke har senere ændringer, før dens filer og Git-historik slettes permanent."</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"Mappen kan flyttes direkte på dette lagerdrev."</string>
     <string name="ui_the_previous_github_account_is_disconnecte_628a1f8c" formatted="false">"Den tidligere GitHub-konto er afbrudt. Vælg en tilsluttet konto eller en anden godkendelsesmetode."</string>
@@ -2305,7 +2305,7 @@
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"Dette fjerner en anden forbindelses lås. Aftal det med ejeren, før du fortsætter."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"Dette repository bruger offentlig adgang, indtil du vælger godkendelse igen. Din indloggede GitHub-konto bruges ikke til det. Adresserne til fetch og push forbliver uændrede."</string>
     <string name="ui_unable_to_open_file_2787a028" formatted="false">"Filen kan ikke åbnes"</string>
-    <string name="ui_unstage_033f86f9" formatted="false">"Fjern fra klargjort"</string>
+    <string name="ui_unstage_033f86f9" formatted="false">"Unstage"</string>
     <string name="ui_update_the_address_or_authentication_for_t_f11e4ba2" formatted="false">"Opdater adressen eller godkendelsen for denne arbejdskopi. Lokale filer, commits og ændringer i staging bliver på deres plads."</string>
     <string name="ui_upstream_94adc696" formatted="false">"Upstream"</string>
     <string name="ui_upstream_deleted_this_file_40765116" formatted="false">"Upstream har slettet denne fil."</string>
@@ -2319,7 +2319,7 @@
     <string name="untracked" formatted="false">"Usporet"</string>
     <string name="upstream_branch" formatted="false">"Gren"</string>
     <string name="upstream_local_branch">"Lokal gren: %1$s"</string>
-    <string name="upstream_remote" formatted="false">"Fjernlager"</string>
+    <string name="upstream_remote" formatted="false">"Remote"</string>
     <string name="upstream_title" formatted="false">"Upstream-gren"</string>
     <string name="upstream_unavailable" formatted="false">"Vælg en lokal gren med et konfigureret fjernlager, og afslut først eventuelle igangværende Git-handlinger."</string>
     <string name="vault_copy_url" formatted="false">"Kopiér repository-URL"</string>
@@ -2414,7 +2414,7 @@
     <string name="vault_m3_checking" formatted="false">"Kontrollerer…"</string>
     <string name="vault_m3_checking_remote">"Kontrollerer %1$s for nye commits"</string>
     <string name="vault_m3_chip_theirs">"↓%1$d fra %2$s · %3$s"</string>
-    <string name="vault_m3_chip_theirs_plain">"↓%1$d fra fjernbetjeningen"</string>
+    <string name="vault_m3_chip_theirs_plain">"↓%1$d fra remote"</string>
     <string name="vault_m3_chip_yours">"↑%1$d dine"</string>
     <string name="vault_m3_commit_locally" formatted="false">"Commit lokalt"</string>
     <string name="vault_m3_commit_push" formatted="false">"Commit og push"</string>
@@ -2428,7 +2428,7 @@
     <string name="vault_m3_effect_delete" formatted="false">"slet ny fil"</string>
     <string name="vault_m3_effect_restore" formatted="false">"gendan"</string>
     <string name="vault_m3_effect_revert" formatted="false">"Fortryd"</string>
-    <string name="vault_m3_effect_unstage" formatted="false">"Fjern fra klargjort"</string>
+    <string name="vault_m3_effect_unstage" formatted="false">"Unstage"</string>
     <string name="vault_m3_fetched_ago">"hentet %1$s"</string>
     <string name="vault_m3_hours_ago">"%1$dh siden"</string>
     <string name="vault_m3_included" formatted="false">"Inkluderet"</string>
@@ -2452,7 +2452,7 @@
     <string name="vault_m3_overlap_body" formatted="false">"Begge sider redigerede de samme filer. At trække kan stoppe ved en konflikt, som du kan løse."</string>
     <string name="vault_m3_preparing" formatted="false">"Klargør…"</string>
     <string name="vault_m3_pull" formatted="false">"Pull"</string>
-    <string name="vault_m3_pull_then_push" formatted="false">"Træk deres, og tryk derefter"</string>
+    <string name="vault_m3_pull_then_push" formatted="false">"Pull deres, og push derefter"</string>
     <string name="vault_m3_pulled">"Opdateret med %1$s"</string>
     <string name="vault_m3_pulling" formatted="false">"Puller…"</string>
     <string name="vault_m3_push" formatted="false">"Push"</string>
@@ -2464,7 +2464,7 @@
     <string name="vault_m3_remote_generic" formatted="false">"remote"</string>
     <string name="vault_m3_remote_is_here">"%1$s er her"</string>
     <string name="vault_m3_remote_no_new" formatted="false">"Ingen nye commits eksternt"</string>
-    <string name="vault_m3_remote_not_checked" formatted="false">"Fjernbetjening ikke kontrolleret endnu"</string>
+    <string name="vault_m3_remote_not_checked" formatted="false">"Remote er ikke kontrolleret endnu"</string>
     <string name="vault_m3_review_first" formatted="false">"Gennemgå først"</string>
     <string name="vault_m3_seconds">"%1$ds"</string>
     <string name="vault_m3_stash_first" formatted="false">"Stash en kopi først for en sikkerheds skyld"</string>
@@ -2493,9 +2493,9 @@
     <string name="vault_m3_who_yours" formatted="false">"dine"</string>
     <string name="vault_m3_yesterday" formatted="false">"I går"</string>
     <string name="vault_open_in_files_failed" formatted="false">"Mappen kunne ikke åbnes i Filer."</string>
-    <string name="vault_repository_fallback" formatted="false">"lagerName"</string>
+    <string name="vault_repository_fallback" formatted="false">"Repository"</string>
     <string name="vault_url_copied" formatted="false">"Kopieret!"</string>
-    <string name="widget_m3_choose_vault" formatted="false">"Vælg en boks"</string>
+    <string name="widget_m3_choose_vault" formatted="false">"Vælg en vault"</string>
     <string name="widget_m3_days_ago">"%1$d d siden"</string>
     <string name="widget_m3_hours_ago">"%1$dh siden"</string>
     <string name="widget_m3_in_sync" formatted="false">"Synkroniseret"</string>
@@ -2504,9 +2504,9 @@
     <string name="widget_m3_minutes_ago">"%1$dm siden"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Ingen hvælvinger endnu. Åbn GitSync.md for at tilføje en."</string>
     <string name="widget_m3_now" formatted="false">"nu"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">"Træk alle lagre"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Pull alle repositories"</string>
     <string name="widget_m3_vault_description" formatted="false">"En boks og hvor mange ændringer den skal skubbe."</string>
-    <string name="widget_m3_vault_missing" formatted="false">"Denne boks er ikke længere på denne telefon."</string>
+    <string name="widget_m3_vault_missing" formatted="false">"Denne vault er ikke længere på denne telefon."</string>
     <string name="widget_m3_vault_name" formatted="false">"Vault"</string>
     <string name="widget_m3_vault_widget" formatted="false">"Vault-widget"</string>
     <plurals name="account_updated_days">

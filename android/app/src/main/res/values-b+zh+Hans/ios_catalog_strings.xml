@@ -111,7 +111,7 @@
     <string name="adaptive_commit_only" formatted="false">"仅提交"</string>
     <string name="adaptive_commit_this_file" formatted="false">"提交此文件"</string>
     <string name="adaptive_conflict" formatted="false">"冲突"</string>
-    <string name="adaptive_conflict_position">"冲突 %1$d 于 %2$d · %3$s"</string>
+    <string name="adaptive_conflict_position">"冲突 %1$d / %2$d · %3$s"</string>
     <string name="adaptive_cover_unfold" formatted="false">"展开以阅读变更列表旁的差异。"</string>
     <string name="adaptive_discard_all" formatted="false">"丢弃"</string>
     <string name="adaptive_edited" formatted="false">"已编辑"</string>
@@ -154,8 +154,8 @@
     <string name="add_accounts_use" formatted="false">"用于浏览"</string>
     <string name="add_added" formatted="false">"新增"</string>
     <string name="add_ago_days">"%1$d 天前"</string>
-    <string name="add_ago_hours">"%1$dh前"</string>
-    <string name="add_ago_minutes">"%1$dm 前"</string>
+    <string name="add_ago_hours">"%1$d 小时前"</string>
+    <string name="add_ago_minutes">"%1$d 分钟前"</string>
     <string name="add_ago_months">"%1$d 月前"</string>
     <string name="add_ago_now" formatted="false">"刚刚"</string>
     <string name="add_ago_weeks">"%1$d 周前"</string>
@@ -164,7 +164,7 @@
     <string name="add_auth_none" formatted="false">"无"</string>
     <string name="add_auth_saved" formatted="false">"已保存"</string>
     <string name="add_auth_ssh" formatted="false">"SSH 密钥"</string>
-    <string name="add_auth_token" formatted="false">"代币"</string>
+    <string name="add_auth_token" formatted="false">"令牌"</string>
     <string name="add_check_access_ro" formatted="false">"只读"</string>
     <string name="add_check_access_rw" formatted="false">"读取 · 写入"</string>
     <string name="add_check_add_on_github" formatted="false">"在 GitHub 上添加仓库"</string>
@@ -172,11 +172,11 @@
     <string name="add_check_app_callout">"GitHub App 已安装在 %1$s 上，但此仓库未被选择。在 GitHub 上添加它，然后回来。"</string>
     <string name="add_check_app_missing">"GitSync.md 的 GitHub App 尚未在 %1$s 上。在 GitHub 上使用此仓库添加它，然后回来。"</string>
     <string name="add_check_checking" formatted="false">"正在检查…"</string>
-    <string name="add_check_clone" formatted="false">"克隆仓库"</string>
+    <string name="add_check_clone" formatted="false">"克隆库"</string>
     <string name="add_check_clone_obsidian" formatted="false">"克隆到 Obsidian"</string>
     <string name="add_check_clones_to" formatted="false">"克隆到"</string>
     <string name="add_check_head_blocked" formatted="false">"需要先解决一个问题。"</string>
-    <string name="add_check_head_checking" formatted="false">"正在检查\n你的仓库。"</string>
+    <string name="add_check_head_checking" formatted="false">"正在检查\n你的库。"</string>
     <string name="add_check_head_ready" formatted="false">"你的库已就绪。"</string>
     <string name="add_check_lfs_none" formatted="false">"无"</string>
     <string name="add_check_lfs_used" formatted="false">"使用中"</string>
@@ -201,7 +201,7 @@
     <string name="add_check_sub_blocked" formatted="false">"GitSync.md 可以读取此仓库，但无法推送到该仓库。在 GitHub 上修复它，然后再次检查。"</string>
     <string name="add_check_sub_checking" formatted="false">"在你付费之前，先确认 GitSync.md 能同步此 Git 仓库。"</string>
     <string name="add_check_sub_ready" formatted="false">"一切正常。克隆一次，Obsidian 就能带着完整历史打开它。"</string>
-    <string name="add_check_title" formatted="false">"仓库检查"</string>
+    <string name="add_check_title" formatted="false">"库检查"</string>
     <string name="add_check_unknown" formatted="false">"—"</string>
     <string name="add_check_write_access" formatted="false">"写入权限"</string>
     <string name="add_clone" formatted="false">"克隆"</string>
@@ -275,7 +275,7 @@
     <string name="add_local_previous" formatted="false">"曾经添加"</string>
     <string name="add_local_scan_app" formatted="false">"扫描应用文件夹"</string>
     <string name="add_local_scan_app_label" formatted="false">"应用程序文件夹"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"文件夹 GitSync.md 已经存储"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"GitSync.md 已存储的文件夹"</string>
     <string name="add_local_scan_device" formatted="false">"扫描设备文件夹"</string>
     <string name="add_local_scan_device_sub" formatted="false">"选择一个文件夹，例如文档或 Obsidian"</string>
     <string name="add_local_scanning">"正在扫描 %1$s"</string>
@@ -406,9 +406,9 @@
     <string name="add_token_create" formatted="false">"在 GitHub 上创建一个令牌"</string>
     <string name="add_token_hide" formatted="false">"隐藏"</string>
     <string name="add_token_hint" formatted="false">"该令牌在此手机上加密，仅发送到此主机。"</string>
-    <string name="add_token_label" formatted="false">"代币"</string>
+    <string name="add_token_label" formatted="false">"令牌"</string>
     <string name="add_token_scopes" formatted="false">"权限范围：repo 和 user:email。该令牌在此手机上加密。"</string>
-    <string name="add_token_secret" formatted="false">"代币"</string>
+    <string name="add_token_secret" formatted="false">"令牌"</string>
     <string name="add_token_show" formatted="false">"显示"</string>
     <string name="add_token_sign_in" formatted="false">"登录"</string>
     <string name="add_token_title" formatted="false">"个人访问令牌"</string>
@@ -447,9 +447,9 @@
     <string name="background_push_detail" formatted="false">"GitSync.md 可以暂存本地更改，使用各仓库的作者身份创建提交，并为已纳入的仓库上传到其审核过的分支。它绝不会强制推送、合并已分叉的历史或切换分支。关闭后会停止后续步骤；已完成的提交和上传会保留。"</string>
     <string name="background_queued" formatted="false">"已请求检查。正在等待 Android 和连接。"</string>
     <string name="background_reload" formatted="false">"重新加载"</string>
-    <string name="background_reset" formatted="false">"重置后台同步设置"</string>
+    <string name="background_reset" formatted="false">"重置 Background Sync 设置"</string>
     <string name="background_reset_detail" formatted="false">"无法读取的后台同步设置不能授权工作。重置只会移除其已保存的策略和状态，并关闭两种自动模式。仓库文件、账户及其他同步功能都会保留。请在重新纳入前审核每个仓库。"</string>
-    <string name="background_run" formatted="false">"立即检查"</string>
+    <string name="background_run" formatted="false">"立即运行"</string>
     <string name="background_running" formatted="false">"正在检查仓库…"</string>
     <string name="background_stop" formatted="false">"停止检查"</string>
     <string name="background_stopped" formatted="false">"检查已停止"</string>
@@ -665,8 +665,8 @@
     <string name="files_hide_hidden" formatted="false">"隐藏隐藏文件"</string>
     <string name="files_m3_actions_for">"%1$s 的操作"</string>
     <string name="files_m3_age_days">"%1$d 天前"</string>
-    <string name="files_m3_age_hours">"%1$dh前"</string>
-    <string name="files_m3_age_minutes">"%1$dm 前"</string>
+    <string name="files_m3_age_hours">"%1$d 小时前"</string>
+    <string name="files_m3_age_minutes">"%1$d 分钟前"</string>
     <string name="files_m3_age_months">"%1$d 月前"</string>
     <string name="files_m3_age_now" formatted="false">"刚刚"</string>
     <string name="files_m3_age_weeks">"%1$d 周前"</string>
@@ -690,7 +690,7 @@
     <string name="files_m3_open_in_chooser">"在…中打开 %1$s"</string>
     <string name="files_m3_open_in_failed" formatted="false">"此手机中没有应用可以打开此文件。"</string>
     <string name="files_m3_rename" formatted="false">"重命名"</string>
-    <string name="files_m3_rename_field" formatted="false">"姓名"</string>
+    <string name="files_m3_rename_field" formatted="false">"名称"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
     <string name="files_m3_tag_lfs" formatted="false">"LFS"</string>
@@ -714,12 +714,12 @@
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"%1$d 天前"</string>
-    <string name="git_m3_ago_hours">"%1$dh前"</string>
-    <string name="git_m3_ago_minutes">"%1$dm 前"</string>
+    <string name="git_m3_ago_hours">"%1$d 小时前"</string>
+    <string name="git_m3_ago_minutes">"%1$d 分钟前"</string>
     <string name="git_m3_ago_now" formatted="false">"刚刚"</string>
     <string name="git_m3_ahead">"领先 %1$d"</string>
-    <string name="git_m3_annotated" formatted="false">"注释"</string>
-    <string name="git_m3_applied_toast">"已应用 %1$s。暂存仍然保留。"</string>
+    <string name="git_m3_annotated" formatted="false">"带注释"</string>
+    <string name="git_m3_applied_toast">"已应用 %1$s。储藏仍然保留。"</string>
     <string name="git_m3_apply" formatted="false">"应用"</string>
     <string name="git_m3_apply_help" formatted="false">"恢复更改并保留暂存。"</string>
     <string name="git_m3_back_to_remote" formatted="false">"返回到远程"</string>
@@ -735,7 +735,7 @@
     <string name="git_m3_branch_name" formatted="false">"分支名称"</string>
     <string name="git_m3_branch_placeholder" formatted="false">"例如 draft/winter"</string>
     <string name="git_m3_branches" formatted="false">"分支"</string>
-    <string name="git_m3_branches_stashes_tags" formatted="false">"分支、暂存和标签"</string>
+    <string name="git_m3_branches_stashes_tags" formatted="false">"分支、储藏和标签"</string>
     <string name="git_m3_cancel" formatted="false">"取消"</string>
     <string name="git_m3_cant_switch_note" formatted="false">"未跟踪的文件会被其他分支覆盖，也会阻止切换。尚未有任何更改。"</string>
     <string name="git_m3_cant_switch_title" formatted="false">"还不能切换"</string>
@@ -743,9 +743,9 @@
     <string name="git_m3_commit_as" formatted="false">"提交身份"</string>
     <string name="git_m3_commit_first" formatted="false">"先提交"</string>
     <string name="git_m3_commit_history" formatted="false">"提交历史"</string>
-    <string name="git_m3_commit_of">"提交 %1$d 的 %2$d"</string>
+    <string name="git_m3_commit_of">"第 %1$d 个提交，共 %2$d 个"</string>
     <string name="git_m3_conflict_body" formatted="false">"选择要保留的版本，或两者都保留稍后再整理。"</string>
-    <string name="git_m3_conflict_progress">"冲突 %1$d 于 %2$d · %3$s"</string>
+    <string name="git_m3_conflict_progress">"冲突 %1$d / %2$d · %3$s"</string>
     <string name="git_m3_connection" formatted="false">"连接"</string>
     <string name="git_m3_continue_retry_first" formatted="false">"继续变基 · 先重试"</string>
     <string name="git_m3_create" formatted="false">"创建"</string>
@@ -768,12 +768,12 @@
     <string name="git_m3_deleted_here_edited_there" formatted="false">"此手机已删除它。另一方进行了编辑。"</string>
     <string name="git_m3_deleted_on_phone" formatted="false">"已在此手机上删除。"</string>
     <string name="git_m3_deleted_on_remote">"已在 %1$s 上删除。"</string>
-    <string name="git_m3_detached">"已在 %1$s 分离"</string>
+    <string name="git_m3_detached">"游离于 %1$s"</string>
     <string name="git_m3_discard" formatted="false">"丢弃更改"</string>
     <string name="git_m3_disconnected" formatted="false">"已断开连接"</string>
     <string name="git_m3_drop" formatted="false">"删除"</string>
     <string name="git_m3_drop_cd">"放弃 %1$s"</string>
-    <string name="git_m3_drop_help" formatted="false">"删除暂存而不应用它。"</string>
+    <string name="git_m3_drop_help" formatted="false">"删除储藏而不应用它。"</string>
     <string name="git_m3_dropped_toast">"已放弃 %1$s。"</string>
     <string name="git_m3_edit_by_hand" formatted="false">"手动编辑"</string>
     <string name="git_m3_edit_connection" formatted="false">"编辑连接"</string>
@@ -834,18 +834,18 @@
     <string name="git_m3_merge_sub" formatted="false">"获取、查看，然后合并"</string>
     <string name="git_m3_merging">"%1$s · 正在合并 %2$s"</string>
     <string name="git_m3_message_optional" formatted="false">"消息（可选）"</string>
-    <string name="git_m3_more_files">"%1$d 更多"</string>
+    <string name="git_m3_more_files">"另外 %1$d 项"</string>
     <string name="git_m3_move_repository" formatted="false">"移动仓库"</string>
     <string name="git_m3_move_sub" formatted="false">"选择一个新文件夹"</string>
     <string name="git_m3_never_fetched" formatted="false">"尚未获取"</string>
     <string name="git_m3_new_branch" formatted="false">"新分支"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"远程新建"</string>
+    <string name="git_m3_new_on_remote" formatted="false">"远程新增"</string>
     <string name="git_m3_new_on_remote_body">"拉取将 %1$s 快进匹配。手机上的数据不会丢失。"</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"远程有你尚未拥有的提交。"</string>
     <string name="git_m3_new_tag" formatted="false">"新标签"</string>
     <string name="git_m3_no_backup_warning" formatted="false">"没有备份的话，这部手机上的 Git 历史将被永久删除。已经在 GitHub 上的提交是安全的。"</string>
     <string name="git_m3_no_conflicts" formatted="false">"没有剩余冲突。"</string>
-    <string name="git_m3_no_stashes" formatted="false">"没有保存的暂存。"</string>
+    <string name="git_m3_no_stashes" formatted="false">"没有保存的储藏。"</string>
     <string name="git_m3_no_upstream" formatted="false">"仅本地 · 无上游"</string>
     <string name="git_m3_no_upstream_body" formatted="false">"选择一个上游，这样拉取和推送才知道去哪里。"</string>
     <string name="git_m3_no_upstream_headline" formatted="false">"该分支尚未跟踪远程分支。"</string>
@@ -855,7 +855,7 @@
     <string name="git_m3_not_tracked">"%1$s · 未跟踪"</string>
     <string name="git_m3_notes_attachments_any" formatted="false">"你的笔记和附件"</string>
     <string name="git_m3_nothing_new">"没有 %1$s 没有的东西"</string>
-    <string name="git_m3_nothing_to_stash" formatted="false">"没有需要暂存的内容。"</string>
+    <string name="git_m3_nothing_to_stash" formatted="false">"没有需要储藏的内容。"</string>
     <string name="git_m3_nothing_to_stash_body" formatted="false">"这部手机上没有本地更改。编辑一条笔记然后回来设置它。"</string>
     <string name="git_m3_ok" formatted="false">"好"</string>
     <string name="git_m3_on_this_phone" formatted="false">"在这部手机上"</string>
@@ -872,7 +872,7 @@
     <string name="git_m3_pull_n">"拉取 ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"仅快进"</string>
     <string name="git_m3_pull_sub_blocked" formatted="false">"仅快进。现在不能：双方都有移动"</string>
-    <string name="git_m3_pulls_from">"%1$s 从中拉取并推送到"</string>
+    <string name="git_m3_pulls_from">"%1$s 的拉取和推送目标"</string>
     <string name="git_m3_push" formatted="false">"推送"</string>
     <string name="git_m3_push_n">"推送 ↑%1$d"</string>
     <string name="git_m3_push_tag_cd">"将 %1$s 推送到 GitHub"</string>
@@ -880,7 +880,7 @@
     <string name="git_m3_ready_to_push" formatted="false">"可以推送"</string>
     <string name="git_m3_ready_to_push_body">"推送发送你的 %1$d 提交。在远程接受之前，远程内容不会改变。"</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"远程还没有看到你的提交。"</string>
-    <string name="git_m3_rebase" formatted="false">"重置基准"</string>
+    <string name="git_m3_rebase" formatted="false">"变基"</string>
     <string name="git_m3_rebase_abort_body">"将 %1$s 放回 %2$s。在此变基过程中所做的编辑和冲突选择将被丢弃。"</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"中止此次变基？"</string>
     <string name="git_m3_rebase_aborted" formatted="false">"变基已中止"</string>
@@ -888,7 +888,7 @@
     <string name="git_m3_rebase_begin_title" formatted="false">"重写本地提交？"</string>
     <string name="git_m3_rebase_blocked_body" formatted="false">"不在 Git 中的文件将在下一次提交时被覆盖。将它们移到安全的地方，刷新，然后重试。已经重新应用的提交会被保留。"</string>
     <string name="git_m3_rebase_blocked_headline" formatted="false">"变基正在等待受阻的检出操作。"</string>
-    <string name="git_m3_rebase_conflicts">"冲突 · %1$d 的 %2$d 已解决"</string>
+    <string name="git_m3_rebase_conflicts">"冲突 · 已解决 %1$d / %2$d"</string>
     <string name="git_m3_rebase_conflicts_headline" formatted="false">"变基在两端都编辑过的文件处停止。"</string>
     <string name="git_m3_rebase_done_headline" formatted="false">"变基已完成。"</string>
     <string name="git_m3_rebase_in_progress" formatted="false">"正在变基"</string>
@@ -901,13 +901,13 @@
     <string name="git_m3_rebase_step">"在提交 %1$d 的 %2$d 上停止。"</string>
     <string name="git_m3_rebase_stopped" formatted="false">"变基正在等待你。"</string>
     <string name="git_m3_rebase_sub" formatted="false">"在顶部重放你的提交 · 恢复变基"</string>
-    <string name="git_m3_rebase_theirs">"%1$s · %2$d 上的新内容"</string>
+    <string name="git_m3_rebase_theirs">"%1$s 上的新内容 · %2$d"</string>
     <string name="git_m3_rebase_yours">"你要重放的提交 · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"刷新分支"</string>
     <string name="git_m3_remote" formatted="false">"远程"</string>
     <string name="git_m3_remote_access">"获取并推送 · %1$s"</string>
     <string name="git_m3_remote_pill" formatted="false">"远程"</string>
-    <string name="git_m3_remote_reading" formatted="false">"正在读取此仓库的远程..."</string>
+    <string name="git_m3_remote_reading" formatted="false">"正在读取此库的远程仓库…"</string>
     <string name="git_m3_remove" formatted="false">"移除"</string>
     <string name="git_m3_remove_from_app" formatted="false">"从应用中移除"</string>
     <string name="git_m3_remove_from_app_body" formatted="false">"文件夹及其 Git 历史记录保存在此手机上。随时可重新添加。"</string>
@@ -937,7 +937,7 @@
     <string name="git_m3_saved_in" formatted="false">"保存于"</string>
     <string name="git_m3_set_aside" formatted="false">"搁置"</string>
     <string name="git_m3_set_upstream" formatted="false">"设置上游"</string>
-    <string name="git_m3_show_more">"显示 %1$d 更多"</string>
+    <string name="git_m3_show_more">"再显示 %1$d 项"</string>
     <string name="git_m3_skip_commit" formatted="false">"跳过提交"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"跳过提交…"</string>
     <string name="git_m3_staged" formatted="false">"已暂存"</string>
@@ -1277,7 +1277,7 @@
     <string name="m3home_filter_empty_attention" formatted="false">"没有任何内容需要您。每个保管库都已同步。"</string>
     <string name="m3home_filter_empty_pinned" formatted="false">"还没有固定的保险库。长按一个保险库并选择置顶。"</string>
     <string name="m3home_filter_pinned" formatted="false">"已置顶"</string>
-    <string name="m3home_headline_ready_accent" formatted="false">"同步中。"</string>
+    <string name="m3home_headline_ready_accent" formatted="false">"已同步。"</string>
     <string name="m3home_how_title" formatted="false">"工作原理"</string>
     <string name="m3home_meta_checked">"已检查 %1$s"</string>
     <string name="m3home_meta_checking">"正在检查 %1$d"</string>
@@ -1311,7 +1311,7 @@
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"手机"</string>
     <string name="m3home_rail_remote" formatted="false">"远程"</string>
-    <string name="m3home_remove" formatted="false">"从...中移除 GitSync.md"</string>
+    <string name="m3home_remove" formatted="false">"从 GitSync.md 中移除"</string>
     <string name="m3home_row_actions" formatted="false">"保险库操作"</string>
     <string name="m3home_session_dismiss" formatted="false">"关闭"</string>
     <string name="m3home_settings" formatted="false">"设置"</string>
@@ -1334,9 +1334,9 @@
     <string name="m3home_syncing" formatted="false">"同步中"</string>
     <string name="m3home_syncing_meta">"%1$d / %2$d"</string>
     <string name="m3home_time_days">"%1$d 天前"</string>
-    <string name="m3home_time_hours">"%1$dh前"</string>
+    <string name="m3home_time_hours">"%1$d 小时前"</string>
     <string name="m3home_time_minutes_long">"%1$d 分钟前"</string>
-    <string name="m3home_time_minutes_short">"%1$dm 前"</string>
+    <string name="m3home_time_minutes_short">"%1$d 分钟前"</string>
     <string name="m3home_time_now" formatted="false">"刚刚"</string>
     <string name="m3home_time_yesterday" formatted="false">"昨天"</string>
     <string name="m3home_unpin" formatted="false">"取消置顶"</string>
@@ -1403,7 +1403,7 @@
     <string name="paywall_check_cant_connect" formatted="false">"无法连接"</string>
     <string name="paywall_check_confirm_key" formatted="false">"克隆时确认密钥"</string>
     <string name="paywall_check_connected" formatted="false">"已连接"</string>
-    <string name="paywall_check_headline_ready" formatted="false">"你的仓库\n已准备就绪。"</string>
+    <string name="paywall_check_headline_ready" formatted="false">"你的库\n已准备就绪。"</string>
     <string name="paywall_check_headline_unreachable" formatted="false">"无法连接\n此 Git 仓库。"</string>
     <string name="paywall_check_lfs_none" formatted="false">"无"</string>
     <string name="paywall_check_lfs_used" formatted="false">"已使用 · 支持"</string>
@@ -1435,7 +1435,7 @@
     <string name="paywall_row_branch" formatted="false">"分支"</string>
     <string name="paywall_row_checking" formatted="false">"正在检查"</string>
     <string name="paywall_row_lfs" formatted="false">"Git LFS 文件"</string>
-    <string name="paywall_row_obsidian" formatted="false">"Obsidian 仓库"</string>
+    <string name="paywall_row_obsidian" formatted="false">"Obsidian 库"</string>
     <string name="paywall_row_size" formatted="false">"大小和文件数"</string>
     <string name="paywall_terms" formatted="false">"条款"</string>
     <string name="paywall_unlock_subtitle" formatted="false">"解锁后即可添加仓库。之后可交给 Obsidian Git 插件处理。"</string>
@@ -1478,7 +1478,7 @@
     <string name="pull_all_attention" formatted="false">"拉取已完成；仍需下载部分 LFS 内容。请打开 Git LFS 重试。"</string>
     <string name="pull_all_back" formatted="false">"返回"</string>
     <string name="pull_all_background_attention" formatted="false">"全部拉取需要处理。点按可查看已保存的摘要。"</string>
-    <string name="pull_all_background_busy" formatted="false">"全部拉取已在运行。请打开全部拉取以停止或查看进度。"</string>
+    <string name="pull_all_background_busy" formatted="false">"全部拉取已在运行。请打开“全部拉取”以停止或查看进度。"</string>
     <string name="pull_all_background_complete" formatted="false">"全部拉取已完成。请查看已保存的摘要。"</string>
     <string name="pull_all_background_counts">"已更新：%1$d · 已是最新：%2$d · LFS 待处理：%3$d · 已阻止：%4$d · 失败：%5$d"</string>
     <string name="pull_all_background_running" formatted="false">"全部拉取正在运行，无需打开应用。选择停止后，其余仓库将不会开始。"</string>
@@ -1502,7 +1502,7 @@
     <string name="pullall_m3_clear" formatted="false">"清除后台摘要"</string>
     <string name="pullall_m3_clear_body" formatted="false">"这将删除最新的背景摘要。你的保险库和设置保持不变。中断的工作不会自动重新开始。"</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"清除摘要"</string>
-    <string name="pullall_m3_clear_title" formatted="false">"清除背景摘要？"</string>
+    <string name="pullall_m3_clear_title" formatted="false">"清除后台摘要？"</string>
     <string name="pullall_m3_complete" formatted="false">"全部拉取已完成。请查看已保存的摘要。"</string>
     <string name="pullall_m3_control_failed" formatted="false">"没有变化。重新打开此界面并重试。"</string>
     <string name="pullall_m3_counts">"已更新 %1$d · 当前 %2$d · LFS %3$d · 已阻止 %4$d · 失败 %5$d"</string>
@@ -1519,14 +1519,14 @@
     <string name="pullall_m3_running" formatted="false">"全部拉取正在运行，无需打开应用。点击“停止”其余操作会停止。"</string>
     <string name="pullall_m3_scope" formatted="false">"获取并快速前进此手机上的每个保险库。拉取所有未暂存、提交或推送的更改。"</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"快捷方式"</string>
-    <string name="pullall_m3_source_tile" formatted="false">"瓷砖"</string>
+    <string name="pullall_m3_source_tile" formatted="false">"磁贴"</string>
     <string name="pullall_m3_source_widget" formatted="false">"小部件"</string>
     <string name="pullall_m3_start" formatted="false">"全部拉取"</string>
     <string name="pullall_m3_start_failed" formatted="false">"拉取全部无法启动。检查你的保险库设置并重试。"</string>
     <string name="pullall_m3_stop" formatted="false">"停止全部拉取"</string>
     <string name="pullall_m3_stopped" formatted="false">"已停止。可能已经在拉取的保险库已完成，请在重试前检查其状态。其余未启动。"</string>
     <string name="pullall_m3_stopping" formatted="false">"在此保险库之后停止…"</string>
-    <string name="pullall_m3_surfaces" formatted="false">"小部件和快速设置瓷砖"</string>
+    <string name="pullall_m3_surfaces" formatted="false">"小部件和快速设置磁贴"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\n拉取全部"</string>
     <string name="pullall_m3_title" formatted="false">"全部拉取"</string>
     <string name="pullall_m3_unreadable" formatted="false">"保存的后台摘要无法读取并已保留。在开始另一次后台运行之前请清除它。"</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"已安装 GitHub App？"</string>
     <string name="push_existing_account" formatted="false">"GitHub 用户名或组织"</string>
     <string name="push_existing_connect" formatted="false">"连接现有安装"</string>
-    <string name="push_failed" formatted="false">"推送通知同步无法完成此操作。请检查通知、网络连接和 GitHub 访问权限，然后刷新连接。本地文件已保留。"</string>
+    <string name="push_failed" formatted="false">"Push Sync无法完成此操作。请检查通知、网络连接和 GitHub 访问权限，然后刷新连接。本地文件已保留。"</string>
     <string name="push_link" formatted="false">"连接 GitHub"</string>
     <string name="push_manage_github" formatted="false">"在 GitHub 上管理"</string>
     <string name="push_no_connections" formatted="false">"连接 GitHub 账户或组织，以选择哪些仓库可以发送更新。"</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"无法打开此链接。请检查浏览器或 Android 设置，然后重试。"</string>
     <string name="push_open_settings" formatted="false">"打开通知设置"</string>
     <string name="push_owner" formatted="false">"请以个人账户所有者或组织所有者身份登录，以连接此安装项。"</string>
-    <string name="push_permission" formatted="false">"启用推送通知同步前，请在 Android 设置中允许通知。"</string>
+    <string name="push_permission" formatted="false">"启用Push Sync前，请在 Android 设置中允许通知。"</string>
     <string name="push_refresh" formatted="false">"刷新连接"</string>
     <string name="push_registered" formatted="false">"设备已注册接收通知。"</string>
     <string name="push_registration_pending" formatted="false">"通知注册尚未完成。联网后请刷新连接。"</string>
     <string name="push_result">"已检查：%1$d · 已更新：%2$d · 需检查：%3$d"</string>
     <string name="push_result_current" formatted="false">"已是最新状态"</string>
     <string name="push_result_review" formatted="false">"更新前需要检查"</string>
-    <string name="push_scope" formatted="false">"连接 GitSync.md 的 GitHub App 以接收仓库更新。相符且没有本地更改的工作副本可以在后台获取更改并进行快进更新。点按通知可再次检查。推送通知同步不会创建提交、上传更改或切换分支；本地更改和已分叉的历史记录需要你检查。"</string>
+    <string name="push_scope" formatted="false">"连接 GitSync.md 的 GitHub App 以接收仓库更新。相符且没有本地更改的工作副本可以在后台获取更改并进行快进更新。点按通知可再次检查。Push Sync不会创建提交、上传更改或切换分支；本地更改和已分叉的历史记录需要你检查。"</string>
     <string name="push_selected_repositories" formatted="false">"所选仓库"</string>
     <string name="push_stopped" formatted="false">"本次检查已停止。已发送给 Git 的操作可能已完成；重试前请检查仓库。"</string>
     <string name="push_suspended" formatted="false">"GitHub 访问权限已暂停"</string>
-    <string name="push_title" formatted="false">"推送通知同步"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"此构建版本不支持推送通知。"</string>
     <string name="push_unlink" formatted="false">"移除连接"</string>
-    <string name="push_unlink_scope" formatted="false">"移除此设备上这个 GitHub 安装项的推送通知同步路由？这不会卸载 GitHub App。请使用“在 GitHub 上管理”更改其仓库访问权限或卸载它。"</string>
+    <string name="push_unlink_scope" formatted="false">"移除此设备上这个 GitHub 安装项的Push Sync路由？这不会卸载 GitHub App。请使用“在 GitHub 上管理”更改其仓库访问权限或卸载它。"</string>
     <string name="rebase_accept_local_deletion" formatted="false">"接受本地删除"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"接受上游删除"</string>
     <string name="rebase_checkout_review_required" formatted="false">"检出恢复信息已更改或无法读取。使用 Git 工具或中止变基前，请检查本地工作。"</string>
@@ -1651,7 +1651,7 @@
     <string name="resolve_local_body" formatted="false">"我们将先提交您的本地更改，再将其与远程仓库进行合并。若出现冲突，您可在下一界面中进行解决。"</string>
     <string name="resolve_local_commit_merge" formatted="false">"提交并合并"</string>
     <string name="resolve_local_committing" formatted="false">"正在提交本地更改…"</string>
-    <string name="resolve_local_default_message" formatted="false">"本地更改自 GitSync.md"</string>
+    <string name="resolve_local_default_message" formatted="false">"来自 GitSync.md 的本地更改"</string>
     <string name="resolve_local_message_label" formatted="false">"提交信息"</string>
     <string name="resolve_local_superseded" formatted="false">"所选仓库已更改。请重新检查本地更改。"</string>
     <string name="resolve_local_title" formatted="false">"本地修改阻止了此次拉取"</string>
@@ -1676,13 +1676,13 @@
     <string name="settings_m3_author_preview_message" formatted="false">"来自 GitSync.md 的更新"</string>
     <string name="settings_m3_author_preview_meta">"%1$s &lt;%2$s&gt; · 现在"</string>
     <string name="settings_m3_author_preview_title" formatted="false">"您的下一次提交将显示"</string>
-    <string name="settings_m3_author_reading" formatted="false">"正在读取此储物柜的 Git 配置…"</string>
+    <string name="settings_m3_author_reading" formatted="false">"正在读取此库的 Git 配置…"</string>
     <string name="settings_m3_author_save" formatted="false">"保存作者"</string>
     <string name="settings_m3_author_save_note" formatted="false">"保存会关闭此页面。没有提交。"</string>
-    <string name="settings_m3_author_saved_global" formatted="false">"已为所有储物柜保存"</string>
+    <string name="settings_m3_author_saved_global" formatted="false">"已为所有库保存"</string>
     <string name="settings_m3_author_saved_global_meta">"在此手机上 · 覆盖 %1$s"</string>
-    <string name="settings_m3_author_saved_vault" formatted="false">"已在此储物柜中保存"</string>
-    <string name="settings_m3_author_saved_vault_meta">".git/配置 · 覆盖 %1$s"</string>
+    <string name="settings_m3_author_saved_vault" formatted="false">"已保存在此库中"</string>
+    <string name="settings_m3_author_saved_vault_meta">".git/config · 覆盖 %1$s"</string>
     <string name="settings_m3_author_scope" formatted="false">"仅此储物柜更改。您的其他储物柜将保留自己的作者，或使用他们同步的 GitHub 账户。"</string>
     <string name="settings_m3_author_scope_global" formatted="false">"储物柜中在其自身 .git/配置中已保存作者的会保留它。您仍然可以在储物柜设置中更改单个储物柜。"</string>
     <string name="settings_m3_author_use_account" formatted="false">"改用我的 GitHub 账户"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"App"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"清晰"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"清除"</string>
     <string name="settings_m3_debug_copy" formatted="false">"复制可见条目"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"错误"</string>
@@ -1782,7 +1782,7 @@
     <string name="settings_m3_never_resolve" formatted="false">"解决冲突"</string>
     <string name="settings_m3_never_send" formatted="false">"将你的文件发送给我们"</string>
     <string name="settings_m3_never_switch" formatted="false">"切换分支"</string>
-    <string name="settings_m3_not_now" formatted="false">"现在不"</string>
+    <string name="settings_m3_not_now" formatted="false">"以后再说"</string>
     <string name="settings_m3_obsidian" formatted="false">"Obsidian 连接"</string>
     <string name="settings_m3_obsidian_add_vault" formatted="false">"添加库"</string>
     <string name="settings_m3_obsidian_before" formatted="false">"开始之前"</string>
@@ -1816,7 +1816,7 @@
     <string name="settings_m3_off" formatted="false">"关"</string>
     <string name="settings_m3_on" formatted="false">"开"</string>
     <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub 推送在几秒钟内唤起应用。"</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"使用推送同步即时拉取"</string>
+    <string name="settings_m3_perk_nudge_title" formatted="false">"使用 Push Sync 即时拉取"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"仅快进。遇到异常情况会等你处理。"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"在后台拉取"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"默认关闭。由你选择哪些库发布。"</string>
@@ -1846,7 +1846,7 @@
     <string name="settings_m3_push_handoff_body" formatted="false">"打开了浏览器标签页。选择账户以及应用可以查看的仓库，然后返回。返回时此屏幕会再次检查。"</string>
     <string name="settings_m3_push_handoff_title" formatted="false">"在 GitHub 上完成"</string>
     <string name="settings_m3_push_intro" formatted="false">"连接 GitSync.md GitHub App 并且推送到 GitHub 会在几秒内提醒此手机。干净的保管库会自行获取并快进。点击通知再次检查。"</string>
-    <string name="settings_m3_push_never" formatted="false">"永不同步推送"</string>
+    <string name="settings_m3_push_never" formatted="false">"Push Sync 绝不会"</string>
     <string name="settings_m3_push_never_commit" formatted="false">"提交"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"本地更改和分裂历史在保管库中等你处理。"</string>
     <string name="settings_m3_push_never_merge" formatted="false">"合并分裂历史"</string>
@@ -1862,7 +1862,7 @@
     <string name="settings_m3_push_result_updated" formatted="false">"已从 GitHub 更新"</string>
     <string name="settings_m3_push_stop" formatted="false">"停止操作"</string>
     <string name="settings_m3_push_suspended" formatted="false">"已暂停"</string>
-    <string name="settings_m3_push_sync" formatted="false">"来自 GitHub 的推送同步"</string>
+    <string name="settings_m3_push_sync" formatted="false">"来自 GitHub 的 Push Sync"</string>
     <string name="settings_m3_push_this_phone" formatted="false">"此手机"</string>
     <string name="settings_m3_push_title" formatted="false">"Push Sync"</string>
     <string name="settings_m3_push_waiting" formatted="false">"等待 GitHub"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"结果会显示在此处及通知中"</string>
     <string name="settings_m3_sc_branch">"分支 %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"分支 %1$s · 已审核 %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"清晰"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"清除"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"清除已保存的结果"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"仅获取和快进更新"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1883,7 +1883,7 @@
     <string name="settings_m3_sc_new_title" formatted="false">"为一个保险库创建新快捷方式"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"没有授权链接。像 Obsidian 或快捷方式之类的应用可以请求一个。"</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"还没有启动器快捷方式。请在上方选择一个保险库和一个操作。"</string>
-    <string name="settings_m3_sc_open_pull_all" formatted="false">"打开全部拉取"</string>
+    <string name="settings_m3_sc_open_pull_all" formatted="false">"打开“全部拉取”"</string>
     <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"现在拉取每个保险库并查看每个结果"</string>
     <string name="settings_m3_sc_pin_consent">"每次点击都运行此操作一次，不会再次询问。它会保持与 %1$s、分支 %2$s 和此账户绑定。如果其中任何一个发生变化，快捷方式将停止，你需要重新创建。你可以随时在此撤销它。"</string>
     <string name="settings_m3_sc_pin_writes">"每次点击都会提交包含 “%1$s” 的内容，并上传每个更改。"</string>
@@ -1913,7 +1913,7 @@
     <string name="settings_m3_sc_sync" formatted="false">"同步"</string>
     <string name="settings_m3_sc_sync_sub" formatted="false">"先拉取，然后提交并推送"</string>
     <string name="settings_m3_sc_tile_how" formatted="false">"下拉快速设置 › 编辑 › 拖入拉取全部。"</string>
-    <string name="settings_m3_sc_tile_lead" formatted="false">"瓷砖："</string>
+    <string name="settings_m3_sc_tile_lead" formatted="false">"磁贴："</string>
     <string name="settings_m3_sc_title" formatted="false">"小部件和快捷方式"</string>
     <string name="settings_m3_sc_upstream">"上游 %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"等待启动器"</string>
@@ -2020,7 +2020,7 @@
     <string name="ssh_trust_error_remove" formatted="false">"无法移除 SSH 服务器信任。重试前请检查当前服务器记录。"</string>
     <string name="ssh_trust_error_reset" formatted="false">"无法清空 SSH 服务器信任。重试前请检查已保存的记录。"</string>
     <string name="staged" formatted="false">"已暂存"</string>
-    <string name="stash_screen" formatted="false">"暂存区"</string>
+    <string name="stash_screen" formatted="false">"储藏"</string>
     <string name="storage_app_saved" formatted="false">"新克隆将使用应用存储"</string>
     <string name="storage_default_saved" formatted="false">"已保存默认克隆位置"</string>
     <string name="tide_git_branch_operation" formatted="false">"分支操作"</string>
@@ -2046,12 +2046,12 @@
     <string name="tide_merge_diff_renamed" formatted="false">"已重命名"</string>
     <string name="tide_merge_diff_summary">"文件：%1$d · +%2$d −%3$d"</string>
     <string name="tide_merge_diff_type_changed" formatted="false">"类型已更改"</string>
-    <string name="tide_merge_ours_filename" formatted="false">"本地版本"</string>
+    <string name="tide_merge_ours_filename" formatted="false">"我方版本"</string>
     <string name="tide_merge_rebase_ready_headline" formatted="false">"继续前请检查此步骤。"</string>
     <string name="tide_merge_side_deleted" formatted="false">"已删除"</string>
-    <string name="tide_merge_theirs" formatted="false">"远程版本"</string>
+    <string name="tide_merge_theirs" formatted="false">"对方版本"</string>
     <string name="tide_merge_theirs_count">"来自远程：↓%1$d"</string>
-    <string name="tide_merge_theirs_filename" formatted="false">"远程版本"</string>
+    <string name="tide_merge_theirs_filename" formatted="false">"对方版本"</string>
     <string name="tide_merge_upstream_loading" formatted="false">"正在读取分支设置…"</string>
     <string name="tide_merge_upstream_section" formatted="false">"跟踪"</string>
     <string name="tide_merge_upstream_unset" formatted="false">"未设置上游"</string>
@@ -2079,12 +2079,12 @@
     <string name="tide_vault_from_remote">"来自远程：↓%1$d"</string>
     <string name="tide_vault_git" formatted="false">"Git"</string>
     <string name="tide_vault_headline_behind">"远程新增：%1$d"</string>
-    <string name="tide_vault_headline_unreadable" formatted="false">"无法读取此仓库。"</string>
-    <string name="tide_vault_more" formatted="false">"更多仓库选项"</string>
+    <string name="tide_vault_headline_unreadable" formatted="false">"无法读取此库。"</string>
+    <string name="tide_vault_more" formatted="false">"更多库选项"</string>
     <string name="tide_vault_moved_on" formatted="false">"你编辑时远程已有新进展。"</string>
     <string name="tide_vault_no_changes_body" formatted="false">"你在 Obsidian 中的编辑会显示在这里。"</string>
     <string name="tide_vault_no_changes_title" formatted="false">"此手机上没有更改"</string>
-    <string name="tide_vault_reading" formatted="false">"正在读取此仓库…"</string>
+    <string name="tide_vault_reading" formatted="false">"正在读取此库…"</string>
     <string name="tide_vault_resolve" formatted="false">"解决"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"已提交，尚未推送"</string>
     <string name="tide_vault_sub_empty" formatted="false">"添加笔记后，在此处提交。"</string>
@@ -2093,8 +2093,8 @@
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
     <string name="tile_m3_pull_all" formatted="false">"全部拉取"</string>
-    <string name="tile_m3_pull_off" formatted="false">"拉取"</string>
-    <string name="tile_m3_pull_on" formatted="false">"拉入"</string>
+    <string name="tile_m3_pull_off" formatted="false">"拉取：关"</string>
+    <string name="tile_m3_pull_on" formatted="false">"拉取：开"</string>
     <string name="tile_m3_push_off" formatted="false">"推送关闭"</string>
     <string name="tile_m3_push_on" formatted="false">"推送开启"</string>
     <string name="tracking_metadata_size">"Git 元数据：%1$s"</string>
@@ -2110,7 +2110,7 @@
     <string name="ui_1_vault_c39776f1" formatted="false">"1 个库"</string>
     <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"3 个提交中已发送 2 个"</string>
     <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"还有 3 个更改尚未提交。在切换分支前请提交或暂存它们。"</string>
-    <string name="ui_3_held_f454ab2b" formatted="false">"↑3 待保留"</string>
+    <string name="ui_3_held_f454ab2b" formatted="false">"↑3 暂缓"</string>
     <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 待推送"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 已同步 · 2 分钟前检查"</string>
     <string name="ui_abort_rebase_fd5cfc32" formatted="false">"中止变基…"</string>
@@ -2157,7 +2157,7 @@
     <string name="ui_commit_sha_d0bc6028" formatted="false">"提交 SHA"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"确认"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"冲突 1/2 · ideas/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">"继续重基线"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"继续变基"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"使用“新建”创建文件或文件夹。"</string>
     <string name="ui_current_default_d914f86e" formatted="false">"当前默认文件夹"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"当前单独的推送地址：%1$s"</string>
@@ -2170,7 +2170,7 @@
     <string name="ui_delete_local_files_20424441" formatted="false">"删除本地文件"</string>
     <string name="ui_destination_1_s_0df94639">"目标位置：%1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"目标父文件夹"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"丧失能力的"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"已停用"</string>
     <string name="ui_discard_3_95e06aed" formatted="false">"放弃 3 个"</string>
     <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"放弃 3 个更改？"</string>
     <string name="ui_discard_changes_85bcf416" formatted="false">"放弃更改？"</string>
@@ -2222,22 +2222,22 @@
     <string name="ui_no_connected_accounts_local_repositories_r_cf41e629" formatted="false">"没有已连接的账户。本地仓库仍然可用。"</string>
     <string name="ui_no_local_changes_56319dc5" formatted="false">"无本地更改"</string>
     <string name="ui_no_repository_555da78f" formatted="false">"无仓库"</string>
-    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"未找到暂存的更改"</string>
+    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"未找到储藏"</string>
     <string name="ui_no_tags_in_this_repository_3b060f73" formatted="false">"该仓库没有标签"</string>
     <string name="ui_ok_565339bc" formatted="false">"好"</string>
     <string name="ui_open_ed077f3d" formatted="false">"打开"</string>
     <string name="ui_open_git_lfs_f7aff155" formatted="false">"打开 Git LFS"</string>
-    <string name="ui_open_in_files_e1d250d0" formatted="false">"打开文件"</string>
+    <string name="ui_open_in_files_e1d250d0" formatted="false">"在“文件”中打开"</string>
     <string name="ui_opening_file_de0df916" formatted="false">"正在打开文件…"</string>
     <string name="ui_owner_1_s_599ca9ce">"所有者：%1$s"</string>
     <string name="ui_parents_1_s_914efbd0">"父提交 (%1$s)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"路径"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"纯 HTTP 以未加密方式发送凭据。"</string>
     <string name="ui_platform_c78ffe19" formatted="false">"平台"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"重置基准值下的拉取"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"以变基方式拉取"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"推送被拒绝"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"已推送"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"重置基准成功完成"</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"变基成功完成"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"正在变基"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"变基到已检查的上游"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"重新连接"</string>
@@ -2254,7 +2254,7 @@
     <string name="ui_remove_c3812fc4" formatted="false">"移除"</string>
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"移除凭据"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"从应用中移除"</string>
-    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"从...中移除 GitSync.md?"</string>
+    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"从 GitSync.md 中移除？"</string>
     <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"移除 Git 跟踪？"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"移除 Git 跟踪"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"移除恢复副本"</string>
@@ -2407,7 +2407,7 @@
     <string name="vault_l10n_tracking_review_changed" formatted="false">"停止跟踪的检查内容已更改。请重新检查仓库和备份选项。"</string>
     <string name="vault_l10n_volume_unavailable" formatted="false">"此存储卷不可用"</string>
     <string name="vault_l10n_volume_unavailable_reconnect" formatted="false">"此存储卷不可用。请重新连接后再次选择文件夹。"</string>
-    <string name="vault_m3_as_author">"如 %1$s · %2$s"</string>
+    <string name="vault_m3_as_author">"以 %1$s 身份 · %2$s"</string>
     <string name="vault_m3_branch_pushed">"已将您的提交推送到新分支 %1$s"</string>
     <string name="vault_m3_cancel" formatted="false">"取消"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"检查更改"</string>
@@ -2430,7 +2430,7 @@
     <string name="vault_m3_effect_revert" formatted="false">"撤销"</string>
     <string name="vault_m3_effect_unstage" formatted="false">"取消暂存"</string>
     <string name="vault_m3_fetched_ago">"获取于 %1$s"</string>
-    <string name="vault_m3_hours_ago">"%1$dh前"</string>
+    <string name="vault_m3_hours_ago">"%1$d 小时前"</string>
     <string name="vault_m3_included" formatted="false">"已包含"</string>
     <string name="vault_m3_just_now" formatted="false">"刚刚"</string>
     <string name="vault_m3_keep_them" formatted="false">"保留它们"</string>
@@ -2440,7 +2440,7 @@
     <string name="vault_m3_merge_conflicts" formatted="false">"拉取时发现冲突。请先解决冲突，然后再推送。"</string>
     <string name="vault_m3_message" formatted="false">"信息"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
-    <string name="vault_m3_minutes_ago">"%1$dm 前"</string>
+    <string name="vault_m3_minutes_ago">"%1$d 分钟前"</string>
     <string name="vault_m3_no_overlap_body" formatted="false">"你的编辑和对方的编辑涉及不同文件，应该可以顺利合并。"</string>
     <string name="vault_m3_no_overlap_title" formatted="false">"未发现重叠"</string>
     <string name="vault_m3_no_upstream" formatted="false">"没有上游分支"</string>
@@ -2452,7 +2452,7 @@
     <string name="vault_m3_overlap_body" formatted="false">"双方编辑了相同的文件。拉取可能会在冲突处停止，以便您解决。"</string>
     <string name="vault_m3_preparing" formatted="false">"正在准备…"</string>
     <string name="vault_m3_pull" formatted="false">"拉取"</string>
-    <string name="vault_m3_pull_then_push" formatted="false">"拉取他们的，然后推送"</string>
+    <string name="vault_m3_pull_then_push" formatted="false">"拉取对方的更改，然后推送"</string>
     <string name="vault_m3_pulled">"与 %1$s 同步"</string>
     <string name="vault_m3_pulling" formatted="false">"正在拉取…"</string>
     <string name="vault_m3_push" formatted="false">"推送"</string>
@@ -2497,11 +2497,11 @@
     <string name="vault_url_copied" formatted="false">"已复制！"</string>
     <string name="widget_m3_choose_vault" formatted="false">"选择一个保管库"</string>
     <string name="widget_m3_days_ago">"%1$d 天前"</string>
-    <string name="widget_m3_hours_ago">"%1$dh前"</string>
+    <string name="widget_m3_hours_ago">"%1$d 小时前"</string>
     <string name="widget_m3_in_sync" formatted="false">"已同步"</string>
     <string name="widget_m3_list_description" formatted="false">"显示您的保管库及各自需要推送的内容，还有一个“全部拉取”按钮。"</string>
     <string name="widget_m3_list_name" formatted="false">"库"</string>
-    <string name="widget_m3_minutes_ago">"%1$dm 前"</string>
+    <string name="widget_m3_minutes_ago">"%1$d 分钟前"</string>
     <string name="widget_m3_no_vaults" formatted="false">"还没有保管库。打开 GitSync.md 来添加一个。"</string>
     <string name="widget_m3_now" formatted="false">"现在"</string>
     <string name="widget_m3_pull_all_repositories" formatted="false">"拉取所有仓库"</string>

@@ -10,7 +10,7 @@
     <string name="account_choose_location_again" formatted="false">"Выберите расположение клона снова"</string>
     <string name="account_choose_public_access" formatted="false">"Выберите доступ без сетевых учётных данных для этого адреса"</string>
     <string name="account_choose_ssh_or_https" formatted="false">"Выберите приватный ключ SSH для адреса SSH или аутентификацию HTTPS для адреса HTTPS."</string>
-    <string name="account_choose_storage" formatted="false">"Выберите хранилище в настройках"</string>
+    <string name="account_choose_storage" formatted="false">"Выберите место хранения в настройках"</string>
     <string name="account_cleanup_failed" formatted="false">"Вход в GitHub зашифрован, но не удалось очистить старые локальные настройки. Повторите попытку, когда хранилище станет доступно."</string>
     <string name="account_clone_credentials_changed" formatted="false">"Сохранённые учётные данные изменились во время клонирования. Проверьте подключение перед повторной попыткой."</string>
     <string name="account_clone_destination_changed" formatted="false">"Место назначения клона изменилось; его подключение сохранено"</string>
@@ -109,11 +109,11 @@
     <string name="adaptive_cancel" formatted="false">"Отмена"</string>
     <string name="adaptive_commit_message" formatted="false">"Сообщение об операции commit"</string>
     <string name="adaptive_commit_only" formatted="false">"Только коммит"</string>
-    <string name="adaptive_commit_this_file" formatted="false">"Зафиксировать этот файл"</string>
+    <string name="adaptive_commit_this_file" formatted="false">"Сделать коммит этого файла"</string>
     <string name="adaptive_conflict" formatted="false">"конфликт"</string>
-    <string name="adaptive_conflict_position">"Конфликт %1$d с %2$d · %3$s"</string>
+    <string name="adaptive_conflict_position">"Конфликт %1$d из %2$d · %3$s"</string>
     <string name="adaptive_cover_unfold" formatted="false">"Разверните, чтобы прочитать различия рядом со списком изменений."</string>
-    <string name="adaptive_discard_all" formatted="false">"Отменить"</string>
+    <string name="adaptive_discard_all" formatted="false">"Отбросить"</string>
     <string name="adaptive_edited" formatted="false">"изменено"</string>
     <string name="adaptive_include" formatted="false">"Включить"</string>
     <string name="adaptive_keep_this_version" formatted="false">"Оставить эту версию"</string>
@@ -126,7 +126,7 @@
     <string name="adaptive_rejected" formatted="false">"Удаленный репозиторий продвинулся. Сначала получите его коммиты, затем отправьте свои."</string>
     <string name="adaptive_review_first" formatted="false">"Сначала проверить"</string>
     <string name="adaptive_split_auto_commit" formatted="false">"Автокоммит при паузе 2 минуты"</string>
-    <string name="adaptive_split_committed">"↑%1$d зафиксировано"</string>
+    <string name="adaptive_split_committed">"закоммичено: ↑%1$d"</string>
     <string name="adaptive_split_typing" formatted="false">"ввод…"</string>
     <string name="adaptive_split_watching">"отслеживание %1$s"</string>
     <string name="adaptive_sync_all" formatted="false">"Синхронизировать все"</string>
@@ -140,7 +140,7 @@
     <string name="add_access_enable" formatted="false">"Включить доступ"</string>
     <string name="add_access_note" formatted="false">"Не сейчас? Вы можете продолжать использовать хранилище приложения."</string>
     <string name="add_access_title" formatted="false">"Разрешить доступ к локальным папкам"</string>
-    <string name="add_accounts_add" formatted="false">"Добавить GitHub Счет"</string>
+    <string name="add_accounts_add" formatted="false">"Добавить аккаунт GitHub"</string>
     <string name="add_accounts_browsing" formatted="false">"Просмотр с этим аккаунтом"</string>
     <string name="add_accounts_cancel" formatted="false">"Отмена"</string>
     <string name="add_accounts_empty_body" formatted="false">"Локальные репозитории остаются доступными."</string>
@@ -154,12 +154,12 @@
     <string name="add_accounts_use" formatted="false">"Использовать для просмотра"</string>
     <string name="add_added" formatted="false">"Добавлено"</string>
     <string name="add_ago_days">"%1$d дн. назад"</string>
-    <string name="add_ago_hours">"%1$dh назад"</string>
-    <string name="add_ago_minutes">"%1$dm назад"</string>
-    <string name="add_ago_months">"%1$d назад (месяцев)"</string>
+    <string name="add_ago_hours">"%1$d ч назад"</string>
+    <string name="add_ago_minutes">"%1$d мин назад"</string>
+    <string name="add_ago_months">"%1$d мес. назад"</string>
     <string name="add_ago_now" formatted="false">"только что"</string>
-    <string name="add_ago_weeks">"%1$d назад (недель)"</string>
-    <string name="add_ago_years">"%1$d назад (лет)"</string>
+    <string name="add_ago_weeks">"%1$d нед. назад"</string>
+    <string name="add_ago_years">"%1$d г. назад"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
     <string name="add_auth_none" formatted="false">"Нет"</string>
     <string name="add_auth_saved" formatted="false">"сохранено"</string>
@@ -209,7 +209,7 @@
     <string name="add_clone_busy" formatted="false">"Клонирование репозитория"</string>
     <string name="add_clone_bytes">"%1$s · %2$s"</string>
     <string name="add_clone_cancel" formatted="false">"Отмена"</string>
-    <string name="add_clone_checkout" formatted="false">"Проверка файлов"</string>
+    <string name="add_clone_checkout" formatted="false">"Извлечение файлов"</string>
     <string name="add_clone_choose_folder" formatted="false">"Выбрать другую папку"</string>
     <string name="add_clone_cloned" formatted="false">"Клонирован"</string>
     <string name="add_clone_continue" formatted="false">"Продолжить"</string>
@@ -275,7 +275,7 @@
     <string name="add_local_previous" formatted="false">"Добавленные ранее"</string>
     <string name="add_local_scan_app" formatted="false">"Сканировать папки приложения"</string>
     <string name="add_local_scan_app_label" formatted="false">"Папки приложений"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"Папки GitSync.md уже сохранены"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"Папки, которые GitSync.md уже хранит"</string>
     <string name="add_local_scan_device" formatted="false">"Сканировать папку устройства"</string>
     <string name="add_local_scan_device_sub" formatted="false">"Выберите папку, например Документы или Obsidian"</string>
     <string name="add_local_scanning">"Сканирование %1$s"</string>
@@ -303,7 +303,7 @@
     <string name="add_picker_search" formatted="false">"Поиск репозиториев"</string>
     <string name="add_picker_starred_failed" formatted="false">"Не удалось загрузить ваши отмеченные репозитории."</string>
     <string name="add_picker_title" formatted="false">"Выберите репозиторий"</string>
-    <string name="add_publish_account" formatted="false">"GitHub Счет"</string>
+    <string name="add_publish_account" formatted="false">"Аккаунт GitHub"</string>
     <string name="add_publish_author_email" formatted="false">"Email автора"</string>
     <string name="add_publish_author_name" formatted="false">"Имя автора"</string>
     <string name="add_publish_cancel" formatted="false">"Отмена"</string>
@@ -413,10 +413,10 @@
     <string name="add_token_sign_in" formatted="false">"Войти"</string>
     <string name="add_token_title" formatted="false">"Персональный токен доступа"</string>
     <string name="add_token_user" formatted="false">"Имя пользователя"</string>
-    <string name="add_unlock_rail">"%1$s · %2$s · отмечено, готово к клонированию"</string>
+    <string name="add_unlock_rail">"%1$s · %2$s · проверено, готово к клонированию"</string>
     <string name="add_unlock_rail_cd">"%1$s, отмечено и готово к клонированию с GitHub в Obsidian"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
-    <string name="add_unlock_rail_plain">"%1$s · отмечено, готово к клонированию"</string>
+    <string name="add_unlock_rail_plain">"%1$s · проверено, готово к клонированию"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
     <string name="add_url_hint" formatted="false">"HTTPS, SSH, git:// или owner/repo. Свой сервер? Нажмите на ключ."</string>
     <string name="add_url_key" formatted="false">"Параметры входа для других хостов"</string>
@@ -447,9 +447,9 @@
     <string name="background_push_detail" formatted="false">"GitSync.md может индексировать локальные изменения, создавать коммиты с данными автора каждого репозитория и отправлять их для включённых репозиториев в проверенную ветку. Приложение никогда не выполняет принудительную отправку, не сливает разошедшиеся истории и не переключает ветки. Отключение останавливает будущие шаги; завершённые коммиты и отправки сохраняются."</string>
     <string name="background_queued" formatted="false">"Проверка запрошена. Ожидание Android и подключения."</string>
     <string name="background_reload" formatted="false">"Загрузить заново"</string>
-    <string name="background_reset" formatted="false">"Сбросить фоновую синхронизацию"</string>
+    <string name="background_reset" formatted="false">"Сбросить настройки Background Sync"</string>
     <string name="background_reset_detail" formatted="false">"Нечитаемые настройки фоновой синхронизации не разрешают работу. Сброс удаляет только её сохранённые правила и состояния и выключает оба автоматических режима. Файлы репозиториев, аккаунты и другие функции синхронизации сохраняются. Проверьте каждый репозиторий перед повторным включением."</string>
-    <string name="background_run" formatted="false">"Проверить сейчас"</string>
+    <string name="background_run" formatted="false">"Запустить сейчас"</string>
     <string name="background_running" formatted="false">"Проверка репозиториев…"</string>
     <string name="background_stop" formatted="false">"Остановить проверку"</string>
     <string name="background_stopped" formatted="false">"Проверка остановлена"</string>
@@ -600,7 +600,7 @@
     <string name="diff_m3_binary" formatted="false">"Этот файл не является текстовым, поэтому строки для сравнения отсутствуют."</string>
     <string name="diff_m3_changes" formatted="false">"Изменения"</string>
     <string name="diff_m3_deleted" formatted="false">"Этот файл был удалён. Отмена восстанавливает его из последнего коммита."</string>
-    <string name="diff_m3_discard" formatted="false">"Отменить"</string>
+    <string name="diff_m3_discard" formatted="false">"Отбросить"</string>
     <string name="diff_m3_hunk">"%1$s · строка %2$d"</string>
     <string name="diff_m3_hunk_line">"строка %1$d"</string>
     <string name="diff_m3_load_failed" formatted="false">"Не удалось прочитать изменения в этом файле."</string>
@@ -656,7 +656,7 @@
     <string name="file_renamed" formatted="false">"Переименовано"</string>
     <string name="file_save_title" formatted="false">"Сохранить изменения?"</string>
     <string name="file_saved" formatted="false">"Сохранено"</string>
-    <string name="filehistory_m3_commits" formatted="false">"Фиксации"</string>
+    <string name="filehistory_m3_commits" formatted="false">"Коммиты"</string>
     <string name="filehistory_m3_empty" formatted="false">"Пока ни одна фиксация не включает этот файл."</string>
     <string name="filehistory_m3_load_failed" formatted="false">"Не удалось прочитать историю этого файла."</string>
     <string name="filehistory_m3_meta">"%1$s · %2$s · %3$s"</string>
@@ -665,12 +665,12 @@
     <string name="files_hide_hidden" formatted="false">"Скрыть скрытые файлы"</string>
     <string name="files_m3_actions_for">"Действия для %1$s"</string>
     <string name="files_m3_age_days">"%1$d дн. назад"</string>
-    <string name="files_m3_age_hours">"%1$dh назад"</string>
-    <string name="files_m3_age_minutes">"%1$dm назад"</string>
-    <string name="files_m3_age_months">"%1$d назад (месяцев)"</string>
+    <string name="files_m3_age_hours">"%1$d ч назад"</string>
+    <string name="files_m3_age_minutes">"%1$d мин назад"</string>
+    <string name="files_m3_age_months">"%1$d мес. назад"</string>
     <string name="files_m3_age_now" formatted="false">"только что"</string>
-    <string name="files_m3_age_weeks">"%1$d назад (недель)"</string>
-    <string name="files_m3_age_years">"%1$d назад (лет)"</string>
+    <string name="files_m3_age_weeks">"%1$d нед. назад"</string>
+    <string name="files_m3_age_years">"%1$d г. назад"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Проверить изменения"</string>
     <string name="files_m3_delete" formatted="false">"Удалить"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"Здесь можно удалять только пустые папки."</string>
@@ -682,7 +682,7 @@
     <string name="files_m3_folder_path" formatted="false">"Путь к папке"</string>
     <string name="files_m3_footnote" formatted="false">"Длительное нажатие на любой файл для действий."</string>
     <string name="files_m3_history" formatted="false">"История"</string>
-    <string name="files_m3_lfs_pointer">"Указатель LFS · %1$s на удалённом"</string>
+    <string name="files_m3_lfs_pointer">"Указатель LFS · %1$s в удалённом репозитории"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"изменено %1$s · %2$s"</string>
     <string name="files_m3_new_file_cd" formatted="false">"Новый файл"</string>
@@ -714,15 +714,15 @@
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"%1$d дн. назад"</string>
-    <string name="git_m3_ago_hours">"%1$dh назад"</string>
-    <string name="git_m3_ago_minutes">"%1$dm назад"</string>
+    <string name="git_m3_ago_hours">"%1$d ч назад"</string>
+    <string name="git_m3_ago_minutes">"%1$d мин назад"</string>
     <string name="git_m3_ago_now" formatted="false">"только что"</string>
     <string name="git_m3_ahead">"Впереди: %1$d"</string>
     <string name="git_m3_annotated" formatted="false">"аннотированный"</string>
-    <string name="git_m3_applied_toast">"Применено %1$s. Сохранённая копия всё ещё сохранена."</string>
+    <string name="git_m3_applied_toast">"%1$s применён. Stash по-прежнему сохранён."</string>
     <string name="git_m3_apply" formatted="false">"Применить"</string>
     <string name="git_m3_apply_help" formatted="false">"Возвращает изменения и сохраняет stash."</string>
-    <string name="git_m3_back_to_remote" formatted="false">"Назад к Remote"</string>
+    <string name="git_m3_back_to_remote" formatted="false">"Назад к удалённому репозиторию"</string>
     <string name="git_m3_backup_at">"Резервная копия: %1$s"</string>
     <string name="git_m3_behind">"Позади: %1$d"</string>
     <string name="git_m3_binary_side" formatted="false">"Этот файл нельзя показать как текст. Выберите полную версию."</string>
@@ -745,9 +745,9 @@
     <string name="git_m3_commit_history" formatted="false">"История коммитов"</string>
     <string name="git_m3_commit_of">"коммит %1$d из %2$d"</string>
     <string name="git_m3_conflict_body" formatted="false">"Выберите версию, которую оставить, или оставьте обе и приберитесь потом."</string>
-    <string name="git_m3_conflict_progress">"Конфликт %1$d с %2$d · %3$s"</string>
+    <string name="git_m3_conflict_progress">"Конфликт %1$d из %2$d · %3$s"</string>
     <string name="git_m3_connection" formatted="false">"Подключение"</string>
-    <string name="git_m3_continue_retry_first" formatted="false">"Продолжить перебазирование · повторить сначала"</string>
+    <string name="git_m3_continue_retry_first" formatted="false">"Продолжить rebase · сначала повторите"</string>
     <string name="git_m3_create" formatted="false">"Создать"</string>
     <string name="git_m3_create_tag" formatted="false">"Создать тег"</string>
     <string name="git_m3_current" formatted="false">"Текущая"</string>
@@ -768,13 +768,13 @@
     <string name="git_m3_deleted_here_edited_there" formatted="false">"Этот телефон удалил её. Другая сторона редактировала её."</string>
     <string name="git_m3_deleted_on_phone" formatted="false">"Удалено на этом телефоне."</string>
     <string name="git_m3_deleted_on_remote">"Удалено на %1$s."</string>
-    <string name="git_m3_detached">"Отсоединено от %1$s"</string>
+    <string name="git_m3_detached">"HEAD отсоединён на %1$s"</string>
     <string name="git_m3_discard" formatted="false">"Отменить изменения"</string>
     <string name="git_m3_disconnected" formatted="false">"Отключено"</string>
     <string name="git_m3_drop" formatted="false">"Удалить"</string>
-    <string name="git_m3_drop_cd">"Сбросить %1$s"</string>
+    <string name="git_m3_drop_cd">"Удалить %1$s"</string>
     <string name="git_m3_drop_help" formatted="false">"Удаляет отложенные изменения без применения."</string>
-    <string name="git_m3_dropped_toast">"%1$s был сброшен."</string>
+    <string name="git_m3_dropped_toast">"%1$s удалён."</string>
     <string name="git_m3_edit_by_hand" formatted="false">"Править вручную"</string>
     <string name="git_m3_edit_connection" formatted="false">"Изменить подключение"</string>
     <string name="git_m3_edited_ago">"изменено %1$s"</string>
@@ -788,19 +788,19 @@
     <string name="git_m3_finishing_merge" formatted="false">"Завершение слияния…"</string>
     <string name="git_m3_folder_location" formatted="false">"Папка и её расположение"</string>
     <string name="git_m3_from" formatted="false">"От"</string>
-    <string name="git_m3_from_remote">"↓%1$d с удалённого"</string>
+    <string name="git_m3_from_remote">"↓%1$d из удалённого репозитория"</string>
     <string name="git_m3_from_who">" из %1$s"</string>
     <string name="git_m3_github" formatted="false">"GitHub"</string>
     <string name="git_m3_hand_edited_markers" formatted="false">"Маркеры конфликта все еще присутствуют в файле. Удалите их в редакторе, затем вернитесь."</string>
     <string name="git_m3_hand_edited_ready" formatted="false">"Отредактировано вручную. Используйте ваш отредактированный файл или выберите сторону для замены."</string>
     <string name="git_m3_how" formatted="false">"Как"</string>
     <string name="git_m3_in_sync" formatted="false">"Синхронизировано"</string>
-    <string name="git_m3_in_sync_headline" formatted="false">"Этот телефон соответствует удаленному."</string>
-    <string name="git_m3_in_the_way" formatted="false">"На пути"</string>
+    <string name="git_m3_in_sync_headline" formatted="false">"Этот телефон совпадает с удалённым репозиторием."</string>
+    <string name="git_m3_in_the_way" formatted="false">"Мешает"</string>
     <string name="git_m3_in_this_vault" formatted="false">"В этом хранилище"</string>
     <string name="git_m3_its_remotes" formatted="false">"Его удаленные репозитории"</string>
     <string name="git_m3_keep_backup" formatted="false">"Держите проверенную резервную копию"</string>
-    <string name="git_m3_keep_backup_sub" formatted="false">"копию и ZIP-папку .git"</string>
+    <string name="git_m3_keep_backup_sub" formatted="false">"копию и ZIP-архив папки .git"</string>
     <string name="git_m3_keep_both" formatted="false">"Оставить оба"</string>
     <string name="git_m3_kept_edit" formatted="false">"Разрешено вручную."</string>
     <string name="git_m3_kept_local" formatted="false">"Сохранён повторно применённый локальный коммит."</string>
@@ -810,7 +810,7 @@
     <string name="git_m3_lfs_value">"%1$s · %2$d заблокированы"</string>
     <string name="git_m3_light" formatted="false">"лёгкий"</string>
     <string name="git_m3_local_only" formatted="false">"только локально"</string>
-    <string name="git_m3_manage_vault" formatted="false">"Управление сейфом"</string>
+    <string name="git_m3_manage_vault" formatted="false">"Управление хранилищем"</string>
     <string name="git_m3_marker_end" formatted="false">"Конец обеих версий"</string>
     <string name="git_m3_marker_ours" formatted="false">"Версия этого телефона"</string>
     <string name="git_m3_marker_theirs">"Версия %1$s"</string>
@@ -834,12 +834,12 @@
     <string name="git_m3_merge_sub" formatted="false">"Получить, просмотреть, затем слить"</string>
     <string name="git_m3_merging">"%1$s · слияние с %2$s"</string>
     <string name="git_m3_message_optional" formatted="false">"Сообщение (необязательно)"</string>
-    <string name="git_m3_more_files">"%1$d больше"</string>
+    <string name="git_m3_more_files">"Ещё %1$d"</string>
     <string name="git_m3_move_repository" formatted="false">"Переместить репозиторий"</string>
     <string name="git_m3_move_sub" formatted="false">"Выберите новую папку"</string>
     <string name="git_m3_never_fetched" formatted="false">"еще не получено"</string>
     <string name="git_m3_new_branch" formatted="false">"Новая ветка"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"Новая на удаленном сервере"</string>
+    <string name="git_m3_new_on_remote" formatted="false">"Новое в удалённом репозитории"</string>
     <string name="git_m3_new_on_remote_body">"Быстрое обновление %1$s до совпадения. Ничего на этом телефоне не потеряно."</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"В удалённом репозитории есть коммиты, которых у вас нет."</string>
     <string name="git_m3_new_tag" formatted="false">"Новый тег"</string>
@@ -867,7 +867,7 @@
     <string name="git_m3_plain_folder_body" formatted="false">"Ваши заметки на месте. GitSync.md больше не синхронизирует эту папку."</string>
     <string name="git_m3_pop" formatted="false">"Извлечь"</string>
     <string name="git_m3_pop_help" formatted="false">"Возвращает изменения и удаляет отложенные файлы."</string>
-    <string name="git_m3_popped_toast">"Получен %1$s. Ваши изменения возвращены."</string>
+    <string name="git_m3_popped_toast">"%1$s извлечён. Ваши изменения возвращены."</string>
     <string name="git_m3_previously_added" formatted="false">"Добавленные ранее"</string>
     <string name="git_m3_pull_n">"Получить ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Только fast-forward"</string>
@@ -904,10 +904,10 @@
     <string name="git_m3_rebase_theirs">"Новое в %1$s · %2$d"</string>
     <string name="git_m3_rebase_yours">"Ваши коммиты для воспроизведения · %1$d"</string>
     <string name="git_m3_refresh_branches" formatted="false">"Обновить ветки"</string>
-    <string name="git_m3_remote" formatted="false">"Удалённый"</string>
+    <string name="git_m3_remote" formatted="false">"Удалённый репозиторий"</string>
     <string name="git_m3_remote_access">"получить и отправить · %1$s"</string>
-    <string name="git_m3_remote_pill" formatted="false">"удалённый"</string>
-    <string name="git_m3_remote_reading" formatted="false">"Чтение удаленного хранилища этого сейфа…"</string>
+    <string name="git_m3_remote_pill" formatted="false">"удалённый репозиторий"</string>
+    <string name="git_m3_remote_reading" formatted="false">"Чтение удалённого репозитория этого хранилища…"</string>
     <string name="git_m3_remove" formatted="false">"Удалить"</string>
     <string name="git_m3_remove_from_app" formatted="false">"Убрать из приложения"</string>
     <string name="git_m3_remove_from_app_body" formatted="false">"Папка и её история Git остаются на этом телефоне. Добавьте её обратно в любое время."</string>
@@ -916,7 +916,7 @@
     <string name="git_m3_remove_tracking_sub" formatted="false">"Сохраняет ваши файлы. Убирает Git из этой папки."</string>
     <string name="git_m3_replayed_commit" formatted="false">"воспроизведённый коммит"</string>
     <string name="git_m3_replayed_label">"Повторно примененный локальный коммит · %1$s"</string>
-    <string name="git_m3_resolve" formatted="false">"Решение"</string>
+    <string name="git_m3_resolve" formatted="false">"Разрешить"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"Разрешить конфликт"</string>
     <string name="git_m3_result_current" formatted="false">"Нечего сливать."</string>
     <string name="git_m3_result_current_kicker" formatted="false">"Актуально"</string>
@@ -940,9 +940,9 @@
     <string name="git_m3_show_more">"Показать еще %1$d"</string>
     <string name="git_m3_skip_commit" formatted="false">"Пропустить коммит"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"Пропустить коммит…"</string>
-    <string name="git_m3_staged" formatted="false">"подготовлено"</string>
+    <string name="git_m3_staged" formatted="false">"в индексе"</string>
     <string name="git_m3_starts_from">"начинается с %1$s на %2$s · вы остаетесь на %2$s"</string>
-    <string name="git_m3_stash_changes" formatted="false">"Сохранить изменения"</string>
+    <string name="git_m3_stash_changes" formatted="false">"Сохранить в stash"</string>
     <string name="git_m3_stash_explain">"Сохранение откладывает изменения и сбрасывает ваши файлы к %1$s. Вернуть их можно в любое время."</string>
     <string name="git_m3_stash_local_note" formatted="false">"Сохраненные состояния остаются на этом телефоне. Они никогда не отправляются в GitHub."</string>
     <string name="git_m3_stash_on">"На %1$s"</string>
@@ -980,7 +980,7 @@
     <string name="git_m3_tracking_removed_kept" formatted="false">"Git отключён · рабочие файлы сохранены"</string>
     <string name="git_m3_tracking_review_body" formatted="false">"Ваши файлы остаются на месте. Копия их истории Git удалена из этой папки."</string>
     <string name="git_m3_tracking_stale" formatted="false">"Папка изменилась с момента вашего последнего просмотра. Отмена и повторная проверка."</string>
-    <string name="git_m3_uncommitted_plain_any" formatted="false">"Несохраненные изменения, как обычные файлы"</string>
+    <string name="git_m3_uncommitted_plain_any" formatted="false">"Незакоммиченные правки в виде обычных файлов"</string>
     <string name="git_m3_unresolved" formatted="false">"Не разрешено"</string>
     <string name="git_m3_update" formatted="false">"обновить"</string>
     <string name="git_m3_upstream_body">"Выберите, откуда и куда %1$s будет тянуть и отправлять. Файлы, коммиты и сохраненные подключения остаются прежними."</string>
@@ -1126,7 +1126,7 @@
     <string name="lfs_locks_check" formatted="false">"Проверить владельцев блокировок"</string>
     <string name="lfs_locks_empty" formatted="false">"В этой ветке нет блокировок сервера."</string>
     <string name="lfs_locks_intro" formatted="false">"Проверьте владельца на сервере перед изменением блокировок. Блокировка меняет метаданные сервера; локальные файлы, изменения в индексе и коммиты сохраняются."</string>
-    <string name="lfs_locks_list" formatted="false">"Список блокировок с доступом для чтения"</string>
+    <string name="lfs_locks_list" formatted="false">"Показать блокировки с доступом на чтение"</string>
     <string name="lfs_locks_read_only" formatted="false">"Список только для чтения · владелец не проверен"</string>
     <string name="lfs_locks_refreshed" formatted="false">"Блокировки сервера обновлены."</string>
     <string name="lfs_locks_remote">"Удалённый репозиторий: %1$s"</string>
@@ -1142,13 +1142,13 @@
     <string name="lfs_m3_attention" formatted="false">"Git LFS требует внимания"</string>
     <string name="lfs_m3_auth_new" formatted="false">"Отдельные имя пользователя и токен"</string>
     <string name="lfs_m3_auth_reuse" formatted="false">"Использовать сохранённые учётные данные конечной точки"</string>
-    <string name="lfs_m3_branch_remote">"%1$s · удалённый %2$s"</string>
+    <string name="lfs_m3_branch_remote">"%1$s · удалённый репозиторий %2$s"</string>
     <string name="lfs_m3_cache_missing" formatted="false">"Нет в кэше"</string>
     <string name="lfs_m3_cache_verified" formatted="false">"Проверенный кэш"</string>
     <string name="lfs_m3_cancel" formatted="false">"Отмена"</string>
     <string name="lfs_m3_candidate_changed">"%1$s · изменён, ещё не отслеживается"</string>
     <string name="lfs_m3_candidate_new">"%1$s · новый, ещё не отслеживается"</string>
-    <string name="lfs_m3_check_ownership" formatted="false">"Проверьте право собственности"</string>
+    <string name="lfs_m3_check_ownership" formatted="false">"Проверить владельца"</string>
     <string name="lfs_m3_create_body" formatted="false">"Другие подключения видят это как заблокированное, пока вы не освободите его. На этом телефоне ничего не изменяется."</string>
     <string name="lfs_m3_download_body" formatted="false">"Этот репозиторий хочет скачать содержимое файлов с отдельного сервера LFS."</string>
     <string name="lfs_m3_download_missing" formatted="false">"Скачать отсутствующее содержимое"</string>
@@ -1184,8 +1184,8 @@
     <string name="lfs_m3_locked" formatted="false">"заблокировано"</string>
     <string name="lfs_m3_locked_on_server" formatted="false">"Заблокировано на сервере"</string>
     <string name="lfs_m3_locks_empty" formatted="false">"На этой ветке нет заблокированных файлов."</string>
-    <string name="lfs_m3_locks_intro" formatted="false">"Проверьте право собственности перед изменением блокировки. Блокировки находятся на сервере; ваши файлы и коммиты остаются на месте."</string>
-    <string name="lfs_m3_match_extensions" formatted="false">"Совпадение расширений…"</string>
+    <string name="lfs_m3_locks_intro" formatted="false">"Проверить владельца перед изменением блокировки. Блокировки находятся на сервере; ваши файлы и коммиты остаются на месте."</string>
+    <string name="lfs_m3_match_extensions" formatted="false">"Выбрать по расширениям…"</string>
     <string name="lfs_m3_needs_choice" formatted="false">"Требуется выбор отслеживания"</string>
     <string name="lfs_m3_no_lockable" formatted="false">"Нет разблокированных блокируемых файлов."</string>
     <string name="lfs_m3_no_tracked" formatted="false">"На этой ветке еще нет файлов, сохраненных в LFS."</string>
@@ -1263,7 +1263,7 @@
     <string name="m3home_badge_to_pull">"↓%1$d для pull"</string>
     <string name="m3home_badge_to_push">"↑%1$d для push"</string>
     <string name="m3home_badge_unreadable" formatted="false">"Не удается прочитать"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub Счет"</string>
+    <string name="m3home_cred_github" formatted="false">"Аккаунт GitHub"</string>
     <string name="m3home_cred_local" formatted="false">"на этом телефоне"</string>
     <string name="m3home_cred_public" formatted="false">"публичный"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH-ключ"</string>
@@ -1288,7 +1288,7 @@
     <string name="m3home_meta_not_synced" formatted="false">"ещё не синхронизировано"</string>
     <string name="m3home_meta_unreadable" formatted="false">"не удается прочитать эту папку"</string>
     <string name="m3home_offline_accent" formatted="false">"Мы наверстаем."</string>
-    <string name="m3home_offline_fab" formatted="false">"Синхронизация онлайн"</string>
+    <string name="m3home_offline_fab" formatted="false">"Синхронизируется при подключении"</string>
     <string name="m3home_offline_headline" formatted="false">"Продолжайте писать."</string>
     <string name="m3home_offline_last_known" formatted="false">"последнее известное: синхронизировано"</string>
     <string name="m3home_offline_last_known_behind">"последнее известное: ↓%1$d"</string>
@@ -1298,7 +1298,7 @@
     <string name="m3home_offline_row_meta">"%1$s · синхронизировано %2$s"</string>
     <string name="m3home_onboarding_accent" formatted="false">"Всегда в ногу."</string>
     <string name="m3home_onboarding_body" formatted="false">"Клонируйте любой репозиторий, пишите в Obsidian или другом приложении и синхронизируйте одним касанием."</string>
-    <string name="m3home_onboarding_demo" formatted="false">"Осмотрите с демо-хранилищем"</string>
+    <string name="m3home_onboarding_demo" formatted="false">"Осмотритесь с демо-хранилищем"</string>
     <string name="m3home_onboarding_github" formatted="false">"Продолжить с GitHub"</string>
     <string name="m3home_onboarding_headline" formatted="false">"Ваши заметки.\nНастоящий git."</string>
     <string name="m3home_onboarding_other" formatted="false">"SSH, токен или другой хост"</string>
@@ -1310,7 +1310,7 @@
     <string name="m3home_pinned" formatted="false">"Закреплено"</string>
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"Телефон"</string>
-    <string name="m3home_rail_remote" formatted="false">"Удалённый"</string>
+    <string name="m3home_rail_remote" formatted="false">"Удалённый репозиторий"</string>
     <string name="m3home_remove" formatted="false">"Удалить из GitSync.md"</string>
     <string name="m3home_row_actions" formatted="false">"Действия с хранилищем"</string>
     <string name="m3home_session_dismiss" formatted="false">"Закрыть"</string>
@@ -1334,9 +1334,9 @@
     <string name="m3home_syncing" formatted="false">"синхронизация"</string>
     <string name="m3home_syncing_meta">"%1$d из %2$d"</string>
     <string name="m3home_time_days">"%1$d дн. назад"</string>
-    <string name="m3home_time_hours">"%1$dh назад"</string>
+    <string name="m3home_time_hours">"%1$d ч назад"</string>
     <string name="m3home_time_minutes_long">"%1$d мин назад"</string>
-    <string name="m3home_time_minutes_short">"%1$dm назад"</string>
+    <string name="m3home_time_minutes_short">"%1$d мин назад"</string>
     <string name="m3home_time_now" formatted="false">"только что"</string>
     <string name="m3home_time_yesterday" formatted="false">"вчера"</string>
     <string name="m3home_unpin" formatted="false">"Открепить"</string>
@@ -1444,7 +1444,7 @@
     <string name="paywall_unreachable_auth" formatted="false">"Удалённый репозиторий отклонил эти учётные данные. Проверьте способ входа, затем проверьте снова."</string>
     <string name="paywall_unreachable_network" formatted="false">"GitSync.md не удалось связаться с удалённым репозиторием. Проверьте адрес и подключение, затем проверьте снова."</string>
     <string name="paywall_unreachable_not_found" formatted="false">"По этому адресу нет репозитория. Проверьте URL, затем проверьте снова."</string>
-    <string name="publication_accounts" formatted="false">"GitHub Счет"</string>
+    <string name="publication_accounts" formatted="false">"Аккаунт GitHub"</string>
     <string name="publication_adopt" formatted="false">"Использовать репозиторий"</string>
     <string name="publication_adopt_title" formatted="false">"Использовать этот репозиторий?"</string>
     <string name="publication_adopt_warning">"В GitHub есть %1$s/%2$s (%3$s), идентификатор репозитория %4$d. Совпадение имени не доказывает, что его создала эта попытка. Использовать этот пустой репозиторий для сохранённого коммита?\n\n%5$s"</string>
@@ -1502,7 +1502,7 @@
     <string name="pullall_m3_clear" formatted="false">"Очистить фоновую сводку"</string>
     <string name="pullall_m3_clear_body" formatted="false">"Это удаляет последний обзор фона. Ваши хранилища и настройки остаются без изменений. Прерванная работа не возобновится автоматически."</string>
     <string name="pullall_m3_clear_confirm" formatted="false">"Очистить обзор"</string>
-    <string name="pullall_m3_clear_title" formatted="false">"Очистить обзор фона?"</string>
+    <string name="pullall_m3_clear_title" formatted="false">"Очистить фоновую сводку?"</string>
     <string name="pullall_m3_complete" formatted="false">"Получить всё завершено. Просмотрите сохранённую сводку."</string>
     <string name="pullall_m3_control_failed" formatted="false">"Это не изменилось. Закройте этот экран и попробуйте снова."</string>
     <string name="pullall_m3_counts">"Обновлено %1$d · Текущее %2$d · LFS %3$d · Заблокировано %4$d · Не удалось %5$d"</string>
@@ -1514,7 +1514,7 @@
     <string name="pullall_m3_item_failed" formatted="false">"Не удалось безопасно загрузить. Проверьте подключение и доступ к папке, затем посмотрите Git на наличие расхождений."</string>
     <string name="pullall_m3_lfs" formatted="false">"Загрузка завершена. Некоторые файлы Git LFS еще нужно скачать. Откройте Git LFS, чтобы повторить попытку."</string>
     <string name="pullall_m3_not_run" formatted="false">"Не запускалось"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"Прогресс загрузки всех файлов"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"Ход pull всех репозиториев"</string>
     <string name="pullall_m3_pulling" formatted="false">"Выполняется pull…"</string>
     <string name="pullall_m3_running" formatted="false">"«Загрузить все» выполняется без открытия приложения. Остальные останавливаются при нажатии «Стоп»."</string>
     <string name="pullall_m3_scope" formatted="false">"Получить и перемотать вперед все хранилища на этом телефоне. Вытяните все незавершенные стадии, зафиксируйте или отправьте свои изменения."</string>
@@ -1527,7 +1527,7 @@
     <string name="pullall_m3_stopped" formatted="false">"Остановлено. Вытягивание хранилища, которое уже выполнялось, могло завершиться, поэтому проверьте его статус перед повторной попыткой. Остальные не были запущены."</string>
     <string name="pullall_m3_stopping" formatted="false">"Остановка после этого хранилища…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Виджет и плитка быстрых настроек"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nВытянуть все"</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nPull всех"</string>
     <string name="pullall_m3_title" formatted="false">"Pull всех"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Сохраненное резюме фоновых задач не может быть прочитано и было сохранено. Очистите его перед запуском другой фоновой операции."</string>
     <string name="pullall_m3_updated" formatted="false">"Обновлено из удалённого репозитория"</string>
@@ -1541,7 +1541,7 @@
     <string name="push_existing" formatted="false">"Приложение GitHub уже установлено?"</string>
     <string name="push_existing_account" formatted="false">"Имя пользователя или организация GitHub"</string>
     <string name="push_existing_connect" formatted="false">"Подключить существующую установку"</string>
-    <string name="push_failed" formatted="false">"Синхронизация по push-уведомлениям не смогла завершить действие. Проверьте уведомления, сетевое подключение и доступ к GitHub, затем обновите подключение. Локальные файлы сохранены."</string>
+    <string name="push_failed" formatted="false">"Push Sync не удалось завершить действие. Проверьте уведомления, сетевое подключение и доступ к GitHub, затем обновите подключение. Локальные файлы сохранены."</string>
     <string name="push_link" formatted="false">"Подключить GitHub"</string>
     <string name="push_manage_github" formatted="false">"Управление на GitHub"</string>
     <string name="push_no_connections" formatted="false">"Подключите аккаунт или организацию GitHub, чтобы выбрать репозитории, которые могут отправлять обновления."</string>
@@ -1557,11 +1557,11 @@
     <string name="push_result">"Проверено: %1$d · Обновлено: %2$d · Нужна проверка: %3$d"</string>
     <string name="push_result_current" formatted="false">"Уже актуально"</string>
     <string name="push_result_review" formatted="false">"Перед обновлением нужна проверка"</string>
-    <string name="push_scope" formatted="false">"Подключите приложение GitHub от GitSync.md, чтобы получать обновления репозиториев. Подходящие рабочие копии без локальных изменений могут получать обновления и выполнять fast-forward в фоне. Нажмите на уведомление, чтобы проверить снова. Синхронизация по push-уведомлениям никогда не создаёт коммиты, не отправляет изменения и не переключает ветки; локальные изменения и разошедшиеся истории требуют вашей проверки."</string>
+    <string name="push_scope" formatted="false">"Подключите приложение GitHub от GitSync.md, чтобы получать обновления репозиториев. Подходящие рабочие копии без локальных изменений могут получать обновления и выполнять fast-forward в фоне. Нажмите на уведомление, чтобы проверить снова. Push Sync никогда не создаёт коммиты, не отправляет изменения и не переключает ветки; локальные изменения и разошедшиеся истории требуют вашей проверки."</string>
     <string name="push_selected_repositories" formatted="false">"Выбранные репозитории"</string>
     <string name="push_stopped" formatted="false">"Эта проверка остановлена. Операции, уже переданные в Git, могли завершиться; проверьте репозиторий перед повторной попыткой."</string>
     <string name="push_suspended" formatted="false">"Доступ к GitHub приостановлен"</string>
-    <string name="push_title" formatted="false">"Синхронизация по push-уведомлениям"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"Push-уведомления недоступны в этой сборке."</string>
     <string name="push_unlink" formatted="false">"Удалить подключение"</string>
     <string name="push_unlink_scope" formatted="false">"Удалить маршрутизацию синхронизации по push-уведомлениям для этой установки GitHub на этом устройстве? Это не удаляет приложение GitHub. Используйте «Управление на GitHub», чтобы изменить его доступ к репозиториям или удалить его."</string>
@@ -1591,7 +1591,7 @@
     <string name="repository_actions_changes">"Изменённые пути: %1$d"</string>
     <string name="repository_actions_confirm" formatted="false">"Выполнить один раз"</string>
     <string name="repository_actions_destination">"Отслеживаемая ветка: %1$s / %2$s"</string>
-    <string name="repository_actions_destination_none" formatted="false">"Вышестоящее: отсутствует"</string>
+    <string name="repository_actions_destination_none" formatted="false">"Отслеживаемая ветка: нет"</string>
     <string name="repository_actions_dirty" formatted="false">"Локальные изменения мешают получить входящие коммиты. Сначала создайте коммит или сохраните изменения в stash."</string>
     <string name="repository_actions_diverged" formatted="false">"Локальная и удалённая истории разошлись. Явно выберите merge или rebase в элементах управления Git."</string>
     <string name="repository_actions_failed" formatted="false">"Не удалось завершить действие. Проверьте подключение, аккаунт, доверие и доступ к папке, затем текущее состояние перед повторной попыткой."</string>
@@ -1647,10 +1647,10 @@
     <string name="repository_shortcut_revoked" formatted="false">"Разрешение ярлыка отозвано"</string>
     <string name="repository_shortcut_unsupported" formatted="false">"Главный экран не смог принять этот запрос ярлыка. Используйте действия на этом экране."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Не записано"</string>
-    <string name="resolve_local_action" formatted="false">"Решение"</string>
+    <string name="resolve_local_action" formatted="false">"Разрешить"</string>
     <string name="resolve_local_body" formatted="false">"Мы сделаем коммит локальных изменений, а затем выполним слияние с удалённой веткой. Если возникнут конфликты, их можно разрешить на следующем экране."</string>
     <string name="resolve_local_commit_merge" formatted="false">"Коммит и слияние"</string>
-    <string name="resolve_local_committing" formatted="false">"Фиксация локальных изменений…"</string>
+    <string name="resolve_local_committing" formatted="false">"Коммит локальных изменений…"</string>
     <string name="resolve_local_default_message" formatted="false">"Локальные изменения из GitSync.md"</string>
     <string name="resolve_local_message_label" formatted="false">"Сообщение об операции commit"</string>
     <string name="resolve_local_superseded" formatted="false">"Выбранный репозиторий изменился. Проверьте локальные изменения ещё раз."</string>
@@ -1680,9 +1680,9 @@
     <string name="settings_m3_author_save" formatted="false">"Сохранить автора"</string>
     <string name="settings_m3_author_save_note" formatted="false">"Сохранение закрывает эту страницу. Ничто не зафиксировано."</string>
     <string name="settings_m3_author_saved_global" formatted="false">"Сохранено для всех хранилищ"</string>
-    <string name="settings_m3_author_saved_global_meta">"на этом телефоне · перезаписывает %1$s"</string>
+    <string name="settings_m3_author_saved_global_meta">"на этом телефоне · переопределяет %1$s"</string>
     <string name="settings_m3_author_saved_vault" formatted="false">"Сохранено в этом хранилище"</string>
-    <string name="settings_m3_author_saved_vault_meta">".git/config · перезаписывает %1$s"</string>
+    <string name="settings_m3_author_saved_vault_meta">".git/config · переопределяет %1$s"</string>
     <string name="settings_m3_author_scope" formatted="false">"Изменяется только это хранилище. Остальные ваши хранилища сохраняют своего автора или используют учетную запись GitHub, с которой они синхронизируются."</string>
     <string name="settings_m3_author_scope_global" formatted="false">"Хранилища с автором, сохраненным в их собственном .git/config, сохраняют его. Вы все равно можете изменить отдельное хранилище в его настройках хранилища."</string>
     <string name="settings_m3_author_use_account" formatted="false">"Использовать вместо этого мою учетную запись GitHub"</string>
@@ -1695,7 +1695,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"только через Wi-Fi во время зарядки"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"только во время зарядки"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"только через Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Работает %1$s, как и всякий включенный сейф."</string>
+    <string name="settings_m3_bg_conditions_apply">"Запускается %1$s, как и все включённые хранилища."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Подключить"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Не удалось синхронизировать"</string>
     <string name="settings_m3_bg_include_cd">"Включить %1$s в Background Sync"</string>
@@ -1704,7 +1704,7 @@
     <string name="settings_m3_bg_never" formatted="false">"Никогда не"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"Еще не выполнено ни одной проверки. Android запускает первую проверку примерно через 15 минут."</string>
     <string name="settings_m3_bg_nudge" formatted="false">"Получать уведомление, когда GitHub изменяется"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"Подключиться. Синхронизация может начаться сразу."</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"По желанию. Pull может начаться сразу."</string>
     <string name="settings_m3_bg_only_when" formatted="false">"Только когда"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Только fast-forward"</string>
     <string name="settings_m3_bg_push_sub" formatted="false">"Останавливается, если удалённый объект изменился первым"</string>
@@ -1743,7 +1743,7 @@
     <string name="settings_m3_forget" formatted="false">"Забыть"</string>
     <string name="settings_m3_full_access" formatted="false">"Полный доступ к GitSync.md"</string>
     <string name="settings_m3_group_app" formatted="false">"Приложение"</string>
-    <string name="settings_m3_group_more" formatted="false">"Связи и помощь"</string>
+    <string name="settings_m3_group_more" formatted="false">"Подключения и справка"</string>
     <string name="settings_m3_group_new_vaults" formatted="false">"Новые хранилища"</string>
     <string name="settings_m3_group_purchase" formatted="false">"Покупка"</string>
     <string name="settings_m3_group_sync" formatted="false">"Синхронизировать"</string>
@@ -1803,9 +1803,9 @@
     <string name="settings_m3_obsidian_req1_body" formatted="false">"Obsidian и GitSync.md должны использовать одну папку устройства."</string>
     <string name="settings_m3_obsidian_req1_title" formatted="false">"Откройте ту же папку в Obsidian"</string>
     <string name="settings_m3_obsidian_req2_body" formatted="false">"Git и GitSync.md Connect, в Obsidian › Настройки."</string>
-    <string name="settings_m3_obsidian_req2_title" formatted="false">"Включите два общественных плагина"</string>
+    <string name="settings_m3_obsidian_req2_title" formatted="false">"Включите два плагина сообщества"</string>
     <string name="settings_m3_obsidian_req3_body" formatted="false">"С учетной записью GitHub, выбранной в подключении хранилища."</string>
-    <string name="settings_m3_obsidian_req3_title" formatted="false">"Используйте HTTPS GitHub удаленно"</string>
+    <string name="settings_m3_obsidian_req3_title" formatted="false">"Используйте удалённый репозиторий GitHub по HTTPS"</string>
     <string name="settings_m3_obsidian_req4_body" formatted="false">"Подготовка передает только учетные данные, а не файлы или историю."</string>
     <string name="settings_m3_obsidian_req4_title" formatted="false">"В хранилище ничего не изменяется"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian не открылось. Включите GitSync.md Connect в Obsidian, затем попробуйте снова."</string>
@@ -1847,7 +1847,7 @@
     <string name="settings_m3_push_handoff_title" formatted="false">"Закончите на GitHub"</string>
     <string name="settings_m3_push_intro" formatted="false">"Подключите GitSync.md GitHub App и push на GitHub уведомит этот телефон через несколько секунд. Чистые хранилища сами получают обновления и делают форвард. Нажмите на уведомление, чтобы проверить снова."</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync никогда"</string>
-    <string name="settings_m3_push_never_commit" formatted="false">"Фиксации"</string>
+    <string name="settings_m3_push_never_commit" formatted="false">"Коммиты"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"Местные изменения и разделенные истории ждут вас в хранилище."</string>
     <string name="settings_m3_push_never_merge" formatted="false">"Сливает разделенные истории"</string>
     <string name="settings_m3_push_never_switch" formatted="false">"Переключает ветки"</string>
@@ -1884,7 +1884,7 @@
     <string name="settings_m3_sc_no_links" formatted="false">"Нет авторизованных ссылок. Приложения, такие как Obsidian или Shortcuts, могут запросить одну."</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"Ещё нет ярлыков запуска. Выберите хранилище и действие выше."</string>
     <string name="settings_m3_sc_open_pull_all" formatted="false">"Открыть Pull All"</string>
-    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Вытащить все хранилища сейчас и посмотреть каждый результат"</string>
+    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"Выполнить pull всех хранилищ сейчас и увидеть результат по каждому"</string>
     <string name="settings_m3_sc_pin_consent">"Каждый тап выполняет это один раз, без повторных запросов. Он остаётся привязанным к %1$s, ветке %2$s и этой учетной записи. Если что-либо из этого изменится, ярлык перестанет работать, и вы создадите новый. Отозвать его можно здесь в любое время."</string>
     <string name="settings_m3_sc_pin_writes">"Фиксации с “%1$s” и загрузка каждого изменения при каждом тапе."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Закреплено"</string>
@@ -1892,10 +1892,10 @@
     <string name="settings_m3_sc_pull_all" formatted="false">"Pull всех"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Каждый нажим тянет каждый сейф один раз. Ничего не фиксируется и не отправляется. Результаты ждут в «Вытянуть все»."</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull всех репозиториев"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"Вытянуть все без открытия приложения"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"Pull всех без открытия приложения"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Только получение и fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit и push"</string>
-    <string name="settings_m3_sc_push_sub" formatted="false">"Фиксирует каждое изменение, затем загружает"</string>
+    <string name="settings_m3_sc_push_sub" formatted="false">"Делает коммит всех изменений, затем отправляет"</string>
     <string name="settings_m3_sc_refresh" formatted="false">"Обновить"</string>
     <string name="settings_m3_sc_requested" formatted="false">"Ярлык запрошен. Одобрите его в вашем лаунчере, затем нажмите «Обновить» ниже, чтобы проверить."</string>
     <string name="settings_m3_sc_returns_to">"возвращается к %1$s"</string>
@@ -1915,7 +1915,7 @@
     <string name="settings_m3_sc_tile_how" formatted="false">"Потяните вниз Быстрые настройки › Редактировать › перетащите Pull All."</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"Плитка:"</string>
     <string name="settings_m3_sc_title" formatted="false">"Виджет и ярлыки"</string>
-    <string name="settings_m3_sc_upstream">"Вверх по %1$s / %2$s"</string>
+    <string name="settings_m3_sc_upstream">"Отслеживаемая ветка %1$s / %2$s"</string>
     <string name="settings_m3_sc_waiting" formatted="false">"Ожидание запуска"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"Долгое нажатие на главный экран › Виджеты › GitSync.md."</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"Виджет:"</string>
@@ -1959,9 +1959,9 @@
     <string name="settings_m3_vault_include_review" formatted="false">"Сначала проверяет ветку и удалённый репозиторий"</string>
     <string name="settings_m3_vault_include_sub">"Только ветка %1$s, отслеживание %2$s/%3$s"</string>
     <string name="settings_m3_vault_include_title" formatted="false">"Включить в Background Sync?"</string>
-    <string name="settings_m3_vault_last_check">"последняя проверка фона %1$s · %2$s"</string>
+    <string name="settings_m3_vault_last_check">"последняя фоновая проверка %1$s · %2$s"</string>
     <string name="settings_m3_vault_lfs" formatted="false">"LFS"</string>
-    <string name="settings_m3_vault_no_check" formatted="false">"проверка фона ещё не проводилась"</string>
+    <string name="settings_m3_vault_no_check" formatted="false">"фоновой проверки ещё не было"</string>
     <string name="settings_m3_vault_pin" formatted="false">"Закрепить вверху главного экрана"</string>
     <string name="settings_m3_vault_remove" formatted="false">"Удалить хранилище…"</string>
     <string name="settings_m3_vault_remove_action" formatted="false">"Удалить"</string>
@@ -1969,7 +1969,7 @@
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md перестает его показывать. Папка не управляется GitSync.md, поэтому ее файлы и история Git остаются на месте."</string>
     <string name="settings_m3_vault_remove_title" formatted="false">"Удалить этот хранилище?"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"Добавить ярлык на главный экран"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Вытянуть или зафиксировать и отправить одним касанием"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"Pull или commit и push одним касанием"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"Прекратить отслеживание — сохранить файлы"</string>
     <string name="settings_m3_vault_title" formatted="false">"Настройки хранилища"</string>
     <string name="settings_m3_whats_new" formatted="false">"Что нового"</string>
@@ -1983,9 +1983,9 @@
     <string name="shortcut_background_option" formatted="false">"Выполнять без открытия GitSync.md"</string>
     <string name="shortcut_background_running" formatted="false">"Действие ярлыка выполняется"</string>
     <string name="shortcut_m3_add_vault" formatted="false">"Добавить хранилище"</string>
-    <string name="shortcut_m3_commit_push">"%1$s: Зафиксировать и отправить"</string>
+    <string name="shortcut_m3_commit_push">"%1$s: Commit и push"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit и push"</string>
-    <string name="shortcut_m3_pull">"%1$s: Вытянуть"</string>
+    <string name="shortcut_m3_pull">"%1$s: Pull"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
     <string name="shortcut_results_clear_scope" formatted="false">"Удаляет сохранённые результаты выполнения ярлыков и обратных вызовов. Их разрешения не меняются. Прерванные действия не будут повторены автоматически."</string>
     <string name="shortcut_results_unavailable" formatted="false">"Не удалось прочитать сохранённые результаты ярлыков. Разрешение хранится отдельно."</string>
@@ -1997,7 +1997,7 @@
     <string name="ssh_m3_error_save" formatted="false">"Не удалось сохранить доверие к серверу SSH. Повторно проверьте отпечаток перед новой попыткой."</string>
     <string name="ssh_m3_forget" formatted="false">"Забыть"</string>
     <string name="ssh_m3_forget_body">"%1$s потребует проверки отпечатка перед повторным подключением."</string>
-    <string name="ssh_m3_forget_cd">"Забудьте %1$s"</string>
+    <string name="ssh_m3_forget_cd">"Забыть %1$s"</string>
     <string name="ssh_m3_forget_server" formatted="false">"Забыть сервер"</string>
     <string name="ssh_m3_forget_title" formatted="false">"Забыть SSH-сервер?"</string>
     <string name="ssh_m3_intro" formatted="false">"Доверенные отпечатки сохранены на этом телефоне. Забудьте один, и при следующем подключении вы снова его проверите. Ваши ключи SSH остаются сохранёнными."</string>
@@ -2019,8 +2019,8 @@
     <string name="ssh_trust_error_recovery" formatted="false">"Не удалось сохранить восстановление доверия SSH. Проверьте доверие к SSH-серверам в настройках перед повторной попыткой."</string>
     <string name="ssh_trust_error_remove" formatted="false">"Не удалось удалить доверие к SSH-серверу. Проверьте текущую запись сервера перед повторной попыткой."</string>
     <string name="ssh_trust_error_reset" formatted="false">"Не удалось очистить доверие к SSH-серверам. Проверьте сохранённые записи перед повторной попыткой."</string>
-    <string name="staged" formatted="false">"подготовлено"</string>
-    <string name="stash_screen" formatted="false">"Тайник"</string>
+    <string name="staged" formatted="false">"в индексе"</string>
+    <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"Новые клоны будут использовать хранилище приложения"</string>
     <string name="storage_default_saved" formatted="false">"Папка клонирования по умолчанию сохранена"</string>
     <string name="tide_git_branch_operation" formatted="false">"Операция с веткой"</string>
@@ -2050,7 +2050,7 @@
     <string name="tide_merge_rebase_ready_headline" formatted="false">"Проверьте этот шаг перед продолжением."</string>
     <string name="tide_merge_side_deleted" formatted="false">"удалено"</string>
     <string name="tide_merge_theirs" formatted="false">"Их"</string>
-    <string name="tide_merge_theirs_count">"Из удалённого: ↓%1$d"</string>
+    <string name="tide_merge_theirs_count">"Из удалённого репозитория: ↓%1$d"</string>
     <string name="tide_merge_theirs_filename" formatted="false">"Их"</string>
     <string name="tide_merge_upstream_loading" formatted="false">"Чтение настроек ветки…"</string>
     <string name="tide_merge_upstream_section" formatted="false">"Отслеживание"</string>
@@ -2076,7 +2076,7 @@
     <string name="tide_vault_eyebrow_ready_to_push" formatted="false">"Готово к отправке"</string>
     <string name="tide_vault_eyebrow_unreadable" formatted="false">"Не удалось прочитать"</string>
     <string name="tide_vault_files_section" formatted="false">"Файлы"</string>
-    <string name="tide_vault_from_remote">"Из удалённого: ↓%1$d"</string>
+    <string name="tide_vault_from_remote">"Из удалённого репозитория: ↓%1$d"</string>
     <string name="tide_vault_git" formatted="false">"Git"</string>
     <string name="tide_vault_headline_behind">"Новых на удалённой стороне: %1$d"</string>
     <string name="tide_vault_headline_unreadable" formatted="false">"Не удалось прочитать это хранилище."</string>
@@ -2085,7 +2085,7 @@
     <string name="tide_vault_no_changes_body" formatted="false">"Изменения из Obsidian появятся здесь."</string>
     <string name="tide_vault_no_changes_title" formatted="false">"На этом телефоне нет изменений"</string>
     <string name="tide_vault_reading" formatted="false">"Чтение этого хранилища…"</string>
-    <string name="tide_vault_resolve" formatted="false">"Решение"</string>
+    <string name="tide_vault_resolve" formatted="false">"Разрешить"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"Коммит создан, ещё не отправлен"</string>
     <string name="tide_vault_sub_empty" formatted="false">"Добавьте заметку, затем создайте коммит здесь."</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"На этом телефоне ничего не ожидает"</string>
@@ -2093,10 +2093,10 @@
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
     <string name="tile_m3_pull_all" formatted="false">"Pull всех"</string>
-    <string name="tile_m3_pull_off" formatted="false">"Вытащить"</string>
-    <string name="tile_m3_pull_on" formatted="false">"Втянуть"</string>
-    <string name="tile_m3_push_off" formatted="false">"Выключить отправку"</string>
-    <string name="tile_m3_push_on" formatted="false">"Включить отправку"</string>
+    <string name="tile_m3_pull_off" formatted="false">"Pull выкл."</string>
+    <string name="tile_m3_pull_on" formatted="false">"Pull вкл."</string>
+    <string name="tile_m3_push_off" formatted="false">"Push выкл."</string>
+    <string name="tile_m3_push_on" formatted="false">"Push вкл."</string>
     <string name="tracking_metadata_size">"Метаданные Git: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"Удалить историю Git безвозвратно?"</string>
     <string name="tracking_removed_backup">"Отслеживание Git удалено. Проверенная резервная копия: %1$s"</string>
@@ -2151,13 +2151,13 @@
     <string name="ui_clone_again_review_the_previous_branch_and_33cba147" formatted="false">"Клонировать снова · перед началом проверьте прежнюю ветку и подключение."</string>
     <string name="ui_clone_storage_47cafc8a" formatted="false">"Хранилище клонов"</string>
     <string name="ui_cloning_and_preparing_the_working_copy_6fe864ff" formatted="false">"Клонирование и подготовка рабочей копии"</string>
-    <string name="ui_commit_3_files_959a8528" formatted="false">"Фиксация 3 файлов"</string>
+    <string name="ui_commit_3_files_959a8528" formatted="false">"Commit 3 файлов"</string>
     <string name="ui_commit_author_e9376b3a" formatted="false">"Автор коммита"</string>
     <string name="ui_commit_message_a4b361b7" formatted="false">"Сообщение коммита…"</string>
     <string name="ui_commit_sha_d0bc6028" formatted="false">"SHA коммита"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"Подтвердить"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"Конфликт 1 из 2 · ideas/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">"Продолжить переориентацию"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"Продолжить rebase"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"Создайте файл или папку с помощью кнопки «Создать»."</string>
     <string name="ui_current_default_d914f86e" formatted="false">"Текущая папка по умолчанию"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"Текущий отдельный адрес push: %1$s"</string>
@@ -2170,7 +2170,7 @@
     <string name="ui_delete_local_files_20424441" formatted="false">"Удалить локальные файлы"</string>
     <string name="ui_destination_1_s_0df94639">"Назначение: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"Родительская папка назначения"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"Недоступно"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"Отключено"</string>
     <string name="ui_discard_3_95e06aed" formatted="false">"Отменить 3"</string>
     <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"Отменить 3 изменения?"</string>
     <string name="ui_discard_changes_85bcf416" formatted="false">"Отменить изменения?"</string>
@@ -2255,14 +2255,14 @@
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"Удалить учётные данные"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"Убрать из приложения"</string>
     <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"Удалить из GitSync.md?"</string>
-    <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"Отключить Git?"</string>
+    <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"Удалить отслеживание Git?"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"Удалить отслеживание Git"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"Удалить копию для восстановления"</string>
     <string name="ui_remove_repository_fc68168b" formatted="false">"Убрать репозиторий"</string>
     <string name="ui_remove_saved_credentials_31ce2de8" formatted="false">"Удалить сохранённые учётные данные"</string>
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Удалить сохранённые учётные данные?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Удалить сохранённый оригинал?"</string>
-    <string name="ui_remove_tracking_4b40d72c" formatted="false">"Отключить Git"</string>
+    <string name="ui_remove_tracking_4b40d72c" formatted="false">"Удалить отслеживание"</string>
     <string name="ui_rename_3064d79a" formatted="false">"Переименовать"</string>
     <string name="ui_rename_file_e3526ab6" formatted="false">"Переименовать файл"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Переносимый локальный коммит"</string>
@@ -2293,7 +2293,7 @@
     <string name="ui_share_backup_archive_ee4ba873" formatted="false">"Поделиться архивом резервной копии"</string>
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"Не удалось прочитать или сохранить часть диагностики. Существующие данные сохранены. Очистите журнал, чтобы возобновить запись."</string>
     <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH — Приватный ключ"</string>
-    <string name="ui_stage_de838855" formatted="false">"Подготовить"</string>
+    <string name="ui_stage_de838855" formatted="false">"В индекс"</string>
     <string name="ui_stay_on_main_915a176c" formatted="false">"Оставаться в main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"Активная папка назначения останется на месте. GitSync.md проверит, что сохранённый оригинал не содержит более поздних правок, прежде чем навсегда удалить его файлы и историю Git."</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"Папку можно переместить напрямую в пределах этого тома."</string>
@@ -2305,7 +2305,7 @@
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"Это снимет блокировку другого подключения. Согласуйте действие с владельцем, прежде чем продолжить."</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"Этот репозиторий будет использовать публичный доступ, пока вы снова не выберете аутентификацию. Ваш авторизованный аккаунт GitHub не будет использоваться для него. Адреса fetch и push останутся без изменений."</string>
     <string name="ui_unable_to_open_file_2787a028" formatted="false">"Не удалось открыть файл"</string>
-    <string name="ui_unstage_033f86f9" formatted="false">"Убрать из подготовки"</string>
+    <string name="ui_unstage_033f86f9" formatted="false">"Убрать из индекса"</string>
     <string name="ui_update_the_address_or_authentication_for_t_f11e4ba2" formatted="false">"Обновите адрес или аутентификацию этой рабочей копии. Локальные файлы, коммиты и подготовленные изменения останутся на месте."</string>
     <string name="ui_upstream_94adc696" formatted="false">"Отслеживаемая ветка"</string>
     <string name="ui_upstream_deleted_this_file_40765116" formatted="false">"Отслеживаемая ветка удалила этот файл."</string>
@@ -2428,9 +2428,9 @@
     <string name="vault_m3_effect_delete" formatted="false">"удалить новый файл"</string>
     <string name="vault_m3_effect_restore" formatted="false">"восстановить"</string>
     <string name="vault_m3_effect_revert" formatted="false">"Отменить"</string>
-    <string name="vault_m3_effect_unstage" formatted="false">"Убрать из подготовки"</string>
+    <string name="vault_m3_effect_unstage" formatted="false">"Убрать из индекса"</string>
     <string name="vault_m3_fetched_ago">"получено %1$s"</string>
-    <string name="vault_m3_hours_ago">"%1$dh назад"</string>
+    <string name="vault_m3_hours_ago">"%1$d ч назад"</string>
     <string name="vault_m3_included" formatted="false">"Включено"</string>
     <string name="vault_m3_just_now" formatted="false">"только что"</string>
     <string name="vault_m3_keep_them" formatted="false">"Оставить их"</string>
@@ -2440,7 +2440,7 @@
     <string name="vault_m3_merge_conflicts" formatted="false">"При вытягивании обнаружены конфликты. Разрешите их, затем сделайте пуш."</string>
     <string name="vault_m3_message" formatted="false">"Сообщение"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
-    <string name="vault_m3_minutes_ago">"%1$dm назад"</string>
+    <string name="vault_m3_minutes_ago">"%1$d мин назад"</string>
     <string name="vault_m3_no_overlap_body" formatted="false">"Ваши и их правки затрагивают разные файлы, так что слияние должно пройти чисто."</string>
     <string name="vault_m3_no_overlap_title" formatted="false">"Пересечений не найдено"</string>
     <string name="vault_m3_no_upstream" formatted="false">"Нет upstream-ветки"</string>
@@ -2452,7 +2452,7 @@
     <string name="vault_m3_overlap_body" formatted="false">"Обе стороны редактировали одни и те же файлы. Извлечение может остановиться на конфликте, чтобы вы его решили."</string>
     <string name="vault_m3_preparing" formatted="false">"Подготовка…"</string>
     <string name="vault_m3_pull" formatted="false">"Pull"</string>
-    <string name="vault_m3_pull_then_push" formatted="false">"Вытяните их изменения, затем отправьте свои"</string>
+    <string name="vault_m3_pull_then_push" formatted="false">"Сначала pull их изменений, затем push"</string>
     <string name="vault_m3_pulled">"Актуально с %1$s"</string>
     <string name="vault_m3_pulling" formatted="false">"Выполняется pull…"</string>
     <string name="vault_m3_push" formatted="false">"Отправить"</string>
@@ -2497,11 +2497,11 @@
     <string name="vault_url_copied" formatted="false">"Скопировано!"</string>
     <string name="widget_m3_choose_vault" formatted="false">"Выберите хранилище"</string>
     <string name="widget_m3_days_ago">"%1$d дн. назад"</string>
-    <string name="widget_m3_hours_ago">"%1$dh назад"</string>
+    <string name="widget_m3_hours_ago">"%1$d ч назад"</string>
     <string name="widget_m3_in_sync" formatted="false">"Синхронизировано"</string>
     <string name="widget_m3_list_description" formatted="false">"Ваши хранилища с указанием того, что нужно отправить, и кнопка «Всё получить»."</string>
     <string name="widget_m3_list_name" formatted="false">"Хранилища"</string>
-    <string name="widget_m3_minutes_ago">"%1$dm назад"</string>
+    <string name="widget_m3_minutes_ago">"%1$d мин назад"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Пока нет хранилищ. Откройте GitSync.md, чтобы добавить одно."</string>
     <string name="widget_m3_now" formatted="false">"сейчас"</string>
     <string name="widget_m3_pull_all_repositories" formatted="false">"Pull всех репозиториев"</string>

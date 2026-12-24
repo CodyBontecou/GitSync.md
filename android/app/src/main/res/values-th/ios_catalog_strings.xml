@@ -21,7 +21,7 @@
     <string name="account_clone_storage_note">"%1$s\n\nตำแหน่งของโคลนถูกกำหนดไว้ที่พื้นที่เก็บข้อมูลแอปใน Android/media เพื่อให้เข้ากันได้กับ Obsidian"</string>
     <string name="account_configuration_changed" formatted="false">"การกำหนดค่าคลังเปลี่ยนไปแล้ว โหลดใหม่ก่อนลบข้อมูลรับรอง"</string>
     <string name="account_connection_recovery_failed" formatted="false">"บันทึกการเชื่อมต่อไม่สำเร็จ และไม่สามารถบันทึกการกู้คืนข้อมูลรับรองได้ ป้อนข้อมูลรับรองอีกครั้ง"</string>
-    <string name="account_connection_save_failed" formatted="false">"ไม่สามารถบันทึกการเชื่อมต่อของคลังได้"</string>
+    <string name="account_connection_save_failed" formatted="false">"ไม่สามารถบันทึกการเชื่อมต่อของรีโพได้"</string>
     <string name="account_connection_unreadable" formatted="false">"ไม่สามารถเปิดการเชื่อมต่อที่บันทึกไว้ได้ ป้อนข้อมูลรับรองของคลังอีกครั้ง"</string>
     <string name="account_credentials_changed_reload" formatted="false">"ข้อมูลรับรองที่บันทึกไว้เปลี่ยนไปแล้ว โหลดใหม่ก่อนบันทึก"</string>
     <string name="account_destination_exists" formatted="false">"ปลายทางมีอยู่แล้ว เชื่อมต่อใหม่จาก คลังในเครื่อง หรือเลือกตำแหน่งว่างใหม่ ไม่มีไฟล์ใดถูกลบ"</string>
@@ -31,8 +31,8 @@
     <string name="account_enter_valid_url" formatted="false">"ป้อน URL ของคลังที่ถูกต้อง โดยใส่ข้อมูลรับรองในช่องแยกต่างหาก"</string>
     <string name="account_finish_migration" formatted="false">"ลงชื่อเข้าใช้ GitHub ให้เสร็จเพื่อย้ายข้อมูลรับรองเดิมให้เสร็จสมบูรณ์"</string>
     <string name="account_github_requires_https" formatted="false">"การเข้าถึงด้วยบัญชี GitHub ต้องใช้ที่อยู่ HTTPS ของ github.com"</string>
-    <string name="account_invalid_repository_name" formatted="false">"ชื่อคลัง GitHub ไม่ถูกต้อง"</string>
-    <string name="account_invalid_repository_url" formatted="false">"URL ของคลังไม่ถูกต้อง"</string>
+    <string name="account_invalid_repository_name" formatted="false">"ชื่อรีโพ GitHub ไม่ถูกต้อง"</string>
+    <string name="account_invalid_repository_url" formatted="false">"URL ของรีโพไม่ถูกต้อง"</string>
     <string name="account_load_author_failed" formatted="false">"ไม่สามารถโหลดข้อมูลผู้เขียนได้"</string>
     <string name="account_load_failed" formatted="false">"โหลดข้อมูล GitHub ไม่สำเร็จ"</string>
     <string name="account_migration_changed" formatted="false">"ข้อมูลรับรองที่บันทึกไว้เปลี่ยนไปแล้ว โหลดการย้ายข้อมูลใหม่"</string>
@@ -46,7 +46,7 @@
     <string name="account_move_verify_failed" formatted="false">"ไม่สามารถยืนยันข้อมูลรับรองของคลังที่ย้ายแล้วได้"</string>
     <string name="account_no_alternative" formatted="false">"ไม่มีข้อมูลรับรองสำรองที่บันทึกไว้สำหรับที่อยู่นี้"</string>
     <string name="account_no_backup_folder" formatted="false">"ไม่มีโฟลเดอร์สำรองข้อมูลของแอปในโวลุ่มที่เก็บข้อมูลของคลังนี้ สำเนาทำงานของคุณยังคงอยู่"</string>
-    <string name="account_no_matching_repositories">"ไม่มีคลังที่ตรงกับ “%1$s”"</string>
+    <string name="account_no_matching_repositories">"ไม่มีรีโพที่ตรงกับ “%1$s”"</string>
     <string name="account_no_remote" formatted="false">"ยังไม่ได้กำหนดค่ารีโมต"</string>
     <string name="account_no_url_credentials" formatted="false">"ไม่มีข้อมูลรับรองจาก URL ที่รองรับให้ย้าย"</string>
     <string name="account_not_authenticated" formatted="false">"ยังไม่ได้ยืนยันตัวตน — โปรดลงชื่อเข้าใช้ก่อน"</string>
@@ -58,7 +58,7 @@
     <string name="account_publication_conflict" formatted="false">"โฟลเดอร์นี้มีการเชื่อมต่ออื่นบันทึกไว้แล้ว ข้อมูลรับรองเดิมยังคงอยู่"</string>
     <string name="account_publication_recovery" formatted="false">"ข้อมูลรับรองสำหรับการเผยแพร่ต้องกู้คืน โฟลเดอร์ยังคงอยู่"</string>
     <string name="account_publication_verify_failed" formatted="false">"ไม่สามารถตรวจสอบการเชื่อมต่อสำหรับการเผยแพร่ได้"</string>
-    <string name="account_reenter_credentials" formatted="false">"ป้อนข้อมูลรับรองของคลังอีกครั้ง"</string>
+    <string name="account_reenter_credentials" formatted="false">"ป้อนข้อมูลรับรองของรีโพอีกครั้ง"</string>
     <string name="account_reload_public_access" formatted="false">"โหลดการเชื่อมต่อแบบเข้าถึงสาธารณะที่บันทึกไว้ใหม่"</string>
     <string name="account_remote_url_changed" formatted="false">"URL ระยะไกลเปลี่ยนไปแล้ว ตรวจสอบการเชื่อมต่อของคลังก่อนยืนยันตัวตน"</string>
     <string name="account_removal_subject" formatted="false">"บัญชีนี้"</string>
@@ -77,7 +77,7 @@
     <string name="account_select_failed" formatted="false">"ไม่สามารถเลือกบัญชี GitHub ได้ ลองอีกครั้งเมื่อพื้นที่เก็บข้อมูลพร้อมใช้งาน"</string>
     <string name="account_select_github_account" formatted="false">"เลือกบัญชี GitHub"</string>
     <string name="account_select_repository_account" formatted="false">"เลือกบัญชี GitHub สำหรับคลังนี้"</string>
-    <string name="account_select_repository_github_account" formatted="false">"เลือกบัญชี GitHub ของคลัง"</string>
+    <string name="account_select_repository_github_account" formatted="false">"เลือกบัญชี GitHub ของรีโพ"</string>
     <string name="account_session_open_failed" formatted="false">"ไม่สามารถเปิดพื้นที่เก็บข้อมูล GitHub ที่ปลอดภัยได้ ลงชื่อเข้าใช้อีกครั้งเพื่อกู้คืนเซสชัน"</string>
     <string name="account_session_recovery_failed" formatted="false">"การกู้คืนพื้นที่เก็บข้อมูล GitHub ที่ปลอดภัยล้มเหลว ลองลงชื่อเข้าใช้อีกครั้งเมื่อพื้นที่เก็บข้อมูลพร้อมใช้งาน"</string>
     <string name="account_session_save_failed" formatted="false">"ไม่สามารถบันทึกพื้นที่เก็บข้อมูล GitHub ที่ปลอดภัยได้ ลองลงชื่อเข้าใช้อีกครั้ง"</string>
@@ -94,7 +94,7 @@
     <string name="account_token_empty" formatted="false">"โทเค็นต้องไม่ว่างเปล่า"</string>
     <string name="account_token_invalid">"โทเค็น GitHub ไม่ถูกต้องหรือหมดอายุแล้ว (HTTP %1$d)"</string>
     <string name="account_updated_just_now" formatted="false">"เมื่อสักครู่"</string>
-    <string name="account_valid_branch" formatted="false">"ป้อนชื่อสาขาที่ถูกต้อง"</string>
+    <string name="account_valid_branch" formatted="false">"ป้อนชื่อบรานช์ที่ถูกต้อง"</string>
     <string name="adaptive_abort_merge" formatted="false">"ยกเลิก merge"</string>
     <string name="adaptive_account" formatted="false">"บัญชีและการตั้งค่า"</string>
     <string name="adaptive_badge_ahead">"↑%1$d"</string>
@@ -107,8 +107,8 @@
     <string name="adaptive_branch_local_only">"%1$s · ไม่มีรีโมท"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"ยกเลิก"</string>
-    <string name="adaptive_commit_message" formatted="false">"ข้อความการยืนยัน"</string>
-    <string name="adaptive_commit_only" formatted="false">"คอมมิตเฉพาะ"</string>
+    <string name="adaptive_commit_message" formatted="false">"ข้อความคอมมิต"</string>
+    <string name="adaptive_commit_only" formatted="false">"คอมมิตเท่านั้น"</string>
     <string name="adaptive_commit_this_file" formatted="false">"คอมมิตไฟล์นี้"</string>
     <string name="adaptive_conflict" formatted="false">"ความขัดแย้ง"</string>
     <string name="adaptive_conflict_position">"ความขัดแย้ง %1$d ของ %2$d · %3$s"</string>
@@ -121,7 +121,7 @@
     <string name="adaptive_no_changes" formatted="false">"ไม่มีการเปลี่ยนแปลงบนอุปกรณ์นี้ แก้ไขโน้ตและจะแสดงที่นี่"</string>
     <string name="adaptive_position">"%1$d จาก %2$d"</string>
     <string name="adaptive_pull" formatted="false">"Pull"</string>
-    <string name="adaptive_pull_then_push" formatted="false">"ดึงข้อมูลแล้วจึงผลักข้อมูล"</string>
+    <string name="adaptive_pull_then_push" formatted="false">"พูลแล้วจึงพุช"</string>
     <string name="adaptive_push" formatted="false">"พุช"</string>
     <string name="adaptive_rejected" formatted="false">"รีโมทมีการเคลื่อนไหว ดึงคอมมิตของมันก่อน แล้วจึงผลักของคุณ"</string>
     <string name="adaptive_review_first" formatted="false">"ตรวจสอบก่อน"</string>
@@ -130,7 +130,7 @@
     <string name="adaptive_split_typing" formatted="false">"กำลังพิมพ์…"</string>
     <string name="adaptive_split_watching">"กำลังติดตาม %1$s"</string>
     <string name="adaptive_sync_all" formatted="false">"ซิงค์ทั้งหมด"</string>
-    <string name="adaptive_sync_all_to_push">"ซิงค์ทั้งหมด, %1$d เพื่อผลัก"</string>
+    <string name="adaptive_sync_all_to_push">"ซิงค์ทั้งหมด รอพุช %1$d"</string>
     <string name="adaptive_this_tablet" formatted="false">"แท็บเล็ตนี้"</string>
     <string name="adaptive_vaults" formatted="false">"Vault"</string>
     <string name="adaptive_view" formatted="false">"ดู"</string>
@@ -140,24 +140,24 @@
     <string name="add_access_enable" formatted="false">"เปิดสิทธิ์เข้าถึง"</string>
     <string name="add_access_note" formatted="false">"ตอนนี้ไม่ใช่หรือ? คุณสามารถใช้พื้นที่เก็บข้อมูลแอปต่อไปได้"</string>
     <string name="add_access_title" formatted="false">"อนุญาตการเข้าถึงโฟลเดอร์ในเครื่อง"</string>
-    <string name="add_accounts_add" formatted="false">"เพิ่ม GitHub บัญชี"</string>
+    <string name="add_accounts_add" formatted="false">"เพิ่มบัญชี GitHub"</string>
     <string name="add_accounts_browsing" formatted="false">"กำลังเรียกดูด้วยบัญชีนี้"</string>
     <string name="add_accounts_cancel" formatted="false">"ยกเลิก"</string>
-    <string name="add_accounts_empty_body" formatted="false">"ที่เก็บข้อมูลภายในเครื่องจะยังคงใช้งานได้"</string>
+    <string name="add_accounts_empty_body" formatted="false">"รีโพภายในเครื่องจะยังคงใช้งานได้"</string>
     <string name="add_accounts_empty_title" formatted="false">"ไม่มีบัญชีที่เชื่อมต่อ"</string>
     <string name="add_accounts_intro" formatted="false">"เลือกบัญชีที่ใช้ในการเรียกดู GitHub แต่ละที่เก็บจะเก็บบัญชีของตัวเอง; เปลี่ยนได้ในการเชื่อมต่อที่เก็บ"</string>
     <string name="add_accounts_none_signed_in" formatted="false">"การตั้งค่า · ไม่มีผู้เข้าสู่ระบบ"</string>
     <string name="add_accounts_remove" formatted="false">"ลบการลงชื่อเข้าใช้"</string>
     <string name="add_accounts_remove_body" formatted="false">"ที่เก็บที่ใช้บัญชีนี้จะขอให้คุณเข้าสู่ระบบอีกครั้งหรือเลือกบัญชีอื่นในการเชื่อมต่อที่เก็บ ไฟล์และคอมมิตในเครื่องของคุณจะยังคงอยู่"</string>
-    <string name="add_accounts_remove_title">"ลบ %1$s หรือไม่"</string>
+    <string name="add_accounts_remove_title">"นำ %1$s ออกหรือไม่"</string>
     <string name="add_accounts_title" formatted="false">"บัญชี GitHub"</string>
     <string name="add_accounts_use" formatted="false">"ใช้สำหรับเรียกดู"</string>
     <string name="add_added" formatted="false">"เพิ่มแล้ว"</string>
     <string name="add_ago_days">"%1$d วันที่แล้ว"</string>
-    <string name="add_ago_hours">"%1$dที่ผ่านมา h"</string>
-    <string name="add_ago_minutes">"%1$dm ที่ผ่านมา"</string>
+    <string name="add_ago_hours">"%1$d ชั่วโมงที่แล้ว"</string>
+    <string name="add_ago_minutes">"%1$d นาทีที่แล้ว"</string>
     <string name="add_ago_months">"%1$d เดือนที่แล้ว"</string>
-    <string name="add_ago_now" formatted="false">"เพิ่งได้รับ"</string>
+    <string name="add_ago_now" formatted="false">"เมื่อสักครู่"</string>
     <string name="add_ago_weeks">"%1$d สัปดาห์ที่แล้ว"</string>
     <string name="add_ago_years">"%1$d ปีที่แล้ว"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
@@ -172,11 +172,11 @@
     <string name="add_check_app_callout">"GitHub App ถูกติดตั้งบน %1$s แต่ repo นี้ยังไม่ได้เลือก เพิ่มมันบน GitHub แล้วกลับมาอีกครั้ง"</string>
     <string name="add_check_app_missing">"GitSync.md’s GitHub App ยังไม่อยู่บน %1$s เพิ่มมันบน GitHub พร้อมกับ repo นี้ แล้วกลับมาอีกครั้ง"</string>
     <string name="add_check_checking" formatted="false">"กำลังตรวจสอบ…"</string>
-    <string name="add_check_clone" formatted="false">"โคลนคลัง"</string>
+    <string name="add_check_clone" formatted="false">"โคลน vault"</string>
     <string name="add_check_clone_obsidian" formatted="false">"โคลนไปที่ Obsidian"</string>
     <string name="add_check_clones_to" formatted="false">"โคลนไปยัง"</string>
     <string name="add_check_head_blocked" formatted="false">"มีหนึ่งอย่างที่ต้องแก้ไขก่อน"</string>
-    <string name="add_check_head_checking" formatted="false">"กำลังตรวจสอบ\nคลังของคุณ"</string>
+    <string name="add_check_head_checking" formatted="false">"กำลังตรวจสอบ\nvault ของคุณ"</string>
     <string name="add_check_head_ready" formatted="false">"Vault ของคุณพร้อมแล้ว"</string>
     <string name="add_check_lfs_none" formatted="false">"ไม่มี"</string>
     <string name="add_check_lfs_used" formatted="false">"กำลังใช้งาน"</string>
@@ -201,7 +201,7 @@
     <string name="add_check_sub_blocked" formatted="false">"GitSync.md สามารถอ่าน repository นี้ได้แต่ไม่สามารถ push เข้าไปได้ แก้ไขบน GitHub แล้วตรวจสอบอีกครั้ง"</string>
     <string name="add_check_sub_checking" formatted="false">"กำลังตรวจสอบว่า GitSync.md ซิงค์คลัง Git นี้ได้ ก่อนที่คุณจะจ่ายเงินใดๆ"</string>
     <string name="add_check_sub_ready" formatted="false">"ทุกอย่างเรียบร้อย โคลนครั้งเดียวแล้ว Obsidian จะเปิดคลังพร้อมประวัติครบถ้วน"</string>
-    <string name="add_check_title" formatted="false">"การตรวจสอบคลัง"</string>
+    <string name="add_check_title" formatted="false">"การตรวจสอบ vault"</string>
     <string name="add_check_unknown" formatted="false">"—"</string>
     <string name="add_check_write_access" formatted="false">"สิทธิ์เขียน"</string>
     <string name="add_clone" formatted="false">"Clone"</string>
@@ -224,7 +224,7 @@
     <string name="add_clone_preparing" formatted="false">"กำลังเชื่อมต่อ"</string>
     <string name="add_clone_receiving" formatted="false">"กำลังรับวัตถุ"</string>
     <string name="add_clone_register_failed" formatted="false">"เพิ่มที่เก็บที่โคลนไม่ได้ ไฟล์ยังคงอยู่ ลองเพิ่มอีกครั้งหรือเชื่อมต่อโฟลเดอร์ของที่เก็บอีกครั้งจากที่เก็บในเครื่อง"</string>
-    <string name="add_clone_register_retry" formatted="false">"เพิ่มที่เก็บที่โคลน"</string>
+    <string name="add_clone_register_retry" formatted="false">"เพิ่มรีโพที่โคลน"</string>
     <string name="add_clone_resolving" formatted="false">"กำลังแก้ไข deltas"</string>
     <string name="add_clone_retry" formatted="false">"ลองใหม่อีกครั้ง"</string>
     <string name="add_clone_saved_default" formatted="false">"ใช้ค่าเริ่มต้นที่บันทึกไว้"</string>
@@ -242,7 +242,7 @@
     <string name="add_default_branch" formatted="false">"บรานช์เริ่มต้น"</string>
     <string name="add_done" formatted="false">"เสร็จ"</string>
     <string name="add_github_hint" formatted="false">"ใช้การเข้าสู่ระบบของบัญชี GitHub สำหรับ github.com"</string>
-    <string name="add_group_notes" formatted="false">"เหมือนกับบันทึก"</string>
+    <string name="add_group_notes" formatted="false">"ดูเหมือนโน้ต"</string>
     <string name="add_group_other" formatted="false">"อื่นๆ ทั้งหมด"</string>
     <string name="add_group_other_matching" formatted="false">"อื่นๆ ที่ตรงกัน"</string>
     <string name="add_intro" formatted="false">"นำรีโปที่คุณมีอยู่แล้วเข้ามา หรือเปลี่ยนโฟลเดอร์ให้เป็นรีโป"</string>
@@ -257,7 +257,7 @@
     <string name="add_local_add_selected" formatted="false">"เพิ่มรีโพซิทอรีที่เลือก"</string>
     <string name="add_local_added" formatted="false">"รีโพซิทอรีที่เพิ่มแล้ว"</string>
     <string name="add_local_already" formatted="false">"เพิ่มแล้ว"</string>
-    <string name="add_local_clean" formatted="false">"สะอาด"</string>
+    <string name="add_local_clean" formatted="false">"ไม่มีการเปลี่ยนแปลง"</string>
     <string name="add_local_clone_instead" formatted="false">"โคลนจาก GitHub แทน"</string>
     <string name="add_local_destination">"ปลายทาง: %1$s"</string>
     <string name="add_local_detached" formatted="false">"HEAD แยกจากบรานช์หรือยังไม่มีคอมมิตแรก"</string>
@@ -268,19 +268,19 @@
     <string name="add_local_in">"ใน %1$s"</string>
     <string name="add_local_interrupted" formatted="false">"การโคลนที่ถูกขัดจังหวะ"</string>
     <string name="add_local_interrupted_body" formatted="false">"ลองเพิ่มโคลนนี้อีกครั้งหลังจากตรวจสอบโฟลเดอร์และการเชื่อมต่อแล้ว ไฟล์ที่มีอยู่จะถูกเก็บไว้"</string>
-    <string name="add_local_intro" formatted="false">"ค้นหาสำเนางานของ Git ที่มีอยู่แล้วบนโทรศัพท์นี้ เช่นโฟลเดอร์คลัง Obsidian และเพิ่มโดยไม่ต้องโคลนอีกรอบ การลบรายการภายหลังจะเก็บไฟล์ของมันไว้"</string>
+    <string name="add_local_intro" formatted="false">"ค้นหาสำเนางานของ Git ที่มีอยู่แล้วบนโทรศัพท์นี้ เช่นโฟลเดอร์ vault Obsidian และเพิ่มโดยไม่ต้องโคลนอีกรอบ การลบรายการภายหลังจะเก็บไฟล์ของมันไว้"</string>
     <string name="add_local_none_added" formatted="false">"ยังไม่มีรีโพซิทอรีที่เพิ่ม"</string>
     <string name="add_local_none_body">"ไม่มีอะไรใน %1$s ที่มีโฟลเดอร์ .git ลองใช้โฟลเดอร์ที่แอปบันทึกของคุณใช้ หรือโคลนจาก GitHub"</string>
     <string name="add_local_none_title" formatted="false">"ไม่พบสำเนาที่ใช้งานได้"</string>
     <string name="add_local_previous" formatted="false">"เคยเพิ่มไว้"</string>
     <string name="add_local_scan_app" formatted="false">"สแกนโฟลเดอร์ของแอป"</string>
     <string name="add_local_scan_app_label" formatted="false">"โฟลเดอร์แอป"</string>
-    <string name="add_local_scan_app_sub" formatted="false">"โฟลเดอร์ GitSync.md ถูกเก็บไว้แล้ว"</string>
+    <string name="add_local_scan_app_sub" formatted="false">"โฟลเดอร์ที่ GitSync.md เก็บไว้อยู่แล้ว"</string>
     <string name="add_local_scan_device" formatted="false">"สแกนโฟลเดอร์ในอุปกรณ์"</string>
     <string name="add_local_scan_device_sub" formatted="false">"เลือกโฟลเดอร์ เช่น เอกสาร หรือ Obsidian"</string>
     <string name="add_local_scanning">"กำลังสแกน %1$s"</string>
     <string name="add_local_staged">"สำเนาชั่วคราว: %1$s"</string>
-    <string name="add_local_title" formatted="false">"คลังเก็บในเครื่อง"</string>
+    <string name="add_local_title" formatted="false">"รีโพในเครื่อง"</string>
     <string name="add_local_tracking_removed" formatted="false">"การติดตาม Git ถูกลบ · ไฟล์ยังคงอยู่"</string>
     <string name="add_local_truncated" formatted="false">"การสแกนถึงขีดจำกัดความลึกหรือจำนวนโฟลเดอร์แล้ว บางโฟลเดอร์ไม่ได้รับการสแกน"</string>
     <string name="add_location_body" formatted="false">"เลือกโฟลเดอร์อื่นเมื่อคุณโคลน หรือกำหนดค่าเริ่มต้นในการตั้งค่า"</string>
@@ -288,9 +288,9 @@
     <string name="add_location_head_muted" formatted="false">"ตำแหน่ง"</string>
     <string name="add_location_label" formatted="false">"ตำแหน่งดาวน์โหลด"</string>
     <string name="add_meta_lfs">"%1$s LFS"</string>
-    <string name="add_meta_private" formatted="false">"ลับ"</string>
+    <string name="add_meta_private" formatted="false">"ส่วนตัว"</string>
     <string name="add_meta_public" formatted="false">"สาธารณะ"</string>
-    <string name="add_more_options" formatted="false">"ชื่อ, สาขา และโฟลเดอร์"</string>
+    <string name="add_more_options" formatted="false">"ชื่อ, บรานช์ และโฟลเดอร์"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
     <string name="add_none_hint" formatted="false">"สำหรับที่เก็บสาธารณะ GitSync.md จะไม่ส่งข้อมูลรับรอง"</string>
     <string name="add_not_signed_in" formatted="false">"ไม่ได้ลงชื่อเข้า"</string>
@@ -298,12 +298,12 @@
     <string name="add_owner_starred" formatted="false">"ติดดาว"</string>
     <string name="add_owner_yours" formatted="false">"ของฉัน"</string>
     <string name="add_picker_accounts" formatted="false">"บัญชี GitHub"</string>
-    <string name="add_picker_empty_owner" formatted="false">"ยังไม่มีที่เก็บที่นี่"</string>
+    <string name="add_picker_empty_owner" formatted="false">"ยังไม่มีรีโพที่นี่"</string>
     <string name="add_picker_refresh" formatted="false">"รีเฟรช"</string>
-    <string name="add_picker_search" formatted="false">"ค้นหาที่เก็บ"</string>
-    <string name="add_picker_starred_failed" formatted="false">"ไม่สามารถโหลดที่เก็บที่คุณทำเครื่องหมายไว้"</string>
+    <string name="add_picker_search" formatted="false">"ค้นหารีโพ"</string>
+    <string name="add_picker_starred_failed" formatted="false">"ไม่สามารถโหลดรีโพที่คุณทำเครื่องหมายไว้"</string>
     <string name="add_picker_title" formatted="false">"เลือกรีโป"</string>
-    <string name="add_publish_account" formatted="false">"GitHub บัญชี"</string>
+    <string name="add_publish_account" formatted="false">"บัญชี GitHub"</string>
     <string name="add_publish_author_email" formatted="false">"อีเมลผู้เขียน"</string>
     <string name="add_publish_author_name" formatted="false">"ชื่อผู้เขียน"</string>
     <string name="add_publish_cancel" formatted="false">"ยกเลิก"</string>
@@ -328,30 +328,30 @@
     <string name="add_publish_manage_accounts" formatted="false">"จัดการบัญชี"</string>
     <string name="add_publish_message" formatted="false">"ข้อความคอมมิตเริ่มต้น"</string>
     <string name="add_publish_no_account" formatted="false">"ลงชื่อเข้าใช้ GitHub เพื่อเผยแพร่"</string>
-    <string name="add_publish_open" formatted="false">"เปิดที่เก็บ"</string>
+    <string name="add_publish_open" formatted="false">"เปิดรีโพ"</string>
     <string name="add_publish_original" formatted="false">"โฟลเดอร์เดิม"</string>
-    <string name="add_publish_phase_created" formatted="false">"สร้างคลังแล้ว รออัปโหลด"</string>
+    <string name="add_publish_phase_created" formatted="false">"สร้างรีโพแล้ว รออัปโหลด"</string>
     <string name="add_publish_phase_done" formatted="false">"เผยแพร่แล้ว"</string>
     <string name="add_publish_phase_prepared" formatted="false">"เตรียม commit ในเครื่องแล้ว"</string>
     <string name="add_publish_phase_published" formatted="false">"เผยแพร่คอมมิตแล้ว รอตั้งค่า"</string>
     <string name="add_publish_phase_review" formatted="false">"ตรวจสอบไฟล์และปลายทาง"</string>
-    <string name="add_publish_phase_unknown" formatted="false">"ต้องตรวจสอบการสร้างคลัง"</string>
+    <string name="add_publish_phase_unknown" formatted="false">"ต้องตรวจสอบการสร้างรีโพ"</string>
     <string name="add_publish_prepare" formatted="false">"เตรียมคอมมิตในเครื่อง"</string>
     <string name="add_publish_preparing" formatted="false">"กำลังเตรียม commit ในเครื่อง…"</string>
-    <string name="add_publish_private" formatted="false">"คลังส่วนตัว"</string>
+    <string name="add_publish_private" formatted="false">"รีโพส่วนตัว"</string>
     <string name="add_publish_private_off" formatted="false">"ทุกคนสามารถอ่านไฟล์ที่เลือกและประวัติได้"</string>
     <string name="add_publish_private_on" formatted="false">"เฉพาะคนที่คุณให้สิทธิ์เข้าถึงเท่านั้นที่อ่านได้"</string>
     <string name="add_publish_progress_bytes">"%1$s / %2$s · เปิดแอปค้างไว้"</string>
     <string name="add_publish_progress_keep">"%1$s · เปิดแอปค้างไว้"</string>
     <string name="add_publish_public_body" formatted="false">"ทุกคนจะสามารถอ่านไฟล์ที่คุณเผยแพร่ได้ ตรวจสอบสิ่งที่คุณเลือกสำหรับความลับ ข้อมูลส่วนตัว และไฟล์ที่คุณไม่สามารถแชร์ได้"</string>
     <string name="add_publish_public_confirm" formatted="false">"เลือกสาธารณะ"</string>
-    <string name="add_publish_public_title" formatted="false">"ทำให้คลังนี้เป็นสาธารณะหรือไม่?"</string>
+    <string name="add_publish_public_title" formatted="false">"ทำให้รีโพนี้เป็นสาธารณะหรือไม่?"</string>
     <string name="add_publish_publish" formatted="false">"เผยแพร่ไปยัง GitHub"</string>
     <string name="add_publish_reconnect" formatted="false">"เชื่อมต่อโฟลเดอร์เดิมอีกครั้ง"</string>
     <string name="add_publish_refresh" formatted="false">"รีเฟรชไฟล์"</string>
-    <string name="add_publish_registering" formatted="false">"กำลังเพิ่มที่เก็บ…"</string>
+    <string name="add_publish_registering" formatted="false">"กำลังเพิ่มรีโพ…"</string>
     <string name="add_publish_reload" formatted="false">"โหลดความคืบหน้าที่บันทึกไว้อีกครั้ง"</string>
-    <string name="add_publish_repo_name" formatted="false">"ชื่อที่เก็บ"</string>
+    <string name="add_publish_repo_name" formatted="false">"ชื่อรีโพ"</string>
     <string name="add_publish_save_review" formatted="false">"บันทึกการตรวจสอบ"</string>
     <string name="add_publish_saved_commit">"คอมมิตที่บันทึกไว้: %1$s"</string>
     <string name="add_publish_saved_progress" formatted="false">"ความคืบหน้าที่บันทึกไว้"</string>
@@ -368,7 +368,7 @@
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, เซิร์ฟเวอร์ของคุณเอง"</string>
-    <string name="add_remote_label" formatted="false">"URL จากอินเทอร์เน็ต"</string>
+    <string name="add_remote_label" formatted="false">"URL รีโมต"</string>
     <string name="add_remote_name_invalid" formatted="false">"ใช้ชื่อที่ไม่มี / หรือ \\ และไม่ใช่ “.” หรือ “..”"</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
@@ -387,7 +387,7 @@
     <string name="add_signin_head_2" formatted="false">"Git ของจริง"</string>
     <string name="add_signin_head_3" formatted="false">"สอดคล้องกันเสมอ"</string>
     <string name="add_signin_rail" formatted="false">"โทรศัพท์นี้และการประชุม GitHub ที่จุดซิงค์เดียวกัน"</string>
-    <string name="add_signin_sample" formatted="false">"ลองใช้คลังตัวอย่าง"</string>
+    <string name="add_signin_sample" formatted="false">"ลองใช้รีโพตัวอย่าง"</string>
     <string name="add_signin_sample_busy" formatted="false">"กำลังเปิดตัวอย่าง…"</string>
     <string name="add_signin_sample_hint" formatted="false">"Git จริง ออฟไลน์ ไม่ต้องใช้บัญชี"</string>
     <string name="add_signin_token" formatted="false">"โทเคนการเข้าถึงส่วนบุคคล"</string>
@@ -396,13 +396,13 @@
     <string name="add_ssh_import_key" formatted="false">"นำเข้าไฟล์กุญแจ"</string>
     <string name="add_test_clone" formatted="false">"ทดสอบและ clone"</string>
     <string name="add_test_failed_auth" formatted="false">"โฮสต์ปฏิเสธการเข้าสู่ระบบนี้ ตรวจสอบกุญแจหรือโทเค็นและการเข้าถึงรีโป"</string>
-    <string name="add_test_failed_branch">"โฮสต์ไม่มีสาขาที่ชื่อ %1$s"</string>
+    <string name="add_test_failed_branch">"โฮสต์ไม่มีบรานช์ที่ชื่อ %1$s"</string>
     <string name="add_test_failed_missing" formatted="false">"โฮสต์ไม่มีรีโปที่ที่อยู่นี้"</string>
     <string name="add_test_failed_network" formatted="false">"ไม่สามารถเข้าถึงโฮสต์ได้ ตรวจสอบที่อยู่และการเชื่อมต่อของคุณ"</string>
     <string name="add_test_host_key" formatted="false">"ยืนยันกุญแจ SSH ของโฮสต์ แล้วแตะ ทดสอบ &amp; โคลน อีกครั้ง"</string>
     <string name="add_testing" formatted="false">"กำลังทดสอบการเข้าสู่ระบบ…"</string>
     <string name="add_title" formatted="false">"เพิ่ม vault"</string>
-    <string name="add_token_body" formatted="false">"วางโทเค็น GitHub ที่มีสิทธิ์เข้าถึงที่เก็บ"</string>
+    <string name="add_token_body" formatted="false">"วางโทเค็น GitHub ที่มีสิทธิ์เข้าถึงรีโพ"</string>
     <string name="add_token_create" formatted="false">"สร้างโทเค็นบน GitHub"</string>
     <string name="add_token_hide" formatted="false">"ซ่อน"</string>
     <string name="add_token_hint" formatted="false">"โทเค็นถูกเข้ารหัสบนโทรศัพท์เครื่องนี้และส่งเฉพาะไปยังโฮสต์นี้เท่านั้น"</string>
@@ -413,10 +413,10 @@
     <string name="add_token_sign_in" formatted="false">"ลงชื่อเข้าใช้"</string>
     <string name="add_token_title" formatted="false">"โทเคนการเข้าถึงส่วนบุคคล"</string>
     <string name="add_token_user" formatted="false">"ชื่อผู้ใช้"</string>
-    <string name="add_unlock_rail">"%1$s · %2$s · ถูกตรวจแล้ว พร้อมคัดลอก"</string>
+    <string name="add_unlock_rail">"%1$s · %2$s · ตรวจแล้ว พร้อมโคลน"</string>
     <string name="add_unlock_rail_cd">"%1$s ตรวจแล้วและพร้อมคัดลอกจาก GitHub ไปยัง Obsidian"</string>
     <string name="add_unlock_rail_from" formatted="false">"GitHub"</string>
-    <string name="add_unlock_rail_plain">"%1$s · ตรวจแล้ว พร้อมคัดลอก"</string>
+    <string name="add_unlock_rail_plain">"%1$s · ตรวจแล้ว พร้อมโคลน"</string>
     <string name="add_unlock_rail_to" formatted="false">"Obsidian"</string>
     <string name="add_url_hint" formatted="false">"HTTPS, SSH, git:// หรือ owner/repo โฮสต์เอง? แตะที่กุญแจ"</string>
     <string name="add_url_key" formatted="false">"ตัวเลือกการเข้าสู่ระบบสำหรับโฮสต์อื่น"</string>
@@ -436,21 +436,21 @@
     <string name="background_binding">"เฉพาะสาขา %1$s ที่ติดตาม %2$s/%3$s การเปลี่ยนสาขา โฟลเดอร์ การเชื่อมต่อ หรือบัญชีต้องตรวจสอบใหม่"</string>
     <string name="background_changed" formatted="false">"โฟลเดอร์ สาขา หรือการเชื่อมต่อเปลี่ยนไป ตรวจสอบใหม่"</string>
     <string name="background_current" formatted="false">"อัปเดตแล้ว"</string>
-    <string name="background_empty" formatted="false">"ไม่มีที่เก็บในเครื่องที่ลงทะเบียนไว้"</string>
+    <string name="background_empty" formatted="false">"ไม่มีรีโพในเครื่องที่ลงทะเบียนไว้"</string>
     <string name="background_error" formatted="false">"ไม่สามารถทำรายการนี้ให้เสร็จได้ โหลดใหม่และตรวจสอบที่เก็บปัจจุบันกับการตั้งค่า"</string>
     <string name="background_forget" formatted="false">"ลบนโยบายที่บันทึกไว้"</string>
-    <string name="background_include" formatted="false">"รวมที่เก็บนี้"</string>
+    <string name="background_include" formatted="false">"รวมรีโพนี้"</string>
     <string name="background_never" formatted="false">"ยังไม่ได้ตรวจสอบ"</string>
-    <string name="background_pull" formatted="false">"ดึงการเปลี่ยนแปลงระยะไกลอัตโนมัติ"</string>
+    <string name="background_pull" formatted="false">"พูลการเปลี่ยนแปลงจากรีโมตอัตโนมัติ"</string>
     <string name="background_push" formatted="false">"คอมมิตและส่งการเปลี่ยนแปลงในเครื่องอัตโนมัติ"</string>
     <string name="background_push_confirm" formatted="false">"อนุญาตให้เผยแพร่อัตโนมัติไหม?"</string>
     <string name="background_push_detail" formatted="false">"GitSync.md สามารถจัดเตรียมการเปลี่ยนแปลงในเครื่อง สร้างคอมมิตด้วยตัวตนผู้เขียนของแต่ละที่เก็บ และอัปโหลดสำหรับที่เก็บที่รวมไว้ไปยังสาขาที่ตรวจสอบแล้ว แอปจะไม่บังคับส่ง ไม่รวมประวัติที่แยกจากกัน และไม่เปลี่ยนสาขา การปิดจะหยุดขั้นตอนในอนาคต แต่คอมมิตและการอัปโหลดที่เสร็จแล้วจะยังอยู่"</string>
     <string name="background_queued" formatted="false">"ขอตรวจสอบแล้ว กำลังรอ Android และการเชื่อมต่อ"</string>
     <string name="background_reload" formatted="false">"โหลดใหม่"</string>
-    <string name="background_reset" formatted="false">"รีเซ็ตการซิงค์เบื้องหลัง"</string>
+    <string name="background_reset" formatted="false">"รีเซ็ตการตั้งค่า Background Sync"</string>
     <string name="background_reset_detail" formatted="false">"การตั้งค่าการซิงค์เบื้องหลังที่อ่านไม่ได้ไม่สามารถอนุญาตให้ทำงานได้ การรีเซ็ตจะลบเฉพาะนโยบายและสถานะที่บันทึกไว้ และปิดโหมดอัตโนมัติทั้งสอง ไฟล์ในที่เก็บ บัญชี และคุณสมบัติการซิงค์อื่นจะยังคงอยู่ ตรวจสอบแต่ละที่เก็บก่อนรวมอีกครั้ง"</string>
-    <string name="background_run" formatted="false">"ตรวจสอบตอนนี้"</string>
-    <string name="background_running" formatted="false">"กำลังตรวจสอบที่เก็บ…"</string>
+    <string name="background_run" formatted="false">"รันตอนนี้"</string>
+    <string name="background_running" formatted="false">"กำลังตรวจสอบรีโพ…"</string>
     <string name="background_stop" formatted="false">"หยุดการตรวจสอบ"</string>
     <string name="background_stopped" formatted="false">"หยุดการตรวจสอบแล้ว"</string>
     <string name="background_unavailable" formatted="false">"สำเนาการทำงานนี้ไม่ได้ลงทะเบียนแล้ว เชื่อมต่อใหม่และตรวจสอบนโยบายอีกครั้ง"</string>
@@ -460,16 +460,16 @@
     <string name="background_wait_wifi" formatted="false">"กำลังรอ Wi-Fi"</string>
     <string name="background_wrong_branch" formatted="false">"สำเนาการทำงานอยู่บนสาขาอื่น กลับไปสาขาเดิมหรือตรวจสอบใหม่"</string>
     <string name="callback_action" formatted="false">"การดำเนินการที่ร้องขอ"</string>
-    <string name="callback_authorized_scope" formatted="false">"ลิงก์ที่ได้รับอนุญาตจะเรียกใช้การดำเนินการที่บันทึกไว้โดยไม่ถามอีก ลิงก์ที่เปลี่ยนแปลงหรือถูกเพิกถอนจะหยุดที่นี่ จัดการสิทธิ์ได้ใน การดำเนินการกับที่เก็บ → ลิงก์ที่ได้รับอนุญาต"</string>
+    <string name="callback_authorized_scope" formatted="false">"ลิงก์ที่ได้รับอนุญาตจะเรียกใช้การดำเนินการที่บันทึกไว้โดยไม่ถามอีก ลิงก์ที่เปลี่ยนแปลงหรือถูกเพิกถอนจะหยุดที่นี่ จัดการสิทธิ์ได้ใน การดำเนินการกับรีโพ → ลิงก์ที่ได้รับอนุญาต"</string>
     <string name="callback_auto_return" formatted="false">"กลับโดยอัตโนมัติหลังการเรียกใช้ครั้งนี้"</string>
     <string name="callback_background_attention" formatted="false">"คอลแบ็กต้องได้รับการตรวจสอบ ดูผลลัพธ์ที่บันทึกไว้ในเมนูการดำเนินการของที่เก็บ แตะเพื่อส่งผลลัพธ์ที่มีอยู่กลับ"</string>
     <string name="callback_background_busy" formatted="false">"มีการดำเนินการอื่นอยู่แล้ว คอลแบ็กนี้ไม่ได้ทำงาน ใช้ลิงก์อีกครั้งหลังจากการดำเนินการนั้นเสร็จสิ้น"</string>
     <string name="callback_background_channel" formatted="false">"การดำเนินการ callback ที่ได้รับอนุญาต"</string>
     <string name="callback_background_complete" formatted="false">"Callback เสร็จแล้ว แตะเพื่อส่งผลลัพธ์กลับไปยังแอปที่เรียกซึ่งได้รับการอนุมัติ"</string>
-    <string name="callback_background_complete_no_return" formatted="false">"Callback เสร็จแล้ว เปิด การดำเนินการกับที่เก็บ เพื่อตรวจสอบผลลัพธ์ที่บันทึกไว้"</string>
-    <string name="callback_background_consent" formatted="false">"เรียกใช้ลิงก์นี้หนึ่งครั้งต่อการใช้งานแต่ละครั้งโดยไม่เปิด GitSync.md โดยใช้คลัง สาขา และการเชื่อมต่อ/บัญชีที่บันทึกไว้ซึ่งตรวจสอบแล้ว ผลลัพธ์จะถูกบันทึกใน การดำเนินการกับที่เก็บ เมื่ออนุญาตการแจ้งเตือน ให้แตะการแจ้งเตือนเมื่อเสร็จสิ้นเพื่อส่งผลลัพธ์กลับไปยังแอปที่เรียกซึ่งได้รับการอนุมัติ โหมดนี้ไม่รองรับการกลับอัตโนมัติ หลังจากกระบวนการถูกขัดจังหวะ ให้ตรวจสอบคลังและใช้ลิงก์อีกครั้ง การดำเนินการที่ถูกขัดจังหวะจะไม่เริ่มใหม่โดยอัตโนมัติ"</string>
+    <string name="callback_background_complete_no_return" formatted="false">"Callback เสร็จแล้ว เปิด การดำเนินการกับรีโพ เพื่อตรวจสอบผลลัพธ์ที่บันทึกไว้"</string>
+    <string name="callback_background_consent" formatted="false">"เรียกใช้ลิงก์นี้หนึ่งครั้งต่อการใช้งานแต่ละครั้งโดยไม่เปิด GitSync.md โดยใช้คลัง สาขา และการเชื่อมต่อ/บัญชีที่บันทึกไว้ซึ่งตรวจสอบแล้ว ผลลัพธ์จะถูกบันทึกใน การดำเนินการกับรีโพ เมื่ออนุญาตการแจ้งเตือน ให้แตะการแจ้งเตือนเมื่อเสร็จสิ้นเพื่อส่งผลลัพธ์กลับไปยังแอปที่เรียกซึ่งได้รับการอนุมัติ โหมดนี้ไม่รองรับการกลับอัตโนมัติ หลังจากกระบวนการถูกขัดจังหวะ ให้ตรวจสอบคลังและใช้ลิงก์อีกครั้ง การดำเนินการที่ถูกขัดจังหวะจะไม่เริ่มใหม่โดยอัตโนมัติ"</string>
     <string name="callback_background_results_unavailable" formatted="false">"ไม่สามารถอ่านผลลัพธ์คอลแบ็กที่บันทึกไว้ได้ สิทธิ์จะยังเก็บแยกต่างหาก การล้างผลลัพธ์จะล้างผลลัพธ์ของทางลัดบนหน้าจอหลักด้วย"</string>
-    <string name="callback_background_return_expired" formatted="false">"ผลลัพธ์ callback นี้ไม่พร้อมใช้งานหรือการอนุญาตเปลี่ยนไป ตรวจสอบ การดำเนินการกับที่เก็บ ก่อนใช้ลิงก์อีกครั้ง"</string>
+    <string name="callback_background_return_expired" formatted="false">"ผลลัพธ์ callback นี้ไม่พร้อมใช้งานหรือการอนุญาตเปลี่ยนไป ตรวจสอบ การดำเนินการกับรีโพ ก่อนใช้ลิงก์อีกครั้ง"</string>
     <string name="callback_background_running" formatted="false">"กำลังเรียกใช้คอลแบ็กที่ได้รับอนุญาต"</string>
     <string name="callback_busy" formatted="false">"มีคำขออื่นเข้ามาขณะที่คำขอนี้เปิดอยู่ คำขอนั้นไม่ได้ถูกจัดคิวหรือเรียกใช้ โปรดทำคำขอนี้ให้เสร็จหรือปิดก่อนเปิดคำขออื่น"</string>
     <string name="callback_cancel" formatted="false">"ยกเลิกคำขอ"</string>
@@ -483,7 +483,7 @@
     <string name="callback_error" formatted="false">"คำขอต้องได้รับการตรวจสอบ"</string>
     <string name="callback_error_destination">"เมื่อเกิดข้อผิดพลาด: %1$s"</string>
     <string name="callback_expired" formatted="false">"ไม่มีคำขอที่ทำงานอยู่ หลังจากเริ่ม GitSync.md ใหม่ ให้เปิดลิงก์ callback ใหม่เพื่อตรวจสอบอีกครั้ง"</string>
-    <string name="callback_grant_consent" formatted="false">"ใครก็ตามที่มีลิงก์นี้สามารถเรียกใช้การดำเนินการและข้อความคอมมิตนี้กับที่เก็บนี้ได้โดยไม่ต้องยืนยันอีก รวมถึงการเปลี่ยนแปลงในเครื่องในอนาคต สาขา การเชื่อมต่อ บัญชี และปลายทางส่งผลลัพธ์กลับจะถูกกำหนดไว้ตายตัว เก็บลิงก์ไว้เป็นส่วนตัว คุณเพิกถอนได้ที่ การดำเนินการกับที่เก็บ → ลิงก์ที่ได้รับอนุญาต การสร้างลิงก์จะไม่เรียกใช้ Git"</string>
+    <string name="callback_grant_consent" formatted="false">"ใครก็ตามที่มีลิงก์นี้สามารถเรียกใช้การดำเนินการและข้อความคอมมิตนี้กับที่เก็บนี้ได้โดยไม่ต้องยืนยันอีก รวมถึงการเปลี่ยนแปลงในเครื่องในอนาคต สาขา การเชื่อมต่อ บัญชี และปลายทางส่งผลลัพธ์กลับจะถูกกำหนดไว้ตายตัว เก็บลิงก์ไว้เป็นส่วนตัว คุณเพิกถอนได้ที่ การดำเนินการกับรีโพ → ลิงก์ที่ได้รับอนุญาต การสร้างลิงก์จะไม่เรียกใช้ Git"</string>
     <string name="callback_grant_disabled" formatted="false">"เพิกถอนแล้ว"</string>
     <string name="callback_grant_enabled" formatted="false">"อนุญาตให้เรียกใช้ในอนาคต"</string>
     <string name="callback_grant_forget" formatted="false">"ลืมลิงก์ที่เพิกถอนแล้ว"</string>
@@ -498,11 +498,11 @@
     <string name="callback_link_copied">"คัดลอกลิงก์ที่ได้รับอนุญาต %1$s แล้ว เก็บไว้เป็นส่วนตัวและวางในการทำงานอัตโนมัติของคุณ โทเค็นของลิงก์ไม่สามารถกู้คืนได้ในภายหลัง หากจำเป็นให้สร้างลิงก์ใหม่"</string>
     <string name="callback_link_failed" formatted="false">"ไม่สามารถคัดลอกลิงก์ที่ได้รับอนุญาตได้ ตรวจสอบคลังอีกครั้งและตรวจสอบ ลิงก์ที่ได้รับอนุญาต ก่อนลองใหม่"</string>
     <string name="callback_no_destination" formatted="false">"ไม่ได้ระบุ URL สำหรับกลับ ผลลัพธ์จะอยู่ที่นี่"</string>
-    <string name="callback_preparing" formatted="false">"กำลังตรวจสอบคลังในเครื่อง…"</string>
-    <string name="callback_result_branch">"สาขา: %1$s"</string>
+    <string name="callback_preparing" formatted="false">"กำลังตรวจสอบรีโพในเครื่อง…"</string>
+    <string name="callback_result_branch">"บรานช์: %1$s"</string>
     <string name="callback_result_changes">"ไฟล์ที่เปลี่ยนแปลง: %1$s"</string>
     <string name="callback_result_commit">"คอมมิต: %1$s"</string>
-    <string name="callback_result_pulled" formatted="false">"ดึงการเปลี่ยนแปลงจากระยะไกลแล้ว"</string>
+    <string name="callback_result_pulled" formatted="false">"พูลการเปลี่ยนแปลงจากรีโมตแล้ว"</string>
     <string name="callback_result_saved" formatted="false">"บันทึกคอมมิตของคุณไว้ในเครื่องแล้ว แต่ยังไม่ได้รับการยืนยันการอัปโหลด"</string>
     <string name="callback_result_skipped" formatted="false">"ไม่มีการเปลี่ยนแปลงในเครื่องที่ต้องอัปโหลด"</string>
     <string name="callback_return" formatted="false">"ส่งผลลัพธ์กลับไปยังแอปที่เรียก"</string>
@@ -517,17 +517,17 @@
     <string name="callback_unknown_action" formatted="false">"การดำเนินการที่ไม่รู้จัก"</string>
     <string name="clone_location_reconnect" formatted="false">"ต้องเชื่อมต่อโฟลเดอร์อีกครั้ง"</string>
     <string name="clone_location_title" formatted="false">"ตำแหน่งที่โคลน"</string>
-    <string name="clone_recovery_added" formatted="false">"เพิ่มคลังที่โคลนแล้ว"</string>
+    <string name="clone_recovery_added" formatted="false">"เพิ่มรีโพที่โคลนแล้ว"</string>
     <string name="clone_recovery_cancel_failed" formatted="false">"ไม่สามารถยกเลิกการกู้คืนโคลนนี้ได้ ตรวจสอบพื้นที่เก็บข้อมูลของแอปแล้วลองอีกครั้ง ไฟล์ยังคงอยู่"</string>
     <string name="clone_recovery_cannot_dismiss" formatted="false">"รายละเอียดการกู้คืนนี้เปลี่ยนไปหรือไม่สามารถนำออกได้อย่างปลอดภัย รีเฟรชเพื่อตรวจสอบอีกครั้ง"</string>
-    <string name="clone_recovery_confirm_body" formatted="false">"การกู้คืนอัตโนมัติจะหยุดลง โฟลเดอร์คลังและการเชื่อมต่อที่บันทึกไว้จะยังอยู่ในอุปกรณ์นี้ คุณสามารถเพิ่มคลังที่เสร็จสมบูรณ์ได้จาก คลังเก็บในเครื่อง"</string>
+    <string name="clone_recovery_confirm_body" formatted="false">"การกู้คืนอัตโนมัติจะหยุดลง โฟลเดอร์คลังและการเชื่อมต่อที่บันทึกไว้จะยังอยู่ในอุปกรณ์นี้ คุณสามารถเพิ่มคลังที่เสร็จสมบูรณ์ได้จาก รีโพในเครื่อง"</string>
     <string name="clone_recovery_confirm_title" formatted="false">"ยกเลิกการกู้คืนโคลนนี้หรือไม่?"</string>
     <string name="clone_recovery_damaged" formatted="false">"ไม่สามารถอ่านรายละเอียดการกู้คืนนี้ได้ คุณสามารถยกเลิกการกู้คืนนี้และเชื่อมต่อโฟลเดอร์ที่เสร็จสมบูรณ์แล้วด้วยตนเอง"</string>
     <string name="clone_recovery_dismiss" formatted="false">"ยกเลิกการกู้คืน"</string>
     <string name="clone_recovery_dismissed" formatted="false">"ยกเลิกการกู้คืนแล้ว ไฟล์คลังและการเชื่อมต่อที่บันทึกไว้ยังคงอยู่"</string>
     <string name="clone_recovery_refresh" formatted="false">"รีเฟรชการกู้คืนโคลน"</string>
     <string name="clone_recovery_retry" formatted="false">"ลองเพิ่มโคลนอีกครั้ง"</string>
-    <string name="clone_recovery_review_needed" formatted="false">"การโคลนที่ถูกขัดจังหวะบางรายการต้องตรวจสอบใน คลังเก็บในเครื่อง ไฟล์ของรายการเหล่านั้นยังคงอยู่"</string>
+    <string name="clone_recovery_review_needed" formatted="false">"การโคลนที่ถูกขัดจังหวะบางรายการต้องตรวจสอบใน รีโพในเครื่อง ไฟล์ของรายการเหล่านั้นยังคงอยู่"</string>
     <string name="clone_recovery_unavailable" formatted="false">"การกู้คืนโคลนไม่พร้อมใช้งาน ตรวจสอบพื้นที่เก็บข้อมูลของแอปแล้วลองอีกครั้ง"</string>
     <string name="clone_recovery_unreadable" formatted="false">"อ่านข้อมูลการกู้คืนโคลนไม่ได้"</string>
     <string name="clone_registration_failed" formatted="false">"เพิ่มที่เก็บที่โคลนไม่ได้ ไฟล์ยังคงอยู่ ลองเพิ่มอีกครั้งหรือเชื่อมต่อโฟลเดอร์ของที่เก็บอีกครั้งจากที่เก็บในเครื่อง"</string>
@@ -547,7 +547,7 @@
     <string name="connection_url_credentials_body" formatted="false">"ย้ายข้อมูลรับรอง HTTPS ที่รองรับไปยังพื้นที่เก็บข้อมูลที่เข้ารหัส และนำออกจาก URL ระยะไกลของ Git โดยยังคงที่อยู่สำหรับดึงและพุชแยกกันไว้"</string>
     <string name="connection_url_credentials_migrate" formatted="false">"ย้ายข้อมูลรับรองใน URL ไปยังพื้นที่เก็บข้อมูลที่ปลอดภัย"</string>
     <string name="connection_url_credentials_preserve" formatted="false">"ข้อมูลรับรองที่ปลอดภัยซึ่งมีอยู่และการเลือกเข้าถึงแบบสาธารณะอย่างชัดเจนมีความสำคัญก่อน ชื่อผู้ใช้และโทเค็นใน URL จะไม่แสดงที่นี่"</string>
-    <string name="connection_url_credentials_title" formatted="false">"ข้อมูลรับรองใน URL ระยะไกล"</string>
+    <string name="connection_url_credentials_title" formatted="false">"ข้อมูลรับรองใน URL ของรีโมต"</string>
     <string name="connection_use_alternative" formatted="false">"ใช้ข้อมูลรับรองอื่นที่บันทึกไว้"</string>
     <string name="diagnostics_action_failed" formatted="false">"การวินิจฉัยไม่สามารถดำเนินการนี้ให้เสร็จได้ เก็บบันทึกเดิมไว้แล้ว"</string>
     <string name="diagnostics_all" formatted="false">"ทั้งหมด"</string>
@@ -564,7 +564,7 @@
     <string name="diagnostics_operation_lfs" formatted="false">"Git LFS"</string>
     <string name="diagnostics_operation_push" formatted="false">"พุช"</string>
     <string name="diagnostics_operation_rebase" formatted="false">"รีเบส"</string>
-    <string name="diagnostics_operation_revert" formatted="false">"ย้อนกลับคอมมิต"</string>
+    <string name="diagnostics_operation_revert" formatted="false">"Revert คอมมิต"</string>
     <string name="diagnostics_operation_tag" formatted="false">"แท็ก"</string>
     <string name="diagnostics_outcome_attention" formatted="false">"ต้องตรวจสอบ"</string>
     <string name="diagnostics_outcome_cancelled" formatted="false">"ยกเลิกแล้ว"</string>
@@ -576,7 +576,7 @@
     <string name="diagnostics_reason_lfs_lock" formatted="false">"การล็อก LFS บนเซิร์ฟเวอร์ขัดขวางการเผยแพร่"</string>
     <string name="diagnostics_reason_local_changes" formatted="false">"ต้องตรวจสอบการเปลี่ยนแปลงในเครื่อง"</string>
     <string name="diagnostics_reason_network" formatted="false">"การดำเนินการเครือข่ายไม่เสร็จสมบูรณ์"</string>
-    <string name="diagnostics_reason_review" formatted="false">"ต้องตรวจสอบสถานะคลัง"</string>
+    <string name="diagnostics_reason_review" formatted="false">"ต้องตรวจสอบสถานะรีโพ"</string>
     <string name="diagnostics_reason_storage" formatted="false">"ไม่สามารถเข้าถึงพื้นที่จัดเก็บได้"</string>
     <string name="diagnostics_reason_trust" formatted="false">"ต้องอนุมัติเซิร์ฟเวอร์หรือตรวจสอบความเชื่อถือ"</string>
     <string name="diagnostics_reason_unknown" formatted="false">"การดำเนินการหยุดแล้ว โปรดตรวจสอบสถานะคลังและการตั้งค่าการเชื่อมต่อ"</string>
@@ -613,7 +613,7 @@
     <string name="diff_m3_vs_last_commit">"เทียบกับคอมมิตล่าสุด %1$s"</string>
     <string name="diff_m3_vs_nothing" formatted="false">"ไฟล์ใหม่ · ยังไม่มีคอมมิต"</string>
     <string name="diff_m3_whole_file" formatted="false">"ทั้งไฟล์"</string>
-    <string name="discard_clear_staging" formatted="false">"ยกเลิกการเตรียมไฟล์"</string>
+    <string name="discard_clear_staging" formatted="false">"ยกเลิกการสเตจ"</string>
     <string name="discard_review_all" formatted="false">"การเปลี่ยนแปลงในไฟล์ที่ติดตามและไฟล์ใหม่ที่แสดงด้านล่างจะถูกทิ้งอย่างถาวร ไฟล์ที่ละเว้นจะยังคงอยู่"</string>
     <string name="discard_review_empty" formatted="false">"ไม่มีการเปลี่ยนแปลงให้ทิ้ง"</string>
     <string name="discard_review_operation" formatted="false">"การดำเนินการนี้จะยกเลิกการทำงานของ Git ที่กำลังดำเนินอยู่ด้วย"</string>
@@ -656,8 +656,8 @@
     <string name="file_renamed" formatted="false">"เปลี่ยนชื่อแล้ว"</string>
     <string name="file_save_title" formatted="false">"บันทึกการเปลี่ยนแปลงหรือไม่?"</string>
     <string name="file_saved" formatted="false">"บันทึกแล้ว"</string>
-    <string name="filehistory_m3_commits" formatted="false">"คำสั่งยืนยัน"</string>
-    <string name="filehistory_m3_empty" formatted="false">"ยังไม่มีคำสั่งยืนยันใดรวมไฟล์นี้"</string>
+    <string name="filehistory_m3_commits" formatted="false">"คอมมิต"</string>
+    <string name="filehistory_m3_empty" formatted="false">"ยังไม่มีคอมมิตใดที่มีไฟล์นี้"</string>
     <string name="filehistory_m3_load_failed" formatted="false">"ไม่สามารถอ่านประวัติของไฟล์นี้ได้"</string>
     <string name="filehistory_m3_meta">"%1$s · %2$s · %3$s"</string>
     <string name="filehistory_m3_subtitle">"ประวัติ · %1$s"</string>
@@ -665,10 +665,10 @@
     <string name="files_hide_hidden" formatted="false">"ซ่อนไฟล์ที่ซ่อน"</string>
     <string name="files_m3_actions_for">"การทำงานสำหรับ %1$s"</string>
     <string name="files_m3_age_days">"%1$d วันที่แล้ว"</string>
-    <string name="files_m3_age_hours">"%1$dที่ผ่านมา h"</string>
-    <string name="files_m3_age_minutes">"%1$dm ที่ผ่านมา"</string>
+    <string name="files_m3_age_hours">"%1$d ชั่วโมงที่แล้ว"</string>
+    <string name="files_m3_age_minutes">"%1$d นาทีที่แล้ว"</string>
     <string name="files_m3_age_months">"%1$d เดือนที่แล้ว"</string>
-    <string name="files_m3_age_now" formatted="false">"เพิ่งได้รับ"</string>
+    <string name="files_m3_age_now" formatted="false">"เมื่อสักครู่"</string>
     <string name="files_m3_age_weeks">"%1$d สัปดาห์ที่แล้ว"</string>
     <string name="files_m3_age_years">"%1$d ปีที่แล้ว"</string>
     <string name="files_m3_check_for_changes" formatted="false">"ตรวจหาการเปลี่ยนแปลง"</string>
@@ -676,7 +676,7 @@
     <string name="files_m3_delete_folder_body" formatted="false">"ที่นี่สามารถลบได้เฉพาะโฟลเดอร์ว่างเท่านั้น"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"ลบโฟลเดอร์หรือไม่?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
-    <string name="files_m3_fetch_cd">"ดึง %1$s จากระยะไกล"</string>
+    <string name="files_m3_fetch_cd">"ดึง %1$s จากรีโมต"</string>
     <string name="files_m3_fetch_failed" formatted="false">"ไม่สามารถดึงไฟล์นี้จากระยะไกลได้ ตรวจสอบการเชื่อมต่อและการเข้าสู่ระบบ จากนั้นลองอีกครั้ง"</string>
     <string name="files_m3_fetched">"ดึง %1$s เรียบร้อย"</string>
     <string name="files_m3_folder_path" formatted="false">"เส้นทางโฟลเดอร์"</string>
@@ -704,9 +704,9 @@
     <string name="git_m3_abort" formatted="false">"ยกเลิก"</string>
     <string name="git_m3_abort_merge" formatted="false">"ยกเลิก merge"</string>
     <string name="git_m3_abort_merge_body">"วาง %1$s กลับไปที่เดิมก่อนการรวม การเลือกที่ทำไว้ทั้งหมดจะถูกทิ้ง"</string>
-    <string name="git_m3_abort_merge_title" formatted="false">"ยกเลิกการรวมนี้หรือไม่?"</string>
+    <string name="git_m3_abort_merge_title" formatted="false">"ยกเลิกการเมิร์จนี้หรือไม่?"</string>
     <string name="git_m3_abort_rebase_ask" formatted="false">"ยกเลิกรีเบส…"</string>
-    <string name="git_m3_access_github" formatted="false">"GitHub ระบบเข้าสู่ระบบ"</string>
+    <string name="git_m3_access_github" formatted="false">"การลงชื่อเข้าใช้ GitHub"</string>
     <string name="git_m3_access_https" formatted="false">"HTTPS"</string>
     <string name="git_m3_access_local" formatted="false">"โฟลเดอร์ภายในเครื่อง"</string>
     <string name="git_m3_access_ssh" formatted="false">"SSH คีย์"</string>
@@ -714,12 +714,12 @@
     <string name="git_m3_age_hours">"%1$dh"</string>
     <string name="git_m3_age_minutes">"%1$dm"</string>
     <string name="git_m3_ago_days">"%1$d วันที่แล้ว"</string>
-    <string name="git_m3_ago_hours">"%1$dที่ผ่านมา h"</string>
-    <string name="git_m3_ago_minutes">"%1$dm ที่ผ่านมา"</string>
-    <string name="git_m3_ago_now" formatted="false">"เพิ่งได้รับ"</string>
+    <string name="git_m3_ago_hours">"%1$d ชั่วโมงที่แล้ว"</string>
+    <string name="git_m3_ago_minutes">"%1$d นาทีที่แล้ว"</string>
+    <string name="git_m3_ago_now" formatted="false">"เมื่อสักครู่"</string>
     <string name="git_m3_ahead">"นำหน้า %1$d"</string>
     <string name="git_m3_annotated" formatted="false">"มีหมายเหตุ"</string>
-    <string name="git_m3_applied_toast">"ใช้ %1$s แล้ว กองเก็บยังคงถูกบันทึกอยู่"</string>
+    <string name="git_m3_applied_toast">"ใช้ %1$s แล้ว stash ยังคงถูกบันทึกอยู่"</string>
     <string name="git_m3_apply" formatted="false">"ใช้"</string>
     <string name="git_m3_apply_help" formatted="false">"นำการเปลี่ยนแปลงกลับมาและเก็บกองเก็บไว้"</string>
     <string name="git_m3_back_to_remote" formatted="false">"กลับไปที่ Remote"</string>
@@ -732,10 +732,10 @@
     <string name="git_m3_both_moved_body">"ดึงเฉพาะ fast-forwards ดังนั้นจึงไม่สามารถรวมเหล่านี้ได้ การรวมจะเก็บประวัติทั้งสองไว้ การ Rebase จะวาง commit %1$d ของคุณไว้ด้านบน"</string>
     <string name="git_m3_both_moved_headline" formatted="false">"remote เปลี่ยนไประหว่างที่คุณเขียน"</string>
     <string name="git_m3_both_sides_edited" formatted="false">"ทั้งสองฝั่งแก้ไขไฟล์นี้"</string>
-    <string name="git_m3_branch_name" formatted="false">"ชื่อสาขา"</string>
+    <string name="git_m3_branch_name" formatted="false">"ชื่อบรานช์"</string>
     <string name="git_m3_branch_placeholder" formatted="false">"เช่น draft/winter"</string>
-    <string name="git_m3_branches" formatted="false">"สาขา"</string>
-    <string name="git_m3_branches_stashes_tags" formatted="false">"สาขา กองเก็บ และแท็ก"</string>
+    <string name="git_m3_branches" formatted="false">"บรานช์"</string>
+    <string name="git_m3_branches_stashes_tags" formatted="false">"บรานช์ stash และแท็ก"</string>
     <string name="git_m3_cancel" formatted="false">"ยกเลิก"</string>
     <string name="git_m3_cant_switch_note" formatted="false">"ไฟล์ที่ไม่ถูกติดตามซึ่งสาขาอื่นจะเขียนทับก็ขัดขวางการสลับเช่นกัน ยังไม่มีอะไรเปลี่ยนแปลง"</string>
     <string name="git_m3_cant_switch_title" formatted="false">"ยังไม่สามารถสลับได้"</string>
@@ -751,11 +751,11 @@
     <string name="git_m3_create" formatted="false">"สร้าง"</string>
     <string name="git_m3_create_tag" formatted="false">"สร้างแท็ก"</string>
     <string name="git_m3_current" formatted="false">"ปัจจุบัน"</string>
-    <string name="git_m3_current_branch" formatted="false">"สาขาปัจจุบัน"</string>
+    <string name="git_m3_current_branch" formatted="false">"บรานช์ปัจจุบัน"</string>
     <string name="git_m3_delete" formatted="false">"ลบ"</string>
     <string name="git_m3_delete_branch_body">"ลบ %1$s บนโทรศัพท์นี้ GitHub ไม่ถูกแตะต้อง"</string>
-    <string name="git_m3_delete_branch_cd">"ลบสาขา %1$s"</string>
-    <string name="git_m3_delete_branch_title" formatted="false">"ลบสาขาไหม"</string>
+    <string name="git_m3_delete_branch_cd">"ลบบรานช์ %1$s"</string>
+    <string name="git_m3_delete_branch_title" formatted="false">"ลบบรานช์ไหม"</string>
     <string name="git_m3_delete_files_sub" formatted="false">"ลบโฟลเดอร์ออกจากโทรศัพท์นี้"</string>
     <string name="git_m3_delete_force" formatted="false">"บังคับ"</string>
     <string name="git_m3_delete_force_help" formatted="false">"ลบสาขาอย่างบังคับแม้ว่าคอมมิตของมันจะไม่ถูกรวมเข้าด้วยกันแล้ว พวกมันอาจสูญหายได้"</string>
@@ -780,12 +780,12 @@
     <string name="git_m3_edited_ago">"แก้ไข %1$s"</string>
     <string name="git_m3_edited_here_deleted_there" formatted="false">"โทรศัพท์เครื่องนี้แก้ไขแล้ว ฝั่งตรงข้ามลบออก"</string>
     <string name="git_m3_fetch_again" formatted="false">"ดึงใหม่อีกครั้ง"</string>
-    <string name="git_m3_fetch_and_push">"ดึงและผลัก: %1$s"</string>
+    <string name="git_m3_fetch_and_push">"ดึงและพุช: %1$s"</string>
     <string name="git_m3_fetch_hint" formatted="false">"เพื่อดูสาขาใหม่ที่ถูกส่งมาจากอุปกรณ์อื่นของคุณ"</string>
     <string name="git_m3_fetch_review_again" formatted="false">"ดึงข้อมูลและตรวจสอบอีกครั้ง"</string>
     <string name="git_m3_fetch_sub" formatted="false">"ตรวจสอบ GitHub สำหรับคอมมิตใหม่"</string>
     <string name="git_m3_fetched">"fetch แล้ว %1$s"</string>
-    <string name="git_m3_finishing_merge" formatted="false">"กำลังทำการรวมเสร็จ…"</string>
+    <string name="git_m3_finishing_merge" formatted="false">"กำลังทำเมิร์จให้เสร็จ…"</string>
     <string name="git_m3_folder_location" formatted="false">"โฟลเดอร์และตำแหน่งของมัน"</string>
     <string name="git_m3_from" formatted="false">"จาก"</string>
     <string name="git_m3_from_remote">"↓%1$d จาก remote"</string>
@@ -795,51 +795,51 @@
     <string name="git_m3_hand_edited_ready" formatted="false">"แก้ไขด้วยมือ ใช้ไฟล์ที่คุณแก้ไข หรือเลือกฝั่งใดฝั่งหนึ่งเพื่อแทนที่"</string>
     <string name="git_m3_how" formatted="false">"วิธี"</string>
     <string name="git_m3_in_sync" formatted="false">"ซิงค์แล้ว"</string>
-    <string name="git_m3_in_sync_headline" formatted="false">"โทรศัพท์นี้ตรงกับระยะไกล"</string>
+    <string name="git_m3_in_sync_headline" formatted="false">"โทรศัพท์นี้ตรงกับรีโมต"</string>
     <string name="git_m3_in_the_way" formatted="false">"ขวางทาง"</string>
-    <string name="git_m3_in_this_vault" formatted="false">"ในตู้นี้"</string>
-    <string name="git_m3_its_remotes" formatted="false">"ระยะไกลของมัน"</string>
+    <string name="git_m3_in_this_vault" formatted="false">"ใน vault นี้"</string>
+    <string name="git_m3_its_remotes" formatted="false">"รีโมตของมัน"</string>
     <string name="git_m3_keep_backup" formatted="false">"เก็บสำรองที่ยืนยันแล้ว"</string>
     <string name="git_m3_keep_backup_sub" formatted="false">"สำเนาและ ZIP ของโฟลเดอร์ .git"</string>
     <string name="git_m3_keep_both" formatted="false">"เก็บทั้งสอง"</string>
     <string name="git_m3_kept_edit" formatted="false">"แก้ไขด้วยมือแล้ว"</string>
-    <string name="git_m3_kept_local" formatted="false">"เก็บการคอมมิตท้องถิ่นที่เล่นใหม่"</string>
-    <string name="git_m3_kept_upstream" formatted="false">"เก็บเวอร์ชันจากต้นทาง"</string>
+    <string name="git_m3_kept_local" formatted="false">"เก็บคอมมิตในเครื่องที่เล่นซ้ำไว้"</string>
+    <string name="git_m3_kept_upstream" formatted="false">"เก็บเวอร์ชัน upstream ไว้"</string>
     <string name="git_m3_lfs" formatted="false">"ไฟล์ขนาดใหญ่ (LFS)"</string>
     <string name="git_m3_lfs_none" formatted="false">"ไม่ได้ใช้"</string>
     <string name="git_m3_lfs_value">"%1$s · %2$d ถูกล็อก"</string>
     <string name="git_m3_light" formatted="false">"เบา"</string>
     <string name="git_m3_local_only" formatted="false">"ในเครื่องเท่านั้น"</string>
-    <string name="git_m3_manage_vault" formatted="false">"จัดการตู้เก็บของ"</string>
+    <string name="git_m3_manage_vault" formatted="false">"จัดการ vault"</string>
     <string name="git_m3_marker_end" formatted="false">"สิ้นสุดทั้งสองเวอร์ชัน"</string>
     <string name="git_m3_marker_ours" formatted="false">"เวอร์ชันของโทรศัพท์นี้"</string>
     <string name="git_m3_marker_theirs">"เวอร์ชันของ %1$s"</string>
-    <string name="git_m3_merge" formatted="false">"รวม"</string>
-    <string name="git_m3_merge_and_push" formatted="false">"ผสานและพุช"</string>
-    <string name="git_m3_merge_author">"ผู้เขียนการรวม: %1$s"</string>
+    <string name="git_m3_merge" formatted="false">"เมิร์จ"</string>
+    <string name="git_m3_merge_and_push" formatted="false">"เมิร์จและพุช"</string>
+    <string name="git_m3_merge_author">"ผู้เขียนการเมิร์จ: %1$s"</string>
     <string name="git_m3_merge_both_body" formatted="false">"การคอมมิตของคุณเก็บ ID ของมันไว้ เนื่องจากทั้งสองฝ่ายมีการเคลื่อนที่ นี่จึงสร้างการคอมมิตแบบรวม ไฟล์ที่แก้ไขทั้งสองฝ่ายอาจต้องให้คุณเลือก"</string>
     <string name="git_m3_merge_current_body" formatted="false">"ทั้งสองฝ่ายตรงกัน ไม่มีอะไรต้องรวม"</string>
     <string name="git_m3_merge_ff_body" formatted="false">"มีเพียงระยะไกลเคลื่อนที่ ดังนั้นนี่จึงเป็นการเดินหน้าเร็วของสาขาของคุณ ไม่มีการคอมมิตใหม่"</string>
-    <string name="git_m3_merge_in_progress" formatted="false">"กำลังรวมอยู่"</string>
-    <string name="git_m3_merge_into">"รวมเข้ากับ %1$s"</string>
-    <string name="git_m3_merge_locally" formatted="false">"ผสานในเครื่อง"</string>
+    <string name="git_m3_merge_in_progress" formatted="false">"กำลังเมิร์จอยู่"</string>
+    <string name="git_m3_merge_into">"เมิร์จเข้ากับ %1$s"</string>
+    <string name="git_m3_merge_locally" formatted="false">"เมิร์จในเครื่อง"</string>
     <string name="git_m3_merge_message">"Merge %1$s"</string>
     <string name="git_m3_merge_named">"Merge %1$s"</string>
     <string name="git_m3_merge_pause_note" formatted="false">"หากทั้งสองสาขาได้แก้ไขไฟล์เดียวกัน การรวมจะหยุดชั่วคราวเพื่อให้คุณเลือกสิ่งที่จะเก็บใน Git"</string>
     <string name="git_m3_merge_push_body">"อัปเดต %1$s ด้วย %2$s จากนั้นส่งไปที่ %3$s ความขัดแย้งจะหยุดการส่ง หากระยะไกลไม่ยืนยัน การรวมจะยังคงอยู่บนโทรศัพท์เครื่องนี้และคุณสามารถลองใหม่ได้"</string>
     <string name="git_m3_merge_push_only_body" formatted="false">"ไม่มีอะไรใหม่บนระยะไกล การรวมและส่งจะส่งคอมมิตของคุณ"</string>
-    <string name="git_m3_merge_push_title" formatted="false">"รวมและส่ง?"</string>
+    <string name="git_m3_merge_push_title" formatted="false">"เมิร์จและพุชหรือไม่?"</string>
     <string name="git_m3_merge_ready" formatted="false">"แก้ไขความขัดแย้งทั้งหมดแล้ว เสร็จสิ้นการรวม"</string>
     <string name="git_m3_merge_reviewing" formatted="false">"กำลังดึงและตรวจสอบสิ่งที่มีจากระยะไกล…"</string>
-    <string name="git_m3_merge_sub" formatted="false">"ดึง ตรวจสอบ แล้วรวม"</string>
-    <string name="git_m3_merging">"%1$s · กำลังรวม %2$s"</string>
+    <string name="git_m3_merge_sub" formatted="false">"ดึง ตรวจสอบ แล้วเมิร์จ"</string>
+    <string name="git_m3_merging">"%1$s · กำลังเมิร์จ %2$s"</string>
     <string name="git_m3_message_optional" formatted="false">"ข้อความ (ไม่บังคับ)"</string>
     <string name="git_m3_more_files">"%1$d เพิ่มเติม"</string>
-    <string name="git_m3_move_repository" formatted="false">"ย้ายคลังเก็บ"</string>
+    <string name="git_m3_move_repository" formatted="false">"ย้ายรีโพ"</string>
     <string name="git_m3_move_sub" formatted="false">"เลือกโฟลเดอร์ใหม่"</string>
     <string name="git_m3_never_fetched" formatted="false">"ยังไม่ได้ดึงข้อมูล"</string>
-    <string name="git_m3_new_branch" formatted="false">"สาขาใหม่"</string>
-    <string name="git_m3_new_on_remote" formatted="false">"ใหม่บนระยะไกล"</string>
+    <string name="git_m3_new_branch" formatted="false">"บรานช์ใหม่"</string>
+    <string name="git_m3_new_on_remote" formatted="false">"ใหม่บนรีโมต"</string>
     <string name="git_m3_new_on_remote_body">"ดึง fast-forwards %1$s ให้ตรงกัน ไม่มีข้อมูลใดบนโทรศัพท์เครื่องนี้สูญหาย"</string>
     <string name="git_m3_new_on_remote_headline" formatted="false">"รีโมตมีคอมมิตที่คุณยังไม่มี"</string>
     <string name="git_m3_new_tag" formatted="false">"แท็กใหม่"</string>
@@ -855,28 +855,28 @@
     <string name="git_m3_not_tracked">"%1$s · ไม่ได้ติดตาม"</string>
     <string name="git_m3_notes_attachments_any" formatted="false">"โน้ตและไฟล์แนบของคุณ"</string>
     <string name="git_m3_nothing_new">"ไม่มีอะไรที่ %1$s ไม่มี"</string>
-    <string name="git_m3_nothing_to_stash" formatted="false">"ไม่มีอะไรให้จัดเก็บชั่วคราว"</string>
+    <string name="git_m3_nothing_to_stash" formatted="false">"ไม่มีอะไรให้ stash"</string>
     <string name="git_m3_nothing_to_stash_body" formatted="false">"ไม่มีการเปลี่ยนแปลงในเครื่องนี้ แก้ไขโน้ตแล้วกลับมาที่นี่เพื่อจัดวาง"</string>
     <string name="git_m3_ok" formatted="false">"ตกลง"</string>
     <string name="git_m3_on_this_phone" formatted="false">"ในโทรศัพท์นี้"</string>
     <string name="git_m3_only_on">"เฉพาะบน %1$s"</string>
     <string name="git_m3_open" formatted="false">"เปิด"</string>
     <string name="git_m3_open_rebase" formatted="false">"เปิดการรีเบส"</string>
-    <string name="git_m3_open_sub" formatted="false">"กลับไปที่ตู้เก็บ"</string>
+    <string name="git_m3_open_sub" formatted="false">"กลับไปที่ vault"</string>
     <string name="git_m3_plain_folder">"%1$s ตอนนี้เป็นโฟลเดอร์ธรรมดา"</string>
     <string name="git_m3_plain_folder_body" formatted="false">"โน้ตของคุณยังอยู่ที่เดิม GitSync.md ไม่ซิงค์โฟลเดอร์นี้อีกต่อไป"</string>
-    <string name="git_m3_pop" formatted="false">"ดึงออก"</string>
+    <string name="git_m3_pop" formatted="false">"Pop"</string>
     <string name="git_m3_pop_help" formatted="false">"นำการเปลี่ยนแปลงกลับมาและลบการจัดเก็บชั่วคราวออก"</string>
-    <string name="git_m3_popped_toast">"ดึง %1$s ออกมา การแก้ไขของคุณกลับมาแล้ว"</string>
+    <string name="git_m3_popped_toast">"Pop %1$s แล้ว การเปลี่ยนแปลงของคุณกลับมาแล้ว"</string>
     <string name="git_m3_previously_added" formatted="false">"เคยเพิ่มไว้"</string>
-    <string name="git_m3_pull_n">"ดึง ↓%1$d"</string>
+    <string name="git_m3_pull_n">"พูล ↓%1$d"</string>
     <string name="git_m3_pull_sub" formatted="false">"Fast-forward เท่านั้น"</string>
     <string name="git_m3_pull_sub_blocked" formatted="false">"ทำได้เฉพาะแบบ fast-forward ตอนนี้ทำไม่ได้: ทั้งสองฝั่งมีการเคลื่อนไหว"</string>
-    <string name="git_m3_pulls_from">"%1$s ดึงมาจากและส่งไปที่"</string>
+    <string name="git_m3_pulls_from">"%1$s พูลจากและพุชไปที่"</string>
     <string name="git_m3_push" formatted="false">"พุช"</string>
-    <string name="git_m3_push_n">"ส่ง ↑%1$d"</string>
-    <string name="git_m3_push_tag_cd">"ส่ง %1$s ไปยัง GitHub"</string>
-    <string name="git_m3_push_to">"ส่งไปยัง %1$s"</string>
+    <string name="git_m3_push_n">"พุช ↑%1$d"</string>
+    <string name="git_m3_push_tag_cd">"พุช %1$s ไปยัง GitHub"</string>
+    <string name="git_m3_push_to">"พุชไปยัง %1$s"</string>
     <string name="git_m3_ready_to_push" formatted="false">"พร้อม push"</string>
     <string name="git_m3_ready_to_push_body">"การส่งจะส่งการ commit ของคุณ %1$d ไม่มีอะไรเปลี่ยนแปลงบน remote จนกว่ามันจะยอมรับ"</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"Remote ยังไม่ได้เห็น commit ของคุณ"</string>
@@ -903,31 +903,31 @@
     <string name="git_m3_rebase_sub" formatted="false">"เล่น commit ของคุณใหม่ด้านบน · ดำเนินการต่อ rebase"</string>
     <string name="git_m3_rebase_theirs">"ใหม่บน %1$s · %2$d"</string>
     <string name="git_m3_rebase_yours">"commit ของคุณที่จะเล่นซ้ำ · %1$d"</string>
-    <string name="git_m3_refresh_branches" formatted="false">"รีเฟรชสาขา"</string>
+    <string name="git_m3_refresh_branches" formatted="false">"รีเฟรชบรานช์"</string>
     <string name="git_m3_remote" formatted="false">"Remote"</string>
-    <string name="git_m3_remote_access">"ดึงและส่ง · %1$s"</string>
+    <string name="git_m3_remote_access">"ดึงและพุช · %1$s"</string>
     <string name="git_m3_remote_pill" formatted="false">"remote"</string>
     <string name="git_m3_remote_reading" formatted="false">"กำลังอ่านรีโมทของ vault นี้…"</string>
-    <string name="git_m3_remove" formatted="false">"ลบ"</string>
+    <string name="git_m3_remove" formatted="false">"นำออก"</string>
     <string name="git_m3_remove_from_app" formatted="false">"นำออกจากแอป"</string>
     <string name="git_m3_remove_from_app_body" formatted="false">"โฟลเดอร์และประวัติ Git ของมันจะอยู่บนโทรศัพท์นี้ เพิ่มกลับได้ทุกเมื่อ."</string>
     <string name="git_m3_remove_from_app_sub" formatted="false">"เก็บไฟล์และ Git. เพิ่มกลับได้ทุกเมื่อ."</string>
-    <string name="git_m3_remove_from_app_title">"ลบ %1$s ออกจากแอป?"</string>
+    <string name="git_m3_remove_from_app_title">"นำ %1$s ออกจากแอป?"</string>
     <string name="git_m3_remove_tracking_sub" formatted="false">"เก็บไฟล์ของคุณ นำ Git ออกจากโฟลเดอร์นี้"</string>
     <string name="git_m3_replayed_commit" formatted="false">"commit ที่เล่นซ้ำแล้ว"</string>
     <string name="git_m3_replayed_label">"เล่นซ้ำการคอมมิตในเครื่อง · %1$s"</string>
-    <string name="git_m3_resolve" formatted="false">"แก้ไข"</string>
+    <string name="git_m3_resolve" formatted="false">"แก้ข้อขัดแย้ง"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"แก้ไขความขัดแย้ง"</string>
-    <string name="git_m3_result_current" formatted="false">"ไม่มีสิ่งใหม่ที่จะรวม"</string>
+    <string name="git_m3_result_current" formatted="false">"ไม่มีอะไรใหม่ให้เมิร์จ"</string>
     <string name="git_m3_result_current_kicker" formatted="false">"อัปเดตแล้ว"</string>
     <string name="git_m3_result_local_only" formatted="false">"ผลลัพธ์อยู่เฉพาะในโทรศัพท์เครื่องนี้เท่านั้น ดันเมื่อต้องการ"</string>
     <string name="git_m3_result_merged" formatted="false">"รวมการเปลี่ยนแปลงของอีกฝั่งแล้ว"</string>
-    <string name="git_m3_result_merged_kicker" formatted="false">"ผสานแล้ว"</string>
+    <string name="git_m3_result_merged_kicker" formatted="false">"เมิร์จแล้ว"</string>
     <string name="git_m3_result_push_confirmed" formatted="false">"GitHub ยอมรับการคอมมิตนี้แล้ว"</string>
     <string name="git_m3_result_push_unconfirmed" formatted="false">"ระยะไกลไม่ได้ยืนยันการดัน ลองใหม่จะส่งคอมมิตเดียวกันโดยไม่รวมอีกครั้ง"</string>
-    <string name="git_m3_result_saved_locally" formatted="false">"บันทึกคอมมิตผสานในเครื่องแล้ว"</string>
-    <string name="git_m3_result_unconfirmed" formatted="false">"บันทึกที่นี่แล้ว การดันยังไม่เสร็จ"</string>
-    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"รวม · ยังไม่ได้ส่ง"</string>
+    <string name="git_m3_result_saved_locally" formatted="false">"บันทึกคอมมิตเมิร์จในเครื่องแล้ว"</string>
+    <string name="git_m3_result_unconfirmed" formatted="false">"บันทึกที่นี่แล้ว การพุชยังไม่เสร็จ"</string>
+    <string name="git_m3_result_unconfirmed_kicker" formatted="false">"เมิร์จแล้ว · ยังไม่ได้พุช"</string>
     <string name="git_m3_retry_blocked" formatted="false">"ลองคอมมิตที่ถูกบล็อกอีกครั้ง"</string>
     <string name="git_m3_retry_push" formatted="false">"ลองพุชคอมมิตที่บันทึกไว้อีกครั้ง"</string>
     <string name="git_m3_return_to_git" formatted="false">"กลับไปที่ Git"</string>
@@ -940,9 +940,9 @@
     <string name="git_m3_show_more">"แสดง %1$d เพิ่มเติม"</string>
     <string name="git_m3_skip_commit" formatted="false">"ข้าม commit"</string>
     <string name="git_m3_skip_commit_ask" formatted="false">"ข้าม commit…"</string>
-    <string name="git_m3_staged" formatted="false">"จัดเตรียมแล้ว"</string>
+    <string name="git_m3_staged" formatted="false">"สเตจแล้ว"</string>
     <string name="git_m3_starts_from">"เริ่มจาก %1$s บน %2$s · คุณอยู่ที่ %2$s"</string>
-    <string name="git_m3_stash_changes" formatted="false">"เก็บการเปลี่ยนแปลง"</string>
+    <string name="git_m3_stash_changes" formatted="false">"stash การเปลี่ยนแปลง"</string>
     <string name="git_m3_stash_explain">"การเก็บจะเก็บไว้และรีเซ็ตไฟล์ของคุณไปที่ %1$s. นำกลับมาเมื่อไหรก็ได้"</string>
     <string name="git_m3_stash_local_note" formatted="false">"การเก็บจะอยู่บนโทรศัพท์นี้ ไม่เคยถูกส่งไปยัง GitHub"</string>
     <string name="git_m3_stash_on">"บน %1$s"</string>
@@ -963,7 +963,7 @@
     <string name="git_m3_tag_kind_help" formatted="false">"เมื่อมีข้อความจะเป็นแบบ annotated ทิ้งว่างไว้เพื่อเป็น light tag"</string>
     <string name="git_m3_tag_name" formatted="false">"ชื่อ tag"</string>
     <string name="git_m3_tag_name_invalid" formatted="false">"ป้อนชื่อแท็ก Git ที่ถูกต้อง"</string>
-    <string name="git_m3_tag_pushed">"ดัน %1$s ไปแล้ว"</string>
+    <string name="git_m3_tag_pushed">"พุช %1$s แล้ว"</string>
     <string name="git_m3_tag_target">"บน %1$s · ล่าสุดบน %2$s"</string>
     <string name="git_m3_tags" formatted="false">"แท็ก"</string>
     <string name="git_m3_tags_note" formatted="false">"Commit &amp; push จะไม่ส่ง tags ดันแต่ละ tag เมื่อคุณต้องการให้มันอยู่บน GitHub การลบจะลบ tag จากโทรศัพท์นี้เท่านั้น"</string>
@@ -980,7 +980,7 @@
     <string name="git_m3_tracking_removed_kept" formatted="false">"นำการติดตาม Git ออกแล้ว · เก็บไฟล์ทำงานไว้"</string>
     <string name="git_m3_tracking_review_body" formatted="false">"ไฟล์ของคุณยังคงอยู่ที่เดิม สำเนาประวัติของ Git ถูกเอาออกจากโฟลเดอร์นี้"</string>
     <string name="git_m3_tracking_stale" formatted="false">"โฟลเดอร์มีการเปลี่ยนแปลงตั้งแต่คุณตรวจสอบ ยกเลิกและตรวจสอบอีกครั้ง"</string>
-    <string name="git_m3_uncommitted_plain_any" formatted="false">"การแก้ไขที่ยังไม่ได้ยืนยัน เป็นไฟล์ธรรมดา"</string>
+    <string name="git_m3_uncommitted_plain_any" formatted="false">"การแก้ไขที่ยังไม่ได้คอมมิต เป็นไฟล์ธรรมดา"</string>
     <string name="git_m3_unresolved" formatted="false">"ยังไม่แก้ไข"</string>
     <string name="git_m3_update" formatted="false">"อัปเดต"</string>
     <string name="git_m3_upstream_body">"เลือกว่าจะให้ %1$s ดึงจากและส่งไปที่ไหน ไฟล์ การคอมมิต และการเชื่อมต่อที่บันทึกไว้ยังคงเหมือนเดิม"</string>
@@ -1018,7 +1018,7 @@
     <string name="gitops_conflict_changed_draft" formatted="false">"ข้อขัดแย้งเปลี่ยนไปแล้ว ฉบับร่างของคุณยังแสดงอยู่ คัดลอกข้อความที่ต้องการเก็บไว้ แล้วปิดและตรวจสอบข้อขัดแย้งปัจจุบัน"</string>
     <string name="gitops_conflict_not_resolved" formatted="false">"ไม่สามารถแก้ไขข้อขัดแย้งได้"</string>
     <string name="gitops_conflicts_changed" formatted="false">"ข้อขัดแย้งเปลี่ยนไปแล้ว รีเฟรชก่อนแก้ไข"</string>
-    <string name="gitops_conflicts_refresh_failed" formatted="false">"ไม่สามารถรีเฟรชข้อขัดแย้งในการรวมได้"</string>
+    <string name="gitops_conflicts_refresh_failed" formatted="false">"ไม่สามารถรีเฟรชข้อขัดแย้งจากการเมิร์จได้"</string>
     <string name="gitops_conflicts_remain" formatted="false">"ยังมีข้อขัดแย้งบางรายการที่ไม่ได้แก้ไข ตรวจสอบรายการข้อขัดแย้งที่รีเฟรชแล้ว"</string>
     <string name="gitops_file_diff_load_failed" formatted="false">"โหลด diff ของไฟล์ไม่สำเร็จ"</string>
     <string name="gitops_history_action_failed" formatted="false">"Git ไม่สามารถดำเนินการกับประวัตินี้ให้เสร็จสิ้นได้"</string>
@@ -1032,10 +1032,10 @@
     <string name="gitops_lfs_locks_check_failed" formatted="false">"ไม่สามารถตรวจสอบล็อกบนเซิร์ฟเวอร์ได้ รีเฟรชก่อนการเปลี่ยนแปลงครั้งถัดไป"</string>
     <string name="gitops_lfs_locks_denied" formatted="false">"เซิร์ฟเวอร์ปฏิเสธการเข้าถึงรายการล็อก ตรวจสอบการเชื่อมต่อที่เก็บและสิทธิ์การพุช"</string>
     <string name="gitops_lfs_locks_unavailable" formatted="false">"ไม่สามารถตรวจสอบล็อกบนเซิร์ฟเวอร์ได้ ตรวจสอบการเชื่อมต่อและสถานะที่เก็บ แล้วรีเฟรชก่อนการเปลี่ยนแปลงครั้งถัดไป"</string>
-    <string name="gitops_merge_message_empty" formatted="false">"ข้อความการรวมต้องไม่ว่างเปล่า"</string>
+    <string name="gitops_merge_message_empty" formatted="false">"ข้อความการเมิร์จต้องไม่ว่างเปล่า"</string>
     <string name="gitops_merge_session_changed" formatted="false">"เซสชันการรวมเปลี่ยนไปแล้ว รีเฟรชก่อนดำเนินการต่อ"</string>
-    <string name="gitops_merge_stopped">"การรวมหยุดลง: %1$s"</string>
-    <string name="gitops_merge_successful">"รวมสำเร็จ: %1$s"</string>
+    <string name="gitops_merge_stopped">"การเมิร์จหยุดลง: %1$s"</string>
+    <string name="gitops_merge_successful">"เมิร์จสำเร็จ: %1$s"</string>
     <string name="gitops_operation_failed" formatted="false">"การดำเนินการ Git ล้มเหลว"</string>
     <string name="gitops_pull_incomplete" formatted="false">"การพูลไม่เสร็จสมบูรณ์"</string>
     <string name="gitops_rebase_choose_conflict" formatted="false">"เลือกข้อขัดแย้งที่ตรวจสอบแล้ว"</string>
@@ -1050,7 +1050,7 @@
     <string name="gitops_repository_changed_review" formatted="false">"ที่เก็บที่เลือกเปลี่ยนไปแล้ว ตรวจสอบการดำเนินการอีกครั้ง"</string>
     <string name="gitops_review_local_changes_failed" formatted="false">"ไม่สามารถตรวจสอบการเปลี่ยนแปลงในเครื่องได้"</string>
     <string name="gitops_stash_changed" formatted="false">"รายการ stash เปลี่ยนไปแล้ว ตรวจสอบ stash ปัจจุบันก่อนลองอีกครั้ง"</string>
-    <string name="gitops_status_refresh_failed" formatted="false">"ไม่สามารถรีเฟรชสถานะที่เก็บได้"</string>
+    <string name="gitops_status_refresh_failed" formatted="false">"ไม่สามารถรีเฟรชสถานะรีโพได้"</string>
     <string name="gitops_tag_changed" formatted="false">"แท็กเปลี่ยนไปแล้ว ตรวจสอบแท็กปัจจุบันก่อนลองอีกครั้ง"</string>
     <string name="gitops_tag_name_empty" formatted="false">"ชื่อแท็กต้องไม่ว่างเปล่า"</string>
     <string name="gitops_tag_needs_commit" formatted="false">"คอมมิตไฟล์ก่อนสร้างแท็ก"</string>
@@ -1058,7 +1058,7 @@
     <string name="gitops_upstream_save_failed" formatted="false">"ไม่สามารถบันทึกบรานช์ upstream ได้"</string>
     <string name="guide_back" formatted="false">"กลับ"</string>
     <string name="guide_clone_body" formatted="false">"โคลนที่เก็บ GitHub ที่เก็บสาธารณะ ที่เก็บบนเซิร์ฟเวอร์ของคุณเอง หรือที่เก็บผ่าน SSH สำเนาการทำงานแต่ละชุดจะเก็บการเชื่อมต่อและสาขาของตัวเองไว้"</string>
-    <string name="guide_clone_title" formatted="false">"ที่เก็บของคุณบน Android"</string>
+    <string name="guide_clone_title" formatted="false">"รีโพของคุณบน Android"</string>
     <string name="guide_continue" formatted="false">"ดำเนินการต่อ"</string>
     <string name="guide_edit_body" formatted="false">"เรียกดูและแก้ไขไฟล์ที่นี่ หรือเลือกโฟลเดอร์ในอุปกรณ์สำหรับโปรแกรมแก้ไขอื่น เช่น Obsidian ตรวจสอบสิทธิ์เข้าถึงโฟลเดอร์ในการตั้งค่าก่อนโคลน"</string>
     <string name="guide_edit_title" formatted="false">"แก้ไขในที่ที่คุณทำงาน"</string>
@@ -1082,16 +1082,16 @@
     <string name="l10n_clone_preview_error" formatted="false">"การตรวจสอบสิทธิ์ล้มเหลว ลงชื่อเข้าใช้อีกครั้งแล้วลองใหม่"</string>
     <string name="l10n_count">"%1$d"</string>
     <string name="l10n_meta_pair">"%1$s · %2$s"</string>
-    <string name="l10n_not_vault_file" formatted="false">"ไม่ใช่ไฟล์ในคลังนี้"</string>
-    <string name="l10n_push_local_branch" formatted="false">"สลับไปยังสาขาในเครื่องก่อนส่ง"</string>
+    <string name="l10n_not_vault_file" formatted="false">"ไม่ใช่ไฟล์ใน vault นี้"</string>
+    <string name="l10n_push_local_branch" formatted="false">"สลับไปยังบรานช์ในเครื่องก่อนพุช"</string>
     <string name="l10n_removed_count">"−%1$d"</string>
     <string name="l10n_save_conditions" formatted="false">"ไม่สามารถบันทึกเงื่อนไขของ Background Sync ได้"</string>
-    <string name="l10n_save_default_author" formatted="false">"ไม่สามารถบันทึกผู้แต่งเริ่มต้นได้"</string>
+    <string name="l10n_save_default_author" formatted="false">"ไม่สามารถบันทึกผู้เขียนเริ่มต้นได้"</string>
     <string name="l10n_save_ssh_key" formatted="false">"ไม่สามารถบันทึกกุญแจ SSH ของโทรศัพท์นี้ได้"</string>
     <string name="l10n_save_theme" formatted="false">"ไม่สามารถบันทึกธีมได้"</string>
-    <string name="l10n_save_vault_preferences" formatted="false">"ไม่สามารถบันทึกการตั้งค่าตู้เก็บข้อมูลได้"</string>
-    <string name="l10n_unsupported_vault_preference" formatted="false">"การตั้งค่าความชอบคลังไม่รองรับ"</string>
-    <string name="l10n_vault_settings_failed" formatted="false">"ไม่สามารถอัปเดตการตั้งค่าคลังได้"</string>
+    <string name="l10n_save_vault_preferences" formatted="false">"ไม่สามารถบันทึกการตั้งค่า vault ได้"</string>
+    <string name="l10n_unsupported_vault_preference" formatted="false">"การตั้งค่าความชอบ vault ไม่รองรับ"</string>
+    <string name="l10n_vault_settings_failed" formatted="false">"ไม่สามารถอัปเดตการตั้งค่า vault ได้"</string>
     <string name="language_settings_legacy" formatted="false">"ก่อน Android 13 แอปนี้จะใช้ภาษาของอุปกรณ์"</string>
     <string name="language_settings_title" formatted="false">"ภาษา"</string>
     <string name="language_settings_unavailable" formatted="false">"เปิดการตั้งค่าภาษาไม่ได้"</string>
@@ -1142,7 +1142,7 @@
     <string name="lfs_m3_attention" formatted="false">"Git LFS ต้องได้รับการตรวจสอบ"</string>
     <string name="lfs_m3_auth_new" formatted="false">"ชื่อผู้ใช้และโทเค็นแยกต่างหาก"</string>
     <string name="lfs_m3_auth_reuse" formatted="false">"ใช้ข้อมูลรับรองปลายทางที่บันทึกไว้"</string>
-    <string name="lfs_m3_branch_remote">"%1$s · ระยะไกล %2$s"</string>
+    <string name="lfs_m3_branch_remote">"%1$s · รีโมต %2$s"</string>
     <string name="lfs_m3_cache_missing" formatted="false">"ไม่มีในแคช"</string>
     <string name="lfs_m3_cache_verified" formatted="false">"แคชที่ตรวจสอบแล้ว"</string>
     <string name="lfs_m3_cancel" formatted="false">"ยกเลิก"</string>
@@ -1183,7 +1183,7 @@
     <string name="lfs_m3_lockable_caption" formatted="false">"จะแสดงเฉพาะไฟล์ที่ถูกทำเครื่องหมายว่าสามารถล็อกได้ใน .gitattributes ที่นี่"</string>
     <string name="lfs_m3_locked" formatted="false">"ล็อกอยู่"</string>
     <string name="lfs_m3_locked_on_server" formatted="false">"ถูกล็อกบนเซิร์ฟเวอร์"</string>
-    <string name="lfs_m3_locks_empty" formatted="false">"ไม่มีอะไรถูกล็อกในสาขานี้"</string>
+    <string name="lfs_m3_locks_empty" formatted="false">"ไม่มีอะไรถูกล็อกในบรานช์นี้"</string>
     <string name="lfs_m3_locks_intro" formatted="false">"ตรวจสอบความเป็นเจ้าของก่อนที่คุณจะเปลี่ยนล็อก ล็อกจะอยู่บนเซิร์ฟเวอร์; ไฟล์และการ commit ของคุณจะอยู่ที่เดิม"</string>
     <string name="lfs_m3_match_extensions" formatted="false">"ตรงกับนามสกุล..."</string>
     <string name="lfs_m3_needs_choice" formatted="false">"ต้องเลือกการติดตาม"</string>
@@ -1196,7 +1196,7 @@
     <string name="lfs_m3_public_access" formatted="false">"การเข้าถึงสาธารณะ"</string>
     <string name="lfs_m3_refresh_required" formatted="false">"ใช้ได้ผลแล้ว แต่สถานะ LFS ใหม่ไม่ได้โหลด โหลดใหม่ก่อนที่คุณจะทำอย่างอื่น"</string>
     <string name="lfs_m3_release_body" formatted="false">"คนอื่นสามารถล็อกและแก้ไขมันได้อีก ไฟล์ท้องถิ่นและการคอมมิตของคุณจะคงอยู่ตามเดิม"</string>
-    <string name="lfs_m3_release_review" formatted="false">"ปล่อย…"</string>
+    <string name="lfs_m3_release_review" formatted="false">"ปลดล็อก…"</string>
     <string name="lfs_m3_reload" formatted="false">"โหลดสถานะ LFS อีกครั้ง"</string>
     <string name="lfs_m3_reset_all" formatted="false">"รีเซ็ตการอนุมัติปลายทาง LFS ทั้งหมด"</string>
     <string name="lfs_m3_reset_body" formatted="false">"ลบการอนุมัติปลายทางที่ปรับแต่งทั้งหมดและข้อมูลประจำตัวที่บันทึกไว้ในโทรศัพท์เครื่องนี้ แต่ละปลายทางและทิศทางจะต้องผ่านการตรวจสอบใหม่"</string>
@@ -1257,13 +1257,13 @@
     <string name="m3home_badge_checking" formatted="false">"กำลังตรวจสอบ"</string>
     <string name="m3home_badge_in_sync" formatted="false">"ซิงค์แล้ว"</string>
     <string name="m3home_badge_local_only" formatted="false">"ในเครื่องเท่านั้น"</string>
-    <string name="m3home_badge_needs_you" formatted="false">"ต้องการคุณ"</string>
+    <string name="m3home_badge_needs_you" formatted="false">"รอคุณดำเนินการ"</string>
     <string name="m3home_badge_sync_failed" formatted="false">"ไม่ได้ซิงค์"</string>
     <string name="m3home_badge_syncing" formatted="false">"กำลังซิงค์"</string>
     <string name="m3home_badge_to_pull">"↓%1$d รอ pull"</string>
     <string name="m3home_badge_to_push">"↑%1$d รอ push"</string>
     <string name="m3home_badge_unreadable" formatted="false">"อ่านไม่ได้"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub บัญชี"</string>
+    <string name="m3home_cred_github" formatted="false">"บัญชี GitHub"</string>
     <string name="m3home_cred_local" formatted="false">"บนโทรศัพท์เครื่องนี้"</string>
     <string name="m3home_cred_public" formatted="false">"สาธารณะ"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH คีย์"</string>
@@ -1298,7 +1298,7 @@
     <string name="m3home_offline_row_meta">"%1$s · ซิงค์แล้ว %2$s"</string>
     <string name="m3home_onboarding_accent" formatted="false">"สอดคล้องกันเสมอ"</string>
     <string name="m3home_onboarding_body" formatted="false">"โคลนที่เก็บใดก็ได้ เขียนใน Obsidian หรือแอปอื่น แล้วซิงค์ด้วยการแตะครั้งเดียว"</string>
-    <string name="m3home_onboarding_demo" formatted="false">"ลองสำรวจด้วยคลังข้อมูลสาธิต"</string>
+    <string name="m3home_onboarding_demo" formatted="false">"ลองสำรวจด้วย vault สาธิต"</string>
     <string name="m3home_onboarding_github" formatted="false">"ดำเนินการต่อด้วย GitHub"</string>
     <string name="m3home_onboarding_headline" formatted="false">"โน้ตของคุณ.\nGit จริง"</string>
     <string name="m3home_onboarding_other" formatted="false">"SSH, โทเคน หรือโฮสต์อื่น"</string>
@@ -1312,32 +1312,32 @@
     <string name="m3home_rail_phone" formatted="false">"โทรศัพท์"</string>
     <string name="m3home_rail_remote" formatted="false">"Remote"</string>
     <string name="m3home_remove" formatted="false">"ลบจาก GitSync.md"</string>
-    <string name="m3home_row_actions" formatted="false">"การดำเนินการกับคลังข้อมูล"</string>
+    <string name="m3home_row_actions" formatted="false">"การดำเนินการกับ vault"</string>
     <string name="m3home_session_dismiss" formatted="false">"ปิด"</string>
     <string name="m3home_settings" formatted="false">"การตั้งค่า"</string>
     <string name="m3home_settings_signed_in">"การตั้งค่า, เข้าสู่ระบบเป็น %1$s"</string>
     <string name="m3home_start_github" formatted="false">"Clone จาก GitHub"</string>
-    <string name="m3home_start_github_detail" formatted="false">"เลือกที่เก็บของคุณ"</string>
+    <string name="m3home_start_github_detail" formatted="false">"เลือกรีโพของคุณ"</string>
     <string name="m3home_start_local" formatted="false">"ค้นหาการคัดลอกในโทรศัพท์เครื่องนี้"</string>
     <string name="m3home_start_local_detail" formatted="false">"Obsidian, MGit, Termux…"</string>
     <string name="m3home_start_publish" formatted="false">"เผยแพร่โฟลเดอร์"</string>
-    <string name="m3home_start_publish_detail" formatted="false">"เปลี่ยนโฟลเดอร์เป็นที่เก็บใหม่"</string>
+    <string name="m3home_start_publish_detail" formatted="false">"เปลี่ยนโฟลเดอร์เป็นรีโพใหม่"</string>
     <string name="m3home_start_url" formatted="false">"วาง URL"</string>
     <string name="m3home_start_url_detail" formatted="false">"Git remote ใดก็ได้ ทั้งสาธารณะหรือส่วนตัว"</string>
     <string name="m3home_start_with" formatted="false">"เริ่มด้วย"</string>
     <string name="m3home_sync_all" formatted="false">"ซิงค์ทั้งหมด"</string>
     <string name="m3home_sync_all_meta">"↓%1$d ↑%2$d"</string>
     <string name="m3home_sync_busy" formatted="false">"การดึงทั้งหมดกำลังทำงานอยู่แล้ว ลองใหม่หลังจากเสร็จสิ้น"</string>
-    <string name="m3home_sync_done">"ซิงค์แล้ว · ดึง %1$d · ผลัก %2$d"</string>
+    <string name="m3home_sync_done">"ซิงค์แล้ว · พูล %1$d · พุช %2$d"</string>
     <string name="m3home_sync_failed">"ไม่สามารถซิงค์ %1$s ได้"</string>
     <string name="m3home_sync_start_failed" formatted="false">"ไม่สามารถเริ่มซิงค์ทั้งหมดได้ ตรวจสอบรายการโถของคุณในการตั้งค่า"</string>
     <string name="m3home_syncing" formatted="false">"กำลังซิงค์"</string>
     <string name="m3home_syncing_meta">"%1$d จาก %2$d"</string>
     <string name="m3home_time_days">"%1$d วันที่แล้ว"</string>
-    <string name="m3home_time_hours">"%1$dที่ผ่านมา h"</string>
+    <string name="m3home_time_hours">"%1$d ชั่วโมงที่แล้ว"</string>
     <string name="m3home_time_minutes_long">"%1$d นาทีที่แล้ว"</string>
-    <string name="m3home_time_minutes_short">"%1$dm ที่ผ่านมา"</string>
-    <string name="m3home_time_now" formatted="false">"เพิ่งได้รับ"</string>
+    <string name="m3home_time_minutes_short">"%1$d นาทีที่แล้ว"</string>
+    <string name="m3home_time_now" formatted="false">"เมื่อสักครู่"</string>
     <string name="m3home_time_yesterday" formatted="false">"เมื่อวาน"</string>
     <string name="m3home_unpin" formatted="false">"เลิกปักหมุด"</string>
     <string name="modified" formatted="false">"แก้ไขแล้ว"</string>
@@ -1386,9 +1386,9 @@
     <string name="notes_files_title" formatted="false">"ไฟล์ขนาดใหญ่และการวินิจฉัย"</string>
     <string name="notes_version">"Android %1$s · บิลด์ %2$d"</string>
     <string name="notes_workflow_body" formatted="false">"เรียกดูและแก้ไขไฟล์ ตรวจสอบความแตกต่างที่เตรียมแล้วและยังไม่ได้เตรียม คอมมิตในเครื่อง พุชคอมมิตที่มีอยู่ และทำงานกับสาขา ประวัติ แท็ก และรีเบส"</string>
-    <string name="notes_workflow_title" formatted="false">"ขั้นตอนการทำงานของคลัง"</string>
+    <string name="notes_workflow_title" formatted="false">"ขั้นตอนการทำงานของรีโพ"</string>
     <string name="notification_m3_open_obsidian" formatted="false">"เปิดใน Obsidian"</string>
-    <string name="notification_m3_pulled" formatted="false">"การเปลี่ยนแปลงใหม่ถูกดึงเข้ามาในพื้นหลัง"</string>
+    <string name="notification_m3_pulled" formatted="false">"พูลการเปลี่ยนแปลงใหม่ในพื้นหลังแล้ว"</string>
     <string name="notification_m3_see_changes" formatted="false">"ดูการเปลี่ยนแปลง"</string>
     <string name="notification_m3_updated">"%1$s อัปเดตแล้ว"</string>
     <string name="obsidian_forgotten" formatted="false">"ปิดการส่งต่อในอนาคตแล้ว เตรียมการเชื่อมต่อใหม่เพื่อเชื่อมต่อโฟลเดอร์นี้อีกครั้ง"</string>
@@ -1403,8 +1403,8 @@
     <string name="paywall_check_cant_connect" formatted="false">"เชื่อมต่อไม่ได้"</string>
     <string name="paywall_check_confirm_key" formatted="false">"ยืนยันคีย์ตอนโคลน"</string>
     <string name="paywall_check_connected" formatted="false">"เชื่อมต่อแล้ว"</string>
-    <string name="paywall_check_headline_ready" formatted="false">"คลังของคุณ\nพร้อมแล้ว"</string>
-    <string name="paywall_check_headline_unreachable" formatted="false">"เข้าถึง\nคลัง Git นี้ไม่ได้"</string>
+    <string name="paywall_check_headline_ready" formatted="false">"vault ของคุณ\nพร้อมแล้ว"</string>
+    <string name="paywall_check_headline_unreachable" formatted="false">"เข้าถึง\nรีโพ Git นี้ไม่ได้"</string>
     <string name="paywall_check_lfs_none" formatted="false">"ไม่มี"</string>
     <string name="paywall_check_lfs_used" formatted="false">"มีใช้ · รองรับ"</string>
     <string name="paywall_check_no_obsidian" formatted="false">"ยังไม่มี .obsidian"</string>
@@ -1432,10 +1432,10 @@
     <string name="paywall_restore" formatted="false">"กู้คืนการซื้อ"</string>
     <string name="paywall_restore_none" formatted="false">"ไม่พบการซื้อก่อนหน้าสำหรับบัญชี Google นี้"</string>
     <string name="paywall_row_access" formatted="false">"สิทธิ์อ่านและเขียน"</string>
-    <string name="paywall_row_branch" formatted="false">"สาขา"</string>
+    <string name="paywall_row_branch" formatted="false">"บรานช์"</string>
     <string name="paywall_row_checking" formatted="false">"กำลังตรวจสอบ"</string>
     <string name="paywall_row_lfs" formatted="false">"ไฟล์ Git LFS"</string>
-    <string name="paywall_row_obsidian" formatted="false">"คลัง Obsidian"</string>
+    <string name="paywall_row_obsidian" formatted="false">"vault Obsidian"</string>
     <string name="paywall_row_size" formatted="false">"ขนาดและจำนวนไฟล์"</string>
     <string name="paywall_terms" formatted="false">"ข้อกำหนด"</string>
     <string name="paywall_unlock_subtitle" formatted="false">"ปลดล็อกเพื่อเพิ่มคลังของคุณ จากนั้นปลั๊กอิน Obsidian Git จะดูแลต่อได้"</string>
@@ -1444,9 +1444,9 @@
     <string name="paywall_unreachable_auth" formatted="false">"รีโมตปฏิเสธข้อมูลเข้าสู่ระบบนี้ ตรวจสอบวิธีลงชื่อเข้าใช้ แล้วตรวจสอบอีกครั้ง"</string>
     <string name="paywall_unreachable_network" formatted="false">"GitSync.md เข้าถึงรีโมตไม่ได้ ตรวจสอบที่อยู่และการเชื่อมต่อของคุณ แล้วตรวจสอบอีกครั้ง"</string>
     <string name="paywall_unreachable_not_found" formatted="false">"ไม่มีคลัง Git ที่ที่อยู่นี้ ตรวจสอบ URL แล้วตรวจสอบอีกครั้ง"</string>
-    <string name="publication_accounts" formatted="false">"GitHub บัญชี"</string>
-    <string name="publication_adopt" formatted="false">"ใช้ที่เก็บ"</string>
-    <string name="publication_adopt_title" formatted="false">"ใช้ที่เก็บนี้ไหม"</string>
+    <string name="publication_accounts" formatted="false">"บัญชี GitHub"</string>
+    <string name="publication_adopt" formatted="false">"ใช้รีโพ"</string>
+    <string name="publication_adopt_title" formatted="false">"ใช้รีโพนี้ไหม"</string>
     <string name="publication_adopt_warning">"GitHub มี %1$s/%2$s (%3$s) รหัสคลัง %4$d ชื่อที่ตรงกันไม่ได้พิสูจน์ว่าความพยายามครั้งนี้เป็นผู้สร้าง ใช้คลังว่างนี้สำหรับคอมมิตที่บันทึกไว้หรือไม่?\n\n%5$s"</string>
     <string name="publication_back" formatted="false">"กลับ"</string>
     <string name="publication_cancel" formatted="false">"ยกเลิก"</string>
@@ -1461,14 +1461,14 @@
     <string name="publication_phase_preparing" formatted="false">"ดำเนินการเตรียมในเครื่องต่อ"</string>
     <string name="publication_prepare_title" formatted="false">"เตรียมสแนปช็อตนี้หรือไม่?"</string>
     <string name="publication_prepare_warning" formatted="false">"การดำเนินการนี้จะสร้างข้อมูลเมตา Git และคอมมิตเฉพาะไฟล์ที่เลือกในเครื่อง ไฟล์การทำงานของคุณจะยังอยู่ที่เดิม ไฟล์ที่ยกเว้นจะได้รับกฎละเว้นในเครื่อง ยังไม่มีการสร้างคลัง GitHub การเลือกไฟล์ ผู้เขียน และบัญชีจะถูกตรึงเมื่อเริ่มเตรียม ชื่อและการมองเห็นยังแก้ไขได้จนกว่าจะเริ่มสร้างคลัง"</string>
-    <string name="publication_private_label" formatted="false">"ลับ"</string>
+    <string name="publication_private_label" formatted="false">"ส่วนตัว"</string>
     <string name="publication_public_label" formatted="false">"สาธารณะ"</string>
     <string name="publication_save_close" formatted="false">"บันทึกและออก"</string>
     <string name="publication_save_destination" formatted="false">"บันทึกปลายทาง"</string>
     <string name="publication_sensitive_title" formatted="false">"รวมไฟล์ที่มีข้อมูลละเอียดอ่อนหรือไม่?"</string>
     <string name="publication_sensitive_warning">"%1$s อาจมีข้อมูลรับรองหรือข้อมูลส่วนตัว รวมไฟล์นี้หลังจากตรวจสอบเนื้อหาแล้วเท่านั้น ประวัติ Git ที่เผยแพร่แล้วอาจยังเก็บไฟล์ไว้หลังจากลบ"</string>
     <string name="publication_stopping" formatted="false">"กำลังหยุดอย่างปลอดภัย…"</string>
-    <string name="publication_work_adopt" formatted="false">"กำลังยืนยันคลังที่ตรวจสอบแล้ว…"</string>
+    <string name="publication_work_adopt" formatted="false">"กำลังยืนยันรีโพที่ตรวจสอบแล้ว…"</string>
     <string name="publication_work_check" formatted="false">"กำลังตรวจสอบปลายทางเดิม…"</string>
     <string name="publication_work_inspect" formatted="false">"กำลังตรวจสอบโฟลเดอร์…"</string>
     <string name="publication_work_load" formatted="false">"กำลังอ่านความคืบหน้าที่บันทึกไว้…"</string>
@@ -1477,27 +1477,27 @@
     <string name="publication_work_save" formatted="false">"กำลังบันทึกการตรวจสอบ…"</string>
     <string name="pull_all_attention" formatted="false">"ดึงเสร็จแล้ว แต่ต้องดาวน์โหลดเนื้อหา LFS บางส่วน เปิด Git LFS เพื่อลองอีกครั้ง"</string>
     <string name="pull_all_back" formatted="false">"กลับ"</string>
-    <string name="pull_all_background_attention" formatted="false">"ดึงทั้งหมดต้องได้รับการตรวจสอบ แตะเพื่อตรวจสอบสรุปที่บันทึกไว้"</string>
-    <string name="pull_all_background_busy" formatted="false">"ดึงทั้งหมดกำลังทำงานอยู่ เปิดดึงทั้งหมดเพื่อหยุดหรือตรวจสอบความคืบหน้า"</string>
-    <string name="pull_all_background_complete" formatted="false">"ดึงทั้งหมดเสร็จแล้ว ตรวจสอบสรุปที่บันทึกไว้"</string>
+    <string name="pull_all_background_attention" formatted="false">"พูลทั้งหมดต้องได้รับการตรวจสอบ แตะเพื่อตรวจสอบสรุปที่บันทึกไว้"</string>
+    <string name="pull_all_background_busy" formatted="false">"พูลทั้งหมดกำลังทำงานอยู่ เปิดพูลทั้งหมดเพื่อหยุดหรือตรวจสอบความคืบหน้า"</string>
+    <string name="pull_all_background_complete" formatted="false">"พูลทั้งหมดเสร็จแล้ว ตรวจสอบสรุปที่บันทึกไว้"</string>
     <string name="pull_all_background_counts">"อัปเดต: %1$d · ล่าสุดอยู่แล้ว: %2$d · LFS ต้องตรวจสอบ: %3$d · ถูกบล็อก: %4$d · ล้มเหลว: %5$d"</string>
-    <string name="pull_all_background_running" formatted="false">"ดึงทั้งหมดกำลังทำงานโดยไม่เปิดแอป เลือกหยุดเพื่อไม่เริ่มที่เก็บที่เหลือ"</string>
-    <string name="pull_all_background_title" formatted="false">"ดึงทั้งหมดในเบื้องหลัง"</string>
+    <string name="pull_all_background_running" formatted="false">"พูลทั้งหมดกำลังทำงานโดยไม่เปิดแอป เลือกหยุดเพื่อไม่เริ่มที่เก็บที่เหลือ"</string>
+    <string name="pull_all_background_title" formatted="false">"พูลทั้งหมดในเบื้องหลัง"</string>
     <string name="pull_all_current" formatted="false">"ไม่มีการเปลี่ยนแปลงขาเข้า"</string>
     <string name="pull_all_empty" formatted="false">"ไม่มีที่เก็บในเครื่องให้ดึง โปรดโคลนหรือนำเข้าที่เก็บก่อน"</string>
-    <string name="pull_all_failed" formatted="false">"เริ่มดึงทั้งหมดไม่ได้ ตรวจสอบการตั้งค่าที่เก็บแล้วลองอีกครั้ง"</string>
-    <string name="pull_all_progress">"ที่เก็บที่ตรวจสอบแล้ว: %1$d / %2$d"</string>
-    <string name="pull_all_stop" formatted="false">"หยุดดึงทั้งหมด"</string>
+    <string name="pull_all_failed" formatted="false">"เริ่มพูลทั้งหมดไม่ได้ ตรวจสอบการตั้งค่าที่เก็บแล้วลองอีกครั้ง"</string>
+    <string name="pull_all_progress">"รีโพที่ตรวจสอบแล้ว: %1$d / %2$d"</string>
+    <string name="pull_all_stop" formatted="false">"หยุดพูลทั้งหมด"</string>
     <string name="pull_all_stopping" formatted="false">"จะหยุดหลังจากการทำงานปัจจุบัน…"</string>
-    <string name="pull_all_title" formatted="false">"ดึงทั้งหมด"</string>
+    <string name="pull_all_title" formatted="false">"พูลทั้งหมด"</string>
     <string name="pull_all_widget_description" formatted="false">"ดึงข้อมูลและอัปเดตแบบ fast-forward ให้ทุกที่เก็บในเครื่องโดยไม่เปิด GitSync.md"</string>
     <string name="pull_all_widget_subtitle" formatted="false">"ดึงข้อมูลและ fast-forward เท่านั้น"</string>
     <string name="pull_screen" formatted="false">"Pull"</string>
-    <string name="pullall_m3_again" formatted="false">"ดึงทั้งหมดอีกครั้ง"</string>
+    <string name="pullall_m3_again" formatted="false">"พูลทั้งหมดอีกครั้ง"</string>
     <string name="pullall_m3_attention_blocked" formatted="false">"ยังคงไม่เปลี่ยนแปลง ทำการ commit หรือ stash การเปลี่ยนแปลงในเครื่องก่อน"</string>
     <string name="pullall_m3_attention_failed" formatted="false">"ไม่สามารถดึงอย่างปลอดภัยได้ ตรวจสอบการเชื่อมต่อและการเข้าถึงโฟลเดอร์"</string>
     <string name="pullall_m3_attention_lfs" formatted="false">"ดึงแล้ว ไฟล์ Git LFS บางไฟล์ยังต้องดาวน์โหลด"</string>
-    <string name="pullall_m3_background" formatted="false">"ดึงทั้งหมดในเบื้องหลัง"</string>
+    <string name="pullall_m3_background" formatted="false">"พูลทั้งหมดในเบื้องหลัง"</string>
     <string name="pullall_m3_blocked" formatted="false">"ยังคงไม่เปลี่ยนแปลง ทำการ commit หรือ stash การเปลี่ยนแปลงในเครื่อง หรือทำงาน Git ที่เปิดอยู่ให้เสร็จ แล้วลองใหม่"</string>
     <string name="pullall_m3_clear" formatted="false">"ล้างสรุปเบื้องหลัง"</string>
     <string name="pullall_m3_clear_body" formatted="false">"นี่จะลบสรุปพื้นหลังล่าสุด ของคุณ ห้องนิรภัย และการตั้งค่าจะยังคงเหมือนเดิม งานที่ถูกขัดจังหวะจะไม่เริ่มใหม่เอง"</string>
@@ -1514,34 +1514,34 @@
     <string name="pullall_m3_item_failed" formatted="false">"ไม่สามารถดึงได้อย่างปลอดภัย ตรวจสอบการเชื่อมต่อและสิทธิ์เข้าถึงโฟลเดอร์ จากนั้นดูที่ Git สำหรับความแตกต่าง"</string>
     <string name="pullall_m3_lfs" formatted="false">"ดึงแล้ว ไฟล์ Git LFS บางส่วนยังต้องดาวน์โหลด เปิด Git LFS เพื่อทดลองอีกครั้ง"</string>
     <string name="pullall_m3_not_run" formatted="false">"ยังไม่ได้ทำงาน"</string>
-    <string name="pullall_m3_progress_cd" formatted="false">"ความคืบหน้าการดึงทั้งหมด"</string>
+    <string name="pullall_m3_progress_cd" formatted="false">"ความคืบหน้าการพูลทั้งหมด"</string>
     <string name="pullall_m3_pulling" formatted="false">"กำลัง pull…"</string>
     <string name="pullall_m3_running" formatted="false">"การดึงทั้งหมดกำลังทำงานโดยไม่ต้องเปิดแอป ส่วนที่เหลือจะหยุดเมื่อคุณแตะหยุด"</string>
     <string name="pullall_m3_scope" formatted="false">"ดึงและข้ามไปข้างหน้าทุกตู้เก็บของในโทรศัพท์เครื่องนี้ ดึงทุกขั้นตอนที่ยังไม่เกิดขึ้น, คำสั่ง commit หรือ push การเปลี่ยนแปลงของคุณ"</string>
     <string name="pullall_m3_source_shortcut" formatted="false">"ทางลัด"</string>
-    <string name="pullall_m3_source_tile" formatted="false">"แผ่นกระเบื้อง"</string>
+    <string name="pullall_m3_source_tile" formatted="false">"ไทล์"</string>
     <string name="pullall_m3_source_widget" formatted="false">"วิดเจ็ต"</string>
     <string name="pullall_m3_start" formatted="false">"พูลทั้งหมด"</string>
     <string name="pullall_m3_start_failed" formatted="false">"ดึงทั้งหมดไม่สามารถเริ่มได้ ตรวจสอบการตั้งค่าตู้เก็บของของคุณแล้วลองอีกครั้ง"</string>
-    <string name="pullall_m3_stop" formatted="false">"หยุดดึงทั้งหมด"</string>
+    <string name="pullall_m3_stop" formatted="false">"หยุดพูลทั้งหมด"</string>
     <string name="pullall_m3_stopped" formatted="false">"หยุดแล้ว ตู้เก็บของที่กำลังถูกดึงอาจเสร็จสมบูรณ์แล้ว ดังนั้นตรวจสอบสถานะก่อนลองอีกครั้ง ส่วนที่เหลือยังไม่ได้เริ่ม"</string>
-    <string name="pullall_m3_stopping" formatted="false">"กำลังหยุดหลังจากตู้เก็บของนี้…"</string>
-    <string name="pullall_m3_surfaces" formatted="false">"วิดเจ็ตและแผ่นกระเบื้องการตั้งค่าอย่างรวดเร็ว"</string>
-    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nดึงทั้งหมด"</string>
+    <string name="pullall_m3_stopping" formatted="false">"กำลังหยุดหลังจาก vault นี้…"</string>
+    <string name="pullall_m3_surfaces" formatted="false">"วิดเจ็ตและไทล์การตั้งค่าด่วน"</string>
+    <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nพูลทั้งหมด"</string>
     <string name="pullall_m3_title" formatted="false">"พูลทั้งหมด"</string>
     <string name="pullall_m3_unreadable" formatted="false">"สรุปพื้นหลังที่บันทึกไว้ไม่สามารถอ่านได้และถูกเก็บไว้ เคลียร์มันก่อนที่คุณจะเริ่มรันพื้นหลังอีกครั้ง"</string>
-    <string name="pullall_m3_updated" formatted="false">"อัปเดตจากระยะไกลแล้ว"</string>
+    <string name="pullall_m3_updated" formatted="false">"อัปเดตจากรีโมตแล้ว"</string>
     <string name="pullall_m3_when_source">"%1$s · จาก %2$s"</string>
     <string name="pullall_m3_widget_name" formatted="false">"พูลทั้งหมด"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"ดึงข้อมูลและ fast-forward เท่านั้น"</string>
     <string name="push_all_repositories" formatted="false">"ที่เก็บทั้งหมด รวมถึงที่เก็บที่จะสร้างในอนาคต"</string>
     <string name="push_cancelled" formatted="false">"ยกเลิกการเชื่อมต่อ GitHub แล้ว"</string>
-    <string name="push_channel" formatted="false">"การอัปเดตที่เก็บ"</string>
+    <string name="push_channel" formatted="false">"การอัปเดตรีโพ"</string>
     <string name="push_enable" formatted="false">"แจ้งเตือนเมื่อมีการเปลี่ยนแปลงบน GitHub"</string>
     <string name="push_existing" formatted="false">"ติดตั้งแอป GitHub ไว้แล้วหรือไม่?"</string>
     <string name="push_existing_account" formatted="false">"ชื่อผู้ใช้หรือองค์กร GitHub"</string>
     <string name="push_existing_connect" formatted="false">"เชื่อมต่อการติดตั้งที่มีอยู่"</string>
-    <string name="push_failed" formatted="false">"การซิงค์ผ่านการแจ้งเตือนแบบพุชทำงานนี้ไม่สำเร็จ ตรวจสอบการแจ้งเตือน การเชื่อมต่อเครือข่าย และสิทธิ์เข้าถึง GitHub แล้วรีเฟรชการเชื่อมต่อ ไฟล์ในเครื่องยังคงอยู่"</string>
+    <string name="push_failed" formatted="false">"Push Sync ทำงานนี้ไม่สำเร็จ ตรวจสอบการแจ้งเตือน การเชื่อมต่อเครือข่าย และสิทธิ์เข้าถึง GitHub แล้วรีเฟรชการเชื่อมต่อ ไฟล์ในเครื่องยังคงอยู่"</string>
     <string name="push_link" formatted="false">"เชื่อมต่อ GitHub"</string>
     <string name="push_manage_github" formatted="false">"จัดการบน GitHub"</string>
     <string name="push_no_connections" formatted="false">"เชื่อมต่อบัญชีหรือองค์กร GitHub เพื่อเลือกที่เก็บที่สามารถส่งการอัปเดตได้"</string>
@@ -1550,21 +1550,21 @@
     <string name="push_open_failed" formatted="false">"เปิดลิงก์นี้ไม่สำเร็จ ตรวจสอบเบราว์เซอร์หรือการตั้งค่า Android แล้วลองอีกครั้ง"</string>
     <string name="push_open_settings" formatted="false">"เปิดการตั้งค่าการแจ้งเตือน"</string>
     <string name="push_owner" formatted="false">"ลงชื่อเข้าใช้ในฐานะเจ้าของบัญชีส่วนตัวหรือเจ้าขององค์กรเพื่อเชื่อมต่อการติดตั้งนี้"</string>
-    <string name="push_permission" formatted="false">"อนุญาตการแจ้งเตือนในการตั้งค่า Android ก่อนเปิดการซิงค์ผ่านการแจ้งเตือนแบบพุช"</string>
+    <string name="push_permission" formatted="false">"อนุญาตการแจ้งเตือนในการตั้งค่า Android ก่อนเปิด Push Sync"</string>
     <string name="push_refresh" formatted="false">"รีเฟรชการเชื่อมต่อ"</string>
     <string name="push_registered" formatted="false">"ลงทะเบียนอุปกรณ์สำหรับการแจ้งเตือนแล้ว"</string>
     <string name="push_registration_pending" formatted="false">"การลงทะเบียนการแจ้งเตือนยังรอดำเนินการ รีเฟรชการเชื่อมต่อเมื่อเชื่อมต่อเครือข่ายแล้ว"</string>
     <string name="push_result">"ตรวจแล้ว: %1$d · อัปเดตแล้ว: %2$d · ต้องตรวจทาน: %3$d"</string>
     <string name="push_result_current" formatted="false">"เป็นข้อมูลล่าสุดแล้ว"</string>
     <string name="push_result_review" formatted="false">"ต้องตรวจทานก่อนอัปเดตได้"</string>
-    <string name="push_scope" formatted="false">"เชื่อมต่อแอป GitHub ของ GitSync.md เพื่อรับการอัปเดตที่เก็บ สำเนาการทำงานที่ตรงกันและไม่มีการเปลี่ยนแปลงในเครื่องสามารถดึงข้อมูลและอัปเดตแบบ fast-forward ในเบื้องหลังได้ แตะการแจ้งเตือนเพื่อตรวจสอบอีกครั้ง การซิงค์ผ่านการแจ้งเตือนแบบพุชจะไม่สร้างคอมมิต ไม่อัปโหลดการเปลี่ยนแปลง และไม่สลับบรานช์ ส่วนการเปลี่ยนแปลงในเครื่องและประวัติที่แยกจากกันต้องให้คุณตรวจทาน"</string>
-    <string name="push_selected_repositories" formatted="false">"ที่เก็บที่เลือก"</string>
+    <string name="push_scope" formatted="false">"เชื่อมต่อแอป GitHub ของ GitSync.md เพื่อรับการอัปเดตที่เก็บ สำเนาการทำงานที่ตรงกันและไม่มีการเปลี่ยนแปลงในเครื่องสามารถดึงข้อมูลและอัปเดตแบบ fast-forward ในเบื้องหลังได้ แตะการแจ้งเตือนเพื่อตรวจสอบอีกครั้ง Push Sync จะไม่สร้างคอมมิต ไม่อัปโหลดการเปลี่ยนแปลง และไม่สลับบรานช์ ส่วนการเปลี่ยนแปลงในเครื่องและประวัติที่แยกจากกันต้องให้คุณตรวจทาน"</string>
+    <string name="push_selected_repositories" formatted="false">"รีโพที่เลือก"</string>
     <string name="push_stopped" formatted="false">"หยุดการตรวจสอบนี้แล้ว งานที่ส่งไปยัง Git แล้วอาจเสร็จสิ้นไปแล้ว โปรดตรวจทานที่เก็บก่อนลองอีกครั้ง"</string>
     <string name="push_suspended" formatted="false">"การเข้าถึง GitHub ถูกระงับ"</string>
-    <string name="push_title" formatted="false">"ซิงค์ผ่านการแจ้งเตือนแบบพุช"</string>
+    <string name="push_title" formatted="false">"Push Sync"</string>
     <string name="push_unavailable" formatted="false">"การแจ้งเตือนแบบพุชไม่พร้อมใช้งานในบิลด์นี้"</string>
     <string name="push_unlink" formatted="false">"ลบการเชื่อมต่อ"</string>
-    <string name="push_unlink_scope" formatted="false">"ลบการกำหนดเส้นทางการซิงค์ผ่านการแจ้งเตือนแบบพุชสำหรับการติดตั้ง GitHub นี้บนอุปกรณ์นี้หรือไม่ การดำเนินการนี้ไม่ได้ถอนการติดตั้งแอป GitHub ใช้จัดการบน GitHub เพื่อเปลี่ยนสิทธิ์เข้าถึงที่เก็บหรือถอนการติดตั้งแอป"</string>
+    <string name="push_unlink_scope" formatted="false">"ลบการกำหนดเส้นทางPush Sync สำหรับการติดตั้ง GitHub นี้บนอุปกรณ์นี้หรือไม่ การดำเนินการนี้ไม่ได้ถอนการติดตั้งแอป GitHub ใช้จัดการบน GitHub เพื่อเปลี่ยนสิทธิ์เข้าถึงที่เก็บหรือถอนการติดตั้งแอป"</string>
     <string name="rebase_accept_local_deletion" formatted="false">"ยอมรับการลบในเครื่อง"</string>
     <string name="rebase_accept_upstream_deletion" formatted="false">"ยอมรับการลบจากอัปสตรีม"</string>
     <string name="rebase_checkout_review_required" formatted="false">"ข้อมูลกู้คืนการเช็กเอาต์เปลี่ยนไปหรืออ่านไม่ได้ ตรวจสอบงานในเครื่องก่อนใช้เครื่องมือ Git หรือยกเลิกรีเบส"</string>
@@ -1577,32 +1577,32 @@
     <string name="rebase_use_upstream" formatted="false">"ใช้อัปสตรีม"</string>
     <string name="remote_address_formats" formatted="false">"ใช้ HTTP, HTTPS, SSH, git://, file:// หรือ owner/repo"</string>
     <string name="remote_merge_counts">"คอมมิตในเครื่อง: %1$d · คอมมิตที่เข้ามา: %2$d"</string>
-    <string name="remote_merge_destination">"ไปยังสาขาในเครื่อง: %1$s"</string>
+    <string name="remote_merge_destination">"ไปยังบรานช์ในเครื่อง: %1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"กำลังทำการดำเนินการ Git ให้เสร็จ…"</string>
     <string name="remote_merge_incoming_oid">"คอมมิตที่เข้ามา: %1$s"</string>
     <string name="remote_merge_local_oid">"คอมมิตในเครื่อง: %1$s"</string>
-    <string name="remote_merge_title" formatted="false">"ผสานกับระยะไกล"</string>
+    <string name="remote_merge_title" formatted="false">"เมิร์จกับรีโมต"</string>
     <string name="remote_merge_upstream">"จากอัปสตรีม: %1$s"</string>
-    <string name="remote_normalized_target">"ที่อยู่คลัง: %1$s"</string>
-    <string name="repository_actions_behind" formatted="false">"ดึงคอมมิตขาเข้าก่อนพุช"</string>
+    <string name="remote_normalized_target">"ที่อยู่รีโพ: %1$s"</string>
+    <string name="repository_actions_behind" formatted="false">"พูลคอมมิตขาเข้าก่อนพุช"</string>
     <string name="repository_actions_blocked" formatted="false">"การดำเนินการต้องได้รับการตรวจสอบ"</string>
-    <string name="repository_actions_branch">"สาขา: %1$s\nคอมมิตที่ตรวจสอบ: %2$s"</string>
+    <string name="repository_actions_branch">"บรานช์: %1$s\nคอมมิตที่ตรวจสอบ: %2$s"</string>
     <string name="repository_actions_cancel" formatted="false">"ยกเลิก"</string>
     <string name="repository_actions_changes">"พาธที่เปลี่ยนแปลง: %1$d"</string>
     <string name="repository_actions_confirm" formatted="false">"เรียกใช้หนึ่งครั้ง"</string>
-    <string name="repository_actions_destination">"สาขาต้นทาง: %1$s / %2$s"</string>
-    <string name="repository_actions_destination_none" formatted="false">"ต้นน้ำ: ไม่มี"</string>
+    <string name="repository_actions_destination">"Upstream: %1$s / %2$s"</string>
+    <string name="repository_actions_destination_none" formatted="false">"Upstream: ไม่มี"</string>
     <string name="repository_actions_dirty" formatted="false">"การเปลี่ยนแปลงในเครื่องขัดขวางการดึงคอมมิตขาเข้า ให้คอมมิตหรือเก็บใน stash ก่อน"</string>
     <string name="repository_actions_diverged" formatted="false">"ประวัติในเครื่องและระยะไกลแยกจากกัน เลือก merge หรือ rebase อย่างชัดเจนในส่วนควบคุม Git"</string>
     <string name="repository_actions_failed" formatted="false">"ไม่สามารถดำเนินการให้เสร็จได้ ตรวจสอบการเชื่อมต่อ บัญชี ความเชื่อถือ และการเข้าถึงโฟลเดอร์ จากนั้นตรวจสอบสถานะปัจจุบันก่อนลองใหม่"</string>
     <string name="repository_actions_local_saved" formatted="false">"บันทึกคอมมิตในเครื่องแล้ว แต่ยังไม่ได้ยืนยันการอัปโหลด ตรวจสอบสถานะปัจจุบันแล้วลองอัปโหลดคอมมิตนั้นอีกครั้ง"</string>
     <string name="repository_actions_message" formatted="false">"ข้อความคอมมิต"</string>
     <string name="repository_actions_no_changes" formatted="false">"ไม่มีคอมมิตให้อัปโหลด"</string>
-    <string name="repository_actions_pull" formatted="false">"ดึงการเปลี่ยนแปลง"</string>
-    <string name="repository_actions_pulled" formatted="false">"ดึงการเปลี่ยนแปลงขาเข้าแล้ว"</string>
-    <string name="repository_actions_push" formatted="false">"พุชที่เก็บ"</string>
+    <string name="repository_actions_pull" formatted="false">"พูลรีโพ"</string>
+    <string name="repository_actions_pulled" formatted="false">"พูลการเปลี่ยนแปลงขาเข้าแล้ว"</string>
+    <string name="repository_actions_push" formatted="false">"พุชรีโพ"</string>
     <string name="repository_actions_pushed" formatted="false">"อัปโหลดคอมมิตแล้ว"</string>
-    <string name="repository_actions_reload" formatted="false">"โหลดที่เก็บใหม่"</string>
+    <string name="repository_actions_reload" formatted="false">"โหลดรีโพใหม่"</string>
     <string name="repository_actions_remote_missing" formatted="false">"ไม่พบสาขาต้นทางที่กำหนดค่าไว้บนเซิร์ฟเวอร์ ตรวจสอบส่วนควบคุม Git"</string>
     <string name="repository_actions_scope" formatted="false">"เลือกที่เก็บในเครื่องและตรวจสอบสาขาปัจจุบันก่อนเรียกใช้การดำเนินการ"</string>
     <string name="repository_actions_stale" formatted="false">"การตรวจสอบหรือการอนุมัตินี้ไม่เป็นปัจจุบันแล้ว ตรวจสอบสถานะปัจจุบันของที่เก็บและยืนยันการดำเนินการอีกครั้ง"</string>
@@ -1610,9 +1610,9 @@
     <string name="repository_actions_status_ready" formatted="false">"อ่านสถานะโดยไม่ใช้เครือข่ายแล้ว"</string>
     <string name="repository_actions_stop" formatted="false">"หยุดการดำเนินการ"</string>
     <string name="repository_actions_stopped" formatted="false">"หยุดแล้ว การดำเนินการ Git อาจเสร็จสิ้นหรืออัปโหลดไปแล้ว ตรวจสอบสถานะปัจจุบันก่อนลองใหม่ คอมมิตและไฟล์ที่บันทึกไว้ยังคงอยู่"</string>
-    <string name="repository_actions_sync" formatted="false">"ซิงค์ที่เก็บ"</string>
-    <string name="repository_actions_synced" formatted="false">"ดึงและพุชแล้ว"</string>
-    <string name="repository_actions_title" formatted="false">"การดำเนินการกับที่เก็บ"</string>
+    <string name="repository_actions_sync" formatted="false">"ซิงค์รีโพ"</string>
+    <string name="repository_actions_synced" formatted="false">"พูลและพุชแล้ว"</string>
+    <string name="repository_actions_title" formatted="false">"การดำเนินการกับรีโพ"</string>
     <string name="repository_actions_unconfigured" formatted="false">"กำหนดค่าสาขาต้นทางระยะไกลในส่วนควบคุม Git ก่อนเรียกใช้การดำเนินการนี้"</string>
     <string name="repository_actions_unsafe" formatted="false">"เปลี่ยนไปยังสาขาในเครื่องและดำเนินการ Git ที่ค้างอยู่หรือแก้ข้อขัดแย้งให้เสร็จก่อน"</string>
     <string name="repository_actions_unsettled" formatted="false">"ไฟล์ยังคงเปลี่ยนแปลงขณะเพิ่มลง staging ตรวจสอบดัชนีและไฟล์ก่อนลองใหม่"</string>
@@ -1627,7 +1627,7 @@
     <string name="repository_history_tracking_removed" formatted="false">"นำการติดตาม Git ออกแล้ว · เก็บไฟล์ทำงานไว้"</string>
     <string name="repository_history_unavailable" formatted="false">"ประวัติรีโพไม่พร้อมใช้งาน"</string>
     <string name="repository_imported_files_kept" formatted="false">"ไฟล์ของรีโพที่นำเข้าจะถูกเก็บไว้ในอุปกรณ์นี้"</string>
-    <string name="repository_metadata_unavailable" formatted="false">"ข้อมูลเมตาของคลังไม่พร้อมใช้งาน"</string>
+    <string name="repository_metadata_unavailable" formatted="false">"ข้อมูลเมตาของรีโพไม่พร้อมใช้งาน"</string>
     <string name="repository_no_commits" formatted="false">"ไม่มีคอมมิต"</string>
     <string name="repository_no_longer_added" formatted="false">"รีโพไม่ได้ถูกเพิ่มไว้แล้ว"</string>
     <string name="repository_removed_files_kept" formatted="false">"นำรีโพออกจากแอปแล้ว ไฟล์ในเครื่องยังคงอยู่"</string>
@@ -1647,25 +1647,25 @@
     <string name="repository_shortcut_revoked" formatted="false">"เพิกถอนการอนุญาตทางลัดแล้ว"</string>
     <string name="repository_shortcut_unsupported" formatted="false">"หน้าจอหลักไม่สามารถรับคำขอเพิ่มทางลัดนี้ได้ ให้ใช้การดำเนินการในหน้าจอนี้แทน"</string>
     <string name="repository_sync_not_recorded" formatted="false">"ยังไม่ได้บันทึก"</string>
-    <string name="resolve_local_action" formatted="false">"แก้ไข"</string>
+    <string name="resolve_local_action" formatted="false">"แก้ข้อขัดแย้ง"</string>
     <string name="resolve_local_body" formatted="false">"เราจะบันทึกการเปลี่ยนแปลงในเครื่องของคุณก่อน จากนั้นจึงรวมข้อมูลเข้ากับเวอร์ชันจากระยะไกล หากมีความขัดแย้ง คุณสามารถแก้ไขได้ในหน้าจอถัดไป"</string>
     <string name="resolve_local_commit_merge" formatted="false">"Commit &amp; merge"</string>
     <string name="resolve_local_committing" formatted="false">"กำลังคอมมิตการเปลี่ยนแปลงในเครื่อง…"</string>
-    <string name="resolve_local_default_message" formatted="false">"การเปลี่ยนแปลงในระดับท้องถิ่นจาก GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"ข้อความการยืนยัน"</string>
+    <string name="resolve_local_default_message" formatted="false">"การเปลี่ยนแปลงในเครื่องจาก GitSync.md"</string>
+    <string name="resolve_local_message_label" formatted="false">"ข้อความคอมมิต"</string>
     <string name="resolve_local_superseded" formatted="false">"รีโพที่เลือกเปลี่ยนไป โปรดตรวจสอบการเปลี่ยนแปลงในเครื่องอีกครั้ง"</string>
     <string name="resolve_local_title" formatted="false">"การแก้ไขในเครื่องขัดขวางการพูลนี้"</string>
     <string name="settings_folder_unavailable" formatted="false">"ต้องตรวจสอบสิทธิ์การเข้าถึงโฟลเดอร์"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"บัญชี GitHub"</string>
     <string name="settings_m3_app_storage" formatted="false">"พื้นที่เก็บข้อมูลของแอป"</string>
-    <string name="settings_m3_author_account_meta">"%1$s · ยังไม่มีการบันทึกอะไรในห้องเก็บนี้"</string>
+    <string name="settings_m3_author_account_meta">"%1$s · ยังไม่มีการบันทึกอะไรใน vault นี้"</string>
     <string name="settings_m3_author_account_meta_global">"%1$s · ยังไม่มีการบันทึกค่าเริ่มต้น"</string>
     <string name="settings_m3_author_changed" formatted="false">"ผู้แต่งนี้ถูกเปลี่ยนแปลงภายนอก GitSync.md อาจโดย Git บน Mac ของคุณ โหลดใหม่เพื่อดูข้อความล่าสุด"</string>
     <string name="settings_m3_author_default" formatted="false">"ค่าเริ่มต้น"</string>
     <string name="settings_m3_author_email" formatted="false">"อีเมลผู้เขียน"</string>
     <string name="settings_m3_author_from_account" formatted="false">"จากบัญชี GitHub ของคุณ"</string>
-    <string name="settings_m3_author_global_subtitle" formatted="false">"ทุกห้องเก็บโดยไม่มีผู้แต่งของตัวเอง"</string>
+    <string name="settings_m3_author_global_subtitle" formatted="false">"ทุก vault ที่ไม่มีผู้เขียนของตัวเอง"</string>
     <string name="settings_m3_author_help_changed" formatted="false">"โหลดใหม่ก่อนบันทึก มิฉะนั้นคุณจะเขียนทับผู้แต่งที่ใหม่กว่า"</string>
     <string name="settings_m3_author_help_match" formatted="false">"ให้ตรงกับอีเมลที่ Git ใช้บน Mac ของคุณ เพื่อให้ทั้งสองแสดงผลเป็นคุณ"</string>
     <string name="settings_m3_author_help_noreply" formatted="false">"ที่อยู่อีเมลส่วนตัวของ GitHub เพื่อให้ที่อยู่อีเมลจริงของคุณยังคงซ่อนอยู่"</string>
@@ -1675,14 +1675,14 @@
     <string name="settings_m3_author_override" formatted="false">"เขียนทับ"</string>
     <string name="settings_m3_author_preview_message" formatted="false">"อัปเดตจาก GitSync.md"</string>
     <string name="settings_m3_author_preview_meta">"%1$s &lt;%2$s&gt; · ตอนนี้"</string>
-    <string name="settings_m3_author_preview_title" formatted="false">"คอมมิตครั้งถัดไปของคุณจะอ่าน"</string>
-    <string name="settings_m3_author_reading" formatted="false">"กำลังอ่านคอนฟิก Git ของตู้เก็บนี้…"</string>
+    <string name="settings_m3_author_preview_title" formatted="false">"คอมมิตครั้งถัดไปของคุณจะแสดงเป็น"</string>
+    <string name="settings_m3_author_reading" formatted="false">"กำลังอ่านคอนฟิก Git ของ vault นี้…"</string>
     <string name="settings_m3_author_save" formatted="false">"บันทึกผู้เขียน"</string>
     <string name="settings_m3_author_save_note" formatted="false">"การบันทึกจะปิดหน้าหน้านี้ ไม่มีอะไรถูกคอมมิต"</string>
-    <string name="settings_m3_author_saved_global" formatted="false">"บันทึกสำหรับทุกตู้เก็บ"</string>
-    <string name="settings_m3_author_saved_global_meta">"บนโทรศัพท์เครื่องนี้ · เข้ากับ %1$s"</string>
-    <string name="settings_m3_author_saved_vault" formatted="false">"บันทึกในตู้เก็บนี้"</string>
-    <string name="settings_m3_author_saved_vault_meta">".git/config · เข้ากับ %1$s"</string>
+    <string name="settings_m3_author_saved_global" formatted="false">"บันทึกสำหรับทุก vault"</string>
+    <string name="settings_m3_author_saved_global_meta">"บนโทรศัพท์เครื่องนี้ · มีผลแทน %1$s"</string>
+    <string name="settings_m3_author_saved_vault" formatted="false">"บันทึกใน vault นี้"</string>
+    <string name="settings_m3_author_saved_vault_meta">".git/config · มีผลแทน %1$s"</string>
     <string name="settings_m3_author_scope" formatted="false">"มีเพียงการเปลี่ยนแปลงในตู้เก็บนี้ ตู้เก็บอื่น ๆ ของคุณยังเก็บผู้เขียนของตนเอง หรือใช้บัญชี GitHub ที่พวกเขาซิงค์ด้วย"</string>
     <string name="settings_m3_author_scope_global" formatted="false">"ตู้เก็บที่มีผู้เขียนบันทึกไว้ใน .git/config ของตัวเองยังคงเก็บไว้ คุณยังสามารถเปลี่ยนตู้เก็บเดี่ยวในการตั้งค่าตู้เก็บได้"</string>
     <string name="settings_m3_author_use_account" formatted="false">"ใช้บัญชี GitHub ของฉันแทน"</string>
@@ -1695,7 +1695,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"เฉพาะบน Wi-Fi ขณะชาร์จ"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"เฉพาะขณะชาร์จ"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"เฉพาะบน Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"รัน %1$s เหมือนทุกตู้เก็บที่รวมอยู่"</string>
+    <string name="settings_m3_bg_conditions_apply">"รัน %1$s เหมือนทุก vault ที่รวมอยู่"</string>
     <string name="settings_m3_bg_connect" formatted="false">"เชื่อมต่อ"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"ไม่สามารถซิงค์ได้"</string>
     <string name="settings_m3_bg_include_cd">"รวม %1$s ใน Background Sync"</string>
@@ -1704,16 +1704,16 @@
     <string name="settings_m3_bg_never" formatted="false">"จะไม่มีวัน"</string>
     <string name="settings_m3_bg_no_runs" formatted="false">"ยังไม่มีการรันเลย Android จะเริ่มตรวจสอบครั้งแรกประมาณ 15 นาที"</string>
     <string name="settings_m3_bg_nudge" formatted="false">"รับการแจ้งเตือนเมื่อ GitHub เปลี่ยนแปลง"</string>
-    <string name="settings_m3_bg_nudge_sub" formatted="false">"เลือกเข้าร่วม การดึงสามารถเริ่มได้ทันที"</string>
+    <string name="settings_m3_bg_nudge_sub" formatted="false">"เลือกเข้าร่วม การพูลเริ่มได้ทันที"</string>
     <string name="settings_m3_bg_only_when" formatted="false">"เฉพาะเมื่อ"</string>
     <string name="settings_m3_bg_pull_sub" formatted="false">"Fast-forward เท่านั้น"</string>
-    <string name="settings_m3_bg_push_sub" formatted="false">"หยุดถ้ารีโมทเคลื่อนที่ก่อน"</string>
+    <string name="settings_m3_bg_push_sub" formatted="false">"หยุดถ้ารีโมตเปลี่ยนไปก่อน"</string>
     <string name="settings_m3_bg_recent" formatted="false">"การทำงานล่าสุด"</string>
     <string name="settings_m3_bg_run_failed">"%1$s ซิงค์ไม่ได้"</string>
     <string name="settings_m3_bg_run_local_edits">"ข้าม %1$s: การแก้ไขในเครื่อง"</string>
     <string name="settings_m3_bg_run_offline">"%1$s กำลังรอการเชื่อมต่อ"</string>
     <string name="settings_m3_bg_run_power">"%1$s กำลังรอการชาร์จ"</string>
-    <string name="settings_m3_bg_run_pushed" formatted="false">"↑ ดันแล้ว"</string>
+    <string name="settings_m3_bg_run_pushed" formatted="false">"↑ พุชแล้ว"</string>
     <string name="settings_m3_bg_run_review">"%1$s ต้องการการตรวจสอบ"</string>
     <string name="settings_m3_bg_run_skipped">"ข้าม %1$s: %2$s"</string>
     <string name="settings_m3_bg_run_wifi">"%1$s กำลังรอ Wi-Fi"</string>
@@ -1726,15 +1726,15 @@
     <string name="settings_m3_debug_app" formatted="false">"แอป"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"ชัดเจน"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"ล้าง"</string>
     <string name="settings_m3_debug_copy" formatted="false">"คัดลอกรายการที่มองเห็น"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"ข้อผิดพลาด"</string>
     <string name="settings_m3_debug_errors_count">"ข้อผิดพลาด %1$d"</string>
     <string name="settings_m3_debug_info" formatted="false">"แสดงข้อมูลดีบัก"</string>
-    <string name="settings_m3_debug_info_tag" formatted="false">"ดึง"</string>
+    <string name="settings_m3_debug_info_tag" formatted="false">"ข้อมูล"</string>
     <string name="settings_m3_debug_log" formatted="false">"บันทึกดีบัก"</string>
-    <string name="settings_m3_debug_removed_vault" formatted="false">"เอาคลังออกแล้ว"</string>
+    <string name="settings_m3_debug_removed_vault" formatted="false">"เอา vault ออกแล้ว"</string>
     <string name="settings_m3_debug_share" formatted="false">"แชร์ข้อมูลวินิจฉัย"</string>
     <string name="settings_m3_debug_warn" formatted="false">"การเตือน"</string>
     <string name="settings_m3_discord" formatted="false">"เข้าร่วม Discord"</string>
@@ -1745,7 +1745,7 @@
     <string name="settings_m3_group_app" formatted="false">"แอป"</string>
     <string name="settings_m3_group_more" formatted="false">"การเชื่อมต่อ &amp; ความช่วยเหลือ"</string>
     <string name="settings_m3_group_new_vaults" formatted="false">"vault ใหม่"</string>
-    <string name="settings_m3_group_purchase" formatted="false">"การซื้อ"</string>
+    <string name="settings_m3_group_purchase" formatted="false">"ซื้อ"</string>
     <string name="settings_m3_group_sync" formatted="false">"ซิงค์"</string>
     <string name="settings_m3_help" formatted="false">"ความช่วยเหลือ &amp; เกี่ยวกับ"</string>
     <string name="settings_m3_how_clone_url" formatted="false">"โคลนจาก URL"</string>
@@ -1762,18 +1762,18 @@
     <string name="settings_m3_license" formatted="false">"ใบอนุญาต"</string>
     <string name="settings_m3_license_subtitle" formatted="false">"ซื้อครั้งเดียวผ่าน Google Play"</string>
     <string name="settings_m3_move_action" formatted="false">"ย้าย Vault"</string>
-    <string name="settings_m3_move_cancel_meta" formatted="false">"ปล่อยให้คลังอยู่ในโฟลเดอร์เก่า"</string>
+    <string name="settings_m3_move_cancel_meta" formatted="false">"ปล่อยให้ vault อยู่ในโฟลเดอร์เก่า"</string>
     <string name="settings_m3_move_confirm_guidance" formatted="false">"อย่าให้ Obsidian และแอปอื่น ๆ อยู่ในทั้งสองโฟลเดอร์จนกว่าการย้ายจะเสร็จสิ้น"</string>
     <string name="settings_m3_move_confirm_retained" formatted="false">"ของเดิมยังคงอยู่เป็นสำเนาสำหรับกู้คืน"</string>
-    <string name="settings_m3_move_confirm_title" formatted="false">"ต้องการย้ายคลังนี้หรือไม่?"</string>
+    <string name="settings_m3_move_confirm_title" formatted="false">"ต้องการย้าย vault นี้หรือไม่?"</string>
     <string name="settings_m3_move_copy_note" formatted="false">"สิ่งนี้ข้ามไปยังโวลุ่มเก็บข้อมูลอื่น ดังนั้น GitSync.md จะคัดลอกและตรวจสอบทุกไฟล์ แล้วเก็บไฟล์ต้นฉบับไว้ภายใต้การกู้คืนแบบ Move จนกว่าคุณจะลบออก"</string>
     <string name="settings_m3_move_finish_meta" formatted="false">"ดำเนินต่อจากที่หยุดไว้"</string>
     <string name="settings_m3_move_from" formatted="false">"จาก"</string>
     <string name="settings_m3_move_interrupted" formatted="false">"มีการย้ายถูกขัดจังหวะ สำเนาทุกอันที่เราพบจะถูกเก็บไว้จนกว่าคุณจะทำให้เสร็จ"</string>
     <string name="settings_m3_move_into" formatted="false">"เข้าไปยัง"</string>
     <string name="settings_m3_move_intro" formatted="false">"ย้ายทั้งคลัง: ไฟล์, ประวัติของ Git และการเปลี่ยนแปลงที่ถูกสเตจ บัญชีและผู้เขียนคอมมิตย้ายไปด้วย"</string>
-    <string name="settings_m3_move_moving_button" formatted="false">"กำลังย้าย… เก็บ GitSync.md ไว้เปิด"</string>
-    <string name="settings_m3_move_progress" formatted="false">"กำลังย้ายและบันทึกการตั้งค่าตู้เซฟ…"</string>
+    <string name="settings_m3_move_moving_button" formatted="false">"กำลังย้าย… เปิด GitSync.md ค้างไว้"</string>
+    <string name="settings_m3_move_progress" formatted="false">"กำลังย้ายและบันทึกการตั้งค่า vault…"</string>
     <string name="settings_m3_move_title" formatted="false">"ย้าย Vault"</string>
     <string name="settings_m3_move_will_move_to" formatted="false">"จะย้ายไปที่"</string>
     <string name="settings_m3_never_force" formatted="false">"Force-push"</string>
@@ -1781,12 +1781,12 @@
     <string name="settings_m3_never_rebase" formatted="false">"Rebase หรือ merge"</string>
     <string name="settings_m3_never_resolve" formatted="false">"แก้ไขความขัดแย้ง"</string>
     <string name="settings_m3_never_send" formatted="false">"ส่งไฟล์ของคุณมาให้เรา"</string>
-    <string name="settings_m3_never_switch" formatted="false">"สลับสาขา"</string>
+    <string name="settings_m3_never_switch" formatted="false">"สลับบรานช์"</string>
     <string name="settings_m3_not_now" formatted="false">"ไม่ใช่ตอนนี้"</string>
     <string name="settings_m3_obsidian" formatted="false">"การเชื่อมต่อ Obsidian"</string>
     <string name="settings_m3_obsidian_add_vault" formatted="false">"เพิ่ม vault"</string>
     <string name="settings_m3_obsidian_before" formatted="false">"ก่อนที่คุณจะเริ่ม"</string>
-    <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: เชื่อมต่อตู้เซฟนี้"</string>
+    <string name="settings_m3_obsidian_command" formatted="false">"GitSync.md Connect: เชื่อมต่อ vault นี้"</string>
     <string name="settings_m3_obsidian_connected" formatted="false">"เชื่อมต่อแล้ว"</string>
     <string name="settings_m3_obsidian_empty" formatted="false">"เพิ่มหรือลอกแบบตู้เซฟไปยังโฟลเดอร์อุปกรณ์ก่อน ตู้เซฟในพื้นที่เก็บแอปไม่สามารถเปิดโดย Obsidian ได้"</string>
     <string name="settings_m3_obsidian_error" formatted="false">"Obsidian ไม่สามารถเชื่อมต่อได้ ตรวจสอบการเข้าถึงโฟลเดอร์ GitHub ระยะไกล HTTPS และบัญชีของตู้เซฟ จากนั้นเตรียมการเชื่อมต่อใหม่"</string>
@@ -1807,25 +1807,25 @@
     <string name="settings_m3_obsidian_req3_body" formatted="false">"ด้วยบัญชี GitHub ที่เลือกในการเชื่อมต่อของตู้"</string>
     <string name="settings_m3_obsidian_req3_title" formatted="false">"ใช้รีโมต GitHub ผ่าน HTTPS"</string>
     <string name="settings_m3_obsidian_req4_body" formatted="false">"การเตรียมเพียงส่งมอบข้อมูลรับรอง ไม่ใช่ไฟล์หรือประวัติ"</string>
-    <string name="settings_m3_obsidian_req4_title" formatted="false">"ไม่มีสิ่งใดในตู้เปลี่ยนแปลง"</string>
+    <string name="settings_m3_obsidian_req4_title" formatted="false">"ไม่มีสิ่งใดใน vault เปลี่ยนแปลง"</string>
     <string name="settings_m3_obsidian_return_failed" formatted="false">"Obsidian ไม่เปิด เปิด GitSync.md Connect ใน Obsidian แล้วลองกลับมาอีกครั้ง"</string>
     <string name="settings_m3_obsidian_subtitle" formatted="false">"Obsidian Git + GitSync.md Connect"</string>
     <string name="settings_m3_obsidian_this_vault" formatted="false">"vault นี้"</string>
-    <string name="settings_m3_obsidian_vaults" formatted="false">"ตู้บนโทรศัพท์เครื่องนี้"</string>
+    <string name="settings_m3_obsidian_vaults" formatted="false">"vault บนโทรศัพท์เครื่องนี้"</string>
     <string name="settings_m3_obsidian_waiting" formatted="false">"กำลังรอ Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"ปิด"</string>
     <string name="settings_m3_on" formatted="false">"เปิด"</string>
     <string name="settings_m3_perk_nudge_body" formatted="false">"การดัน GitHub กระตุ้นแอปภายในไม่กี่วินาที"</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"ดึงทันทีด้วย Push Sync"</string>
+    <string name="settings_m3_perk_nudge_title" formatted="false">"พูลทันทีด้วย Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward เท่านั้น สิ่งผิดปกติจะรอคุณ"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull ในเบื้องหลัง"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"ปิดโดยค่าเริ่มต้น คุณเลือกได้ว่า vault ใดจะเผยแพร่"</string>
     <string name="settings_m3_perk_push_title" formatted="false">"Commit และ push การแก้ไข"</string>
     <string name="settings_m3_privacy" formatted="false">"ความเป็นส่วนตัว"</string>
     <string name="settings_m3_privacy_policy" formatted="false">"นโยบายความเป็นส่วนตัว"</string>
-    <string name="settings_m3_push_active" formatted="false">"เปิดใช้งาน"</string>
-    <string name="settings_m3_push_all_repos" formatted="false">"ทุกที่เก็บ รวมทั้งที่เก็บใหม่"</string>
-    <string name="settings_m3_push_channel_sub" formatted="false">"ใช้ช่องแจ้งเตือนการอัปเดตที่เก็บ"</string>
+    <string name="settings_m3_push_active" formatted="false">"ใช้งานอยู่"</string>
+    <string name="settings_m3_push_all_repos" formatted="false">"ทุกรีโพ รวมทั้งรีโพใหม่"</string>
+    <string name="settings_m3_push_channel_sub" formatted="false">"ใช้ช่องแจ้งเตือนการอัปเดตรีโพ"</string>
     <string name="settings_m3_push_checked">"ตรวจสอบ %1$d · อัปเดต %2$d · ต้องตรวจสอบ %3$d"</string>
     <string name="settings_m3_push_connect_again" formatted="false">"เชื่อมต่อ GitHub อีกครั้ง"</string>
     <string name="settings_m3_push_connect_sub" formatted="false">"ติดตั้งแอป GitSync.md และเลือกที่เก็บ"</string>
@@ -1847,22 +1847,22 @@
     <string name="settings_m3_push_handoff_title" formatted="false">"เสร็จสิ้นที่ GitHub"</string>
     <string name="settings_m3_push_intro" formatted="false">"เชื่อมต่อ GitSync.md GitHub App และการ push ไปที่ GitHub จะแจ้งเตือนโทรศัพท์นี้ภายในไม่กี่วินาที ห้องเก็บข้อมูลที่สะอาดจะดึงและข้ามไปข้างหน้าโดยอัตโนมัติ แตะการแจ้งเตือนเพื่อตรวจสอบอีกครั้ง"</string>
     <string name="settings_m3_push_never" formatted="false">"Push Sync ไม่เคย"</string>
-    <string name="settings_m3_push_never_commit" formatted="false">"คำสั่งยืนยัน"</string>
+    <string name="settings_m3_push_never_commit" formatted="false">"คอมมิต"</string>
     <string name="settings_m3_push_never_hint" formatted="false">"การเปลี่ยนแปลงในเครื่องและประวัติที่แยกกันรอคุณอยู่ในห้องเก็บข้อมูล"</string>
-    <string name="settings_m3_push_never_merge" formatted="false">"รวมประวัติที่แยกกัน"</string>
-    <string name="settings_m3_push_never_switch" formatted="false">"สลับสาขา"</string>
+    <string name="settings_m3_push_never_merge" formatted="false">"เมิร์จประวัติที่แยกกัน"</string>
+    <string name="settings_m3_push_never_switch" formatted="false">"สลับบรานช์"</string>
     <string name="settings_m3_push_never_upload" formatted="false">"อัปโหลดการเปลี่ยนแปลง"</string>
     <string name="settings_m3_push_no_connections" formatted="false">"เชื่อมต่อบัญชีหรือองค์กร GitHub เพื่อเลือกว่าจะให้รีโพใดส่งการอัปเดต"</string>
-    <string name="settings_m3_push_open_vault" formatted="false">"เปิดห้องเก็บข้อมูล"</string>
+    <string name="settings_m3_push_open_vault" formatted="false">"เปิด vault"</string>
     <string name="settings_m3_push_permission" formatted="false">"อนุญาตการแจ้งเตือนสำหรับ GitSync.md ในการตั้งค่า Android จากนั้นเปิดการซิงค์พุช"</string>
     <string name="settings_m3_push_registered" formatted="false">"โทรศัพท์เครื่องนี้ลงทะเบียนสำหรับการแจ้งเตือนแล้ว"</string>
-    <string name="settings_m3_push_remove" formatted="false">"ลบ"</string>
+    <string name="settings_m3_push_remove" formatted="false">"นำออก"</string>
     <string name="settings_m3_push_remove_body">"การซิงค์พุชจะหยุดการส่งต่ออัปเดตจาก @%1$s ไปยังโทรศัพท์เครื่องนี้ GitHub App ยังคงติดตั้งอยู่ ใช้จัดการใน GitHub เพื่อเปลี่ยนการเข้าถึงหรือถอนการติดตั้ง"</string>
     <string name="settings_m3_push_remove_title" formatted="false">"ต้องการลบการเชื่อมต่อนี้หรือไม่?"</string>
     <string name="settings_m3_push_result_updated" formatted="false">"อัปเดตจาก GitHub"</string>
     <string name="settings_m3_push_stop" formatted="false">"หยุดการดำเนินการ"</string>
     <string name="settings_m3_push_suspended" formatted="false">"ระงับ"</string>
-    <string name="settings_m3_push_sync" formatted="false">"การซิงค์พุชจาก GitHub"</string>
+    <string name="settings_m3_push_sync" formatted="false">"Push Sync จาก GitHub"</string>
     <string name="settings_m3_push_this_phone" formatted="false">"โทรศัพท์นี้"</string>
     <string name="settings_m3_push_title" formatted="false">"Push Sync"</string>
     <string name="settings_m3_push_waiting" formatted="false">"รอ GitHub"</string>
@@ -1870,9 +1870,9 @@
     <string name="settings_m3_sc_action" formatted="false">"การกระทำ"</string>
     <string name="settings_m3_sc_authorized" formatted="false">"ได้รับอนุญาต"</string>
     <string name="settings_m3_sc_background_sub" formatted="false">"ผลลัพธ์จะไปยังที่นี่และในการแจ้งเตือน"</string>
-    <string name="settings_m3_sc_branch">"สาขา %1$s"</string>
-    <string name="settings_m3_sc_branch_reviewed">"สาขา %1$s · รีวิว %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"ชัดเจน"</string>
+    <string name="settings_m3_sc_branch">"บรานช์ %1$s"</string>
+    <string name="settings_m3_sc_branch_reviewed">"บรานช์ %1$s · รีวิว %2$s"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"ล้าง"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"ล้างผลลัพธ์ที่บันทึกไว้"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"ดึงข้อมูลและ fast-forward เท่านั้น"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1880,22 +1880,22 @@
     <string name="settings_m3_sc_link_identity">"ลิงก์ %1$s · สร้างเมื่อ %2$s"</string>
     <string name="settings_m3_sc_link_private" formatted="false">"ใครก็ตามที่มีลิงก์นี้สามารถเรียกใช้งานได้ เก็บไว้เป็นส่วนตัว"</string>
     <string name="settings_m3_sc_links" formatted="false">"ลิงก์ที่ได้รับอนุญาต"</string>
-    <string name="settings_m3_sc_new_title" formatted="false">"ทางลัดใหม่สำหรับคลังข้อมูลเดียว"</string>
+    <string name="settings_m3_sc_new_title" formatted="false">"ทางลัดใหม่สำหรับ vault เดียว"</string>
     <string name="settings_m3_sc_no_links" formatted="false">"ไม่มีลิงก์ที่ได้รับอนุญาต แอปอย่าง Obsidian หรือ Shortcuts สามารถขอลิงก์ได้"</string>
     <string name="settings_m3_sc_no_shortcuts" formatted="false">"ยังไม่มีทางลัดของตัวเรียกใช้งาน เลือกคลังข้อมูลและการกระทำด้านบน"</string>
     <string name="settings_m3_sc_open_pull_all" formatted="false">"เปิด Pull All"</string>
-    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"ดึงคลังข้อมูลทั้งหมดตอนนี้และดูผลลัพธ์แต่ละรายการ"</string>
+    <string name="settings_m3_sc_open_pull_all_sub" formatted="false">"พูลทุก vault ตอนนี้และดูผลลัพธ์แต่ละรายการ"</string>
     <string name="settings_m3_sc_pin_consent">"แต่ละครั้งที่แตะจะรันสิ่งนี้เพียงครั้งเดียวโดยไม่ถามซ้ำ มันจะผูกกับ %1$s สาขา %2$s และบัญชีนี้ หากมีการเปลี่ยนแปลงใด ๆ ทางลัดจะหยุดทำงานและคุณต้องสร้างใหม่ สามารถเพิกถอนได้ที่นี่ตลอดเวลา"</string>
     <string name="settings_m3_sc_pin_writes">"ทำการ commit ด้วย “%1$s” และอัปโหลดทุกการเปลี่ยนแปลงทุกครั้งที่แตะ"</string>
     <string name="settings_m3_sc_pinned" formatted="false">"ปักหมุดแล้ว"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"พูลทั้งหมด"</string>
-    <string name="settings_m3_sc_pull_all_note" formatted="false">"แต่ละครั้งที่แตะจะดึงทุกคลังเก็บครั้งหนึ่ง ไม่ได้บันทึกหรือผลักไปที่ไหน ผลลัพธ์รอดูได้ใน ดึงทั้งหมด"</string>
+    <string name="settings_m3_sc_pull_all_note" formatted="false">"แต่ละครั้งที่แตะจะดึงทุกคลังเก็บครั้งหนึ่ง ไม่ได้บันทึกหรือผลักไปที่ไหน ผลลัพธ์รอดูได้ใน พูลทั้งหมด"</string>
     <string name="settings_m3_sc_pull_all_repos" formatted="false">"พูลรีโพทั้งหมด"</string>
-    <string name="settings_m3_sc_pull_all_title" formatted="false">"ดึงทั้งหมด โดยไม่ต้องเปิดแอป"</string>
+    <string name="settings_m3_sc_pull_all_title" formatted="false">"พูลทั้งหมดโดยไม่ต้องเปิดแอป"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"ดึงข้อมูลและ fast-forward เท่านั้น"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit และ push"</string>
-    <string name="settings_m3_sc_push_sub" formatted="false">"บันทึกทุกการเปลี่ยนแปลง จากนั้นอัปโหลด"</string>
+    <string name="settings_m3_sc_push_sub" formatted="false">"คอมมิตทุกการเปลี่ยนแปลง แล้วอัปโหลด"</string>
     <string name="settings_m3_sc_refresh" formatted="false">"รีเฟรช"</string>
     <string name="settings_m3_sc_requested" formatted="false">"มีการขอทางลัด อนุมัติในตัวเปิดของคุณ จากนั้นแตะ รีเฟรช ด้านล่างเพื่อตรวจสอบ"</string>
     <string name="settings_m3_sc_returns_to">"กลับไปที่ %1$s"</string>
@@ -1911,12 +1911,12 @@
     <string name="settings_m3_sc_status" formatted="false">"อ่านสถานะ"</string>
     <string name="settings_m3_sc_status_sub" formatted="false">"ไม่มีเครือข่าย แสดงสิ่งที่เปลี่ยนแปลง"</string>
     <string name="settings_m3_sc_sync" formatted="false">"ซิงค์"</string>
-    <string name="settings_m3_sc_sync_sub" formatted="false">"ดึงมาก่อน แล้วคอมมิต &amp; พุช"</string>
-    <string name="settings_m3_sc_tile_how" formatted="false">"เลื่อนลงการตั้งค่าอย่างรวดเร็ว › แก้ไข › ลากมาใน ดึงทั้งหมด"</string>
+    <string name="settings_m3_sc_sync_sub" formatted="false">"พูลก่อน แล้วคอมมิตและพุช"</string>
+    <string name="settings_m3_sc_tile_how" formatted="false">"เลื่อนลงการตั้งค่าอย่างรวดเร็ว › แก้ไข › ลากมาใน พูลทั้งหมด"</string>
     <string name="settings_m3_sc_tile_lead" formatted="false">"ไทล์:"</string>
     <string name="settings_m3_sc_title" formatted="false">"วิดเจ็ต &amp; ทางลัด"</string>
     <string name="settings_m3_sc_upstream">"อัปสตรีม %1$s / %2$s"</string>
-    <string name="settings_m3_sc_waiting" formatted="false">"รอหน้าเล่น"</string>
+    <string name="settings_m3_sc_waiting" formatted="false">"รอตัวเปิดแอป"</string>
     <string name="settings_m3_sc_widget_how" formatted="false">"กดค้างบนหน้าจอหลักของคุณ › วิดเจ็ต › GitSync.md"</string>
     <string name="settings_m3_sc_widget_lead" formatted="false">"วิดเจ็ต:"</string>
     <string name="settings_m3_sc_writes" formatted="false">"จัดเวทีทุกการเปลี่ยนแปลง คอมมิตถ้าจำเป็น แล้วอัปโหลด ความขัดแย้ง ประวัติที่แยก หรือระยะไกลที่ย้ายมาก่อนจะหยุดมัน และการอัปโหลดที่ล้มเหลวจะเก็บคอมมิตใหม่ไว้"</string>
@@ -1925,8 +1925,8 @@
     <string name="settings_m3_ssh_hosts" formatted="false">"เซิร์ฟเวอร์ SSH"</string>
     <string name="settings_m3_storage_hint" formatted="false">"ที่จัดเก็บโทรศัพท์และการ์ด SD ใช้งานได้ โฟลเดอร์คลาวด์เช่น Google Drive ไม่สามารถเก็บคลัง Git ได้"</string>
     <string name="settings_m3_storage_intro" formatted="false">"เลือกโฟลเดอร์ที่โคลนใหม่จะไปอยู่ คลังที่คุณมีอยู่แล้วจะอยู่ที่เดิม"</string>
-    <string name="settings_m3_storage_move_title" formatted="false">"ย้ายคลังที่คุณมีอยู่แล้ว"</string>
-    <string name="settings_m3_system_default" formatted="false">"เริ่มต้นระบบ"</string>
+    <string name="settings_m3_storage_move_title" formatted="false">"ย้าย vault ที่คุณมีอยู่แล้ว"</string>
+    <string name="settings_m3_system_default" formatted="false">"ค่าเริ่มต้นของระบบ"</string>
     <string name="settings_m3_terms" formatted="false">"ข้อกำหนด"</string>
     <string name="settings_m3_theme" formatted="false">"ธีม"</string>
     <string name="settings_m3_theme_dark" formatted="false">"มืด"</string>
@@ -1935,7 +1935,7 @@
     <string name="settings_m3_unlocked" formatted="false">"ปลดล็อกแล้ว"</string>
     <string name="settings_m3_upgrade_body" formatted="false">"เปิด Obsidian ตอนเช้า ทุกอย่างก็พร้อมอยู่แล้ว"</string>
     <string name="settings_m3_upgrade_illustration" formatted="false">"โทรศัพท์ล็อกที่ดึงและส่งกับ GitHub ตลอดคืน"</string>
-    <string name="settings_m3_upgrade_last_run">"%1$s · ดึง %2$d · ส่ง %3$d"</string>
+    <string name="settings_m3_upgrade_last_run">"%1$s · พูล %2$d · พุช %3$d"</string>
     <string name="settings_m3_upgrade_locked_phone" formatted="false">"โทรศัพท์ที่ล็อก"</string>
     <string name="settings_m3_upgrade_note" formatted="false">"รวมมากับ GitSync.md . Android กำหนดเวลาที่งานเบื้องหลังทำงาน; พยายามเต็มที่ แบตเตอรี่อาจชะลอการทำงาน"</string>
     <string name="settings_m3_upgrade_pull" formatted="false">"Pull ในเบื้องหลัง"</string>
@@ -1945,9 +1945,9 @@
     <string name="settings_m3_vault_check_ok" formatted="false">"ตกลง"</string>
     <string name="settings_m3_vault_delete_action" formatted="false">"ลบ"</string>
     <string name="settings_m3_vault_delete_body" formatted="false">"ลบโฟลเดอร์นี้ ไฟล์ของมัน และประวัติ Git จากโทรศัพท์นี้ ทุกสิ่งที่ไม่ได้ส่งไปยัง GitHub จะหายไป"</string>
-    <string name="settings_m3_vault_delete_title" formatted="false">"ลบตู้เก็บของ &amp; ลบไฟล์หรือไม่?"</string>
+    <string name="settings_m3_vault_delete_title" formatted="false">"ลบ vault &amp; ลบไฟล์หรือไม่?"</string>
     <string name="settings_m3_vault_display_name" formatted="false">"ชื่อที่แสดง"</string>
-    <string name="settings_m3_vault_display_name_hint" formatted="false">"ว่างไว้เพื่อใช้ชื่อของตู้เก็บของเอง"</string>
+    <string name="settings_m3_vault_display_name_hint" formatted="false">"ว่างไว้เพื่อใช้ชื่อของ vault เอง"</string>
     <string name="settings_m3_vault_errors" formatted="false">"ข้อผิดพลาด · 7 วัน"</string>
     <string name="settings_m3_vault_files" formatted="false">"ไฟล์"</string>
     <string name="settings_m3_vault_folder" formatted="false">"โฟลเดอร์"</string>
@@ -1956,25 +1956,25 @@
     <string name="settings_m3_vault_health_attention" formatted="false">"ต้องตรวจสอบ"</string>
     <string name="settings_m3_vault_health_good" formatted="false">"ดี"</string>
     <string name="settings_m3_vault_include" formatted="false">"รวมไว้ใน Background Sync"</string>
-    <string name="settings_m3_vault_include_review" formatted="false">"ตรวจสอบสาขาและรีโมตก่อน"</string>
-    <string name="settings_m3_vault_include_sub">"เฉพาะสาขา %1$s ติดตาม %2$s/%3$s"</string>
+    <string name="settings_m3_vault_include_review" formatted="false">"ตรวจสอบบรานช์และรีโมตก่อน"</string>
+    <string name="settings_m3_vault_include_sub">"เฉพาะบรานช์ %1$s ติดตาม %2$s/%3$s"</string>
     <string name="settings_m3_vault_include_title" formatted="false">"รวมใน Background Sync หรือไม่?"</string>
     <string name="settings_m3_vault_last_check">"การตรวจสอบพื้นหลังครั้งล่าสุด %1$s · %2$s"</string>
     <string name="settings_m3_vault_lfs" formatted="false">"LFS"</string>
     <string name="settings_m3_vault_no_check" formatted="false">"ยังไม่มีการตรวจสอบพื้นหลัง"</string>
     <string name="settings_m3_vault_pin" formatted="false">"ปักหมุดไว้บนสุดของหน้าแรก"</string>
-    <string name="settings_m3_vault_remove" formatted="false">"ลบตู้เก็บของ…"</string>
-    <string name="settings_m3_vault_remove_action" formatted="false">"ลบ"</string>
-    <string name="settings_m3_vault_remove_delete" formatted="false">"ลบตู้เก็บของ &amp; ลบไฟล์…"</string>
+    <string name="settings_m3_vault_remove" formatted="false">"ลบ vault…"</string>
+    <string name="settings_m3_vault_remove_action" formatted="false">"นำออก"</string>
+    <string name="settings_m3_vault_remove_delete" formatted="false">"ลบ vault &amp; ลบไฟล์…"</string>
     <string name="settings_m3_vault_remove_kept" formatted="false">"GitSync.md หยุดแสดงมัน โฟลเดอร์นี้ไม่ได้ถูกจัดการโดย GitSync.md ดังนั้นไฟล์และประวัติของ Git จะยังคงอยู่ที่เดิม"</string>
-    <string name="settings_m3_vault_remove_title" formatted="false">"ลบคลังนี้หรือไม่?"</string>
+    <string name="settings_m3_vault_remove_title" formatted="false">"ลบ vault นี้หรือไม่?"</string>
     <string name="settings_m3_vault_shortcut" formatted="false">"เพิ่มทางลัดในหน้าจอหลัก"</string>
-    <string name="settings_m3_vault_shortcut_sub" formatted="false">"ดึงหรือคอมมิทและผลักเค้าในครั้งเดียว"</string>
+    <string name="settings_m3_vault_shortcut_sub" formatted="false">"พูลหรือคอมมิตและพุชได้ในแตะเดียว"</string>
     <string name="settings_m3_vault_stop_tracking" formatted="false">"หยุดติดตาม — เก็บไฟล์ไว้"</string>
     <string name="settings_m3_vault_title" formatted="false">"การตั้งค่า vault"</string>
     <string name="settings_m3_whats_new" formatted="false">"มีอะไรใหม่"</string>
     <string name="settings_m3_whats_new_hint" formatted="false">"สิ่งนี้จะปรากฏขึ้นครั้งหนึ่งหลังจากอัปเดต คุณสามารถหามันได้ที่นี่ตลอดเวลา"</string>
-    <string name="settings_m3_whats_new_subtitle">"หมายเหตุการออกสำหรับ %1$s"</string>
+    <string name="settings_m3_whats_new_subtitle">"หมายเหตุประจำรุ่นของ %1$s"</string>
     <string name="shortcut_background_attention" formatted="false">"ทางลัดต้องได้รับการตรวจสอบ เปิดการดำเนินการกับที่เก็บและตรวจสอบสถานะก่อนลองใหม่"</string>
     <string name="shortcut_background_channel" formatted="false">"การดำเนินการของทางลัด"</string>
     <string name="shortcut_background_complete" formatted="false">"การดำเนินการของทางลัดเสร็จแล้ว เปิดการดำเนินการกับที่เก็บเพื่อตรวจสอบผลลัพธ์"</string>
@@ -1983,9 +1983,9 @@
     <string name="shortcut_background_option" formatted="false">"เรียกใช้โดยไม่เปิด GitSync.md"</string>
     <string name="shortcut_background_running" formatted="false">"การดำเนินการของทางลัดกำลังทำงาน"</string>
     <string name="shortcut_m3_add_vault" formatted="false">"เพิ่ม vault"</string>
-    <string name="shortcut_m3_commit_push">"%1$s: คอมมิทและผลักเค้า"</string>
+    <string name="shortcut_m3_commit_push">"%1$s: คอมมิตและพุช"</string>
     <string name="shortcut_m3_commit_short" formatted="false">"Commit และ push"</string>
-    <string name="shortcut_m3_pull">"%1$s: ดึง"</string>
+    <string name="shortcut_m3_pull">"%1$s: พูล"</string>
     <string name="shortcut_m3_pull_short" formatted="false">"Pull"</string>
     <string name="shortcut_results_clear_scope" formatted="false">"ลบผลลัพธ์การทำงานของทางลัดและ callback ที่บันทึกไว้ การอนุญาตจะไม่เปลี่ยนแปลง การดำเนินการที่ถูกขัดจังหวะจะไม่ทำงานซ้ำโดยอัตโนมัติ"</string>
     <string name="shortcut_results_unavailable" formatted="false">"ไม่สามารถอ่านผลลัพธ์ทางลัดที่บันทึกไว้ได้ การอนุญาตยังคงแยกจากผลลัพธ์"</string>
@@ -2001,7 +2001,7 @@
     <string name="ssh_m3_forget_server" formatted="false">"ลืมเซิร์ฟเวอร์"</string>
     <string name="ssh_m3_forget_title" formatted="false">"ลืมเซิร์ฟเวอร์ SSH หรือไม่?"</string>
     <string name="ssh_m3_intro" formatted="false">"ลายนิ้วมือที่คุณไว้วางใจถูกบันทึกบนโทรศัพท์เครื่องนี้ ลืมหนึ่งอันและคุณจะต้องยืนยันอีกครั้งในการเชื่อมต่อครั้งต่อไป กุญแจ SSH ของคุณยังคงถูกบันทึกอยู่"</string>
-    <string name="ssh_m3_none" formatted="false">"การตั้งค่า · ไม่ไว้วางใจ"</string>
+    <string name="ssh_m3_none" formatted="false">"การตั้งค่า · ยังไม่มีรายการที่เชื่อถือ"</string>
     <string name="ssh_m3_previous">"ลายนิ้วมือที่เคยเชื่อถือ: %1$s"</string>
     <string name="ssh_m3_replace" formatted="false">"แทนที่ความเชื่อถือและเชื่อมต่อ"</string>
     <string name="ssh_m3_reset_all" formatted="false">"รีเซ็ตความเชื่อถือเซิร์ฟเวอร์ SSH ทั้งหมด"</string>
@@ -2019,8 +2019,8 @@
     <string name="ssh_trust_error_recovery" formatted="false">"บันทึกการกู้คืนความเชื่อถือ SSH ไม่ได้ ตรวจสอบความเชื่อถือเซิร์ฟเวอร์ SSH ในการตั้งค่าก่อนลองอีกครั้ง"</string>
     <string name="ssh_trust_error_remove" formatted="false">"นำความเชื่อถือเซิร์ฟเวอร์ SSH ออกไม่ได้ ตรวจสอบรายการเซิร์ฟเวอร์ปัจจุบันก่อนลองอีกครั้ง"</string>
     <string name="ssh_trust_error_reset" formatted="false">"ล้างความเชื่อถือเซิร์ฟเวอร์ SSH ไม่ได้ ตรวจสอบรายการที่บันทึกไว้ก่อนลองอีกครั้ง"</string>
-    <string name="staged" formatted="false">"จัดเตรียมแล้ว"</string>
-    <string name="stash_screen" formatted="false">"ที่เก็บชั่วคราว"</string>
+    <string name="staged" formatted="false">"สเตจแล้ว"</string>
+    <string name="stash_screen" formatted="false">"Stash"</string>
     <string name="storage_app_saved" formatted="false">"โคลนใหม่จะใช้ที่เก็บข้อมูลของแอป"</string>
     <string name="storage_default_saved" formatted="false">"บันทึกตำแหน่งเริ่มต้นสำหรับการโคลนแล้ว"</string>
     <string name="tide_git_branch_operation" formatted="false">"การดำเนินการกับบรานช์"</string>
@@ -2069,7 +2069,7 @@
     <string name="tide_vault_conflict_detail" formatted="false">"การดำเนินการ Git หยุดชั่วคราว แก้ไขไฟล์ที่ขัดแย้งแต่ละไฟล์เพื่อดำเนินการต่อ"</string>
     <string name="tide_vault_eyebrow_both_moved" formatted="false">"ทั้งสองฝั่งมีการเปลี่ยนแปลง"</string>
     <string name="tide_vault_eyebrow_conflict" formatted="false">"ขัดแย้ง"</string>
-    <string name="tide_vault_eyebrow_empty" formatted="false">"ที่เก็บว่าง"</string>
+    <string name="tide_vault_eyebrow_empty" formatted="false">"รีโพว่าง"</string>
     <string name="tide_vault_eyebrow_in_sync" formatted="false">"ซิงค์แล้ว"</string>
     <string name="tide_vault_eyebrow_new_on_remote" formatted="false">"มีรายการใหม่บนรีโมต"</string>
     <string name="tide_vault_eyebrow_ready_to_commit" formatted="false">"พร้อมคอมมิต"</string>
@@ -2079,13 +2079,13 @@
     <string name="tide_vault_from_remote">"จากรีโมต: ↓%1$d"</string>
     <string name="tide_vault_git" formatted="false">"Git"</string>
     <string name="tide_vault_headline_behind">"รายการใหม่บนรีโมต: %1$d"</string>
-    <string name="tide_vault_headline_unreadable" formatted="false">"ไม่สามารถอ่านคลังนี้ได้"</string>
-    <string name="tide_vault_more" formatted="false">"ตัวเลือกเพิ่มเติมของคลัง"</string>
+    <string name="tide_vault_headline_unreadable" formatted="false">"ไม่สามารถอ่าน vault นี้ได้"</string>
+    <string name="tide_vault_more" formatted="false">"ตัวเลือกเพิ่มเติมของ vault"</string>
     <string name="tide_vault_moved_on" formatted="false">"รีโมตมีการเปลี่ยนแปลงขณะที่คุณเขียน"</string>
     <string name="tide_vault_no_changes_body" formatted="false">"การแก้ไขใน Obsidian จะแสดงที่นี่"</string>
     <string name="tide_vault_no_changes_title" formatted="false">"ไม่มีการเปลี่ยนแปลงบนโทรศัพท์นี้"</string>
-    <string name="tide_vault_reading" formatted="false">"กำลังอ่านคลังนี้…"</string>
-    <string name="tide_vault_resolve" formatted="false">"แก้ไข"</string>
+    <string name="tide_vault_reading" formatted="false">"กำลังอ่าน vault นี้…"</string>
+    <string name="tide_vault_resolve" formatted="false">"แก้ข้อขัดแย้ง"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"คอมมิตแล้ว แต่ยังไม่ได้พุช"</string>
     <string name="tide_vault_sub_empty" formatted="false">"เพิ่มโน้ตแล้วคอมมิตจากที่นี่"</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"ไม่มีสิ่งที่รอดำเนินการบนโทรศัพท์นี้"</string>
@@ -2093,10 +2093,10 @@
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
     <string name="tile_m3_pull_all" formatted="false">"พูลทั้งหมด"</string>
-    <string name="tile_m3_pull_off" formatted="false">"ดึงออก"</string>
-    <string name="tile_m3_pull_on" formatted="false">"ดึงเข้า"</string>
-    <string name="tile_m3_push_off" formatted="false">"ผลักออก"</string>
-    <string name="tile_m3_push_on" formatted="false">"ผลักเข้า"</string>
+    <string name="tile_m3_pull_off" formatted="false">"ปิดพูล"</string>
+    <string name="tile_m3_pull_on" formatted="false">"เปิดพูล"</string>
+    <string name="tile_m3_push_off" formatted="false">"ปิดพุช"</string>
+    <string name="tile_m3_push_on" formatted="false">"เปิดพุช"</string>
     <string name="tracking_metadata_size">"เมทาดาทา Git: %1$s"</string>
     <string name="tracking_remove_permanent_title" formatted="false">"นำประวัติ Git ออกอย่างถาวรหรือไม่?"</string>
     <string name="tracking_removed_backup">"นำการติดตาม Git ออกแล้ว ข้อมูลสำรองที่ตรวจสอบแล้ว: %1$s"</string>
@@ -2110,8 +2110,8 @@
     <string name="ui_1_vault_c39776f1" formatted="false">"1 vault"</string>
     <string name="ui_2_of_3_commits_sent_5591e38a" formatted="false">"ส่งคอมมิตแล้ว 2 จาก 3"</string>
     <string name="ui_3_changes_aren_t_committed_yet_commit_or_s_d878e782" formatted="false">"มีการเปลี่ยนแปลง 3 รายการที่ยังไม่ได้คอมมิต โปรดคอมมิตหรือเก็บไว้ก่อนเปลี่ยนสาขา"</string>
-    <string name="ui_3_held_f454ab2b" formatted="false">"↑ถือไว้ 3"</string>
-    <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑ที่จะผลัก 3"</string>
+    <string name="ui_3_held_f454ab2b" formatted="false">"↑3 ถูกพักไว้"</string>
+    <string name="ui_3_to_push_ac87b7cb" formatted="false">"↑3 รอพุช"</string>
     <string name="ui_4_in_sync_checked_2_min_ago_a1f1ab5e" formatted="false">"4 ซิงค์ · ตรวจสอบเมื่อ 2 นาทีที่แล้ว"</string>
     <string name="ui_abort_rebase_fd5cfc32" formatted="false">"ยกเลิกรีเบส…"</string>
     <string name="ui_about_4efca0d1" formatted="false">"เกี่ยวกับ"</string>
@@ -2123,7 +2123,7 @@
     <string name="ui_app_0d04bfeb" formatted="false">"แอป"</string>
     <string name="ui_app_settings_da645334" formatted="false">"การตั้งค่าแอป"</string>
     <string name="ui_apply_tracking_choice_47a2e187" formatted="false">"ใช้ตัวเลือกการติดตาม"</string>
-    <string name="ui_attention_1_fa1ea5dc" formatted="false">"ความสนใจ 1"</string>
+    <string name="ui_attention_1_fa1ea5dc" formatted="false">"ต้องดูแล 1"</string>
     <string name="ui_authentication_66880d2d" formatted="false">"การยืนยันตัวตน"</string>
     <string name="ui_back_639807a2" formatted="false">"กลับ"</string>
     <string name="ui_back_aceb696a" formatted="false">"← กลับ"</string>
@@ -2132,8 +2132,8 @@
     <string name="ui_base_7b47361a" formatted="false">"ฐาน"</string>
     <string name="ui_binary_large_or_lfs_file_choose_an_entire_52c3278a" formatted="false">"ไฟล์ไบนารี ไฟล์ขนาดใหญ่ หรือไฟล์ LFS: เลือกข้อมูลทั้งฝั่ง"</string>
     <string name="ui_both_sides_edited_step_3_077f9640" formatted="false">"ทั้งสองฝ่ายแก้ไข “ขั้นตอนที่ 3”"</string>
-    <string name="ui_branch_52656e81" formatted="false">"สาขา"</string>
-    <string name="ui_branch_optional_e9dedf99" formatted="false">"สาขา (ไม่บังคับ)"</string>
+    <string name="ui_branch_52656e81" formatted="false">"บรานช์"</string>
+    <string name="ui_branch_optional_e9dedf99" formatted="false">"บรานช์ (ไม่บังคับ)"</string>
     <string name="ui_browsing_with_this_account_28a8b330" formatted="false">"กำลังเรียกดูด้วยบัญชีนี้"</string>
     <string name="ui_cancel_pending_move_0858583b" formatted="false">"ยกเลิกการย้ายที่รอดำเนินการ"</string>
     <string name="ui_changes_bbd4b6a8" formatted="false">"การเปลี่ยนแปลง"</string>
@@ -2157,7 +2157,7 @@
     <string name="ui_commit_sha_d0bc6028" formatted="false">"Commit SHA"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"ยืนยัน"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"ความขัดแย้ง 1 จาก 2 · ideas/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">"ดำเนินการปรับฐานต่อไป"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"ดำเนินการรีเบสต่อ"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"สร้างไฟล์หรือโฟลเดอร์ด้วยปุ่มใหม่"</string>
     <string name="ui_current_default_d914f86e" formatted="false">"โฟลเดอร์เริ่มต้นปัจจุบัน"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"ที่อยู่ push แยกต่างหากปัจจุบัน: %1$s"</string>
@@ -2166,14 +2166,14 @@
     <string name="ui_delete_1_s_6474596f">"ลบ \"%1$s\" หรือไม่?"</string>
     <string name="ui_delete_e2d0a549" formatted="false">"ลบ"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"ลบไฟล์"</string>
-    <string name="ui_delete_local_files_09697434" formatted="false">"ลบไฟล์ท้องถิ่นหรือไม่?"</string>
+    <string name="ui_delete_local_files_09697434" formatted="false">"ลบไฟล์ในเครื่องหรือไม่?"</string>
     <string name="ui_delete_local_files_20424441" formatted="false">"ลบไฟล์ในเครื่อง"</string>
     <string name="ui_destination_1_s_0df94639">"ปลายทาง: %1$s"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"โฟลเดอร์หลักปลายทาง"</string>
-    <string name="ui_disabled_75081b59" formatted="false">"ผู้พิการ"</string>
-    <string name="ui_discard_3_95e06aed" formatted="false">"ยกเลิก 3"</string>
-    <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"ต้องการยกเลิกการเปลี่ยนแปลง 3 ไฟล์หรือไม่?"</string>
-    <string name="ui_discard_changes_85bcf416" formatted="false">"ต้องการยกเลิกการเปลี่ยนแปลงหรือไม่?"</string>
+    <string name="ui_disabled_75081b59" formatted="false">"ปิดใช้งาน"</string>
+    <string name="ui_discard_3_95e06aed" formatted="false">"ทิ้ง 3"</string>
+    <string name="ui_discard_3_changes_d2ad52aa" formatted="false">"ทิ้งการเปลี่ยนแปลง 3 รายการหรือไม่?"</string>
+    <string name="ui_discard_changes_85bcf416" formatted="false">"ทิ้งการเปลี่ยนแปลงหรือไม่?"</string>
     <string name="ui_discard_draft_cb30147e" formatted="false">"ทิ้งฉบับร่าง"</string>
     <string name="ui_discard_eb1a70e3" formatted="false">"ละทิ้ง"</string>
     <string name="ui_discard_resolution_draft_47c16148" formatted="false">"ทิ้งฉบับร่างการแก้ไขหรือไม่?"</string>
@@ -2190,9 +2190,9 @@
     <string name="ui_fetch_and_review_rebase_c81979af" formatted="false">"ดึงข้อมูลและตรวจสอบรีเบส"</string>
     <string name="ui_file_operation_failed_f78a328b" formatted="false">"การดำเนินการกับไฟล์ล้มเหลว"</string>
     <string name="ui_finish_move_recovery_44113cea" formatted="false">"ทำการกู้คืนการย้ายให้เสร็จ"</string>
-    <string name="ui_github_sign_in_a2e50311" formatted="false">"GitHub ระบบเข้าสู่ระบบ"</string>
+    <string name="ui_github_sign_in_a2e50311" formatted="false">"การลงชื่อเข้าใช้ GitHub"</string>
     <string name="ui_gitsync_md_needs_shared_storage_access_to_f1b339ea" formatted="false">"GitSync.md ต้องการสิทธิ์เข้าถึงพื้นที่จัดเก็บที่ใช้ร่วมกันเพื่อจัดการสำเนาการทำงาน Git จริงในโฟลเดอร์ของอุปกรณ์ เลือกโฟลเดอร์ที่ต้องการใช้หลังจากเปิดสิทธิ์ในการตั้งค่า Android"</string>
-    <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"กลับไปเลือกที่เก็บ"</string>
+    <string name="ui_go_back_and_select_a_repository_c3eedd39" formatted="false">"กลับไปเลือกรีโพ"</string>
     <string name="ui_hash_a9106914" formatted="false">"แฮช"</string>
     <string name="ui_health_md_f72119f5" formatted="false">"health-md"</string>
     <string name="ui_https_ssh_git_or_file_e79ef5ea" formatted="false">"HTTPS, SSH, git:// หรือ file://."</string>
@@ -2206,13 +2206,13 @@
     <string name="ui_lfs_endpoint_username_4a49e1f5" formatted="false">"ชื่อผู้ใช้ปลายทาง LFS"</string>
     <string name="ui_loading_dc380888" formatted="false">"กำลังโหลด"</string>
     <string name="ui_loading_repos_2f4f4a93" formatted="false">"กำลังโหลดรีโพซิทอรี"</string>
-    <string name="ui_local_repositories_ddcf4270" formatted="false">"คลังเก็บในเครื่อง"</string>
+    <string name="ui_local_repositories_ddcf4270" formatted="false">"รีโพในเครื่อง"</string>
     <string name="ui_manage_github_accounts_e8277e8b" formatted="false">"จัดการบัญชี GitHub"</string>
     <string name="ui_matching_public_key_optional_2ca984f0" formatted="false">"คีย์สาธารณะที่ตรงกัน (ไม่บังคับ)"</string>
-    <string name="ui_merge_8851aaa7" formatted="false">"รวม"</string>
+    <string name="ui_merge_8851aaa7" formatted="false">"เมิร์จ"</string>
     <string name="ui_more_d47d7cb0" formatted="false">"เพิ่มเติม"</string>
     <string name="ui_move_recoveries_90731b9e" formatted="false">"การกู้คืนการย้าย"</string>
-    <string name="ui_move_repository_1c4a6083" formatted="false">"ย้ายคลังเก็บ"</string>
+    <string name="ui_move_repository_1c4a6083" formatted="false">"ย้ายรีโพ"</string>
     <string name="ui_name_in_gitsync_md_893ad211" formatted="false">"ชื่อใน GitSync.md"</string>
     <string name="ui_new_commits_in_this_repository_will_use_th_ac4a98e2" formatted="false">"คอมมิตใหม่ในที่เก็บนี้จะใช้ชื่อและอีเมลนี้ คอมมิตที่มีอยู่จะคงผู้เขียนเดิมไว้"</string>
     <string name="ui_new_file_44dedd0f" formatted="false">"ไฟล์ใหม่"</string>
@@ -2221,9 +2221,9 @@
     <string name="ui_no_commits_found_64ccb533" formatted="false">"ไม่พบคอมมิต"</string>
     <string name="ui_no_connected_accounts_local_repositories_r_cf41e629" formatted="false">"ไม่มีบัญชีที่เชื่อมต่อ ที่เก็บในเครื่องยังคงใช้งานได้"</string>
     <string name="ui_no_local_changes_56319dc5" formatted="false">"ไม่มีการเปลี่ยนแปลงในเครื่อง"</string>
-    <string name="ui_no_repository_555da78f" formatted="false">"ไม่มีที่เก็บ"</string>
-    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"ไม่พบการเปลี่ยนแปลงที่พักไว้"</string>
-    <string name="ui_no_tags_in_this_repository_3b060f73" formatted="false">"ไม่มีแท็กในคลังนี้"</string>
+    <string name="ui_no_repository_555da78f" formatted="false">"ไม่มีรีโพ"</string>
+    <string name="ui_no_stashes_found_ace2fa6f" formatted="false">"ไม่พบ stash"</string>
+    <string name="ui_no_tags_in_this_repository_3b060f73" formatted="false">"ไม่มีแท็กในรีโพนี้"</string>
     <string name="ui_ok_565339bc" formatted="false">"ตกลง"</string>
     <string name="ui_open_ed077f3d" formatted="false">"เปิด"</string>
     <string name="ui_open_git_lfs_f7aff155" formatted="false">"เปิด Git LFS"</string>
@@ -2235,7 +2235,7 @@
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"HTTP ปกติส่งข้อมูลรับรองโดยไม่เข้ารหัส."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"แพลตฟอร์ม"</string>
     <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull พร้อม rebase"</string>
-    <string name="ui_push_was_rejected_fbc19d01" formatted="false">"การส่งถูกปฏิเสธ"</string>
+    <string name="ui_push_was_rejected_fbc19d01" formatted="false">"การพุชถูกปฏิเสธ"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Push แล้ว"</string>
     <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"รีเบสสำเร็จแล้ว"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"กำลังรีเบส"</string>
@@ -2248,17 +2248,17 @@
     <string name="ui_reload_connection_ceed2dae" formatted="false">"โหลดการเชื่อมต่ออีกครั้ง"</string>
     <string name="ui_reload_from_disk_d4288839" formatted="false">"โหลดใหม่จากดิสก์"</string>
     <string name="ui_remote_has_no_new_commits_fetched_2m_ago_bdaa4b95" formatted="false">"ระยะไกลไม่มีคอมมิตใหม่ · ดึงข้อมูลเมื่อ 2 นาทีที่แล้ว"</string>
-    <string name="ui_remove_1_s_e4dd7c24">"ลบ %1$s หรือไม่"</string>
+    <string name="ui_remove_1_s_e4dd7c24">"นำ %1$s ออกหรือไม่"</string>
     <string name="ui_remove_1_s_this_removes_it_from_gitsync_md_0a6b198d">"นำ “%1$s” ออกหรือไม่?\n\nการดำเนินการนี้จะนำออกจาก GitSync.md ไฟล์ในเครื่องทั้งหมดและประวัติ Git จะยังคงอยู่บนอุปกรณ์นี้ และคุณสามารถเชื่อมต่ออีกครั้งได้ภายหลัง รีโพซิทอรีระยะไกลจะไม่ได้รับผลกระทบ"</string>
     <string name="ui_remove_all_custom_endpoint_approvals_and_t_ffc30a9e" formatted="false">"นำการอนุมัติปลายทางแบบกำหนดเองทั้งหมดและข้อมูลรับรองที่บันทึกไว้บนอุปกรณ์นี้ออก แต่ละปลายทางและทิศทางการถ่ายโอนจะต้องตรวจสอบใหม่"</string>
-    <string name="ui_remove_c3812fc4" formatted="false">"ลบ"</string>
+    <string name="ui_remove_c3812fc4" formatted="false">"นำออก"</string>
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"ลบข้อมูลรับรอง"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"นำออกจากแอป"</string>
     <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"ลบจาก GitSync.md?"</string>
     <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"นำการติดตาม Git ออกหรือไม่?"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"ลบการติดตาม Git"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"ลบสำเนาสำหรับกู้คืน"</string>
-    <string name="ui_remove_repository_fc68168b" formatted="false">"นำคลังเก็บออก"</string>
+    <string name="ui_remove_repository_fc68168b" formatted="false">"นำรีโพออก"</string>
     <string name="ui_remove_saved_credentials_31ce2de8" formatted="false">"ลบข้อมูลรับรองที่บันทึกไว้"</string>
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"ลบข้อมูลรับรองที่บันทึกไว้หรือไม่?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"ลบต้นฉบับที่เก็บไว้หรือไม่?"</string>
@@ -2269,19 +2269,19 @@
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"นำคอมมิตในเครื่องกลับมาใช้บนอัปสตรีมที่กำหนดไว้ ID คอมมิตในเครื่องอาจเปลี่ยนแปลง โครงสร้างการผสานเดิมจะคงอยู่ และไม่มีการพุช"</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"พาธของรีโพ"</string>
     <string name="ui_repositories_assigned_to_this_account_will_ecd1d245" formatted="false">"ที่เก็บที่กำหนดให้บัญชีนี้จะต้องลงชื่อเข้าใช้อีกครั้งหรือเลือกบัญชีอื่นในการเชื่อมต่อที่เก็บ ไฟล์และคอมมิตในเครื่องของคุณจะยังคงอยู่"</string>
-    <string name="ui_repository_connection_1188001b" formatted="false">"การเชื่อมต่อคลัง"</string>
-    <string name="ui_repository_operation_failed_f1152917" formatted="false">"การดำเนินการกับที่เก็บล้มเหลว"</string>
+    <string name="ui_repository_connection_1188001b" formatted="false">"การเชื่อมต่อรีโพ"</string>
+    <string name="ui_repository_operation_failed_f1152917" formatted="false">"การดำเนินการกับรีโพล้มเหลว"</string>
     <string name="ui_repository_url_c83db013" formatted="false">"URL ของ Repository"</string>
     <string name="ui_resolve_1_s_94accfee">"แก้ข้อขัดแย้งของ %1$s"</string>
-    <string name="ui_resolve_and_stage_ebded3a7" formatted="false">"แก้ไขและเตรียม"</string>
+    <string name="ui_resolve_and_stage_ebded3a7" formatted="false">"แก้ข้อขัดแย้งและสเตจ"</string>
     <string name="ui_resolved_content_69213720" formatted="false">"เนื้อหาหลังแก้ข้อขัดแย้ง"</string>
     <string name="ui_resolved_contents_55ceff37" formatted="false">"เนื้อหาที่แก้ข้อขัดแย้งแล้ว"</string>
     <string name="ui_resolving_1_s_5e8ada92">"กำลังแก้ข้อขัดแย้ง: %1$s"</string>
     <string name="ui_restore_as_a_separate_repository_6253e37c" formatted="false">"กู้คืนเป็นรีโพแยกต่างหาก"</string>
     <string name="ui_retained_original_1_s_61bc9b73">"ต้นฉบับที่เก็บไว้: %1$s"</string>
     <string name="ui_retry_942087cc" formatted="false">"ลองใหม่อีกครั้ง"</string>
-    <string name="ui_return_to_repositories_c97a4463" formatted="false">"กลับไปยังที่เก็บ"</string>
-    <string name="ui_revert_commit_a2d355f7" formatted="false">"ย้อนกลับคอมมิตด้วย revert"</string>
+    <string name="ui_return_to_repositories_c97a4463" formatted="false">"กลับไปยังรีโพ"</string>
+    <string name="ui_revert_commit_a2d355f7" formatted="false">"Revert คอมมิต"</string>
     <string name="ui_review_destination_59808b00" formatted="false">"ตรวจสอบปลายทาง"</string>
     <string name="ui_review_restored_folder_66729a70" formatted="false">"ตรวจสอบโฟลเดอร์ที่กู้คืน"</string>
     <string name="ui_save_1509f561" formatted="false">"บันทึก"</string>
@@ -2293,8 +2293,8 @@
     <string name="ui_share_backup_archive_ee4ba873" formatted="false">"แชร์ไฟล์สำรองแบบเก็บถาวร"</string>
     <string name="ui_some_diagnostics_could_not_be_read_or_save_19e3372d" formatted="false">"ไม่สามารถอ่านหรือบันทึกข้อมูลวินิจฉัยบางส่วนได้ เก็บข้อมูลเดิมไว้แล้ว ล้างบันทึกเพื่อเริ่มบันทึกอีกครั้ง"</string>
     <string name="ui_ssh_private_key_0e92a613" formatted="false">"SSH คีย์ส่วนตัว"</string>
-    <string name="ui_stage_de838855" formatted="false">"จัดเตรียม"</string>
-    <string name="ui_stay_on_main_915a176c" formatted="false">"อยู่บนสาขา main"</string>
+    <string name="ui_stage_de838855" formatted="false">"สเตจ"</string>
+    <string name="ui_stay_on_main_915a176c" formatted="false">"อยู่บนบรานช์ main"</string>
     <string name="ui_the_active_destination_stays_in_place_gits_a4f1f68a" formatted="false">"ปลายทางที่ใช้งานอยู่จะยังคงอยู่ GitSync.md จะตรวจสอบว่าต้นฉบับที่เก็บไว้ไม่มีการแก้ไขภายหลัง ก่อนลบไฟล์และประวัติ Git ของต้นฉบับอย่างถาวร"</string>
     <string name="ui_the_folder_can_move_directly_on_this_stora_7b29fabb" formatted="false">"สามารถย้ายโฟลเดอร์ได้โดยตรงบนวอลุ่มจัดเก็บนี้"</string>
     <string name="ui_the_previous_github_account_is_disconnecte_628a1f8c" formatted="false">"บัญชี GitHub เดิมถูกตัดการเชื่อมต่อ เลือกบัญชีที่เชื่อมต่ออยู่หรือวิธีตรวจสอบสิทธิ์อื่น"</string>
@@ -2305,7 +2305,7 @@
     <string name="ui_this_removes_another_connection_s_lock_coo_880defbf" formatted="false">"การดำเนินการนี้จะลบล็อกของการเชื่อมต่ออื่น โปรดประสานงานกับเจ้าของก่อนดำเนินการต่อ"</string>
     <string name="ui_this_repository_will_use_public_access_unt_c94fad61" formatted="false">"ที่เก็บนี้จะใช้การเข้าถึงแบบสาธารณะจนกว่าคุณจะเลือกการยืนยันตัวตนอีกครั้ง บัญชี GitHub ที่คุณลงชื่อเข้าใช้จะไม่ถูกใช้กับที่เก็บนี้ ที่อยู่ fetch และ push จะไม่เปลี่ยนแปลง"</string>
     <string name="ui_unable_to_open_file_2787a028" formatted="false">"ไม่สามารถเปิดไฟล์ได้"</string>
-    <string name="ui_unstage_033f86f9" formatted="false">"ยกเลิกจัดเตรียม"</string>
+    <string name="ui_unstage_033f86f9" formatted="false">"เลิกสเตจ"</string>
     <string name="ui_update_the_address_or_authentication_for_t_f11e4ba2" formatted="false">"อัปเดตที่อยู่หรือการยืนยันตัวตนของสำเนางานนี้ ไฟล์ในเครื่อง คอมมิต และการเปลี่ยนแปลงที่สเตจไว้จะยังคงอยู่"</string>
     <string name="ui_upstream_94adc696" formatted="false">"อัปสตรีม"</string>
     <string name="ui_upstream_deleted_this_file_40765116" formatted="false">"อัปสตรีมลบไฟล์นี้แล้ว"</string>
@@ -2317,10 +2317,10 @@
     <string name="ui_your_edits_have_not_been_saved_625899a4" formatted="false">"ยังไม่ได้บันทึกการแก้ไขของคุณ"</string>
     <string name="ui_your_unsubmitted_text_will_be_discarded_th_15717285" formatted="false">"ข้อความที่ยังไม่ได้ส่งจะถูกทิ้ง ไฟล์งานจะไม่เปลี่ยนแปลง"</string>
     <string name="untracked" formatted="false">"ไม่ได้ติดตาม"</string>
-    <string name="upstream_branch" formatted="false">"ข้อผิดพลาดของ"</string>
-    <string name="upstream_local_branch">"สาขาในเครื่อง: %1$s"</string>
-    <string name="upstream_remote" formatted="false">"ที่เก็บระยะไกล"</string>
-    <string name="upstream_title" formatted="false">"สาขาที่ติดตาม"</string>
+    <string name="upstream_branch" formatted="false">"บรานช์"</string>
+    <string name="upstream_local_branch">"บรานช์ในเครื่อง: %1$s"</string>
+    <string name="upstream_remote" formatted="false">"รีโมต"</string>
+    <string name="upstream_title" formatted="false">"บรานช์ upstream"</string>
     <string name="upstream_unavailable" formatted="false">"เลือกสาขาในเครื่องที่กำหนดค่าที่เก็บระยะไกลแล้ว และดำเนินการ Git ที่กำลังทำอยู่ให้เสร็จก่อน"</string>
     <string name="vault_copy_url" formatted="false">"คัดลอก URL ของรีโพ"</string>
     <string name="vault_l10n_app_external_storage" formatted="false">"พื้นที่เก็บข้อมูลภายนอกของแอป"</string>
@@ -2329,8 +2329,8 @@
     <string name="vault_l10n_backup_share_failed" formatted="false">"แชร์ไฟล์เก็บถาวรสำรองข้อมูลไม่ได้"</string>
     <string name="vault_l10n_backup_share_title" formatted="false">"แชร์ข้อมูลสำรองของข้อมูลเมตา Git"</string>
     <string name="vault_l10n_backup_unavailable" formatted="false">"ไฟล์เก็บถาวรสำรองข้อมูลไม่พร้อมใช้งาน"</string>
-    <string name="vault_l10n_branch_value">"สาขา: %1$s"</string>
-    <string name="vault_l10n_clone_changed_reconnect" formatted="false">"โคลนที่เสร็จแล้วเปลี่ยนไป เชื่อมต่อโฟลเดอร์ของโคลนอีกครั้งจาก คลังเก็บในเครื่อง"</string>
+    <string name="vault_l10n_branch_value">"บรานช์: %1$s"</string>
+    <string name="vault_l10n_clone_changed_reconnect" formatted="false">"โคลนที่เสร็จแล้วเปลี่ยนไป เชื่อมต่อโฟลเดอร์ของโคลนอีกครั้งจาก รีโพในเครื่อง"</string>
     <string name="vault_l10n_clone_finish_save_failed" formatted="false">"บันทึกรีโพที่โคลนไว้ให้เสร็จไม่ได้ ลองเพิ่มอีกครั้ง"</string>
     <string name="vault_l10n_clone_history_changed" formatted="false">"ประวัติของโคลนเปลี่ยนไป"</string>
     <string name="vault_l10n_clone_history_removed" formatted="false">"ประวัติของโคลนถูกนำออกแล้ว"</string>
@@ -2339,7 +2339,7 @@
     <string name="vault_l10n_clone_recovery_changed" formatted="false">"การกู้คืนโคลนเปลี่ยนไป"</string>
     <string name="vault_l10n_clone_recovery_changed_review" formatted="false">"การกู้คืนโคลนเปลี่ยนไป ตรวจสอบอีกครั้ง"</string>
     <string name="vault_l10n_clone_recovery_dismissed_error" formatted="false">"การกู้คืนโคลนถูกปิดไปแล้ว"</string>
-    <string name="vault_l10n_clone_recovery_unavailable" formatted="false">"การกู้คืนโคลนไม่พร้อมใช้งานแล้ว เชื่อมต่อโฟลเดอร์ของโคลนอีกครั้งจาก คลังเก็บในเครื่อง"</string>
+    <string name="vault_l10n_clone_recovery_unavailable" formatted="false">"การกู้คืนโคลนไม่พร้อมใช้งานแล้ว เชื่อมต่อโฟลเดอร์ของโคลนอีกครั้งจาก รีโพในเครื่อง"</string>
     <string name="vault_l10n_clone_removed_or_registered" formatted="false">"โคลนนี้ถูกนำออกหรือลงทะเบียนใหม่แล้ว ตรวจสอบรายการปัจจุบัน"</string>
     <string name="vault_l10n_default_location_save_failed" formatted="false">"ไม่สามารถบันทึกตำแหน่งโคลนเริ่มต้นได้"</string>
     <string name="vault_l10n_deletion_review_changed" formatted="false">"การตรวจสอบการลบรีโพเปลี่ยนไป ตรวจสอบโคลนอีกครั้งก่อนลบ"</string>
@@ -2355,12 +2355,12 @@
     <string name="vault_l10n_folder_outside_git_metadata" formatted="false">"เลือกโฟลเดอร์ทำงานที่อยู่นอกข้อมูลเมตาของ Git"</string>
     <string name="vault_l10n_folder_outside_volume" formatted="false">"โฟลเดอร์ที่เลือกอยู่นอกวอลุ่มพื้นที่เก็บข้อมูลของตน"</string>
     <string name="vault_l10n_folder_registered_differently_kept" formatted="false">"โฟลเดอร์นี้ลงทะเบียนไว้แบบอื่นแล้ว การตั้งค่าที่มีอยู่ยังคงเก็บไว้"</string>
-    <string name="vault_l10n_folder_registered_differently_review" formatted="false">"โฟลเดอร์นี้ลงทะเบียนไว้แบบอื่นแล้ว ตรวจสอบใน คลังเก็บในเครื่อง"</string>
+    <string name="vault_l10n_folder_registered_differently_review" formatted="false">"โฟลเดอร์นี้ลงทะเบียนไว้แบบอื่นแล้ว ตรวจสอบใน รีโพในเครื่อง"</string>
     <string name="vault_l10n_folder_repository_choose_again" formatted="false">"เลือกโฟลเดอร์ของรีโพอีกครั้งเพื่อกู้คืนการเข้าถึง"</string>
     <string name="vault_l10n_folder_retain_access_failed" formatted="false">"ไม่สามารถคงสิทธิ์อ่านและเขียนโฟลเดอร์นี้ไว้ได้"</string>
     <string name="vault_l10n_folder_unavailable" formatted="false">"โฟลเดอร์ที่เลือกไม่พร้อมใช้งาน"</string>
     <string name="vault_l10n_github_user" formatted="false">"ผู้ใช้ GitHub"</string>
-    <string name="vault_l10n_history_changed_clone_kept" formatted="false">"ประวัติรีโพเปลี่ยนไป โคลนที่เสร็จแล้วยังคงเก็บไว้ ตรวจสอบใน คลังเก็บในเครื่อง"</string>
+    <string name="vault_l10n_history_changed_clone_kept" formatted="false">"ประวัติรีโพเปลี่ยนไป โคลนที่เสร็จแล้วยังคงเก็บไว้ ตรวจสอบใน รีโพในเครื่อง"</string>
     <string name="vault_l10n_last_sync_value">"ซิงค์ล่าสุด: %1$s"</string>
     <string name="vault_l10n_local_remote" formatted="false">"รีโมตในเครื่อง"</string>
     <string name="vault_l10n_local_remote_named">"รีโมตในเครื่อง: %1$s"</string>
@@ -2388,7 +2388,7 @@
     <string name="vault_l10n_publication_sign_in" formatted="false">"ลงชื่อเข้าใช้บัญชี GitHub ที่เลือกไว้สำหรับการเผยแพร่นี้"</string>
     <string name="vault_l10n_publication_stopped" formatted="false">"หยุดแล้ว ความคืบหน้าที่บันทึกไว้พร้อมให้ตรวจสอบ ผลลัพธ์เครือข่ายล่าสุดอาจไม่แน่นอน"</string>
     <string name="vault_l10n_publication_verify_account" formatted="false">"ยืนยันบัญชี GitHub ที่เลือกก่อนเผยแพร่"</string>
-    <string name="vault_l10n_recovery_needs_access" formatted="false">"การกู้คืนรีโพต้องใช้สิทธิ์เข้าถึงโฟลเดอร์ เลือกโฟลเดอร์ที่ได้รับผลกระทบอีกครั้งใน คลังเก็บในเครื่อง"</string>
+    <string name="vault_l10n_recovery_needs_access" formatted="false">"การกู้คืนรีโพต้องใช้สิทธิ์เข้าถึงโฟลเดอร์ เลือกโฟลเดอร์ที่ได้รับผลกระทบอีกครั้งใน รีโพในเครื่อง"</string>
     <string name="vault_l10n_repository_already_added" formatted="false">"เพิ่มรีโพนี้ไว้แล้ว"</string>
     <string name="vault_l10n_repository_folder_choose_again" formatted="false">"เลือกโฟลเดอร์ของรีโพนี้อีกครั้งเพื่อกู้คืนสิทธิ์เข้าถึงที่บันทึกไว้"</string>
     <string name="vault_l10n_repository_name_required" formatted="false">"ต้องระบุชื่อรีโพ"</string>
@@ -2407,14 +2407,14 @@
     <string name="vault_l10n_tracking_review_changed" formatted="false">"การตรวจสอบการเลิกติดตามเปลี่ยนไป ตรวจสอบรีโพและตัวเลือกการสำรองข้อมูลอีกครั้ง"</string>
     <string name="vault_l10n_volume_unavailable" formatted="false">"วอลุ่มพื้นที่เก็บข้อมูลนี้ไม่พร้อมใช้งาน"</string>
     <string name="vault_l10n_volume_unavailable_reconnect" formatted="false">"วอลุ่มพื้นที่เก็บข้อมูลนี้ไม่พร้อมใช้งาน เชื่อมต่ออีกครั้งแล้วเลือกโฟลเดอร์ใหม่"</string>
-    <string name="vault_m3_as_author">"เป็น %1$s · %2$s"</string>
+    <string name="vault_m3_as_author">"ในนาม %1$s · %2$s"</string>
     <string name="vault_m3_branch_pushed">"ได้ดันคอมมิตของคุณไปยังสาขาใหม่ %1$s"</string>
     <string name="vault_m3_cancel" formatted="false">"ยกเลิก"</string>
     <string name="vault_m3_check_for_changes" formatted="false">"ตรวจหาการเปลี่ยนแปลง"</string>
     <string name="vault_m3_checking" formatted="false">"กำลังตรวจสอบ…"</string>
     <string name="vault_m3_checking_remote">"กำลังตรวจสอบ %1$s สำหรับคอมมิตใหม่"</string>
     <string name="vault_m3_chip_theirs">"↓%1$d จาก %2$s · %3$s"</string>
-    <string name="vault_m3_chip_theirs_plain">"↓%1$d จากระยะไกล"</string>
+    <string name="vault_m3_chip_theirs_plain">"↓%1$d จากรีโมต"</string>
     <string name="vault_m3_chip_yours">"↑%1$d ของฉัน"</string>
     <string name="vault_m3_commit_locally" formatted="false">"คอมมิตในเครื่อง"</string>
     <string name="vault_m3_commit_push" formatted="false">"Commit และ push"</string>
@@ -2427,12 +2427,12 @@
     <string name="vault_m3_download_progress" formatted="false">"ความคืบหน้าการดาวน์โหลด"</string>
     <string name="vault_m3_effect_delete" formatted="false">"ลบไฟล์ใหม่"</string>
     <string name="vault_m3_effect_restore" formatted="false">"กู้คืน"</string>
-    <string name="vault_m3_effect_revert" formatted="false">"ย้อนกลับ"</string>
-    <string name="vault_m3_effect_unstage" formatted="false">"ยกเลิกจัดเตรียม"</string>
+    <string name="vault_m3_effect_revert" formatted="false">"Revert"</string>
+    <string name="vault_m3_effect_unstage" formatted="false">"เลิกสเตจ"</string>
     <string name="vault_m3_fetched_ago">"fetch แล้ว %1$s"</string>
-    <string name="vault_m3_hours_ago">"%1$dที่ผ่านมา h"</string>
+    <string name="vault_m3_hours_ago">"%1$d ชั่วโมงที่แล้ว"</string>
     <string name="vault_m3_included" formatted="false">"รวมอยู่"</string>
-    <string name="vault_m3_just_now" formatted="false">"เพิ่งได้รับ"</string>
+    <string name="vault_m3_just_now" formatted="false">"เมื่อสักครู่"</string>
     <string name="vault_m3_keep_them" formatted="false">"เก็บไว้"</string>
     <string name="vault_m3_latest_commit" formatted="false">"commit ล่าสุด"</string>
     <string name="vault_m3_leave_note" formatted="false">"คุณสามารถออกจากหน้าจอนี้ได้ การซิงค์จะดำเนินต่อไปและแสดงความคืบหน้าในการแจ้งเตือน"</string>
@@ -2440,10 +2440,10 @@
     <string name="vault_m3_merge_conflicts" formatted="false">"การดึงพบความขัดแย้ง แก้ไขแล้วจึงดัน"</string>
     <string name="vault_m3_message" formatted="false">"ข้อความ"</string>
     <string name="vault_m3_minutes">"%1$dm"</string>
-    <string name="vault_m3_minutes_ago">"%1$dm ที่ผ่านมา"</string>
+    <string name="vault_m3_minutes_ago">"%1$d นาทีที่แล้ว"</string>
     <string name="vault_m3_no_overlap_body" formatted="false">"การแก้ไขของคุณและของฝั่งนั้นอยู่คนละไฟล์ จึงน่าจะ merge ได้อย่างราบรื่น"</string>
     <string name="vault_m3_no_overlap_title" formatted="false">"ไม่พบการทับซ้อน"</string>
-    <string name="vault_m3_no_upstream" formatted="false">"ไม่มีสาขา upstream"</string>
+    <string name="vault_m3_no_upstream" formatted="false">"ไม่มีบรานช์ upstream"</string>
     <string name="vault_m3_notify_channel" formatted="false">"การซิงค์ Vault"</string>
     <string name="vault_m3_notify_title">"%1$s · %2$s"</string>
     <string name="vault_m3_objects_received">"รับ %1$d จาก %2$d ออบเจ็กต์แล้ว"</string>
@@ -2452,11 +2452,11 @@
     <string name="vault_m3_overlap_body" formatted="false">"ทั้งสองฝ่ายแก้ไขไฟล์เดียวกัน การดึงอาจหยุดที่ความขัดแย้งเพื่อให้คุณแก้ไข"</string>
     <string name="vault_m3_preparing" formatted="false">"กำลังเตรียม…"</string>
     <string name="vault_m3_pull" formatted="false">"Pull"</string>
-    <string name="vault_m3_pull_then_push" formatted="false">"ดึงของพวกเขา แล้วจึงส่งขึ้น"</string>
+    <string name="vault_m3_pull_then_push" formatted="false">"พูลของอีกฝั่ง แล้วพุช"</string>
     <string name="vault_m3_pulled">"ทันสมัยกับ %1$s"</string>
     <string name="vault_m3_pulling" formatted="false">"กำลัง pull…"</string>
     <string name="vault_m3_push" formatted="false">"พุช"</string>
-    <string name="vault_m3_push_branch" formatted="false">"Push ไปยังสาขา"</string>
+    <string name="vault_m3_push_branch" formatted="false">"Push ไปยังบรานช์"</string>
     <string name="vault_m3_push_right_after" formatted="false">"Push ต่อทันที"</string>
     <string name="vault_m3_pushed_to">"Push ไปยัง %1$s แล้ว"</string>
     <string name="vault_m3_pushing" formatted="false">"กำลัง push…"</string>
@@ -2468,7 +2468,7 @@
     <string name="vault_m3_review_first" formatted="false">"ตรวจสอบก่อน"</string>
     <string name="vault_m3_seconds">"%1$ds"</string>
     <string name="vault_m3_stash_first" formatted="false">"Stash สำเนาไว้ก่อน เผื่อไว้"</string>
-    <string name="vault_m3_step_branch">"สร้างสาขา %1$s"</string>
+    <string name="vault_m3_step_branch">"สร้างบรานช์ %1$s"</string>
     <string name="vault_m3_step_check">"ตรวจหา commit ใหม่ใน %1$s"</string>
     <string name="vault_m3_step_download">"ดาวน์โหลดจาก %1$s"</string>
     <string name="vault_m3_step_merge">"Merge %1$s"</string>
@@ -2495,20 +2495,20 @@
     <string name="vault_open_in_files_failed" formatted="false">"ไม่สามารถเปิดโฟลเดอร์นี้ในแอปไฟล์ได้"</string>
     <string name="vault_repository_fallback" formatted="false">"รีโพซิทอรี"</string>
     <string name="vault_url_copied" formatted="false">"คัดลอกแล้ว!"</string>
-    <string name="widget_m3_choose_vault" formatted="false">"เลือกคลัง"</string>
+    <string name="widget_m3_choose_vault" formatted="false">"เลือก vault"</string>
     <string name="widget_m3_days_ago">"%1$d วันที่แล้ว"</string>
-    <string name="widget_m3_hours_ago">"%1$dที่ผ่านมา h"</string>
+    <string name="widget_m3_hours_ago">"%1$d ชั่วโมงที่แล้ว"</string>
     <string name="widget_m3_in_sync" formatted="false">"ซิงค์แล้ว"</string>
     <string name="widget_m3_list_description" formatted="false">"คลังของคุณพร้อมกับสิ่งที่แต่ละคลังต้องดัน และปุ่ม ดึงทั้งหมด"</string>
     <string name="widget_m3_list_name" formatted="false">"Vault"</string>
-    <string name="widget_m3_minutes_ago">"%1$dm ที่ผ่านมา"</string>
+    <string name="widget_m3_minutes_ago">"%1$d นาทีที่แล้ว"</string>
     <string name="widget_m3_no_vaults" formatted="false">"ยังไม่มีคลัง เปิด GitSync.md เพื่อเพิ่มคลัง"</string>
     <string name="widget_m3_now" formatted="false">"ตอนนี้"</string>
     <string name="widget_m3_pull_all_repositories" formatted="false">"พูลรีโพทั้งหมด"</string>
     <string name="widget_m3_vault_description" formatted="false">"หนึ่งคลังและจำนวนการเปลี่ยนแปลงที่ต้องดัน"</string>
-    <string name="widget_m3_vault_missing" formatted="false">"คลังนี้ไม่ได้อยู่บนโทรศัพท์เครื่องนี้แล้ว"</string>
+    <string name="widget_m3_vault_missing" formatted="false">"vault นี้ไม่ได้อยู่บนโทรศัพท์เครื่องนี้แล้ว"</string>
     <string name="widget_m3_vault_name" formatted="false">"Vault"</string>
-    <string name="widget_m3_vault_widget" formatted="false">"วิดเจ็ตคลัง"</string>
+    <string name="widget_m3_vault_widget" formatted="false">"วิดเจ็ต vault"</string>
     <plurals name="account_updated_days">
         <item quantity="one">"%1$d วันที่แล้ว"</item>
         <item quantity="other">"%1$d วันที่แล้ว"</item>
