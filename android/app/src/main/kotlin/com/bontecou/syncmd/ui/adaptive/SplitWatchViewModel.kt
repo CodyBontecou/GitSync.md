@@ -35,6 +35,8 @@ import javax.inject.Inject
  */
 object AutoCommitPolicy {
     const val PAUSE_MS = 2 * 60_000L
+    /** Debug fixtures only (QaFixtures `pause=`): a shorter pause so device tests don't wait two minutes. */
+    @Volatile var qaPauseMs: Long? = null
     /** A file written this recently reads "typing…". */
     const val TYPING_MS = 5_000L
 
@@ -50,7 +52,7 @@ object AutoCommitPolicy {
         signature: Long,
         lastCommitted: Long?,
     ): Boolean = enabled && changes > 0 && !conflicted && !running && lastActivity != null &&
-        now - lastActivity >= PAUSE_MS && signature != lastCommitted
+        now - lastActivity >= (qaPauseMs ?: PAUSE_MS) && signature != lastCommitted
 }
 
 /**

@@ -66,7 +66,7 @@ data class AdaptiveInfo(
     val isTabletDevice get() = !foldable && displaySmallestDp >= MEDIUM_DP
 
     /** Which of the adaptive boards this window gets. */
-    val layout: AdaptiveLayout get() = when {
+    val layout: AdaptiveLayout get() = com.bontecou.syncmd.debug.QaFixtures.layoutOverride.value ?: when {
         // Half-open with the fold across the window: diff above, commit below (FoldTabletop).
         isTabletop -> AdaptiveLayout.Tabletop
         // A narrow window beside another app on a large screen (FoldSplit).
