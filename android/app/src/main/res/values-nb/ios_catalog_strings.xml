@@ -107,7 +107,7 @@
     <string name="adaptive_branch_local_only">"%1$s · ingen fjernkontroll"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Avbryt"</string>
-    <string name="adaptive_commit_message" formatted="false">"– Forpliktelsesmelding"</string>
+    <string name="adaptive_commit_message" formatted="false">"Commit-melding"</string>
     <string name="adaptive_commit_only" formatted="false">"Bare bekreft"</string>
     <string name="adaptive_commit_this_file" formatted="false">"Bekreft denne filen"</string>
     <string name="adaptive_conflict" formatted="false">"konflikt"</string>
@@ -685,11 +685,11 @@
     <string name="files_m3_lfs_pointer">"LFS-peker · %1$s på remote"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"redigert %1$s · %2$s"</string>
-    <string name="files_m3_new_file_cd" formatted="false">"– Ny fil"</string>
+    <string name="files_m3_new_file_cd" formatted="false">"Ny fil"</string>
     <string name="files_m3_open_in" formatted="false">"Åpne i …"</string>
     <string name="files_m3_open_in_chooser">"Åpne %1$s i…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"Ingen app på denne telefonen kan åpne denne filen."</string>
-    <string name="files_m3_rename" formatted="false">"– Bytt navn"</string>
+    <string name="files_m3_rename" formatted="false">"Gi nytt navn"</string>
     <string name="files_m3_rename_field" formatted="false">"Navn"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -916,7 +916,7 @@
     <string name="git_m3_remove_tracking_sub" formatted="false">"Beholder filene dine. Fjerner Git fra denne mappen."</string>
     <string name="git_m3_replayed_commit" formatted="false">"avspilt commit"</string>
     <string name="git_m3_replayed_label">"Spilte av lokal commit på nytt · %1$s"</string>
-    <string name="git_m3_resolve" formatted="false">"– Løsning"</string>
+    <string name="git_m3_resolve" formatted="false">"Løs"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"Løs konflikt"</string>
     <string name="git_m3_result_current" formatted="false">"Ingenting nytt å slå sammen."</string>
     <string name="git_m3_result_current_kicker" formatted="false">"Oppdatert"</string>
@@ -1212,7 +1212,7 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"Trekk tilbake opplastinger"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Skriveliste · eierskap ikke verifisert"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"Eierskap verifisert med denne tilkoblingen"</string>
-    <string name="lfs_m3_secret" formatted="false">"-token eller passord"</string>
+    <string name="lfs_m3_secret" formatted="false">"token eller passord"</string>
     <string name="lfs_m3_separate_credentials" formatted="false">"Separate krypterte legitimasjoner"</string>
     <string name="lfs_m3_server">"LFS-server %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"Autorisasjon fra SSH"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"snarvei"</string>
     <string name="pullall_m3_source_tile" formatted="false">"flis"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">"Håndtere alle"</string>
+    <string name="pullall_m3_start" formatted="false">"Pull alle"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Trekk alle kunne ikke starte. Sjekk hvelvinnstillingene dine og prøv igjen."</string>
     <string name="pullall_m3_stop" formatted="false">"Stopp henting av alle"</string>
     <string name="pullall_m3_stopped" formatted="false">"Stoppet. Et hvelv som allerede blir trukket kan ha fullført, så sjekk statusen før du prøver på nytt. Resten ble ikke startet."</string>
     <string name="pullall_m3_stopping" formatted="false">"Stopper etter dette hvelvet…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget og raskinnstillings-flis"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nTrekk alle"</string>
-    <string name="pullall_m3_title" formatted="false">"Håndtere alle"</string>
+    <string name="pullall_m3_title" formatted="false">"Pull alle"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Den lagrede bakgrunnssammendraget kan ikke leses og ble beholdt. Tøm det før du starter en annen bakgrunnskjøring."</string>
     <string name="pullall_m3_updated" formatted="false">"Oppdatert fra fjernarkivet"</string>
     <string name="pullall_m3_when_source">"%1$s · fra %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"Håndtere alle"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Pull alle"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Bare henting og fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Alle arkiver, også fremtidige arkiver"</string>
     <string name="push_cancelled" formatted="false">"Tilkoblingen til GitHub ble avbrutt."</string>
@@ -1647,12 +1647,12 @@
     <string name="repository_shortcut_revoked" formatted="false">"Tillatelse til snarveien trukket tilbake"</string>
     <string name="repository_shortcut_unsupported" formatted="false">"Startskjermen kunne ikke godta denne snarveien. Bruk handlingene på denne skjermen i stedet."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Ikke registrert"</string>
-    <string name="resolve_local_action" formatted="false">"– Løsning"</string>
+    <string name="resolve_local_action" formatted="false">"Løs"</string>
     <string name="resolve_local_body" formatted="false">"Vi bekræfter dine lokale endringer, og deretter fuses de med den fjernede versjonen. Hvis det oppstår konflikter, kan du løse dem på neste skjermbildet."</string>
-    <string name="resolve_local_commit_merge" formatted="false">": Innkreving og menging"</string>
+    <string name="resolve_local_commit_merge" formatted="false">"Commit og merge"</string>
     <string name="resolve_local_committing" formatted="false">"Committer lokale endringer…"</string>
     <string name="resolve_local_default_message" formatted="false">"Lokale endringer fra GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"– Forpliktelsesmelding"</string>
+    <string name="resolve_local_message_label" formatted="false">"Commit-melding"</string>
     <string name="resolve_local_superseded" formatted="false">"Det valgte repoet er endret. Gjennomgå de lokale endringene på nytt."</string>
     <string name="resolve_local_title" formatted="false">"Lokale redigeringer blokkerer denne pullen."</string>
     <string name="settings_folder_unavailable" formatted="false">"Tilgang til mappen krever oppmerksomhet"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"App"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"– Klart"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Tøm"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Kopier synlige oppføringer"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"FEIL"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"Resultater lander her og i en varsling"</string>
     <string name="settings_m3_sc_branch">"Gren %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"Gren %1$s · gjennomgått %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"– Klart"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Tøm"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Tøm lagrede resultater"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Bare henting og fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"Forplikter med “%1$s” og laster opp hver endring ved hvert trykk."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Festet"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"Håndtere alle"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Pull alle"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Hver trykk trekker hver hvelv én gang. Ingenting blir forpliktet eller sendt. Resultater venter i Trekk alt."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": Hent alle reserver"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull alle repositorier"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Trekk alt, uten å åpne appen"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Bare henting og fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit og push"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Velg versjonen du vil beholde, eller rediger resultatet manuelt."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Omdøpt på to forskjellige måter."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Resultat"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"– dette er det som presenteres."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"det er dette som blir staget"</string>
     <string name="tide_merge_diff_added" formatted="false">"Lagt til"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Binært innhold kan ikke vises som tekst."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Endret"</string>
@@ -2085,14 +2085,14 @@
     <string name="tide_vault_no_changes_body" formatted="false">"Endringer du gjør i Obsidian, vises her."</string>
     <string name="tide_vault_no_changes_title" formatted="false">"Ingen endringer på denne telefonen"</string>
     <string name="tide_vault_reading" formatted="false">"Leser dette hvelvet…"</string>
-    <string name="tide_vault_resolve" formatted="false">"– Løsning"</string>
+    <string name="tide_vault_resolve" formatted="false">"Løs"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"Committet, ikke pushet ennå"</string>
     <string name="tide_vault_sub_empty" formatted="false">"Legg til et notat og lag deretter en commit herfra."</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"Ingenting venter på denne telefonen"</string>
     <string name="tide_vault_yours">"↑%1$d lokalt"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"Håndtere alle"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Pull alle"</string>
     <string name="tile_m3_pull_off" formatted="false">"Hent ned"</string>
     <string name="tile_m3_pull_on" formatted="false">"Hent opp"</string>
     <string name="tile_m3_push_off" formatted="false">"Skyv ned"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"Om LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"Alle 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"Alle konfliktløsninger er klargjort. Fortsett å gjenavspille commiter. Hvis Git melder NOTHING_TO_COMMIT, vurder om den tomme commiten skal hoppes over."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": Alle lokale endringer i denne filen vil permanent bli slettet."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Alle lokale endringer i denne filen forkastes permanent."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"Tillat tilgang til lokale mapper"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"App"</string>
     <string name="ui_app_settings_da645334" formatted="false">"Appinnstillinger"</string>
@@ -2215,7 +2215,7 @@
     <string name="ui_move_repository_1c4a6083" formatted="false">"Flytt repositorium"</string>
     <string name="ui_name_in_gitsync_md_893ad211" formatted="false">"Navn i GitSync.md"</string>
     <string name="ui_new_commits_in_this_repository_will_use_th_ac4a98e2" formatted="false">"Nye commits i dette repositoriet bruker dette navnet og denne e-postadressen. Eksisterende commits beholder den opprinnelige forfatteren."</string>
-    <string name="ui_new_file_44dedd0f" formatted="false">"– Ny fil"</string>
+    <string name="ui_new_file_44dedd0f" formatted="false">"Ny fil"</string>
     <string name="ui_new_token_or_password_fc54aafe" formatted="false">"Nytt token eller passord"</string>
     <string name="ui_no_changes_to_display_11be6ffc" formatted="false">"Ingen endringer å vise"</string>
     <string name="ui_no_commits_found_64ccb533" formatted="false">"Ingen commits funnet"</string>
@@ -2237,7 +2237,7 @@
     <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull med rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push ble avvist"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Pushet"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": Rebase er fullført vellykket."</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebasen ble fullført"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"Rebase pågår"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"Rebase på gjennomgått upstream"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"Koble til på nytt"</string>
@@ -2263,8 +2263,8 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Fjerne lagret påloggingsinformasjon?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Fjerne den beholdte originalen?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"Fjern sporing"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"– Bytt navn"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">"– Bytt navn på fil"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"Gi nytt navn"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"Gi filen nytt navn"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Gjenavspilt lokal commit"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Gjenavspiller lokale commiter på konfigurert upstream. Lokale commit-ID-er kan endres. Den eksisterende flettestrukturen beholdes. Ingenting pushes."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"Repo-bane"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dfor m dager"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Ingen hvelv ennå. Åpne GitSync.md for å legge til ett."</string>
     <string name="widget_m3_now" formatted="false">"nå"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": Hent alle reserver"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Pull alle repositorier"</string>
     <string name="widget_m3_vault_description" formatted="false">"Ett hvelv og hvor mange endringer det har å sende."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Dette hvelvet er ikke på denne telefonen lenger."</string>
     <string name="widget_m3_vault_name" formatted="false">"Hvelv"</string>

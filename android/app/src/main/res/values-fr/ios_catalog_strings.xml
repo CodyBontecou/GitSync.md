@@ -303,7 +303,7 @@
     <string name="add_picker_search" formatted="false">"Rechercher des dépôts"</string>
     <string name="add_picker_starred_failed" formatted="false">"Les dépôts que vous avez marqués comme favoris ne peuvent pas être chargés."</string>
     <string name="add_picker_title" formatted="false">"Choisir un dépôt"</string>
-    <string name="add_publish_account" formatted="false">"GitHub L&amp;#39;authentification de compte"</string>
+    <string name="add_publish_account" formatted="false">"Compte GitHub"</string>
     <string name="add_publish_author_email" formatted="false">"E-mail de l\'auteur"</string>
     <string name="add_publish_author_name" formatted="false">"Nom de l\'auteur"</string>
     <string name="add_publish_cancel" formatted="false">"Annuler"</string>
@@ -1212,7 +1212,7 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"Révoquer les envois"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Liste en lecture seule · propriété non vérifiée"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"Propriété vérifiée avec cette connexion"</string>
-    <string name="lfs_m3_secret" formatted="false">": jeton ou mot de passe"</string>
+    <string name="lfs_m3_secret" formatted="false">"jeton ou mot de passe"</string>
     <string name="lfs_m3_separate_credentials" formatted="false">"Identifiants chiffrés séparés"</string>
     <string name="lfs_m3_server">"Serveur LFS %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"Autorisation par SSH"</string>
@@ -1263,7 +1263,7 @@
     <string name="m3home_badge_to_pull">"↓%1$d à récupérer"</string>
     <string name="m3home_badge_to_push">"↑%1$d à envoyer"</string>
     <string name="m3home_badge_unreadable" formatted="false">"Impossible de lire"</string>
-    <string name="m3home_cred_github" formatted="false">"GitHub L&amp;#39;authentification de compte"</string>
+    <string name="m3home_cred_github" formatted="false">"Compte GitHub"</string>
     <string name="m3home_cred_local" formatted="false">"sur ce téléphone"</string>
     <string name="m3home_cred_public" formatted="false">"publique"</string>
     <string name="m3home_cred_ssh" formatted="false">"Clé SSH"</string>
@@ -1444,7 +1444,7 @@
     <string name="paywall_unreachable_auth" formatted="false">"Le dépôt distant a refusé ces identifiants. Vérifiez la méthode de connexion, puis vérifiez à nouveau."</string>
     <string name="paywall_unreachable_network" formatted="false">"GitSync.md n’a pas pu joindre le dépôt distant. Vérifiez l’adresse et votre connexion, puis vérifiez à nouveau."</string>
     <string name="paywall_unreachable_not_found" formatted="false">"Il n’y a aucun dépôt à cette adresse. Vérifiez l’URL, puis vérifiez à nouveau."</string>
-    <string name="publication_accounts" formatted="false">"GitHub L&amp;#39;authentification de compte"</string>
+    <string name="publication_accounts" formatted="false">"Compte GitHub"</string>
     <string name="publication_adopt" formatted="false">"Utiliser le dépôt"</string>
     <string name="publication_adopt_title" formatted="false">"Utiliser ce dépôt ?"</string>
     <string name="publication_adopt_warning">"GitHub possède %1$s/%2$s (%3$s), identifiant de dépôt %4$d. Un nom correspondant ne prouve pas que cette tentative l’a créé. Utiliser ce dépôt vide pour votre commit enregistré ?\n\n%5$s"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"raccourci"</string>
     <string name="pullall_m3_source_tile" formatted="false">"tuile"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">"Tirez tout"</string>
+    <string name="pullall_m3_start" formatted="false">"Pull de tous"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Tout récupérer n\'a pas pu démarrer. Vérifiez les paramètres de votre coffre et réessayez."</string>
     <string name="pullall_m3_stop" formatted="false">"Arrêter la récupération"</string>
     <string name="pullall_m3_stopped" formatted="false">"Arrêté. Un coffre déjà en cours de récupération a peut-être terminé, alors vérifiez son statut avant de réessayer. Les autres n\'ont pas été lancés."</string>
     <string name="pullall_m3_stopping" formatted="false">"Arrêt après ce coffre…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget et tuile de Paramètres rapides"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nTout tirer"</string>
-    <string name="pullall_m3_title" formatted="false">"Tirez tout"</string>
+    <string name="pullall_m3_title" formatted="false">"Pull de tous"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Le résumé de fond enregistré ne peut pas être lu et a été conservé. Effacez-le avant de lancer un autre traitement de fond."</string>
     <string name="pullall_m3_updated" formatted="false">"Mis à jour depuis le dépôt distant"</string>
     <string name="pullall_m3_when_source">"%1$s · de %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"Tirez tout"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Pull de tous"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Récupération et fast-forward uniquement"</string>
     <string name="push_all_repositories" formatted="false">"Tous les dépôts, y compris les futurs"</string>
     <string name="push_cancelled" formatted="false">"La connexion à GitHub a été annulée."</string>
@@ -1648,7 +1648,7 @@
     <string name="repository_shortcut_unsupported" formatted="false">"Votre écran d’accueil n’a pas pu accepter ce raccourci. Utilisez les actions de cet écran."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Non enregistré"</string>
     <string name="resolve_local_action" formatted="false">"Résoudre"</string>
-    <string name="resolve_local_body" formatted="false">": Nous enregistrerons vos modifications locales, puis fusionnerons ces modifications avec la version distante. En cas de conflits, vous pourrez les résoudre sur l\'écran suivant."</string>
+    <string name="resolve_local_body" formatted="false">"Nous allons faire un commit de vos modifications locales, puis les fusionner avec le dépôt distant. En cas de conflits, vous pourrez les résoudre à l’écran suivant."</string>
     <string name="resolve_local_commit_merge" formatted="false">"Commit et fusionne"</string>
     <string name="resolve_local_committing" formatted="false">"Validation des modifications locales…"</string>
     <string name="resolve_local_default_message" formatted="false">"Changements locaux de GitSync.md"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"Fait des commits avec “%1$s” et téléverse chaque changement à chaque appui."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Épinglés"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"Tirez tout"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Pull de tous"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Chaque appui tire chaque coffre-fort une fois. Rien n\'est commité ou poussé. Les résultats attendent dans Tout Tirer."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Tirez tous les dépôts"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull de tous les dépôts"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Tout récupérer, sans ouvrir l\'application"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Récupération et fast-forward uniquement"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit et push"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Choisissez la version à conserver ou modifiez le résultat à la main."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Renommé de deux façons différentes."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Résultat"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">": c\'est ce qui est mis en scène."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"voici ce qui sera indexé"</string>
     <string name="tide_merge_diff_added" formatted="false">"Ajouté"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Le contenu binaire ne peut pas être affiché comme du texte."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Modifiés"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"↑%1$d en local"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"Tirez tout"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Pull de tous"</string>
     <string name="tile_m3_pull_off" formatted="false">"Retirer"</string>
     <string name="tile_m3_pull_on" formatted="false">"Tirer"</string>
     <string name="tile_m3_push_off" formatted="false">"Pousser désactivé"</string>
@@ -2124,7 +2124,7 @@
     <string name="ui_app_settings_da645334" formatted="false">"Réglages de l\'app"</string>
     <string name="ui_apply_tracking_choice_47a2e187" formatted="false">"Appliquer le choix de suivi"</string>
     <string name="ui_attention_1_fa1ea5dc" formatted="false">"Attention 1"</string>
-    <string name="ui_authentication_66880d2d" formatted="false">"Auteur"</string>
+    <string name="ui_authentication_66880d2d" formatted="false">"Authentification"</string>
     <string name="ui_back_639807a2" formatted="false">"RETOUR"</string>
     <string name="ui_back_aceb696a" formatted="false">"← Retour"</string>
     <string name="ui_back_f645ed02" formatted="false">"←  RETOUR"</string>
@@ -2157,7 +2157,7 @@
     <string name="ui_commit_sha_d0bc6028" formatted="false">"SHA du commit"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"Confirmer"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"Conflit 1 sur 2 · idées/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">": Continuer la rebase"</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"Continuer le rebase"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"Créez un fichier ou un dossier avec Nouveau."</string>
     <string name="ui_current_default_d914f86e" formatted="false">"Dossier par défaut actuel"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"Adresse de push distincte actuelle : %1$s"</string>
@@ -2264,7 +2264,7 @@
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Supprimer l’original conservé ?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"Retirer le suivi"</string>
     <string name="ui_rename_3064d79a" formatted="false">"Renommer le fichier"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">": Renommer un fichier"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"Renommer le fichier"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Commit local rejoué"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Rejoue les commits locaux sur l’amont configuré. Les identifiants des commits locaux peuvent changer. La structure de fusion existante est conservée. Rien n’est envoyé."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"Chemin du dépôt"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dm il y a"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Aucun coffre pour le moment. Ouvrez GitSync.md pour en ajouter un."</string>
     <string name="widget_m3_now" formatted="false">"maintenant"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">"Tirez tous les dépôts"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Pull de tous les dépôts"</string>
     <string name="widget_m3_vault_description" formatted="false">"Un coffre et combien de modifications il doit pousser."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Ce coffre n\'est plus sur ce téléphone."</string>
     <string name="widget_m3_vault_name" formatted="false">"Coffre"</string>

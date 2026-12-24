@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"pintasan"</string>
     <string name="pullall_m3_source_tile" formatted="false">"ubin"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">"Pull All"</string>
+    <string name="pullall_m3_start" formatted="false">"Pull semua"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Tarik semua tidak dapat dimulai. Periksa pengaturan penyimpanan Anda dan coba lagi."</string>
     <string name="pullall_m3_stop" formatted="false">"Hentikan penarikan semua"</string>
     <string name="pullall_m3_stopped" formatted="false">"Berhenti. Penyimpanan yang sedang ditarik mungkin telah selesai, jadi periksa statusnya sebelum mencoba lagi. Sisanya belum dimulai."</string>
     <string name="pullall_m3_stopping" formatted="false">"Berhenti setelah penyimpanan ini…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget dan ubin Pengaturan Cepat"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nTarik semua"</string>
-    <string name="pullall_m3_title" formatted="false">"Pull All"</string>
+    <string name="pullall_m3_title" formatted="false">"Pull semua"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Ringkasan latar belakang yang disimpan tidak dapat dibaca dan tetap disimpan. Hapus sebelum memulai proses latar belakang lain."</string>
     <string name="pullall_m3_updated" formatted="false">"Diperbarui dari remote"</string>
     <string name="pullall_m3_when_source">"%1$s · dari %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"Pull All"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Pull semua"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Hanya pengambilan dan fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Semua repositori, termasuk yang dibuat nanti"</string>
     <string name="push_cancelled" formatted="false">"Koneksi GitHub dibatalkan."</string>
@@ -1654,7 +1654,7 @@
     <string name="resolve_local_default_message" formatted="false">"Perubahan lokal dari GitSync.md"</string>
     <string name="resolve_local_message_label" formatted="false">"Pesan komitmen"</string>
     <string name="resolve_local_superseded" formatted="false">"Repositori yang dipilih berubah. Tinjau kembali perubahan lokal."</string>
-    <string name="resolve_local_title" formatted="false">": Edisi lokal menghambat operasi pull ini."</string>
+    <string name="resolve_local_title" formatted="false">"Editan lokal menghalangi pull ini"</string>
     <string name="settings_folder_unavailable" formatted="false">"Akses folder memerlukan perhatian"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"Akun GitHub"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"Commit dengan “%1$s” dan unggah setiap perubahan setiap ketukan."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Disematkan"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"Pull All"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Pull semua"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Setiap ketukan menarik setiap brankas sekali. Tidak ada yang dikomit atau diunggah. Hasil menunggu di Tarik Semua."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Tarik Semua Repositori"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull semua repositori"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Tarik Semua, tanpa membuka aplikasi"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Hanya pengambilan dan fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit &amp; push"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Pilih versi yang ingin disimpan, atau edit hasilnya secara manual."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Diganti nama dengan dua cara berbeda."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Hasil"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">": ini adalah yang diproses dalam proses staging."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"inilah yang akan masuk staging"</string>
     <string name="tide_merge_diff_added" formatted="false">"Ditambahkan"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Konten biner tidak dapat ditampilkan sebagai teks."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Diubah"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"↑%1$d lokal"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"Pull All"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Pull semua"</string>
     <string name="tile_m3_pull_off" formatted="false">"Tarik keluar"</string>
     <string name="tile_m3_pull_on" formatted="false">"Tarik masuk"</string>
     <string name="tile_m3_push_off" formatted="false">"Dorong keluar"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"Tentang LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"Semua 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"Semua penyelesaian konflik sudah di-stage. Lanjutkan menerapkan ulang commit. Jika Git melaporkan NOTHING_TO_COMMIT, tinjau apakah commit kosong perlu dilewati."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": Semua perubahan lokal pada file ini akan dihapus secara permanen."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Semua perubahan lokal pada file ini akan dibuang secara permanen."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"Izinkan akses folder lokal"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"Aplikasi"</string>
     <string name="ui_app_settings_da645334" formatted="false">"Pengaturan Aplikasi"</string>
@@ -2237,7 +2237,7 @@
     <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull dengan rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push ditolak"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Di-push"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": Rebase telah berhasil dilakukan."</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase berhasil diselesaikan"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"Rebase berlangsung"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"Rebase ke upstream yang ditinjau"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"Hubungkan ulang"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dm lalu"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Belum ada brankas. Buka GitSync.md untuk menambahkan satu."</string>
     <string name="widget_m3_now" formatted="false">"sekarang"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">"Tarik Semua Repositori"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Pull semua repositori"</string>
     <string name="widget_m3_vault_description" formatted="false">"Satu brankas dan berapa banyak perubahan yang harus didorong."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Brankas ini tidak ada lagi di ponsel ini."</string>
     <string name="widget_m3_vault_name" formatted="false">"Vault"</string>

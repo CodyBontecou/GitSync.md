@@ -107,7 +107,7 @@
     <string name="adaptive_branch_local_only">"%1$s · ללא שלט"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"ביטול"</string>
-    <string name="adaptive_commit_message" formatted="false">"– מessaĝה של התחייבות"</string>
+    <string name="adaptive_commit_message" formatted="false">"הודעת commit"</string>
     <string name="adaptive_commit_only" formatted="false">"התחייבות בלבד"</string>
     <string name="adaptive_commit_this_file" formatted="false">"הגדר את הקובץ הזה"</string>
     <string name="adaptive_conflict" formatted="false">"התנגשות"</string>
@@ -140,7 +140,7 @@
     <string name="add_access_enable" formatted="false">"הפעלת גישה"</string>
     <string name="add_access_note" formatted="false">"לא עכשיו? אתה יכול להמשיך להשתמש באחסון אפליקציות."</string>
     <string name="add_access_title" formatted="false">"מתן גישה לתיקיות מקומיות"</string>
-    <string name="add_accounts_add" formatted="false">"– הוספת GitHub חשבון"</string>
+    <string name="add_accounts_add" formatted="false">"הוספת חשבון GitHub"</string>
     <string name="add_accounts_browsing" formatted="false">"גלישה עם החשבון הזה"</string>
     <string name="add_accounts_cancel" formatted="false">"ביטול"</string>
     <string name="add_accounts_empty_body" formatted="false">"מאגרים מקומיים נשארים זמינים."</string>
@@ -157,7 +157,7 @@
     <string name="add_ago_hours">"%1$dלפני h שניות"</string>
     <string name="add_ago_minutes">"%1$dלפני m ימים"</string>
     <string name="add_ago_months">"לפני %1$dmo"</string>
-    <string name="add_ago_now" formatted="false">"– כרגע"</string>
+    <string name="add_ago_now" formatted="false">"ממש עכשיו"</string>
     <string name="add_ago_weeks">"לפני %1$dw"</string>
     <string name="add_ago_years">"לפני %1$dy"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
@@ -211,7 +211,7 @@
     <string name="add_clone_cancel" formatted="false">"ביטול"</string>
     <string name="add_clone_checkout" formatted="false">"בדיקת קבצים"</string>
     <string name="add_clone_choose_folder" formatted="false">"בחירת תיקייה אחרת"</string>
-    <string name="add_clone_cloned" formatted="false">"– מותקן"</string>
+    <string name="add_clone_cloned" formatted="false">"שוכפל"</string>
     <string name="add_clone_continue" formatted="false">"המשך"</string>
     <string name="add_clone_finishing" formatted="false">"מסיים"</string>
     <string name="add_clone_finishing_body">"הוספת %1$s לכספות שלך ובדיקת קבצי ה-Git LFS שלו."</string>
@@ -230,7 +230,7 @@
     <string name="add_clone_saved_default" formatted="false">"שימוש בברירת המחדל השמורה"</string>
     <string name="add_clone_start" formatted="false">"שכפול מאגר"</string>
     <string name="add_clone_title_cloning" formatted="false">"משכפל מאגר"</string>
-    <string name="add_clone_title_done" formatted="false">"– מותקן"</string>
+    <string name="add_clone_title_done" formatted="false">"שוכפל"</string>
     <string name="add_clone_title_failed" formatted="false">"השכפול נכשל"</string>
     <string name="add_clone_title_ready" formatted="false">"שכפול מאגר"</string>
     <string name="add_clone_to">"→ %1$s"</string>
@@ -289,7 +289,7 @@
     <string name="add_location_label" formatted="false">"מיקום ההורדה"</string>
     <string name="add_meta_lfs">"%1$s LFS"</string>
     <string name="add_meta_private" formatted="false">"פרטי"</string>
-    <string name="add_meta_public" formatted="false">"– ציבורי"</string>
+    <string name="add_meta_public" formatted="false">"ציבורי"</string>
     <string name="add_more_options" formatted="false">"שם, סניף ותיקיה"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
     <string name="add_none_hint" formatted="false">"למחזרים ציבוריים. GitSync.md לא שולח אישורים."</string>
@@ -368,7 +368,7 @@
     <string name="add_remote_http" formatted="false">"HTTP"</string>
     <string name="add_remote_https" formatted="false">"HTTPS"</string>
     <string name="add_remote_intro" formatted="false">"GitLab, Gitea, Codeberg, שרת משלכם."</string>
-    <string name="add_remote_label" formatted="false">"- URL מרוחק"</string>
+    <string name="add_remote_label" formatted="false">"כתובת URL של ה-remote"</string>
     <string name="add_remote_name_invalid" formatted="false">"השתמש בשם ללא / או \\, ולא \".\" או \"..\"."</string>
     <string name="add_remote_placeholder" formatted="false">"ssh://git@host/owner/repo.git"</string>
     <string name="add_remote_ssh" formatted="false">"SSH"</string>
@@ -631,7 +631,7 @@
     <string name="editor_m3_save_now" formatted="false">"שמור עכשיו"</string>
     <string name="editor_m3_saved" formatted="false">"נשמר"</string>
     <string name="editor_m3_saved_changed">"נשמר · %1$s"</string>
-    <string name="editor_m3_saving" formatted="false">"– שמירת..."</string>
+    <string name="editor_m3_saving" formatted="false">"שומר…"</string>
     <string name="editor_m3_subtitle">"%1$s / %2$s"</string>
     <string name="editor_m3_vault_ahead">"%1$s ↑%2$d"</string>
     <string name="file_clone_failure" formatted="false">"לא ניתן לשכפל את המאגר המקומי. יש לבדוק את תיקיית המקור, הרשאת הגישה לאחסון והענף. התיקיות הקיימות נשמרו."</string>
@@ -668,14 +668,14 @@
     <string name="files_m3_age_hours">"%1$dלפני h שניות"</string>
     <string name="files_m3_age_minutes">"%1$dלפני m ימים"</string>
     <string name="files_m3_age_months">"לפני %1$dmo"</string>
-    <string name="files_m3_age_now" formatted="false">"– כרגע"</string>
+    <string name="files_m3_age_now" formatted="false">"ממש עכשיו"</string>
     <string name="files_m3_age_weeks">"לפני %1$dw"</string>
     <string name="files_m3_age_years">"לפני %1$dy"</string>
     <string name="files_m3_check_for_changes" formatted="false">"בדיקת שינויים"</string>
-    <string name="files_m3_delete" formatted="false">"– 삭제"</string>
+    <string name="files_m3_delete" formatted="false">"מחיקה"</string>
     <string name="files_m3_delete_folder_body" formatted="false">"ניתן למחוק כאן רק תיקיות ריקות."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"למחוק תיקייה?"</string>
-    <string name="files_m3_fetch" formatted="false">"–抓 קבצים"</string>
+    <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"אחזר %1$s מהשלט"</string>
     <string name="files_m3_fetch_failed" formatted="false">"לא ניתן היה לאחזר את הקובץ הזה מהשלט. בדוק את החיבור והכניסה שלך, ולאחר מכן נסה שוב."</string>
     <string name="files_m3_fetched">"הוחזר %1$s."</string>
@@ -689,7 +689,7 @@
     <string name="files_m3_open_in" formatted="false">"פתיחה ב…"</string>
     <string name="files_m3_open_in_chooser">"פתח את %1$s ב..."</string>
     <string name="files_m3_open_in_failed" formatted="false">"אף אפליקציה בטלפון זה לא יכולה לפתוח את הקובץ הזה."</string>
-    <string name="files_m3_rename" formatted="false">"– שינוי שם"</string>
+    <string name="files_m3_rename" formatted="false">"שינוי שם"</string>
     <string name="files_m3_rename_field" formatted="false">"שם"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -700,7 +700,7 @@
     <string name="folder_picker_unavailable" formatted="false">"אין בורר תיקיות זמין במכשיר זה"</string>
     <string name="folder_settings_unavailable" formatted="false">"הגדרות האחסון של Android אינן זמינות. אחסון האפליקציה עדיין זמין."</string>
     <string name="folder_unusable" formatted="false">"לא ניתן להשתמש בתיקייה הזאת"</string>
-    <string name="git_fetch" formatted="false">"–抓 קבצים"</string>
+    <string name="git_fetch" formatted="false">"Fetch"</string>
     <string name="git_m3_abort" formatted="false">"ביטול"</string>
     <string name="git_m3_abort_merge" formatted="false">"ביטול merge"</string>
     <string name="git_m3_abort_merge_body">"מחזיר את %1$s למקום שבו היה לפני המיזוג. בחירות שנעשו עד כה נזרקות לפח."</string>
@@ -716,7 +716,7 @@
     <string name="git_m3_ago_days">"לפני %1$d ימים"</string>
     <string name="git_m3_ago_hours">"%1$dלפני h שניות"</string>
     <string name="git_m3_ago_minutes">"%1$dלפני m ימים"</string>
-    <string name="git_m3_ago_now" formatted="false">"– כרגע"</string>
+    <string name="git_m3_ago_now" formatted="false">"ממש עכשיו"</string>
     <string name="git_m3_ahead">"%1$d לפני"</string>
     <string name="git_m3_annotated" formatted="false">"מוער"</string>
     <string name="git_m3_applied_toast">"הוחל %1$s. המחסן עדיין נשמר."</string>
@@ -752,7 +752,7 @@
     <string name="git_m3_create_tag" formatted="false">"צור תג"</string>
     <string name="git_m3_current" formatted="false">"נוכחי"</string>
     <string name="git_m3_current_branch" formatted="false">"הענף הנוכחי"</string>
-    <string name="git_m3_delete" formatted="false">"– 삭제"</string>
+    <string name="git_m3_delete" formatted="false">"מחיקה"</string>
     <string name="git_m3_delete_branch_body">"מוחק %1$s בטלפון זה. GitHub לא נוגע."</string>
     <string name="git_m3_delete_branch_cd">"מחיקת הענף %1$s"</string>
     <string name="git_m3_delete_branch_title" formatted="false">"למחוק את הענף?"</string>
@@ -880,7 +880,7 @@
     <string name="git_m3_ready_to_push" formatted="false">"מוכן ל-push"</string>
     <string name="git_m3_ready_to_push_body">"Push שולח את התחייבויות ה-%1$d שלך. שום דבר בשלט לא משתנה עד שהוא מקבל אותם."</string>
     <string name="git_m3_ready_to_push_headline" formatted="false">"השלט עדיין לא ראה את ההתחייבויות שלך."</string>
-    <string name="git_m3_rebase" formatted="false">"– إعادة הבסיס"</string>
+    <string name="git_m3_rebase" formatted="false">"Rebase"</string>
     <string name="git_m3_rebase_abort_body">"מחזיר את %1$s ל%2$s. עריכות ובחירות התנגשות שנעשו במהלך בסיס מחדש זה נזרקות לפח."</string>
     <string name="git_m3_rebase_abort_title" formatted="false">"לבטל את ה־rebase הזה?"</string>
     <string name="git_m3_rebase_aborted" formatted="false">"ה־rebase בוטל"</string>
@@ -916,7 +916,7 @@
     <string name="git_m3_remove_tracking_sub" formatted="false">"שומר את הקבצים שלך. מסיר את Git מהתיקייה הזו."</string>
     <string name="git_m3_replayed_commit" formatted="false">"התחייבות משוחזרת"</string>
     <string name="git_m3_replayed_label">"מחויבות מקומית משוחזרת · %1$s"</string>
-    <string name="git_m3_resolve" formatted="false">"– פתרון"</string>
+    <string name="git_m3_resolve" formatted="false">"פתרון"</string>
     <string name="git_m3_resolve_conflict" formatted="false">"פתרון התנגשות"</string>
     <string name="git_m3_result_current" formatted="false">"אין חדש למיזוג."</string>
     <string name="git_m3_result_current_kicker" formatted="false">"מעודכן"</string>
@@ -1212,7 +1212,7 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"ביטול הרשאת העלאות"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"רשימה לקריאה בלבד · הבעלות לא אומתה"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"בעלות מאומתת עם חיבור זה"</string>
-    <string name="lfs_m3_secret" formatted="false">"– טוקן או סיסמה"</string>
+    <string name="lfs_m3_secret" formatted="false">"אסימון או סיסמה"</string>
     <string name="lfs_m3_separate_credentials" formatted="false">"הפרד אישורים מוצפנים"</string>
     <string name="lfs_m3_server">"שרת LFS %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"הרשאה מ־SSH"</string>
@@ -1265,7 +1265,7 @@
     <string name="m3home_badge_unreadable" formatted="false">"לא יכול לקרוא"</string>
     <string name="m3home_cred_github" formatted="false">"GitHub חשבון"</string>
     <string name="m3home_cred_local" formatted="false">"בטלפון זה"</string>
-    <string name="m3home_cred_public" formatted="false">"– ציבורי"</string>
+    <string name="m3home_cred_public" formatted="false">"ציבורי"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH – מפתח"</string>
     <string name="m3home_cred_token" formatted="false">"אסימון"</string>
     <string name="m3home_empty_rail_description" formatted="false">"טלפון וGitHub, אין עדיין מה לסנכרן"</string>
@@ -1311,7 +1311,7 @@
     <string name="m3home_rail_github" formatted="false">"GitHub"</string>
     <string name="m3home_rail_phone" formatted="false">"טלפון"</string>
     <string name="m3home_rail_remote" formatted="false">"Remote"</string>
-    <string name="m3home_remove" formatted="false">"– הסרת מה- GitSync.md"</string>
+    <string name="m3home_remove" formatted="false">"הסרה מ-GitSync.md"</string>
     <string name="m3home_row_actions" formatted="false">"פעולות כספת"</string>
     <string name="m3home_session_dismiss" formatted="false">"סגירה"</string>
     <string name="m3home_settings" formatted="false">"הגדרות"</string>
@@ -1337,7 +1337,7 @@
     <string name="m3home_time_hours">"%1$dלפני h שניות"</string>
     <string name="m3home_time_minutes_long">"לפני %1$d דק׳"</string>
     <string name="m3home_time_minutes_short">"%1$dלפני m ימים"</string>
-    <string name="m3home_time_now" formatted="false">"– כרגע"</string>
+    <string name="m3home_time_now" formatted="false">"ממש עכשיו"</string>
     <string name="m3home_time_yesterday" formatted="false">"אתמול"</string>
     <string name="m3home_unpin" formatted="false">"ביטול הצמדה"</string>
     <string name="modified" formatted="false">"שונה"</string>
@@ -1462,7 +1462,7 @@
     <string name="publication_prepare_title" formatted="false">"להכין תמונת מצב זו?"</string>
     <string name="publication_prepare_warning" formatted="false">"פעולה זו יוצרת מטא־נתונים של Git וקומיט מקומי עם הקבצים שנבחרו בלבד. קובצי העבודה נשארים במקומם. קבצים שלא נבחרו מקבלים כללי התעלמות מקומיים. עדיין לא נוצר מאגר GitHub. בחירת הקבצים, המחבר והחשבון ננעלים עם תחילת ההכנה. השם והנראות ניתנים לעריכה עד תחילת יצירת המאגר."</string>
     <string name="publication_private_label" formatted="false">"פרטי"</string>
-    <string name="publication_public_label" formatted="false">"– ציבורי"</string>
+    <string name="publication_public_label" formatted="false">"ציבורי"</string>
     <string name="publication_save_close" formatted="false">"שמירה ויציאה"</string>
     <string name="publication_save_destination" formatted="false">"שמירת היעד"</string>
     <string name="publication_sensitive_title" formatted="false">"לכלול קובץ רגיש?"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"קיצור דרך"</string>
     <string name="pullall_m3_source_tile" formatted="false">"אריח"</string>
     <string name="pullall_m3_source_widget" formatted="false">"יישומון"</string>
-    <string name="pullall_m3_start" formatted="false">"–引っור כל 항ות"</string>
+    <string name="pullall_m3_start" formatted="false">"‏Pull להכל"</string>
     <string name="pullall_m3_start_failed" formatted="false">"לא ניתן היה להתחיל למשוך הכל. בדוק את הגדרות הכספת שלך ונסה שוב."</string>
     <string name="pullall_m3_stop" formatted="false">"עצירת משיכת הכל"</string>
     <string name="pullall_m3_stopped" formatted="false">"נעצר. ייתכן שכספת שכבר נמשכת הסתיימה, אז בדוק את הסטטוס שלה לפני שתנסה שוב. השאר לא התחילו."</string>
     <string name="pullall_m3_stopping" formatted="false">"עצירה לאחר הכספת הזו..."</string>
     <string name="pullall_m3_surfaces" formatted="false">"אריח יישומון והגדרות מהירות"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nמשוך הכל"</string>
-    <string name="pullall_m3_title" formatted="false">"–引っור כל 항ות"</string>
+    <string name="pullall_m3_title" formatted="false">"‏Pull להכל"</string>
     <string name="pullall_m3_unreadable" formatted="false">"לא ניתן לקרוא את סיכום הרקע השמור והוא נשמר. נקה אותו לפני שתתחיל ריצת רקע נוספת."</string>
     <string name="pullall_m3_updated" formatted="false">"עודכן מהמאגר המרוחק"</string>
     <string name="pullall_m3_when_source">"%1$s · מה-%2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"–引っור כל 항ות"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"‏Pull להכל"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"משיכה ו-fast-forward בלבד"</string>
     <string name="push_all_repositories" formatted="false">"כל המאגרים, כולל מאגרים עתידיים"</string>
     <string name="push_cancelled" formatted="false">"החיבור ל-GitHub בוטל."</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"מוציא את ה־commit הנוכחי מההחלה מחדש. בדוק את השינויים לפני הדילוג; פעולה זו עלולה להסיר עבודה מקומית מההיסטוריה שתתקבל."</string>
     <string name="rebase_use_local" formatted="false">"השתמש ב־commit המקומי"</string>
     <string name="rebase_use_upstream" formatted="false">"השתמש בענף המעקב"</string>
-    <string name="remote_address_formats" formatted="false">"– השתמשו ב-HTTP/HTTPS SSH, git://, file://, או מנהל/ארכיון."</string>
+    <string name="remote_address_formats" formatted="false">"יש להשתמש ב-HTTP, HTTPS, SSH, git://, file:// או owner/repo."</string>
     <string name="remote_merge_counts">"קומיטים מקומיים: %1$d · קומיטים נכנסים: %2$d"</string>
     <string name="remote_merge_destination">"אל הענף המקומי: ⁦%1$s⁩"</string>
     <string name="remote_merge_in_flight" formatted="false">"השלמת פעולת Git…"</string>
@@ -1647,14 +1647,14 @@
     <string name="repository_shortcut_revoked" formatted="false">"הרשאת הקיצור בוטלה"</string>
     <string name="repository_shortcut_unsupported" formatted="false">"מסך הבית לא הצליח לקבל את בקשת הקיצור הזאת. השתמשו בפעולות שבמסך הזה."</string>
     <string name="repository_sync_not_recorded" formatted="false">"לא תועד"</string>
-    <string name="resolve_local_action" formatted="false">"– פתרון"</string>
-    <string name="resolve_local_body" formatted="false">": נשמור את השינויים המקומיים, ולאחר מכן נאיחוד אותם עם הגרסה הרומית. אם קיימים התנגשויות, ניתן לפתור אותן בจอ הבא."</string>
-    <string name="resolve_local_commit_merge" formatted="false">"– קבלת הוראות ושלב שילוב"</string>
+    <string name="resolve_local_action" formatted="false">"פתרון"</string>
+    <string name="resolve_local_body" formatted="false">"נבצע commit לשינויים המקומיים ואז נמזג עם המאגר המרוחק. אם יהיו קונפליקטים, אפשר לפתור אותם במסך הבא."</string>
+    <string name="resolve_local_commit_merge" formatted="false">"‏Commit ומיזוג"</string>
     <string name="resolve_local_committing" formatted="false">"מבצע commit לשינויים המקומיים…"</string>
     <string name="resolve_local_default_message" formatted="false">"שינויים מקומיים מ- GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"– מessaĝה של התחייבות"</string>
+    <string name="resolve_local_message_label" formatted="false">"הודעת commit"</string>
     <string name="resolve_local_superseded" formatted="false">"המאגר שנבחר השתנה. בדוק שוב את השינויים המקומיים."</string>
-    <string name="resolve_local_title" formatted="false">": עריכות מקומיות מונעות את ה-\"pull\" הזה"</string>
+    <string name="resolve_local_title" formatted="false">"עריכות מקומיות חוסמות את ה-pull הזה"</string>
     <string name="settings_folder_unavailable" formatted="false">"הגישה לתיקייה דורשת תשומת לב"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"חשבונות GitHub"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"יישום"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"– נקי"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"ניקוי"</string>
     <string name="settings_m3_debug_copy" formatted="false">"העתק ערכים גלויים"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"שגיאה"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"התוצאות נוחתות כאן ובהודעה"</string>
     <string name="settings_m3_sc_branch">"ענף %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"סניף %1$s · נבדק %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"– נקי"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"ניקוי"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"נקה תוצאות שמורות"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"משיכה ו-fast-forward בלבד"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"מתחייב עם \"%1$s\" ומעלה כל שינוי בכל הקשה."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"מוצמד"</string>
     <string name="settings_m3_sc_pull" formatted="false">"משיכה"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"–引っור כל 항ות"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"‏Pull להכל"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"כל ברז מושך כל כספת פעם אחת. שום דבר לא מחויב או נדחף. תוצאות ממתינים ב-Pull All."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": קבלת כל המאגרים"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"‏Pull לכל המאגרים"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"משוך הכל, מבלי לפתוח את האפליקציה"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"משיכה ו-fast-forward בלבד"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit ו-push"</string>
@@ -1943,7 +1943,7 @@
     <string name="settings_m3_upgrade_title" formatted="false">"סנכרון\nבזמן שאתם ישנים."</string>
     <string name="settings_m3_upgrade_turn_on" formatted="false">"הפעלת Background Sync"</string>
     <string name="settings_m3_vault_check_ok" formatted="false">"תקין"</string>
-    <string name="settings_m3_vault_delete_action" formatted="false">"– 삭제"</string>
+    <string name="settings_m3_vault_delete_action" formatted="false">"מחיקה"</string>
     <string name="settings_m3_vault_delete_body" formatted="false">"מוחק תיקייה זו, הקבצים שלה והיסטוריית Git שלה מהטלפון הזה. כל דבר שלא נדחף אל GitHub אבד."</string>
     <string name="settings_m3_vault_delete_title" formatted="false">"להסיר כספת ולמחוק קבצים?"</string>
     <string name="settings_m3_vault_display_name" formatted="false">"שם תצוגה"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"יש לבחור איזו גרסה לשמור, או לערוך את התוצאה ידנית."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"השם שונה בשתי דרכים שונות."</string>
     <string name="tide_merge_conflict_result" formatted="false">"תוצאה"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"– זה מה שמופעל במערכת."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"זה מה שיתווסף לאינדקס"</string>
     <string name="tide_merge_diff_added" formatted="false">"נוסף"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"אי אפשר להציג תוכן בינארי כטקסט."</string>
     <string name="tide_merge_diff_changed" formatted="false">"שונה"</string>
@@ -2085,14 +2085,14 @@
     <string name="tide_vault_no_changes_body" formatted="false">"עריכות שביצעת ב־Obsidian יופיעו כאן."</string>
     <string name="tide_vault_no_changes_title" formatted="false">"אין שינויים בטלפון הזה"</string>
     <string name="tide_vault_reading" formatted="false">"קורא את הכספת…"</string>
-    <string name="tide_vault_resolve" formatted="false">"– פתרון"</string>
+    <string name="tide_vault_resolve" formatted="false">"פתרון"</string>
     <string name="tide_vault_sub_ahead" formatted="false">"נוצר commit, טרם בוצע push"</string>
     <string name="tide_vault_sub_empty" formatted="false">"הוסף הערה ואז צור עבורה commit מכאן."</string>
     <string name="tide_vault_sub_in_sync" formatted="false">"אין דבר ממתין בטלפון הזה"</string>
     <string name="tide_vault_yours">"מקומיים: ⁦↑%1$d⁩"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"–引っור כל 항ות"</string>
+    <string name="tile_m3_pull_all" formatted="false">"‏Pull להכל"</string>
     <string name="tile_m3_pull_off" formatted="false">"משוך"</string>
     <string name="tile_m3_pull_on" formatted="false">"המשיכו"</string>
     <string name="tile_m3_push_off" formatted="false">"דחוף"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"אודות LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"כל ה-5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"כל פתרונות ההתנגשויות הוכנו. המשך להחיל מחדש commits. אם Git מציג NOTHING_TO_COMMIT, בדוק אם צריך לדלג על ה־commit הריק."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": כל שינויים מקומיים בקובץ זה ייפוצלו באופן קבוע."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"כל השינויים המקומיים בקובץ הזה יימחקו לצמיתות."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"מתן גישה לתיקיות מקומיות"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"אפליקציה"</string>
     <string name="ui_app_settings_da645334" formatted="false">"הגדרות האפליקציה"</string>
@@ -2157,17 +2157,17 @@
     <string name="ui_commit_sha_d0bc6028" formatted="false">"SHA של Commit"</string>
     <string name="ui_confirm_eebdd24a" formatted="false">"אישור"</string>
     <string name="ui_conflict_1_of_2_ideas_23283a20" formatted="false">"קונפליקט 1 מתוך 2 · רעיונות/"</string>
-    <string name="ui_continue_rebase_7a14e965" formatted="false">"– המשך ה-\"Rebase\""</string>
+    <string name="ui_continue_rebase_7a14e965" formatted="false">"המשך rebase"</string>
     <string name="ui_create_a_file_or_folder_using_new_655c5596" formatted="false">"צרו קובץ או תיקייה באמצעות ״חדש״."</string>
     <string name="ui_current_default_d914f86e" formatted="false">"ברירת המחדל הנוכחית"</string>
     <string name="ui_current_separate_push_address_1_s_2a6ef8f9">"כתובת push נפרדת נוכחית: %1$s"</string>
     <string name="ui_daily_new_file_42_31057cdf" formatted="false">"יומי · קובץ חדש · +42"</string>
     <string name="ui_debug_info_697b4941" formatted="false">"מידע ניפוי שגיאות"</string>
     <string name="ui_delete_1_s_6474596f">"למחוק את ״%1$s״?"</string>
-    <string name="ui_delete_e2d0a549" formatted="false">"– 삭제"</string>
+    <string name="ui_delete_e2d0a549" formatted="false">"מחיקה"</string>
     <string name="ui_delete_file_28e18dc9" formatted="false">"מחיקת קובץ"</string>
-    <string name="ui_delete_local_files_09697434" formatted="false">"– האם למחוק קבצים מקומיים?"</string>
-    <string name="ui_delete_local_files_20424441" formatted="false">": מחיקת קבצי מקומיים"</string>
+    <string name="ui_delete_local_files_09697434" formatted="false">"למחוק קבצים מקומיים?"</string>
+    <string name="ui_delete_local_files_20424441" formatted="false">"מחיקת קבצים מקומיים"</string>
     <string name="ui_destination_1_s_0df94639">"יעד: ⁨%1$s⁩"</string>
     <string name="ui_destination_parent_folder_c6c4f97e" formatted="false">"תיקיית האב של היעד"</string>
     <string name="ui_disabled_75081b59" formatted="false">"נכים"</string>
@@ -2227,17 +2227,17 @@
     <string name="ui_ok_565339bc" formatted="false">"אישור"</string>
     <string name="ui_open_ed077f3d" formatted="false">"פתיחה"</string>
     <string name="ui_open_git_lfs_f7aff155" formatted="false">"פתיחת Git LFS"</string>
-    <string name="ui_open_in_files_e1d250d0" formatted="false">"– פתיחה בקובציים"</string>
+    <string name="ui_open_in_files_e1d250d0" formatted="false">"פתיחה ב״קבצים״"</string>
     <string name="ui_opening_file_de0df916" formatted="false">"פותחים קובץ…"</string>
     <string name="ui_owner_1_s_599ca9ce">"בעלים: %1$s"</string>
     <string name="ui_parents_1_s_914efbd0">"הורים (⁨%1$s⁩)"</string>
     <string name="ui_path_62fa5a5b" formatted="false">"נתיב"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"HTTP רגיל שולח אישורים לא מוצפנים."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"פלטפורמה"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"– pulling עם إعادة הבסיס"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"‏Pull עם rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"הדחיפה נדחתה"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"בוצע push"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": إعادة הבסיס הושלמה בהצלחה"</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"ה-rebase הושלם בהצלחה"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"rebase מתבצע"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"בצע rebase על ענף המעקב שנבדק"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"התחברות מחדש"</string>
@@ -2254,7 +2254,7 @@
     <string name="ui_remove_c3812fc4" formatted="false">"הסרה"</string>
     <string name="ui_remove_credentials_1b0700a3" formatted="false">"הסרת פרטי הזדהות"</string>
     <string name="ui_remove_from_app_0d20b3a2" formatted="false">"הסרה מהאפליקציה"</string>
-    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"– הסרת מ- GitSync.md?"</string>
+    <string name="ui_remove_from_gitsync_md_ead6e2d6" formatted="false">"להסיר מ-GitSync.md?"</string>
     <string name="ui_remove_git_tracking_1f8255d9" formatted="false">"להסיר מעקב Git?"</string>
     <string name="ui_remove_git_tracking_d3e1065f" formatted="false">"הסרת מעקב Git"</string>
     <string name="ui_remove_recovery_copy_b24c79b1" formatted="false">"הסרת עותק השחזור"</string>
@@ -2263,8 +2263,8 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"להסיר את פרטי ההזדהות השמורים?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"להסיר את המקור שנשמר?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"הסרת מעקב"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"– שינוי שם"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">"– שינוי שם קובץ"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"שינוי שם"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"שינוי שם הקובץ"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"commit מקומי שהוחל מחדש"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"מחיל מחדש commits מקומיים על ענף המעקב שהוגדר. מזהי commits מקומיים עשויים להשתנות. מבנה המיזוג הקיים נשמר. דבר לא נדחף."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"נתיב המאגר"</string>
@@ -2432,7 +2432,7 @@
     <string name="vault_m3_fetched_ago">"fetch ‏%1$s"</string>
     <string name="vault_m3_hours_ago">"%1$dלפני h שניות"</string>
     <string name="vault_m3_included" formatted="false">"כלול"</string>
-    <string name="vault_m3_just_now" formatted="false">"– כרגע"</string>
+    <string name="vault_m3_just_now" formatted="false">"ממש עכשיו"</string>
     <string name="vault_m3_keep_them" formatted="false">"שמירה"</string>
     <string name="vault_m3_latest_commit" formatted="false">"ה-commit האחרון"</string>
     <string name="vault_m3_leave_note" formatted="false">"אתה יכול לעזוב את המסך הזה. הסנכרון ממשיך ומציג את ההתקדמות שלו בהתראה."</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dלפני m ימים"</string>
     <string name="widget_m3_no_vaults" formatted="false">"עדיין אין כספות. פתח את GitSync.md כדי להוסיף אחד."</string>
     <string name="widget_m3_now" formatted="false">"עכשיו"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": קבלת כל המאגרים"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"‏Pull לכל המאגרים"</string>
     <string name="widget_m3_vault_description" formatted="false">"כספת אחת וכמה שינויים היא צריכה לדחוף."</string>
     <string name="widget_m3_vault_missing" formatted="false">"הכספת הזו לא נמצאת יותר בטלפון הזה."</string>
     <string name="widget_m3_vault_name" formatted="false">"כספת"</string>

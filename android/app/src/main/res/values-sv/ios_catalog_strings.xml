@@ -107,7 +107,7 @@
     <string name="adaptive_branch_local_only">"%1$s · ingen fjärr"</string>
     <string name="adaptive_branch_to_remote">"%1$s → %2$s"</string>
     <string name="adaptive_cancel" formatted="false">"Avbryt"</string>
-    <string name="adaptive_commit_message" formatted="false">"– Verksamhetsmeddelande"</string>
+    <string name="adaptive_commit_message" formatted="false">"Commit-meddelande"</string>
     <string name="adaptive_commit_only" formatted="false">"Endast commit"</string>
     <string name="adaptive_commit_this_file" formatted="false">"Commita denna fil"</string>
     <string name="adaptive_conflict" formatted="false">"konflikt"</string>
@@ -140,7 +140,7 @@
     <string name="add_access_enable" formatted="false">"Aktivera åtkomst"</string>
     <string name="add_access_note" formatted="false">"Inte nu? Du kan fortsätta använda applagring."</string>
     <string name="add_access_title" formatted="false">"Tillåt åtkomst till lokala mappar"</string>
-    <string name="add_accounts_add" formatted="false">"– Lägg till GitHub Kontonummer"</string>
+    <string name="add_accounts_add" formatted="false">"Lägg till GitHub-konto"</string>
     <string name="add_accounts_browsing" formatted="false">"Bläddrar med det här kontot"</string>
     <string name="add_accounts_cancel" formatted="false">"Avbryt"</string>
     <string name="add_accounts_empty_body" formatted="false">"Lokala arkiv förblir tillgängliga."</string>
@@ -289,7 +289,7 @@
     <string name="add_location_label" formatted="false">"Nedladdningsplats"</string>
     <string name="add_meta_lfs">"%1$s LFS"</string>
     <string name="add_meta_private" formatted="false">"privat"</string>
-    <string name="add_meta_public" formatted="false">"– Offentligt"</string>
+    <string name="add_meta_public" formatted="false">"offentligt"</string>
     <string name="add_more_options" formatted="false">"Namn, branch och mapp"</string>
     <string name="add_more_options_meta">"%1$s · %2$s"</string>
     <string name="add_none_hint" formatted="false">"För offentliga repos. GitSync.md skickar inga autentiseringsuppgifter."</string>
@@ -685,11 +685,11 @@
     <string name="files_m3_lfs_pointer">"LFS-pekare · %1$s på remote"</string>
     <string name="files_m3_meta">"%1$s · %2$s"</string>
     <string name="files_m3_meta_edited">"redigerad %1$s · %2$s"</string>
-    <string name="files_m3_new_file_cd" formatted="false">"– Ny fil"</string>
+    <string name="files_m3_new_file_cd" formatted="false">"Ny fil"</string>
     <string name="files_m3_open_in" formatted="false">"Öppna i…"</string>
     <string name="files_m3_open_in_chooser">"Öppna %1$s i…"</string>
     <string name="files_m3_open_in_failed" formatted="false">"Ingen app på denna telefon kan öppna filen."</string>
-    <string name="files_m3_rename" formatted="false">"– Ändra namn"</string>
+    <string name="files_m3_rename" formatted="false">"Byt namn"</string>
     <string name="files_m3_rename_field" formatted="false">"Namn"</string>
     <string name="files_m3_tag_added" formatted="false">"A"</string>
     <string name="files_m3_tag_conflict" formatted="false">"!"</string>
@@ -1212,7 +1212,7 @@
     <string name="lfs_m3_revoke_uploads" formatted="false">"Återkalla uppladdningar"</string>
     <string name="lfs_m3_scope_read_only" formatted="false">"Endast läslista · ägarskap ej verifierat"</string>
     <string name="lfs_m3_scope_verified" formatted="false">"Ägarskap verifierat med denna anslutning"</string>
-    <string name="lfs_m3_secret" formatted="false">"-token eller lösenord"</string>
+    <string name="lfs_m3_secret" formatted="false">"token eller lösenord"</string>
     <string name="lfs_m3_separate_credentials" formatted="false">"Separata krypterade referenser"</string>
     <string name="lfs_m3_server">"LFS-server %1$s"</string>
     <string name="lfs_m3_ssh_authorization" formatted="false">"Auktorisering från SSH"</string>
@@ -1265,7 +1265,7 @@
     <string name="m3home_badge_unreadable" formatted="false">"Kan inte läsa"</string>
     <string name="m3home_cred_github" formatted="false">"GitHub Kontonummer"</string>
     <string name="m3home_cred_local" formatted="false">"på denna telefon"</string>
-    <string name="m3home_cred_public" formatted="false">"– Offentligt"</string>
+    <string name="m3home_cred_public" formatted="false">"offentligt"</string>
     <string name="m3home_cred_ssh" formatted="false">"SSH nyckel"</string>
     <string name="m3home_cred_token" formatted="false">"token"</string>
     <string name="m3home_empty_rail_description" formatted="false">"Telefon och GitHub, inget att synkronisera än"</string>
@@ -1462,7 +1462,7 @@
     <string name="publication_prepare_title" formatted="false">"Förbered den här ögonblicksbilden?"</string>
     <string name="publication_prepare_warning" formatted="false">"Detta skapar Git-metadata och gör en lokal commit av enbart de valda filerna. Arbetsfilerna stannar på sin plats. Uteslutna filer får lokala ignoreringsregler. Inget GitHub-arkiv skapas ännu. Filval, författare och konto låses när förberedelsen börjar. Namn och synlighet kan redigeras tills skapandet av arkivet börjar."</string>
     <string name="publication_private_label" formatted="false">"privat"</string>
-    <string name="publication_public_label" formatted="false">"– Offentligt"</string>
+    <string name="publication_public_label" formatted="false">"offentligt"</string>
     <string name="publication_save_close" formatted="false">"Spara och lämna"</string>
     <string name="publication_save_destination" formatted="false">"Spara destination"</string>
     <string name="publication_sensitive_title" formatted="false">"Inkludera känslig fil?"</string>
@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"genväg"</string>
     <string name="pullall_m3_source_tile" formatted="false">"kakel"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">": Hämta alla"</string>
+    <string name="pullall_m3_start" formatted="false">"Pull av alla"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Dra alla kunde inte starta. Kontrollera dina valvinställningar och försök igen."</string>
     <string name="pullall_m3_stop" formatted="false">"Stoppa hämtning av alla"</string>
     <string name="pullall_m3_stopped" formatted="false">"Stoppad. Ett valv som redan dras kan ha avslutats, så kontrollera dess status innan du försöker igen. Resten startades inte."</string>
     <string name="pullall_m3_stopping" formatted="false">"Stoppar efter detta valv…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget och snabbinställningskakel"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nDra alla"</string>
-    <string name="pullall_m3_title" formatted="false">": Hämta alla"</string>
+    <string name="pullall_m3_title" formatted="false">"Pull av alla"</string>
     <string name="pullall_m3_unreadable" formatted="false">"Den sparade bakgrundssammanfattningen kan inte läsas och behölls. Rensa den innan du startar en annan bakgrundskörning."</string>
     <string name="pullall_m3_updated" formatted="false">"Uppdaterat från fjärrarkivet"</string>
     <string name="pullall_m3_when_source">"%1$s · från %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">": Hämta alla"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Pull av alla"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Endast hämtning och fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Alla arkiv, även framtida arkiv"</string>
     <string name="push_cancelled" formatted="false">"Anslutningen till GitHub avbröts."</string>
@@ -1652,9 +1652,9 @@
     <string name="resolve_local_commit_merge" formatted="false">"Commit &amp; merge"</string>
     <string name="resolve_local_committing" formatted="false">"Checkar in lokala ändringar…"</string>
     <string name="resolve_local_default_message" formatted="false">"Lokala ändringar från GitSync.md"</string>
-    <string name="resolve_local_message_label" formatted="false">"– Verksamhetsmeddelande"</string>
+    <string name="resolve_local_message_label" formatted="false">"Commit-meddelande"</string>
     <string name="resolve_local_superseded" formatted="false">"Det valda repot har ändrats. Granska de lokala ändringarna igen."</string>
-    <string name="resolve_local_title" formatted="false">": Lokala redigeringar blockerar denna hämtning."</string>
+    <string name="resolve_local_title" formatted="false">"Lokala ändringar blockerar denna pull"</string>
     <string name="settings_folder_unavailable" formatted="false">"Åtkomsten till mappen kräver uppmärksamhet"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"GitHub-konton"</string>
@@ -1726,7 +1726,7 @@
     <string name="settings_m3_debug_app" formatted="false">"App"</string>
     <string name="settings_m3_debug_background" formatted="false">"BACKGROUND"</string>
     <string name="settings_m3_debug_bg" formatted="false">"BG"</string>
-    <string name="settings_m3_debug_clear" formatted="false">"– Klart"</string>
+    <string name="settings_m3_debug_clear" formatted="false">"Rensa"</string>
     <string name="settings_m3_debug_copy" formatted="false">"Kopiera synliga poster"</string>
     <string name="settings_m3_debug_day_time">"%1$s %2$s"</string>
     <string name="settings_m3_debug_error" formatted="false">"FEWER"</string>
@@ -1872,7 +1872,7 @@
     <string name="settings_m3_sc_background_sub" formatted="false">"Resultaten hamnar här och i en avisering"</string>
     <string name="settings_m3_sc_branch">"Branch %1$s"</string>
     <string name="settings_m3_sc_branch_reviewed">"Branch %1$s · granskad %2$s"</string>
-    <string name="settings_m3_sc_clear" formatted="false">"– Klart"</string>
+    <string name="settings_m3_sc_clear" formatted="false">"Rensa"</string>
     <string name="settings_m3_sc_clear_results" formatted="false">"Rensa sparade resultat"</string>
     <string name="settings_m3_sc_ff_only" formatted="false">"Endast hämtning och fast-forward"</string>
     <string name="settings_m3_sc_item_title">"%1$s: %2$s"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"Committar med “%1$s” och laddar upp varje ändring vid varje tryck."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Fäst"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Hämta"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">": Hämta alla"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Pull av alla"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Varje tryck drar varje valv en gång. Ingenting begås eller pushas. Resultaten väntar i Hämta alla."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">": Hämta alla lagringsplatser"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Pull av alla arkiv"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Hämta alla, utan att öppna appen"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Endast hämtning och fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit och push"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Välj versionen att behålla eller redigera resultatet för hand."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Omdöpt på två olika sätt."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Resultat"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"– detta är det som presenteras."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"det här är vad som stageas"</string>
     <string name="tide_merge_diff_added" formatted="false">"Tillagd"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"Binärt innehåll kan inte visas som text."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Ändrad"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"↑%1$d lokalt"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">": Hämta alla"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Pull av alla"</string>
     <string name="tile_m3_pull_off" formatted="false">"Dra av"</string>
     <string name="tile_m3_pull_on" formatted="false">"Dra på"</string>
     <string name="tile_m3_push_off" formatted="false">"Tryck av"</string>
@@ -2215,7 +2215,7 @@
     <string name="ui_move_repository_1c4a6083" formatted="false">"Flytta arkiv"</string>
     <string name="ui_name_in_gitsync_md_893ad211" formatted="false">"Namn i GitSync.md"</string>
     <string name="ui_new_commits_in_this_repository_will_use_th_ac4a98e2" formatted="false">"Nya commits i det här arkivet använder det här namnet och den här e-postadressen. Befintliga commits behåller sin ursprungliga författare."</string>
-    <string name="ui_new_file_44dedd0f" formatted="false">"– Ny fil"</string>
+    <string name="ui_new_file_44dedd0f" formatted="false">"Ny fil"</string>
     <string name="ui_new_token_or_password_fc54aafe" formatted="false">"Ny token eller nytt lösenord"</string>
     <string name="ui_no_changes_to_display_11be6ffc" formatted="false">"Inga ändringar att visa"</string>
     <string name="ui_no_commits_found_64ccb533" formatted="false">"Inga incheckningar hittades"</string>
@@ -2234,10 +2234,10 @@
     <string name="ui_path_62fa5a5b" formatted="false">"Sökväg"</string>
     <string name="ui_plain_http_sends_credentials_unencrypted_c99e5672" formatted="false">"Ren HTTP skickar referenser okrypterat."</string>
     <string name="ui_platform_c78ffe19" formatted="false">"Plattform"</string>
-    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">": Tvinga med ombasering"</string>
+    <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Pull med rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push avvisades"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Pushad"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"– Rebase har slutförts framgångsfullt."</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase slutförd"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"Ombasering pågår"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"Ombasera på granskad upstream"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"Anslut igen"</string>
@@ -2263,8 +2263,8 @@
     <string name="ui_remove_saved_credentials_efb15b59" formatted="false">"Ta bort sparade inloggningsuppgifter?"</string>
     <string name="ui_remove_the_retained_original_a09b39c8" formatted="false">"Ta bort det sparade originalet?"</string>
     <string name="ui_remove_tracking_4b40d72c" formatted="false">"Ta bort spårning"</string>
-    <string name="ui_rename_3064d79a" formatted="false">"– Ändra namn"</string>
-    <string name="ui_rename_file_e3526ab6" formatted="false">"– Byt namn på fil"</string>
+    <string name="ui_rename_3064d79a" formatted="false">"Byt namn"</string>
+    <string name="ui_rename_file_e3526ab6" formatted="false">"Byt namn på fil"</string>
     <string name="ui_replayed_local_commit_cb0e9ca0" formatted="false">"Återspelad lokal commit"</string>
     <string name="ui_replays_local_commits_on_the_configured_up_709bdce6" formatted="false">"Spelar upp lokala commits på konfigurerad upstream igen. Lokala commit-ID:n kan ändras. Den befintliga sammanslagningsstrukturen behålls. Inget pushas."</string>
     <string name="ui_repo_path_a3f06032" formatted="false">"Sökväg till repo"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dför m år sedan"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Inga valv än. Öppna GitSync.md för att lägga till ett."</string>
     <string name="widget_m3_now" formatted="false">"nu"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">": Hämta alla lagringsplatser"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Pull av alla arkiv"</string>
     <string name="widget_m3_vault_description" formatted="false">"Ett valv och hur många ändringar det har att skicka."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Detta valv finns inte längre på denna telefon."</string>
     <string name="widget_m3_vault_name" formatted="false">"Valv"</string>

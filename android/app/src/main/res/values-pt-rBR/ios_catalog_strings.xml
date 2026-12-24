@@ -1521,18 +1521,18 @@
     <string name="pullall_m3_source_shortcut" formatted="false">"atalho"</string>
     <string name="pullall_m3_source_tile" formatted="false">"bloco"</string>
     <string name="pullall_m3_source_widget" formatted="false">"widget"</string>
-    <string name="pullall_m3_start" formatted="false">"Selecionar Todos"</string>
+    <string name="pullall_m3_start" formatted="false">"Fazer pull de todos"</string>
     <string name="pullall_m3_start_failed" formatted="false">"Não foi possível iniciar o Pull all. Verifique as configurações do seu cofre e tente novamente."</string>
     <string name="pullall_m3_stop" formatted="false">"Parar a busca"</string>
     <string name="pullall_m3_stopped" formatted="false">"Parado. Um cofre que já está sendo puxado pode ter sido concluído, então verifique seu status antes de tentar novamente. O restante não foi iniciado."</string>
     <string name="pullall_m3_stopping" formatted="false">"Parando após este cofre…"</string>
     <string name="pullall_m3_surfaces" formatted="false">"Widget e bloco de Configurações Rápidas"</string>
     <string name="pullall_m3_tile_preview" formatted="false">"GitSync.md\nPull all"</string>
-    <string name="pullall_m3_title" formatted="false">"Selecionar Todos"</string>
+    <string name="pullall_m3_title" formatted="false">"Fazer pull de todos"</string>
     <string name="pullall_m3_unreadable" formatted="false">"O resumo de plano de fundo salvo não pode ser lido e foi mantido. Limpe-o antes de iniciar outra execução em segundo plano."</string>
     <string name="pullall_m3_updated" formatted="false">"Atualizado a partir do remoto"</string>
     <string name="pullall_m3_when_source">"%1$s · de %2$s"</string>
-    <string name="pullall_m3_widget_name" formatted="false">"Selecionar Todos"</string>
+    <string name="pullall_m3_widget_name" formatted="false">"Fazer pull de todos"</string>
     <string name="pullall_m3_widget_sub" formatted="false">"Somente busca e fast-forward"</string>
     <string name="push_all_repositories" formatted="false">"Todos os repositórios, inclusive os futuros"</string>
     <string name="push_cancelled" formatted="false">"A conexão com o GitHub foi cancelada."</string>
@@ -1648,13 +1648,13 @@
     <string name="repository_shortcut_unsupported" formatted="false">"Sua tela inicial não conseguiu aceitar este atalho. Use as ações desta tela."</string>
     <string name="repository_sync_not_recorded" formatted="false">"Não registrado"</string>
     <string name="resolve_local_action" formatted="false">"Resolver"</string>
-    <string name="resolve_local_body" formatted="false">": Vamos salvar as suas alterações locais e, em seguida, realizar a fusão com o repositório remoto. Caso haja conflitos, você poderá resolvê-los na tela seguinte."</string>
+    <string name="resolve_local_body" formatted="false">"Faremos commit das suas alterações locais e depois o merge com o remoto. Se houver conflitos, você poderá resolvê-los na próxima tela."</string>
     <string name="resolve_local_commit_merge" formatted="false">"Comitir e integrar"</string>
     <string name="resolve_local_committing" formatted="false">"Fazendo commit das alterações locais…"</string>
     <string name="resolve_local_default_message" formatted="false">"Alterações locais desde GitSync.md"</string>
     <string name="resolve_local_message_label" formatted="false">"Mensagem de commit"</string>
     <string name="resolve_local_superseded" formatted="false">"O repositório selecionado mudou. Revise as alterações locais novamente."</string>
-    <string name="resolve_local_title" formatted="false">": Edições locais bloqueiam esta operação de pull."</string>
+    <string name="resolve_local_title" formatted="false">"Edições locais bloqueiam este pull"</string>
     <string name="settings_folder_unavailable" formatted="false">"O acesso à pasta precisa de atenção"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"Contas do GitHub"</string>
@@ -1889,9 +1889,9 @@
     <string name="settings_m3_sc_pin_writes">"Faz commits com “%1$s” e envia cada mudança a cada toque."</string>
     <string name="settings_m3_sc_pinned" formatted="false">"Fixado"</string>
     <string name="settings_m3_sc_pull" formatted="false">"Pull"</string>
-    <string name="settings_m3_sc_pull_all" formatted="false">"Selecionar Todos"</string>
+    <string name="settings_m3_sc_pull_all" formatted="false">"Fazer pull de todos"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"Cada toque puxa todos os cofres uma vez. Nada é confirmado ou enviado. Os resultados aguardam em Puxar Tudo."</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Recuperar Todos os Repositórios"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"Fazer pull de todos os repositórios"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"Puxar Tudo, sem abrir o aplicativo"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"Somente busca e fast-forward"</string>
     <string name="settings_m3_sc_push" formatted="false">"Commit e push"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"Escolha a versão a manter ou edite o resultado manualmente."</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"Renomeado de duas formas diferentes."</string>
     <string name="tide_merge_conflict_result" formatted="false">"Resultado"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"– este é o que é armazenado no sistema."</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"é isto que vai para o stage"</string>
     <string name="tide_merge_diff_added" formatted="false">"Adicionado"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"O conteúdo binário não pode ser exibido como texto."</string>
     <string name="tide_merge_diff_changed" formatted="false">"Alterados"</string>
@@ -2092,7 +2092,7 @@
     <string name="tide_vault_yours">"↑%1$d locais"</string>
     <string name="tile_m3_background_sync" formatted="false">"Background Sync"</string>
     <string name="tile_m3_modes">"%1$s · %2$s"</string>
-    <string name="tile_m3_pull_all" formatted="false">"Selecionar Todos"</string>
+    <string name="tile_m3_pull_all" formatted="false">"Fazer pull de todos"</string>
     <string name="tile_m3_pull_off" formatted="false">"Puxar para retirar"</string>
     <string name="tile_m3_pull_on" formatted="false">"Puxar para colocar"</string>
     <string name="tile_m3_push_off" formatted="false">"Empurrar para retirar"</string>
@@ -2118,7 +2118,7 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"Sobre LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"Todos os 5"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"Todas as resoluções de conflitos estão preparadas. Continue reaplicando os commits. Se o Git informar NOTHING_TO_COMMIT, avalie se deve pular o commit vazio."</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">": Todas as alterações locais neste arquivo serão permanentemente descartadas."</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"Todas as alterações locais neste arquivo serão descartadas permanentemente."</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"Permitir acesso a pastas locais"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"Aplicativo"</string>
     <string name="ui_app_settings_da645334" formatted="false">"Configurações do App"</string>
@@ -2237,7 +2237,7 @@
     <string name="ui_pull_with_rebase_6d25f1e0" formatted="false">"Recolhimento com rebase"</string>
     <string name="ui_push_was_rejected_fbc19d01" formatted="false">"Push foi rejeitado"</string>
     <string name="ui_pushed_579e8c6a" formatted="false">"Push feito"</string>
-    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">": A rebase foi concluída com sucesso."</string>
+    <string name="ui_rebase_completed_successfully_53314c91" formatted="false">"Rebase concluído com sucesso"</string>
     <string name="ui_rebase_in_progress_3ecd9c42" formatted="false">"Rebase em andamento"</string>
     <string name="ui_rebase_onto_reviewed_upstream_c3b8fb93" formatted="false">"Rebase sobre o upstream revisado"</string>
     <string name="ui_reconnect_bf8a9eab" formatted="false">"Reconectar"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dhá m dias"</string>
     <string name="widget_m3_no_vaults" formatted="false">"Nenhum cofre ainda. Abra GitSync.md para adicionar um."</string>
     <string name="widget_m3_now" formatted="false">"agora"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">"Recuperar Todos os Repositórios"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"Fazer pull de todos os repositórios"</string>
     <string name="widget_m3_vault_description" formatted="false">"Um cofre e quantas alterações ele tem para enviar."</string>
     <string name="widget_m3_vault_missing" formatted="false">"Este cofre não está mais neste telefone."</string>
     <string name="widget_m3_vault_name" formatted="false">"Cofre"</string>

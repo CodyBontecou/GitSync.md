@@ -157,7 +157,7 @@
     <string name="add_ago_hours">"%1$dh前"</string>
     <string name="add_ago_minutes">"%1$dm 前"</string>
     <string name="add_ago_months">"%1$d 前幾個月"</string>
-    <string name="add_ago_now" formatted="false">"，剛剛"</string>
+    <string name="add_ago_now" formatted="false">"剛剛"</string>
     <string name="add_ago_weeks">"%1$d 前幾週"</string>
     <string name="add_ago_years">"%1$d 年前"</string>
     <string name="add_auth_github" formatted="false">"GitHub"</string>
@@ -668,7 +668,7 @@
     <string name="files_m3_age_hours">"%1$dh前"</string>
     <string name="files_m3_age_minutes">"%1$dm 前"</string>
     <string name="files_m3_age_months">"%1$d 前幾個月"</string>
-    <string name="files_m3_age_now" formatted="false">"，剛剛"</string>
+    <string name="files_m3_age_now" formatted="false">"剛剛"</string>
     <string name="files_m3_age_weeks">"%1$d 前幾週"</string>
     <string name="files_m3_age_years">"%1$d 年前"</string>
     <string name="files_m3_check_for_changes" formatted="false">"檢查變更"</string>
@@ -716,7 +716,7 @@
     <string name="git_m3_ago_days">"%1$d 天前"</string>
     <string name="git_m3_ago_hours">"%1$dh前"</string>
     <string name="git_m3_ago_minutes">"%1$dm 前"</string>
-    <string name="git_m3_ago_now" formatted="false">"，剛剛"</string>
+    <string name="git_m3_ago_now" formatted="false">"剛剛"</string>
     <string name="git_m3_ahead">"領先 %1$d"</string>
     <string name="git_m3_annotated" formatted="false">"註釋"</string>
     <string name="git_m3_applied_toast">"已套用 %1$s。暫存仍然保留。"</string>
@@ -1337,7 +1337,7 @@
     <string name="m3home_time_hours">"%1$dh前"</string>
     <string name="m3home_time_minutes_long">"%1$d 分鐘前"</string>
     <string name="m3home_time_minutes_short">"%1$dm 前"</string>
-    <string name="m3home_time_now" formatted="false">"，剛剛"</string>
+    <string name="m3home_time_now" formatted="false">"剛剛"</string>
     <string name="m3home_time_yesterday" formatted="false">"昨天"</string>
     <string name="m3home_unpin" formatted="false">"取消置頂"</string>
     <string name="modified" formatted="false">"已修改"</string>
@@ -1575,7 +1575,7 @@
     <string name="rebase_skip_body" formatted="false">"將目前提交從重播中移除。略過前請檢查其變更，這可能會從最終歷史中移除本機工作。"</string>
     <string name="rebase_use_local" formatted="false">"使用本機提交"</string>
     <string name="rebase_use_upstream" formatted="false">"使用上游版本"</string>
-    <string name="remote_address_formats" formatted="false">"：請使用HTTP/HTTPS。 SSH, git://, file://, 或所有者/存儲庫。"</string>
+    <string name="remote_address_formats" formatted="false">"請使用 HTTP、HTTPS、SSH、git://、file:// 或 owner/repo。"</string>
     <string name="remote_merge_counts">"本機提交：%1$d · 傳入提交：%2$d"</string>
     <string name="remote_merge_destination">"合入本機分支：%1$s"</string>
     <string name="remote_merge_in_flight" formatted="false">"正在完成 Git 操作…"</string>
@@ -1654,7 +1654,7 @@
     <string name="resolve_local_default_message" formatted="false">"本地更改自 GitSync.md"</string>
     <string name="resolve_local_message_label" formatted="false">"提交信息"</string>
     <string name="resolve_local_superseded" formatted="false">"所選儲存庫已變更。請重新檢查本機變更。"</string>
-    <string name="resolve_local_title" formatted="false">"：本地編輯會阻止此拉取操作"</string>
+    <string name="resolve_local_title" formatted="false">"本機編輯阻擋了這次拉取"</string>
     <string name="settings_folder_unavailable" formatted="false">"請檢查資料夾存取權限"</string>
     <string name="settings_m3_account_meta">"@%1$s · GitHub"</string>
     <string name="settings_m3_accounts" formatted="false">"GitHub 帳戶"</string>
@@ -1891,7 +1891,7 @@
     <string name="settings_m3_sc_pull" formatted="false">"拉取"</string>
     <string name="settings_m3_sc_pull_all" formatted="false">"全部拉取"</string>
     <string name="settings_m3_sc_pull_all_note" formatted="false">"每次輕觸會拉取每個保險庫一次。沒有任何提交或推送。結果會顯示在『全部拉取』中。"</string>
-    <string name="settings_m3_sc_pull_all_repos" formatted="false">"拉取所有倉庫"</string>
+    <string name="settings_m3_sc_pull_all_repos" formatted="false">"拉取所有儲存庫"</string>
     <string name="settings_m3_sc_pull_all_title" formatted="false">"全部拉取，而不打開應用程式"</string>
     <string name="settings_m3_sc_pull_sub" formatted="false">"僅擷取和快轉更新"</string>
     <string name="settings_m3_sc_push" formatted="false">"提交並推送"</string>
@@ -2033,7 +2033,7 @@
     <string name="tide_merge_conflict_pick" formatted="false">"選擇要保留的版本，或手動編輯結果。"</string>
     <string name="tide_merge_conflict_renamed_headline" formatted="false">"被重新命名為兩個不同的名稱。"</string>
     <string name="tide_merge_conflict_result" formatted="false">"結果"</string>
-    <string name="tide_merge_conflict_result_hint" formatted="false">"——此內容將被排入舞颱"</string>
+    <string name="tide_merge_conflict_result_hint" formatted="false">"這是將要暫存的內容"</string>
     <string name="tide_merge_diff_added" formatted="false">"新增"</string>
     <string name="tide_merge_diff_binary_body" formatted="false">"二進位內容無法顯示為文字。"</string>
     <string name="tide_merge_diff_changed" formatted="false">"已更改"</string>
@@ -2118,13 +2118,13 @@
     <string name="ui_about_lfs_538b5b7e" formatted="false">"關於 LFS"</string>
     <string name="ui_all_5_8907f196" formatted="false">"全部 5 個"</string>
     <string name="ui_all_conflicts_are_staged_continue_replayin_b86b2a5a" formatted="false">"所有衝突解決結果均已暫存。請繼續重播提交。如果 Git 回報 NOTHING_TO_COMMIT，請檢查是否應略過空提交。"</string>
-    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"：對本文件的所有本地修改都將永久丟失。"</string>
+    <string name="ui_all_local_changes_to_this_file_will_be_per_0919f539" formatted="false">"此檔案的所有本機變更將永久捨棄。"</string>
     <string name="ui_allow_local_folder_access_0b2888fb" formatted="false">"允許存取本機資料夾"</string>
     <string name="ui_app_0d04bfeb" formatted="false">"應用程式"</string>
     <string name="ui_app_settings_da645334" formatted="false">"應用程式設定"</string>
     <string name="ui_apply_tracking_choice_47a2e187" formatted="false">"套用追蹤選項"</string>
     <string name="ui_attention_1_fa1ea5dc" formatted="false">"注意 1 個"</string>
-    <string name="ui_authentication_66880d2d" formatted="false">"認証"</string>
+    <string name="ui_authentication_66880d2d" formatted="false">"驗證"</string>
     <string name="ui_back_639807a2" formatted="false">"返回"</string>
     <string name="ui_back_aceb696a" formatted="false">"← 返回"</string>
     <string name="ui_back_f645ed02" formatted="false">"←  返回"</string>
@@ -2432,7 +2432,7 @@
     <string name="vault_m3_fetched_ago">"擷取於 %1$s"</string>
     <string name="vault_m3_hours_ago">"%1$dh前"</string>
     <string name="vault_m3_included" formatted="false">"已納入"</string>
-    <string name="vault_m3_just_now" formatted="false">"，剛剛"</string>
+    <string name="vault_m3_just_now" formatted="false">"剛剛"</string>
     <string name="vault_m3_keep_them" formatted="false">"保留它們"</string>
     <string name="vault_m3_latest_commit" formatted="false">"最新提交"</string>
     <string name="vault_m3_leave_note" formatted="false">"你可以離開此畫面。同步會繼續，並在通知中顯示進度。"</string>
@@ -2504,7 +2504,7 @@
     <string name="widget_m3_minutes_ago">"%1$dm 前"</string>
     <string name="widget_m3_no_vaults" formatted="false">"尚無保險庫。打開 GitSync.md 以新增一個。"</string>
     <string name="widget_m3_now" formatted="false">"現在"</string>
-    <string name="widget_m3_pull_all_repositories" formatted="false">"拉取所有倉庫"</string>
+    <string name="widget_m3_pull_all_repositories" formatted="false">"拉取所有儲存庫"</string>
     <string name="widget_m3_vault_description" formatted="false">"一個保險庫及其需要推送的變更數量。"</string>
     <string name="widget_m3_vault_missing" formatted="false">"此保險庫不再在這支手機上。"</string>
     <string name="widget_m3_vault_name" formatted="false">"保險庫"</string>
