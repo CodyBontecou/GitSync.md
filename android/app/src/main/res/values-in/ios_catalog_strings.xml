@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Pemulihan klon tidak tersedia. Periksa penyimpanan aplikasi dan coba lagi."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Pemulihan klon tidak dapat dibaca"</string>
     <string name="clone_registration_failed" formatted="false">"Repositori yang diklon tidak dapat ditambahkan. File-nya tetap disimpan. Coba tambahkan lagi, atau hubungkan kembali foldernya dari Repositori lokal."</string>
+    <string name="commit_msg_and_n_more">"dan %1$d lainnya"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"dan 1 lainnya"</string>
+    <string name="commit_msg_daily_note" formatted="false">"catatan harian"</string>
+    <string name="commit_msg_in_folder">"di %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Merge perubahan remote"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"catatan bulanan"</string>
+    <string name="commit_msg_notes_count">"%1$d catatan"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Perbarui catatan"</string>
+    <string name="commit_msg_update_subject">"Perbarui %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"tambah"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"perbaiki"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"hapus"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"ganti nama"</string>
+    <string name="commit_msg_verb_update" formatted="false">"perbarui"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"catatan mingguan"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Pilih nama file yang akan dipertahankan"</string>
     <string name="conflict_current_deleted" formatted="false">"Cabang saat ini menghapus file ini. Memilih “Milik kita” akan menghapusnya."</string>

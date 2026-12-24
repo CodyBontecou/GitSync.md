@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"A klónhelyreállítás nem érhető el. Ellenőrizd az alkalmazás tárhelyét, és próbáld újra."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Olvashatatlan klónhelyreállítás"</string>
     <string name="clone_registration_failed" formatted="false">"A klónozott tárolót nem sikerült hozzáadni. A fájljai megmaradtak. Próbáld újra hozzáadni, vagy csatlakoztasd újra a mappáját a Helyi tárolók alatt."</string>
+    <string name="commit_msg_and_n_more">"és még %1$d"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"és még 1"</string>
+    <string name="commit_msg_daily_note" formatted="false">"napi jegyzet"</string>
+    <string name="commit_msg_in_folder">"itt: %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Távoli módosítások összevonása"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"havi jegyzet"</string>
+    <string name="commit_msg_notes_count">"%1$d jegyzet"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Jegyzetek frissítése"</string>
+    <string name="commit_msg_update_subject">"%1$s frissítése"</string>
+    <string name="commit_msg_verb_add" formatted="false">"hozzáadás"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"finomítás"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"eltávolítás"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"átnevezés"</string>
+    <string name="commit_msg_verb_update" formatted="false">"frissítés"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"heti jegyzet"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Válaszd ki a megtartandó fájlnevet"</string>
     <string name="conflict_current_deleted" formatted="false">"Az aktuális ág törölte ezt a fájlt. A(z) „Miénk” választása eltávolítja."</string>

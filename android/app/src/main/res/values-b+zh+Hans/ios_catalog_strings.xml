@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"克隆恢复不可用。请检查应用存储后重试。"</string>
     <string name="clone_recovery_unreadable" formatted="false">"克隆恢复信息无法读取"</string>
     <string name="clone_registration_failed" formatted="false">"无法添加已克隆的仓库。文件已保留。请重试添加，或从“本地仓库”重新连接其文件夹。"</string>
+    <string name="commit_msg_and_n_more">"以及另外 %1$d 项"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"以及另外 1 项"</string>
+    <string name="commit_msg_daily_note" formatted="false">"日记"</string>
+    <string name="commit_msg_in_folder">"位于 %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"合并远程更改"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"月记"</string>
+    <string name="commit_msg_notes_count">"%1$d 篇笔记"</string>
+    <string name="commit_msg_update_notes" formatted="false">"更新笔记"</string>
+    <string name="commit_msg_update_subject">"更新 %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"添加"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"优化"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"移除"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"重命名"</string>
+    <string name="commit_msg_verb_update" formatted="false">"更新"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"周记"</string>
     <string name="commit_screen" formatted="false">"提交"</string>
     <string name="conflict_choose_filename" formatted="false">"选择要保留的文件名"</string>
     <string name="conflict_current_deleted" formatted="false">"当前分支已删除此文件。选择“我方版本”会移除它。"</string>

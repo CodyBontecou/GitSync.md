@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Klongjenoppretting er utilgjengelig. Sjekk appens lagring, og prøv igjen."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Uleselig klongjenoppretting"</string>
     <string name="clone_registration_failed" formatted="false">"Det klonede repositoryet kunne ikke legges til. Filene ble beholdt. Prøv å legge det til igjen, eller koble til mappen igjen fra Lokale repositories."</string>
+    <string name="commit_msg_and_n_more">"og %1$d til"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"og 1 til"</string>
+    <string name="commit_msg_daily_note" formatted="false">"dagsnotat"</string>
+    <string name="commit_msg_in_folder">"i %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Merge remote-endringer"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"månedsnotat"</string>
+    <string name="commit_msg_notes_count">"%1$d notater"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Oppdater notater"</string>
+    <string name="commit_msg_update_subject">"Oppdater %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"legg til"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"finjuster"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"fjern"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"gi nytt navn"</string>
+    <string name="commit_msg_verb_update" formatted="false">"oppdater"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"ukesnotat"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Velg filnavnet som skal beholdes"</string>
     <string name="conflict_current_deleted" formatted="false">"Den gjeldende grenen slettet denne filen. Valg av «Vår» fjerner den."</string>

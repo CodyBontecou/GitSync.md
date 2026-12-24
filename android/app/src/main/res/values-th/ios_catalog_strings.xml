@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"การกู้คืนโคลนไม่พร้อมใช้งาน ตรวจสอบพื้นที่เก็บข้อมูลของแอปแล้วลองอีกครั้ง"</string>
     <string name="clone_recovery_unreadable" formatted="false">"อ่านข้อมูลการกู้คืนโคลนไม่ได้"</string>
     <string name="clone_registration_failed" formatted="false">"เพิ่มที่เก็บที่โคลนไม่ได้ ไฟล์ยังคงอยู่ ลองเพิ่มอีกครั้งหรือเชื่อมต่อโฟลเดอร์ของที่เก็บอีกครั้งจากที่เก็บในเครื่อง"</string>
+    <string name="commit_msg_and_n_more">"และอีก %1$d"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"และอีก 1"</string>
+    <string name="commit_msg_daily_note" formatted="false">"โน้ตรายวัน"</string>
+    <string name="commit_msg_in_folder">"ใน %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Merge การเปลี่ยนแปลงจาก remote"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"โน้ตรายเดือน"</string>
+    <string name="commit_msg_notes_count">"%1$d โน้ต"</string>
+    <string name="commit_msg_update_notes" formatted="false">"อัปเดตโน้ต"</string>
+    <string name="commit_msg_update_subject">"อัปเดต %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"เพิ่ม"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"ปรับแต่ง"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"ลบ"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"เปลี่ยนชื่อ"</string>
+    <string name="commit_msg_verb_update" formatted="false">"อัปเดต"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"โน้ตรายสัปดาห์"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"เลือกชื่อไฟล์ที่จะเก็บไว้"</string>
     <string name="conflict_current_deleted" formatted="false">"สาขาปัจจุบันลบไฟล์นี้แล้ว การเลือก “ของเรา” จะนำไฟล์ออก"</string>

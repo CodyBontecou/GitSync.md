@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Récupération de clonage indisponible. Vérifiez le stockage de l’application et réessayez."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Récupération de clonage illisible"</string>
     <string name="clone_registration_failed" formatted="false">"Impossible d’ajouter le dépôt cloné. Ses fichiers ont été conservés. Réessayez de l’ajouter ou reconnectez son dossier depuis Dépôts locaux."</string>
+    <string name="commit_msg_and_n_more">"et %1$d autres"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"et 1 autre"</string>
+    <string name="commit_msg_daily_note" formatted="false">"note quotidienne"</string>
+    <string name="commit_msg_in_folder">"dans %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Fusionner les modifications distantes"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"note mensuelle"</string>
+    <string name="commit_msg_notes_count">"%1$d notes"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Mettre à jour les notes"</string>
+    <string name="commit_msg_update_subject">"Mettre à jour %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"ajout"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"affiner"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"supprimer"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"renommer"</string>
+    <string name="commit_msg_verb_update" formatted="false">"mise à jour"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"note hebdomadaire"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Choisissez le nom de fichier à conserver"</string>
     <string name="conflict_current_deleted" formatted="false">"La branche actuelle a supprimé ce fichier. Choisir « Le nôtre » le supprime."</string>
