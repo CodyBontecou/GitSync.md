@@ -7,7 +7,7 @@
 # only) marks onboarding finished and pretends the last seen version was 1.1.2, so the sheet opens
 # with the unseen versions from android/CHANGELOG.android.md. The open-url step is state setup.
 #
-# Covers: the sheet opens without a crash, the 1.1.4 row exists and its date reads "Nov 21, 2026"
+# Covers: the sheet opens without a crash, the 1.1.4 row (scrolled into view; newer versions sit above it) exists and its date reads "Nov 21, 2026"
 # (the 2026-11-21 entry, medium date style in the device locale).
 #
 # Side effects: rewrites the app_guide preferences in the debug app (onboarding completed, seen-notes
@@ -25,6 +25,7 @@ steps:
       url: syncmd://qa-fixture/whats-new?from=1.1.2&appearance=light
   - await: { visible: { id: whatsNew.title }, timeout: 15000 }
   - await: { idle: true }
+  - scroll-to: { target: { id: whatsNew.version.1.1.4 } }
   - await: { visible: { id: whatsNew.version.1.1.4 } }
   - echo: Expect the 1.1.4 row to carry its date in the device locale
   - await: { visible: { text: "Nov 21, 2026" } }
