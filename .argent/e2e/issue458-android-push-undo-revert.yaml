@@ -1,8 +1,10 @@
-# Issue #458, Android: Push publishes one commit, the snackbar says "Pushed 1 commit" with Undo,
-# and Undo pushes a revert commit (History then lists it).
+# Issue #458, Android: Push publishes one commit. The snackbar says "Pushed 1 commit · <vault> · <sha>" with
+# Undo and goes away by itself after about 5 s. Undo reverts the commit, pushes the revert and says
+# "Push undone · A revert commit was pushed."; History then lists the Revert commit.
 # Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only
-# fixture link syncmd://qa-fixture/push-undo (debug/QaFixtures.kt) rebuilds the sample repository one
-# local commit ahead of its on-device remote and opens the sample vault. The open-url step is state setup.
+# fixture link syncmd://qa-fixture/push-undo (debug/QaFixtures.kt) marks onboarding finished, rebuilds the
+# sample repository one local commit ahead of its on-device remote and opens the sample vault. The open-url
+# steps are this state setup, not navigation.
 # Side effects: replaces the debug app's sample workspace; leaves a revert commit on its remote.
 version: 1
 requires:
@@ -13,10 +15,18 @@ steps:
     args:
       url: syncmd://qa-fixture/push-undo
   - await: { visible: { id: vault-commit }, timeout: 20000 }
+  - echo: Push one commit. The snackbar appears with Undo and dismisses itself
   - tap: { id: vault-commit }
   - await: { visible: { id: vault-push-snackbar }, timeout: 30000 }
   - await: { visible: { text: Undo }, timeout: 5000 }
-  - echo: Undo reverts the pushed commit and pushes the revert
+  - await: { hidden: { id: vault-push-snackbar }, timeout: 10000 }
+  - echo: Start again from a fresh fixture and tap Undo
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/push-undo
+  - await: { visible: { id: vault-commit }, timeout: 20000 }
+  - tap: { id: vault-commit }
+  - await: { visible: { id: vault-push-snackbar }, timeout: 30000 }
   - tap: { text: Undo }
   - await: { visible: { text: "Push undone · A revert commit was pushed." }, timeout: 30000 }
   - tap: { id: vault-tab-history }

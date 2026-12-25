@@ -5,6 +5,7 @@ import com.bontecou.syncmd.data.models.Commit
 import com.bontecou.syncmd.data.models.RevertResult
 import com.bontecou.syncmd.data.models.RevertStrategy
 import com.bontecou.syncmd.services.git.HistoryService
+import com.bontecou.syncmd.ui.util.UiText
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -69,14 +70,14 @@ class PushedCommitUndoTest {
     @Test fun pushesACleanRevert() = runTest {
         var pushed = 0
         val history = history(RevertResult(true, "r1", "Reverted"))
-        assertThat(PushedCommitUndo(history) { pushed++ }.undo("/v", "c1").isSuccess).isTrue()
+        assertThat(PushedCommitUndo(history) { pushed++; VaultSyncResult.Done(UiText.Raw("ok")) }.undo("/v", "c1").isSuccess).isTrue()
         verify(history).revertCommit("/v", "c1", RevertStrategy.CREATE_NEW_COMMIT)
         assertThat(pushed).isEqualTo(1)
     }
 
     @Test fun doesNotPushAConflictingRevert() = runTest {
         var pushed = 0
-        val result = PushedCommitUndo(history(RevertResult(false, null, "Conflicts", conflictsDetected = 2))) { pushed++ }.undo("/v", "c1")
+        val result = PushedCommitUndo(history(RevertResult(false, null, "Conflicts", conflictsDetected = 2))) { pushed++; VaultSyncResult.Done(UiText.Raw("ok")) }.undo("/v", "c1")
         assertThat(result.isFailure).isTrue()
         assertThat(pushed).isEqualTo(0)
     }

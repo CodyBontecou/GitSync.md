@@ -300,8 +300,9 @@ class VaultSyncRunner @Inject constructor(
      * when the revert is clean. Not a sync the person asked for, so it never counts toward review prompts.
      */
     private fun undoPush(path: String, sha: String) = start(path, VaultSyncKind.PUSH, listOf(SyncStepId.CHECK, SyncStepId.UPLOAD), countsAsSync = false) {
-        PushedCommitUndo(historyService) { pushSteps() }.undo(path, sha).getOrThrow()
-        VaultSyncResult.Done(UiText.res(R.string.vault_m3_push_undone))
+        val pushed = PushedCommitUndo(historyService) { pushSteps() }.undo(path, sha).getOrThrow()
+        // A rejected or queued push left the revert on this phone only: report that, not "Push undone".
+        pushUndoOutcome(pushed, VaultSyncResult.Done(UiText.res(R.string.vault_m3_push_undone)))
     }
 
     fun cancel(path: String) { jobs[path]?.cancel() }

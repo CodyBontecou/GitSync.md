@@ -32,8 +32,9 @@ class OfflineCommitUndo(private val history: HistoryService, private val queue: 
  * Undo for a single pushed commit: revert it, then publish the revert. Only a clean revert (the commit
  * was created and nothing conflicted) is pushed; a conflicting revert is reported and nothing is pushed.
  */
-class PushedCommitUndo(private val history: HistoryService, private val push: suspend () -> Unit) {
-    suspend fun undo(path: String, sha: String): Result<Unit> {
+class PushedCommitUndo(private val history: HistoryService, private val push: suspend () -> VaultSyncResult) {
+    /** The revert's push result: only a [VaultSyncResult.Done] that is not queued means it was published. */
+    suspend fun undo(path: String, sha: String): Result<VaultSyncResult> {
         val revert = history.revertCommit(path, sha, RevertStrategy.CREATE_NEW_COMMIT).getOrElse { return Result.failure(it) }
         if (!revert.success || revert.conflictsDetected > 0 || revert.newCommitHash == null) {
             return Result.failure(IllegalStateException(revert.message.ifBlank { "The revert needs attention" }))
@@ -41,3 +42,7 @@ class PushedCommitUndo(private val history: HistoryService, private val push: su
         return runCatching { push() }
     }
 }
+
+/** Only a published push (not rejected, failed or queued for later) is "Push undone"; anything else is shown as it is. */
+fun pushUndoOutcome(pushed: VaultSyncResult, undone: VaultSyncResult): VaultSyncResult =
+    if (pushed is VaultSyncResult.Done && !pushed.queued) undone else pushed

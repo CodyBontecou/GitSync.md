@@ -3,6 +3,7 @@ package com.bontecou.syncmd.sync
 import com.bontecou.syncmd.data.models.Commit
 import com.bontecou.syncmd.services.git.HistoryService
 import com.bontecou.syncmd.services.git.LocalHistoryRepository
+import com.bontecou.syncmd.ui.util.UiText
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.eclipse.jgit.api.Git
@@ -40,7 +41,7 @@ class PushUndoFlowTest {
         val (remote, vault, sha) = setup()
         val history = HistoryService(LocalHistoryRepository())
         var pushes = 0
-        val result = PushedCommitUndo(history) { Git.open(vault).use { push(it) }; pushes++ }.undo(vault.path, sha)
+        val result = PushedCommitUndo(history) { Git.open(vault).use { push(it) }; pushes++; VaultSyncResult.Done(UiText.Raw("pushed")) }.undo(vault.path, sha)
         assertThat(result.exceptionOrNull()).isNull()
         assertThat(pushes).isEqualTo(1)
         Git.open(remote).use { git ->
@@ -58,9 +59,40 @@ class PushUndoFlowTest {
             git.commit().setMessage("edit new").setAuthor("t", "t@t").setCommitter("t", "t@t").setSign(false).call(); push(git) }
         val before = Git.open(remote).use { it.repository.resolve("main").name }
         var pushes = 0
-        val result = PushedCommitUndo(HistoryService(LocalHistoryRepository())) { pushes++ }.undo(vault.path, sha)
+        val result = PushedCommitUndo(HistoryService(LocalHistoryRepository())) { pushes++; VaultSyncResult.Done(UiText.Raw("pushed")) }.undo(vault.path, sha)
         assertThat(result.isFailure).isTrue()
         assertThat(pushes).isEqualTo(0)
         assertThat(Git.open(remote).use { it.repository.resolve("main").name }).isEqualTo(before)
+    }
+
+    /** The remote moved on, so the revert's push is a real non-fast-forward rejection: never "Push undone". */
+    @Test fun aRejectedPushOfTheRevertIsNotReportedAsUndone() = runTest {
+        val (remote, vault, sha) = setup()
+        val peer = temporary.newFolder("peer")
+        Git.cloneRepository().setURI(remote.toURI().toString()).setDirectory(peer).call().use { git ->
+            commit(git, peer, "other.md", "other\n")
+            git.push().setRemote("origin").call()
+        }
+        val rejected = VaultSyncResult.Rejected(null, "rejected")
+        val undone = VaultSyncResult.Done(UiText.Raw("Push undone"))
+        val remoteBefore = Git.open(remote).use { it.repository.resolve("main").name }
+        val outcome = PushedCommitUndo(HistoryService(LocalHistoryRepository())) {
+            val status = Git.open(vault).use { git ->
+                git.push().setRemote("origin").setRefSpecs(RefSpec("main:refs/heads/main")).call().flatMap { it.remoteUpdates }.first().status
+            }
+            if (status == org.eclipse.jgit.transport.RemoteRefUpdate.Status.OK) undone else rejected
+        }.undo(vault.path, sha).getOrThrow()
+        assertThat(outcome).isEqualTo(rejected)
+        assertThat(pushUndoOutcome(outcome, undone)).isEqualTo(rejected)
+        assertThat(Git.open(remote).use { it.repository.resolve("main").name }).isEqualTo(remoteBefore)
+    }
+
+    @Test fun onlyAPublishedPushIsPushUndone() {
+        val undone = VaultSyncResult.Done(UiText.Raw("Push undone"))
+        assertThat(pushUndoOutcome(VaultSyncResult.Done(UiText.Raw("p")), undone)).isEqualTo(undone)
+        val queued = VaultSyncResult.Done(UiText.Raw("q"), queued = true)
+        assertThat(pushUndoOutcome(queued, undone)).isEqualTo(queued)
+        val failed = VaultSyncResult.Failed(UiText.Raw("no"))
+        assertThat(pushUndoOutcome(failed, undone)).isEqualTo(failed)
     }
 }
