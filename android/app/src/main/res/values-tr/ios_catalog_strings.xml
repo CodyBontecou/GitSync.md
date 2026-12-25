@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Klon kurtarma kullanılamıyor. Uygulama depolamasını kontrol edip yeniden deneyin."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Okunamayan klon kurtarma"</string>
     <string name="clone_registration_failed" formatted="false">"Klonlanan depo eklenemedi. Dosyaları korundu. Yeniden eklemeyi deneyin veya Yerel depolar’dan klasörünü yeniden bağlayın."</string>
+    <string name="commit_msg_and_n_more">"ve %1$d tane daha"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"ve 1 tane daha"</string>
+    <string name="commit_msg_daily_note" formatted="false">"günlük not"</string>
+    <string name="commit_msg_in_folder">"%1$s/ içinde"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Uzak değişiklikleri birleştir"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"aylık not"</string>
+    <string name="commit_msg_notes_count">"%1$d not"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Notları güncelle"</string>
+    <string name="commit_msg_update_subject">"%1$s güncelle"</string>
+    <string name="commit_msg_verb_add" formatted="false">"ekle"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"iyileştir"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"kaldır"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"yeniden adlandır"</string>
+    <string name="commit_msg_verb_update" formatted="false">"güncelle"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"haftalık not"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Korunacak dosya adını seçin"</string>
     <string name="conflict_current_deleted" formatted="false">"Geçerli dal bu dosyayı sildi. “Bizimki” seçimi dosyayı kaldırır."</string>

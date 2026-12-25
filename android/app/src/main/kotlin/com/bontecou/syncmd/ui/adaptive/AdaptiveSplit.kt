@@ -33,6 +33,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
+import com.bontecou.syncmd.services.git.CommitMessageSuggester
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -80,12 +81,12 @@ fun SplitVaultPanel(
 ) {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0] ?: java.util.Locale.getDefault()
-    // "vault backup: Nov 1, 14:05", the Obsidian Git style the commit sheet also suggests.
-    val message = rememberUpdatedState {
-        val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMd HH:mm")
-        context.getString(R.string.vault_m3_suggest_backup, java.text.SimpleDateFormat(pattern, locale).format(java.util.Date()))
+    // Auto-commits use the same primary message the commit sheet would prefill.
+    val strings = remember(context, locale) { com.bontecou.syncmd.ui.components.androidCommitMessageStrings(context, locale) }
+    val message = rememberUpdatedState<(List<CommitMessageSuggester.File>) -> String> { files ->
+        CommitMessageSuggester.suggest(files, java.time.LocalDate.now(), strings).primary
     }
-    LaunchedEffect(repositoryPath) { model.watch(repositoryPath) { message.value() } }
+    LaunchedEffect(repositoryPath) { model.watch(repositoryPath) { message.value(it) } }
     LaunchedEffect(repositoryPath) { syncViewModel?.setRepositoryPath(repositoryPath) }
     val state by model.state.collectAsState()
     val auto by model.autoCommit.collectAsState()

@@ -44,6 +44,9 @@ import java.io.File
 object QaFixtures {
     const val EXTRA = "syncmd.qaFixture"
 
+    /** Debug only: forces the adaptive layout (the split-screen board otherwise needs a narrow multi-window). */
+    val layoutOverride = androidx.compose.runtime.mutableStateOf<com.bontecou.syncmd.ui.util.AdaptiveLayout?>(null)
+
     /** Set when a fixture was seeded; AppShell opens the sample vault and clears it. */
     val openSample = kotlinx.coroutines.flow.MutableStateFlow(false)
 
@@ -100,6 +103,26 @@ object QaFixtures {
                 guideChanged.value += 1
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(
                     File(context.filesDir, "sample-workspace"), File(context.cacheDir, "qa-fixture-peer"), scenario.endsWith("dirty"))
+                openSample.value = true
+            }
+            "commit-message" -> {
+                // Issue #459: sample vault with two changes, a new daily/2026-11-01.md and an edited README.md.
+                // `merge=1` leaves .git/MERGE_HEAD, `layout=split` forces the split-screen board and
+                // `pause=<ms>` shortens the auto-commit pause. Nothing persists the layout or the pause.
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
+                val vault = File(workspace, "sample-repository")
+                File(vault, "daily").mkdirs()
+                File(vault, "daily/2026-11-01.md").writeText("# Nov 1\n\nWrote the daily note.\n")
+                File(vault, "README.md").writeText("# QA sample\n\nEdited by the commit message fixture.\n")
+                if (data?.getQueryParameter("merge") == "1") {
+                    com.bontecou.syncmd.services.git.SampleQaFixtures.markMergeInProgress(vault)
+                }
+                layoutOverride.value = if (data?.getQueryParameter("layout") == "split") com.bontecou.syncmd.ui.util.AdaptiveLayout.Split else null
+                com.bontecou.syncmd.ui.adaptive.AutoCommitPolicy.qaPauseMs = data?.getQueryParameter("pause")?.toLongOrNull()
                 openSample.value = true
             }
             "network" -> {

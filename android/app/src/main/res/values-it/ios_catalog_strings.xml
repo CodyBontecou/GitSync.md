@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Recupero della clonazione non disponibile. Controlla lo spazio di archiviazione dell’app e riprova."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Recupero della clonazione illeggibile"</string>
     <string name="clone_registration_failed" formatted="false">"Impossibile aggiungere il repository clonato. I file sono stati conservati. Riprova ad aggiungerlo oppure ricollega la cartella da Repository locali."</string>
+    <string name="commit_msg_and_n_more">"e altri %1$d"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"e 1 altro"</string>
+    <string name="commit_msg_daily_note" formatted="false">"nota giornaliera"</string>
+    <string name="commit_msg_in_folder">"in %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Merge delle modifiche remote"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"nota mensile"</string>
+    <string name="commit_msg_notes_count">"%1$d note"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Aggiorna note"</string>
+    <string name="commit_msg_update_subject">"Aggiorna %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"aggiunta"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"perfeziona"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"rimuovi"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"rinomina"</string>
+    <string name="commit_msg_verb_update" formatted="false">"aggiorna"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"nota settimanale"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Scegli il nome del file da conservare"</string>
     <string name="conflict_current_deleted" formatted="false">"Il branch attuale ha eliminato questo file. Scegliere “Il nostro” lo rimuove."</string>

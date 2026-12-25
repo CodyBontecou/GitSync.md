@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"استرداد الاستنساخ غير متاح. تحقق من تخزين التطبيق وحاول مجددًا."</string>
     <string name="clone_recovery_unreadable" formatted="false">"تفاصيل استرداد الاستنساخ غير قابلة للقراءة"</string>
     <string name="clone_registration_failed" formatted="false">"تعذرت إضافة المستودع المستنسخ. حُفظت ملفاته. أعد محاولة إضافته، أو أعد ربط مجلده من المستودعات المحلية."</string>
+    <string name="commit_msg_and_n_more">"و%1$d أخرى"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"وواحد آخر"</string>
+    <string name="commit_msg_daily_note" formatted="false">"ملاحظة يومية"</string>
+    <string name="commit_msg_in_folder">"في %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Merge لتغييرات remote"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"ملاحظة شهرية"</string>
+    <string name="commit_msg_notes_count">"%1$d ملاحظات"</string>
+    <string name="commit_msg_update_notes" formatted="false">"تحديث الملاحظات"</string>
+    <string name="commit_msg_update_subject">"تحديث %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"إضافة"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"تحسين"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"إزالة"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"إعادة تسمية"</string>
+    <string name="commit_msg_verb_update" formatted="false">"تحديث"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"ملاحظة أسبوعية"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"اختر اسم الملف الذي تريد الاحتفاظ به"</string>
     <string name="conflict_current_deleted" formatted="false">"حذف الفرع الحالي هذا الملف. اختيار «خاصتنا» يزيله."</string>

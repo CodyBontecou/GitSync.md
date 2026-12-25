@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"שחזור השכפול אינו זמין. יש לבדוק את אחסון היישום ולנסות שוב."</string>
     <string name="clone_recovery_unreadable" formatted="false">"פרטי שחזור השכפול אינם קריאים"</string>
     <string name="clone_registration_failed" formatted="false">"לא ניתן להוסיף את המאגר המשוכפל. הקבצים שלו נשמרו. אפשר לנסות להוסיף אותו שוב או לחבר מחדש את התיקייה שלו דרך מאגרים מקומיים."</string>
+    <string name="commit_msg_and_n_more">"ועוד %1$d"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"ועוד אחד"</string>
+    <string name="commit_msg_daily_note" formatted="false">"פתק יומי"</string>
+    <string name="commit_msg_in_folder">"ב-%1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Merge לשינויים מה-remote"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"פתק חודשי"</string>
+    <string name="commit_msg_notes_count">"%1$d פתקים"</string>
+    <string name="commit_msg_update_notes" formatted="false">"עדכון פתקים"</string>
+    <string name="commit_msg_update_subject">"עדכון %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"הוספה"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"שיפור"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"הסרה"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"שינוי שם"</string>
+    <string name="commit_msg_verb_update" formatted="false">"עדכון"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"פתק שבועי"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"בחר את שם הקובץ שיישמר"</string>
     <string name="conflict_current_deleted" formatted="false">"הענף הנוכחי מחק קובץ זה. בחירה ב־״שלנו״ מסירה אותו."</string>

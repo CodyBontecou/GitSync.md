@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Klongendannelse er ikke tilgængelig. Tjek appens lager, og prøv igen."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Ulæselig klongendannelse"</string>
     <string name="clone_registration_failed" formatted="false">"Det klonede repository kunne ikke tilføjes. Dets filer blev bevaret. Prøv at tilføje det igen, eller tilslut mappen igen fra Lokale repositories."</string>
+    <string name="commit_msg_and_n_more">"og %1$d mere"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"og 1 mere"</string>
+    <string name="commit_msg_daily_note" formatted="false">"daglig note"</string>
+    <string name="commit_msg_in_folder">"i %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Merge remote-ændringer"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"månedlig note"</string>
+    <string name="commit_msg_notes_count">"%1$d noter"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Opdater noter"</string>
+    <string name="commit_msg_update_subject">"Opdater %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"tilføj"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"finpuds"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"fjern"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"omdøb"</string>
+    <string name="commit_msg_verb_update" formatted="false">"opdater"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"ugentlig note"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Vælg det filnavn, der skal beholdes"</string>
     <string name="conflict_current_deleted" formatted="false">"Den aktuelle gren slettede denne fil. Valg af “Vores” fjerner den."</string>

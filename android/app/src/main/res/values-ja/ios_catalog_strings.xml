@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"クローンの復旧を利用できません。アプリのストレージを確認して再試行してください。"</string>
     <string name="clone_recovery_unreadable" formatted="false">"クローン復旧情報を読み取れません"</string>
     <string name="clone_registration_failed" formatted="false">"クローンしたリポジトリを追加できませんでした。ファイルは保持されています。追加を再試行するか、「ローカルリポジトリ」からフォルダを再接続してください。"</string>
+    <string name="commit_msg_and_n_more">"ほか %1$d 件"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"ほか 1 件"</string>
+    <string name="commit_msg_daily_note" formatted="false">"デイリーノート"</string>
+    <string name="commit_msg_in_folder">"%1$s/ 内"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"リモートの変更をマージ"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"マンスリーノート"</string>
+    <string name="commit_msg_notes_count">"%1$d 件のノート"</string>
+    <string name="commit_msg_update_notes" formatted="false">"ノートを更新"</string>
+    <string name="commit_msg_update_subject">"%1$s を更新"</string>
+    <string name="commit_msg_verb_add" formatted="false">"追加"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"調整"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"削除"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"名前変更"</string>
+    <string name="commit_msg_verb_update" formatted="false">"更新"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"ウィークリーノート"</string>
     <string name="commit_screen" formatted="false">"コミット"</string>
     <string name="conflict_choose_filename" formatted="false">"残すファイル名を選択"</string>
     <string name="conflict_current_deleted" formatted="false">"現在のブランチでこのファイルは削除されました。「こちら側」を選ぶと削除されます。"</string>
