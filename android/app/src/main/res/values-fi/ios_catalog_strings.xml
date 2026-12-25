@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Kloonauksen palautus ei ole käytettävissä. Tarkista sovelluksen tallennustila ja yritä uudelleen."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Kloonauksen palautustietoja ei voi lukea"</string>
     <string name="clone_registration_failed" formatted="false">"Kloonattua tietovarastoa ei voitu lisätä. Sen tiedostot säilytettiin. Yritä lisäämistä uudelleen tai yhdistä sen kansio uudelleen kohdasta Paikalliset tietovarastot."</string>
+    <string name="commit_msg_and_n_more">"ja %1$d muuta"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"ja 1 muu"</string>
+    <string name="commit_msg_daily_note" formatted="false">"päivämuistiinpano"</string>
+    <string name="commit_msg_in_folder">"kohteessa %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Yhdistä etämuutokset"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"kuukausimuistiinpano"</string>
+    <string name="commit_msg_notes_count">"%1$d muistiinpanoa"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Päivitä muistiinpanot"</string>
+    <string name="commit_msg_update_subject">"Päivitä %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"lisää"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"tarkenna"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"poista"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"nimeä uudelleen"</string>
+    <string name="commit_msg_verb_update" formatted="false">"päivitä"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"viikkomuistiinpano"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Valitse säilytettävä tiedostonimi"</string>
     <string name="conflict_current_deleted" formatted="false">"Nykyinen haara poisti tämän tiedoston. Valinta ”Meidän” poistaa sen."</string>

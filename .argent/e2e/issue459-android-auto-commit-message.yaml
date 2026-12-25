@@ -1,0 +1,37 @@
+# Issue #459, Android: the split-view auto-commit writes the primary suggestion, not 'vault backup: ...'.
+# Turns auto-commit on in the split panel, waits for the commit, then reads the message in History.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only fixture
+# link syncmd://qa-fixture/commit-message (android/.../debug/QaFixtures.kt) rebuilds the app's own sample
+# repository (files/sample-workspace) with two changes, a new daily/2026-11-01.md and README.md with one line
+# replaced, marks onboarding finished and opens the sample vault. The open-url step is this state setup.
+# Side effects: replaces the debug app's sample workspace. Nothing is committed by this test.
+# The fixture link adds layout=split (forces the split-screen board, which otherwise needs a narrow
+# multi-window on a large display) and pause=4000 (auto-commit after 4 s instead of 2 min). Both live
+# in memory only, so the relaunch below shows the normal phone layout.
+# The auto-commit also pushes to the sample repository's local remote (nothing leaves the device).
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/commit-message?layout=split&pause=4000
+  - await: { visible: { id: split-panel }, timeout: 20000 }
+  - await: { visible: { id: "split-file-README.md" }, timeout: 15000 }
+  - assert: { visible: { id: "split-file-daily/2026-11-01.md" } }
+  - when: { visible: { id: split-auto-commit, checked: false } }
+    steps:
+      - tap: { id: split-auto-commit }
+  - assert: { visible: { id: split-auto-commit, checked: true } }
+  - await: { hidden: { id: "split-file-README.md" }, timeout: 90000 }
+  - await: { hidden: { id: "split-file-daily/2026-11-01.md" }, timeout: 10000 }
+  - echo: Relaunch in the normal layout and read the commit message in History
+  - launch: com.bontecou.syncmd.debug
+  - await: { visible: { text: Sample repository }, timeout: 20000 }
+  - tap: { text: Sample repository }
+  - await: { visible: { id: vault-tab-history }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault-tab-history }
+  - await: { visible: { text: "Add Nov 1 daily note, refine README" }, timeout: 15000 }
+  - assert: { hidden: { text: "vault backup:" } }

@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"複製作業復原無法使用。請檢查 App 儲存空間後重試。"</string>
     <string name="clone_recovery_unreadable" formatted="false">"複製作業復原資訊無法讀取"</string>
     <string name="clone_registration_failed" formatted="false">"無法新增已複製的儲存庫。檔案已保留。請重試新增，或從「本機儲存庫」重新連結其資料夾。"</string>
+    <string name="commit_msg_and_n_more">"以及另外 %1$d 項"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"以及另外 1 項"</string>
+    <string name="commit_msg_daily_note" formatted="false">"每日筆記"</string>
+    <string name="commit_msg_in_folder">"位於 %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"合併遠端變更"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"每月筆記"</string>
+    <string name="commit_msg_notes_count">"%1$d 則筆記"</string>
+    <string name="commit_msg_update_notes" formatted="false">"更新筆記"</string>
+    <string name="commit_msg_update_subject">"更新 %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"新增"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"調整"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"移除"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"重新命名"</string>
+    <string name="commit_msg_verb_update" formatted="false">"更新"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"每週筆記"</string>
     <string name="commit_screen" formatted="false">"提交"</string>
     <string name="conflict_choose_filename" formatted="false">"選擇要保留的檔案名稱"</string>
     <string name="conflict_current_deleted" formatted="false">"目前分支已刪除此檔案。選擇「我方版本」會移除它。"</string>

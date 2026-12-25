@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Восстановление клона недоступно. Проверьте хранилище приложения и повторите попытку."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Данные восстановления клона нечитаемы"</string>
     <string name="clone_registration_failed" formatted="false">"Не удалось добавить клонированный репозиторий. Его файлы сохранены. Повторите добавление или заново подключите его папку через Локальные репозитории."</string>
+    <string name="commit_msg_and_n_more">"и ещё %1$d"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"и ещё 1"</string>
+    <string name="commit_msg_daily_note" formatted="false">"ежедневная заметка"</string>
+    <string name="commit_msg_in_folder">"в %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Слить удалённые изменения"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"ежемесячная заметка"</string>
+    <string name="commit_msg_notes_count">"Заметок: %1$d"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Обновить заметки"</string>
+    <string name="commit_msg_update_subject">"Обновить %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"добавить"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"уточнить"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"удалить"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"переименовать"</string>
+    <string name="commit_msg_verb_update" formatted="false">"обновить"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"еженедельная заметка"</string>
     <string name="commit_screen" formatted="false">"Коммит"</string>
     <string name="conflict_choose_filename" formatted="false">"Выберите имя файла для сохранения"</string>
     <string name="conflict_current_deleted" formatted="false">"Текущая ветка удалила этот файл. Выбор «Наше» удалит его."</string>

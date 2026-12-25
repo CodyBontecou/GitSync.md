@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"क्लोन रिकवरी उपलब्ध नहीं है। ऐप स्टोरेज जाँचें और फिर प्रयास करें।"</string>
     <string name="clone_recovery_unreadable" formatted="false">"क्लोन रिकवरी पढ़ी नहीं जा सकती"</string>
     <string name="clone_registration_failed" formatted="false">"क्लोन की गई रिपॉज़िटरी जोड़ी नहीं जा सकी। उसकी फ़ाइलें रखी गई हैं। फिर से जोड़ने की कोशिश करें या स्थानीय रिपॉज़िटरी से उसका फ़ोल्डर फिर कनेक्ट करें।"</string>
+    <string name="commit_msg_and_n_more">"और %1$d"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"और 1"</string>
+    <string name="commit_msg_daily_note" formatted="false">"दैनिक नोट"</string>
+    <string name="commit_msg_in_folder">"%1$s/ में"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"remote बदलाव merge करें"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"मासिक नोट"</string>
+    <string name="commit_msg_notes_count">"%1$d नोट्स"</string>
+    <string name="commit_msg_update_notes" formatted="false">"नोट्स अपडेट करें"</string>
+    <string name="commit_msg_update_subject">"%1$s अपडेट करें"</string>
+    <string name="commit_msg_verb_add" formatted="false">"जोड़ें"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"सुधारें"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"हटाएँ"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"नाम बदलें"</string>
+    <string name="commit_msg_verb_update" formatted="false">"अपडेट करें"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"साप्ताहिक नोट"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"रखने के लिए फ़ाइल नाम चुनें"</string>
     <string name="conflict_current_deleted" formatted="false">"वर्तमान ब्रांच ने यह फ़ाइल हटा दी थी। “हमारा” चुनने पर यह हट जाती है।"</string>

@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"클론 복구를 사용할 수 없습니다. 앱 저장소를 확인하고 다시 시도하세요."</string>
     <string name="clone_recovery_unreadable" formatted="false">"클론 복구 정보를 읽을 수 없음"</string>
     <string name="clone_registration_failed" formatted="false">"복제한 저장소를 추가하지 못했습니다. 파일은 유지되었습니다. 다시 추가하거나 로컬 저장소에서 폴더를 다시 연결하세요."</string>
+    <string name="commit_msg_and_n_more">"외 %1$d개"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"외 1개"</string>
+    <string name="commit_msg_daily_note" formatted="false">"일간 노트"</string>
+    <string name="commit_msg_in_folder">"%1$s/ 안"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"원격 변경 사항 병합"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"월간 노트"</string>
+    <string name="commit_msg_notes_count">"노트 %1$d개"</string>
+    <string name="commit_msg_update_notes" formatted="false">"노트 업데이트"</string>
+    <string name="commit_msg_update_subject">"%1$s 업데이트"</string>
+    <string name="commit_msg_verb_add" formatted="false">"추가"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"다듬기"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"제거"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"이름 변경"</string>
+    <string name="commit_msg_verb_update" formatted="false">"업데이트"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"주간 노트"</string>
     <string name="commit_screen" formatted="false">"커밋"</string>
     <string name="conflict_choose_filename" formatted="false">"유지할 파일 이름 선택"</string>
     <string name="conflict_current_deleted" formatted="false">"현재 브랜치에서 이 파일을 삭제했습니다. “현재 버전”을(를) 선택하면 파일이 제거됩니다."</string>

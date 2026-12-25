@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Klonwiederherstellung nicht verfügbar. Prüfe den App-Speicher und versuche es erneut."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Unlesbare Klonwiederherstellung"</string>
     <string name="clone_registration_failed" formatted="false">"Das geklonte Repository konnte nicht hinzugefügt werden. Seine Dateien bleiben erhalten. Versuche es erneut oder verbinde seinen Ordner unter „Lokale Repositories“ erneut."</string>
+    <string name="commit_msg_and_n_more">"und %1$d weitere"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"und 1 weitere"</string>
+    <string name="commit_msg_daily_note" formatted="false">"Tagesnotiz"</string>
+    <string name="commit_msg_in_folder">"in %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Remote-Änderungen mergen"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"Monatsnotiz"</string>
+    <string name="commit_msg_notes_count">"%1$d Notizen"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Notizen aktualisieren"</string>
+    <string name="commit_msg_update_subject">"%1$s aktualisieren"</string>
+    <string name="commit_msg_verb_add" formatted="false">"hinzufügen"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"verfeinern"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"entfernen"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"umbenennen"</string>
+    <string name="commit_msg_verb_update" formatted="false">"aktualisieren"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"Wochennotiz"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Wähle den Dateinamen, der erhalten bleiben soll"</string>
     <string name="conflict_current_deleted" formatted="false">"Der aktuelle Branch hat diese Datei gelöscht. Die Auswahl „Unsere“ entfernt sie."</string>

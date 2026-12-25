@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Kloonherstel is niet beschikbaar. Controleer de appopslag en probeer het opnieuw."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Onleesbare kloonherstelgegevens"</string>
     <string name="clone_registration_failed" formatted="false">"Het gekloonde repository kon niet worden toegevoegd. De bestanden zijn behouden. Probeer het opnieuw toe te voegen of verbind de map opnieuw via Lokale repositories."</string>
+    <string name="commit_msg_and_n_more">"en nog %1$d"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"en nog 1"</string>
+    <string name="commit_msg_daily_note" formatted="false">"dagnotitie"</string>
+    <string name="commit_msg_in_folder">"in %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Remote-wijzigingen mergen"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"maandnotitie"</string>
+    <string name="commit_msg_notes_count">"%1$d notities"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Notities bijwerken"</string>
+    <string name="commit_msg_update_subject">"%1$s bijwerken"</string>
+    <string name="commit_msg_verb_add" formatted="false">"toevoegen"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"verfijnen"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"verwijderen"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"hernoemen"</string>
+    <string name="commit_msg_verb_update" formatted="false">"bijwerken"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"weeknotitie"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Kies de bestandsnaam om te behouden"</string>
     <string name="conflict_current_deleted" formatted="false">"De huidige branch heeft dit bestand verwijderd. Kiezen voor “Onze” verwijdert het."</string>

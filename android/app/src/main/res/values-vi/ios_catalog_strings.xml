@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Khôi phục bản sao không khả dụng. Kiểm tra bộ nhớ ứng dụng rồi thử lại."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Không đọc được dữ liệu khôi phục clone"</string>
     <string name="clone_registration_failed" formatted="false">"Không thể thêm kho đã sao chép. Các tệp vẫn được giữ lại. Hãy thử thêm lại hoặc kết nối lại thư mục của kho từ Kho cục bộ."</string>
+    <string name="commit_msg_and_n_more">"và %1$d mục khác"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"và 1 mục khác"</string>
+    <string name="commit_msg_daily_note" formatted="false">"ghi chú hằng ngày"</string>
+    <string name="commit_msg_in_folder">"trong %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Merge thay đổi từ remote"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"ghi chú hằng tháng"</string>
+    <string name="commit_msg_notes_count">"%1$d ghi chú"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Cập nhật ghi chú"</string>
+    <string name="commit_msg_update_subject">"Cập nhật %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"thêm"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"tinh chỉnh"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"gỡ"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"đổi tên"</string>
+    <string name="commit_msg_verb_update" formatted="false">"cập nhật"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"ghi chú hằng tuần"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Chọn tên tệp cần giữ"</string>
     <string name="conflict_current_deleted" formatted="false">"Nhánh hiện tại đã xóa tệp này. Chọn “Của mình” sẽ xóa tệp."</string>

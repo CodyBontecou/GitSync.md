@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Odzyskiwanie klonu jest niedostępne. Sprawdź pamięć aplikacji i spróbuj ponownie."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Nieczytelne odzyskiwanie klonu"</string>
     <string name="clone_registration_failed" formatted="false">"Nie udało się dodać sklonowanego repozytorium. Jego pliki zachowano. Spróbuj dodać je ponownie lub połącz jego folder ponownie w sekcji Repozytoria lokalne."</string>
+    <string name="commit_msg_and_n_more">"i %1$d więcej"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"i 1 więcej"</string>
+    <string name="commit_msg_daily_note" formatted="false">"notatka dzienna"</string>
+    <string name="commit_msg_in_folder">"w %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Scal zmiany zdalne"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"notatka miesięczna"</string>
+    <string name="commit_msg_notes_count">"Notatki: %1$d"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Zaktualizuj notatki"</string>
+    <string name="commit_msg_update_subject">"Zaktualizuj %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"dodaj"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"dopracuj"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"usuń"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"zmień nazwę"</string>
+    <string name="commit_msg_verb_update" formatted="false">"aktualizuj"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"notatka tygodniowa"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Wybierz nazwę pliku do zachowania"</string>
     <string name="conflict_current_deleted" formatted="false">"Bieżąca gałąź usunęła ten plik. Wybranie „Nasze” usuwa go."</string>

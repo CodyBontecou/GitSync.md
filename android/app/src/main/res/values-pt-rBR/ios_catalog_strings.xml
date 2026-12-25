@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"A recuperação de clonagem está indisponível. Verifique o armazenamento do aplicativo e tente novamente."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Recuperação de clonagem ilegível"</string>
     <string name="clone_registration_failed" formatted="false">"Não foi possível adicionar o repositório clonado. Os arquivos foram mantidos. Tente adicioná-lo novamente ou reconecte a pasta em Repositórios locais."</string>
+    <string name="commit_msg_and_n_more">"e mais %1$d"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"e mais 1"</string>
+    <string name="commit_msg_daily_note" formatted="false">"nota diária"</string>
+    <string name="commit_msg_in_folder">"em %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Fazer merge das alterações remotas"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"nota mensal"</string>
+    <string name="commit_msg_notes_count">"%1$d notas"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Atualizar notas"</string>
+    <string name="commit_msg_update_subject">"Atualizar %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"adicionar"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"refinar"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"remover"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"renomear"</string>
+    <string name="commit_msg_verb_update" formatted="false">"atualizar"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"nota semanal"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Escolha o nome de arquivo a manter"</string>
     <string name="conflict_current_deleted" formatted="false">"A branch atual excluiu este arquivo. Escolher “Nosso” o remove."</string>

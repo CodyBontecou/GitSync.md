@@ -111,6 +111,21 @@
         <item quantity="one">Update %d file</item>
         <item quantity="other">Update %d files</item>
     </plurals>
+    <string name="commit_msg_verb_add">add</string>
+    <string name="commit_msg_verb_update">update</string>
+    <string name="commit_msg_verb_refine">refine</string>
+    <string name="commit_msg_verb_remove">remove</string>
+    <string name="commit_msg_verb_rename">rename</string>
+    <string name="commit_msg_daily_note">daily note</string>
+    <string name="commit_msg_weekly_note">weekly note</string>
+    <string name="commit_msg_monthly_note">monthly note</string>
+    <string name="commit_msg_update_subject">Update %1$s</string>
+    <string name="commit_msg_update_notes">Update notes</string>
+    <string name="commit_msg_notes_count">%1$d notes</string>
+    <string name="commit_msg_in_folder">in %1$s/</string>
+    <string name="commit_msg_and_one_more">and 1 more</string>
+    <string name="commit_msg_and_n_more">and %1$d more</string>
+    <string name="commit_msg_merge_remote">Merge remote changes</string>
     <string name="vault_m3_included">Included</string>
     <string name="vault_m3_deleted_path">%1$s (deleted)</string>
     <string name="vault_m3_push_right_after">Push right after</string>

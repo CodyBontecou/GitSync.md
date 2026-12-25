@@ -78,4 +78,9 @@ object SampleQaFixtures {
         Git.open(working).use { it.fetch().setRemote("origin").call() }
         if (dirty) File(working, "README.md").appendText("\nUncommitted edit.\n")
     }
+
+    /** Issue #459: leaves .git/MERGE_HEAD (pointing at HEAD) so the commit sheet sees a merge in progress. */
+    fun markMergeInProgress(working: File) {
+        Git.open(working).use { git -> File(working, ".git/MERGE_HEAD").writeText(git.repository.resolve("HEAD").name + "\n") }
+    }
 }

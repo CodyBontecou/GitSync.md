@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"Klonåterställning är inte tillgänglig. Kontrollera appens lagring och försök igen."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Oläslig klonåterställning"</string>
     <string name="clone_registration_failed" formatted="false">"Det klonade repositoryet kunde inte läggas till. Filerna behölls. Försök lägga till det igen eller anslut mappen igen från Lokala repositories."</string>
+    <string name="commit_msg_and_n_more">"och %1$d till"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"och 1 till"</string>
+    <string name="commit_msg_daily_note" formatted="false">"daglig anteckning"</string>
+    <string name="commit_msg_in_folder">"i %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Sammanfoga fjärrändringar"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"månadsanteckning"</string>
+    <string name="commit_msg_notes_count">"%1$d anteckningar"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Uppdatera anteckningar"</string>
+    <string name="commit_msg_update_subject">"Uppdatera %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"lägg till"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"förfina"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"ta bort"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"byt namn"</string>
+    <string name="commit_msg_verb_update" formatted="false">"uppdatera"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"veckoanteckning"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Välj filnamnet som ska behållas"</string>
     <string name="conflict_current_deleted" formatted="false">"Den aktuella grenen raderade den här filen. Valet ”Vår” tar bort den."</string>

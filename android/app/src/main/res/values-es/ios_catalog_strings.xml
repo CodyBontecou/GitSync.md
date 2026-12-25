@@ -531,6 +531,21 @@
     <string name="clone_recovery_unavailable" formatted="false">"La recuperación de clonación no está disponible. Revisa el almacenamiento de la aplicación y vuelve a intentarlo."</string>
     <string name="clone_recovery_unreadable" formatted="false">"Recuperación de clonación ilegible"</string>
     <string name="clone_registration_failed" formatted="false">"No se pudo añadir el repositorio clonado. Se conservaron sus archivos. Intenta añadirlo de nuevo o vuelve a conectar su carpeta desde Repositorios locales."</string>
+    <string name="commit_msg_and_n_more">"y %1$d más"</string>
+    <string name="commit_msg_and_one_more" formatted="false">"y 1 más"</string>
+    <string name="commit_msg_daily_note" formatted="false">"nota diaria"</string>
+    <string name="commit_msg_in_folder">"en %1$s/"</string>
+    <string name="commit_msg_merge_remote" formatted="false">"Fusionar cambios remotos"</string>
+    <string name="commit_msg_monthly_note" formatted="false">"nota mensual"</string>
+    <string name="commit_msg_notes_count">"%1$d notas"</string>
+    <string name="commit_msg_update_notes" formatted="false">"Actualizar notas"</string>
+    <string name="commit_msg_update_subject">"Actualizar %1$s"</string>
+    <string name="commit_msg_verb_add" formatted="false">"añadir"</string>
+    <string name="commit_msg_verb_refine" formatted="false">"afinar"</string>
+    <string name="commit_msg_verb_remove" formatted="false">"eliminar"</string>
+    <string name="commit_msg_verb_rename" formatted="false">"renombrar"</string>
+    <string name="commit_msg_verb_update" formatted="false">"actualizar"</string>
+    <string name="commit_msg_weekly_note" formatted="false">"nota semanal"</string>
     <string name="commit_screen" formatted="false">"Commit"</string>
     <string name="conflict_choose_filename" formatted="false">"Elige el nombre de archivo que conservar"</string>
     <string name="conflict_current_deleted" formatted="false">"La rama actual eliminó este archivo. Elegir «Nuestro» lo elimina."</string>
