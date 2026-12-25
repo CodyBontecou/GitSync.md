@@ -13,6 +13,10 @@ name: CodeQL
 #
 # Not part of ci-gate (ci.yml). A scheduled run that fails comments on the open
 # `ci-nightly` issue, or opens one.
+# Swift stays on GitHub-hosted macOS 26: CodeQL's traced analysis doesn't run on macOS 27 or
+# later (https://github.blog/changelog/2026-10-19-codeql-changes-for-macos-27-xcode-27-and-swift-6-4/),
+# and our Macs run macOS 27 (tried on the mini 2026-12-25: "Traced analysis is not supported on
+# macOS 27 or above").
 on:
   pull_request:
     branches: [main]
@@ -100,55 +104,10 @@ jobs:
         with:
           category: /language:${{ matrix.language }}
 
-  # Our Macs first (any runner labelled gitsync-mac: the mini or the MacBook). GitHub-hosted
-  # macOS only for fork PRs and Dependabot runs (outside code never runs on our Macs) and as
-  # a last resort when none of our runners is online. Without the CI_RUNNER_TOKEN secret it
-  # can't see the runners and picks our Macs. The fork check is not the security boundary (a
-  # fork's pull_request run uses the fork's copy of this file): "Require approval for all
-  # external contributors" is.
-  pick-runner:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      macos: ${{ steps.pick.outputs.macos }}
-      where: ${{ steps.pick.outputs.where }}
-    steps:
-      - name: Choose our Macs or hosted macOS
-        id: pick
-        env:
-          RUNNER_TOKEN: ${{ secrets.CI_RUNNER_TOKEN }}
-          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-          ACTOR: ${{ github.actor }}
-        run: |
-          set -uo pipefail
-          label=gitsync-mac
-          hosted='"macos-26"'
-          mac="[\"self-hosted\",\"macOS\",\"$label\"]"
-          pick() {
-            echo "macos=$1" >> "$GITHUB_OUTPUT"
-            echo "where=$2" >> "$GITHUB_OUTPUT"
-            echo "macOS jobs run on: $2 ($3)"
-            exit 0
-          }
-          [ "$SAME_REPO" = true ] || pick "$hosted" hosted "pull request from a fork"
-          case "$ACTOR" in dependabot*) pick "$hosted" hosted "Dependabot run" ;; esac
-          [ -n "$RUNNER_TOKEN" ] || pick "$mac" mac "no CI_RUNNER_TOKEN, so our Macs by default"
-          online=$(curl -fsS --max-time 20 \
-            -H "Authorization: Bearer $RUNNER_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runners?per_page=100" |
-            jq --arg l "$label" '[.runners[] | select(.status == "online") | select(any(.labels[]; .name == $l))] | length') \
-            || pick "$mac" mac "could not list runners, so our Macs by default"
-          [ "${online:-0}" -gt 0 ] && pick "$mac" mac "$online runner(s) online"
-          pick "$hosted" hosted "no runner online"
-
   analyze-nightly:
     name: Analyze (swift)
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    # Our Macs through pick-runner; hosted macOS only as a last resort.
-    needs: pick-runner
-    runs-on: ${{ fromJSON(needs.pick-runner.outputs.macos) }}
+    runs-on: macos-26
     timeout-minutes: 90
     permissions:
       security-events: write
@@ -158,10 +117,6 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-
-      - name: Select Xcode 27.3 (our Macs)
-        if: runner.environment == 'self-hosted'
-        run: '"$HOME/ci-hooks/select-xcode.sh" 27.3'
 
       # Fetch Swift packages and run their manifests before CodeQL starts
       # tracing: under the tracer SwiftPM's sandboxed manifest loader can fail
@@ -181,8 +136,8 @@ jobs:
           languages: swift
           build-mode: manual
 
-      # The same build as xctest.yml (Xcode 27.3 on our Macs, the image's on
-      # hosted; generic simulator destination), as a plain build without signing. No DerivedData cache:
+      # The same build as xctest.yml (runner image Xcode, generic simulator
+      # destination), as a plain build without signing. No DerivedData cache:
       # CodeQL only sees what this build compiles.
       - name: Build the app
         run: |
