@@ -10,8 +10,15 @@ import com.bontecou.syncmd.services.git.HistoryService
 data class UndoCommit(val sha: String, val parent: String, val clearsQueue: Boolean, val pushed: Boolean = false)
 
 /** Undo for an offline commit: reset the local commit (keeping its changes staged) and drop its queue entry. */
-class OfflineCommitUndo(private val history: HistoryService, private val queue: OfflineQueue) {
+class OfflineCommitUndo(private val history: HistoryService, private val queue: OfflineQueue,
+    /** When set, the reset runs through its guards (HEAD unchanged, not on the remote) under the repository lease. */
+    private val unpushed: com.bontecou.syncmd.services.git.UnpushedCommitUndo? = null) {
     suspend fun undo(path: String, undo: UndoCommit): Result<Unit> {
+        if (unpushed != null) {
+            unpushed.undo(path, undo.sha).getOrElse { return Result.failure(it) }
+            if (undo.clearsQueue && queue.get(path) == QueuedOp.PUSH) queue.clear(path)
+            return Result.success(Unit)
+        }
         val head = history.getLatestCommit(path).getOrElse { return Result.failure(it) }
         // Newer commits would be lost by a reset to the parent: only undo the commit that was just made.
         if (head.hash != undo.sha) return Result.failure(IllegalStateException("The vault has moved on since this commit"))

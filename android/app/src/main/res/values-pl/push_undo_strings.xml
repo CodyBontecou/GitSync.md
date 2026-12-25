@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">Wysłano 1 commit · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">Wysłano commity: %1$d</string>
+    <string name="vault_m3_push_undone">Cofnięto push · Wypchnięto commit cofający (revert).</string>
+</resources>

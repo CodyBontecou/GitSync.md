@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">تم push لـ commit واحد · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">تم push لـ %1$d commit</string>
+    <string name="vault_m3_push_undone">تم التراجع عن الدفع · تم دفع commit العكس (revert).</string>
+</resources>

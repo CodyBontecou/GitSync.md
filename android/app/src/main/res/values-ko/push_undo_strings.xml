@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">커밋 1개를 푸시함 · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">커밋 %1$d개를 푸시함</string>
+    <string name="vault_m3_push_undone">푸시 취소됨 · 되돌리기 커밋을 푸시했습니다.</string>
+</resources>

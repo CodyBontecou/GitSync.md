@@ -45,6 +45,22 @@ import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** A push that published [count] commits. */
+data class PushedCommits(val count: Int)
+
+/** The snackbar's action: Undo for exactly one pushed commit, View (History) for several, none otherwise. */
+enum class PushSnackbarAction { UNDO, VIEW }
+
+fun VaultSyncResult.Done.pushSnackbarAction(): PushSnackbarAction? = when {
+    pushed == null -> null
+    pushed.count == 1 && undo?.pushed == true -> PushSnackbarAction.UNDO
+    pushed.count > 1 -> PushSnackbarAction.VIEW
+    else -> null
+}
+
+/** How long the push snackbar stays up. */
+const val PUSH_SNACKBAR_MILLIS = 5_000L
+
 /** What a vault sync is doing (the hero names it: "Pushing…", "Pulling…"). */
 enum class VaultSyncKind { PUSH, COMMIT_PUSH, PULL, PULL_THEN_PUSH, PUSH_BRANCH }
 
@@ -60,7 +76,8 @@ data class SyncStep(val id: SyncStepId, val state: SyncStepState = SyncStepState
 sealed interface VaultSyncResult {
     /** [attention]: the pull finished but left something to look at (e.g. LFS files not downloaded). */
     data class Done(val message: UiText, val attention: Boolean = false, val queued: Boolean = false,
-        /** Offline commit: what Undo resets. */ val undo: UndoCommit? = null) : VaultSyncResult
+        /** Offline commit or one pushed commit: what Undo resets or reverts. */ val undo: UndoCommit? = null,
+        /** A push that published commits: shown as the snackbar (Undo for one commit, View for several). */ val pushed: PushedCommits? = null) : VaultSyncResult
     /** The remote refused the push: show the inline Push rejected state. */
     data class Rejected(val divergence: RemoteDivergence?, val gitLine: String) : VaultSyncResult
     /** Pull needs the local changes committed first (the existing resolve flow). */
@@ -270,7 +287,7 @@ class VaultSyncRunner @Inject constructor(
         if (isRunning(path)) return
         if (undo.pushed) { undoPush(path, undo.sha); return }
         scope.launch {
-            OfflineCommitUndo(historyService, queue).undo(path, undo)
+            OfflineCommitUndo(historyService, queue, com.bontecou.syncmd.services.git.UnpushedCommitUndo()).undo(path, undo)
                 .onSuccess { dismiss(path) }
                 .onFailure { failure ->
                     _runs.update { all -> all[path]?.let { all + (path to it.copy(result = VaultSyncResult.Failed(failure.gitOpsText(R.string.gitops_action_failed)))) } ?: all }
@@ -384,8 +401,9 @@ class VaultSyncRunner @Inject constructor(
             return when {
                 count == 1 && head != null -> VaultSyncResult.Done(
                     UiText.res(R.string.vault_m3_pushed_one, java.io.File(path).name, head.shortHash),
-                    undo = UndoCommit(head.hash, head.parentHashes.firstOrNull().orEmpty(), clearsQueue = false, pushed = true))
-                count > 1 -> VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_many, count))
+                    undo = UndoCommit(head.hash, head.parentHashes.firstOrNull().orEmpty(), clearsQueue = false, pushed = true),
+                    pushed = PushedCommits(1))
+                count > 1 -> VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_many, count), pushed = PushedCommits(count))
                 else -> VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_to, "$remote/$remoteBranch"))
             }
         }

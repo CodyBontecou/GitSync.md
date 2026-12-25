@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">בוצע push ל-commit אחד · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">בוצע push ל-%1$d commits</string>
+    <string name="vault_m3_push_undone">ה-Push בוטל · נדחף commit מסוג revert.</string>
+</resources>

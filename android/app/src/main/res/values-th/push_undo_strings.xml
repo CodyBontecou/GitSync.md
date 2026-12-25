@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">Push 1 commit แล้ว · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">Push %1$d commit แล้ว</string>
+    <string name="vault_m3_push_undone">เลิกทำ push แล้ว · push commit สำหรับ revert แล้ว</string>
+</resources>

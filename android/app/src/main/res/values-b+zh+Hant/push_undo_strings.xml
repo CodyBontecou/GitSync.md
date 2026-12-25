@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">已推送 1 個提交 · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">已推送 %1$d 個提交</string>
+    <string name="vault_m3_push_undone">已撤銷推送 · 已推送一個還原提交。</string>
+</resources>

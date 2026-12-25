@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">1 件のコミットをプッシュしました · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">%1$d 件のコミットをプッシュしました</string>
+    <string name="vault_m3_push_undone">プッシュを取り消しました · revert コミットをプッシュしました。</string>
+</resources>
