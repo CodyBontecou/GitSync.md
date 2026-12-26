@@ -349,5 +349,6 @@ fun PushResultSnackbar(
             com.bontecou.syncmd.sync.PushSnackbarAction.VIEW -> { { onView() } }
             null -> null
         },
+        actionModifier = Modifier.testTag(if (action == com.bontecou.syncmd.sync.PushSnackbarAction.UNDO) "vault-push-undo" else "vault-push-view"),
     )
 }

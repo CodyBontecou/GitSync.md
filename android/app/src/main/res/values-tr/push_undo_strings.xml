@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">1 commit push edildi · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">%1$d commit push edildi</string>
     <string name="vault_m3_push_undone">Push geri alındı · Bir revert commit\'i push edildi.</string>
+    <string name="push_undo_error_moved">Dal o commit\'ten beri ilerlediği için burada geri alınamaz.</string>
+    <string name="push_undo_error_on_remote">O commit zaten uzakta olduğu için burada geri alınamaz.</string>
+    <string name="push_undo_error_single_parent">Yalnızca tek üst öğeli bir commit geri alınabilir.</string>
+    <string name="push_undo_error_no_head">HEAD çözümlenemedi</string>
+    <string name="push_undo_error_local_changes">Yerel düzenlemeleri korumak için revert işlemi engellendi. Önce değişiklikleri commit edin, stash\'e alın veya atın.</string>
+    <string name="push_undo_error_conflicts">\'Revert\' işlemi çatışmaları içeriyor.</string>
 </resources>

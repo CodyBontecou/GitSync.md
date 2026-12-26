@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">בוצע push ל-commit אחד · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">בוצע push ל-%1$d commits</string>
     <string name="vault_m3_push_undone">ה-Push בוטל · נדחף commit מסוג revert.</string>
+    <string name="push_undo_error_moved">הענף התקדם מאז ה-commit הזה, ולכן אי אפשר לבטל אותו כאן.</string>
+    <string name="push_undo_error_on_remote">ה-commit הזה כבר נמצא ב-remote, ולכן אי אפשר לבטל אותו כאן.</string>
+    <string name="push_undo_error_single_parent">ניתן לבטל רק commit עם הורה יחיד.</string>
+    <string name="push_undo_error_no_head">לא ניתן היה לזהות את HEAD</string>
+    <string name="push_undo_error_local_changes">ה-revert נחסם כדי להגן על עריכות מקומיות. יש לבצע commit, stash או לבטל את השינויים תחילה.</string>
+    <string name="push_undo_error_conflicts">ב-revert יש קונפליקטים</string>
 </resources>

@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">1 commit gepusht · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">%1$d commits gepusht</string>
     <string name="vault_m3_push_undone">Push ongedaan gemaakt · Er is een revert-commit gepusht.</string>
+    <string name="push_undo_error_moved">De branch is sinds die commit veranderd en kan hier dus niet ongedaan worden gemaakt.</string>
+    <string name="push_undo_error_on_remote">Die commit staat al op de remote en kan hier dus niet ongedaan worden gemaakt.</string>
+    <string name="push_undo_error_single_parent">Alleen een commit met één ouder kan ongedaan worden gemaakt.</string>
+    <string name="push_undo_error_no_head">HEAD kon niet worden bepaald</string>
+    <string name="push_undo_error_local_changes">Revert is geblokkeerd om lokale wijzigingen te beschermen. Commit, stash of verwerp eerst de wijzigingen.</string>
+    <string name="push_undo_error_conflicts">Terugdraaien heeft conflicten</string>
 </resources>

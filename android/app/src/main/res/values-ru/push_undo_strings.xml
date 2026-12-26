@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">Отправлен 1 commit · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">Отправлено commit: %1$d</string>
     <string name="vault_m3_push_undone">Push отменён · Отправлен коммит отмены (revert).</string>
+    <string name="push_undo_error_moved">Ветка изменилась после этого commit, поэтому здесь его не отменить.</string>
+    <string name="push_undo_error_on_remote">Этот commit уже на удалённом репозитории, поэтому здесь его не отменить.</string>
+    <string name="push_undo_error_single_parent">Отменить можно только commit с одним родителем.</string>
+    <string name="push_undo_error_no_head">Не удалось определить HEAD</string>
+    <string name="push_undo_error_local_changes">Revert заблокирован для защиты локальных изменений. Сначала сделайте коммит, уберите изменения в stash или отбросьте их.</string>
+    <string name="push_undo_error_conflicts">При revert возникли конфликты</string>
 </resources>

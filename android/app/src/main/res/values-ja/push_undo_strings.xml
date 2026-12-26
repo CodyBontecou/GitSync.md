@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">1 件のコミットをプッシュしました · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">%1$d 件のコミットをプッシュしました</string>
     <string name="vault_m3_push_undone">プッシュを取り消しました · revert コミットをプッシュしました。</string>
+    <string name="push_undo_error_moved">そのコミット以降にブランチが進んだため、ここでは取り消せません。</string>
+    <string name="push_undo_error_on_remote">そのコミットはすでにリモートにあるため、ここでは取り消せません。</string>
+    <string name="push_undo_error_single_parent">取り消せるのは親が1つのコミットのみです。</string>
+    <string name="push_undo_error_no_head">HEAD を解決できませんでした</string>
+    <string name="push_undo_error_local_changes">ローカルの編集を保護するため、リバートはブロックされています。先に変更をコミット、スタッシュ、または破棄してください。</string>
+    <string name="push_undo_error_conflicts">「Revert」にはコンフリクトがあります。</string>
 </resources>

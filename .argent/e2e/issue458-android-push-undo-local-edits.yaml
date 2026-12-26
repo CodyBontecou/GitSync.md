@@ -1,0 +1,40 @@
+# Issue #458, Android: Undo on "Pushed 1 commit" while another file is still uncommitted. Undo refuses with the
+# revert error ("Commit, stash, or discard changes first"), not the "Local edits block this pull" note whose
+# Resolve button commits those files. The edit stays listed, and no revert commit is made or pushed.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only fixture
+# link syncmd://qa-fixture/commit-message (debug/QaFixtures.kt) marks onboarding finished, rebuilds the sample
+# repository in sync with its on-device remote plus two changes (a new daily note and an edited README.md) and
+# opens the vault. The open-url step is this state setup, not navigation.
+# Side effects: replaces the debug app's sample workspace; pushes one commit to its on-device remote.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/commit-message
+  - await: { visible: { id: vault-commit }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Leave README.md out of the commit, then Commit & push
+  - tap: { id: vault-commit }
+  - await: { visible: { text: "Suggested from the diff" }, timeout: 10000 }
+  - await: { idle: true }
+  - tap: { text: README.md }
+  - await: { visible: { text: "Commit 1 file" }, timeout: 10000 }
+  - tap: { text: "Commit & push" }
+  - await: { visible: { id: vault-push-snackbar }, timeout: 30000 }
+  - assert: { visible: { text: "Pushed 1 commit" } }
+  - echo: Undo refuses with the revert error, not a blocked pull
+  - tap: { id: vault-push-undo }
+  - await: { visible: { id: vault-sync-error }, timeout: 15000 }
+  - assert: { visible: { text: "Revert is blocked to protect local edits. Commit, stash, or discard changes first." } }
+  - assert: { hidden: { text: "Local edits block this pull" } }
+  - assert: { hidden: { text: "Push undone" } }
+  - echo: The edit is still there and History has no revert commit
+  - assert: { visible: { text: "README.md" } }
+  - assert: { visible: { text: "Ready to commit" } }
+  - tap: { id: vault-tab-history }
+  - await: { visible: { id: history-ready }, timeout: 15000 }
+  - await: { visible: { text: "Nov 1 daily note" }, timeout: 15000 }
+  - assert: { hidden: { text: 'Revert "' } }

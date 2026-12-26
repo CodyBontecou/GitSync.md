@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">Wysłano 1 commit · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">Wysłano commity: %1$d</string>
     <string name="vault_m3_push_undone">Cofnięto push · Wypchnięto commit cofający (revert).</string>
+    <string name="push_undo_error_moved">Gałąź zmieniła się od tego commita, więc nie można go tu cofnąć.</string>
+    <string name="push_undo_error_on_remote">Ten commit jest już na zdalnym repozytorium, więc nie można go tu cofnąć.</string>
+    <string name="push_undo_error_single_parent">Cofnąć można tylko commit z jednym rodzicem.</string>
+    <string name="push_undo_error_no_head">Nie można ustalić HEAD</string>
+    <string name="push_undo_error_local_changes">Revert zablokowano, aby chronić lokalne edycje. Najpierw wykonaj commit, odłóż zmiany do stasha lub je odrzuć.</string>
+    <string name="push_undo_error_conflicts">Revert ma konflikty</string>
 </resources>

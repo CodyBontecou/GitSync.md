@@ -1,5 +1,5 @@
 # Issue #458, Android: Push publishes three commits. The snackbar says "Pushed 3 commits" with a View action
-# and no Undo; View opens the History tab.
+# and no Undo; View opens the History tab with the three commits.
 # Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only
 # fixture link syncmd://qa-fixture/push-undo?commits=3 (debug/QaFixtures.kt) marks onboarding finished,
 # rebuilds the sample repository three local commits ahead of its on-device remote and opens the sample
@@ -17,8 +17,11 @@ steps:
   - tap: { id: vault-commit }
   - await: { visible: { id: vault-push-snackbar }, timeout: 30000 }
   - await: { visible: { text: Pushed 3 commits }, timeout: 5000 }
-  - await: { visible: { text: View }, timeout: 5000 }
-  - assert: { hidden: { text: Undo } }
-  - tap: { text: View }
-  - await: { visible: { id: vault-tab-history }, timeout: 10000 }
+  - assert: { visible: { id: vault-push-view } }
+  - assert: { hidden: { id: vault-push-undo } }
+  - assert: { hidden: { id: history-ready } }
+  - tap: { id: vault-push-view }
+  - await: { visible: { id: history-ready }, timeout: 15000 }
   - await: { visible: { text: Add undo-me-3.md }, timeout: 15000 }
+  - assert: { visible: { text: Add undo-me-2.md } }
+  - assert: { visible: { text: Add undo-me.md } }

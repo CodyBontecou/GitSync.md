@@ -1,11 +1,16 @@
 package com.bontecou.syncmd.sync
 
 import android.content.SharedPreferences
+import com.bontecou.syncmd.R
 import com.bontecou.syncmd.data.models.Commit
 import com.bontecou.syncmd.data.models.RevertResult
 import com.bontecou.syncmd.data.models.RevertStrategy
 import com.bontecou.syncmd.services.git.HistoryService
+import com.bontecou.syncmd.services.git.UndoRefusal
+import com.bontecou.syncmd.services.git.UndoRefusedException
+import com.bontecou.syncmd.services.git.UnpushedCommitUndo
 import com.bontecou.syncmd.ui.util.UiText
+import com.bontecou.syncmd.ui.util.UiTextFailure
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -59,6 +64,19 @@ class OfflineCommitUndoTest {
         assertThat(OfflineCommitUndo(history, queue).undo("/v", UndoCommit("c1", "p1", true)).isFailure).isTrue()
         verify(history, never()).revertCommit(any(), any(), any())
         assertThat(queue.get("/v")).isEqualTo(QueuedOp.PUSH)
+    }
+}
+
+class UndoRefusalTextTest {
+    @Test fun everyRefusalHasItsOwnLocalizedText() = runTest {
+        val texts = UndoRefusal.entries.map { reason ->
+            val unpushed = mock<UnpushedCommitUndo>()
+            whenever(unpushed.undo(eq("/v"), eq("c1"), any())).thenReturn(Result.failure(UndoRefusedException(reason)))
+            val failure = OfflineCommitUndo(mock(), mock(), unpushed).undo("/v", UndoCommit("c1", "p1", clearsQueue = true)).exceptionOrNull()
+            (failure as UiTextFailure).text
+        }
+        assertThat(texts).containsExactly(UiText.res(R.string.push_undo_error_no_head), UiText.res(R.string.push_undo_error_moved),
+            UiText.res(R.string.push_undo_error_on_remote), UiText.res(R.string.push_undo_error_single_parent)).inOrder()
     }
 }
 

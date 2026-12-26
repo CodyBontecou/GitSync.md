@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">1 commit di-push · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">%1$d commit di-push</string>
     <string name="vault_m3_push_undone">Push dibatalkan · Commit revert telah di-push.</string>
+    <string name="push_undo_error_moved">Branch telah berubah sejak commit itu, jadi tidak dapat dibatalkan di sini.</string>
+    <string name="push_undo_error_on_remote">Commit itu sudah ada di remote, jadi tidak dapat dibatalkan di sini.</string>
+    <string name="push_undo_error_single_parent">Hanya commit dengan satu induk yang dapat dibatalkan.</string>
+    <string name="push_undo_error_no_head">Tidak dapat menentukan HEAD</string>
+    <string name="push_undo_error_local_changes">Revert diblokir untuk melindungi editan lokal. Commit, stash, atau buang perubahan terlebih dahulu.</string>
+    <string name="push_undo_error_conflicts">Revert memiliki konflik</string>
 </resources>

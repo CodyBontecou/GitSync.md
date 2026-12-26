@@ -55,7 +55,7 @@ class UnpushedCommitUndoTest {
         val f = fixture()
         val first = Git.open(f.vault).use { git -> commit(git, f.vault, "a.md", "a\n").also { commit(git, f.vault, "b.md", "b\n") } }
         val result = undo(f.vault, first)
-        assertThat(result.exceptionOrNull()).hasMessageThat().isEqualTo(UnpushedCommitUndo.MOVED)
+        assertThat((result.exceptionOrNull() as UndoRefusedException).reason).isEqualTo(UndoRefusal.MOVED)
     }
 
     @Test fun refusesWhenTheRemoteIsAtTheCommitOrPastIt() {
@@ -66,7 +66,7 @@ class UnpushedCommitUndoTest {
                 git.fetch().setRemote("origin").setRefSpecs(RefSpec("+refs/heads/main:refs/remotes/origin/main")).call()
             }
         }
-        assertThat(undo(f.vault, head).exceptionOrNull()).hasMessageThat().isEqualTo(UnpushedCommitUndo.ON_REMOTE)
+        assertThat((undo(f.vault, head).exceptionOrNull() as UndoRefusedException).reason).isEqualTo(UndoRefusal.ON_REMOTE)
         // Past it: the remote-tracking branch is a descendant of HEAD.
         Git.open(f.vault).use { git ->
             val ahead = commit(git, f.vault, "b.md", "b\n")
@@ -75,6 +75,6 @@ class UnpushedCommitUndoTest {
             git.reset().setMode(ResetCommand.ResetType.SOFT).setRef(head).call()
             assertThat(ahead).isNotEqualTo(head)
         }
-        assertThat(undo(f.vault, head).exceptionOrNull()).hasMessageThat().isEqualTo(UnpushedCommitUndo.ON_REMOTE)
+        assertThat((undo(f.vault, head).exceptionOrNull() as UndoRefusedException).reason).isEqualTo(UndoRefusal.ON_REMOTE)
     }
 }

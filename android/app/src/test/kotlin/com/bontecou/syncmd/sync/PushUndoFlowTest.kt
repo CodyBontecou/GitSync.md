@@ -1,9 +1,11 @@
 package com.bontecou.syncmd.sync
 
+import com.bontecou.syncmd.R
 import com.bontecou.syncmd.data.models.Commit
 import com.bontecou.syncmd.services.git.HistoryService
 import com.bontecou.syncmd.services.git.LocalHistoryRepository
 import com.bontecou.syncmd.ui.util.UiText
+import com.bontecou.syncmd.ui.util.UiTextFailure
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
 import org.eclipse.jgit.api.Git
@@ -60,9 +62,25 @@ class PushUndoFlowTest {
         val before = Git.open(remote).use { it.repository.resolve("main").name }
         var pushes = 0
         val result = PushedCommitUndo(HistoryService(LocalHistoryRepository())) { pushes++; VaultSyncResult.Done(UiText.Raw("pushed")) }.undo(vault.path, sha)
-        assertThat(result.isFailure).isTrue()
+        assertThat((result.exceptionOrNull() as UiTextFailure).text).isEqualTo(UiText.res(R.string.push_undo_error_conflicts))
         assertThat(pushes).isEqualTo(0)
         assertThat(Git.open(remote).use { it.repository.resolve("main").name }).isEqualTo(before)
+    }
+
+    /** A file left out of the commit: a revert error, not the "local edits block this pull" result (DirtyRepoException). */
+    @Test fun localEditsStopUndoWithARevertErrorAndStayUntouched() = runTest {
+        val (remote, vault, sha) = setup()
+        File(vault, "base.md").writeText("my edit\n")
+        var pushes = 0
+        val result = PushedCommitUndo(HistoryService(LocalHistoryRepository())) { pushes++; VaultSyncResult.Done(UiText.Raw("pushed")) }.undo(vault.path, sha)
+        assertThat((result.exceptionOrNull() as UiTextFailure).text).isEqualTo(UiText.res(R.string.push_undo_error_local_changes))
+        assertThat(pushes).isEqualTo(0)
+        assertThat(File(vault, "base.md").readText()).isEqualTo("my edit\n")
+        Git.open(vault).use { git ->
+            assertThat(git.repository.resolve("HEAD").name).isEqualTo(sha)
+            assertThat(git.status().call().modified).containsExactly("base.md")
+        }
+        assertThat(Git.open(remote).use { it.repository.resolve("main").name }).isEqualTo(sha)
     }
 
     /** The remote moved on, so the revert's push is a real non-fast-forward rejection: never "Push undone". */

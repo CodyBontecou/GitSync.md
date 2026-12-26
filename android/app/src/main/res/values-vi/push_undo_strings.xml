@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">Đã push 1 commit · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">Đã push %1$d commit</string>
     <string name="vault_m3_push_undone">Đã hoàn tác push · Đã push một commit revert.</string>
+    <string name="push_undo_error_moved">Nhánh đã thay đổi kể từ commit đó nên không thể hoàn tác ở đây.</string>
+    <string name="push_undo_error_on_remote">Commit đó đã có trên remote nên không thể hoàn tác ở đây.</string>
+    <string name="push_undo_error_single_parent">Chỉ có thể hoàn tác commit có một commit cha.</string>
+    <string name="push_undo_error_no_head">Không thể phân giải HEAD</string>
+    <string name="push_undo_error_local_changes">Đã chặn revert để bảo vệ chỉnh sửa cục bộ. Hãy commit, stash hoặc bỏ thay đổi trước.</string>
+    <string name="push_undo_error_conflicts">Revert có xung đột</string>
 </resources>

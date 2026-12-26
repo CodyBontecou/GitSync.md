@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">Надіслано 1 commit · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">Надіслано commit: %1$d</string>
     <string name="vault_m3_push_undone">Push скасовано · Надіслано коміт скасування (revert).</string>
+    <string name="push_undo_error_moved">Гілка змінилася після цього commit, тож тут його не скасувати.</string>
+    <string name="push_undo_error_on_remote">Цей commit уже у віддаленому репозиторії, тож тут його не скасувати.</string>
+    <string name="push_undo_error_single_parent">Скасувати можна лише commit з одним батьком.</string>
+    <string name="push_undo_error_no_head">Не вдалося визначити HEAD</string>
+    <string name="push_undo_error_local_changes">Revert заблоковано, щоб захистити локальні правки. Спершу зробіть коміт, сховайте зміни в stash або відкиньте їх.</string>
+    <string name="push_undo_error_conflicts">Під час revert виникли конфлікти</string>
 </resources>

@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">Push de 1 commit feito · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">Push de %1$d commits feito</string>
     <string name="vault_m3_push_undone">Push desfeito · Um commit de revert foi enviado.</string>
+    <string name="push_undo_error_moved">O branch avançou desde esse commit, então ele não pode ser desfeito aqui.</string>
+    <string name="push_undo_error_on_remote">Esse commit já está no remoto, então não pode ser desfeito aqui.</string>
+    <string name="push_undo_error_single_parent">Apenas um commit com um único pai pode ser desfeito.</string>
+    <string name="push_undo_error_no_head">Não foi possível resolver HEAD</string>
+    <string name="push_undo_error_local_changes">O revert está bloqueado para proteger edições locais. Faça commit, stash ou descarte as alterações primeiro.</string>
+    <string name="push_undo_error_conflicts">O revert tem conflitos</string>
 </resources>

@@ -18,7 +18,7 @@ steps:
   - echo: Push one commit. The snackbar appears with Undo and dismisses itself
   - tap: { id: vault-commit }
   - await: { visible: { id: vault-push-snackbar }, timeout: 30000 }
-  - await: { visible: { text: Undo }, timeout: 5000 }
+  - await: { visible: { id: vault-push-undo }, timeout: 5000 }
   - await: { hidden: { id: vault-push-snackbar }, timeout: 10000 }
   - echo: Start again from a fresh fixture and tap Undo
   - tool: open-url
@@ -27,7 +27,7 @@ steps:
   - await: { visible: { id: vault-commit }, timeout: 20000 }
   - tap: { id: vault-commit }
   - await: { visible: { id: vault-push-snackbar }, timeout: 30000 }
-  - tap: { text: Undo }
+  - tap: { id: vault-push-undo }
   - await: { visible: { text: "Push undone · A revert commit was pushed." }, timeout: 30000 }
   - tap: { id: vault-tab-history }
   - await: { visible: { text: Revert "Add undo-me.md" }, timeout: 15000 }

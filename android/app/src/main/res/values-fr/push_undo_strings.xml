@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">1 commit envoyé · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">%1$d commits envoyés</string>
     <string name="vault_m3_push_undone">Push annulé · Un commit d’annulation a été poussé.</string>
+    <string name="push_undo_error_moved">La branche a changé depuis ce commit, il ne peut donc pas être annulé ici.</string>
+    <string name="push_undo_error_on_remote">Ce commit est déjà sur le distant, il ne peut donc pas être annulé ici.</string>
+    <string name="push_undo_error_single_parent">Seul un commit à parent unique peut être annulé.</string>
+    <string name="push_undo_error_no_head">Impossible de résoudre HEAD</string>
+    <string name="push_undo_error_local_changes">Le revert est bloqué pour protéger les modifications locales. Faites d’abord un commit ou un stash, ou annulez vos modifications.</string>
+    <string name="push_undo_error_conflicts">Revert a des conflits</string>
 </resources>

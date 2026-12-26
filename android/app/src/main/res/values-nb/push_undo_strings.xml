@@ -4,4 +4,10 @@
     <string name="vault_m3_pushed_one">Pushet 1 commit · %1$s · %2$s</string>
     <string name="vault_m3_pushed_many">Pushet %1$d commits</string>
     <string name="vault_m3_push_undone">Push angret · En revert-commit ble pushet.</string>
+    <string name="push_undo_error_moved">Grenen har flyttet seg siden den commiten, så den kan ikke angres her.</string>
+    <string name="push_undo_error_on_remote">Den commiten er allerede på remote, så den kan ikke angres her.</string>
+    <string name="push_undo_error_single_parent">Bare en commit med én forelder kan angres.</string>
+    <string name="push_undo_error_no_head">Kunne ikke finne HEAD</string>
+    <string name="push_undo_error_local_changes">Revert er blokkert for å beskytte lokale endringer. Commit, stash eller forkast endringene først.</string>
+    <string name="push_undo_error_conflicts">Tilbakeføringen har konflikter</string>
 </resources>
