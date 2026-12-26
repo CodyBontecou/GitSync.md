@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">1 commit enviado · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">%1$d commits enviados</string>
+    <string name="vault_m3_push_undone">Push deshecho · Se ha enviado un commit de reversión.</string>
+    <string name="push_undo_error_moved">La rama ha cambiado desde ese commit, así que no se puede deshacer aquí.</string>
+    <string name="push_undo_error_on_remote">Ese commit ya está en el remoto, así que no se puede deshacer aquí.</string>
+    <string name="push_undo_error_single_parent">Solo se puede deshacer un commit con un único padre.</string>
+    <string name="push_undo_error_no_head">No se pudo resolver HEAD</string>
+    <string name="push_undo_error_local_changes">La reversión está bloqueada para proteger los cambios locales. Primero haz commit, stash o descártalos.</string>
+    <string name="push_undo_error_conflicts">La reversión tiene conflictos</string>
+</resources>

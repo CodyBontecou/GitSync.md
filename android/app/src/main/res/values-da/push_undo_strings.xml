@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">Pushede 1 commit · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">Pushede %1$d commits</string>
+    <string name="vault_m3_push_undone">Push fortrudt · Et revert-commit blev pushet.</string>
+    <string name="push_undo_error_moved">Grenen har flyttet sig siden det commit, så det kan ikke fortrydes her.</string>
+    <string name="push_undo_error_on_remote">Det commit er allerede på remote, så det kan ikke fortrydes her.</string>
+    <string name="push_undo_error_single_parent">Kun et commit med én forælder kan fortrydes.</string>
+    <string name="push_undo_error_no_head">Kunne ikke finde HEAD</string>
+    <string name="push_undo_error_local_changes">Revert er blokeret for at beskytte lokale redigeringer. Commit, stash eller kassér ændringerne først.</string>
+    <string name="push_undo_error_conflicts">Revert har konflikter</string>
+</resources>

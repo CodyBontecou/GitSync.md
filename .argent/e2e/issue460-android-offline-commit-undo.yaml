@@ -20,7 +20,7 @@ steps:
   - await: { idle: true }
   - tap: { id: vault-commit }
   - await: { visible: { text: "Suggested from the diff" }, timeout: 10000 }
-  - tap: { text: "Update README" }
+  - assert: { visible: { text: "Update README" } }
   - tap: { text: "Commit & push" }
   - await: { visible: { id: vault-sync-done }, timeout: 20000 }
   - assert: { visible: { text: "Committed · syncs when online" } }
@@ -32,6 +32,12 @@ steps:
   - tool: open-url
     args:
       url: syncmd://qa-fixture/network?state=online
-  - await: { idle: true }
-  - assert: { hidden: { text: "Pushed to origin/main" } }
+  - echo: The queue replays 2 s after the connection returns and a push would show its snackbar for 5 s
+  - wait: 5000
+  - assert: { hidden: { id: vault-push-snackbar } }
+  - assert: { hidden: { text: "Pushed 1 commit" } }
   - assert: { visible: { text: "Ready to commit" } }
+  - echo: The commit is gone from History, so it is neither local nor pushed
+  - tap: { id: vault-tab-history }
+  - await: { visible: { id: history-ready }, timeout: 15000 }
+  - assert: { hidden: { text: "Update README" } }

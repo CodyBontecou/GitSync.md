@@ -66,6 +66,15 @@
     <string name="vault_m3_committed_queued">Committed · syncs when online · %1$s · %2$s</string>
     <string name="vault_m3_committed_queued_no_sha">Committed · syncs when online · %1$s</string>
     <string name="vault_m3_offline_queued">You\'re offline · %1$s · syncs when you\'re back online</string>
+    <string name="vault_m3_pushed_one">Pushed 1 commit · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">Pushed %1$d commits</string>
+    <string name="vault_m3_push_undone">Push undone · A revert commit was pushed.</string>
+    <string name="push_undo_error_moved">The branch moved since that commit, so it can\'t be undone here.</string>
+    <string name="push_undo_error_on_remote">That commit is already on the remote, so it can\'t be undone here.</string>
+    <string name="push_undo_error_single_parent">Only a single-parent commit can be undone.</string>
+    <string name="push_undo_error_no_head">Could not resolve HEAD</string>
+    <string name="push_undo_error_local_changes">Revert is blocked to protect local edits. Commit, stash, or discard changes first.</string>
+    <string name="push_undo_error_conflicts">Revert has conflicts</string>
     <string name="vault_m3_pushed_to">Pushed to %1$s</string>
     <string name="vault_m3_pulled">Up to date with %1$s</string>
     <string name="vault_m3_branch_pushed">Pushed your commits to the new branch %1$s</string>

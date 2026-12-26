@@ -802,6 +802,7 @@ fun TideToast(
     style: TideToastStyle = TideToastStyle.SUCCESS,
     actionTitle: String? = null,
     onAction: (() -> Unit)? = null,
+    actionModifier: Modifier = Modifier,
 ) {
     val c = Tide.colors
     val badgeFill = when (style) {
@@ -833,7 +834,7 @@ fun TideToast(
         }
         if (actionTitle != null && onAction != null) {
             Box(
-                Modifier.heightIn(min = 48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 12.dp),
+                actionModifier.heightIn(min = 48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onAction).padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(actionTitle, style = TideType.sans(14.sp, FontWeight.SemiBold), color = Color(0xFFB9C3FF))

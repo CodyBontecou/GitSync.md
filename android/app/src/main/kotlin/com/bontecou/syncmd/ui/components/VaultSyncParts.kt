@@ -39,6 +39,8 @@ import com.bontecou.syncmd.sync.SyncStepState
 import com.bontecou.syncmd.sync.VaultSyncKind
 import com.bontecou.syncmd.sync.VaultSyncRun
 import com.bontecou.syncmd.sync.operationLabel
+import com.bontecou.syncmd.sync.pushSnackbarAction
+import com.bontecou.syncmd.ui.util.asString
 import com.bontecou.syncmd.ui.theme.M3
 import com.bontecou.syncmd.ui.theme.M3Button
 import com.bontecou.syncmd.ui.theme.M3ButtonSize
@@ -315,4 +317,38 @@ private fun PreviewSyncing() = SyncMdTheme { Column(Modifier.background(M3.color
 @Preview(name = "Push rejected · dark", heightDp = 760) @Composable
 private fun PreviewRejected() = SyncMdTheme(darkTheme = true) {
     Column(Modifier.background(M3.colors.surface)) { VaultPushRejectedSection(previewDivergence, "! [rejected] main -> main (non-fast-forward)", {}, {}, {}) }
+}
+
+/**
+ * The M3 inverse snackbar after a push: "Pushed 1 commit · vault · sha" with Undo, or "Pushed N commits" with
+ * View (opens History). Dismisses itself after [com.bontecou.syncmd.sync.PUSH_SNACKBAR_MILLIS].
+ */
+@Composable
+fun PushResultSnackbar(
+    result: com.bontecou.syncmd.sync.VaultSyncResult.Done,
+    onUndo: (com.bontecou.syncmd.sync.UndoCommit) -> Unit,
+    onView: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LaunchedEffect(result) {
+        kotlinx.coroutines.delay(com.bontecou.syncmd.sync.PUSH_SNACKBAR_MILLIS)
+        onDismiss()
+    }
+    val action = result.pushSnackbarAction()
+    com.bontecou.syncmd.ui.theme.TideToast(
+        title = result.message.asString(),
+        modifier = modifier.testTag("vault-push-snackbar"),
+        actionTitle = when (action) {
+            com.bontecou.syncmd.sync.PushSnackbarAction.UNDO -> stringResource(R.string.vault_m3_undo)
+            com.bontecou.syncmd.sync.PushSnackbarAction.VIEW -> stringResource(R.string.adaptive_view)
+            null -> null
+        },
+        onAction = when (action) {
+            com.bontecou.syncmd.sync.PushSnackbarAction.UNDO -> { { result.undo?.let { onUndo(it) }; Unit } }
+            com.bontecou.syncmd.sync.PushSnackbarAction.VIEW -> { { onView() } }
+            null -> null
+        },
+        actionModifier = Modifier.testTag(if (action == com.bontecou.syncmd.sync.PushSnackbarAction.UNDO) "vault-push-undo" else "vault-push-view"),
+    )
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">تم push لـ commit واحد · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">تم push لـ %1$d commit</string>
+    <string name="vault_m3_push_undone">تم التراجع عن الدفع · تم دفع commit العكس (revert).</string>
+    <string name="push_undo_error_moved">تغيّر الفرع منذ ذلك الـ commit، لذا لا يمكن التراجع عنه هنا.</string>
+    <string name="push_undo_error_on_remote">هذا الـ commit موجود بالفعل على remote، لذا لا يمكن التراجع عنه هنا.</string>
+    <string name="push_undo_error_single_parent">يمكن التراجع فقط عن commit له أصل واحد.</string>
+    <string name="push_undo_error_no_head">تعذّر تحديد HEAD</string>
+    <string name="push_undo_error_local_changes">تم حظر عكس الـ commit لحماية التعديلات المحلية. أنشئ commit للتغييرات أو احفظها في stash أو تجاهلها أولًا.</string>
+    <string name="push_undo_error_conflicts">توجد تعارضات في عملية العكس (revert)</string>
+</resources>

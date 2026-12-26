@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">Pushade 1 commit · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">Pushade %1$d commits</string>
+    <string name="vault_m3_push_undone">Push ångrad · En revert-commit pushades.</string>
+    <string name="push_undo_error_moved">Branchen har flyttats sedan den commit, så den kan inte ångras här.</string>
+    <string name="push_undo_error_on_remote">Den commit finns redan på remote, så den kan inte ångras här.</string>
+    <string name="push_undo_error_single_parent">Endast en commit med en förälder kan ångras.</string>
+    <string name="push_undo_error_no_head">Kunde inte lösa upp HEAD</string>
+    <string name="push_undo_error_local_changes">Revert är blockerad för att skydda lokala ändringar. Committa, stasha eller kasta ändringarna först.</string>
+    <string name="push_undo_error_conflicts">Revert har konflikter</string>
+</resources>

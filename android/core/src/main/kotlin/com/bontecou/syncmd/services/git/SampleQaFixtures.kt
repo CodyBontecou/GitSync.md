@@ -79,6 +79,16 @@ object SampleQaFixtures {
         if (dirty) File(working, "README.md").appendText("\nUncommitted edit.\n")
     }
 
+    /** Issue #458: one local, unpushed commit that adds [name], so Push publishes exactly one commit. */
+    fun commitLocalFile(working: File, name: String, text: String) {
+        File(working, name).writeText(text)
+        Git.open(working).use { git ->
+            git.add().addFilepattern(name).call()
+            git.commit().setMessage("Add $name").setAuthor("QA", "qa@example.invalid")
+                .setCommitter("QA", "qa@example.invalid").setSign(false).call()
+        }
+    }
+
     /** Issue #459: leaves .git/MERGE_HEAD (pointing at HEAD) so the commit sheet sees a merge in progress. */
     fun markMergeInProgress(working: File) {
         Git.open(working).use { git -> File(working, ".git/MERGE_HEAD").writeText(git.repository.resolve("HEAD").name + "\n") }
