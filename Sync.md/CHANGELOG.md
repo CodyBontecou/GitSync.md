@@ -15,6 +15,17 @@ convenient. CI (scripts/check_changelog_versions.py) requires an entry for the c
 - On Android, you can now commit, push, pull and sync while offline, and GitSync.md finishes the job when your connection returns, even if the app is closed.
 - On Android, you can undo a commit you made offline right from its confirmation message.
 - On Android, you can now sort the file browser by date created or date modified.
+- Reset a branch to any earlier commit, and choose whether to keep or discard the changes made since.
+- When your branch and the remote have gone separate ways, you can reset yours to match the remote.
+- On iPhone and iPad, you can now create a note from the templates in your vault's own templates folder.
+- On Android, the demo vault's Home screen now has a "Use my own repo" card, so you can switch to your own notes when you're ready.
+- On Android, tap Undo right after pushing a single commit to reverse it, as long as it can be undone without conflicts.
+- On Android, you can undo a commit you just made offline and keep your changes ready to commit again.
+- After pushing several commits at once on Android, tap View to jump straight to them in History.
+
+### Changed
+- On Android, the built-in Idea and Today notes now follow the same format as on iPhone and iPad.
+- Suggested commit messages on Android, including those for auto-commits in split view, now match the ones you get on iPhone and iPad.
 
 ## [3.0.7] - 2026-12-16
 

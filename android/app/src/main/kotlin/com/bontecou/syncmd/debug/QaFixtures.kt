@@ -44,6 +44,9 @@ import java.io.File
 object QaFixtures {
     const val EXTRA = "syncmd.qaFixture"
 
+    /** Debug only: forces the adaptive layout (the split-screen board otherwise needs a narrow multi-window). */
+    val layoutOverride = androidx.compose.runtime.mutableStateOf<com.bontecou.syncmd.ui.util.AdaptiveLayout?>(null)
+
     /** Set when a fixture was seeded; AppShell opens the sample vault and clears it. */
     val openSample = kotlinx.coroutines.flow.MutableStateFlow(false)
 
@@ -102,6 +105,42 @@ object QaFixtures {
                     File(context.filesDir, "sample-workspace"), File(context.cacheDir, "qa-fixture-peer"), scenario.endsWith("dirty"))
                 openSample.value = true
             }
+            "push-undo" -> {
+                // Issue #458: sample vault one local commit (or `commits=N`) ahead of its on-device remote, so Push
+                // publishes exactly that many commits.
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
+                val vault = File(workspace, "sample-repository")
+                // `commits=N` makes it N local commits (undo-me.md, undo-me-2.md, ...), so the snackbar offers View.
+                val commits = (data?.getQueryParameter("commits")?.toIntOrNull() ?: 1).coerceIn(1, 10)
+                for (n in 1..commits) {
+                    com.bontecou.syncmd.services.git.SampleQaFixtures.commitLocalFile(vault, if (n == 1) "undo-me.md" else "undo-me-$n.md", "# Undo me $n\n")
+                }
+                openSample.value = true
+            }
+            "commit-message" -> {
+                // Issue #459: sample vault with two changes, a new daily/2026-11-01.md and an edited README.md.
+                // `merge=1` leaves .git/MERGE_HEAD, `layout=split` forces the split-screen board and
+                // `pause=<ms>` shortens the auto-commit pause. Nothing persists the layout or the pause.
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
+                val vault = File(workspace, "sample-repository")
+                File(vault, "daily").mkdirs()
+                File(vault, "daily/2026-11-01.md").writeText("# Nov 1\n\nWrote the daily note.\n")
+                File(vault, "README.md").writeText("# QA sample\n\nEdited by the commit message fixture.\n")
+                if (data?.getQueryParameter("merge") == "1") {
+                    com.bontecou.syncmd.services.git.SampleQaFixtures.markMergeInProgress(vault)
+                }
+                layoutOverride.value = if (data?.getQueryParameter("layout") == "split") com.bontecou.syncmd.ui.util.AdaptiveLayout.Split else null
+                com.bontecou.syncmd.ui.adaptive.AutoCommitPolicy.qaPauseMs = data?.getQueryParameter("pause")?.toLongOrNull()
+                openSample.value = true
+            }
             "network" -> {
                 // Offline-queue QA (.argent/e2e/issue460-*.yaml): hold the app offline or release it.
                 com.bontecou.syncmd.services.ConnectivityMonitor.qaForceOffline(data?.getQueryParameter("state") == "offline")
@@ -127,6 +166,27 @@ object QaFixtures {
                 stamp(File(vault, "alpha-old.md"), 2020)
                 stamp(File(vault, "zeta-new.md"), 2024)
                 com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, com.bontecou.syncmd.services.files.FileSort.DEFAULT)
+                openSample.value = true
+            }
+            "demo-home" -> {
+                // Issue #461: Home with the on-device sample as the only vault (second=1 adds a real
+                // second vault, an app-owned local repository, to the catalog first). The sample opens
+                // so the catalog reloads; the test goes back to Home.
+                val second = data?.getQueryParameter("second") in setOf("1", "true")
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val prefs = context.getSharedPreferences("sync_md_prefs", Context.MODE_PRIVATE)
+                if (second) {
+                    val other = com.bontecou.syncmd.services.git.SampleRepository.openOrCreate(File(context.filesDir, "qa-second-workspace")).canonicalPath
+                    val count = prefs.getInt("repository_count", 0)
+                    val known = (0 until count).any { prefs.getString("repo_${it}_path", null) == other }
+                    if (!known) check(prefs.edit().putInt("repository_count", count + 1)
+                        .putString("repo_${count}_name", "Second vault").putString("repo_${count}_path", other)
+                        .putString("repo_${count}_alias", "").putLong("repo_${count}_date", System.currentTimeMillis()).commit())
+                } else {
+                    check(prefs.edit().putInt("repository_count", 0).commit())
+                }
                 openSample.value = true
             }
             "stale-worktree" -> {

@@ -1,0 +1,62 @@
+# The Reset branch sheet from commit detail fits the screen with its tallest
+# content (issue #439). Open "Base state" in History, choose "Reset branch to
+# here…", pick Discard everything, and check that every mode row, the stash
+# toggle and the confirm and Cancel buttons are on screen, that a row is
+# tappable, and that Cancel closes the sheet without resetting. Meant for
+# iPad and iPhone alike; run on an iPad to check large-screen layout.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). Never run on a real phone: `-UITestGitToolsFixture ahead-dirty`
+# replaces the app's vault list. Local file:// remote under
+# /tmp/syncmd-uitest-fixtures; no network, accounts or personal data.
+# Side effects: resets the fixture area and Documents/git-tools-fixture.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, ahead-dirty]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.tab.history } }
+  - tap: { id: vault.tab.history }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: history.commit.Base-state }
+      timeoutMs: 8000
+  - tap: { id: history.commit.Base-state }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: commit.resetBranch }
+      timeoutMs: 8000
+  - await: { idle: true }
+  - tap: { id: commit.resetBranch }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: reset.mode.hard }
+      timeoutMs: 8000
+  - tap: { id: reset.mode.hard }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: reset.stashToggle }
+      timeoutMs: 5000
+  - assert: { visible: { id: reset.mode.soft } }
+  - assert: { visible: { id: reset.mode.mixed } }
+  - assert: { visible: { id: reset.confirm } }
+  - assert: { visible: { id: reset.cancel } }
+  - echo: A row is tappable, then Cancel closes the sheet and nothing resets
+  - tap: { id: reset.mode.soft }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector: { identifier: reset.stashToggle }
+      timeoutMs: 5000
+  - tap: { id: reset.cancel }
+  - await: { hidden: { id: reset.confirm }, timeout: 10000 }
+  - assert: { visible: { id: commit.resetBranch } }

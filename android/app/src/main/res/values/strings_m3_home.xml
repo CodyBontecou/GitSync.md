@@ -117,6 +117,11 @@
 
     <!-- Empty Home (board 11) -->
     <string name="m3home_empty_title">No vaults yet.</string>
+    <string name="m3home_demo_mode">Demo mode</string>
+    <string name="m3home_demo_exit">Exit</string>
+    <string name="m3home_demo_title">Ready for your own notes?</string>
+    <string name="m3home_demo_detail">Leave the demo to connect your vault with GitHub, a token or SSH.</string>
+    <string name="m3home_demo_use_own">Use my own repo</string>
     <string name="m3home_empty_signed_in">signed in as @%1$s</string>
     <string name="m3home_empty_rail_nothing">nothing to sync</string>
     <string name="m3home_empty_rail_description">Phone and GitHub, nothing to sync yet</string>

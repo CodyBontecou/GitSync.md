@@ -89,7 +89,8 @@ fun AdaptiveVault(
         AdaptiveLayout.Split -> SplitVaultPanel(repositoryPath, vaultName, onOpenDiffScreen, syncViewModel)
         AdaptiveLayout.Tabletop -> TabletopVault(info, repositoryPath, onOpenEditorScreen, syncViewModel)
         else -> VaultRailRow(VaultTab.CHANGES, onSelectTab, chrome(), wide = info.isExpanded) {
-            VaultPanes(info, repositoryPath, vaultName, owner, repositories, onSelectVault, onOpenRemoteMerge, syncViewModel, kind, file)
+            VaultPanes(info, repositoryPath, vaultName, owner, repositories, onSelectVault, onOpenRemoteMerge, syncViewModel, kind, file,
+                onOpenHistory = { onSelectTab(VaultTab.HISTORY) })
         }
     }
 }
@@ -106,6 +107,7 @@ private fun VaultPanes(
     syncViewModel: VaultSyncViewModel?,
     kindState: MutableState<DetailKind?>,
     fileState: MutableState<String?>,
+    onOpenHistory: () -> Unit,
 ) {
     var kind by kindState
     var file by fileState
@@ -127,7 +129,7 @@ private fun VaultPanes(
         }
         PaneRow(info, if (info.isExpanded) 300.dp else 333.dp, Modifier.weight(1f),
             list = {
-                ChangesPane(repositoryPath, vaultName, owner, tablet, selected = file,
+                ChangesPane(repositoryPath, vaultName, owner, tablet, selected = file, onOpenHistory = onOpenHistory,
                     onOpen = { row -> open(if (row.conflict) DetailKind.CONFLICT else DetailKind.DIFF, row.path) },
                     onRows = { rows ->
                         if (!autoPicked && kind == null && rows.isNotEmpty()) {
@@ -182,6 +184,8 @@ fun ChangesPane(
     onCommitSheetClosed: () -> Unit,
     syncViewModel: VaultSyncViewModel?,
     modifier: Modifier = Modifier,
+    /** The push snackbar's View action. */
+    onOpenHistory: () -> Unit = {},
     viewModel: PullViewModel = hiltViewModel(),
     conflictVM: ConflictViewModel = hiltViewModel(),
 ) {
@@ -242,7 +246,8 @@ fun ChangesPane(
                     title = stringResource(R.string.vault_m3_sync_failed), action = {
                         M3Button(dismiss, { syncViewModel?.dismiss() }, style = M3ButtonStyle.OutlinedContent, size = M3ButtonSize.XSmall)
                     })
-                is VaultSyncResult.Done -> M3Note(result.message.asString(), note.testTag("vault-sync-done"), tone = M3NoteTone.Ok, action = {
+                is VaultSyncResult.Done -> if (result.pushed != null) com.bontecou.syncmd.ui.components.PushResultSnackbar(
+                    result, { syncViewModel?.undo(it) }, onOpenHistory, { syncViewModel?.dismiss() }, note) else M3Note(result.message.asString(), note.testTag("vault-sync-done"), tone = M3NoteTone.Ok, action = {
                     Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                         result.undo?.let { undo ->
                             M3Button(stringResource(R.string.vault_m3_undo), { syncViewModel?.undo(undo) }, Modifier.testTag("vault-sync-undo"),

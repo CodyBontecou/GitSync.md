@@ -42,6 +42,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 ## Android workflows
 
 - [Obsidian Git on Android](https://gitsync.md/blog/obsidian-git-android): Plugin, Termux and native-client options, vault folder and storage access, and Android background limits.
+- [How to clone a GitHub repository on Android](https://gitsync.md/blog/clone-github-repository-android): Compare a Git client app (GitSync.md), Termux and a ZIP download, then clone, edit, commit and push from an Android phone.
 - [Sync a Logseq graph with Git on Android](https://gitsync.md/blog/logseq-git-sync-android): File graphs only (not DB graphs): clone the graph repository into a shared-storage folder such as Documents/Logseq, open it in Logseq, and pull, edit and push with GitSync.md, without Termux.
 - [Sync Markor notes with Git on Android (no Termux)](https://gitsync.md/blog/markor-git-sync-android): Clone a Markor notes repository into a shared-storage folder with GitSync.md, point the Markor Notebook at it, and pull, edit and push without Termux.
 

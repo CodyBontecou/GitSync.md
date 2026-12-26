@@ -360,6 +360,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://gitsync.md/blog/clone-github-repository-android</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://gitsync.md/blog/clone-github-repository-iphone</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>

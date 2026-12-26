@@ -66,6 +66,15 @@
     <string name="vault_m3_committed_queued">Committed · syncs when online · %1$s · %2$s</string>
     <string name="vault_m3_committed_queued_no_sha">Committed · syncs when online · %1$s</string>
     <string name="vault_m3_offline_queued">You\'re offline · %1$s · syncs when you\'re back online</string>
+    <string name="vault_m3_pushed_one">Pushed 1 commit · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">Pushed %1$d commits</string>
+    <string name="vault_m3_push_undone">Push undone · A revert commit was pushed.</string>
+    <string name="push_undo_error_moved">The branch moved since that commit, so it can\'t be undone here.</string>
+    <string name="push_undo_error_on_remote">That commit is already on the remote, so it can\'t be undone here.</string>
+    <string name="push_undo_error_single_parent">Only a single-parent commit can be undone.</string>
+    <string name="push_undo_error_no_head">Could not resolve HEAD</string>
+    <string name="push_undo_error_local_changes">Revert is blocked to protect local edits. Commit, stash, or discard changes first.</string>
+    <string name="push_undo_error_conflicts">Revert has conflicts</string>
     <string name="vault_m3_pushed_to">Pushed to %1$s</string>
     <string name="vault_m3_pulled">Up to date with %1$s</string>
     <string name="vault_m3_branch_pushed">Pushed your commits to the new branch %1$s</string>
@@ -111,6 +120,21 @@
         <item quantity="one">Update %d file</item>
         <item quantity="other">Update %d files</item>
     </plurals>
+    <string name="commit_msg_verb_add">add</string>
+    <string name="commit_msg_verb_update">update</string>
+    <string name="commit_msg_verb_refine">refine</string>
+    <string name="commit_msg_verb_remove">remove</string>
+    <string name="commit_msg_verb_rename">rename</string>
+    <string name="commit_msg_daily_note">daily note</string>
+    <string name="commit_msg_weekly_note">weekly note</string>
+    <string name="commit_msg_monthly_note">monthly note</string>
+    <string name="commit_msg_update_subject">Update %1$s</string>
+    <string name="commit_msg_update_notes">Update notes</string>
+    <string name="commit_msg_notes_count">%1$d notes</string>
+    <string name="commit_msg_in_folder">in %1$s/</string>
+    <string name="commit_msg_and_one_more">and 1 more</string>
+    <string name="commit_msg_and_n_more">and %1$d more</string>
+    <string name="commit_msg_merge_remote">Merge remote changes</string>
     <string name="vault_m3_included">Included</string>
     <string name="vault_m3_deleted_path">%1$s (deleted)</string>
     <string name="vault_m3_push_right_after">Push right after</string>

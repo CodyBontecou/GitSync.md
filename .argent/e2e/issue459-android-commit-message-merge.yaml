@@ -1,0 +1,22 @@
+# Issue #459, Android: with .git/MERGE_HEAD present the commit sheet prefills 'Merge remote changes'
+# instead of the primary suggestion, which stays one tap away as a chip.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only fixture
+# link syncmd://qa-fixture/commit-message (android/.../debug/QaFixtures.kt) rebuilds the app's own sample
+# repository (files/sample-workspace) with two changes, a new daily/2026-11-01.md and README.md with one line
+# replaced, marks onboarding finished and opens the sample vault. The open-url step is this state setup.
+# Side effects: replaces the debug app's sample workspace. Nothing is committed by this test.
+# The fixture link adds ?merge=1, which writes .git/MERGE_HEAD (the sample repository's HEAD).
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/commit-message?merge=1
+  - await: { visible: { id: vault-commit }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault-commit }
+  - await: { visible: { role: TextField }, timeout: 10000 }
+  - await: { text: { in: { role: TextField }, equals: "Merge remote changes" }, timeout: 10000 }
+  - assert: { visible: { text: "✦ Add Nov 1 daily note, refine README" } }

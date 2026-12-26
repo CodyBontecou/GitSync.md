@@ -22,9 +22,54 @@ env:
   PACKAGE_RESOLVED: Sync.md.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 
 jobs:
+  # Our Macs first (any runner labelled gitsync-mac: the mini or the MacBook). GitHub-hosted
+  # macOS only for fork PRs and Dependabot runs (outside code never runs on our Macs) and as
+  # a last resort when none of our runners is online. Without the CI_RUNNER_TOKEN secret it
+  # can't see the runners and picks our Macs. The fork check is not the security boundary (a
+  # fork's pull_request run uses the fork's copy of this file): "Require approval for all
+  # external contributors" is.
+  pick-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      macos: ${{ steps.pick.outputs.macos }}
+      where: ${{ steps.pick.outputs.where }}
+    steps:
+      - name: Choose our Macs or hosted macOS
+        id: pick
+        env:
+          RUNNER_TOKEN: ${{ secrets.CI_RUNNER_TOKEN }}
+          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -uo pipefail
+          label=gitsync-mac
+          hosted='"macos-26"'
+          mac="[\"self-hosted\",\"macOS\",\"$label\"]"
+          pick() {
+            echo "macos=$1" >> "$GITHUB_OUTPUT"
+            echo "where=$2" >> "$GITHUB_OUTPUT"
+            echo "macOS jobs run on: $2 ($3)"
+            exit 0
+          }
+          [ "$SAME_REPO" = true ] || pick "$hosted" hosted "pull request from a fork"
+          case "$ACTOR" in dependabot*) pick "$hosted" hosted "Dependabot run" ;; esac
+          [ -n "$RUNNER_TOKEN" ] || pick "$mac" mac "no CI_RUNNER_TOKEN, so our Macs by default"
+          online=$(curl -fsS --max-time 20 \
+            -H "Authorization: Bearer $RUNNER_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runners?per_page=100" |
+            jq --arg l "$label" '[.runners[] | select(.status == "online") | select(any(.labels[]; .name == $l))] | length') \
+            || pick "$mac" mac "could not list runners, so our Macs by default"
+          [ "${online:-0}" -gt 0 ] && pick "$mac" mac "$online runner(s) online"
+          pick "$hosted" hosted "no runner online"
+
   ios-ui-tests:
     name: iOS UI tests
-    runs-on: macos-26
+    # Our Macs (ci-runner account, Xcode 27.3) through pick-runner; hosted
+    # macOS only as a last resort.
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.macos) }}
     timeout-minutes: 90
     env:
       TEST_TARGET: SyncMDUITests
@@ -33,13 +78,29 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Pick and boot simulator in the background
+      - name: Select Xcode 27.3 (our Macs)
+        if: runner.environment == 'self-hosted'
+        run: '"$HOME/ci-hooks/select-xcode.sh" 27.3'
+
+      # boot-simulator.sh shuts down every simulator first, which is fine on a
+      # hosted image but not on our shared Macs: there sim-slot.sh reserves one.
+      - name: Pick and boot simulator in the background (hosted)
+        if: runner.environment != 'self-hosted'
         run: |
           set -euo pipefail
           nohup scripts/ci/boot-simulator.sh "$RUNNER_TEMP/simulator-udid" \
             > "$RUNNER_TEMP/boot-simulator.txt" 2>&1 &
 
-      - name: DerivedData cache key
+      - name: Choose the DerivedData folder (our Macs)
+        if: runner.environment == 'self-hosted'
+        run: |
+          set -euo pipefail
+          # One DerivedData folder per runner for this job, reused across runs.
+          echo "DERIVED_DATA=$HOME/ci-derived/$RUNNER_NAME/gitsync-ui-tests" >> "$GITHUB_ENV"
+          xcodebuild -version
+
+      - name: DerivedData cache key (hosted)
+        if: runner.environment != 'self-hosted'
         id: dd-key
         run: |
           set -euo pipefail
@@ -49,7 +110,8 @@ jobs:
 
       # Read-only reuse of the XCTest workflow's Debug cache (same key prefix);
       # this workflow never saves one.
-      - name: Restore DerivedData
+      - name: Restore DerivedData (hosted)
+        if: runner.environment != 'self-hosted'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/DerivedData
@@ -87,20 +149,39 @@ jobs:
             ARCHS=arm64 \
             COMPILER_INDEX_STORE_ENABLE=NO
 
-      - name: Run UI tests
+      - name: Reserve and erase a simulator (our Macs)
+        # After the build, so the device slot is held only while tests run.
+        # The runner's job-completed hook shuts the simulator down and frees it.
+        if: runner.environment == 'self-hosted'
+        id: sim
         run: |
           set -euo pipefail
-          UDID_FILE="$RUNNER_TEMP/simulator-udid"
-          for _ in $(seq 1 180); do
-            [ -s "$UDID_FILE" ] && break
-            sleep 1
-          done
-          cat "$RUNNER_TEMP/boot-simulator.txt" || true
-          if [ ! -s "$UDID_FILE" ]; then
-            echo "::error::No iPhone simulator was selected; see the log above"
-            exit 1
+          "$HOME/ci-hooks/sim-slot.sh" acquire "gitsync-${{ github.run_id }}-${{ github.run_attempt }}-ui-tests" 30
+
+      - name: Run UI tests
+        env:
+          MAC_SIMULATOR_UDID: ${{ steps.sim.outputs.udid }}
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then
+            SIMULATOR_UDID="$MAC_SIMULATOR_UDID"
+            if [ -z "$SIMULATOR_UDID" ]; then
+              echo "::error::sim-slot.sh returned no simulator"
+              exit 1
+            fi
+          else
+            UDID_FILE="$RUNNER_TEMP/simulator-udid"
+            for _ in $(seq 1 180); do
+              [ -s "$UDID_FILE" ] && break
+              sleep 1
+            done
+            cat "$RUNNER_TEMP/boot-simulator.txt" || true
+            if [ ! -s "$UDID_FILE" ]; then
+              echo "::error::No iPhone simulator was selected; see the log above"
+              exit 1
+            fi
+            SIMULATOR_UDID="$(cat "$UDID_FILE")"
           fi
-          SIMULATOR_UDID="$(cat "$UDID_FILE")"
           xcrun simctl boot "$SIMULATOR_UDID" 2>/dev/null || true
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
           xcodebuild test-without-building \
@@ -127,6 +208,10 @@ jobs:
           path: ${{ runner.temp }}/SyncMDUITests.xcresult
           retention-days: 7
           if-no-files-found: ignore
+
+      - name: Remove build output (our Macs)
+        if: always() && runner.environment == 'self-hosted'
+        run: rm -rf build
 
   android-instrumented-tests:
     name: Android instrumented tests
@@ -180,7 +265,7 @@ jobs:
 
   report:
     name: Report to the ci-nightly issue
-    needs: [ios-ui-tests, android-instrumented-tests]
+    needs: [pick-runner, ios-ui-tests, android-instrumented-tests]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

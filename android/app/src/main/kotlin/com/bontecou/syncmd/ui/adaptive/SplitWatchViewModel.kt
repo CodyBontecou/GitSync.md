@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.bontecou.syncmd.data.models.GitStatusEntry
 import com.bontecou.syncmd.domain.repository.PullRepository
 import com.bontecou.syncmd.observation.RepositoryObservations
+import com.bontecou.syncmd.services.git.CommitMessageSuggester
 import com.bontecou.syncmd.services.git.DiffService
 import com.bontecou.syncmd.services.git.FileLineCount
 import com.bontecou.syncmd.services.git.VaultInsights
@@ -34,6 +35,8 @@ import javax.inject.Inject
  */
 object AutoCommitPolicy {
     const val PAUSE_MS = 2 * 60_000L
+    /** Debug fixtures only (QaFixtures `pause=`): a shorter pause so device tests don't wait two minutes. */
+    @Volatile var qaPauseMs: Long? = null
     /** A file written this recently reads "typing…". */
     const val TYPING_MS = 5_000L
 
@@ -49,7 +52,7 @@ object AutoCommitPolicy {
         signature: Long,
         lastCommitted: Long?,
     ): Boolean = enabled && changes > 0 && !conflicted && !running && lastActivity != null &&
-        now - lastActivity >= PAUSE_MS && signature != lastCommitted
+        now - lastActivity >= (qaPauseMs ?: PAUSE_MS) && signature != lastCommitted
 }
 
 /**
@@ -65,7 +68,17 @@ class SplitWatchViewModel @Inject constructor(
     private val runner: VaultSyncRunner,
     private val pull: PullRepository,
 ) : ViewModel() {
-    data class FileUi(val entry: GitStatusEntry, val count: FileLineCount?, val modifiedAt: Long?)
+    data class FileUi(val entry: GitStatusEntry, val count: FileLineCount?, val modifiedAt: Long?) {
+        fun suggesterFile() = CommitMessageSuggester.File(
+            entry.filePath,
+            when {
+                entry.isNew -> CommitMessageSuggester.Change.ADDED
+                entry.isDeleted -> CommitMessageSuggester.Change.DELETED
+                else -> CommitMessageSuggester.Change.MODIFIED
+            },
+            count?.added ?: 0, count?.removed ?: 0,
+        )
+    }
     data class State(
         val path: String = "",
         val branch: String? = null,
@@ -90,7 +103,7 @@ class SplitWatchViewModel @Inject constructor(
     fun setAutoCommit(on: Boolean) { path.value.takeIf { it.isNotBlank() }?.let { preferences.setEnabled(it, on) } }
 
     /** Watches [repoPath] until cancelled; [message] names an auto-commit. */
-    suspend fun watch(repoPath: String, message: () -> String) {
+    suspend fun watch(repoPath: String, message: (List<CommitMessageSuggester.File>) -> String) {
         if (repoPath.isBlank()) return
         if (path.value != repoPath) { path.value = repoPath; _state.value = State(repoPath); lastCommitted = null }
         coroutineScope {
@@ -135,13 +148,13 @@ class SplitWatchViewModel @Inject constructor(
         _state.value = next.copy(now = now, lastActivity = activity)
     }
 
-    private fun maybeCommit(repoPath: String, message: () -> String) {
+    private fun maybeCommit(repoPath: String, message: (List<CommitMessageSuggester.File>) -> String) {
         val s = _state.value.takeIf { it.path == repoPath } ?: return
         val running = runner.runs.value[repoPath]?.running == true
         if (!AutoCommitPolicy.shouldCommit(autoCommit.value, s.files.size, s.conflicted, running, s.lastActivity, s.now, s.signature, lastCommitted)) return
         lastCommitted = s.signature
         val files = s.files.size
-        val text = message()
+        val text = message(s.files.map { it.suggesterFile() })
         viewModelScope.launch {
             try {
                 withContext(Dispatchers.IO) { diffService.stageAll(repoPath).getOrThrow() }

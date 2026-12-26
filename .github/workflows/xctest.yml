@@ -17,20 +17,63 @@ concurrency:
 # builds. A fresh checkout gives every app source a new mtime, so the app,
 # widget and test targets always recompile. IgnoreFileSystemDeviceInodeChanges
 # stops XCBuild from treating restored files (new inodes) as changed.
-# This caching applies to hosted runs only: on the Mac mini runner each job
-# keeps one persistent DerivedData folder under ~/ci-derived.
+# This caching applies to hosted runs only: on our Macs each job keeps one
+# persistent DerivedData folder per runner under ~/ci-derived/<runner>.
 env:
   XCODE_PROJECT: Sync.md.xcodeproj
   XCODE_SCHEME: Sync.md
   PACKAGE_RESOLVED: Sync.md.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 
 jobs:
+  # Our Macs first (any runner labelled gitsync-mac: the mini or the MacBook). GitHub-hosted
+  # macOS only for fork PRs and Dependabot runs (outside code never runs on our Macs) and as
+  # a last resort when none of our runners is online. Without the CI_RUNNER_TOKEN secret it
+  # can't see the runners and picks our Macs. The fork check is not the security boundary (a
+  # fork's pull_request run uses the fork's copy of this file): "Require approval for all
+  # external contributors" is.
+  pick-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      macos: ${{ steps.pick.outputs.macos }}
+      where: ${{ steps.pick.outputs.where }}
+    steps:
+      - name: Choose our Macs or hosted macOS
+        id: pick
+        env:
+          RUNNER_TOKEN: ${{ secrets.CI_RUNNER_TOKEN }}
+          SAME_REPO: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -uo pipefail
+          label=gitsync-mac
+          hosted='"macos-26"'
+          mac="[\"self-hosted\",\"macOS\",\"$label\"]"
+          pick() {
+            echo "macos=$1" >> "$GITHUB_OUTPUT"
+            echo "where=$2" >> "$GITHUB_OUTPUT"
+            echo "macOS jobs run on: $2 ($3)"
+            exit 0
+          }
+          [ "$SAME_REPO" = true ] || pick "$hosted" hosted "pull request from a fork"
+          case "$ACTOR" in dependabot*) pick "$hosted" hosted "Dependabot run" ;; esac
+          [ -n "$RUNNER_TOKEN" ] || pick "$mac" mac "no CI_RUNNER_TOKEN, so our Macs by default"
+          online=$(curl -fsS --max-time 20 \
+            -H "Authorization: Bearer $RUNNER_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runners?per_page=100" |
+            jq --arg l "$label" '[.runners[] | select(.status == "online") | select(any(.labels[]; .name == $l))] | length') \
+            || pick "$mac" mac "could not list runners, so our Macs by default"
+          [ "${online:-0}" -gt 0 ] && pick "$mac" mac "$online runner(s) online"
+          pick "$hosted" hosted "no runner online"
+
   unit-tests:
     name: SyncMDTests
-    # Mac mini self-hosted runner (ci-runner account, Xcode 27.3): hosted macOS
-    # queues for hours at times. Public repo, so PRs from forks stay on hosted
-    # macOS (its default Xcode, best effort).
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
+    # Our Macs (ci-runner account, Xcode 27.3) through pick-runner: hosted macOS
+    # queues for hours at times. Fork PRs, Dependabot, and no runner online use
+    # hosted macOS (its default Xcode, best effort).
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.macos) }}
     # On the mini the job may first wait for a CI slot and a simulator slot.
     # Counts time queued for the mini; steps below catch real hangs.
     timeout-minutes: 120
@@ -61,9 +104,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # The mini reuses one DerivedData folder for this job across runs,
-          # so it needs no actions/cache.
-          echo "DERIVED_DATA=$HOME/ci-derived/gitsync-unit-tests" >> "$GITHUB_ENV"
+          # Each of our runners reuses one DerivedData folder for this job
+          # across runs (keyed by runner, so two runners never share one), so
+          # it needs no actions/cache.
+          echo "DERIVED_DATA=$HOME/ci-derived/$RUNNER_NAME/gitsync-unit-tests" >> "$GITHUB_ENV"
           xcodebuild -version
 
       - name: DerivedData cache key (hosted)
@@ -204,11 +248,12 @@ jobs:
 
   release-audit:
     name: Release resource audit
-    # Mac mini self-hosted runner (ci-runner account, Xcode 27.3): hosted macOS
-    # queues for hours at times. Public repo, so PRs from forks stay on hosted
-    # macOS (its default Xcode, best effort).
-    runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","gitsync-mini"]') || 'macos-26' }}
-    # Runs beside the unit tests (on the mini, after them: one runner).
+    # Our Macs (ci-runner account, Xcode 27.3) through pick-runner: hosted macOS
+    # queues for hours at times. Fork PRs, Dependabot, and no runner online use
+    # hosted macOS (its default Xcode, best effort).
+    needs: pick-runner
+    runs-on: ${{ fromJSON(needs.pick-runner.outputs.macos) }}
+    # Runs beside the unit tests (on our Macs, in turn when only one runner is free).
     # arm64 only: the audit checks bundle resources, which don't differ by
     # architecture (x86_64 doubled the time).
     # Counts time queued for the mini; the build step below catches real hangs.
@@ -228,9 +273,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # The mini reuses one DerivedData folder for this job across runs,
-          # so it needs no actions/cache.
-          echo "DERIVED_DATA=$HOME/ci-derived/gitsync-release-audit" >> "$GITHUB_ENV"
+          # Each of our runners reuses one DerivedData folder for this job
+          # across runs (keyed by runner, so two runners never share one), so
+          # it needs no actions/cache.
+          echo "DERIVED_DATA=$HOME/ci-derived/$RUNNER_NAME/gitsync-release-audit" >> "$GITHUB_ENV"
           xcodebuild -version
 
       - name: DerivedData cache key (hosted)

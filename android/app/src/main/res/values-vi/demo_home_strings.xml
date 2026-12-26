@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Chế độ demo</string>
+    <string name="m3home_demo_exit">Thoát</string>
+    <string name="m3home_demo_title">Sẵn sàng cho ghi chú của riêng bạn?</string>
+    <string name="m3home_demo_detail">Thoát bản demo để kết nối vault của bạn bằng GitHub, token hoặc SSH.</string>
+    <string name="m3home_demo_use_own">Dùng repo của tôi</string>
+</resources>

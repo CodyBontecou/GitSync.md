@@ -1306,6 +1306,8 @@ struct VaultView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint(String(localized: "Shows the commit's changed files"))
+        .e2eIdentifier("history.commit." + (commit.message.components(separatedBy: .newlines).first ?? "")
+            .replacingOccurrences(of: " ", with: "-"))
     }
 
     private func commitText(_ commit: GitCommitSummary, meta: String? = nil) -> some View {

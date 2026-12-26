@@ -432,7 +432,7 @@ private fun VaultContent(
                         onPullThenPush = onPullThenPush, onReviewFirst = onReviewFirst, onPushToBranch = onPushToBranch)
                     else -> {
                         VaultStateHero(ui, onOpenGit, onPull, onCommit ?: onOpenGit, onPush, onPullThenPush, onOpenConflicts)
-                        VaultNotices(ui, onDismissError, onDismissAttention, onResolveLocalChanges, onDismissLocalChanges, onDismissSync, onFinishUpdate, onUndoCommit)
+                        VaultNotices(ui, onDismissError, onDismissAttention, onResolveLocalChanges, onDismissLocalChanges, onDismissSync, onFinishUpdate, onUndoCommit, onViewHistory = { onSelectTab(VaultTab.HISTORY) })
                         if (status != null) {
                             VaultChanges(status.allChanges, ui.overview?.lineCounts.orEmpty(), onOpenDiff, selectedFile, onOpenFileConflict, onStopTracking)
                             VaultLatestCommit(status, ui.overview, onOpen = { onSelectTab(VaultTab.HISTORY) })
@@ -642,6 +642,7 @@ private fun VaultNotices(
     onDismissSync: () -> Unit,
     onFinishUpdate: () -> Unit,
     onUndoCommit: (com.bontecou.syncmd.sync.UndoCommit) -> Unit = {},
+    onViewHistory: () -> Unit = {},
 ) {
     val dismiss = stringResource(R.string.ui_dismiss_48845bff)
     val notice = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)
@@ -653,7 +654,8 @@ private fun VaultNotices(
             title = stringResource(R.string.vault_m3_sync_failed), action = {
                 M3Button(dismiss, onDismissSync, Modifier.testTag("vault-sync-dismiss"), M3ButtonStyle.OutlinedContent, M3ButtonSize.XSmall)
             })
-        is VaultSyncResult.Done -> M3Note(result.message.asString(), notice.testTag("vault-sync-done"), tone = M3NoteTone.Ok, action = {
+        is VaultSyncResult.Done -> if (result.pushed != null) com.bontecou.syncmd.ui.components.PushResultSnackbar(
+            result, onUndoCommit, onViewHistory, onDismissSync, notice) else M3Note(result.message.asString(), notice.testTag("vault-sync-done"), tone = M3NoteTone.Ok, action = {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 result.undo?.let { undo -> M3Button(stringResource(R.string.vault_m3_undo), { onUndoCommit(undo) }, Modifier.testTag("vault-sync-undo"), M3ButtonStyle.Text, M3ButtonSize.XSmall) }
                 M3Button(dismiss, onDismissSync, Modifier.testTag("vault-sync-dismiss"), M3ButtonStyle.OutlinedContent, M3ButtonSize.XSmall)

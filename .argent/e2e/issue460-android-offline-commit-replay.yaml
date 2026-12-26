@@ -23,7 +23,7 @@ steps:
   - echo: Offline with one uncommitted edit. Commit & push
   - tap: { id: vault-commit }
   - await: { visible: { text: "Suggested from the diff" }, timeout: 10000 }
-  - tap: { text: "Update README" }
+  - assert: { visible: { text: "Update README" } }
   - tap: { text: "Commit & push" }
   - await: { visible: { id: vault-sync-done }, timeout: 20000 }
   - assert: { visible: { text: "Committed · syncs when online" } }
@@ -31,5 +31,6 @@ steps:
   - tool: open-url
     args:
       url: syncmd://qa-fixture/network?state=online
-  - await: { visible: { text: "Pushed to origin/main" }, timeout: 30000 }
+  - await: { visible: { id: vault-push-snackbar }, timeout: 30000 }
+  - assert: { visible: { text: "Pushed 1 commit" } }
   - assert: { hidden: { text: "Committed · syncs when online" } }

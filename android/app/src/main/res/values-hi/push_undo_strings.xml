@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">1 commit push हुआ · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">%1$d commit push हुए</string>
+    <string name="vault_m3_push_undone">Push पूर्ववत किया गया · एक revert commit push किया गया।</string>
+    <string name="push_undo_error_moved">उस commit के बाद ब्रांच आगे बढ़ गई, इसलिए उसे यहाँ पूर्ववत नहीं किया जा सकता।</string>
+    <string name="push_undo_error_on_remote">वह commit पहले से remote पर है, इसलिए उसे यहाँ पूर्ववत नहीं किया जा सकता।</string>
+    <string name="push_undo_error_single_parent">केवल एक पैरेंट वाला commit ही पूर्ववत किया जा सकता है।</string>
+    <string name="push_undo_error_no_head">HEAD का पता नहीं चल सका</string>
+    <string name="push_undo_error_local_changes">\'Revert\' को स्थानीय संपादनों की रक्षा के लिए अवरुद्ध किया गया है। पहले संशोधनों को \'Commit\', \'Stash\' या \'Discard\' करें।</string>
+    <string name="push_undo_error_conflicts">रिवर्ट में कॉन्फ़्लिक्ट हैं</string>
+</resources>

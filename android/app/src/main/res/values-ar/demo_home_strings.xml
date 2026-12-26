@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">وضع العرض التجريبي</string>
+    <string name="m3home_demo_exit">خروج</string>
+    <string name="m3home_demo_title">هل أنت جاهز لملاحظاتك الخاصة؟</string>
+    <string name="m3home_demo_detail">غادر العرض التجريبي لربط خزنتك عبر GitHub أو رمز مميز أو SSH.</string>
+    <string name="m3home_demo_use_own">استخدام مستودعي</string>
+</resources>

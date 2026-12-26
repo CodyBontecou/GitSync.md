@@ -65,6 +65,7 @@
 | 3.21 | Status entries (staged+unstaged, untracked, conflicted, renames w/ old+new path) | Core | `statusEntries` |
 | 3.22 | Stage file / stage all (add -A semantics) / unstage (reset to HEAD) — with optimistic index-state UI updates | Core | `stage`/`stageAll`/`unstage`, optimistic staging |
 | 3.23 | Discard single-file changes / discard all (hard reset) with confirm modals | Core | `discardChanges`/`discardAllChanges`, `RevertConfirmModal` |
+| 3.23a | Reset branch: to a chosen commit (soft / mixed / hard) from commit detail, and "Reset to remote" (`reset --hard origin/<branch>`) when local and remote diverged; hard reset warns what is lost and offers a stash first, pushed commits get their own warning | Core | `resetCurrentBranch`/`resetToRemote`/`resetPreview`, `ResetBranchModal` |
 | 3.24 | Operation serialization per repository path (process-wide lease, cancellation-aware) | Core | `RepositoryOperationCoordinator` |
 | 3.25 | NFC/NFD Unicode filename correctness (CJK/Korean) across status/diff/stage/pull | Core | `setPrecomposeUnicode`, normalization filters |
 | 3.26 | Change detection engine: rate-limited, deduped, mutation-generation staleness guard, slow-scan telemetry, re-validate cloned repos on foreground | Core | `detectChanges`, state-appstate §6 |

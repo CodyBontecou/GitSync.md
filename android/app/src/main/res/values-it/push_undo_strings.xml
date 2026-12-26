@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">1 commit inviato · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">%1$d commit inviati</string>
+    <string name="vault_m3_push_undone">Push annullato · È stato eseguito il push di un commit di revert.</string>
+    <string name="push_undo_error_moved">Il branch è cambiato da quel commit, quindi non può essere annullato qui.</string>
+    <string name="push_undo_error_on_remote">Quel commit è già sul remoto, quindi non può essere annullato qui.</string>
+    <string name="push_undo_error_single_parent">Si può annullare solo un commit con un solo genitore.</string>
+    <string name="push_undo_error_no_head">Impossibile risolvere HEAD</string>
+    <string name="push_undo_error_local_changes">Revert bloccato per proteggere le modifiche locali. Prima fai il commit, lo stash o scarta le modifiche.</string>
+    <string name="push_undo_error_conflicts">Il revert ha conflitti</string>
+</resources>

@@ -108,6 +108,8 @@ jobs:
     needs: changes
     if: needs.changes.outputs.obsidian-connect == 'true'
     uses: ./.github/workflows/obsidian-connect.yml
+    # CI_RUNNER_TOKEN lets its pick-runner job see whether our Macs are online.
+    secrets: inherit
 
   website:
     needs: changes

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">מצב הדגמה</string>
+    <string name="m3home_demo_exit">יציאה</string>
+    <string name="m3home_demo_title">מוכנים להערות שלכם?</string>
+    <string name="m3home_demo_detail">צאו מההדגמה כדי לחבר את הכספת שלכם עם GitHub, אסימון או SSH.</string>
+    <string name="m3home_demo_use_own">להשתמש במאגר שלי</string>
+</resources>
