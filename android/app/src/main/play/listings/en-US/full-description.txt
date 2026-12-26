@@ -14,13 +14,21 @@ WORK WITH YOUR FILES
 
 KEEP CONTROL OF YOUR HISTORY
 - Create, switch, merge and delete branches
+- Rebase local commits onto the upstream branch, with a review before anything is rewritten
 - Resolve conflicts using either version or a manual edit
-- Browse commits, review stashes and manage tags
+- Browse the commit log or the history of a single file
+- Review stashes and manage tags
 - Review destructive actions before discarding work or dropping a stash
 - Review Git LFS endpoints, transfers and locks when your repository uses them
 
 SYNC YOUR OBSIDIAN VAULT WITH GIT
 Clone your Obsidian vault from GitHub or another Git host, with its full history, into a folder that Obsidian on Android can open. From there the Obsidian Git plugin can take over. Sign-in works with GitHub, SSH or a token, with no terminal or config files. GitSync.md can also stop tracking Obsidian workspace files that change on every device. The same works for any folder of Markdown notes: sync it between your devices with version control you can read. Every change is a commit you can review, so you can see what changed and when.
+
+WIDGETS AND QUICK SETTINGS
+- Add a home screen widget that lists up to four vaults and shows which have commits to push or pull
+- Give one vault its own widget with its branch and the number of changes waiting to push
+- Use Pull All from the app, a widget or a Quick Settings tile to update all your local repositories. It only fetches and fast-forwards, and never commits or pushes for you
+- Turn Background Sync on or off from its own Quick Settings tile
 
 CONNECT YOUR WAY
 Browse GitHub repositories with OAuth or a personal access token. Connect other supported Git hosts by URL using HTTPS credentials or SSH keys. Credentials are stored on your device; SSH server trust and separate LFS endpoint access are reviewed explicitly.
