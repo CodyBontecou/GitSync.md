@@ -19,6 +19,9 @@ convenient. CI (scripts/check_changelog_versions.py) requires an entry for the c
 - When your branch and the remote have gone separate ways, you can reset yours to match the remote.
 - On iPhone and iPad, you can now create a note from the templates in your vault's own templates folder.
 - On Android, the demo vault's Home screen now has a "Use my own repo" card, so you can switch to your own notes when you're ready.
+- On Android, tap Undo right after pushing a single commit to reverse it, as long as it can be undone without conflicts.
+- On Android, you can undo a commit you just made offline and keep your changes ready to commit again.
+- After pushing several commits at once on Android, tap View to jump straight to them in History.
 
 ### Changed
 - On Android, the built-in Idea and Today notes now follow the same format as on iPhone and iPad.
