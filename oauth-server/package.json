@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "@vercel/node": "^41.0.0",
+    "@vercel/node": "^42.0.0",
     "typescript": "^7.0.2"
   },
   "overrides": {
