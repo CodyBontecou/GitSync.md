@@ -1,10 +1,10 @@
 [versions]
 # Kotlin & Core
-kotlin = "1.9.21"
+kotlin = "2.5.0"
 coroutines = "1.8.1"
 
 # Android
-androidGradlePlugin = "8.5.2"
+androidGradlePlugin = "8.9.3"
 androidMinSdk = "28"
 androidTargetSdk = "36"
 androidCompileSdk = "36"
@@ -17,13 +17,13 @@ androidx-appcompat = "1.6.1"
 androidx-activity = "1.8.0"
 androidx-lifecycle = "2.6.2"
 androidx-navigation = "2.7.5"
-androidx-compose-bom = "2023.10.01"
+androidx-compose-bom = "2025.05.01"
 androidx-hilt-navigation = "1.1.0"
 androidx-test-ext-junit = "1.1.5"
 androidx-test-espresso = "3.5.1"
 
 # Hilt DI
-hilt = "2.48"
+hilt = "2.57.2"
 
 # Material
 material = "1.11.0"
@@ -84,6 +84,7 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "androidx-navigation" }
 
 # Hilt DI
+kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version.ref = "kotlin" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-android-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidx-hilt-navigation" }
@@ -117,6 +118,7 @@ androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espres
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
