@@ -1,4 +1,4 @@
-# Smoke test for the Kotlin 2.5 / Compose compiler plugin / Hilt 2.57 build toolchain on Android.
+# Smoke test for the Kotlin 2.4 / Compose compiler plugin / Hilt 2.57 build toolchain on Android.
 #
 # Prerequisites: the DEBUG build of GitSync.md for Android (com.bontecou.syncmd.debug) installed on an
 # Android emulator or device, English locale, freshly installed or not.

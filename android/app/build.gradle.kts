@@ -250,7 +250,7 @@ dependencies {
     // Hilt
     implementation(libs.hilt.android)
     kapt(libs.hilt.android.compiler)
-    // Hilt bundles an older kotlin-metadata-jvm that cannot read Kotlin 2.5 metadata.
+    // Hilt bundles an older kotlin-metadata-jvm that cannot read newer Kotlin metadata.
     kapt(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.hilt.navigation.compose)
     

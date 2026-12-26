@@ -1,5 +1,5 @@
 # What's New version rows show the changelog date formatted for the device locale, after the
-# LocalConfiguration change in ui/screens/WhatsNewSheet.kt (Kotlin 2.5 migration, PR #316).
+# LocalConfiguration change in ui/screens/WhatsNewSheet.kt (Kotlin 2.4 migration, PR #316).
 #
 # Prerequisites: the DEBUG build of GitSync.md for Android (com.bontecou.syncmd.debug) installed on
 # an Android emulator or device with an en-US locale. The debug-only fixture link
