@@ -17,6 +17,16 @@ shows a version only once it runs that versionName or newer, so notes can land b
 date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
 (scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
+## [1.1.8] - 2026-12-26
+
+### Added
+- After you push one commit, a message appears with Undo for a few seconds, so you can quickly take it back.
+- After you push several commits, a message shows how many went out, with a View button that opens History.
+- You can undo a commit you made offline before it has been pushed.
+
+### Changed
+- The new Undo messages are available in English and 25 other languages.
+
 ## [1.1.7] - 2026-12-25
 
 ### Added
