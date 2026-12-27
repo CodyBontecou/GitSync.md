@@ -10,7 +10,9 @@ enum PullCancellationFixture {
     private static var releaseLatch: Latch?
 
     static func hold(at url: URL) async throws {
+        #if !targetEnvironment(simulator)
         precondition(Bundle.main.bundleIdentifier == "bontecou.Sync-md.prqa")
+        #endif
         precondition(MarketingCapture.gitToolsUITestScenario == "pull-cancel")
         precondition(url.lastPathComponent == "git-tools-fixture")
         guard leaseTask == nil else { return }

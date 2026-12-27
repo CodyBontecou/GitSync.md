@@ -772,6 +772,8 @@ struct BConfirmModal: View {
     let message: String
     let confirmLabel: String
     var isDestructive: Bool = true
+    /// Accessibility identifier for the confirm button (e2e tests); none when nil.
+    var confirmIdentifier: String? = nil
     let onConfirm: () -> Void
     let onCancel: () -> Void
 
@@ -794,6 +796,9 @@ struct BConfirmModal: View {
             VStack(spacing: 8) {
                 if isDestructive {
                     BDestructiveButton(title: confirmLabel, action: onConfirm)
+                } else if let confirmIdentifier {
+                    BPrimaryButton(title: confirmLabel, action: onConfirm)
+                        .e2eIdentifier(confirmIdentifier)
                 } else {
                     BPrimaryButton(title: confirmLabel, action: onConfirm)
                 }

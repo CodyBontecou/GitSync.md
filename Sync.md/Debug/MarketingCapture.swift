@@ -280,7 +280,11 @@ enum MarketingDemoSeeder {
     /// shipping account/store. The UI explicitly acquires/releases its lease.
     static func pullCancellationAppStateIfRequested() -> AppState? {
         guard MarketingCapture.gitToolsUITestScenario == "pull-cancel" else { return nil }
+        // The simulator UI-test app uses the shipping bundle id; the isolated
+        // QA bundle is only required on physical devices.
+        #if !targetEnvironment(simulator)
         precondition(Bundle.main.bundleIdentifier == "bontecou.Sync-md.prqa")
+        #endif
         let inventoryURL = FileManager.default.temporaryDirectory.appendingPathComponent("pr44-qa/repos.json")
         try? FileManager.default.removeItem(at: inventoryURL)
         let state = AppState(reposFileURL: inventoryURL, loadPersistedState: false)
