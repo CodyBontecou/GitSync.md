@@ -32,6 +32,7 @@ struct ConflictEditorView: View {
     @State private var remoteCommit: GitCommitSummary?
     @State private var localModified: Date?
     @State private var showAbortConfirm = false
+    @State private var isResolving = false
 
     private var hunks: [TideTextDiff.ConflictHunk] {
         chunks.compactMap { if case .conflict(let hunk) = $0 { return hunk } else { return nil } }
@@ -54,6 +55,9 @@ struct ConflictEditorView: View {
     private var theirsText: String { detail?.theirs?.content.flatMap { String(data: $0, encoding: .utf8) } ?? "" }
     private var oursIsBinary: Bool { detail?.ours?.isBinary ?? false }
     private var theirsIsBinary: Bool { detail?.theirs?.isBinary ?? false }
+
+    /// A sync, or this file's own resolution, is running: nothing that changes the result may be tapped.
+    private var isBusy: Bool { state.isSyncing || isResolving }
 
     private var canResolve: Bool {
         guard let detail else { return false }
@@ -86,7 +90,7 @@ struct ConflictEditorView: View {
     /// Moves to the previous (-1) or next (+1) conflicted file, wrapping around.
     private func step(_ offset: Int) {
         let conflicted = conflictedPaths
-        guard conflicted.count > 1, let i = conflicted.firstIndex(of: path) else { return }
+        guard !isResolving, conflicted.count > 1, let i = conflicted.firstIndex(of: path) else { return }
         open(conflicted[(i + offset + conflicted.count) % conflicted.count])
     }
 
@@ -174,7 +178,8 @@ struct ConflictEditorView: View {
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .disabled(state.isSyncing)
+                    .disabled(isBusy)
+                    .e2eIdentifier("conflict.abort")
                     .accessibilityHint(sessionKind == .rebase
                         ? String(localized: "Stops the rebase and puts your branch back")
                         : String(localized: "Stops the merge and puts your branch back"))
@@ -192,15 +197,25 @@ struct ConflictEditorView: View {
                 Button {
                     showResolveConfirm = true
                 } label: {
-                    Text(String(localized: "Resolve"))
-                        .font(TideFont.button)
-                        .foregroundStyle(Tide.paper)
-                        .frame(maxWidth: .infinity, minHeight: 56)
-                        .background(Capsule().fill(Tide.ink))
-                        .contentShape(Capsule())
+                    HStack(spacing: 10) {
+                        if isResolving {
+                            ProgressView()
+                                .progressViewStyle(.circular)
+                                .tint(Tide.paper)
+                        }
+                        Text(isResolving ? String(localized: "Resolving…") : String(localized: "Resolve"))
+                    }
+                    .font(TideFont.button)
+                    .foregroundStyle(Tide.paper)
+                    .frame(maxWidth: .infinity, minHeight: 56)
+                    .background(Capsule().fill(Tide.ink))
+                    .opacity(isResolving ? 0.7 : 1)
+                    .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
-                .disabled(state.isSyncing)
+                .disabled(isBusy)
+                .accessibilityLabel(isResolving ? String(localized: "Resolving conflict") : String(localized: "Resolve"))
+                .e2eIdentifier(isResolving ? "conflict.resolve.busy" : "conflict.resolve")
                 .padding(.horizontal, Tide.gutter)
                 .padding(.bottom, 8)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -226,6 +241,7 @@ struct ConflictEditorView: View {
                     message: confirmMessage(for: detail),
                     confirmLabel: String(localized: "Resolve"),
                     isDestructive: false,
+                    confirmIdentifier: "conflict.confirm",
                     onConfirm: {
                         showResolveConfirm = false
                         Task { await performResolve(detail: detail) }
@@ -284,6 +300,7 @@ struct ConflictEditorView: View {
                                 showManualEditor = true
                             }
                             .padding(.top, 4)
+                            .e2eIdentifier("conflict.edit-by-hand")
                         }
                         if showManualEditor {
                             resultEditor
@@ -436,10 +453,11 @@ struct ConflictEditorView: View {
                 .contentShape(Capsule())
             }
             .buttonStyle(.plain)
-            .disabled(state.isSyncing || showManualEditor)
+            .disabled(isBusy || showManualEditor)
             .accessibilityLabel(isOurs
                 ? String(localized: "Keep this iPhone's version").forThisDevice
                 : String(localized: "Keep the remote version"))
+            .e2eIdentifier(isOurs ? "conflict.keep.ours" : "conflict.keep.theirs")
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -521,7 +539,8 @@ struct ConflictEditorView: View {
             outlinePill(choice == .both ? String(localized: "✓ Keeping both") : String(localized: "Keep both")) {
                 choose(.both, for: hunk)
             }
-            .disabled(showManualEditor || state.isSyncing)
+            .disabled(showManualEditor || isBusy)
+            .e2eIdentifier("conflict.keep.both")
         }
     }
 
@@ -587,10 +606,11 @@ struct ConflictEditorView: View {
                 .contentShape(Capsule())
             }
             .buttonStyle(.plain)
-            .disabled(state.isSyncing || showManualEditor)
+            .disabled(isBusy || showManualEditor)
             .accessibilityLabel(isOurs
                 ? String(localized: "Keep this iPhone's version").forThisDevice
                 : String(localized: "Keep the remote version"))
+            .e2eIdentifier(isOurs ? "conflict.keep.ours" : "conflict.keep.theirs")
             .accessibilityAddTraits(selected ? .isSelected : [])
         }
         .padding(16)
@@ -647,7 +667,7 @@ struct ConflictEditorView: View {
                 resultText = combinedText
                 showManualEditor = true
             }
-            .disabled(detail.ours == nil || detail.theirs == nil)
+            .disabled(detail.ours == nil || detail.theirs == nil || isBusy)
             .opacity(detail.ours == nil || detail.theirs == nil ? 0.4 : 1)
 
             outlinePill(String(localized: "Edit by hand")) {
@@ -703,7 +723,7 @@ struct ConflictEditorView: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .disabled(state.isSyncing)
+        .disabled(isBusy)
     }
 
     private func outlinePill(_ title: String, action: @escaping () -> Void) -> some View {
@@ -716,6 +736,7 @@ struct ConflictEditorView: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .disabled(isBusy)
     }
 
     private var resultEditor: some View {
@@ -736,6 +757,8 @@ struct ConflictEditorView: View {
                 .padding(8)
                 .frame(minHeight: 220)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Tide.well))
+                .disabled(isBusy)
+                .e2eIdentifier("conflict.result-editor")
 
             HStack(spacing: 8) {
                 smallPill(String(localized: "Start from this iPhone").forThisDevice, tint: Tide.ahead) { resultText = oursText }
@@ -744,7 +767,7 @@ struct ConflictEditorView: View {
 
             BPrimaryButton(
                 title: String(localized: "Resolve with this result"),
-                isDisabled: !canResolve || state.isSyncing
+                isDisabled: !canResolve || isBusy
             ) {
                 showResolveConfirm = true
             }
@@ -915,6 +938,7 @@ struct ConflictEditorView: View {
     }
 
     private func performResolve(detail: ConflictFileDetail) async {
+        guard !isResolving else { return }
         guard let data = resultText.data(using: .utf8) else {
             loadError = String(localized: "Result text could not be encoded as UTF-8.")
             return
@@ -927,12 +951,17 @@ struct ConflictEditorView: View {
             extras = detail.allPaths.filter { $0 != path }
         }
 
-        await state.resolveConflictWithContent(
+        isResolving = true
+        UIAccessibility.post(notification: .announcement, argument: String(localized: "Resolving conflict"))
+        let succeeded = await state.resolveConflictWithContent(
             repoID: repoID,
             path: keepPath,
             content: data,
             additionalPathsToRemove: extras
         )
+        isResolving = false
+        // On failure the error is already shown; keep the screen and the user's choices as they were.
+        guard succeeded else { return }
 
         // Carry on with the next conflicted file; back to the vault when none remain.
         let resolved = Set([path, keepPath] + extras)
