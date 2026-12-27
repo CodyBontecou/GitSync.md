@@ -26,6 +26,10 @@ convenient. CI (scripts/check_changelog_versions.py) requires an entry for the c
 ### Changed
 - On Android, the built-in Idea and Today notes now follow the same format as on iPhone and iPad.
 - Suggested commit messages on Android, including those for auto-commits in split view, now match the ones you get on iPhone and iPad.
+- When you resolve a conflict, the Resolve button now shows a spinner and “Resolving…” so you know it's working.
+- The conflict screen's buttons and editor are locked while a resolution runs, so you can't start it twice by accident.
+- If a conflict can't be resolved, your choices stay on screen so you can try again.
+- VoiceOver now announces when a conflict is being resolved.
 
 ## [3.0.7] - 2026-12-16
 
