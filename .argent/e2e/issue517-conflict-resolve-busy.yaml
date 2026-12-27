@@ -1,0 +1,69 @@
+# Issue #517: while a conflict resolution runs, the Resolve button is disabled
+# and shows a spinner with "Resolving…", and nothing that changes the file's
+# resolution can be used. The debug launch argument -UITestConflictResolveDelay
+# holds the resolution open for 15 s so the busy screen can be inspected. A
+# disabled control swallows a tap, so each "disabled" claim is checked by
+# tapping the control and asserting its effect (a confirmation, the manual
+# editor, the abort dialog) did not appear. Then the resolution finishes and the
+# editor closes back to the vault.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale). Never
+# run on a real phone: `-UITestConflictFixture` replaces the app's vault list with a
+# diverged local working copy and a local bare remote under
+# /tmp/syncmd-uitest-fixtures (no network, accounts or personal data). The
+# fixture also skips onboarding, so a fresh install needs nothing by hand.
+# Side effects: resets the fixture area and Documents/conflict-fixture and the
+# app's repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestConflictFixture, -UITestConflictResolveDelay, "15", -AppleLanguages, (en), -AppleLocale, en_US]
+  - await: { visible: { id: home.vault.conflict-fixture } }
+  - tap: { id: home.vault.conflict-fixture }
+  - await: { visible: { id: vault.hero.primary }, timeout: 20000 }
+  - echo: Merge the diverged fixture to get a real conflict in notes/shared.md
+  - await: { idle: true }
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: "vault.change.notes/shared.md" }
+      timeoutMs: 30000
+  - tap: { id: "vault.change.notes/shared.md" }
+  - await: { visible: { id: conflict.keep.theirs }, timeout: 15000 }
+  - await: { idle: true }
+  - echo: Keep the remote version and confirm
+  - tap: { id: conflict.keep.theirs }
+  - await: { visible: { text: Mark as resolved? } }
+  - await: { idle: true }
+  - tap: { text: Resolve, within: { text: Mark as resolved? } }
+  - echo: Immediately busy; the Resolve button is replaced by the busy one
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: conflict.resolve.busy }
+      timeoutMs: 5000
+  - assert: { hidden: { id: conflict.resolve } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Resolving conflict }
+      timeoutMs: 5000
+  - echo: A second tap on Resolve does nothing; nor do the other controls
+  - tap: { id: conflict.resolve.busy }
+  - tap: { id: conflict.keep.ours }
+  - tap: { id: conflict.keep.both }
+  - tap: { id: conflict.edit-by-hand }
+  - tap: { id: conflict.abort }
+  - await: { idle: true }
+  - assert: { hidden: { text: Mark as resolved? } }
+  - assert: { hidden: { text: Abort the merge? } }
+  - assert: { hidden: { text: Resolve with this result } }
+  - assert: { visible: { id: conflict.resolve.busy } }
+  - echo: The resolution finishes and the editor closes back to the vault
+  - await: { hidden: { id: conflict.resolve.busy }, timeout: 30000 }
+  - await: { visible: { id: vault.hero.primary }, timeout: 15000 }

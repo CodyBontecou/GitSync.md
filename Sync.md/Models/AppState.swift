@@ -1705,6 +1705,21 @@ final class AppState {
             return false
         }
 
+        #if DEBUG
+        // E2E hooks (debug builds only): hold the resolution open so the busy UI
+        // can be inspected, and make it fail like an unwritable working-tree file.
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-UITestConflictResolveDelay"), i + 1 < args.count,
+           let seconds = Double(args[i + 1]) {
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+        }
+        if args.contains("-UITestConflictResolveFails") {
+            await loadConflictSession(repoID: repoID)
+            showError(message: String(localized: "Could not write the resolved file (test failure)."))
+            return false
+        }
+        #endif
+
         do {
             try await gitService.resolveConflictWithContent(
                 path: path,

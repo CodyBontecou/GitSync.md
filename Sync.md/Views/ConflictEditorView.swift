@@ -179,6 +179,7 @@ struct ConflictEditorView: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(isBusy)
+                    .e2eIdentifier("conflict.abort")
                     .accessibilityHint(sessionKind == .rebase
                         ? String(localized: "Stops the rebase and puts your branch back")
                         : String(localized: "Stops the merge and puts your branch back"))
@@ -214,6 +215,7 @@ struct ConflictEditorView: View {
                 .buttonStyle(.plain)
                 .disabled(isBusy)
                 .accessibilityLabel(isResolving ? String(localized: "Resolving conflict") : String(localized: "Resolve"))
+                .e2eIdentifier(isResolving ? "conflict.resolve.busy" : "conflict.resolve")
                 .padding(.horizontal, Tide.gutter)
                 .padding(.bottom, 8)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -297,6 +299,7 @@ struct ConflictEditorView: View {
                                 showManualEditor = true
                             }
                             .padding(.top, 4)
+                            .e2eIdentifier("conflict.edit-by-hand")
                         }
                         if showManualEditor {
                             resultEditor
@@ -453,6 +456,7 @@ struct ConflictEditorView: View {
             .accessibilityLabel(isOurs
                 ? String(localized: "Keep this iPhone's version").forThisDevice
                 : String(localized: "Keep the remote version"))
+            .e2eIdentifier(isOurs ? "conflict.keep.ours" : "conflict.keep.theirs")
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -535,6 +539,7 @@ struct ConflictEditorView: View {
                 choose(.both, for: hunk)
             }
             .disabled(showManualEditor || isBusy)
+            .e2eIdentifier("conflict.keep.both")
         }
     }
 
@@ -604,6 +609,7 @@ struct ConflictEditorView: View {
             .accessibilityLabel(isOurs
                 ? String(localized: "Keep this iPhone's version").forThisDevice
                 : String(localized: "Keep the remote version"))
+            .e2eIdentifier(isOurs ? "conflict.keep.ours" : "conflict.keep.theirs")
             .accessibilityAddTraits(selected ? .isSelected : [])
         }
         .padding(16)

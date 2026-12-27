@@ -1155,6 +1155,7 @@ struct VaultView: View {
         .frame(minHeight: 44)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
+        .e2eIdentifier("vault.change.\(entry.path)")
         .accessibilityLabel(entry.path + ", " + (entry.isConflicted
             ? String(localized: "conflict")
             : kind.map(fileStatusLabel) ?? "")
