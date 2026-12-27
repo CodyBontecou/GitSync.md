@@ -1686,21 +1686,23 @@ final class AppState {
         }
     }
 
+    /// Returns `true` when the file was resolved; on failure an error is shown and `false` returned.
+    @discardableResult
     func resolveConflictWithContent(
         repoID: UUID,
         path: String,
         content: Data,
         additionalPathsToRemove: [String] = []
-    ) async {
-        guard let repo = repo(id: repoID), repo.isCloned else { return }
-        if isDemoMode { return }
+    ) async -> Bool {
+        guard let repo = repo(id: repoID), repo.isCloned else { return false }
+        if isDemoMode { return false }
 
-        guard let vaultDir = vaultURLForOperation(for: repoID) else { return }
+        guard let vaultDir = vaultURLForOperation(for: repoID) else { return false }
         let gitService = gitRepositoryFactory(vaultDir)
 
         guard gitService.hasGitDirectory else {
             showError(message: LocalGitError.notCloned.localizedDescription)
-            return
+            return false
         }
 
         do {
@@ -1711,9 +1713,11 @@ final class AppState {
             )
             detectChanges(repoID: repoID)
             await loadConflictSession(repoID: repoID)
+            return true
         } catch {
             await loadConflictSession(repoID: repoID)
             showError(error)
+            return false
         }
     }
 
