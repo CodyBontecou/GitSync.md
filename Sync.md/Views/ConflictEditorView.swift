@@ -241,6 +241,7 @@ struct ConflictEditorView: View {
                     message: confirmMessage(for: detail),
                     confirmLabel: String(localized: "Resolve"),
                     isDestructive: false,
+                    confirmIdentifier: "conflict.confirm",
                     onConfirm: {
                         showResolveConfirm = false
                         Task { await performResolve(detail: detail) }
@@ -757,6 +758,7 @@ struct ConflictEditorView: View {
                 .frame(minHeight: 220)
                 .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Tide.well))
                 .disabled(isBusy)
+                .e2eIdentifier("conflict.result-editor")
 
             HStack(spacing: 8) {
                 smallPill(String(localized: "Start from this iPhone").forThisDevice, tint: Tide.ahead) { resultText = oursText }

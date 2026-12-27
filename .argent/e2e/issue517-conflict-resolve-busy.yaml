@@ -38,9 +38,9 @@ steps:
   - await: { idle: true }
   - echo: Keep the remote version and confirm
   - tap: { id: conflict.keep.theirs }
-  - await: { visible: { text: Mark as resolved? } }
+  - await: { visible: { id: conflict.confirm } }
   - await: { idle: true }
-  - tap: { text: Resolve, within: { text: Mark as resolved? } }
+  - tap: { id: conflict.confirm }
   - echo: Immediately busy; the Resolve button is replaced by the busy one
   - tool: await-ui-element
     args:
@@ -60,9 +60,9 @@ steps:
   - tap: { id: conflict.edit-by-hand }
   - tap: { id: conflict.abort }
   - await: { idle: true }
-  - assert: { hidden: { text: Mark as resolved? } }
+  - assert: { hidden: { id: conflict.confirm } }
   - assert: { hidden: { text: Abort the merge? } }
-  - assert: { hidden: { text: Resolve with this result } }
+  - assert: { hidden: { id: conflict.result-editor } }
   - assert: { visible: { id: conflict.resolve.busy } }
   - echo: The resolution finishes and the editor closes back to the vault
   - await: { hidden: { id: conflict.resolve.busy }, timeout: 30000 }
