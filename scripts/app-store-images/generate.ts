@@ -10,8 +10,8 @@ const __filename = fileURLToPath(import.meta.url);
 const toolDir = path.dirname(__filename);
 const repoRoot = path.resolve(toolDir, "../..");
 
-dotenv.config({ path: path.join(repoRoot, ".env"), override: false });
-dotenv.config({ path: path.join(toolDir, ".env"), override: false });
+dotenv.config({ path: path.join(repoRoot, ".env"), override: false, quiet: true });
+dotenv.config({ path: path.join(toolDir, ".env"), override: false, quiet: true });
 
 const DEFAULT_TARGET_SIZE = "1320x2868";
 const DEFAULT_AI_BACKGROUND_SIZE = "1024x1536";
