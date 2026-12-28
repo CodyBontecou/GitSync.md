@@ -90,12 +90,14 @@ jobs:
       # Compiles the Kotlin and Java sources of :core and the debug :app (with
       # kapt/Hilt output) and nothing else: no tests, dexing or packaging.
       # In-process Kotlin compilation and no build cache, so every source file
-      # is compiled under the CodeQL tracer.
+      # is compiled under the CodeQL tracer. In-process, the Kotlin 2 compiler
+      # runs inside the Gradle JVM, so it gets a larger heap than the 2 GB default.
       - name: Compile the Android app
         if: matrix.language == 'java-kotlin'
         working-directory: android
         run: >-
           ./gradlew --no-daemon --no-build-cache --stacktrace
+          -Dorg.gradle.jvmargs=-Xmx4g
           -Pkotlin.compiler.execution.strategy=in-process
           :core:classes :app:compileDebugKotlin :app:compileDebugJavaWithJavac
 
