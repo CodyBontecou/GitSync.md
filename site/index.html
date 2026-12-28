@@ -40,7 +40,7 @@
   "sameAs": ["https://github.com/CodyBontecou/GitSync.md", "https://apps.apple.com/us/app/gitsync-md/id6758960270"],
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "iOS 17+, iPadOS 17+",
-  "description": "GitSync.md is an iPhone and iPad Git client for Obsidian vaults, local folders, and code. Create a Git repository in place from reviewed local files, publish it to a new private repository in your personal GitHub account, or clone an existing remote. Git traffic goes directly from your device to your remote.",
+  "description": "GitSync.md is an iPhone and iPad Git client for Obsidian vaults, local folders, and code. Create a Git repository in place from reviewed local files, publish it to a new public or private repository (private by default) in your personal GitHub account, or clone an existing remote. Git traffic goes directly from your device to your remote.",
   "url": "https://gitsync.md/",
   "downloadUrl": "https://apps.apple.com/us/app/gitsync-md/id6758960270",
   "author": {
@@ -66,7 +66,7 @@
   }],
   "featureList": [
     "Create a Git repository in place from a reviewed local folder",
-    "Publish local files to a new private repository in your personal GitHub account",
+    "Publish local files to a new public or private repository (private by default) in your personal GitHub account",
     "Clone private Git repositories on iPhone and iPad",
     "Self-hosted Git remotes over HTTPS or SSH (GitLab, Bitbucket, Gitea, Forgejo)",
     "Branch, merge, rebase, stash, tags, and commit history",
@@ -192,13 +192,13 @@
         <p class="kicker">Create on device</p>
         <h2 id="create-repo-heading">Local files. First commit. <span class="blue-text">Your new repo.</span></h2>
         <p class="section-lead">A folder of notes, a small project, your next idea. Turn it into a real Git repository on your iPhone or iPad, then publish it to a new GitHub repo. Visibility starts private. Your files stay in their original folder.</p>
-        <ul class="chips" aria-label="Highlights"><li>On device</li><li>Reviewed files</li><li>Private GitHub repo</li></ul>
+        <ul class="chips" aria-label="Highlights"><li>On device</li><li>Reviewed files</li><li>Private or public</li></ul>
         <p class="link-row"><a class="text-link" href="#download">Start with your files →</a><a class="text-link" href="/blog/create-git-repository-iphone#video-tutorial">Watch: Obsidian to GitHub from iPhone →</a></p>
       </div>
       <ol class="create-repo-steps">
         <li class="card"><p class="card-kicker">01</p><h3>Pick your folder.</h3><p>Choose <strong>Add Repository → Publish a Folder</strong>, select a supported local folder in Files, and sign in with GitHub.</p></li>
         <li class="card"><p class="card-kicker">02</p><h3>Choose what goes in.</h3><p>Review and select your files, set your author details, and save the first commit on-device. Nothing is uploaded in this step.</p></li>
-        <li class="card"><p class="card-kicker">03</p><h3>Make it a private GitHub repo.</h3><p>A separate publish action creates a private repository in your personal GitHub account and pushes your saved commit. Keep the app open for the first upload.</p></li>
+        <li class="card"><p class="card-kicker">03</p><h3>Make it a GitHub repo.</h3><p>A separate publish action creates a new public or private repository (private by default) in your personal GitHub account and pushes your saved commit. Keep the app open for the first upload.</p></li>
       </ol>
     </div>
     <p class="create-repo-scope">First publication supports local app folders under On My iPhone or On My iPad and regular files up to 10 MiB each. Cloud-provider folders and Git LFS publication are outside this flow.</p>
@@ -303,7 +303,7 @@
     <p class="faq-intro">A few things to know. For everything else, <a href="https://github.com/CodyBontecou/GitSync.md/issues" target="_blank" rel="noopener">get in touch ↗</a></p>
     <div class="faq-list">
       <details open><summary>How does pricing work?<span class="faq-plus" aria-hidden="true"></span></summary><p>GitSync.md is free to download on iPhone, iPad and Android. Checking a vault is free; cloning, linking or publishing a vault needs a one-time unlock, $9.99 on the US App Store and on Google Play. The unlock includes unlimited repositories, the editor, all manual Git tools, and optional Background Sync. Neither version has a subscription. Local store prices may vary.</p></details>
-      <details><summary>Can I create a repository on my device?<span class="faq-plus" aria-hidden="true"></span></summary><p>Yes. On iPhone and iPad, choose <strong>Add Repository → Publish a Folder</strong> and sign in with GitHub. Select an existing local folder, review the files, and prepare the initial commit in place. Uploading is a separate action that creates a new private repository in your personal GitHub account. This flow supports local app folders under On My iPhone or On My iPad, with regular files up to 10 MiB each; cloud-provider folders, empty repositories, and Git LFS publication are outside this flow. <a href="#create-repo">See how it works →</a></p></details>
+      <details><summary>Can I create a repository on my device?<span class="faq-plus" aria-hidden="true"></span></summary><p>Yes. On iPhone and iPad, choose <strong>Add Repository → Publish a Folder</strong> and sign in with GitHub. Select an existing local folder, review the files, and prepare the initial commit in place. Uploading is a separate action that creates a new public or private repository (private by default) in your personal GitHub account. This flow supports local app folders under On My iPhone or On My iPad, with regular files up to 10 MiB each; cloud-provider folders, empty repositories, and Git LFS publication are outside this flow. <a href="#create-repo">See how it works →</a></p></details>
       <details><summary>Does it work with my Obsidian vault?<span class="faq-plus" aria-hidden="true"></span></summary><p>Yes. Clone your vault into a Files location Obsidian can access, then use GitSync.md to pull and push. Shortcuts and <code>syncmd://</code> links can trigger repository actions. <a href="/blog/obsidian-git-iphone-ipad">Follow the setup guide →</a></p></details>
       <details><summary>Can I use private or self-hosted repos?<span class="faq-plus" aria-hidden="true"></span></summary><p>Yes. Use GitHub OAuth or a Personal Access Token for GitHub, or connect another Git remote over HTTPS or SSH with its own credentials. GitLab, Bitbucket, Gitea, and Forgejo are supported.</p></details>
       <details><summary>What happens when there's a conflict?<span class="faq-plus" aria-hidden="true"></span></summary><p>Review conflicts in the Conflict Center. Choose ours or theirs, or edit a merged result in the three-way view. Continue or abort a merge or rebase explicitly. It's a real Git working copy, so you can also finish on desktop.</p></details>
