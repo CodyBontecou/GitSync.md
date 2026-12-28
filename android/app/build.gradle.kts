@@ -4,6 +4,7 @@ plugins {
     id("com.android.application")
     kotlin("android")
     kotlin("kapt")
+    alias(libs.plugins.kotlin.compose)
     id("com.google.dagger.hilt.android")
     alias(libs.plugins.play.publisher)
 }
@@ -34,8 +35,8 @@ android {
         applicationId = "com.bontecou.syncmd"
         minSdk = 28
         targetSdk = 36
-        versionCode = 16
-        versionName = "1.1.5"
+        versionCode = 20
+        versionName = "1.1.9"
         // Release CI (.github/workflows/android-play-release.yml) passes the Play version as
         // -Psyncmd.versionCode=<N> -Psyncmd.versionName=<X.Y.Z>; without them the values above apply.
         // Keep versionName above a plain string literal: scripts/check_changelog_versions.py reads it.
@@ -105,8 +106,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     
-    kotlinOptions {
-        jvmTarget = "17"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
     }
     
     lint {
@@ -119,10 +122,6 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
-    }
-    
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.6"
     }
     
     packaging {
@@ -251,6 +250,8 @@ dependencies {
     // Hilt
     implementation(libs.hilt.android)
     kapt(libs.hilt.android.compiler)
+    // Hilt bundles an older kotlin-metadata-jvm that cannot read newer Kotlin metadata.
+    kapt(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.hilt.navigation.compose)
     
     // Browser (Custom Tabs for GitHub OAuth)

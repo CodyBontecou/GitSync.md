@@ -124,7 +124,7 @@ No current app version sends to it; old versions (≤ 3.0.x) still do. Left runn
 
 ## 9. CI workflows (`.github/workflows/`)
 
-- `xctest.yml` — "XCTest" on macos-26: unit test gate.
+- `xctest.yml` — "XCTest" on our Macs (`gitsync-mac`, hosted `macos-26` as fallback): unit test gate.
 - `premium-workers.yml` — "Premium Workers": build/deploy Cloudflare workers (2 jobs).
 - `build-number-guard.yml` — "Build Number Guard": prevents duplicate/regressed build numbers.
 - `announce.yml` — "Announce release".

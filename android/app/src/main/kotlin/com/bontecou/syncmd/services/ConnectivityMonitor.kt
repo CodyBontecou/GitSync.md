@@ -20,7 +20,8 @@ import javax.inject.Singleton
 class ConnectivityMonitor @Inject constructor(@ApplicationContext context: Context) {
     private val manager = context.getSystemService(ConnectivityManager::class.java)
     private val networks = mutableMapOf<Network, Boolean>()
-    private val _online = MutableStateFlow(currentlyOnline())
+    private var real = currentlyOnline()
+    private val _online = MutableStateFlow(real)
     /** True while at least one network has internet capability; true when the state can't be read. */
     val online: StateFlow<Boolean> = _online.asStateFlow()
 
@@ -34,6 +35,7 @@ class ConnectivityMonitor @Inject constructor(@ApplicationContext context: Conte
     }
 
     init {
+        instance = this
         runCatching {
             manager?.registerNetworkCallback(
                 NetworkRequest.Builder().addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), callback)
@@ -42,12 +44,23 @@ class ConnectivityMonitor @Inject constructor(@ApplicationContext context: Conte
 
     private fun update(change: () -> Unit) = synchronized(networks) {
         change()
-        _online.value = networks.values.any { it }
+        real = networks.values.any { it }
+        _online.value = real && !qaOffline
     }
+
+    private fun qaRefresh() = synchronized(networks) { _online.value = real && !qaOffline }
 
     private fun currentlyOnline(): Boolean = runCatching {
         val capabilities = manager?.getNetworkCapabilities(manager.activeNetwork) ?: return@runCatching manager == null
         capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
             capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }.getOrDefault(true)
+
+    companion object {
+        @Volatile private var instance: ConnectivityMonitor? = null
+        @Volatile private var qaOffline = false
+
+        /** DEBUG-only (debug/QaFixtures): hold the app offline without touching the device's network. */
+        fun qaForceOffline(offline: Boolean) { qaOffline = offline; instance?.qaRefresh() }
+    }
 }

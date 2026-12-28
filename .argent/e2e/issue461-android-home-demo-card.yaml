@@ -1,0 +1,56 @@
+# Issue #461, Android: while the on-device sample is the only vault, Home shows a "Demo mode" row
+# with Exit and the "Ready for your own notes?" card. "Use my own repo" opens Add a vault with the
+# GitHub, token/SSH (key button) and custom remote (URL) choices. After a second vault is added,
+# the card is gone and the sample stays.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The
+# debug-only fixture link syncmd://qa-fixture/demo-home (debug/QaFixtures.kt) finishes onboarding,
+# resets the vault catalog to the app's own sample vault and opens it; with ?second=1 it first adds
+# a second app-owned local repository (files/qa-second-workspace). The open-url steps are state
+# setup, not navigation; Back returns to Home.
+# Side effects: replaces the debug app's saved vault list with the sample (plus the second vault).
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home
+  - await: { visible: { id: vault-tab-files }, timeout: 30000 }
+  - tool: button
+    args:
+      button: back
+  - echo: Only the sample vault is registered. Home shows the demo card
+  - await: { visible: { id: home-demo-card }, timeout: 15000 }
+  - assert: { visible: { text: Demo mode } }
+  - assert: { visible: { id: home-demo-exit } }
+  - assert: { visible: { text: Ready for your own notes? } }
+  - assert: { visible: { text: "Leave the demo to connect your vault with GitHub, a token or SSH." } }
+  - echo: Use my own repo opens Add a vault with GitHub, token/SSH and custom remote choices
+  - tap: { id: home-demo-use-own }
+  - await: { visible: { id: add-vault-screen }, timeout: 10000 }
+  - assert: { visible: { id: add-way-github } }
+  - assert: { visible: { id: add-url } }
+  - assert: { visible: { id: add-url-key } }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: home-demo-card }, timeout: 10000 }
+  - echo: Exit opens the same choices
+  - tap: { id: home-demo-exit }
+  - await: { visible: { id: add-vault-screen }, timeout: 10000 }
+  - tool: button
+    args:
+      button: back
+  - echo: Add a second vault. The card disappears and the sample stays listed
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home?second=1
+  - await: { visible: { id: vault-tab-files }, timeout: 30000 }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: home-add-vault }, timeout: 15000 }
+  - await: { visible: { text: Second vault }, timeout: 15000 }
+  - assert: { hidden: { id: home-demo-card } }
+  - assert: { visible: { text: Sample repository } }

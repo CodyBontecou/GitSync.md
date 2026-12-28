@@ -186,7 +186,12 @@ fun GitBranchesScreen(
         if (remote.isNotEmpty()) {
             M3SectionLabel(stringResource(R.string.git_m3_only_on, gitRemoteName(summary?.remoteUrl)), count = remote.size)
             M3ListCard(Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
-                remote.forEachIndexed { index, branch -> RemoteBranchRow(branch, divider = index > 0) }
+                remote.forEachIndexed { index, branch ->
+                    RemoteBranchRow(branch, divider = index > 0, enabled = canAct, onSwitch = {
+                        if (dirty.isNotEmpty()) blocked = branch
+                        else if (context != null) branchVM.checkoutRemoteBranch(context, branch.name)
+                    })
+                }
             }
         }
         if (summary?.remoteName != null) Row(Modifier.padding(start = 12.dp, end = 20.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -216,7 +221,7 @@ fun GitBranchesScreen(
         }, onDismiss = { deleting = null })
     }
     blocked?.let { target ->
-        CantSwitchDialog(target.name, currentName, dirty,
+        CantSwitchDialog(if (target.remote) target.name.substringAfter('/') else target.name, currentName, dirty,
             onStash = { blocked = null; onNavigate(GitDestination.Stashes) },
             onCommit = { blocked = null; onNavigate(GitDestination.Changes) },
             onDismiss = { blocked = null })

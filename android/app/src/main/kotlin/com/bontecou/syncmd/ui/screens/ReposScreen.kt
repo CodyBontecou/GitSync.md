@@ -135,6 +135,7 @@ fun ReposScreen(
     val preferences by home.preferences.collectAll()
     val online by home.online.collectAsState()
     val syncAll by home.syncAll.collectAsState()
+    val queue by hiltViewModel<com.bontecou.syncmd.ui.viewmodels.OfflineQueueViewModel>().entries.collectAsState()
     val expiredRecord by (home.signInStatus?.expired ?: remember { kotlinx.coroutines.flow.MutableStateFlow(null) }).collectAsState()
     val expired = expiredRecord?.takeIf { home.signInStatus?.expiredFor(token) != null }
 
@@ -143,9 +144,11 @@ fun ReposScreen(
         key(repo.path) {
             val status by rememberVaultSyncStatus(repo.path)
             val credential by produceState<RepositoryCredentialStore.Summary?>(null, repo.path, expired) { value = home.credential(repo.path) }
-            HomeVault(repo, preferences[repo.path] ?: VaultPreference(), status, credential, syncAll.results[repo.path], syncAll.current == repo.path)
+            HomeVault(repo, preferences[repo.path] ?: VaultPreference(), status, credential, syncAll.results[repo.path], syncAll.current == repo.path, queue[repo.path])
         }
     }
+    // Demo mode: the on-device sample is the only vault (the check AppMilestones uses for the sample).
+    val demo = allRepos.size == 1 && com.bontecou.syncmd.milestones.Milestones.isSample(allRepos.single().path)
     val mode = when {
         vaults.isEmpty() -> HomeMode.Empty
         expired != null -> HomeMode.Auth
@@ -182,6 +185,7 @@ fun ReposScreen(
     ReposHomeContent(
         mode = mode,
         vaults = vaults,
+        demo = demo,
         isLoggedIn = isLoggedIn,
         signedInLogin = user?.login,
         expiredAt = expired?.at,
@@ -225,6 +229,8 @@ internal data class HomeVault(
     val credential: RepositoryCredentialStore.Summary? = null,
     val lastSync: HomeViewModel.Outcome? = null,
     val syncing: Boolean = false,
+    /** What this vault is waiting to do once the phone is back online. */
+    val queued: com.bontecou.syncmd.sync.QueuedOp? = null,
 ) {
     val name: String get() = preference.displayName ?: repo.displayIdentity().name
     val pinned: Boolean get() = preference.pinned
@@ -269,6 +275,7 @@ internal fun ReposHomeContent(
     onRenewSignIn: () -> Unit = onSignIn,
     onDismissSignInIssue: () -> Unit = {},
     onOpenAddVault: (() -> Unit)? = null,
+    demo: Boolean = false,
 ) {
     val c = M3.colors
     val now = rememberMinuteClock()
@@ -293,6 +300,7 @@ internal fun ReposHomeContent(
             ) {
                 Column(Modifier.widthIn(max = 720.dp).fillMaxWidth().padding(top = 8.dp)) {
                     if (signInIssue != null) SessionIssue(signInIssue, onSignIn, onDismissSignInIssue)
+                    if (demo && mode != HomeMode.Empty) DemoCard(onOpenAddVault ?: onAddRepo)
                     when (mode) {
                         HomeMode.Empty -> HomeEmptyState(isLoggedIn, signedInLogin, onAddRepo, onCloneFromUrl, onManageRepositories, onPublishFolder)
                         HomeMode.Auth -> AuthState(vaults, expiredAt, expiredAccount, now, onRenewSignIn, onRepoSelected, onRepoRemoved, onTogglePin)
@@ -430,7 +438,9 @@ private fun badgeFor(vault: HomeVault, offline: Boolean = false): Badge {
         vault.status == VaultStatusState.Loading -> Badge(stringResource(R.string.m3home_badge_checking), M3Tone.Muted)
         s == null -> Badge(stringResource(R.string.m3home_badge_unreadable), M3Tone.Warn)
         offline -> when {
-            s.ahead > 0 -> Badge(stringResource(R.string.m3home_offline_queued, s.ahead), M3Tone.Muted)
+            vault.queued != null && s.ahead > 0 -> Badge(stringResource(R.string.m3home_offline_queued, s.ahead), M3Tone.Muted)
+            vault.queued != null -> Badge(stringResource(R.string.m3home_offline_queued_op), M3Tone.Muted)
+            s.ahead > 0 -> Badge(stringResource(R.string.m3home_badge_to_push, s.ahead), M3Tone.Muted)
             s.behind > 0 -> Badge(stringResource(R.string.m3home_offline_last_known_behind, s.behind), M3Tone.Muted)
             s.changes > 0 -> Badge(pluralStringResource(R.plurals.m3home_badge_edited, s.changes, s.changes), M3Tone.Muted)
             else -> Badge(stringResource(R.string.m3home_offline_last_known), M3Tone.Muted)
@@ -468,7 +478,6 @@ private fun PinnedCard(vault: HomeVault, offline: Boolean, onClick: () -> Unit, 
     var confirmRemove by remember { mutableStateOf(false) }
     val s = vault.loaded
     val badge = when {
-        s != null && offline && s.ahead > 0 -> stringResource(R.string.m3home_offline_queued, s.ahead)
         else -> badgeFor(vault, offline).text
     }
     val unpinLabel = stringResource(R.string.m3home_unpin)
@@ -642,6 +651,20 @@ private fun SessionIssue(message: String, onSignIn: () -> Unit, onDismiss: () ->
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             M3TextButton(stringResource(R.string.m3home_auth_sign_in), onSignIn)
             M3TextButton(stringResource(R.string.m3home_session_dismiss), onDismiss)
+        }
+    }
+}
+
+/** Shown while the on-device sample is the only vault: a "Demo mode · Exit" row and a card pointing to a real repo. */
+@Composable
+private fun DemoCard(onConnect: () -> Unit) {
+    Column(Modifier.m3Gutter().padding(bottom = 12.dp).testTag("home-demo-card"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+            M3SectionLabel(stringResource(R.string.m3home_demo_mode), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp))
+            M3TextButton(stringResource(R.string.m3home_demo_exit), onConnect, Modifier.testTag("home-demo-exit"))
+        }
+        M3Note(stringResource(R.string.m3home_demo_detail), title = stringResource(R.string.m3home_demo_title), icon = R.drawable.ic_m3_add) {
+            M3Button(stringResource(R.string.m3home_demo_use_own), onConnect, Modifier.testTag("home-demo-use-own"))
         }
     }
 }

@@ -153,7 +153,7 @@ Pipeline order (per `localization/README.md`): `translate_catalog.py` (machine t
 
 ## 9. CI Workflows (`.github/workflows/`)
 
-1. **xctest.yml** — push to main + PRs. Runs `SyncMDTests` unit tests on `macos-26` runner, auto-selecting an iPhone simulator from the newest runtime (iOS 26.2 simruntime has a libswift_Concurrency crash workaround comment). Gate for app code.
+1. **xctest.yml** — push to main + PRs. Runs `SyncMDTests` unit tests on our own Macs (self-hosted runners labelled `gitsync-mac`, Xcode 27.3, a simulator reserved with `sim-slot.sh`); fork PRs, Dependabot runs and times with no runner online use hosted `macos-26`, auto-selecting an iPhone simulator from the newest runtime. Every macOS job (xctest, nightly UI tests, CodeQL Swift, Obsidian companion) picks its runner the same way, in a `pick-runner` job. Gate for app code.
 2. **build-number-guard.yml** — push to main + PRs. Fails if `CURRENT_PROJECT_VERSION` in `project.pbxproj` is not a 12-digit `YYYYMMDDHHMM` timestamp. Rationale: a small-int build number would defeat any build-number-based legacy-unlock threshold (defense-in-depth for the freemium cutoff).
 3. **premium-workers.yml** — push/PR touching `worker/onboarding-analytics/**`. Matrix over onboarding-analytics: typecheck/tests/migrations validation per worker. Gate for infra code. (The premium-relay and storekit-verifier workers were removed when Background Sync moved fully on-device.)
 4. **push-worker.yml** — push/PR touching `push-worker/**`. Node 24 locked install, TypeScript, Workers-runtime tests, high-severity dependency audit, and no-publish Wrangler dry run. It receives no deployment/provider secrets.

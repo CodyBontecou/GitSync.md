@@ -128,6 +128,7 @@ struct GitControlSheet: View {
             #endif
         }
         .appErrorAlert()
+        .sshHostKeyTrustAlert()
     }
 
     // MARK: - Header

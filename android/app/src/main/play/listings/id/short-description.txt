@@ -1,1 +1,1 @@
-Clone, commit, pull, dan push repo GitHub di Android.
+Klien Git untuk catatan dan vault Markdown: edit, diff, commit, pull, dan push.

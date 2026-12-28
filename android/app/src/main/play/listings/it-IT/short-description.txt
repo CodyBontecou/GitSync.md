@@ -1,1 +1,1 @@
-Clona, fai commit, pull e push dei repo GitHub su Android.
+Client Git per note e vault Markdown: modifica, diff, commit, pull e push.

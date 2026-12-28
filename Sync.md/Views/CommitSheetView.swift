@@ -95,6 +95,7 @@ struct CommitSheetView: View {
             Text(String(localized: "\(pendingLFS.count) large or binary files should be stored with Git LFS before committing."))
         }
         .appErrorAlert(isEnabled: !embedded)
+        .sshHostKeyTrustAlert(isEnabled: !embedded)
     }
 
     // MARK: - Header

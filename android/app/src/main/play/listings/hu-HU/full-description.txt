@@ -1,27 +1,34 @@
-A GitSync.md valódi Git-munkafolyamatokat hoz Androidra. Csatlakoztasd a GitHubot, klónozz tárolókat az alkalmazás tárhelyére, vizsgáld meg a módosításokat, és szinkronizálj biztonságosan kódot vagy markdown fájlokat a telefonodról.
+A GitSync.md egy Git-kliens Markdown-jegyzetekhez Android-telefonon, táblagépen és összehajtható eszközön. Tarts helyi munkapéldányt a jegyzetszéfedről vagy bármely más Git-tárolóról, szerkessz fájlokat, nézd át a diffeket, és válaszd ki, mit commitolsz, pullolsz és pusholsz.
 
-VALÓDI TÁROLÓKHOZ KÉSZÜLT
-- GitHub-tárolók böngészése OAuth vagy személyes hozzáférési tokenes bejelentkezés után
-- Projektek klónozása közvetlenül az Android-alkalmazás tárhelyére
-- Git-műveletek futtatása rendszerszintű git bináris nélkül
+ELŐBB ELLENŐRIZD A SZÉFED
+Töltsd le az alkalmazást, és vásárlás előtt ellenőrizz egy tárolót. Az ellenőrzés megvizsgálja a kapcsolatot és a kiválasztott ágat. Támogatott GitHub-kapcsolatoknál az írási hozzáférést, a tároló méretét, a Git LFS használatát és egy Obsidian-mappát is megvizsgálhatja. Az alkalmazás jelzi azokat az ellenőrzéseket, amelyeket nem lehetett elvégezni.
 
-MAGABIZTOS SZINKRONIZÁLÁS
-- Ág, tiszta vagy módosított állapot, stage-elt és nem követett fájlok megtekintése
-- Biztonságos pull a tároló állapotának ellenőrzése után
-- Soronkénti diffek áttekintése a módosítások elvetése vagy commitolása előtt
-- Helyi módosítások commitolása és pusholása a távoli tárolóba
+A teljes hozzáférés egyszeri megvásárlása a Google Playen keresztül feloldja a széfek klónozását, csatolását és közzétételét. Nincs előfizetés. A Google Play a megerősítés előtt a saját pénznemedben mutatja az aktuális árat, és támogatja a jogosult vásárlások visszaállítását.
 
-HELYI GIT-ESZKÖZTÁR
-- Egyes fájlok stage-elése és stage-ből való kivétele
-- Ágak létrehozása, váltása, merge-elése és törlése
-- Konfliktusok feloldása az ours, theirs vagy kézi választással
-- Előzmények megtekintése, stash-ek létrehozása és visszaállítása, tagek kezelése
+DOLGOZZ A FÁJLJAIDDAL
+- Klónozz egy tárolót, vagy csatolj egy meglévő helyi Git-munkapéldányt
+- Használd az alkalmazás tárhelyét vagy a támogatott eszközmappákat a szükséges tárhely-hozzáféréssel
+- Böngészd, hozd létre, nevezd át és szerkeszd a Markdown-jegyzeteket és más fájlokat, Markdown-előnézettel
+- Nézd át a soronkénti diffeket, és készíts elő egyes fájlokat, vagy vond vissza az előkészítésüket
+- Commitolj helyben, pullold a távoli változásokat, és pushold a commitjaidat
 
-MOBILRA TERVEZVE
-- Gyors Jetpack Compose felület
-- Sötét és világos mód
-- Klónozás az alkalmazás tárhelyére az Android-kompatibilitás érdekében
-- Ingyenes letöltés, egyszeri Teljes hozzáférés alkalmazáson belüli vásárlással a Google Playen
-- Nincsenek hirdetések és előfizetések
+TARTSD KÉZBEN AZ ELŐZMÉNYEKET
+- Hozz létre, válts, vonj össze és törölj ágakat
+- Oldd fel az ütközéseket valamelyik verzióval vagy kézi szerkesztéssel
+- Böngészd a commitokat, nézd át a stash-eket, és kezeld a címkéket
+- Nézd át a romboló műveleteket, mielőtt munkát vetnél el vagy törölnél egy stash-t
+- Nézd át a Git LFS-végpontokat, -átviteleket és -zárolásokat, ha a tárolód használja őket
 
-A GitSync.md fejlesztőknek, íróknak és mindenkinek készült, aki GitHubon tárolt fájlokat kezel Androidon. Privát tárolókhoz jelentkezz be GitHubbal, vagy adj meg egy személyes hozzáférési tokent. A tokeneket az eszközödön, helyben tároljuk.
+SZINKRONIZÁLD AZ OBSIDIAN-SZÉFEDET GITTEL
+Klónozd az Obsidian-széfedet a teljes előzményeivel együtt a GitHubról vagy más Git-szolgáltatótól egy olyan mappába, amelyet az Androidos Obsidian meg tud nyitni. Innen az Obsidian Git bővítmény veheti át a feladatot. A bejelentkezés GitHubbal, SSH-val vagy tokennel működik, terminál és konfigurációs fájlok nélkül. A GitSync.md azt is le tudja állítani, hogy a Git kövesse az Obsidian minden eszközön változó munkaterület-fájljait. Ugyanez működik bármely Markdown-jegyzetmappával: szinkronizáld az eszközeid között olvasható verziókezeléssel. Minden változás egy átnézhető commit, így láthatod, mi és mikor változott.
+
+KAPCSOLÓDJ, AHOGY SZERETNÉL
+Böngészd a GitHub-tárolókat OAuth-tal vagy személyes hozzáférési tokennel. Más támogatott Git-szolgáltatókhoz URL alapján csatlakozhatsz HTTPS-hitelesítő adatokkal vagy SSH-kulcsokkal. A hitelesítő adatok az eszközödön tárolódnak; az SSH-szerverek megbízhatóságát és a különálló LFS-végpontok hozzáférését kifejezetten át kell nézned.
+
+OPCIONÁLIS HÁTTÉRSZINKRONIZÁLÁS
+Válaszd ki, mely tárolók és ágak szinkronizálódhatnak a háttérben, Wi-Fi- és töltési feltételekkel. Az Android dönti el, mikor futnak a háttérfeladatok, és az akkumulátor- vagy hálózati korlátozások késleltethetik őket. A GitHub Push Sync használatához a GitSync.md GitHub App és kompatibilis kapcsolat szükséges; helyi szerkesztések vagy szétvált előzmények esetén előtérben történő átnézésre lehet szükség.
+
+ANDROIDRA KÉSZÜLT
+Világos és sötét téma, adaptív elrendezések telefonokra, táblagépekre és összehajtható eszközökre, valamint helyi Git-műveletek rendszerszintű Git-bináris nélkül. Azok a felhőalapú dokumentumszolgáltatók, amelyek nem biztosítanak írható fájlrendszermappákat, nem használhatók Git-munkapéldányként.
+
+A GitSync.md független alkalmazás, és nem áll kapcsolatban a GitHubbal vagy az Obsidiannal.

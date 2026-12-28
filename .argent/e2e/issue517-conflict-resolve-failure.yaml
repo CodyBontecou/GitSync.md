@@ -1,0 +1,50 @@
+# Issue #517: when a conflict resolution fails, the spinner goes away, Resolve
+# is enabled again, an error is shown and the user's choice is kept. The debug
+# launch argument -UITestConflictResolveFails makes the resolution fail the way
+# an unwritable working-tree file does (a real chmod needs a script, which the
+# runner refuses). After dismissing the error, Resolve is tapped again to prove
+# it is enabled: it opens the confirmation again, and the kept choice means no
+# hunk has to be picked a second time.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale). Never
+# run on a real phone: `-UITestConflictFixture` replaces the app's vault list with a
+# diverged local working copy and a local bare remote under
+# /tmp/syncmd-uitest-fixtures (no network, accounts or personal data). The
+# fixture also skips onboarding, so a fresh install needs nothing by hand.
+# Side effects: resets the fixture area and Documents/conflict-fixture and the
+# app's repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestConflictFixture, -UITestConflictResolveFails, -AppleLanguages, (en), -AppleLocale, en_US]
+  - await: { visible: { id: home.vault.conflict-fixture } }
+  - tap: { id: home.vault.conflict-fixture }
+  - await: { visible: { id: vault.hero.primary }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: "vault.change.notes/shared.md" }
+      timeoutMs: 30000
+  - tap: { id: "vault.change.notes/shared.md" }
+  - await: { visible: { id: conflict.keep.theirs }, timeout: 15000 }
+  - await: { idle: true }
+  - tap: { id: conflict.keep.theirs }
+  - await: { visible: { id: conflict.confirm } }
+  - await: { idle: true }
+  - tap: { id: conflict.confirm }
+  - echo: The failure shows an error
+  - await: { visible: { text: Could not write the resolved file (test failure). }, timeout: 15000 }
+  - tap: { text: OK }
+  - echo: Spinner gone, Resolve is back, and still on the editor
+  - await: { visible: { id: conflict.resolve }, timeout: 10000 }
+  - assert: { hidden: { id: conflict.resolve.busy } }
+  - await: { idle: true }
+  - echo: Resolve is enabled again, and the kept choice lets it confirm straight away
+  - tap: { id: conflict.resolve }
+  - await: { visible: { id: conflict.confirm } }

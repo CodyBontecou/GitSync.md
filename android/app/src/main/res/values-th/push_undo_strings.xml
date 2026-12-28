@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">Push 1 commit แล้ว · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">Push %1$d commit แล้ว</string>
+    <string name="vault_m3_push_undone">เลิกทำ push แล้ว · push commit สำหรับ revert แล้ว</string>
+    <string name="push_undo_error_moved">สาขาเปลี่ยนไปตั้งแต่ commit นั้น จึงเลิกทำที่นี่ไม่ได้</string>
+    <string name="push_undo_error_on_remote">commit นั้นอยู่บน remote แล้ว จึงเลิกทำที่นี่ไม่ได้</string>
+    <string name="push_undo_error_single_parent">เลิกทำได้เฉพาะ commit ที่มี parent เดียว</string>
+    <string name="push_undo_error_no_head">ระบุ HEAD ไม่ได้</string>
+    <string name="push_undo_error_local_changes">บล็อก revert เพื่อปกป้องการแก้ไขในเครื่อง ให้คอมมิต stash หรือทิ้งการเปลี่ยนแปลงก่อน</string>
+    <string name="push_undo_error_conflicts">revert มีข้อขัดแย้ง</string>
+</resources>

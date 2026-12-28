@@ -87,6 +87,9 @@ protocol GitRepositoryProtocol: Sendable {
     func unstage(path: String, oldPath: String?) async throws
     func discardChanges(path: String) async throws
     func discardAllChanges() async throws
+    func resetPreview(to targetSHA: String) async throws -> LocalGitService.ResetPreview
+    func resetCurrentBranch(to targetSHA: String, mode: GitResetMode) async throws
+    func resetToRemote() async throws
     func trackedPaths(matching target: GitUntrackTarget) async throws -> [String]
     func stopTracking(_ target: GitUntrackTarget, authorName: String, authorEmail: String) async throws -> GitUntrackResult
     func commitAndPush(
@@ -113,6 +116,18 @@ protocol GitRepositoryProtocol: Sendable {
 }
 
 extension GitRepositoryProtocol {
+    func resetPreview(to targetSHA: String) async throws -> LocalGitService.ResetPreview {
+        throw LocalGitError.notCloned
+    }
+
+    func resetCurrentBranch(to targetSHA: String, mode: GitResetMode) async throws {
+        throw LocalGitError.notCloned
+    }
+
+    func resetToRemote() async throws {
+        throw LocalGitError.notCloned
+    }
+
     /// Test doubles that never leave a checkout behind HEAD have nothing to finish.
     func finishPendingCheckout() async throws -> PendingCheckoutCompletion {
         PendingCheckoutCompletion(restoredPaths: [], keptLocalPaths: [], remainingStalePaths: [])

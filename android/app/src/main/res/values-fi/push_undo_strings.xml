@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">Lähetetty 1 commit · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">Lähetetty %1$d committia</string>
+    <string name="vault_m3_push_undone">Push peruttu · Revert-commit pushattiin.</string>
+    <string name="push_undo_error_moved">Haara on edennyt tuon commitin jälkeen, joten sitä ei voi kumota täällä.</string>
+    <string name="push_undo_error_on_remote">Commit on jo etäpalvelimella, joten sitä ei voi kumota täällä.</string>
+    <string name="push_undo_error_single_parent">Vain yhden vanhemman commitin voi kumota.</string>
+    <string name="push_undo_error_no_head">HEADia ei voitu selvittää</string>
+    <string name="push_undo_error_local_changes">Revert on estetty paikallisten muokkausten suojaamiseksi. Tee ensin commit tai stash tai hylkää muutokset.</string>
+    <string name="push_undo_error_conflicts">Revertilla on ristiriitoja</string>
+</resources>

@@ -18,9 +18,9 @@ class MarkdownTests(unittest.TestCase):
         self.assertIn('```\ngit status\n\n\n  git diff\n```', result)
 
     def test_lists_and_comparison_tables_remain_structured(self):
-        result = to_markdown('<main><ol><li>Clone</li><li>Pull</li></ol><table><tr><th>App</th><th>Price</th></tr><tr><td>GitSync</td><td>$19.99</td></tr></table></main>', 'https://gitsync.md/')
+        result = to_markdown('<main><ol><li>Clone</li><li>Pull</li></ol><table><tr><th>App</th><th>Price</th></tr><tr><td>GitSync</td><td>$9.99</td></tr></table></main>', 'https://gitsync.md/')
         self.assertIn('1. Clone\n2. Pull', result)
-        self.assertIn('| App | Price |\n| --- | --- |\n| GitSync | $19.99 |', result)
+        self.assertIn('| App | Price |\n| --- | --- |\n| GitSync | $9.99 |', result)
 
     def test_relative_links_resolve_against_the_canonical_document(self):
         result = to_markdown('<main><a href="../privacy">Privacy</a></main>', 'https://gitsync.md/blog/guide')

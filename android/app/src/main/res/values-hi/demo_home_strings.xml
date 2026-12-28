@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">डेमो मोड</string>
+    <string name="m3home_demo_exit">बाहर निकलें</string>
+    <string name="m3home_demo_title">अपने नोट्स के लिए तैयार हैं?</string>
+    <string name="m3home_demo_detail">अपना वॉल्ट GitHub, टोकन या SSH से जोड़ने के लिए डेमो छोड़ें।</string>
+    <string name="m3home_demo_use_own">मेरा अपना रेपो इस्तेमाल करें</string>
+</resources>

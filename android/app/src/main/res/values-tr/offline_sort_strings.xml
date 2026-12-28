@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">Sırala</string>
+    <string name="files_sort_name">Ad</string>
+    <string name="files_sort_created">Oluşturulma Tarihi</string>
+    <string name="files_sort_modified">Değiştirilme Tarihi</string>
+    <string name="files_sort_ascending">Artan</string>
+    <string name="files_sort_descending">Azalan</string>
+    <string name="m3home_offline_queued_op">Sıraya alındı · çevrimiçiyken eşzamanlanır</string>
+    <string name="vault_m3_committed_queued">Commit oluşturuldu · çevrimiçiyken eşzamanlanır · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">Commit oluşturuldu · çevrimiçiyken eşzamanlanır · %1$s</string>
+    <string name="vault_m3_offline_queued">Çevrimdışısınız · %1$s · yeniden çevrimiçi olduğunuzda eşzamanlanır</string>
+    <string name="vault_m3_undo">Geri al</string>
+</resources>

@@ -1,0 +1,51 @@
+# Reset to remote (issue #439). The vault has one local commit ("Local note")
+# and has fetched a remote one ("Remote note"): ahead and behind. The Git tab
+# shows "Reset to origin/<branch>…"; confirming makes the branch match the
+# remote (History shows "Remote note", "Local note" is gone) and the button
+# disappears because the branch is no longer diverged.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). Never run on a real phone: `-UITestGitToolsFixture diverged`
+# replaces the app's vault list. Local file:// remote under
+# /tmp/syncmd-uitest-fixtures; no network, accounts or personal data.
+# Side effects: resets the fixture area and Documents/git-tools-fixture.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, diverged]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.tab.git } }
+  - tap: { id: vault.tab.git }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: gitTab.resetToRemote }
+      timeoutMs: 10000
+  - tap: { id: gitTab.resetToRemote }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: reset.confirm }
+      timeoutMs: 8000
+  - assert: { hidden: { id: reset.mode.soft } }
+  - await: { idle: true }
+  - tap: { id: reset.confirm }
+  - await: { hidden: { id: reset.confirm }, timeout: 20000 }
+  - echo: No longer diverged, so the button is gone
+  - await: { hidden: { id: gitTab.resetToRemote }, timeout: 10000 }
+  # The cover is still dismissing when the confirm button hides; a tap now
+  # can be swallowed.
+  - await: { visible: { id: vault.tab.history } }
+  - await: { idle: true }
+  - tap: { id: vault.tab.history }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: history.commit.Remote-note }
+      timeoutMs: 20000
+  - assert: { hidden: { id: history.commit.Local-note } }

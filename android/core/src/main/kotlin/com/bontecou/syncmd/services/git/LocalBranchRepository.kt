@@ -6,6 +6,7 @@ import com.bontecou.syncmd.data.models.MergeResult
 import com.bontecou.syncmd.data.models.MergeStrategy
 import com.bontecou.syncmd.data.models.MergeType
 import com.bontecou.syncmd.domain.repository.BranchRepository
+import org.eclipse.jgit.api.CreateBranchCommand
 import org.eclipse.jgit.api.Git
 import org.eclipse.jgit.api.ListBranchCommand
 import org.eclipse.jgit.api.MergeCommand
@@ -120,6 +121,47 @@ class LocalBranchRepository(private val authorResolver: RepositoryAuthorResolver
                     CheckoutProtection.requireClean(git, "switch branch")
                     check((git.repository.resolve("refs/heads/$name") ?: git.repository.resolve(name)) == target) { "Target branch changed. Refresh and review again." }
                     git.checkout().setName(name).call()
+                    com.bontecou.syncmd.services.git.lfs.LfsCheckout.finish(git.repository, "Branch switched", tokenProvider, credentialResolver)?.let {
+                        throw com.bontecou.syncmd.services.git.lfs.LfsCheckoutIncompleteException(it)
+                    }
+                    Result.success(Unit)
+                }
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
+
+    override suspend fun checkoutRemoteBranch(repoPath: String, remoteBranch: String): Result<Unit> =
+        RepositoryOperationCoordinator.withRepository(repoPath, com.bontecou.syncmd.services.diagnostics.DiagnosticOperation.BRANCH) {
+            try {
+                com.bontecou.syncmd.services.git.lfs.GitLfs.open(File(repoPath)).use { git ->
+                    val remote = remoteBranch.substringBefore('/', "")
+                    val name = remoteBranch.substringAfter('/', "")
+                    require(remote.isNotEmpty() && name.isNotEmpty()) { "Not a remote branch: $remoteBranch" }
+                    val repo = git.repository
+                    val remoteRef = "refs/remotes/$remote/$name"
+                    val remoteTip = repo.resolve(remoteRef) ?: error("Cannot resolve branch: $remoteBranch")
+                    CheckoutProtection.requireClean(git, "switch branch")
+                    val before = CheckoutProtection.snapshot(git)
+                    val existing = repo.resolve("refs/heads/$name")
+                    val target = existing ?: remoteTip
+                    CheckoutProtection.protectTree(git, target)
+                    CheckoutProtection.verify(git, before)
+                    CheckoutProtection.requireClean(git, "switch branch")
+                    check(repo.resolve("refs/heads/$name") == existing && repo.resolve(remoteRef) == remoteTip) { "Target branch changed. Refresh and review again." }
+                    var created = false
+                    if (existing == null) {
+                        git.branchCreate().setName(name).setStartPoint(remoteRef)
+                            .setUpstreamMode(CreateBranchCommand.SetupUpstreamMode.TRACK).call()
+                        created = true
+                    }
+                    try {
+                        git.checkout().setName(name).call()
+                    } catch (e: Exception) {
+                        // Don't leave a half-made local branch behind when the checkout itself failed.
+                        if (created && repo.branch != name) runCatching { git.branchDelete().setBranchNames(name).setForce(true).call() }
+                        throw e
+                    }
                     com.bontecou.syncmd.services.git.lfs.LfsCheckout.finish(git.repository, "Branch switched", tokenProvider, credentialResolver)?.let {
                         throw com.bontecou.syncmd.services.git.lfs.LfsCheckoutIncompleteException(it)
                     }
