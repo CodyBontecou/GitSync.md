@@ -12,18 +12,18 @@ playPublisher = "3.12.1"
 testRetry = "1.6.6"
 
 # Jetpack
-androidx-core = "1.20.0"
+androidx-core = "1.12.0"
 androidx-appcompat = "1.8.0"
 androidx-activity = "1.8.0"
 androidx-lifecycle = "2.6.2"
-androidx-navigation = "2.10.2"
+androidx-navigation = "2.7.5"
 androidx-compose-bom = "2025.05.01"
-androidx-hilt-navigation = "1.4.0"
+androidx-hilt-navigation = "1.1.0"
 androidx-test-ext-junit = "1.1.5"
 androidx-test-espresso = "3.5.1"
 
 # Hilt DI
-hilt = "2.61"
+hilt = "2.57.2"
 
 # Material
 material = "1.14.0"
