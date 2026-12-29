@@ -35,6 +35,12 @@ enum MarketingCapture {
         ProcessInfo.processInfo.arguments.contains("-UITestConflictFixture")
     }
 
+    /// Obsidian connection confirmation slice: a signed-in GitHub vault with a
+    /// pending handoff request. See `UITestObsidianConnectFixture`.
+    static var isObsidianConnectFixtureActive: Bool {
+        ProcessInfo.processInfo.arguments.contains("-UITestObsidianConnectFixture")
+    }
+
     /// Local-only Git Tools regression scenarios, rebuilt on each launch.
     static var gitToolsUITestScenario: String? {
         value(for: "-UITestGitToolsFixture")
@@ -62,7 +68,7 @@ enum MarketingCapture {
         sshHostKeyFixtureMode != nil
             || isActive || isFileBrowserUITestActive
             || isUITestCloneFixtureActive || isUITestConflictFixtureActive
-            || gitToolsUITestScenario != nil
+            || gitToolsUITestScenario != nil || isObsidianConnectFixtureActive
     }
 
     private static func value(for key: String) -> String? {
@@ -334,6 +340,10 @@ enum MarketingDemoSeeder {
         }
         if MarketingCapture.isUITestConflictFixtureActive {
             seedUITestConflictFixture(into: state)
+            return
+        }
+        if MarketingCapture.isObsidianConnectFixtureActive {
+            UITestObsidianConnectFixture.seed(into: state)
             return
         }
         if let mode = MarketingCapture.sshHostKeyFixtureMode {
