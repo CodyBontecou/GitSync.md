@@ -8668,6 +8668,18 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(auth.value.first ?? nil, expected)
     }
 
+    func testGitLFSHTTPSEndpointOnSSHOriginNeedsApproval() throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://github.com/example/vault.git/info/lfs")
+        try "[remote \"origin\"]\n\turl = git@github.com:example/vault.git\n"
+            .write(to: fixture.repo.appendingPathComponent(".git/config"), atomically: true, encoding: .utf8)
+        XCTAssertNotNil(GitLFSService.endpointNeedingApproval(localURL: fixture.repo))
+    }
+
+    func testGitLFSConfiguredEndpointOnDifferentPortNeedsApproval() throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://github.com:8443/example/vault.git/info/lfs")
+        XCTAssertNotNil(GitLFSService.endpointNeedingApproval(localURL: fixture.repo))
+    }
+
     func testGitLFSEndpointNeedingApprovalDetection() throws {
         let foreign = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
         XCTAssertNotNil(GitLFSService.endpointNeedingApproval(localURL: foreign.repo))
