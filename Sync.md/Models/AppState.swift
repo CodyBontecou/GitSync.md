@@ -480,6 +480,10 @@ final class AppState {
         let vaultName: String
     }
     var pendingObsidianConnection: PendingObsidianConnection? = nil
+    #if DEBUG
+    /// UI-test evidence only: the last callback status sent to Obsidian.
+    var obsidianCallbackDebugStatus = "none"
+    #endif
     @ObservationIgnored var syncStateRuntime = SyncStateRuntime()
 
     // MARK: - Dependencies
@@ -3106,6 +3110,9 @@ final class AppState {
         callback.queryItems = [URLQueryItem(name: "vault", value: vaultName),
                                URLQueryItem(name: "requestID", value: requestID),
                                URLQueryItem(name: "status", value: status)]
+        #if DEBUG
+        obsidianCallbackDebugStatus = status
+        #endif
         if let callbackURL = callback.url { UIApplication.shared.open(callbackURL) }
     }
 

@@ -1,0 +1,39 @@
+# Declining the Obsidian connection prompt. Opening syncmd://obsidian/connect
+# for a signed-in GitHub vault must show "Connect Obsidian?"; Cancel must export
+# no credentials (no response.json in the vault's .git/gitsync-obsidian) and must
+# not open the obsidian:// callback (callback status stays "none").
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). The `-UITestObsidianConnectFixture` launch argument replaces the app's
+# vault list with one sample vault, a placeholder token, a pending handoff
+# request and a throwaway recipient key; no network, accounts or personal data.
+# The evidence line at the bottom of the screen exists in DEBUG builds only.
+# Side effects: resets /tmp/syncmd-uitest-fixtures and the app's
+# Documents/obsidian-connect-fixture folder and repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestObsidianConnectFixture]
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { text: "obsidian-callback=none response=false" }
+      timeoutMs: 20000
+  - echo: Open the connect link; expect the confirmation alert
+  - tool: open-url
+    args: { url: "syncmd://obsidian/connect?repoID=0B51D1A0-0000-4000-8000-00000000A001&vault=Notes&requestID=0B51D1A0-0000-4000-8000-00000000B002" }
+  - await: { visible: { text: Connect Obsidian? } }
+  - await: { idle: true }
+  - echo: Cancel; expect no response file and no callback
+  - tap: { text: Cancel, within: { text: Connect Obsidian? } }
+  - await: { hidden: { text: Connect Obsidian? } }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { text: "obsidian-callback=none response=false" }
+      timeoutMs: 8000

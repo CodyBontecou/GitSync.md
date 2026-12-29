@@ -22,6 +22,19 @@ struct ContentView: View {
             }
         }
         .opacity(showContent ? 1 : 0)
+        #if DEBUG
+        .overlay(alignment: .bottom) {
+            if MarketingCapture.isObsidianConnectFixtureActive {
+                // Evidence for the e2e test: callback status and whether the
+                // encrypted response file exists in the fixture vault.
+                Text(verbatim: "obsidian-callback=\(state.obsidianCallbackDebugStatus) response=\(UITestObsidianConnectFixture.responseExists(state))")
+                    .font(.caption2)
+                    .padding(4)
+                    .allowsHitTesting(false)
+                    .accessibilityIdentifier("e2e.obsidian.evidence")
+            }
+        }
+        #endif
         .overlay(alignment: .top) {
             if state.isBackgroundSyncing {
                 BackgroundSyncBanner(repositoryCount: state.backgroundSyncRepoCount)
