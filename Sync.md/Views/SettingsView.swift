@@ -706,6 +706,7 @@ struct SettingsView: View {
                     .foregroundStyle(Tide.inkFaint)
                     .padding(.horizontal, 18)
                     .padding(.vertical, 12)
+                    .e2eIdentifier("lfsEndpoint.info")
                 rowSeparator
                 settingsInputRow(label: String(localized: "Username")) {
                     TextField("Optional", text: $lfsEndpointUsername)
@@ -730,12 +731,14 @@ struct SettingsView: View {
                         lfsEndpointPassword = ""
                         lfsApprovalRevision += 1
                     }
+                    .e2eIdentifier(approved ? "lfsEndpoint.update" : "lfsEndpoint.approve")
                     if approved {
                         Spacer()
                         Button(String(localized: "Revoke"), role: .destructive) {
                             GitLFSEndpointApprovalStore.shared.revoke(endpoint, repository: repoURL)
                             lfsApprovalRevision += 1
                         }
+                        .e2eIdentifier("lfsEndpoint.revoke")
                     }
                 }
                 .padding(.horizontal, 18)
