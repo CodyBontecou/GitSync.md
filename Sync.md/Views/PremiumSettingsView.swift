@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Background Sync management surface (Tide). Off: a dark "Sync while you
 /// sleep." pitch around the real opt-in toggle. On: grouped cards for the
@@ -13,6 +14,8 @@ struct PremiumSettingsView: View {
     @State private var automaticPushConfirmation = false
     @State private var showUpgrade = false
     @State private var appeared = false
+    @State private var blocker: BackgroundSyncBlocker?
+    @Environment(\.scenePhase) private var scenePhase
 
     private var isOn: Bool { runtime.automaticallySyncAllRepositories }
     private var runStore: BackgroundSyncRunStore { .shared }
@@ -27,6 +30,12 @@ struct PremiumSettingsView: View {
                             crashPausedCard
                                 .padding(.top, 18)
                         }
+                        if let blocker {
+                            blockerCard(blocker)
+                                .padding(.top, 18)
+                        }
+                        lastRunCard
+                            .padding(.top, 18)
                         actionsCard
                             .padding(.top, 18)
                         actionsFinePrint
@@ -62,6 +71,10 @@ struct PremiumSettingsView: View {
                 }
             }
             .task { await runtime.prepareForSettings() }
+            .onAppear { blocker = BackgroundSyncBlocker.currentSystemBlocker }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { blocker = BackgroundSyncBlocker.currentSystemBlocker }
+            }
             .opacity(appeared ? 1 : 0)
             .sheet(isPresented: $showUpgrade) { BackgroundSyncUpgradeSheet() }
             .overlay {
@@ -494,6 +507,66 @@ struct PremiumSettingsView: View {
             .padding(.top, 4)
         }
         .padding(.top, 24)
+    }
+
+    // MARK: - System blockers and last run (issue #518)
+
+    private func blockerCard(_ blocker: BackgroundSyncBlocker) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(blocker.title, systemImage: "exclamationmark.triangle.fill")
+                .font(TideFont.sans(15, .semibold, relativeTo: .subheadline))
+                .foregroundStyle(Tide.ahead)
+            Text(blocker.explanation)
+                .font(TideFont.sans(13, relativeTo: .footnote))
+                .foregroundStyle(Tide.inkMid)
+                .fixedSize(horizontal: false, vertical: true)
+            if blocker.canOpenSettings {
+                BSecondaryButton(title: String(localized: "Open Settings"), isDisabled: false) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        UIApplication.shared.open(url)
+                    }
+                }
+                .accessibilityIdentifier("backgroundSync.openSystemSettings")
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Tide.radiusCard, style: .continuous).fill(Tide.card))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("backgroundSync.blocker")
+        .padding(.horizontal, Tide.gutter)
+    }
+
+    private var lastRunCard: some View {
+        let run = runStore.lastBackgroundRun
+        return VStack(alignment: .leading, spacing: 6) {
+            Text(String(localized: "Last background run"))
+                .font(TideFont.sans(13, .semibold, relativeTo: .footnote))
+                .foregroundStyle(Tide.inkMid)
+            if let run {
+                Text(run.date.formatted(.relative(presentation: .named)))
+                    .font(TideFont.sans(15, .semibold, relativeTo: .subheadline))
+                    .foregroundStyle(Tide.ink)
+                Text(run.resultDescription)
+                    .font(TideFont.sans(13, relativeTo: .footnote))
+                    .foregroundStyle(run.tint == .error ? Tide.danger : Tide.inkMid)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else {
+                Text(String(localized: "None yet"))
+                    .font(TideFont.sans(15, .semibold, relativeTo: .subheadline))
+                    .foregroundStyle(Tide.ink)
+                Text(String(localized: "iOS decides when to run GitSync.md in the background, so your vault may not be current. Opening the app always catches up."))
+                    .font(TideFont.sans(13, relativeTo: .footnote))
+                    .foregroundStyle(Tide.inkMid)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Tide.radiusCard, style: .continuous).fill(Tide.card))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("backgroundSync.lastRun")
+        .padding(.horizontal, Tide.gutter)
     }
 
     // MARK: - Paused after a crash (issue #111)
