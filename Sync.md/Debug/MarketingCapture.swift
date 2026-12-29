@@ -35,6 +35,12 @@ enum MarketingCapture {
         ProcessInfo.processInfo.arguments.contains("-UITestConflictFixture")
     }
 
+    /// Obsidian connection confirmation slice: a signed-in GitHub vault with a
+    /// pending handoff request. See `UITestObsidianConnectFixture`.
+    static var isObsidianConnectFixtureActive: Bool {
+        ProcessInfo.processInfo.arguments.contains("-UITestObsidianConnectFixture")
+    }
+
     /// Local-only Git Tools regression scenarios, rebuilt on each launch.
     static var gitToolsUITestScenario: String? {
         value(for: "-UITestGitToolsFixture")
@@ -62,7 +68,7 @@ enum MarketingCapture {
         sshHostKeyFixtureMode != nil
             || isActive || isFileBrowserUITestActive
             || isUITestCloneFixtureActive || isUITestConflictFixtureActive
-            || gitToolsUITestScenario != nil
+            || gitToolsUITestScenario != nil || isObsidianConnectFixtureActive
     }
 
     private static func value(for key: String) -> String? {
@@ -334,6 +340,10 @@ enum MarketingDemoSeeder {
         }
         if MarketingCapture.isUITestConflictFixtureActive {
             seedUITestConflictFixture(into: state)
+            return
+        }
+        if MarketingCapture.isObsidianConnectFixtureActive {
+            UITestObsidianConnectFixture.seed(into: state)
             return
         }
         if let mode = MarketingCapture.sshHostKeyFixtureMode {
@@ -693,6 +703,15 @@ enum MarketingDemoSeeder {
             files[workspacePath] = Data("{\n  \"active\": \"README.md\"\n}\n".utf8)
         }
 
+        // Git LFS endpoint approval: the repository's .lfsconfig names a server
+        // that is not its origin; the remote's next commit adds an LFS pointer.
+        let isLFSEndpoint = scenario == "lfs-endpoint"
+        if isLFSEndpoint {
+            files[".lfsconfig"] = Data("[lfs]\n\turl = https://lfs.example.invalid/sample\n".utf8)
+            // Every run starts with the endpoint not approved.
+            GitLFSEndpointApprovalStore.shared.revoke(URL(string: "https://lfs.example.invalid/sample")!, repository: vaultURL)
+        }
+
         do {
             try UITestGitFixtures.resetFixtureArea()
             try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Base state")
@@ -707,7 +726,12 @@ enum MarketingDemoSeeder {
                 )
             }
             if scenario == "behind" || scenario == "diverged" || scenario == "checkout-incomplete"
-                || scenario == "detached-head" || scenario == "stale-worktree" || scenario == "checkout-partial" {
+                || scenario == "detached-head" || scenario == "stale-worktree" || scenario == "checkout-partial"
+                || isLFSEndpoint {
+                if isLFSEndpoint {
+                    let sample = Data("sample lfs object\n".utf8)
+                    files["Manual.pdf"] = Data(GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: sample), size: Int64(sample.count)).serializedString.utf8)
+                }
                 files["notes/hello.md"] = Data("# Hello\n\nUpdated remote note.\n".utf8)
                 if scenario == "checkout-partial" {
                     files["README.md"] = Data("# Git Tools Fixture\n\nUpdated remote readme.\n".utf8)
@@ -788,7 +812,7 @@ enum MarketingDemoSeeder {
             let syncState: RepoSyncState
             switch scenario {
             case "ahead", "ahead-dirty": syncState = .ahead
-            case "behind", "checkout-incomplete", "checkout-partial", "detached-head", "incoming-untrack": syncState = .behind
+            case "behind", "lfs-endpoint", "checkout-incomplete", "checkout-partial", "detached-head", "incoming-untrack": syncState = .behind
             case "diverged": syncState = .diverged
             default: syncState = .upToDate
             }

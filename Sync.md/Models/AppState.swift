@@ -472,6 +472,18 @@ final class AppState {
     var backgroundStopReasons: [UUID: RepoAssistAttention] = [:]
     /// Set to open a vault from Home banners, toasts and state rows.
     var vaultNavigationRequest: UUID? = nil
+    /// An Obsidian connection request waiting for the user's approval. Credentials
+    /// are exported only after `approvePendingObsidianConnection()`.
+    struct PendingObsidianConnection: Equatable {
+        let url: URL
+        let repoName: String
+        let vaultName: String
+    }
+    var pendingObsidianConnection: PendingObsidianConnection? = nil
+    #if DEBUG
+    /// UI-test evidence only: the last callback status sent to Obsidian.
+    var obsidianCallbackDebugStatus = "none"
+    #endif
     @ObservationIgnored var syncStateRuntime = SyncStateRuntime()
 
     // MARK: - Dependencies
@@ -3022,6 +3034,33 @@ final class AppState {
     /// Handles only the companion's fixed protocol. Callback URLs contain no
     /// credentials or caller-selected destination; results stay in the vault.
     func handleObsidianConnection(_ url: URL) {
+        // /connect releases an encrypted credential, so it never runs straight
+        // from a URL: the user must confirm it first.
+        if url.scheme == "syncmd", url.host == "obsidian", url.path == "/connect" {
+            guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return }
+            let items = components.queryItems ?? []
+            guard Set(items.map(\.name)).count == items.count else { return }
+            let params = Dictionary(uniqueKeysWithValues: items.map { ($0.name, $0.value ?? "") })
+            guard let id = params["repoID"].flatMap(UUID.init(uuidString:)),
+                  let vaultName = params["vault"], !vaultName.isEmpty, vaultName.count <= 255,
+                  let repo = repo(id: id) else { return }
+            pendingObsidianConnection = PendingObsidianConnection(url: url, repoName: repo.displayName, vaultName: vaultName)
+            return
+        }
+        performObsidianConnection(url)
+    }
+
+    func approvePendingObsidianConnection() {
+        guard let pending = pendingObsidianConnection else { return }
+        pendingObsidianConnection = nil
+        performObsidianConnection(pending.url)
+    }
+
+    func declinePendingObsidianConnection() {
+        pendingObsidianConnection = nil
+    }
+
+    private func performObsidianConnection(_ url: URL) {
         guard url.scheme == "syncmd", url.host == "obsidian", ["/connect", "/prepare"].contains(url.path),
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return }
         let items = components.queryItems ?? []
@@ -3071,6 +3110,9 @@ final class AppState {
         callback.queryItems = [URLQueryItem(name: "vault", value: vaultName),
                                URLQueryItem(name: "requestID", value: requestID),
                                URLQueryItem(name: "status", value: status)]
+        #if DEBUG
+        obsidianCallbackDebugStatus = status
+        #endif
         if let callbackURL = callback.url { UIApplication.shared.open(callbackURL) }
     }
 
