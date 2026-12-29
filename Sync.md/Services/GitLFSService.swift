@@ -1063,6 +1063,7 @@ final class GitLFSService: @unchecked Sendable {
     private let transport: GitLFSHTTPTransport
     private let sshAuthenticator: GitLFSSSHAuthenticator?
     private let fileManager: FileManager
+    private let endpointApprovals: GitLFSEndpointApprovalStore
     private let now: @Sendable () -> Date
     private let beforeReplacement: (@Sendable (String) -> Void)?
     private var accessCache: [GitLFSOperation: GitLFSAccess] = [:]
@@ -1073,9 +1074,11 @@ final class GitLFSService: @unchecked Sendable {
         transport: GitLFSHTTPTransport = URLSession.shared,
         sshAuthenticator: GitLFSSSHAuthenticator? = GitLFSCitadelSSHAuthenticator(),
         fileManager: FileManager = .default,
+        endpointApprovals: GitLFSEndpointApprovalStore = .shared,
         now: @escaping @Sendable () -> Date = Date.init,
         beforeReplacement: (@Sendable (String) -> Void)? = nil
     ) {
+        self.endpointApprovals = endpointApprovals
         self.localURL = localURL
         self.credentials = credentials
         self.transport = transport
@@ -1095,7 +1098,7 @@ final class GitLFSService: @unchecked Sendable {
             try await downloadObjects(missingPointers)
         }
 
-        PullBreadcrumbs.stage("LFS checkout", repositoryPath: localURL.path)
+        PullBreadcrumbs.advance("LFS checkout", repositoryPath: localURL.path)
         var checkedOut = 0
         var cleanCacheRecords: [GitLFSCleanStatusCacheStore.FileRecord] = []
         for item in discovered {
@@ -1349,7 +1352,7 @@ final class GitLFSService: @unchecked Sendable {
     /// request, so a background run that runs out of time keeps its bytes
     /// for the next run instead of starting over (issue #353).
     private func downloadObjects(_ pointers: [GitLFSPointer]) async throws {
-        PullBreadcrumbs.stage("LFS download", repositoryPath: localURL.path)
+        PullBreadcrumbs.advance("LFS download", repositoryPath: localURL.path)
         let ordered = pointers.sorted { ($0.size, $0.oid) < ($1.size, $1.oid) }
         let progress = GitLFSDownloadProgress(
             path: localURL.path,
@@ -1452,7 +1455,7 @@ final class GitLFSService: @unchecked Sendable {
             writer.close()
         }
 
-        PullBreadcrumbs.stage("LFS checksum", repositoryPath: localURL.path)
+        PullBreadcrumbs.advance("LFS checksum", repositoryPath: localURL.path)
         let verified = try GitLFSPointer.sha256HexAndSize(forFileAt: partialURL)
         guard verified.size == pointer.size, verified.oid == pointer.oid else {
             try? fileManager.removeItem(at: partialURL)
@@ -1640,6 +1643,10 @@ final class GitLFSService: @unchecked Sendable {
     }
 
     private func configuredLFSURL() -> URL? {
+        Self.configuredLFSURL(localURL: localURL)
+    }
+
+    private static func configuredLFSURL(localURL: URL) -> URL? {
         for url in [
             localURL.appendingPathComponent(".lfsconfig"),
             localURL.appendingPathComponent(".git/config")
@@ -1656,7 +1663,48 @@ final class GitLFSService: @unchecked Sendable {
         guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else {
             throw LocalGitError.lfsFailed(String(localized: "Configured Git LFS URL must be HTTP(S) for this build: \(url.absoluteString)"))
         }
-        return GitLFSAccess(href: lfsBaseURL(from: url), headers: basicAuthHeaders())
+        let base = lfsBaseURL(from: url)
+        if Self.isSameOriginAsRemote(base, localURL: localURL) {
+            return GitLFSAccess(href: base, headers: basicAuthHeaders())
+        }
+        // A repository-supplied endpoint is untrusted: never attach the saved
+        // credentials, and make no request until the user approves it.
+        guard endpointApprovals.isApproved(base, repository: localURL) else {
+            throw LocalGitError.lfsEndpointApprovalRequired(Self.endpointKey(base))
+        }
+        // Only credentials the user entered for this exact endpoint are sent.
+        var headers: [String: String] = [:]
+        if let entered = endpointApprovals.credentials(for: base, repository: localURL) {
+            let token = Data("\(entered.username):\(entered.password)".utf8).base64EncodedString()
+            headers["Authorization"] = "Basic \(token)"
+        }
+        return GitLFSAccess(href: base, headers: headers)
+    }
+
+    /// The repository-configured LFS endpoint when it is not the origin's own
+    /// HTTPS server (so it needs the user's approval), else nil.
+    static func endpointNeedingApproval(localURL: URL) -> URL? {
+        guard let configured = configuredLFSURL(localURL: localURL),
+              let scheme = configured.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              !isSameOriginAsRemote(configured, localURL: localURL) else { return nil }
+        return configured
+    }
+
+    private static func isSameOriginAsRemote(_ url: URL, localURL: URL) -> Bool {
+        // scp-style and ssh remotes don't parse as URLs with an https scheme, so
+        // an https LFS endpoint on an SSH origin always needs approval.
+        guard let remote = gitConfigValue(fileURL: localURL.appendingPathComponent(".git/config"), section: "remote \"origin\"", key: "url"),
+              let remoteURL = URL(string: remote.trimmingCharacters(in: .whitespacesAndNewlines)),
+              remoteURL.scheme?.lowercased() == "https" else { return false }
+        return url.scheme?.lowercased() == "https" && endpointKey(url) == endpointKey(remoteURL)
+    }
+
+    /// `scheme://host:port` with the scheme's default port made explicit.
+    static func endpointKey(_ url: URL) -> String {
+        let scheme = url.scheme?.lowercased() ?? ""
+        let host = url.host?.lowercased() ?? ""
+        let port = url.port ?? (scheme == "https" ? 443 : scheme == "http" ? 80 : 0)
+        return "\(scheme)://\(host):\(port)"
     }
 
     private func originRemoteURL() -> String? {
@@ -2395,5 +2443,68 @@ extension GitLFSService {
         let path = fileURL.standardizedFileURL.path
         if path == rootPath { return "" }
         return String(path.dropFirst(rootPath.count + 1))
+    }
+}
+
+
+/// Per-repository approvals for Git LFS endpoints that differ from the
+/// repository's own origin. Stored in app preferences, outside the working
+/// copy, so a repository cannot approve its own endpoint. Approved endpoints
+/// never receive the repository's saved credentials.
+final class GitLFSEndpointApprovalStore: @unchecked Sendable {
+    static let shared = GitLFSEndpointApprovalStore(defaults: .standard)
+
+    private let defaults: UserDefaults
+    private let lock = NSLock()
+    private let storageKey = "gitLFSApprovedEndpoints"
+
+    init(defaults: UserDefaults) {
+        self.defaults = defaults
+    }
+
+    func isApproved(_ endpoint: URL, repository: URL) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return load().contains(entry(endpoint, repository))
+    }
+
+    func approve(_ endpoint: URL, repository: URL, username: String = "", password: String = "") {
+        lock.lock(); defer { lock.unlock() }
+        var all = load()
+        all.insert(entry(endpoint, repository))
+        defaults.set(Array(all), forKey: storageKey)
+        let user = username.trimmingCharacters(in: .whitespacesAndNewlines)
+        if user.isEmpty || password.isEmpty {
+            KeychainService.delete(key: credentialKey(endpoint, repository))
+        } else {
+            KeychainService.save(key: credentialKey(endpoint, repository), value: "\(user)\n\(password)")
+        }
+    }
+
+    func revoke(_ endpoint: URL, repository: URL) {
+        lock.lock(); defer { lock.unlock() }
+        var all = load()
+        all.remove(entry(endpoint, repository))
+        defaults.set(Array(all), forKey: storageKey)
+        KeychainService.delete(key: credentialKey(endpoint, repository))
+    }
+
+    /// Credentials the user entered for this endpoint (never the repository's saved ones).
+    func credentials(for endpoint: URL, repository: URL) -> (username: String, password: String)? {
+        lock.lock(); defer { lock.unlock() }
+        guard let stored = KeychainService.load(key: credentialKey(endpoint, repository)),
+              let split = stored.firstIndex(of: "\n") else { return nil }
+        return (String(stored[..<split]), String(stored[stored.index(after: split)...]))
+    }
+
+    private func credentialKey(_ endpoint: URL, _ repository: URL) -> String {
+        "lfs-endpoint:" + entry(endpoint, repository)
+    }
+
+    private func load() -> Set<String> {
+        Set(defaults.stringArray(forKey: storageKey) ?? [])
+    }
+
+    private func entry(_ endpoint: URL, _ repository: URL) -> String {
+        "\(repository.standardizedFileURL.path)\n\(GitLFSService.endpointKey(endpoint))"
     }
 }

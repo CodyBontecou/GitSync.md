@@ -43,6 +43,23 @@ enum PullBreadcrumbs {
     }()
     #endif
 
+    /// Moves an existing breadcrumb for `repositoryPath` to `stage`. Does
+    /// nothing when no pull has started one, so LFS work that runs outside a
+    /// pull (downloading a single file) never leaves a breadcrumb behind.
+    static func advance(_ stage: String, repositoryPath: String, fileURL: URL = defaultFileURL, now: Date = Date()) {
+        lock.lock()
+        var records = load(fileURL)
+        guard records[repositoryPath] != nil else { lock.unlock(); return }
+        records[repositoryPath] = Record(repositoryPath: repositoryPath, stage: stage, date: now)
+        save(records, to: fileURL)
+        lock.unlock()
+        #if DEBUG
+        if fileURL == defaultFileURL, stage == debugKillStage {
+            kill(getpid(), SIGKILL)
+        }
+        #endif
+    }
+
     /// The pull finished (successfully or with an error it reported itself).
     static func end(repositoryPath: String, fileURL: URL = defaultFileURL) {
         lock.lock(); defer { lock.unlock() }

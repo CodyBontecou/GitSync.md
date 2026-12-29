@@ -708,6 +708,15 @@ enum MarketingDemoSeeder {
             files[workspacePath] = Data("{\n  \"active\": \"README.md\"\n}\n".utf8)
         }
 
+        // Git LFS endpoint approval: the repository's .lfsconfig names a server
+        // that is not its origin; the remote's next commit adds an LFS pointer.
+        let isLFSEndpoint = scenario == "lfs-endpoint"
+        if isLFSEndpoint {
+            files[".lfsconfig"] = Data("[lfs]\n\turl = https://lfs.example.invalid/sample\n".utf8)
+            // Every run starts with the endpoint not approved.
+            GitLFSEndpointApprovalStore.shared.revoke(URL(string: "https://lfs.example.invalid/sample")!, repository: vaultURL)
+        }
+
         do {
             // `-UITestKeepFixture 1` reuses the vault and remote an earlier
             // launch built, so a test can relaunch after the app was killed
@@ -732,7 +741,12 @@ enum MarketingDemoSeeder {
                     )
                 }
                 if scenario == "behind" || scenario == "diverged" || scenario == "checkout-incomplete"
-                    || scenario == "detached-head" || scenario == "stale-worktree" || scenario == "checkout-partial" {
+                    || scenario == "detached-head" || scenario == "stale-worktree" || scenario == "checkout-partial"
+                    || isLFSEndpoint {
+                    if isLFSEndpoint {
+                        let sample = Data("sample lfs object\n".utf8)
+                        files["Manual.pdf"] = Data(GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: sample), size: Int64(sample.count)).serializedString.utf8)
+                    }
                     files["notes/hello.md"] = Data("# Hello\n\nUpdated remote note.\n".utf8)
                     if scenario == "checkout-partial" {
                         files["README.md"] = Data("# Git Tools Fixture\n\nUpdated remote readme.\n".utf8)
@@ -815,7 +829,7 @@ enum MarketingDemoSeeder {
             let syncState: RepoSyncState
             switch scenario {
             case "ahead", "ahead-dirty": syncState = .ahead
-            case "behind", "checkout-incomplete", "checkout-partial", "detached-head", "incoming-untrack": syncState = .behind
+            case "behind", "lfs-endpoint", "checkout-incomplete", "checkout-partial", "detached-head", "incoming-untrack": syncState = .behind
             case "diverged": syncState = .diverged
             default: syncState = .upToDate
             }
