@@ -1,0 +1,41 @@
+# Smoke test for the WorkManager 2.12.0, appcompat 1.8.0 and material 1.14.0 bumps (dependabot
+# PR #538): the DEBUG app launches (Hilt + WorkManager initialisation, no crash), the main screens
+# render, and on a fresh install the Background Sync row in Settings opens the upgrade page
+# (`upgrade-screen`), not `background-screen`, because Background Sync is off until a user reviews
+# a repository and turns it on (AppShell.kt, FileNavigationTest.kt backgroundSyncRoute...).
+# There is no debug hook that turns it on, so this test does NOT prove scheduling. Scheduling and
+# constraints on WorkManager 2.12.0 are covered by the instrumented BackgroundSyncSchedulerTest
+# (real WorkManager and the production Hilt worker; asserts the periodic request's constraints).
+#
+# Prerequisites: the DEBUG build (com.bontecou.syncmd.debug) on an Android emulator or device,
+# English locale. The debug-only fixture link `syncmd://qa-fixture/demo-home` (debug manifest only)
+# finishes onboarding and resets the vault list to the on-device sample vault; it is state setup.
+#
+# Side effects: none beyond the sample vault; no account, network or personal data.
+# Coordinate exceptions: none.
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Restart the GitSync.md debug build
+  - launch: com.bontecou.syncmd.debug
+  - echo: Debug fixture (state setup) finishes onboarding and opens the sample vault. Expect the vault screen
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home
+  - await: { visible: { id: vault-title }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Back to the vault list. Expect the Settings button
+  - tap: { text: Back }
+  - await: { visible: { id: open-settings }, timeout: 10000 }
+  - echo: Open Settings. Expect the Settings screen
+  - tap: { id: open-settings }
+  - await: { visible: { id: settings-title }, timeout: 10000 }
+  - await: { idle: true }
+  - echo: Open Background Sync while it is off. Expect the upgrade page, not the Background Sync screen
+  - scroll-to: { target: { id: settings-background-sync } }
+  - tap: { id: settings-background-sync }
+  - await: { visible: { id: upgrade-screen }, timeout: 15000 }
+  - await: { idle: true }
+  - assert: { hidden: { id: background-screen } }
+  - assert: { visible: { id: upgrade-turn-on } }
