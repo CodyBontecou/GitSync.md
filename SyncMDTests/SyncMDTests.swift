@@ -8574,6 +8574,83 @@ final class SyncMDTests: XCTestCase {
         XCTAssertFalse(attributes.isLockable(path: "README.md"))
     }
 
+    private func makeLFSEndpointFixture(lfsURL: String) throws -> (repo: URL, pointer: GitLFSPointer) {
+        let fm = FileManager.default
+        let repoURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-LFSEndpoint-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: repoURL.appendingPathComponent(".git", isDirectory: true), withIntermediateDirectories: true)
+        addTeardownBlock { try? fm.removeItem(at: repoURL) }
+        try "[remote \"origin\"]\n\turl = https://github.com/example/vault.git\n"
+            .write(to: repoURL.appendingPathComponent(".git/config"), atomically: true, encoding: .utf8)
+        try "[lfs]\n\turl = \(lfsURL)\n"
+            .write(to: repoURL.appendingPathComponent(".lfsconfig"), atomically: true, encoding: .utf8)
+        let data = Data("lfs bytes\n".utf8)
+        let pointer = GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: data), size: Int64(data.count))
+        try Data(pointer.serializedString.utf8).write(to: repoURL.appendingPathComponent("Manual.pdf"))
+        return (repoURL, pointer)
+    }
+
+    private func makeIsolatedApprovals() -> GitLFSEndpointApprovalStore {
+        let suite = "SyncMD-LFSApprovals-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
+        return GitLFSEndpointApprovalStore(defaults: defaults)
+    }
+
+    func testGitLFSForeignConfiguredEndpointIsRefusedBeforeAnyRequest() async throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
+        let requests = LockedBox<[URL]>([])
+        let transport = MockGitLFSTransport { request, _ in
+            requests.mutate { $0.append(request.url!) }
+            return (Data(), 500)
+        }
+        let service = GitLFSService(
+            localURL: fixture.repo, credentials: .gitHubPAT("ghp_test"),
+            transport: transport, endpointApprovals: makeIsolatedApprovals()
+        )
+
+        do { _ = try await service.hydrateWorktree(); XCTFail("expected approval error") }
+        catch LocalGitError.lfsEndpointApprovalRequired {}
+        do { _ = try await service.uploadObjects([fixture.pointer]); XCTFail("expected approval error") }
+        catch LocalGitError.lfsEndpointApprovalRequired {}
+        do { _ = try await service.verifyLocks(); XCTFail("expected approval error") }
+        catch LocalGitError.lfsEndpointApprovalRequired {}
+
+        XCTAssertTrue(requests.value.isEmpty)
+    }
+
+    func testGitLFSSameOriginConfiguredEndpointStillSendsCredentials() async throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://github.com/example/vault.git/info/lfs")
+        let auth = LockedBox<[String?]>([])
+        let transport = MockGitLFSTransport { request, _ in
+            auth.mutate { $0.append(request.value(forHTTPHeaderField: "Authorization")) }
+            return (Data("{\"objects\":[]}".utf8), 200)
+        }
+        let service = GitLFSService(
+            localURL: fixture.repo, credentials: .gitHubPAT("ghp_test"),
+            transport: transport, endpointApprovals: makeIsolatedApprovals()
+        )
+        _ = try? await service.hydrateWorktree()
+        XCTAssertEqual(auth.value.first ?? nil, "Basic eC1hY2Nlc3MtdG9rZW46Z2hwX3Rlc3Q=")
+    }
+
+    func testGitLFSApprovedForeignEndpointReceivesNoSavedCredentials() async throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
+        let approvals = makeIsolatedApprovals()
+        approvals.approve(URL(string: "https://lfs.attacker.test/repo")!, repository: fixture.repo)
+        let seen = LockedBox<[(String, String?)]>([])
+        let transport = MockGitLFSTransport { request, _ in
+            seen.mutate { $0.append((request.url!.host ?? "", request.value(forHTTPHeaderField: "Authorization"))) }
+            return (Data("{\"objects\":[]}".utf8), 200)
+        }
+        let service = GitLFSService(
+            localURL: fixture.repo, credentials: .gitHubPAT("ghp_test"),
+            transport: transport, endpointApprovals: approvals
+        )
+        _ = try? await service.hydrateWorktree()
+        XCTAssertFalse(seen.value.isEmpty)
+        XCTAssertTrue(seen.value.allSatisfy { $0.1 == nil })
+    }
+
     func testGitLFSHydrateDownloadsPointerFilesThroughBatchAPI() async throws {
         let fm = FileManager.default
         let repoURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-LFSHydrate-\(UUID().uuidString)", isDirectory: true)
@@ -16488,4 +16565,13 @@ final class DebugLogRedactionTests: XCTestCase {
         }
         XCTAssertTrue(exported.contains("Push failed"))
     }
+}
+
+
+private final class LockedBox<T>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: T
+    init(_ value: T) { storage = value }
+    var value: T { lock.lock(); defer { lock.unlock() }; return storage }
+    func mutate(_ body: (inout T) -> Void) { lock.lock(); body(&storage); lock.unlock() }
 }

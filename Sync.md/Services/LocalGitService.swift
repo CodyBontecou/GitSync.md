@@ -58,6 +58,7 @@ enum LocalGitError: LocalizedError {
         return String(path[path.index(after: range.lowerBound)...])
     }
     case lfsFailed(String)
+    case lfsEndpointApprovalRequired(String)
     case lfsHydrationBlockedByLocalChanges(String)
     case invalidAuthorIdentity(String)
     case authenticationFailed(String)
@@ -139,6 +140,8 @@ enum LocalGitError: LocalizedError {
             return String(localized: "Could not lock \(path): \(reason)")
         case .lfsFailed(let msg):
             return String(localized: "Git LFS failed: \(msg)")
+        case .lfsEndpointApprovalRequired(let endpoint):
+            return String(localized: "Git LFS endpoint \(endpoint) is not the repository's own server, so no saved credentials were sent and no request was made. Approve this endpoint for this repository to continue.")
         case .lfsHydrationBlockedByLocalChanges:
             return String(localized: "Pull blocked to protect local edits. Commit, stash, or discard local changes first.")
         case .invalidAuthorIdentity(let msg):
@@ -2184,6 +2187,9 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         } catch LocalGitError.lfsFailed(let message) {
             lfsWarning = "Clone completed, but some Git LFS files could not be downloaded: \(message)"
             await DebugLogger.shared.error("lfs", "Git LFS hydration after clone failed", detail: message)
+        } catch LocalGitError.lfsEndpointApprovalRequired(let endpoint) {
+            lfsWarning = LocalGitError.lfsEndpointApprovalRequired(endpoint).localizedDescription
+            await DebugLogger.shared.warning("lfs", "Git LFS hydration after clone needs endpoint approval", detail: endpoint)
         } catch LocalGitError.lfsHydrationBlockedByLocalChanges(let path) {
             // Cloning itself is complete. A concurrent local edit must survive,
             // so report hydration as the warning rather than turning a finished

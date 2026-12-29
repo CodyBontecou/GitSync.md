@@ -1053,6 +1053,7 @@ final class GitLFSService: @unchecked Sendable {
     private let transport: GitLFSHTTPTransport
     private let sshAuthenticator: GitLFSSSHAuthenticator?
     private let fileManager: FileManager
+    private let endpointApprovals: GitLFSEndpointApprovalStore
     private let now: @Sendable () -> Date
     private let beforeReplacement: (@Sendable (String) -> Void)?
     private var accessCache: [GitLFSOperation: GitLFSAccess] = [:]
@@ -1063,9 +1064,11 @@ final class GitLFSService: @unchecked Sendable {
         transport: GitLFSHTTPTransport = URLSession.shared,
         sshAuthenticator: GitLFSSSHAuthenticator? = GitLFSCitadelSSHAuthenticator(),
         fileManager: FileManager = .default,
+        endpointApprovals: GitLFSEndpointApprovalStore = .shared,
         now: @escaping @Sendable () -> Date = Date.init,
         beforeReplacement: (@Sendable (String) -> Void)? = nil
     ) {
+        self.endpointApprovals = endpointApprovals
         self.localURL = localURL
         self.credentials = credentials
         self.transport = transport
@@ -1643,7 +1646,30 @@ final class GitLFSService: @unchecked Sendable {
         guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https" else {
             throw LocalGitError.lfsFailed(String(localized: "Configured Git LFS URL must be HTTP(S) for this build: \(url.absoluteString)"))
         }
-        return GitLFSAccess(href: lfsBaseURL(from: url), headers: basicAuthHeaders())
+        let base = lfsBaseURL(from: url)
+        if isSameOriginAsRemote(base) {
+            return GitLFSAccess(href: base, headers: basicAuthHeaders())
+        }
+        // A repository-supplied endpoint is untrusted: never attach the saved
+        // credentials, and make no request until the user approves it.
+        guard endpointApprovals.isApproved(base, repository: localURL) else {
+            throw LocalGitError.lfsEndpointApprovalRequired(Self.endpointKey(base))
+        }
+        return GitLFSAccess(href: base, headers: [:])
+    }
+
+    private func isSameOriginAsRemote(_ url: URL) -> Bool {
+        guard let remote = originRemoteURL(),
+              let remoteURL = URL(string: remote.trimmingCharacters(in: .whitespacesAndNewlines)) else { return false }
+        return Self.endpointKey(url) == Self.endpointKey(remoteURL) && url.scheme?.lowercased() == "https"
+    }
+
+    /// `scheme://host:port` with the scheme's default port made explicit.
+    static func endpointKey(_ url: URL) -> String {
+        let scheme = url.scheme?.lowercased() ?? ""
+        let host = url.host?.lowercased() ?? ""
+        let port = url.port ?? (scheme == "https" ? 443 : scheme == "http" ? 80 : 0)
+        return "\(scheme)://\(host):\(port)"
     }
 
     private func originRemoteURL() -> String? {
@@ -2382,5 +2408,42 @@ extension GitLFSService {
         let path = fileURL.standardizedFileURL.path
         if path == rootPath { return "" }
         return String(path.dropFirst(rootPath.count + 1))
+    }
+}
+
+
+/// Per-repository approvals for Git LFS endpoints that differ from the
+/// repository's own origin. Stored in app preferences, outside the working
+/// copy, so a repository cannot approve its own endpoint. Approved endpoints
+/// never receive the repository's saved credentials.
+final class GitLFSEndpointApprovalStore: @unchecked Sendable {
+    static let shared = GitLFSEndpointApprovalStore(defaults: .standard)
+
+    private let defaults: UserDefaults
+    private let lock = NSLock()
+    private let storageKey = "gitLFSApprovedEndpoints"
+
+    init(defaults: UserDefaults) {
+        self.defaults = defaults
+    }
+
+    func isApproved(_ endpoint: URL, repository: URL) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return load().contains(entry(endpoint, repository))
+    }
+
+    func approve(_ endpoint: URL, repository: URL) {
+        lock.lock(); defer { lock.unlock() }
+        var all = load()
+        all.insert(entry(endpoint, repository))
+        defaults.set(Array(all), forKey: storageKey)
+    }
+
+    private func load() -> Set<String> {
+        Set(defaults.stringArray(forKey: storageKey) ?? [])
+    }
+
+    private func entry(_ endpoint: URL, _ repository: URL) -> String {
+        "\(repository.standardizedFileURL.path)\n\(GitLFSService.endpointKey(endpoint))"
     }
 }
