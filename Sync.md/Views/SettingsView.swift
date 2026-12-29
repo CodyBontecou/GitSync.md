@@ -266,6 +266,7 @@ struct SettingsView: View {
                         dismiss()
                     }
                     .tint(Tide.ink)
+                    .e2eIdentifier("vaultSettings.cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(isSaving ? String(localized: "Saving…") : String(localized: "Save")) {

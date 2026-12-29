@@ -341,6 +341,7 @@ struct CommitSheetView: View {
                     .foregroundStyle(Tide.inkFaint)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("commitSheet.identity")
             }
             Spacer(minLength: 8)
             Toggle("", isOn: $pushRightAfter)
