@@ -100,6 +100,7 @@ struct Sync_mdApp: App {
             // A fresh sim would otherwise show What's New over the screen under test.
             AppReleaseNotes.markCurrentVersionAsSeen(defaults: defaults)
         }
+        UITestBackgroundSyncFixture.applyRunsIfRequested()
         #endif
         #if DEBUG
         let appState = MarketingDemoSeeder.signInExpiredAppStateIfRequested()

@@ -272,6 +272,13 @@ final class PremiumRuntime {
         updateBackgroundProcessingSchedule()
     }
 
+    /// Apple asks apps to make sure the next background request is pending
+    /// whenever they move to the background; requests are lost if the app was
+    /// force-quit or a previous submission failed.
+    func applicationDidEnterBackground() {
+        updateBackgroundProcessingSchedule()
+    }
+
     func cancelForegroundReconciliation() {
         clearAutomaticPassMarker()
         coordinator.cancelForegroundReconciliation()
@@ -369,12 +376,20 @@ final class PremiumRuntime {
         let execution = PremiumBackgroundProcessingExecution(
             task: task,
             coordinator: coordinator,
-            onExpire: { [weak self] in self?.clearAutomaticPassMarker() }
+            onExpire: { [weak self] in
+                self?.clearAutomaticPassMarker()
+                // The next run was requested when this one started; asking
+                // again guarantees an expired run never leaves none pending.
+                self?.updateBackgroundProcessingSchedule()
+            }
         )
         let budget = task.kind?.approximateBudget
         execution.start { [weak self] in
             guard let self else { return false }
-            return await self.processBackgroundProcessing(budget: budget)
+            let success = await self.processBackgroundProcessing(budget: budget)
+            // A failed run must not end the chain either.
+            self.updateBackgroundProcessingSchedule()
+            return success
         }
     }
 
