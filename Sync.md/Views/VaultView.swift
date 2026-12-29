@@ -772,6 +772,7 @@ struct VaultView: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .e2eIdentifier("vault.hero.secondary")
     }
 
     private var syncedText: String {

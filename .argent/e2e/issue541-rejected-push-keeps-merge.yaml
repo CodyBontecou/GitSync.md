@@ -1,0 +1,75 @@
+# Issue #541: after a finished merge whose push is rejected, the error says the
+# merge is saved on the device and to pull and push again, and a later Pull does
+# not bring the already resolved file back as a conflict.
+# The debug argument `-UITestRejectPush` leaves a lock on the fixture remote's
+# branch ref, so every push to it fails while fetches still work.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale).
+# Never run on a real phone: `-UITestConflictFixture` replaces the app's vault
+# list with a diverged local working copy and a local bare remote under
+# /tmp/syncmd-uitest-fixtures (no network, accounts or personal data). The fixture
+# also skips onboarding, so a fresh install needs nothing by hand.
+# The fixture resets the saved "Push right after" setting.
+# Side effects: resets the fixture area, Documents/conflict-fixture and the
+# app's repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestConflictFixture, -UITestRejectPush, -AppleLanguages, (en), -AppleLocale, en_US]
+  - await: { visible: { id: home.vault.conflict-fixture } }
+  - tap: { id: home.vault.conflict-fixture }
+  - await: { visible: { id: vault.hero.primary }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Merge the diverged fixture, then resolve the conflicting note
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { identifier: "vault.change.notes/shared.md" }
+      timeoutMs: 30000
+  - tap: { id: "vault.change.notes/shared.md" }
+  - await: { visible: { id: conflict.keep.theirs }, timeout: 15000 }
+  - await: { idle: true }
+  - tap: { id: conflict.keep.theirs }
+  - await: { visible: { id: conflict.confirm } }
+  - await: { idle: true }
+  - tap: { id: conflict.confirm }
+  - await: { hidden: { id: conflict.resolve.busy }, timeout: 30000 }
+  - await: { visible: { id: vault.hero.primary }, timeout: 15000 }
+  - echo: Commit and push; the push is rejected
+  - await: { idle: true }
+  - tap: { id: vault.hero.primary }
+  - await: { visible: { id: commitSheet.commit }, timeout: 15000 }
+  - await: { idle: true }
+  - tap: { id: commitSheet.commit }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "Your merge is saved on this device" }
+      timeoutMs: 40000
+  - echo: The error also says what to do next
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "Pull to bring in the latest changes, then push again" }
+      timeoutMs: 5000
+  - echo: Dismiss the alert and the sheet, then Pull; the resolved file does not come back
+  - tap: { text: OK }
+  - await: { idle: true }
+  - await: { hidden: { text: OK }, timeout: 5000 }
+  - tap: { id: commitSheet.cancel }
+  - await: { visible: { id: vault.hero.primary }, timeout: 10000 }
+  - await: { idle: true }
+  - tap: { id: vault.hero.secondary }
+  - await: { idle: true }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector: { identifier: "vault.change.notes/shared.md" }
+      timeoutMs: 10000
+  - assert: { hidden: { id: conflict.keep.theirs } }
+  - assert: { hidden: { text: Merge has conflicts — tap a conflicted file to resolve } }

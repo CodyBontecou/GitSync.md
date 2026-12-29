@@ -823,6 +823,9 @@ enum MarketingDemoSeeder {
     /// classifies as diverged; merging produces a genuine conflict session in
     /// `notes/shared.md` for the ConflictEditorView flow.
     private static func seedUITestConflictFixture(into state: AppState) {
+        // Every run starts with the commit sheet's default ("Push right after" on),
+        // whatever an earlier run left saved.
+        UserDefaults.standard.removeObject(forKey: "commitSheet.pushRightAfter")
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let vaultPath = documents
             .appendingPathComponent(UITestGitFixtures.conflictVaultFolderName, isDirectory: true)
@@ -862,6 +865,13 @@ enum MarketingDemoSeeder {
 
             // 5. Fetch so origin/main reflects the remote side (local transport).
             try UITestGitFixtures.fetchOrigin(atPath: vaultPath)
+
+            // `-UITestRejectPush`: a leftover lock on the remote's branch ref
+            // makes every push to it fail while fetches keep working, like a
+            // remote that refuses the push.
+            if ProcessInfo.processInfo.arguments.contains("-UITestRejectPush") {
+                try Data().write(to: URL(fileURLWithPath: UITestGitFixtures.conflictBareRemotePath + "/refs/heads/main.lock"))
+            }
 
             headSHA = try UITestGitFixtures.headHexSHA(atPath: vaultPath)
         } catch {

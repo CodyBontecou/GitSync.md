@@ -109,6 +109,7 @@ struct CommitSheetView: View {
                         .foregroundStyle(Tide.inkMid)
                         .frame(minHeight: 44)
                         .buttonStyle(.plain)
+                        .e2eIdentifier("commitSheet.cancel")
                     Spacer(minLength: 8)
                 }
                 if let repo {
@@ -345,8 +346,9 @@ struct CommitSheetView: View {
             Toggle("", isOn: $pushRightAfter)
                 .labelsHidden()
                 .tint(Tide.synced)
-                .disabled(inConflictOperation)
+                .fixedSize()
                 .accessibilityLabel(String(localized: "Push right after"))
+                .e2eIdentifier("commitSheet.pushRightAfter")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -377,7 +379,7 @@ struct CommitSheetView: View {
 
     // MARK: - Primary button
 
-    private var willPush: Bool { pushRightAfter || inConflictOperation }
+    private var willPush: Bool { pushRightAfter }
 
     private var commitButton: some View {
         let title: String
@@ -417,7 +419,7 @@ struct CommitSheetView: View {
             }
             .buttonStyle(.plain)
             .disabled(disabled)
-            .accessibilityIdentifier("commitSheet.commit")
+            .e2eIdentifier("commitSheet.commit")
         }
         .padding(.horizontal, Tide.gutter)
         .padding(.top, 10)

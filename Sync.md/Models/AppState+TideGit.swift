@@ -135,7 +135,7 @@ extension AppState {
 
         // Merge / rebase completion keeps its existing path.
         if conflictSessionByRepo[repoID]?.isActive == true {
-            return await self.push(repoID: repoID, message: message)
+            return await self.push(repoID: repoID, message: message, pushAfter: push)
         }
 
         if isDemoMode {
