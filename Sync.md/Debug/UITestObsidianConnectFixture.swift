@@ -5,6 +5,7 @@ import CryptoKit
 /// Seeds one signed-in GitHub vault (sample data, a placeholder token, no
 /// network) with a pending Obsidian connection request and a recipient key, so
 /// an e2e test can open `syncmd://obsidian/connect` and observe the result.
+@MainActor
 enum UITestObsidianConnectFixture {
     static let repoID = UUID(uuidString: "0B51D1A0-0000-4000-8000-00000000A001")!
     static let requestID = "0B51D1A0-0000-4000-8000-00000000B002"
