@@ -72,6 +72,19 @@ struct ContentView: View {
         } message: {
             Text(String(localized: "GitSync.md stopped unexpectedly during the last automatic sync, so automatic sync is paused. Pull a vault yourself to see what went wrong, then resume automatic sync or turn off Background Sync."))
         }
+        .alert(
+            String(localized: "Connect Obsidian?"),
+            isPresented: Binding(
+                get: { state.pendingObsidianConnection != nil },
+                set: { if !$0 { state.declinePendingObsidianConnection() } }
+            ),
+            presenting: state.pendingObsidianConnection
+        ) { _ in
+            Button(String(localized: "Connect")) { state.approvePendingObsidianConnection() }
+            Button(String(localized: "Cancel"), role: .cancel) {}
+        } message: { pending in
+            Text(String(localized: "Obsidian vault \"\(pending.vaultName)\" is asking to use the GitHub sign-in for \"\(pending.repoName)\". Only continue if you started this from Obsidian."))
+        }
         .task(id: state.reviewPromptRequestID) {
             guard state.pendingReviewMoment != nil else { return }
             await presentReviewPromptWhenClear()
