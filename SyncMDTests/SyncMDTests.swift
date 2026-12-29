@@ -11164,7 +11164,8 @@ final class SyncMDTests: XCTestCase {
         try await phone.fetchRemote(pat: "")
         let integrated = try await phone.mergeBranch(name: "origin/main", authorName: "Tests", authorEmail: "tests@example.com")
         XCTAssertNotEqual(integrated.kind, .upToDate)
-        XCTAssertEqual(try await phone.conflictSession(), .none)
+        let session = try await phone.conflictSession()
+        XCTAssertEqual(session, .none)
         XCTAssertEqual(try read(phoneURL, "README.md"), "resolved\n")
         XCTAssertEqual(try read(phoneURL, "other.md"), "new remote\n")
         if withLFSPointer {
@@ -11174,7 +11175,8 @@ final class SyncMDTests: XCTestCase {
         // The push now goes through without force, and the remote keeps both sides.
         try await phone.pushCurrentBranch(pat: "")
         let (check, checkURL) = try await clone("check")
-        XCTAssertEqual(try await check.repoInfo().commitSHA, integrated.newCommitSHA)
+        let checkInfo = try await check.repoInfo()
+        XCTAssertEqual(checkInfo.commitSHA, integrated.newCommitSHA)
         XCTAssertEqual(try read(checkURL, "README.md"), "resolved\n")
         XCTAssertEqual(try read(checkURL, "other.md"), "new remote\n")
     }
