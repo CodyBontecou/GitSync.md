@@ -3435,6 +3435,15 @@ final class AppState {
         // again below after the working copy is coherent.
         markRepositoryMutated(repoID: repoID)
         beginSyncActivity(repoID: repoID, kind: .pull)
+        #if DEBUG
+        // e2e (.argent/e2e/issue543-*.yaml): make a pull fail with the error alert.
+        if ProcessInfo.processInfo.arguments.contains("-UITestPullFails") {
+            finishSyncActivity(repoID: repoID, success: false)
+            let message = String(localized: "Pull failed (test failure).")
+            showError(message: message)
+            return .failed(message: message)
+        }
+        #endif
         let previousSHA = repo.gitState.commitSHA
         let pullCredentials = authPayload(for: repo)
         let result = await runCancellable {
