@@ -1,0 +1,43 @@
+# Checks: the vault's ⋯ menu offers "Vault settings" and no "Git Tools"; Git
+# Tools opens from the Git tab, whose Git Tools row is reachable by scrolling.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale). The
+# `-UITestGitToolsFixture` launch argument replaces the app's vault list with a
+# local file:// fixture vault (author "Sample Developer", no network, accounts or
+# personal data), so run it on a simulator, never a real phone.
+# Side effects: resets the fixture area and the app's Documents/git-tools-fixture
+# folder and repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, clean]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.moreOptions } }
+  - tap: { id: vault.moreOptions }
+  - echo: The menu has Vault settings and no Git Tools
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: Vault settings }, timeoutMs: 8000 }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: Open in Files }, timeoutMs: 8000 }
+  - tool: await-ui-element
+    args: { condition: hidden, selector: { text: Git Tools }, timeoutMs: 3000 }
+  - tap: { text: Vault settings }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { identifier: repositorySettings.branch }, timeoutMs: 8000 }
+  - tap: { text: Cancel }
+  - await: { hidden: { id: repositorySettings.branch } }
+  - echo: Git Tools opens from the Git tab
+  - tap: { id: vault.tab.git }
+  - tool: await-ui-element
+    args: { condition: exists, selector: { identifier: vault.git.gitTools }, timeoutMs: 8000 }
+  - scroll-to: { target: { id: vault.git.gitTools } }
+  - tap: { id: vault.git.gitTools }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: Git Tools }, timeoutMs: 8000 }
+  - tool: await-ui-element
+    args: { condition: visible, selector: { text: Close }, timeoutMs: 8000 }

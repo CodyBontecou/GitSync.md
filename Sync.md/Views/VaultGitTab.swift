@@ -77,6 +77,7 @@ struct VaultGitTab: View {
                 Button(action: onOpenCommitAuthor) {
                     TideValueRow(title: String(localized: "Commit as"), value: repo?.authorName ?? "")
                 }
+                .e2eIdentifier("vault.git.commitAs")
                 TideRowDivider()
                 Button(action: onOpenSettings) {
                     TideValueRow(
@@ -98,6 +99,7 @@ struct VaultGitTab: View {
                                  value: String(localized: "stage · merge · rebase"), mono: true)
                 }
                 .accessibilityLabel(String(localized: "Git Tools"))
+                .e2eIdentifier("vault.git.gitTools")
                 TideRowDivider()
                 Button {
                     Task { await ReviewPromptContext.userStarted { await state.pullWithRebase(repoID: repoID) } }

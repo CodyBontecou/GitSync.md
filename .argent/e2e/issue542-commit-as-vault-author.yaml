@@ -1,0 +1,75 @@
+# Checks: in a vault's Git tab, "Commit as" opens the Commit as sheet with the
+# vault's current name and email; editing them and tapping Done saves them, and
+# the Git tab row and the commit sheet's identity line show the new author.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale). The
+# `-UITestGitToolsFixture` launch argument replaces the app's vault list with a
+# local file:// fixture vault (author "Sample Developer", no network, accounts or
+# personal data), so run it on a simulator, never a real phone.
+# Side effects: resets the fixture area and the app's Documents/git-tools-fixture
+# folder and repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, dirty]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.tab.git } }
+  - tap: { id: vault.tab.git }
+  - tool: await-ui-element
+    args: { condition: exists, selector: { identifier: vault.git.commitAs }, timeoutMs: 8000 }
+  - scroll-to: { target: { id: vault.git.commitAs } }
+  - tap: { id: vault.git.commitAs }
+  - echo: The sheet opens on the vault's current author
+  - tool: await-ui-element
+    args: { condition: visible, selector: { identifier: vaultCommitAuthor.name }, timeoutMs: 8000 }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector: { identifier: vaultCommitAuthor.name }
+      expectedText: Sample Developer
+      textMatch: equals
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector: { identifier: vaultCommitAuthor.email }
+      expectedText: developer@example.com
+      textMatch: equals
+  - tap: { id: vaultCommitAuthor.name }
+  - tool: keyboard
+    args: { clear: true, text: Edited Author }
+  - tap: { id: vaultCommitAuthor.email }
+  - tool: keyboard
+    args: { clear: true, text: edited@example.com }
+  - tap: { id: vaultCommitAuthor.done }
+  - await: { hidden: { id: vaultCommitAuthor.done } }
+  - echo: The Git tab row shows the new author
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Edited Author }
+      timeoutMs: 8000
+  - echo: Reopen the sheet; the saved values persist
+  - tap: { id: vault.git.commitAs }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector: { identifier: vaultCommitAuthor.email }
+      expectedText: edited@example.com
+      textMatch: equals
+      timeoutMs: 8000
+  - tap: { text: Cancel }
+  - await: { hidden: { id: vaultCommitAuthor.done } }
+  - echo: The next commit uses the new author
+  - scroll-to: { target: { id: vault.hero.primary }, direction: up }
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector: { identifier: commitSheet.identity }
+      expectedText: as Edited Author
+      timeoutMs: 10000

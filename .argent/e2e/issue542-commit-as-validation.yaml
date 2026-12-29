@@ -1,0 +1,56 @@
+# Checks: in the Commit as sheet, an invalid or empty email disables Done and
+# shows the validation message; a valid email re-enables Done.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale). The
+# `-UITestGitToolsFixture` launch argument replaces the app's vault list with a
+# local file:// fixture vault (author "Sample Developer", no network, accounts or
+# personal data), so run it on a simulator, never a real phone.
+# Side effects: resets the fixture area and the app's Documents/git-tools-fixture
+# folder and repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, clean]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.tab.git } }
+  - tap: { id: vault.tab.git }
+  - tool: await-ui-element
+    args: { condition: exists, selector: { identifier: vault.git.commitAs }, timeoutMs: 8000 }
+  - scroll-to: { target: { id: vault.git.commitAs } }
+  - tap: { id: vault.git.commitAs }
+  - await: { visible: { id: vaultCommitAuthor.email } }
+  - echo: Invalid email
+  - tap: { id: vaultCommitAuthor.email }
+  - tool: keyboard
+    args: { clear: true, text: not-an-email }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector: { identifier: vaultCommitAuthor.issue }
+      expectedText: That doesn't look like an email address.
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args: { condition: exists, selector: { identifier: vaultCommitAuthor.done, enabled: false }, timeoutMs: 5000 }
+  - echo: Empty email
+  - tool: keyboard
+    args: { clear: true }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector: { identifier: vaultCommitAuthor.issue }
+      expectedText: Author Email is required before Git can create commits.
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args: { condition: exists, selector: { identifier: vaultCommitAuthor.done, enabled: false }, timeoutMs: 5000 }
+  - echo: A valid email re-enables Done
+  - tool: keyboard
+    args: { text: ok@example.com }
+  - tool: await-ui-element
+    args: { condition: hidden, selector: { identifier: vaultCommitAuthor.issue }, timeoutMs: 8000 }
+  - tool: await-ui-element
+    args: { condition: exists, selector: { identifier: vaultCommitAuthor.done, enabled: true }, timeoutMs: 5000 }

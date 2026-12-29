@@ -166,6 +166,7 @@ struct VaultView: View {
                         .accessibilityHidden(true)
                 }
                 .accessibilityLabel(String(localized: "More vault options"))
+                .e2eIdentifier("vault.moreOptions")
             }
         }
         .sheet(isPresented: $showCommitSheet) { CommitSheetView(repoID: repoID) }

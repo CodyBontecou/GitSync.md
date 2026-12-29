@@ -457,21 +457,34 @@ struct VaultCommitAuthorSheet: View {
             && !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
+    /// Format problems, plus the empty-field messages that the format checks skip.
+    private var visibleIssue: String? {
+        if let identityIssue { return identityIssue }
+        if name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return String(localized: "Author Name is required before Git can create commits.")
+        }
+        if email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return String(localized: "Author Email is required before Git can create commits.")
+        }
+        return nil
+    }
+
     var body: some View {
         NavigationStack {
             SettingsDetailScaffold(title: String(localized: "Commit as")) {
                 SettingsDetailCard {
-                    fieldRow(label: String(localized: "Name"), text: $name,
+                    fieldRow(label: String(localized: "Name"), text: $name, identifier: "vaultCommitAuthor.name",
                              contentType: .name, keyboard: .default, capitalization: .words)
                     AppSettingsSeparator()
-                    fieldRow(label: String(localized: "Email"), text: $email,
+                    fieldRow(label: String(localized: "Email"), text: $email, identifier: "vaultCommitAuthor.email",
                              contentType: .emailAddress, keyboard: .emailAddress, capitalization: .never)
                 }
-                if let identityIssue {
-                    Text(identityIssue)
+                if let visibleIssue {
+                    Text(visibleIssue)
                         .font(TideFont.sans(13, .medium, relativeTo: .footnote))
                         .foregroundStyle(Tide.ahead)
                         .padding(.horizontal, 20)
+                        .accessibilityIdentifier("vaultCommitAuthor.issue")
                 }
             }
             .toolbar {
@@ -481,7 +494,7 @@ struct VaultCommitAuthorSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Done")) { save() }
                         .disabled(!isComplete || identityIssue != nil)
-                        .accessibilityIdentifier("vaultCommitAuthor.done")
+                        .e2eIdentifier("vaultCommitAuthor.done")
                 }
             }
         }
@@ -495,7 +508,7 @@ struct VaultCommitAuthorSheet: View {
         }
     }
 
-    private func fieldRow(label: String, text: Binding<String>, contentType: UITextContentType,
+    private func fieldRow(label: String, text: Binding<String>, identifier: String, contentType: UITextContentType,
                           keyboard: UIKeyboardType, capitalization: TextInputAutocapitalization) -> some View {
         HStack(spacing: 12) {
             Text(label)
@@ -509,6 +522,7 @@ struct VaultCommitAuthorSheet: View {
                 .keyboardType(keyboard)
                 .textInputAutocapitalization(capitalization)
                 .autocorrectionDisabled()
+                .accessibilityIdentifier(identifier)
         }
         .padding(.horizontal, 18)
         .frame(minHeight: 52)
