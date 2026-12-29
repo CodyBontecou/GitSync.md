@@ -36,13 +36,29 @@ final class PullBreadcrumbsTests: XCTestCase {
         XCTAssertEqual(PullBreadcrumbs.takeInterrupted(fileURL: fileURL).map(\.repositoryPath), ["/vault/b"])
     }
 
-    func testChecksumOfLargeFileMatchesKnownDigest() throws {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("sha-\(UUID().uuidString)")
-        defer { try? FileManager.default.removeItem(at: url) }
-        let data = Data(repeating: 0x61, count: 5 * 1024 * 1024 + 17)
-        try data.write(to: url)
-        let result = try GitLFSPointer.sha256HexAndSize(forFileAt: url)
-        XCTAssertEqual(result.size, Int64(data.count))
-        XCTAssertEqual(result.oid, GitLFSPointer.sha256Hex(for: data))
+    @MainActor
+    func testLeftoverBreadcrumbGivesOneLogEntryWithTheStageAndIsNotRepeated() {
+        PullBreadcrumbs.stage("LFS checksum", repositoryPath: "/vault/notes", fileURL: fileURL)
+        let logger = DebugLogger.shared
+        let before = logger.entries.count
+
+        PullBreadcrumbs.reportInterruptedPulls(fileURL: fileURL, logger: logger)
+        let added = Array(logger.entries.dropFirst(before))
+        XCTAssertEqual(added.count, 1)
+        XCTAssertEqual(added.first?.level, .error)
+        XCTAssertEqual(added.first?.category, "pull")
+        XCTAssertEqual(added.first?.repoName, "notes")
+        XCTAssertTrue(added.first?.message.contains("LFS checksum") == true, added.first?.message ?? "")
+
+        // The next launch finds nothing left to report.
+        PullBreadcrumbs.reportInterruptedPulls(fileURL: fileURL, logger: logger)
+        XCTAssertEqual(logger.entries.count, before + 1)
+    }
+
+    @MainActor
+    func testNoBreadcrumbMeansNoLogEntry() {
+        let before = DebugLogger.shared.entries.count
+        PullBreadcrumbs.reportInterruptedPulls(fileURL: fileURL, logger: DebugLogger.shared)
+        XCTAssertEqual(DebugLogger.shared.entries.count, before)
     }
 }

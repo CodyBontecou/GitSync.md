@@ -51,6 +51,12 @@ enum PullBreadcrumbs {
         save(records, to: fileURL)
     }
 
+    /// The pulls currently recorded, without forgetting them.
+    static func current(fileURL: URL = defaultFileURL) -> [Record] {
+        lock.lock(); defer { lock.unlock() }
+        return load(fileURL).values.sorted { $0.date < $1.date }
+    }
+
     /// Returns the pulls a previous process never finished and forgets them.
     /// Call once at launch, before any pull starts.
     static func takeInterrupted(fileURL: URL = defaultFileURL) -> [Record] {
@@ -63,10 +69,10 @@ enum PullBreadcrumbs {
 
     /// Writes one error entry per interrupted pull to the in-app log.
     @MainActor
-    static func reportInterruptedPulls() {
-        for record in takeInterrupted() {
+    static func reportInterruptedPulls(fileURL: URL = defaultFileURL, logger: DebugLogger = .shared) {
+        for record in takeInterrupted(fileURL: fileURL) {
             let name = URL(fileURLWithPath: record.repositoryPath).lastPathComponent
-            DebugLogger.shared.error(
+            logger.error(
                 "pull",
                 "The previous pull ended unexpectedly during: \(record.stage)",
                 detail: "The app was closed or terminated before the pull finished. Last stage reached at \(record.date.formatted(date: .omitted, time: .standard)).",
