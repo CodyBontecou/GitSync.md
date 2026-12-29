@@ -346,6 +346,7 @@ struct CommitSheetView: View {
                 .labelsHidden()
                 .tint(Tide.synced)
                 .accessibilityLabel(String(localized: "Push right after"))
+                .e2eIdentifier("commitSheet.pushRightAfter")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -416,7 +417,7 @@ struct CommitSheetView: View {
             }
             .buttonStyle(.plain)
             .disabled(disabled)
-            .accessibilityIdentifier("commitSheet.commit")
+            .e2eIdentifier("commitSheet.commit")
         }
         .padding(.horizontal, Tide.gutter)
         .padding(.top, 10)

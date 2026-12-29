@@ -863,6 +863,13 @@ enum MarketingDemoSeeder {
             // 5. Fetch so origin/main reflects the remote side (local transport).
             try UITestGitFixtures.fetchOrigin(atPath: vaultPath)
 
+            // `-UITestRejectPush`: a leftover lock on the remote's branch ref
+            // makes every push to it fail while fetches keep working, like a
+            // remote that refuses the push.
+            if ProcessInfo.processInfo.arguments.contains("-UITestRejectPush") {
+                try Data().write(to: URL(fileURLWithPath: UITestGitFixtures.conflictBareRemotePath + "/refs/heads/main.lock"))
+            }
+
             headSHA = try UITestGitFixtures.headHexSHA(atPath: vaultPath)
         } catch {
             assertionFailure("UITest conflict fixture seeding failed: \(error)")
