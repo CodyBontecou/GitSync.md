@@ -22,6 +22,8 @@ convenient. CI (scripts/check_changelog_versions.py) requires an entry for the c
 - On Android, tap Undo right after pushing a single commit to reverse it, as long as it can be undone without conflicts.
 - On Android, you can undo a commit you just made offline and keep your changes ready to commit again.
 - After pushing several commits at once on Android, tap View to jump straight to them in History.
+- Background Sync settings now warn you when Background App Refresh is off or Low Power Mode is on, and show how the last background run went.
+- If a pull ends unexpectedly, the debug log now shows which step it had reached the next time you open the app.
 
 ### Changed
 - On Android, the built-in Idea and Today notes now follow the same format as on iPhone and iPad.
@@ -30,6 +32,19 @@ convenient. CI (scripts/check_changelog_versions.py) requires an entry for the c
 - The conflict screen's buttons and editor are locked while a resolution runs, so you can't start it twice by accident.
 - If a conflict can't be resolved, your choices stay on screen so you can try again.
 - VoiceOver now announces when a conflict is being resolved.
+- A sync that's already running can now keep going when you leave the app, for as long as iOS allows.
+- Short background syncs now start with the vaults that have waited the longest.
+- Finishing a merge now brings in the latest remote changes before pushing, and your resolved merge stays saved on your device if the push fails.
+- Pulling large files stored with Git LFS now uses much less memory.
+- You can now open the debug log right from an error message or the Git tab.
+- Passwords, tokens and private keys are now removed from the debug log before you view, copy or share it.
+- "Commit as" in the Git tab now opens a small sheet for just that vault's author name and email.
+- Menus are clearer, with "Vault settings" labelled as such and Git Tools now found under Advanced in the Git tab.
+- Your saved sign-in is no longer sent to a Git LFS server that doesn't match your repository's, and you choose which other servers to approve.
+- Connecting Obsidian now asks for your OK first, showing you which vault and repository are involved.
+
+### Fixed
+- You can now commit a merge without pushing it, because the "Push right after" switch works during merges too.
 
 ## [3.0.7] - 2026-12-16
 
