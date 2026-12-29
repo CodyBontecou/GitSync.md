@@ -48,7 +48,10 @@ struct AppSettingsView: View {
     /// "on · 4 vaults" / "off"
     private var backgroundSyncValue: String {
         guard premiumRuntime.automaticallySyncAllRepositories else { return String(localized: "off") }
-        if premiumRuntime.automaticSyncPausedAfterCrash { return String(localized: "paused") }
+        if premiumRuntime.automaticSyncPausedAfterCrash { return String(localized: "paused · tap to resume") }
+        if let blocker = BackgroundSyncBlocker.currentSystemBlocker, blocker != .lowPowerMode {
+            return String(localized: "on · App Refresh off")
+        }
         let included = premiumRuntime.automaticSyncSummary.included
         return included == 1
             ? String(localized: "on · 1 vault")
@@ -127,7 +130,8 @@ struct AppSettingsView: View {
                                     AppSettingsRow(
                                         title: String(localized: "Background Sync"),
                                         value: backgroundSyncValue,
-                                        valueTint: premiumRuntime.automaticSyncPausedAfterCrash
+                                        valueTint: (premiumRuntime.automaticSyncPausedAfterCrash
+                                                        || BackgroundSyncBlocker.currentSystemBlocker == .backgroundAppRefreshOff)
                                             ? Tide.ahead
                                             : (premiumRuntime.automaticallySyncAllRepositories ? Tide.synced : Tide.inkMid),
                                         accessory: .chevron

@@ -160,10 +160,20 @@ final class BackgroundSyncCoordinator {
     func reconcileProcessing() async -> [UUID: BackgroundSyncDisposition] {
         guard let provider = repositoryProvider else { return [:] }
         return await reconcileMany(
-            provider.assistRepositories().filter(\.assist.enabled).map(\.id),
+            Self.leastRecentlyAttemptedFirst(provider.assistRepositories().filter(\.assist.enabled)).map(\.id),
             limit: 3,
             trigger: .processing
         )
+    }
+
+    /// A background run can end early, so the repositories that have waited
+    /// longest go first. Never-attempted repositories lead.
+    static func leastRecentlyAttemptedFirst(_ repos: [RepoConfig]) -> [RepoConfig] {
+        repos.enumerated().sorted { lhs, rhs in
+            let l = lhs.element.assist.health.lastAttemptDate ?? .distantPast
+            let r = rhs.element.assist.health.lastAttemptDate ?? .distantPast
+            return l == r ? lhs.offset < rhs.offset : l < r
+        }.map(\.element)
     }
 
     /// Reconciles only repositories selected by a validated APNs routing hint.
