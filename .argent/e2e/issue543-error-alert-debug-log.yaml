@@ -1,0 +1,42 @@
+# Issue #543: when a pull fails, the error alert has a Debug log button that opens
+# the log in a sheet, and Done closes it. The debug launch argument -UITestPullFails
+# makes the pull fail with an error alert (DEBUG builds only), so no network is
+# needed. The failure is also written to the log, which the sheet shows.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale).
+# Never run on a real phone: `-UITestGitToolsFixture behind` replaces the app's
+# vault list with a local fixture vault (file:// remote under
+# /tmp/syncmd-uitest-fixtures; no network, accounts or personal data) and skips
+# onboarding, so a fresh install needs nothing by hand.
+# Side effects: resets the fixture area, Documents/git-tools-fixture and the
+# app's repo list on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, behind, -UITestPullFails, -AppleLanguages, (en), -AppleLocale, en_US]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.hero.primary }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Pull fails; expect the error alert with a Debug log button
+  - tap: { id: vault.hero.primary }
+  - await: { visible: { text: Pull failed (test failure). }, timeout: 15000 }
+  - await: { visible: { text: Debug log } }
+  - await: { idle: true }
+  - tap: { text: Debug log }
+  - echo: The log opens in a sheet with a Done button
+  - await: { visible: { id: debugLog.done }, timeout: 10000 }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Pull failed (test failure). }
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tap: { id: debugLog.done }
+  - echo: Done closes the sheet
+  - await: { hidden: { id: debugLog.done }, timeout: 10000 }
+  - await: { visible: { id: vault.hero.primary } }

@@ -85,6 +85,7 @@ struct DebugLogView: View {
             if isPresentedModally {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Done")) { dismiss() }
+                        .e2eIdentifier("debugLog.done")
                 }
             }
             ToolbarItem(placement: .primaryAction) {
@@ -275,6 +276,7 @@ struct DebugLogView: View {
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
+            .e2eIdentifier("debugLog.copy")
             .accessibilityLabel(String(localized: "Copy to Clipboard"))
 
             Button {
@@ -288,6 +290,7 @@ struct DebugLogView: View {
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
+            .e2eIdentifier("debugLog.share")
             .accessibilityLabel(String(localized: "Share Logs"))
         }
         .disabled(entries.isEmpty)

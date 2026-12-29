@@ -1,0 +1,56 @@
+# Issue #543: the vault's Git tab has a Debug log row with the entry count; it
+# opens the log, which can be copied and shared from there.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale).
+# Never run on a real phone: `-UITestGitToolsFixture behind` replaces the app's
+# vault list with a local fixture vault (file:// remote under
+# /tmp/syncmd-uitest-fixtures; no network, accounts or personal data) and skips
+# onboarding, so a fresh install needs nothing by hand. A pull first puts an
+# entry in the log, so Copy and Share are enabled.
+# Side effects: resets the fixture area, Documents/git-tools-fixture and the
+# app's repo list on the simulator; Copy writes the simulator's pasteboard.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, behind, -AppleLanguages, (en), -AppleLocale, en_US]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.hero.primary }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Pull once so the log has an entry
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Pulled latest changes (fast-forward) }
+      timeoutMs: 20000
+  - tap: { id: vault.tab.git }
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { identifier: gitTab.debugLog }
+      timeoutMs: 8000
+  - scroll-to: { target: { id: gitTab.debugLog } }
+  - tap: { id: gitTab.debugLog }
+  - echo: The log opens
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Starting pull }
+      timeoutMs: 10000
+  - echo: Copy confirms with a toast
+  - await: { idle: true }
+  - await: { visible: { id: debugLog.copy } }
+  - tap: { id: debugLog.copy }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Copied to clipboard }
+      timeoutMs: 8000
+  - echo: Share opens the share sheet
+  - tap: { id: debugLog.share }
+  - await: { visible: { text: Copy }, timeout: 10000 }
