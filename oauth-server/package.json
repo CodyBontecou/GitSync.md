@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "vercel dev"
+    "dev": "vercel dev",
+    "test": "node --import ./test/register.mjs --test test/"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
