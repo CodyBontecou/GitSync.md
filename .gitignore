@@ -86,3 +86,6 @@ docs/qa/**/*.log.gz
 __pycache__/
 *.pyc
 .argent/e2e-fixtures/
+
+# App Store Connect sales downloads (`asc`): private, never commit
+sales_report_*
