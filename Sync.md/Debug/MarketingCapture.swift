@@ -823,6 +823,9 @@ enum MarketingDemoSeeder {
     /// classifies as diverged; merging produces a genuine conflict session in
     /// `notes/shared.md` for the ConflictEditorView flow.
     private static func seedUITestConflictFixture(into state: AppState) {
+        // Every run starts with the commit sheet's default ("Push right after" on),
+        // whatever an earlier run left saved.
+        UserDefaults.standard.removeObject(forKey: "commitSheet.pushRightAfter")
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let vaultPath = documents
             .appendingPathComponent(UITestGitFixtures.conflictVaultFolderName, isDirectory: true)

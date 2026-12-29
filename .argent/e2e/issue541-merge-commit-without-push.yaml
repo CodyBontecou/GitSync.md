@@ -7,8 +7,7 @@
 # list with a diverged local working copy and a local bare remote under
 # /tmp/syncmd-uitest-fixtures (no network, accounts or personal data). The fixture
 # also skips onboarding, so a fresh install needs nothing by hand.
-# `-commitSheet.pushRightAfter YES` pins the switch's saved value so reruns start
-# the same way.
+# The fixture resets the saved "Push right after" setting, so reruns start the same way.
 # Side effects: resets the fixture area, Documents/conflict-fixture and the
 # app's repo list on the simulator.
 version: 2
@@ -19,7 +18,7 @@ steps:
       native: bontecou.Sync-md
       ios:
         app: bontecou.Sync-md
-        args: [-UITestConflictFixture, -commitSheet.pushRightAfter, "YES", -AppleLanguages, (en), -AppleLocale, en_US]
+        args: [-UITestConflictFixture, -AppleLanguages, (en), -AppleLocale, en_US]
   - await: { visible: { id: home.vault.conflict-fixture } }
   - tap: { id: home.vault.conflict-fixture }
   - await: { visible: { id: vault.hero.primary }, timeout: 20000 }
@@ -58,7 +57,11 @@ steps:
   - tool: await-ui-element
     args:
       condition: visible
-      selector: { text: "Merge saved on this device. Push when you're ready." }
+      selector: { text: Merge saved on this device }
       timeoutMs: 30000
   - assert: { hidden: { text: Merge resolved and pushed successfully } }
-  - assert: { visible: { text: Push } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "Committed, not pushed yet" }
+      timeoutMs: 8000

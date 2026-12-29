@@ -109,6 +109,7 @@ struct CommitSheetView: View {
                         .foregroundStyle(Tide.inkMid)
                         .frame(minHeight: 44)
                         .buttonStyle(.plain)
+                        .e2eIdentifier("commitSheet.cancel")
                     Spacer(minLength: 8)
                 }
                 if let repo {
@@ -345,6 +346,7 @@ struct CommitSheetView: View {
             Toggle("", isOn: $pushRightAfter)
                 .labelsHidden()
                 .tint(Tide.synced)
+                .fixedSize()
                 .accessibilityLabel(String(localized: "Push right after"))
                 .e2eIdentifier("commitSheet.pushRightAfter")
         }

@@ -8,7 +8,7 @@
 # list with a diverged local working copy and a local bare remote under
 # /tmp/syncmd-uitest-fixtures (no network, accounts or personal data). The fixture
 # also skips onboarding, so a fresh install needs nothing by hand.
-# `-commitSheet.pushRightAfter YES` pins the switch's saved value.
+# The fixture resets the saved "Push right after" setting.
 # Side effects: resets the fixture area, Documents/conflict-fixture and the
 # app's repo list on the simulator.
 version: 2
@@ -19,7 +19,7 @@ steps:
       native: bontecou.Sync-md
       ios:
         app: bontecou.Sync-md
-        args: [-UITestConflictFixture, -UITestRejectPush, -commitSheet.pushRightAfter, "YES", -AppleLanguages, (en), -AppleLocale, en_US]
+        args: [-UITestConflictFixture, -UITestRejectPush, -AppleLanguages, (en), -AppleLocale, en_US]
   - await: { visible: { id: home.vault.conflict-fixture } }
   - tap: { id: home.vault.conflict-fixture }
   - await: { visible: { id: vault.hero.primary }, timeout: 20000 }
@@ -57,10 +57,14 @@ steps:
       condition: visible
       selector: { text: "Pull to bring in the latest changes, then push again" }
       timeoutMs: 5000
-  - echo: Dismiss the alert and Pull; the resolved file does not come back
+  - echo: Dismiss the alert and the sheet, then Pull; the resolved file does not come back
   - tap: { text: OK }
   - await: { idle: true }
-  - tap: { text: Pull }
+  - await: { hidden: { text: OK }, timeout: 5000 }
+  - tap: { id: commitSheet.cancel }
+  - await: { visible: { id: vault.hero.primary }, timeout: 10000 }
+  - await: { idle: true }
+  - tap: { id: vault.hero.secondary }
   - await: { idle: true }
   - tool: await-ui-element
     args:
