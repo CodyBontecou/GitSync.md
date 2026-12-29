@@ -1,4 +1,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
+import {
+  clearStateCookie,
+  cookieMatchesState,
+  isValidState,
+} from "../../lib/oauthState";
 
 // GitHub redirects here after the user authorizes.
 // We exchange the temporary code for an access token using the client_secret
@@ -7,11 +12,20 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const code = req.query.code as string | undefined;
-  const state = req.query.state as string | undefined;
+  const state = req.query.state;
 
-  if (!code) {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Referrer-Policy", "no-referrer");
+
+  if (typeof code !== "string" || !code) {
     return res.status(400).json({ error: "Missing authorization code" });
   }
+
+  if (!isValidState(state) || !cookieMatchesState(req.headers.cookie, state)) {
+    return res.status(400).json({ error: "Invalid sign-in state" });
+  }
+  // The state is single use.
+  res.setHeader("Set-Cookie", clearStateCookie());
 
   const clientId = process.env.GITHUB_CLIENT_ID;
   const clientSecret = process.env.GITHUB_CLIENT_SECRET;
@@ -47,10 +61,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     };
 
     if (tokenData.error) {
-      return res.status(400).json({
-        error: tokenData.error,
-        description: tokenData.error_description,
-      });
+      return res.status(400).json({ error: tokenData.error });
     }
 
     const accessToken = tokenData.access_token;
@@ -63,14 +74,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // ASWebAuthenticationSession will intercept this
     const params = new URLSearchParams({
       token: accessToken,
-      ...(state ? { state } : {}),
+      state,
     });
 
     res.redirect(302, `syncmd://auth?${params}`);
-  } catch (error: any) {
-    return res.status(500).json({
-      error: "Token exchange failed",
-      message: error.message,
-    });
+  } catch {
+    return res.status(500).json({ error: "Token exchange failed" });
   }
 }
