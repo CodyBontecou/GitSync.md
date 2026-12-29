@@ -26,9 +26,11 @@ steps:
   - echo: Open the connect link; expect the confirmation alert
   - tool: open-url
     args: { url: "syncmd://obsidian/connect?repoID=0B51D1A0-0000-4000-8000-00000000A001&vault=Notes&requestID=0B51D1A0-0000-4000-8000-00000000B002" }
-  # iOS asks before a custom-scheme link opens the app; accept it.
-  - await: { visible: { text: "Open in “GitSync.md”?" } }
-  - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
+  # iOS may ask before a custom-scheme link opens the app (it does not on every
+  # run); accept it when it does.
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
   - await: { visible: { text: Connect Obsidian? } }
   - await: { idle: true }
   - echo: Cancel; expect no response file and no callback
