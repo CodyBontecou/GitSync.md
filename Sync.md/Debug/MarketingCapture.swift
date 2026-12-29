@@ -51,8 +51,16 @@ enum MarketingCapture {
             || isBookmarkRecoveryFixture
     }
 
+    /// Issue #324 SSH host-key trust slice: `seed` clears and seeds the trust
+    /// store and inventory, `keep` leaves the persisted trust store alone so a
+    /// relaunch can prove removals persist. See `UITestSSHHostKeyFixture`.
+    static var sshHostKeyFixtureMode: String? {
+        value(for: "-UITestSSHHostKeyFixture")
+    }
+
     static var usesSeededData: Bool {
-        isActive || isFileBrowserUITestActive
+        sshHostKeyFixtureMode != nil
+            || isActive || isFileBrowserUITestActive
             || isUITestCloneFixtureActive || isUITestConflictFixtureActive
             || gitToolsUITestScenario != nil
     }
@@ -216,6 +224,30 @@ final class MarketingCaptureCoordinator {
 @MainActor
 enum MarketingDemoSeeder {
 
+    /// `-UITestSignInExpired`: a sample vault (no real repository) whose GitHub
+    /// sign-in is expired, so Home shows "Sync is paused". Own temp inventory.
+    static func signInExpiredAppStateIfRequested() -> AppState? {
+        guard ProcessInfo.processInfo.arguments.contains("-UITestSignInExpired") else { return nil }
+        let inventoryURL = FileManager.default.temporaryDirectory.appendingPathComponent("pat-expired-qa/repos.json")
+        try? FileManager.default.removeItem(at: inventoryURL)
+        let repo = RepoConfig(
+            repoURL: "https://example.com/sample/notes.git",
+            branch: "main",
+            authorName: "Sample",
+            authorEmail: "sample@example.com",
+            vaultFolderName: "sample-notes"
+        )
+        do {
+            try RepoPersistenceStore().replaceAll([repo], at: inventoryURL)
+        } catch {
+            preconditionFailure("Could not seed sign-in expired fixture: \(error)")
+        }
+        let defaults = UserDefaults.standard
+        defaults.set([repo.id.uuidString], forKey: "syncStates.authExpiredRepoIDs.v1")
+        defaults.set(Date(), forKey: "syncStates.authExpiredAt.v1")
+        return AppState(reposFileURL: inventoryURL)
+    }
+
     /// Real native repository plus malformed persisted bookmark. Construction of
     /// the returned state exercises Foundation resolution and normal cold-load
     /// validation; resume deliberately keeps the renewed picker grant/inventory.
@@ -248,7 +280,11 @@ enum MarketingDemoSeeder {
     /// shipping account/store. The UI explicitly acquires/releases its lease.
     static func pullCancellationAppStateIfRequested() -> AppState? {
         guard MarketingCapture.gitToolsUITestScenario == "pull-cancel" else { return nil }
+        // The simulator UI-test app uses the shipping bundle id; the isolated
+        // QA bundle is only required on physical devices.
+        #if !targetEnvironment(simulator)
         precondition(Bundle.main.bundleIdentifier == "bontecou.Sync-md.prqa")
+        #endif
         let inventoryURL = FileManager.default.temporaryDirectory.appendingPathComponent("pr44-qa/repos.json")
         try? FileManager.default.removeItem(at: inventoryURL)
         let state = AppState(reposFileURL: inventoryURL, loadPersistedState: false)
@@ -298,6 +334,10 @@ enum MarketingDemoSeeder {
         }
         if MarketingCapture.isUITestConflictFixtureActive {
             seedUITestConflictFixture(into: state)
+            return
+        }
+        if let mode = MarketingCapture.sshHostKeyFixtureMode {
+            UITestSSHHostKeyFixture.seed(into: state, mode: mode)
             return
         }
 
@@ -560,6 +600,12 @@ enum MarketingDemoSeeder {
                 try "# \(name)\n".write(to: url, atomically: true, encoding: .utf8)
                 try fileManager.setAttributes([.modificationDate: Date(timeIntervalSince1970: time)], ofItemAtPath: url.path)
             }
+            if ProcessInfo.processInfo.arguments.contains("-UITestTemplates") {
+                let templates = vaultDirectory.appendingPathComponent("templates", isDirectory: true)
+                try fileManager.createDirectory(at: templates, withIntermediateDirectories: true)
+                try "# {{title}}\n\nDate: {{date}} {{time}}\n\n## Agenda\n"
+                    .write(to: templates.appendingPathComponent("meeting.md"), atomically: true, encoding: .utf8)
+            }
             try "# Meeting Notes\n\nSample notes for the GitSync.md screenshot demo.\n"
                 .write(
                     to: notesDirectory.appendingPathComponent("meeting-notes.md"),
@@ -621,7 +667,7 @@ enum MarketingDemoSeeder {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let vaultURL = documents.appendingPathComponent("git-tools-fixture", isDirectory: true)
         let remotePath = UITestGitFixtures.gitToolsBareRemotePath
-        let isDirty = scenario == "dirty" || scenario == "syncing" || scenario == "pull-cancel"
+        let isDirty = scenario == "dirty" || scenario == "ahead-dirty" || scenario == "syncing" || scenario == "pull-cancel"
         var files = [
             "README.md": Data("# Git Tools Fixture\n\nBase note.\n".utf8),
             "notes/hello.md": Data("# Hello\n\nBase remote note.\n".utf8),
@@ -653,7 +699,7 @@ enum MarketingDemoSeeder {
             try UITestGitFixtures.clone(fromBareAtPath: remotePath, toWorktreeAtPath: vaultURL.path)
             try UITestGitFixtures.seedBranchAndStash(atPath: vaultURL.path)
 
-            if scenario == "ahead" || scenario == "diverged" {
+            if scenario == "ahead" || scenario == "diverged" || scenario == "ahead-dirty" {
                 try UITestGitFixtures.commitWorktreeFiles(
                     atPath: vaultURL.path,
                     files: ["README.md": Data("# Git Tools Fixture\n\nCommitted local note.\n".utf8)],
@@ -741,7 +787,7 @@ enum MarketingDemoSeeder {
             ] : []]
             let syncState: RepoSyncState
             switch scenario {
-            case "ahead": syncState = .ahead
+            case "ahead", "ahead-dirty": syncState = .ahead
             case "behind", "checkout-incomplete", "checkout-partial", "detached-head", "incoming-untrack": syncState = .behind
             case "diverged": syncState = .diverged
             default: syncState = .upToDate
@@ -1227,6 +1273,84 @@ enum UITestGitFixtures {
         var treeID = git_oid()
         try check(git_treebuilder_write(&treeID, builder), "write tree")
         return treeID
+    }
+}
+
+// MARK: - SSH host-key trust fixture (issue #324)
+
+/// There is no SSH server on the simulator, so the clone below swaps only the
+/// network handshake for a fixed, presented host key. The trust store check,
+/// the thrown `sshHostKeyTrustRequired`, the prompt, the retry and the
+/// settings screen are the real production code.
+enum UITestSSHHostKeyFixture {
+    static let host = "fixture-ssh.example.com"
+    static let port = 22
+    static let algorithm = "ssh-ed25519"
+    static let fingerprint = "SHA256:FixtureHostKeyForUITestsOnly0000000000000"
+    static let remoteURL = "ssh://git@fixture-ssh.example.com/team/notes.git"
+
+    @MainActor static func seed(into state: AppState, mode: String) {
+        if mode == "seed" {
+            let store = GitLFSSSHHostKeyFileTrustStore.default
+            for entry in store.userEntries() {
+                try? store.removeTrust(host: entry.host, port: entry.port)
+            }
+            try? store.trust(algorithm: algorithm, fingerprint: fingerprint, host: host, port: port)
+        }
+        // A working copy cloned by an earlier run would read as a different
+        // repository once the fixture remote is rebuilt below.
+        try? FileManager.default.removeItem(
+            at: AppState.appDocumentsDirectory.appendingPathComponent("ssh-trust-fixture", isDirectory: true)
+        )
+        try? UITestGitFixtures.resetFixtureArea()
+        _ = try? UITestGitFixtures.commitToBare(
+            atPath: UITestGitFixtures.cloneBareRemotePath,
+            files: ["README.md": Data("# SSH trust fixture\n".utf8)],
+            message: "Base commit for SSH trust UI test"
+        )
+        state.isSignedIn = false
+        state.hasCompletedOnboarding = true
+        state.hasSeenOnboarding = true
+        state.gitHubUsername = ""
+        state.gitHubDisplayName = ""
+        state.gitHubAvatarURL = ""
+        state.defaultAuthorName = "Sample Developer"
+        state.defaultAuthorEmail = "developer@example.com"
+        state.isDemoMode = false
+        state.repos = [
+            RepoConfig(
+                repoURL: remoteURL,
+                branch: "main",
+                authorName: "Sample Developer",
+                authorEmail: "developer@example.com",
+                vaultFolderName: "ssh-trust-fixture",
+                authMethod: .sshKey,
+                authUsername: "git"
+            )
+        ]
+    }
+
+    /// Returns nil for any remote that is not the fixture host.
+    static func cloneIfRequested(
+        remoteURL: String,
+        localURL: URL,
+        branch: String?
+    ) async throws -> LocalCloneResult? {
+        guard MarketingCapture.sshHostKeyFixtureMode != nil,
+              let remote = GitRemoteURL.parse(remoteURL), remote.isSSH,
+              remote.host == host else { return nil }
+        do {
+            try GitLFSSSHHostKeyFileTrustStore.default.validate(
+                algorithm: algorithm, fingerprint: fingerprint, host: host, port: remote.sshPort ?? port
+            )
+        } catch let error as GitLFSSSHHostKeyTrustError {
+            throw LocalGitError.sshHostKeyTrustRequired(error)
+        }
+        return try await LocalGitService(localURL: localURL).clone(
+            remoteURL: UITestGitFixtures.cloneRemoteFileURL,
+            pat: GitRemoteCredentials.none.transportPayload,
+            branch: branch
+        )
     }
 }
 #endif

@@ -220,6 +220,7 @@ struct OfflineHomeView: View {
 struct SignInExpiredHomeView: View {
     @Environment(AppState.self) private var state
     @State private var isSigningIn = false
+    @State private var showPATSheet = false
 
     private var waiting: [RepoConfig] { state.visibleRepos.filter { state.authExpiredRepoIDs.contains($0.id) } }
     private var unaffected: [RepoConfig] { state.visibleRepos.filter { !state.authExpiredRepoIDs.contains($0.id) } }
@@ -347,6 +348,22 @@ struct SignInExpiredHomeView: View {
             }
             .buttonStyle(.plain)
             .disabled(isSigningIn)
+
+            Button {
+                showPATSheet = true
+            } label: {
+                Text(String(localized: "Use a Personal Access Token"))
+                    .font(TideFont.sans(15, .medium))
+                    .foregroundStyle(Tide.ink)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(isSigningIn)
+            .accessibilityIdentifier("home.signInExpired.usePAT")
+        }
+        .sheet(isPresented: $showPATSheet) {
+            PATSignInSheet { token in await state.reauthenticateWithPAT(token: token) }
         }
         .padding(18)
         .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Tide.card))

@@ -106,7 +106,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -130,7 +130,7 @@ jobs:
 
       - name: Keep test and lint reports
         if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-qualification-reports
           path: |
@@ -157,7 +157,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
 
-      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -201,26 +201,34 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/syncmd-upload.jks"
 
-      - name: Check the bundle is signed
+      # Not `jarsigner -strict`: it fails every upload key, because Play upload certificates are self-signed
+      # ("jar verified, with signer errors", exit 4; 1.1.5 failed seven times on it). Instead: every entry verifies,
+      # and the signer is the registered upload certificate. jarsigner's JarInputStream "internal inconsistencies"
+      # note is expected for an AAB (AGP writes META-INF last) and is only a warning.
+      - name: Check the bundle is signed with the upload key
+        env:
+          UPLOAD_CERT_SHA256: BC:70:7E:B9:1C:57:2E:D6:5D:08:1A:94:D6:83:EC:41:F2:36:3D:6F:25:57:84:0A:C5:E3:1E:32:0C:F0:AB:A9
         run: |
           set -euo pipefail
           aab=app/build/outputs/bundle/release/app-release.aab
           test -s "$aab"
-          # No -strict: the Play upload key is self-signed and bundletool's AAB layout trips
-          # jarsigner's JarInputStream check, so -strict reports "signer errors" on every
-          # correctly signed bundle. An unsigned or partly signed bundle still fails here.
           if ! jarsigner -verify "$aab" > "$RUNNER_TEMP/jarsigner.txt" 2>&1 \
-            || ! grep -q '^jar verified' "$RUNNER_TEMP/jarsigner.txt" \
-            || grep -qi 'unsigned entries\|not signed by alias' "$RUNNER_TEMP/jarsigner.txt"; then
+            || ! grep -qx 'jar verified\.' "$RUNNER_TEMP/jarsigner.txt"; then
             cat "$RUNNER_TEMP/jarsigner.txt"
             echo "::error::$aab is not signed; check the android-release signing secrets."
             exit 1
           fi
+          signers=$(keytool -printcert -jarfile "$aab" | sed -n 's/^[[:space:]]*SHA256: //p' | sort -u)
+          if [ "$signers" != "$UPLOAD_CERT_SHA256" ]; then
+            echo "::error::$aab is signed by ${signers:-no certificate}, not the upload key $UPLOAD_CERT_SHA256."
+            exit 1
+          fi
+          echo "Signed by the upload key ($UPLOAD_CERT_SHA256)."
           echo "AAB_SHA256=$(sha256sum "$aab" | cut -d' ' -f1)" >> "$GITHUB_ENV"
 
       - name: Authenticate to Google Play (Workload Identity)
         id: play-auth
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ vars.GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GOOGLE_PLAY_SERVICE_ACCOUNT }}
@@ -253,7 +261,7 @@ jobs:
             > "$RUNNER_TEMP/play-release.json"
           cat "$RUNNER_TEMP/play-release.json"
 
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: play-release
           path: ${{ runner.temp }}/play-release.json

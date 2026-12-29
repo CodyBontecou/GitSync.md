@@ -22,7 +22,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Guide index](https://gitsync.md/blog/): All setup and troubleshooting articles.
 - [Sync Obsidian with GitHub on iPhone and iPad](https://gitsync.md/blog/obsidian-git-iphone-ipad): Compare GitSync.md, Working Copy, Obsidian Git and GitHub Repo Sync for Obsidian on iPhone and iPad, then clone, edit, pull and push a vault.
 - [Obsidian Connect](https://gitsync.md/blog/gitsync-connect-obsidian-git): Companion plugin and credential handoff.
-- [Publish a local folder](https://gitsync.md/blog/create-git-repository-iphone): Review local files and create a private GitHub repository.
+- [Publish a local folder](https://gitsync.md/blog/create-git-repository-iphone): Review local files and create a public or private GitHub repository (private by default).
 - [Share a vault with others on GitHub](https://gitsync.md/blog/share-obsidian-vault-github): Invite collaborators to a private repo, clone it on every device, and avoid token and conflict problems. Git is not live co-editing.
 - [Create a GitHub personal access token](https://gitsync.md/blog/github-personal-access-token): Fine-grained or classic, from a phone or computer; use it to clone and push, and fix password, 403 and expired-token errors.
 - [Clone a GitHub repository](https://gitsync.md/blog/clone-github-repository-iphone): Clone and verify the working copy.
@@ -42,12 +42,15 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 ## Android workflows
 
 - [Obsidian Git on Android](https://gitsync.md/blog/obsidian-git-android): Plugin, Termux and native-client options, vault folder and storage access, and Android background limits.
+- [How to clone a GitHub repository on Android](https://gitsync.md/blog/clone-github-repository-android): Compare a Git client app (GitSync.md), Termux and a ZIP download, then clone, edit, commit and push from an Android phone.
 - [Sync a Logseq graph with Git on Android](https://gitsync.md/blog/logseq-git-sync-android): File graphs only (not DB graphs): clone the graph repository into a shared-storage folder such as Documents/Logseq, open it in Logseq, and pull, edit and push with GitSync.md, without Termux.
 - [Sync Markor notes with Git on Android (no Termux)](https://gitsync.md/blog/markor-git-sync-android): Clone a Markor notes repository into a shared-storage folder with GitSync.md, point the Markor Notebook at it, and pull, edit and push without Termux.
 
 ## Cross-device
 
 - [Sync Obsidian with GitHub on every device](https://gitsync.md/blog/sync-obsidian-github): Private repository, desktop Git and Obsidian Git plugin settings, then iPhone, iPad and Android routes and a two-way verification.
+- [Sync Obsidian between Linux and iPhone with GitHub](https://gitsync.md/blog/sync-obsidian-linux-iphone-github): Check whether Obsidian is an AppImage, .deb/.rpm, Snap or Flatpak, install Git, sign in with a token and libsecret or an SSH key, push to a private repository and clone it on iPhone with GitSync.md.
+- [Sync Obsidian between a Mac and Android with GitHub (2026)](https://gitsync.md/blog/sync-obsidian-mac-android-github): iCloud does not reach Android, so a methods table (Obsidian Sync, Syncthing-Fork, Remotely Save, Git), then moving the vault out of iCloud on macOS, the Obsidian Git plugin on the Mac, GitSync.md on Android and a two-way check.
 - [Sync Obsidian between Mac and iPhone without iCloud (4 ways + Git setup)](https://gitsync.md/blog/sync-obsidian-mac-iphone-github): Four ways compared (Obsidian Sync, Syncthing with Möbius Sync, Self-hosted LiveSync, Git) on cost, automation and effort, then the Git route: check the iCloud Desktop & Documents setting, move the vault out of iCloud, install Git, push to a private repository, sign in with GitHub CLI or Git Credential Manager, clone with GitSync.md and verify both ways.
 - [Sync an Obsidian vault between iPhone and Android](https://gitsync.md/blog/sync-obsidian-iphone-android): Per-method table of what reaches both iPhone and Android (iCloud, cloud drives, Syncthing, plugins, Obsidian Sync, Git), then a private repository as the hub, cloning with GitSync.md on each phone, a two-way check and cross-platform pitfalls.
 - [Sync an Obsidian vault between a Windows PC and Android with GitHub](https://gitsync.md/blog/sync-obsidian-windows-android-github): Obsidian Git plugin on Windows, a private GitHub repository and GitSync.md on Android (no Termux), with line-ending, reserved file-name and case-rename pitfalls.

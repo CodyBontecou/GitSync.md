@@ -5,7 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.bontecou.syncmd.services.files.FileDocument
 import com.bontecou.syncmd.services.files.FileEntryInsight
 import com.bontecou.syncmd.services.files.FileInsights
+import com.bontecou.syncmd.services.files.FileSort
 import com.bontecou.syncmd.services.files.HeadText
+import com.bontecou.syncmd.services.files.sortedBy
 import com.bontecou.syncmd.services.files.RepositoryFile
 import com.bontecou.syncmd.services.files.RepositoryFiles
 import com.bontecou.syncmd.services.files.RepositoryFileIssue
@@ -33,6 +35,7 @@ data class FileBrowserState(
     val isLoading: Boolean = true,
     val isMutating: Boolean = false,
     val showHidden: Boolean = false,
+    val sort: FileSort = FileSort.DEFAULT,
     val error: RepositoryFileIssue? = null,
     /** Age, folder size and LFS state per entry path. */
     val insights: Map<String, FileEntryInsight> = emptyMap(),
@@ -81,7 +84,7 @@ class FilesViewModel @Inject constructor(private val lfs: LfsRepository) : ViewM
         _state.update { it.copy(isLoading = true, error = null) }
         loadJob = viewModelScope.launch {
             try {
-                val entries = files.list(path, folder, showHidden)
+                val entries = files.list(path, folder, showHidden, _state.value.sort)
                 _state.update { it.copy(entries = entries, isLoading = false) }
                 // Ages, folder sizes and LFS state follow without holding up the list.
                 val details = runCatching { insights.entries(path, entries, showHidden) }.getOrDefault(emptyMap())
@@ -105,6 +108,12 @@ class FilesViewModel @Inject constructor(private val lfs: LfsRepository) : ViewM
         if (_state.value.showHidden == value) return
         _state.update { it.copy(showHidden = value) }
         refresh()
+    }
+
+    /** Applies the persisted sort choice; re-orders the loaded entries without touching the disk. */
+    fun setSort(value: FileSort) {
+        if (_state.value.sort == value) return
+        _state.update { it.copy(sort = value, entries = it.entries.sortedBy(value)) }
     }
 
     /** True when [name] is already taken in this folder (any case, hidden files included). */

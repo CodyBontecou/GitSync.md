@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">排序</string>
+    <string name="files_sort_name">名稱</string>
+    <string name="files_sort_created">建立日期</string>
+    <string name="files_sort_modified">修改日期</string>
+    <string name="files_sort_ascending">遞增</string>
+    <string name="files_sort_descending">遞減</string>
+    <string name="m3home_offline_queued_op">已排隊 · 連線時同步</string>
+    <string name="vault_m3_committed_queued">已提交 · 連線時同步 · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">已提交 · 連線時同步 · %1$s</string>
+    <string name="vault_m3_offline_queued">你已離線 · %1$s · 恢復連線後同步</string>
+    <string name="vault_m3_undo">復原</string>
+</resources>

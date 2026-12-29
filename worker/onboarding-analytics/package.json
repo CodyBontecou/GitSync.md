@@ -17,8 +17,8 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "typescript": "^5.0.0",
-    "wrangler": "^4.153.0"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "ws": "8.23.0"

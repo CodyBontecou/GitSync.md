@@ -4,10 +4,12 @@ import UniformTypeIdentifiers
 struct AppSettingsView: View {
     @Environment(AppState.self) private var state
     @Environment(PremiumRuntime.self) private var premiumRuntime
+    @Environment(AppUnlock.self) private var unlock
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AppAppearance.storageKey) private var appearanceRaw = AppAppearance.system.rawValue
 
     @State private var showFolderPicker = false
+    @State private var showPATSignIn = false
     @State private var showClearConfirm = false
     @State private var showMailCompose = false
     @State private var showOnboarding = false
@@ -15,6 +17,7 @@ struct AppSettingsView: View {
     @State private var showPremiumSettings = false
     @State private var showRemoveGitTracking = false
     @State private var showSignOutConfirm = false
+    @State private var restoreMessage: String?
     @ObservedObject private var pushSyncStatusObject = PushSyncManager.shared
     @ObservedObject private var milestones = AppMilestoneRecorder.shared
 
@@ -32,6 +35,12 @@ struct AppSettingsView: View {
             return "GitSync.md \(appVersion) (\(buildNumber))"
         }
         return "GitSync.md \(appVersion)"
+    }
+
+    private var fullAccessSubtitle: String {
+        unlock.isUnlocked
+            ? String(localized: "Unlocked. A one-time purchase, not a subscription, for all your repos and future clones.")
+            : String(localized: "Cloning, linking and publishing need a one-time unlock. Pay once for all your repos and future clones. Not per clone, not a subscription.")
     }
 
     private var appearance: AppAppearance { AppAppearance(rawValue: appearanceRaw) ?? .system }
@@ -71,6 +80,43 @@ struct AppSettingsView: View {
                         accountCard
                             .padding(.horizontal, Tide.gutter)
                             .padding(.top, 18)
+
+                        patSignInButton
+                            .padding(.horizontal, Tide.gutter)
+
+                        settingsSection(title: String(localized: "Full Access")) {
+                            AppSettingsRow(
+                                title: String(localized: "Full Access"),
+                                subtitle: fullAccessSubtitle,
+                                value: unlock.isUnlocked ? String(localized: "Unlocked") : unlock.displayPrice,
+                                valueIsMono: !unlock.isUnlocked
+                            )
+                            .accessibilityIdentifier("appSettings.fullAccess")
+
+                            AppSettingsSeparator()
+
+                            Button {
+                                restoreMessage = nil
+                                Task {
+                                    switch await unlock.restore() {
+                                    case .unlocked: break
+                                    case .nothingFound:
+                                        restoreMessage = String(localized: "No earlier purchase found for this Apple Account.")
+                                    case .failed(let text): restoreMessage = text
+                                    }
+                                }
+                            } label: {
+                                AppSettingsRow(
+                                    title: String(localized: "Restore Purchases"),
+                                    subtitle: restoreMessage,
+                                    accessory: .none
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(unlock.isRestoring || unlock.isPurchasing)
+                            .e2eIdentifier("appSettings.restorePurchases")
+                        }
+                        .task { await unlock.loadProduct() }
 
                         settingsSection(title: String(localized: "Sync")) {
                             // Background Sync stays behind the gitSyncAssistEnabled
@@ -153,6 +199,19 @@ struct AppSettingsView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("appSettings.appearance")
+
+                            AppSettingsSeparator()
+
+                            NavigationLink {
+                                TrustedSSHHostsSettingsView()
+                            } label: {
+                                AppSettingsRow(
+                                    title: String(localized: "Trusted SSH hosts"),
+                                    accessory: .chevron
+                                )
+                            }
+                            .buttonStyle(.plain)
+                            .e2eIdentifier("appSettings.trustedSSHHosts")
 
                             AppSettingsSeparator()
 
@@ -251,11 +310,15 @@ struct AppSettingsView: View {
                     Button("Done") {
                         dismiss()
                     }
+                    .e2eIdentifier("appSettings.done")
                     .fontWeight(.semibold)
                     .tint(Tide.ink)
                 }
             }
             .sheet(isPresented: $showMailCompose) { MailComposeView() }
+            .sheet(isPresented: $showPATSignIn) {
+                PATSignInSheet { token in await state.signInWithPAT(token: token, showsErrorAlert: false) }
+            }
             .sheet(isPresented: $showPremiumSettings) { PremiumSettingsView() }
             .sheet(isPresented: $showRemoveGitTracking) { RemoveGitTrackingView() }
             .fullScreenCover(isPresented: $showOnboarding) { OnboardingView(isReplay: true) }
@@ -372,6 +435,21 @@ struct AppSettingsView: View {
             .buttonStyle(.plain)
             .accessibilityLabel(String(localized: "Sign in with GitHub"))
         }
+    }
+
+    /// Token sign-in for the signed-out state and for adding another account.
+    private var patSignInButton: some View {
+        Button {
+            showPATSignIn = true
+        } label: {
+            Text(String(localized: "Use a Personal Access Token"))
+                .font(TideFont.sans(15, .medium, relativeTo: .subheadline))
+                .foregroundStyle(Tide.ink)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings.usePAT")
     }
 
     // MARK: - Default save location

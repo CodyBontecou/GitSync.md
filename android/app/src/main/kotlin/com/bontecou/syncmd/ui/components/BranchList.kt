@@ -83,11 +83,12 @@ fun BranchRow(
     }
 }
 
-/** A branch only on the remote: mono name, last commit and author, "remote" pill. */
+/** A branch only on the remote: mono name, last commit and author, "remote" pill and a Switch button. */
 @Composable
-fun RemoteBranchRow(branch: GitBranchDetail, divider: Boolean) {
+fun RemoteBranchRow(branch: GitBranchDetail, divider: Boolean, enabled: Boolean = false, onSwitch: () -> Unit = {}) {
     val c = M3.colors
-    Row(Modifier.fillMaxWidth().m3TopDivider(divider, c.outlineVar).heightIn(min = 64.dp).padding(start = 20.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+    Row(Modifier.fillMaxWidth().m3TopDivider(divider, c.outlineVar).heightIn(min = 64.dp).testTag("git-remote-branch-${branch.name}")
+        .padding(start = 20.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f)) {
             Text(branch.name, style = M3Type.branch, color = c.on, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -96,6 +97,8 @@ fun RemoteBranchRow(branch: GitBranchDetail, divider: Boolean) {
             }
         }
         GitStatePill(stringResource(R.string.git_m3_remote_pill), c.pc, c.onPc)
+        M3Button(stringResource(R.string.git_m3_switch), onSwitch, Modifier.testTag("git-remote-branch-switch-${branch.name}"),
+            style = M3ButtonStyle.Outlined, size = M3ButtonSize.Small, icon = R.drawable.ic_m3_branch, enabled = enabled)
     }
 }
 

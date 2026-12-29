@@ -34,7 +34,8 @@
 | 2.5 | Per-repo credential methods: GitHub account / none / HTTPS token+username / SSH key | Core | `SettingsView` §8.2, `GitAuthMethod` |
 | 2.6 | SSH private key + optional passphrase + optional public key (per-repo, Keychain) | Core | `AddRepoView` §5.3 |
 | 2.7 | Keychain storage (device-only, after-first-unlock) for tokens/keys | Core | `KeychainService`, test `testKeychainCredentialsUseAfterFirstUnlockDeviceOnlyAccessibility` |
-| 2.8 | SSH host-key trust: TOFU + SHA256 pinning, unknown→prompt, changed→MITM warning, trust-and-retry across clone/pull/push/commit&push | Core | `GitLFSSSHHostKeyTrust`, tests |
+| 2.8 | SSH host-key trust: TOFU + SHA256 pinning, unknown→prompt, changed→MITM warning, trust-and-retry across clone/pull/push/commit&push; rejecting the prompt aborts with a "Clone cancelled"/"Sync stopped" message and logs it; changed keys and rejections are logged under `security` | Core | `GitLFSSSHHostKeyTrust`, `AppState.cancelPendingSSHHostKeyTrust`, tests |
+| 2.8a | Settings > App > Trusted SSH hosts: lists user-trusted hosts with algorithm and SHA256 fingerprint; trash button forgets every pin for a host so the next connection prompts again (built-in GitHub keys are not listed) | Core | `TrustedSSHHostsSettingsView`, `GitLFSSSHHostKeyFileTrustStore.removeTrust`, `.argent/e2e/issue324-*.yaml` |
 | 2.9 | Precise auth-failure messages (rejected token/key, missing credentials, incompatible method) | Core | `CredentialContext` |
 
 ## 3. Git operations
@@ -64,6 +65,7 @@
 | 3.21 | Status entries (staged+unstaged, untracked, conflicted, renames w/ old+new path) | Core | `statusEntries` |
 | 3.22 | Stage file / stage all (add -A semantics) / unstage (reset to HEAD) — with optimistic index-state UI updates | Core | `stage`/`stageAll`/`unstage`, optimistic staging |
 | 3.23 | Discard single-file changes / discard all (hard reset) with confirm modals | Core | `discardChanges`/`discardAllChanges`, `RevertConfirmModal` |
+| 3.23a | Reset branch: to a chosen commit (soft / mixed / hard) from commit detail, and "Reset to remote" (`reset --hard origin/<branch>`) when local and remote diverged; hard reset warns what is lost and offers a stash first, pushed commits get their own warning | Core | `resetCurrentBranch`/`resetToRemote`/`resetPreview`, `ResetBranchModal` |
 | 3.24 | Operation serialization per repository path (process-wide lease, cancellation-aware) | Core | `RepositoryOperationCoordinator` |
 | 3.25 | NFC/NFD Unicode filename correctness (CJK/Korean) across status/diff/stage/pull | Core | `setPrecomposeUnicode`, normalization filters |
 | 3.26 | Change detection engine: rate-limited, deduped, mutation-generation staleness guard, slow-scan telemetry, re-validate cloned repos on foreground | Core | `detectChanges`, state-appstate §6 |

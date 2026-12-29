@@ -95,6 +95,15 @@ class BranchViewModel @Inject constructor(private val branchService: BranchServi
     fun switchBranch(expected: RepositorySelection, branch: Branch, onSuccess: () -> Unit = {}) = changeBranch(expected, branch, onSuccess = onSuccess) { path ->
         branchService.switchBranch(path, branch.name).getOrThrow(); null
     }
+    /** [remoteBranch] is the remote-only branch's "origin/<name>" label from the branch summary. */
+    fun checkoutRemoteBranch(expected: RepositorySelection, remoteBranch: String, onSuccess: () -> Unit = {}) {
+        if (!available(expected)) return
+        mutate(expected, onSuccess = onSuccess) { path, fresh ->
+            val name = remoteBranch.substringAfter('/')
+            gitOpsCheck(fresh.branches.none { it.type == BranchType.LOCAL && it.name == name && it.isHead }, R.string.gitops_branch_changed)
+            branchService.checkoutRemoteBranch(path, remoteBranch).getOrThrow(); null
+        }
+    }
     fun deleteBranch(expected: RepositorySelection, branch: Branch, force: Boolean = false, onSuccess: () -> Unit = {}) = changeBranch(expected, branch, onSuccess = onSuccess) { path ->
         branchService.deleteBranch(path, branch.name, force).getOrThrow(); null
     }

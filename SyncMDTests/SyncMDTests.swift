@@ -5585,6 +5585,52 @@ final class SyncMDTests: XCTestCase {
         XCTAssertNil(appState.pendingSSHHostKeyTrustRequest)
         XCTAssertEqual(repository.cloneRemoteURLs.count, 1)
         XCTAssertNil(trustStore.trustedFingerprints(forHost: "forgejo-cancel.example.com", port: 22).algorithms["ssh-ed25519"])
+        XCTAssertTrue(appState.showError)
+        XCTAssertEqual(appState.lastError, "Clone cancelled: the SSH host key for forgejo-cancel.example.com:22 was not trusted.")
+        XCTAssertTrue(DebugLogger.shared.entries.contains { $0.message == "SSH host key rejected by user" })
+    }
+
+    @MainActor
+    func testAppStateCloneChangedSSHHostKeyBlocksAndWarns() async throws {
+        let repoInfo = LocalRepoInfo(branch: "main", commitSHA: "7777777777777777777777777777777777777777", changeCount: 0)
+        let repository = FakeGitRepository(repoInfoResult: repoInfo)
+        let trustError = GitLFSSSHHostKeyTrustError.changedHostKey(
+            host: "forgejo-changed.example.com",
+            port: 22,
+            algorithm: "ssh-ed25519",
+            expectedFingerprint: "SHA256:old",
+            actualFingerprint: "SHA256:new"
+        )
+        repository.cloneResults = [.failure(LocalGitError.sshHostKeyTrustRequired(trustError))]
+        let repo = RepoConfig(
+            repoURL: "git@forgejo-changed.example.com:team/notes.git",
+            branch: "main",
+            authorName: "Test User",
+            authorEmail: "test@example.com",
+            vaultFolderName: "SyncMD-SSHHostKey-Changed-\(UUID().uuidString)",
+            authMethod: .sshKey,
+            authUsername: "git"
+        )
+        let trustURL = FileManager.default.temporaryDirectory.appendingPathComponent("SyncMD-Trust-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: trustURL) }
+        let trustStore = GitLFSSSHHostKeyFileTrustStore(fileURL: trustURL)
+        try trustStore.trust(algorithm: "ssh-ed25519", fingerprint: "SHA256:old", host: "forgejo-changed.example.com", port: 22)
+        let appState = AppState(
+            gitRepositoryFactory: { _ in repository },
+            sshHostKeyTrustStore: trustStore,
+            loadPersistedState: false
+        )
+        appState.repos = [repo]
+
+        await appState.clone(repoID: repo.id)
+
+        XCTAssertEqual(appState.pendingSSHHostKeyTrustRequest?.title, "SSH Host Key Changed")
+        XCTAssertTrue(appState.pendingSSHHostKeyTrustRequest?.message.contains("SHA256:old") == true)
+        XCTAssertTrue(DebugLogger.shared.entries.contains {
+            $0.level == .error && $0.message == "SSH host key changed; connection blocked"
+        })
+        // The old pin is untouched until the user explicitly trusts the new key.
+        XCTAssertEqual(trustStore.trustedFingerprints(forHost: "forgejo-changed.example.com", port: 22).algorithms["ssh-ed25519"], "SHA256:old")
     }
 
     @MainActor
@@ -9281,6 +9327,22 @@ final class SyncMDTests: XCTestCase {
             XCTAssertTrue(message.contains(largePath))
             XCTAssertTrue(message.contains("Git LFS"))
         }
+    }
+
+    func testGitLFSSSHHostKeyTrustStoreRemoveTrustForgetsHostAndPersists() throws {
+        let trustURL = FileManager.default.temporaryDirectory.appendingPathComponent("SyncMD-Trust-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: trustURL) }
+        let store = GitLFSSSHHostKeyFileTrustStore(fileURL: trustURL)
+        try store.trust(algorithm: "ssh-ed25519", fingerprint: "SHA256:a", host: "git.example.com", port: 22)
+        try store.trust(algorithm: "ssh-rsa", fingerprint: "SHA256:b", host: "other.example.com", port: 22)
+        XCTAssertEqual(store.userEntries().count, 2)
+
+        try store.removeTrust(host: "Git.Example.com", port: 22)
+
+        XCTAssertEqual(store.userEntries().map(\.host), ["other.example.com"])
+        XCTAssertThrowsError(try store.validate(algorithm: "ssh-ed25519", fingerprint: "SHA256:a", host: "git.example.com", port: 22))
+        let reloaded = GitLFSSSHHostKeyFileTrustStore(fileURL: trustURL)
+        XCTAssertEqual(reloaded.userEntries().map(\.host), ["other.example.com"])
     }
 
     func testGitLFSSSHHostKeyTrustStoreAcceptsPersistedTrustedHostKey() throws {
@@ -16129,5 +16191,34 @@ final class GitLFSResumableDownloadTests: XCTestCase {
         XCTAssertNil(GitLFSPendingHydration.load(from: repoURL))
         let info = try await setup.repoInfo()
         XCTAssertEqual(info.commitSHA, remoteSHA)
+    }
+}
+
+
+final class NewFileTemplateTests: XCTestCase {
+    func testFillsPlaceholdersWithPOSIXLocale() {
+        var c = DateComponents(); c.year = 2026; c.month = 3; c.day = 7; c.hour = 9; c.minute = 5
+        let now = Calendar(identifier: .gregorian).date(from: c)!
+        let out = NewFileSheet.fillTemplate("# {{title}}\n{{date}} {{time}} {{title}}", title: "standup", now: now)
+        XCTAssertEqual(out, "# standup\n2026-03-07 09:05 standup")
+    }
+
+    func testLoadsOnlyEligibleTemplatesSortedByName() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("tpl-\(UUID().uuidString)")
+        let folder = root.appendingPathComponent("Templates")
+        try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? fm.removeItem(at: root) }
+        try "b".write(to: folder.appendingPathComponent("Zed.md"), atomically: true, encoding: .utf8)
+        try "a".write(to: folder.appendingPathComponent("alpha.MD"), atomically: true, encoding: .utf8)
+        try "x".write(to: folder.appendingPathComponent("notes.txt"), atomically: true, encoding: .utf8)
+        try String(repeating: "x", count: NewFileSheet.maxTemplateBytes + 1)
+            .write(to: folder.appendingPathComponent("big.md"), atomically: true, encoding: .utf8)
+        try fm.createSymbolicLink(at: folder.appendingPathComponent("link.md"), withDestinationURL: folder.appendingPathComponent("Zed.md"))
+        try fm.createDirectory(at: folder.appendingPathComponent("dir.md"), withIntermediateDirectories: false)
+        let found = NewFileSheet.readTemplates(vaultRoot: root)
+        XCTAssertEqual(found.map(\.name), ["alpha", "Zed"])
+        XCTAssertEqual(found.map(\.content), ["a", "b"])
+        XCTAssertEqual(NewFileSheet.readTemplates(vaultRoot: folder), [])
     }
 }

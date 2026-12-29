@@ -33,6 +33,7 @@
 		B1E7A1980000000000000001 /* SyncLiveActivityControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1E7A1980000000000000002 /* SyncLiveActivityControllerTests.swift */; };
 		F01D00000000000000000003 /* FolderPublicationCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01D00000000000000000006 /* FolderPublicationCoordinatorTests.swift */; };
 		D37A00000000000000000001 /* GitTrackingRemovalServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */; };
+		D37B00000000000000000001 /* ResetBranchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37B00000000000000000002 /* ResetBranchTests.swift */; };
 		9CD1AECAC93040D2B54FBBA0 /* ScrawlKit in Frameworks */ = {isa = PBXBuildFile; productRef = 46264ADB53B34F9387065A9C /* ScrawlKit */; };
 /* End PBXBuildFile section */
 
@@ -98,6 +99,7 @@
 		B1E7A1980000000000000002 /* SyncLiveActivityControllerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncLiveActivityControllerTests.swift; sourceTree = "<group>"; };
 		F01D00000000000000000006 /* FolderPublicationCoordinatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FolderPublicationCoordinatorTests.swift; sourceTree = "<group>"; };
 		D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitTrackingRemovalServiceTests.swift; sourceTree = "<group>"; };
+		D37B00000000000000000002 /* ResetBranchTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResetBranchTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -188,6 +190,7 @@
 				B1E7A1980000000000000002 /* SyncLiveActivityControllerTests.swift */,
 				F01D00000000000000000004 /* FolderGitServiceTests.swift */,
 				D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */,
+				D37B00000000000000000002 /* ResetBranchTests.swift */,
 				E5050000000000000000A002 /* Issue50WorkingCopyRecoveryTests.swift */,
 				E5137000000000000000A002 /* IncomingUntrackPullTests.swift */,
 				E5132000000000000000A002 /* StopTrackingPathTests.swift */,
@@ -478,6 +481,7 @@
 				B1E7A1980000000000000001 /* SyncLiveActivityControllerTests.swift in Sources */,
 				F01D00000000000000000001 /* FolderGitServiceTests.swift in Sources */,
 				D37A00000000000000000001 /* GitTrackingRemovalServiceTests.swift in Sources */,
+				D37B00000000000000000001 /* ResetBranchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,0 +1,69 @@
+# Issue #444, Android: the file browser's More menu has a Sort entry that opens Name, Date Created,
+# Date Modified, Ascending and Descending. Choosing Date Modified + Descending puts the newest file
+# first with folders still listed, the active options carry a check mark, and the choice survives
+# a restart of the app.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The
+# debug-only fixture link syncmd://qa-fixture/file-sort (debug/QaFixtures.kt) rebuilds the app's own
+# sample repository (files/sample-workspace) with a clean tree, a zz-folder, alpha-old.md (modified
+# 2020), zeta-new.md (2024) and every other file at 2019, clears the saved sort, marks onboarding
+# finished and opens the sample vault. The open-url step is this state setup, not navigation.
+# Menu items are in a popup window, which has no resource ids, so they are found by text.
+# The files-first-file-<path> id marks the first non-folder row, so it names which file sorts first.
+# Side effects: replaces the debug app's sample workspace and leaves the saved sort on Date
+# Modified, descending.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/file-sort
+  - await: { visible: { id: vault-tab-files }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault-tab-files }
+  - await: { visible: { id: files-list }, timeout: 10000 }
+  - echo: Default order is by name, ascending. alpha-old.md is the first file and the folder is listed
+  - await: { visible: { id: files-first-file-alpha-old.md }, timeout: 10000 }
+  - assert: { visible: { id: file-row-zz-folder } }
+  - echo: Open the Sort menu from More. Expect all options, with Name and Ascending checked
+  - tap: { id: files-more }
+  - await: { visible: { text: Sort }, timeout: 5000 }
+  - tap: { text: Sort }
+  - await: { visible: { text: Date Modified }, timeout: 5000 }
+  - assert: { visible: { text: Date Created } }
+  - assert: { visible: { text: "✓ Name" } }
+  - assert: { visible: { text: "✓ Ascending" } }
+  - assert: { visible: { text: Descending } }
+  - echo: Choose Date Modified (ascending). The 2019 files now lead, so neither alpha-old.md nor zeta-new.md is first
+  - tap: { text: Date Modified }
+  - await: { idle: true }
+  - await: { hidden: { id: files-first-file-alpha-old.md }, timeout: 5000 }
+  - assert: { hidden: { id: files-first-file-zeta-new.md } }
+  - assert: { visible: { id: file-row-zz-folder } }
+  - echo: Choose Descending. Expect zeta-new.md first and the folder still listed
+  - tap: { id: files-more }
+  - await: { visible: { text: Sort }, timeout: 5000 }
+  - tap: { text: Sort }
+  - await: { visible: { text: Descending }, timeout: 5000 }
+  - assert: { visible: { text: "✓ Date Modified" } }
+  - tap: { text: Descending }
+  - await: { idle: true }
+  - await: { visible: { id: files-first-file-zeta-new.md }, timeout: 10000 }
+  - assert: { hidden: { id: files-first-file-alpha-old.md } }
+  - assert: { visible: { id: file-row-zz-folder } }
+  - echo: Restart the app without the fixture. Expect the order and the check marks to persist
+  - launch: com.bontecou.syncmd.debug
+  - await: { visible: { text: Sample repository }, timeout: 20000 }
+  - tap: { text: Sample repository }
+  - await: { visible: { id: vault-tab-files }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault-tab-files }
+  - await: { visible: { id: files-first-file-zeta-new.md }, timeout: 15000 }
+  - assert: { visible: { id: file-row-zz-folder } }
+  - tap: { id: files-more }
+  - await: { visible: { text: Sort }, timeout: 5000 }
+  - tap: { text: Sort }
+  - await: { visible: { text: Descending }, timeout: 5000 }
+  - assert: { visible: { text: "✓ Date Modified" } }
+  - assert: { visible: { text: "✓ Descending" } }

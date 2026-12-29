@@ -77,6 +77,14 @@ struct UnlockSheet: View {
                     priceRow
                         .padding(.top, 28)
 
+                    Text(String(localized: "One-time purchase. It unlocks all your repos and every future clone. You are not charged per clone, and it is not a subscription."))
+                        .font(TideFont.sans(13, relativeTo: .footnote))
+                        .foregroundStyle(Tide.heroMeta)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 4)
+                        .padding(.top, 10)
+                        .accessibilityIdentifier("unlock.oneTimeNote")
+
                     if let message {
                         Text(message)
                             .font(TideFont.sans(12.5, relativeTo: .footnote))

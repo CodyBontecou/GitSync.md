@@ -145,7 +145,7 @@
   </url>
   <url>
     <loc>https://gitsync.md/blog/shortcuts-automation-ios</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -224,6 +224,18 @@
   <url>
     <loc>https://gitsync.md/blog/obsidian-git-not-working-iphone</loc>
     <lastmod>2026-10-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/blog/sync-obsidian-mac-android-github</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/blog/sync-obsidian-linux-iphone-github</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -344,6 +356,12 @@
   <url>
     <loc>https://gitsync.md/blog/obsidian-git-background-sync-iphone</loc>
     <lastmod>2026-10-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gitsync.md/blog/clone-github-repository-android</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

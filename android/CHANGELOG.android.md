@@ -17,6 +17,52 @@ shows a version only once it runs that versionName or newer, so notes can land b
 date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
 (scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
+## [1.1.9] - 2026-12-28
+
+### Changed
+- Bug fixes and improvements.
+
+## [1.1.8] - 2026-12-26
+
+### Added
+- After you push one commit, a message appears with Undo for a few seconds, so you can quickly take it back.
+- After you push several commits, a message shows how many went out, with a View button that opens History.
+- You can undo a commit you made offline before it has been pushed.
+
+### Changed
+- The new Undo messages are available in English and 25 other languages.
+
+## [1.1.7] - 2026-12-25
+
+### Added
+- When you try the demo vault, Home now has a "Use my own repo" card to help you switch to your own notes.
+
+### Changed
+- Push, Pull and Fetch buttons now use clear, consistent names in every language.
+- Pull All now has the same name in the title and in every sentence that mentions it.
+- Arabic count labels now keep the number at the edge so they display properly.
+- Commit messages on Android now suggest the same text as on iPhone, in the commit sheet and in automatic commits.
+
+### Fixed
+- Fixed garbled and cut-off labels in 13 languages, like a Delete button showing extra text or "SSH key" showing only "SSH".
+- Repaired thousands of broken translations that began with stray punctuation, ended mid-sentence or showed odd codes.
+- Git remotes are no longer described as a TV remote control in some languages.
+- Corrected short labels that said the wrong thing, such as Private Key reading as Public key in French.
+- Corrected sentences and plurals that said the wrong thing in 25 languages.
+- Safety warnings now read correctly, including Pull All never committing or pushing for you, SSH host key warnings and discard prompts.
+
+## [1.1.6] - 2026-12-23
+
+### Added
+- Commit & push, Push, Pull and Sync now wait in a queue when you're offline and run automatically once your connection returns.
+- Queued syncs still go through even if the app is closed when your connection comes back.
+- Undo an offline commit right from the result message, as long as it's still your latest commit.
+- Sort files in the file browser by name, date created or date modified from the More menu.
+
+### Changed
+- The queued badge on Home now shows how many syncs are waiting while you're offline.
+- Offline messages now tell you clearly what happened and that it will sync when you're back online.
+
 ## [1.1.5] - 2026-12-10
 
 ### Changed

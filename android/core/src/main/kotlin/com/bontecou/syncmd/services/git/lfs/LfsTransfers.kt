@@ -16,11 +16,11 @@ internal class LfsTransfers(private val repository: Repository, private val remo
     }
     private data class ObjectActions(val pointer: LfsPointer, val actions: Map<String, Action>)
     private fun descriptor(pointer: LfsPointer) = JsonObject().apply { addProperty("oid", pointer.oid); addProperty("size", pointer.size) }
-    private fun batches(operation: SshLfsOperation, pointers: Collection<LfsPointer>, ref: String?, consume: (ObjectActions) -> Unit) {
+    private fun batches(operation: SshLfsOperation, pointers: Collection<LfsPointer>, ref: String?, order: Comparator<LfsPointer> = compareBy { it.oid }, consume: (ObjectActions) -> Unit) {
         if (pointers.isEmpty()) return
         require(pointers.groupBy { it.oid }.values.all { group -> group.distinct().size == 1 }) { "Conflicting Git LFS object sizes" }
         val access = LfsAuthorization.resolve(repository, remoteUrl, credentials, operation, remoteName)
-        pointers.distinct().sortedBy { it.oid }.chunked(100).forEach { batch ->
+        pointers.distinct().sortedWith(order).chunked(100).forEach { batch ->
             access.checkFresh()
             val request = JsonObject().apply {
                 addProperty("operation", operation.wire)
@@ -62,13 +62,13 @@ internal class LfsTransfers(private val repository: Repository, private val remo
                 } ?: emptyMap()
                 ObjectActions(pointer, actions)
             }
-            parsed.forEach(consume)
+            parsed.sortedWith(compareBy(order) { it.pointer }).forEach(consume)
         }
     }
     fun download(pointers: Collection<LfsPointer>, ref: String? = repository.fullBranch, onBytes: (Long) -> Unit = {}): Int {
         val cache = LfsObjectStore(repository)
         var count = 0
-        batches(SshLfsOperation.DOWNLOAD, pointers, ref?.takeIf { it.startsWith("refs/") }) { item ->
+        batches(SshLfsOperation.DOWNLOAD, pointers, ref?.takeIf { it.startsWith("refs/") }, DOWNLOAD_ORDER) { item ->
             val action = item.actions["download"] ?: error("Git LFS server did not provide a download action")
             action.fresh(); http.download(action.href, action.headers, cache, item.pointer, onBytes); count++
         }
@@ -94,4 +94,8 @@ internal class LfsTransfers(private val repository: Repository, private val remo
     private fun sameScope(base: URI, action: URI): Boolean = action.scheme.equals(base.scheme, true) && action.host.equals(base.host, true) &&
         LfsUrls.port(action) == LfsUrls.port(base) &&
         (action.rawPath == base.rawPath || action.rawPath.startsWith(base.rawPath.trimEnd('/') + "/"))
+    companion object {
+        /** Smallest objects first so an interrupted run finishes as many files as it can. */
+        internal val DOWNLOAD_ORDER: Comparator<LfsPointer> = compareBy<LfsPointer>({ it.size }, { it.oid })
+    }
 }

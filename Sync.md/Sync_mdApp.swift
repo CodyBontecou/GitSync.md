@@ -73,18 +73,37 @@ struct Sync_mdApp: App {
             defaults.set(ProcessInfo.processInfo.arguments[index + 1], forKey: AppReleaseNotes.latestSeenVersionKey)
             defaults.removeObject(forKey: WhatsNewMediaPreference.storageKey)
         }
-        if ProcessInfo.processInfo.arguments.contains("-UITestUnlockSheet") {
+        // PAT sign-in e2e (.argent/e2e/pat-sign-in-*.yaml): `-UITestSkipOnboarding`
+        // starts signed out on an empty Home; `-UITestSignInExpired` also seeds
+        // a sample vault whose GitHub sign-in is expired. Fresh state every run.
+        if ProcessInfo.processInfo.arguments.contains("-UITestSkipOnboarding")
+            || ProcessInfo.processInfo.arguments.contains("-UITestSignInExpired") {
+            Self.resetPersistedAuthAndReposForUITest()
             let defaults = UserDefaults.standard
             defaults.set(true, forKey: "hasSeenOnboarding")
             defaults.set(true, forKey: "hasCompletedOnboarding")
+            defaults.removeObject(forKey: "syncStates.authExpiredRepoIDs.v1")
+            defaults.removeObject(forKey: "syncStates.authExpiredAt.v1")
+        }
+        // Full Access e2e tests (.argent/e2e/issue440-*.yaml): fresh,
+        // onboarded app; the unlock state itself comes from AppUnlock.
+        if ProcessInfo.processInfo.arguments.contains("-UITestUnlockSheet")
+            || ProcessInfo.processInfo.arguments.contains("-UITestFullAccess") {
+            let defaults = UserDefaults.standard
             // Fresh-install state: no vaults and no cached unlock, so Restore
             // has nothing to find unless the Apple Account owns the purchase.
             Self.resetPersistedAuthAndReposForUITest()
             defaults.removeObject(forKey: "appUnlock.reason")
+            // After the reset, which clears the onboarding flags.
+            defaults.set(true, forKey: "hasSeenOnboarding")
+            defaults.set(true, forKey: "hasCompletedOnboarding")
+            // A fresh sim would otherwise show What's New over the screen under test.
+            AppReleaseNotes.markCurrentVersionAsSeen(defaults: defaults)
         }
         #endif
         #if DEBUG
-        let appState = MarketingDemoSeeder.bookmarkRecoveryAppStateIfRequested()
+        let appState = MarketingDemoSeeder.signInExpiredAppStateIfRequested()
+            ?? MarketingDemoSeeder.bookmarkRecoveryAppStateIfRequested()
             ?? MarketingDemoSeeder.pullCancellationAppStateIfRequested()
             ?? MarketingDemoSeeder.externalRefreshAppStateIfRequested()
             ?? MarketingDemoSeeder.checkoutRaceAppStateIfRequested() ?? AppState()

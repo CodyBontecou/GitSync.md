@@ -13,6 +13,10 @@ name: CodeQL
 #
 # Not part of ci-gate (ci.yml). A scheduled run that fails comments on the open
 # `ci-nightly` issue, or opens one.
+# Swift stays on GitHub-hosted macOS 26: CodeQL's traced analysis doesn't run on macOS 27 or
+# later (https://github.blog/changelog/2026-10-19-codeql-changes-for-macos-27-xcode-27-and-swift-6-4/),
+# and our Macs run macOS 27 (tried on the mini 2026-12-25: "Traced analysis is not supported on
+# macOS 27 or above").
 on:
   pull_request:
     branches: [main]
@@ -67,7 +71,7 @@ jobs:
 
       - name: Set up JDK 17
         if: matrix.language == 'java-kotlin'
-        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -78,7 +82,7 @@ jobs:
             android/gradle/wrapper/gradle-wrapper.properties
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
@@ -86,17 +90,19 @@ jobs:
       # Compiles the Kotlin and Java sources of :core and the debug :app (with
       # kapt/Hilt output) and nothing else: no tests, dexing or packaging.
       # In-process Kotlin compilation and no build cache, so every source file
-      # is compiled under the CodeQL tracer.
+      # is compiled under the CodeQL tracer. In-process, the Kotlin 2 compiler
+      # runs inside the Gradle JVM, so it gets a larger heap than the 2 GB default.
       - name: Compile the Android app
         if: matrix.language == 'java-kotlin'
         working-directory: android
         run: >-
           ./gradlew --no-daemon --no-build-cache --stacktrace
+          -Dorg.gradle.jvmargs=-Xmx4g
           -Pkotlin.compiler.execution.strategy=in-process
           :core:classes :app:compileDebugKotlin :app:compileDebugJavaWithJavac
 
       - name: Perform CodeQL analysis
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: /language:${{ matrix.language }}
 
@@ -127,7 +133,7 @@ jobs:
             -IDEPackageSupportDisableManifestSandbox=YES
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: swift
           build-mode: manual
@@ -154,7 +160,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO
 
       - name: Perform CodeQL analysis
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: /language:swift
 

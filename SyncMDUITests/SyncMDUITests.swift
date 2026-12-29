@@ -163,10 +163,10 @@ final class SyncMDUITests: XCTestCase {
         app.buttons["Git Tools"].tap()
         XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
         let draft = app.descendants(matching: .any)["gitTools.commitMessage"].firstMatch
-        for _ in 0..<6 where !draft.isHittable { app.swipeDown() }
-        XCTAssertTrue(draft.isHittable)
+        XCTAssertTrue(reveal(draft, in: app), "Commit message draft must be reachable")
         draft.tap()
         draft.typeText("Draft must survive")
+        dismissKeyboard(in: app)
         let branch = app.textFields["new-branch-name"]
         XCTAssertTrue(reveal(branch, in: app))
         branch.tap()
@@ -180,8 +180,11 @@ final class SyncMDUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Close"].exists, "Error must retain the Git Tools sheet")
         guard app.buttons["Close"].exists else { return }
         XCTAssertEqual(branch.value as? String, "bad..draft")
-        for _ in 0..<6 where !draft.isHittable { app.swipeDown() }
-        XCTAssertTrue(draft.isHittable)
+        dismissKeyboard(in: app)
+        // The scrolled-away draft reports an infinite frame, which `reveal`
+        // can't use to pick a direction, so scroll back to the top explicitly.
+        for _ in 0..<6 where !draft.isHittable && app.buttons["Close"].exists { app.swipeDown() }
+        XCTAssertTrue(draft.isHittable, "Commit message draft must be reachable")
         XCTAssertEqual(draft.value as? String, "Draft must survive")
         tapFirstHittableButton(labeled: "Close", in: app)
         XCTAssertFalse(alert.exists, "Handled sheet error must not replay on the vault")
@@ -193,8 +196,7 @@ final class SyncMDUITests: XCTestCase {
         app.buttons["Settings"].tap()
         let branch = app.textFields["repositorySettings.branch"]
         XCTAssertTrue(reveal(branch, in: app))
-        branch.tap(withNumberOfTaps: 3, numberOfTouches: 1)
-        branch.typeText("bad..settings")
+        replaceText(in: branch, with: "bad..settings")
         app.buttons["Save"].firstMatch.tap()
         let alert = app.alerts.firstMatch
         XCTAssertTrue(alert.waitForExistence(timeout: 5))
@@ -203,8 +205,7 @@ final class SyncMDUITests: XCTestCase {
         alert.buttons["OK"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Cancel"].exists, "Validation must keep Settings open")
         XCTAssertEqual(branch.value as? String, "bad..settings")
-        branch.tap(withNumberOfTaps: 3, numberOfTouches: 1)
-        branch.typeText("main")
+        replaceText(in: branch, with: "main")
         app.buttons["Save"].firstMatch.tap()
         XCTAssertTrue(waitUntil(timeout: 5) { !app.buttons["Cancel"].exists })
         app.buttons["More vault options"].tap()
@@ -2232,6 +2233,25 @@ final class SyncMDUITests: XCTestCase {
             if element.waitForExistence(timeout: 0.5), element.isHittable { return true }
         }
         return element.exists && element.isHittable
+    }
+
+    /// Replaces a text field's contents deterministically. Triple-tap
+    /// selection is unreliable on the simulator and appends to the old value.
+    private func replaceText(in field: XCUIElement, with text: String) {
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
+        if let current = field.value as? String, !current.isEmpty {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+        }
+        field.typeText(text)
+    }
+
+    /// Scroll-dismisses the keyboard so fields beneath it become hittable. The
+    /// drag goes up: a downward drag would dismiss a sheet instead.
+    private func dismissKeyboard(in app: XCUIApplication) {
+        guard app.keyboards.count > 0 else { return }
+        let top = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+        let bottom = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        bottom.press(forDuration: 0.05, thenDragTo: top)
     }
 
     private func waitUntil(timeout: TimeInterval, condition: () -> Bool) -> Bool {

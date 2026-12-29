@@ -248,6 +248,8 @@ final class AppState {
     var errorAlertPresenters: [UUID] = []
     var pendingLFSAutoTrackingConfirmation: LFSAutoTrackingConfirmationRequest? = nil
     var pendingSSHHostKeyTrustRequest: SSHHostKeyTrustRequest? = nil
+    /// Visible modal hosts of the SSH host-key trust prompt, topmost last.
+    var sshHostKeyTrustPresenters: [UUID] = []
 
     // MARK: - Security-Scoped URLs (runtime only)
 
@@ -1494,8 +1496,7 @@ final class AppState {
         }
         guard !isSyncing else { return false }
         guard let vaultDir = vaultURLForOperation(for: repoID) else { return false }
-        let gitService = gitRepositoryFactory(vaultDir)
-        guard gitService.hasGitDirectory else {
+        guard gitRepositoryFactory(vaultDir).hasGitDirectory else {
             showError(message: LocalGitError.notCloned.localizedDescription)
             return false
         }
@@ -1509,8 +1510,13 @@ final class AppState {
             syncProgress = ""
         }
 
+        let credentials = authPayload(for: repo)
         do {
-            try await gitService.fetchRemote(pat: authPayload(for: repo))
+            let serialized = try serializedRepository(repoID: repoID)
+            try await serialized.withLease { repository in
+                guard repository.hasGitDirectory else { throw LocalGitError.notCloned }
+                try await repository.fetchRemote(pat: credentials)
+            }
         } catch {
             showError(error)
             return false
@@ -1680,22 +1686,39 @@ final class AppState {
         }
     }
 
+    /// Returns `true` when the file was resolved; on failure an error is shown and `false` returned.
+    @discardableResult
     func resolveConflictWithContent(
         repoID: UUID,
         path: String,
         content: Data,
         additionalPathsToRemove: [String] = []
-    ) async {
-        guard let repo = repo(id: repoID), repo.isCloned else { return }
-        if isDemoMode { return }
+    ) async -> Bool {
+        guard let repo = repo(id: repoID), repo.isCloned else { return false }
+        if isDemoMode { return false }
 
-        guard let vaultDir = vaultURLForOperation(for: repoID) else { return }
+        guard let vaultDir = vaultURLForOperation(for: repoID) else { return false }
         let gitService = gitRepositoryFactory(vaultDir)
 
         guard gitService.hasGitDirectory else {
             showError(message: LocalGitError.notCloned.localizedDescription)
-            return
+            return false
         }
+
+        #if DEBUG
+        // E2E hooks (debug builds only): hold the resolution open so the busy UI
+        // can be inspected, and make it fail like an unwritable working-tree file.
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-UITestConflictResolveDelay"), i + 1 < args.count,
+           let seconds = Double(args[i + 1]) {
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
+        }
+        if args.contains("-UITestConflictResolveFails") {
+            await loadConflictSession(repoID: repoID)
+            showError(message: String(localized: "Could not write the resolved file (test failure)."))
+            return false
+        }
+        #endif
 
         do {
             try await gitService.resolveConflictWithContent(
@@ -1705,9 +1728,11 @@ final class AppState {
             )
             detectChanges(repoID: repoID)
             await loadConflictSession(repoID: repoID)
+            return true
         } catch {
             await loadConflictSession(repoID: repoID)
             showError(error)
+            return false
         }
     }
 
@@ -1860,6 +1885,20 @@ final class AppState {
         guard case LocalGitError.sshHostKeyTrustRequired(let trustError) = error else {
             return false
         }
+        switch trustError {
+        case .unknownHostKey:
+            DebugLogger.shared.warning(
+                "security",
+                "SSH host key requires trust",
+                detail: trustError.localizedDescription
+            )
+        case .changedHostKey:
+            DebugLogger.shared.error(
+                "security",
+                "SSH host key changed; connection blocked",
+                detail: trustError.localizedDescription
+            )
+        }
         pendingSSHHostKeyTrustRequest = SSHHostKeyTrustRequest(
             repoID: repoID,
             operation: operation,
@@ -1936,7 +1975,23 @@ final class AppState {
     }
 
     func cancelPendingSSHHostKeyTrust() {
+        guard let request = pendingSSHHostKeyTrustRequest else { return }
         pendingSSHHostKeyTrustRequest = nil
+        let hostPort = "\(request.host):\(request.port)"
+        DebugLogger.shared.warning(
+            "security",
+            "SSH host key rejected by user",
+            detail: "\(hostPort) \(request.algorithm) \(request.fingerprintToTrust)"
+        )
+        let message: String
+        switch request.operation {
+        case .clone:
+            message = String(localized: "Clone cancelled: the SSH host key for \(hostPort) was not trusted.")
+        default:
+            message = String(localized: "Sync stopped: the SSH host key for \(hostPort) was not trusted.")
+        }
+        syncProgress = message
+        showError(message: message, category: "security")
     }
 
     func loadStashes(repoID: UUID) async {
@@ -4932,11 +4987,17 @@ final class AppState {
         }
     }
 
-    func signInWithPAT(token: String) async {
+    /// Signs in with a personal access token. Errors show the usual alert
+    /// unless `showsErrorAlert` is false (the token sheet shows them inline).
+    @discardableResult
+    func signInWithPAT(token: String, showsErrorAlert: Bool = true) async -> GitHubSignInResult {
         do {
             try await activateGitHubAccount(token: token)
+            return .signedIn
         } catch {
-            showError(message: String(localized: "Invalid token: \(error.localizedDescription)"))
+            let message = String(localized: "Invalid token: \(error.localizedDescription)")
+            if showsErrorAlert { showError(message: message) }
+            return .failed(message: message)
         }
     }
 

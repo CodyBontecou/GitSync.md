@@ -113,13 +113,46 @@ class LfsHttp {
             LfsJson.bounded(it, 65536); Unit
         }
     }
+    /**
+     * Streams into .git/lfs/incomplete/<oid>. A shorter partial file resumes with a Range request
+     * (206 appends, 200 restarts); oversized partials restart; the finished file is verified and
+     * moved into the object store, and a mismatch deletes it.
+     */
     internal fun download(url: URI, headers: Map<String, String>, store: LfsObjectStore, expected: LfsPointer, onBytes: (Long) -> Unit = {}) {
-        request(url, "GET", headers, null, null) { input -> store.put(CountingInput(input, onBytes), expected) }
-    }
-    /** Reports bytes read so callers can show download progress; the store still verifies the content. */
-    private class CountingInput(input: InputStream, private val onBytes: (Long) -> Unit) : java.io.FilterInputStream(input) {
-        override fun read(): Int = super.read().also { if (it >= 0) onBytes(1) }
-        override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also { if (it > 0) onBytes(it.toLong()) }
+        val partial = store.incomplete(expected)
+        var offset = if (partial.isFile) partial.length() else 0L
+        if (offset > expected.size) { java.nio.file.Files.deleteIfExists(partial.toPath()); offset = 0 }
+        if (offset == expected.size && offset > 0) { onBytes(offset); store.publish(partial, expected); return }
+        val resume = offset
+        try { request(url, "GET", if (resume > 0) headers.filterKeys { !it.equals("Range", true) } + ("Range" to "bytes=$resume-") else headers, null, null,
+            { status, connection ->
+                if (resume > 0 && status == 206) {
+                    val range = connection.getHeaderField("Content-Range")
+                    check(range != null && Regex("""bytes $resume-\d+/(\d+|\*)""").matches(range.trim())) { "Git LFS server returned an unexpected byte range" }
+                }
+            }) { input, status ->
+            val append = status == 206 && resume > 0
+            var total = if (append) resume else 0L
+            onBytes(total)
+            val buffer = ByteArray(128 * 1024)
+            java.io.FileOutputStream(partial, append).use { output ->
+                while (true) {
+                    if (Thread.currentThread().isInterrupted) throw InterruptedIOException("Git LFS transfer cancelled")
+                    val count = input.read(buffer); if (count == -1) break
+                    if (count == 0) continue
+                    if (total + count > expected.size) { output.close(); java.nio.file.Files.deleteIfExists(partial.toPath()); throw IllegalStateException("Git LFS object exceeds its advertised size") }
+                    output.write(buffer, 0, count); total += count; onBytes(count.toLong())
+                }
+                output.fd.sync()
+            }
+            if (total < expected.size) throw IOException("Git LFS download ended early. It will resume on the next run.")
+        }
+        } catch (failure: LfsHttpStatusException) {
+            // The stored partial no longer fits the server's object; start fresh on the next run.
+            if (failure.status == 416) java.nio.file.Files.deleteIfExists(partial.toPath())
+            throw failure
+        }
+        store.publish(partial, expected)
     }
     internal fun upload(url: URI, headers: Map<String, String>, file: File, expected: LfsPointer) {
         check(LfsObjectStore.hash(file) == expected) { "Git LFS upload source changed" }
@@ -136,7 +169,10 @@ class LfsHttp {
                 check(total == expected.size && digest.digest().joinToString("") { "%02x".format(it) } == expected.oid) { "Git LFS upload source changed" }
             } }) { input -> LfsJson.bounded(input, 65536); Unit }
     }
-    private fun <T> request(url: URI, method: String, headers: Map<String, String>, length: Long?, write: ((OutputStream) -> Unit)?, read: (InputStream) -> T): T {
+    private fun <T> request(url: URI, method: String, headers: Map<String, String>, length: Long?, write: ((OutputStream) -> Unit)?, read: (InputStream) -> T): T =
+        request(url, method, headers, length, write, null) { input, _ -> read(input) }
+    private fun <T> request(url: URI, method: String, headers: Map<String, String>, length: Long?, write: ((OutputStream) -> Unit)?,
+        inspect: ((Int, HttpURLConnection) -> Unit)?, read: (InputStream, Int) -> T): T {
         val checked = LfsUrls.checked(url.toASCIIString())
         val connection = checked.toURL().openConnection() as HttpURLConnection
         try {
@@ -149,8 +185,10 @@ class LfsHttp {
                 connection.outputStream.use(write)
             }
             val status = connection.responseCode
-            if (status !in 200..299 || method == "GET" && status != 200) throw LfsHttpStatusException(status, method)
-            return connection.inputStream.use(read)
+            val ranged = method == "GET" && headers.keys.any { it.equals("Range", true) }
+            if (status !in 200..299 || method == "GET" && status != 200 && !(ranged && status == 206)) throw LfsHttpStatusException(status, method)
+            inspect?.invoke(status, connection)
+            return connection.inputStream.use { read(it, status) }
         } catch (failure: IOException) {
             if (failure is InterruptedIOException || failure is LfsHttpStatusException) throw failure
             throw IOException("Git LFS HTTP(S) request failed. Check the network and server trust, then retry.", failure)

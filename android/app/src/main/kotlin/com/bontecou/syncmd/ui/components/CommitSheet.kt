@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -32,6 +33,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.bontecou.syncmd.R
 import com.bontecou.syncmd.data.models.DiffLineType
 import com.bontecou.syncmd.data.models.DiffStatus
+import com.bontecou.syncmd.services.git.CommitMessageSuggester
 import com.bontecou.syncmd.services.git.FileLineCount
 import com.bontecou.syncmd.sync.hostLabel
 import com.bontecou.syncmd.ui.theme.M3
@@ -55,7 +57,7 @@ import com.bontecou.syncmd.ui.viewmodels.DiffViewModel
 import com.bontecou.syncmd.ui.viewmodels.VaultSyncViewModel
 
 /** One row of the commit sheet's Included list. */
-internal data class CommitFile(val path: String, val staged: Boolean, val deleted: Boolean, val added: Boolean)
+internal data class CommitFile(val path: String, val staged: Boolean, val deleted: Boolean, val added: Boolean, val renamed: Boolean = false)
 
 /**
  * Commit bottom sheet (Material 3 board "08 · Commit bottom sheet"): the message with suggestions
@@ -95,7 +97,7 @@ fun CommitSheet(
     val author = syncViewModel?.authorName?.collectAsState()?.value
     val running = syncViewModel?.run?.collectAsState()?.value?.running == true
     val files = diff?.files.orEmpty().groupBy { it.filePath }.map { (path, entries) ->
-        CommitFile(path, entries.any { it.isStaged }, entries.any { it.status == DiffStatus.DELETED }, entries.any { it.status == DiffStatus.ADDED })
+        CommitFile(path, entries.any { it.isStaged }, entries.any { it.status == DiffStatus.DELETED }, entries.any { it.status == DiffStatus.ADDED }, entries.any { it.status == DiffStatus.RENAMED })
     }.sortedBy { it.path }
     // Line counts: the vault's HEAD → working tree counts, or the loaded diff's own hunks.
     val counts: Map<String, FileLineCount> = overview?.lineCounts ?: diff?.files.orEmpty().groupBy { it.filePath }.mapValues { (_, entries) ->
@@ -126,7 +128,20 @@ fun CommitSheet(
         }
     }
     val canCommit = staged > 0 && message.isNotBlank() && !isLoading && !running
-    val suggestions = commitSuggestions(files.filter { it.staged }.ifEmpty { files })
+    val context = LocalContext.current
+    val locale = LocalConfiguration.current.locales[0] ?: java.util.Locale.getDefault()
+    val suggestion = remember(files, counts, locale) { commitSuggestion(context, locale, files.filter { it.staged }.ifEmpty { files }, counts) }
+    val mergeMessage = stringResource(R.string.commit_msg_merge_remote)
+    val inMerge = remember(repositoryPath, diff) { java.io.File(repositoryPath, ".git/MERGE_HEAD").exists() }
+    val target = if (inMerge) mergeMessage else suggestion?.primary
+    // Prefill while the field is empty or still holds the untouched suggestion; a user's edit stays.
+    var prefilled by rememberSaveable(repositoryPath) { mutableStateOf<String?>(null) }
+    LaunchedEffect(target, message) {
+        if (target != null && !isLoading && (message.isEmpty() || message == prefilled) && message != target) {
+            prefilled = target
+            diffVM.setCommitMessage(target)
+        }
+    }
     val host = hostLabel(overview?.remoteHost) ?: stringResource(R.string.vault_m3_remote_generic)
     val commitAndPush: () -> Unit = {
         if (syncViewModel != null) {
@@ -167,11 +182,14 @@ fun CommitSheet(
             enabled = !isLoading,
             modifier = Modifier.padding(top = 20.dp).testTag("commit-sheet-message"),
         )
-        if (suggestions.isNotEmpty()) {
+        val chips = suggestion?.let { it.alternatives.map { alt -> alt to false } + if (message != it.primary) listOf("✦ ${it.primary}" to true) else emptyList() }.orEmpty()
+        if (chips.isNotEmpty()) {
             Text(stringResource(R.string.vault_m3_suggested), style = M3Type.caption, color = c.onVar, modifier = Modifier.padding(start = 16.dp, top = 4.dp))
             FlowRow(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                suggestions.forEach { suggestion ->
-                    M3SuggestionChip(suggestion, { diffVM.setCommitMessage(suggestion) }, Modifier.testTag("commit-sheet-suggestion"))
+                chips.forEach { (label, isPrimary) ->
+                    val text = if (isPrimary) suggestion?.primary.orEmpty() else label
+                    M3SuggestionChip(label, { diffVM.setCommitMessage(text) },
+                        Modifier.testTag(if (isPrimary) "commit-sheet-primary-suggestion" else "commit-sheet-suggestion"))
                 }
             }
         }
@@ -216,25 +234,58 @@ fun CommitSheet(
 }
 
 /**
- * Messages suggested from what changed: an Obsidian Git style backup line with today's date, then
- * one describing the files ("Add 2026-11-01", "Update voice-memo-pipeline", "Update ideas", "Update 3 files").
+ * Messages suggested from what changed, written by the shared [CommitMessageSuggester] so Android
+ * and iOS produce the same text for the same files and line counts. Null with nothing changed.
  */
-@Composable
-internal fun commitSuggestions(files: List<CommitFile>): List<String> {
-    if (files.isEmpty()) return emptyList()
-    val locale = LocalConfiguration.current.locales[0] ?: java.util.Locale.getDefault()
-    val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMd")
-    val date = java.text.SimpleDateFormat(pattern, locale).format(java.util.Date())
-    val backup = stringResource(R.string.vault_m3_suggest_backup, date)
-    fun name(path: String) = path.substringAfterLast('/').substringBeforeLast('.').ifBlank { path.substringAfterLast('/') }
-    val single = files.singleOrNull()
-    val folders = files.map { it.path.substringBeforeLast('/', "") }.distinct()
-    val describe = when {
-        single != null && single.deleted -> stringResource(R.string.vault_m3_suggest_delete, name(single.path))
-        single != null && single.added -> stringResource(R.string.vault_m3_suggest_add, name(single.path))
-        single != null -> stringResource(R.string.vault_m3_suggest_update, name(single.path))
-        folders.size == 1 && folders[0].isNotEmpty() -> stringResource(R.string.vault_m3_suggest_update, folders[0].substringAfterLast('/'))
-        else -> pluralStringResource(R.plurals.vault_m3_suggest_files, files.size, files.size)
+internal fun commitSuggestion(
+    context: android.content.Context,
+    locale: java.util.Locale,
+    files: List<CommitFile>,
+    counts: Map<String, FileLineCount>,
+    now: java.time.LocalDate = java.time.LocalDate.now(),
+): CommitMessageSuggester.Suggestion? {
+    if (files.isEmpty()) return null
+    val strings = androidCommitMessageStrings(context, locale)
+    val changes = files.map { f ->
+        CommitMessageSuggester.File(
+            path = f.path,
+            change = when {
+                f.added -> CommitMessageSuggester.Change.ADDED
+                f.deleted -> CommitMessageSuggester.Change.DELETED
+                f.renamed -> CommitMessageSuggester.Change.RENAMED
+                else -> CommitMessageSuggester.Change.MODIFIED
+            },
+            added = counts[f.path]?.added ?: 0,
+            removed = counts[f.path]?.removed ?: 0,
+        )
     }
-    return listOf(backup, describe).distinct()
+    return CommitMessageSuggester.suggest(changes, now, strings)
+}
+
+/** The suggester's words from the app's string resources, with dates in the user's locale. */
+fun androidCommitMessageStrings(context: android.content.Context, locale: java.util.Locale) = object : CommitMessageSuggester.Strings {
+    override fun verb(kind: CommitMessageSuggester.Verb) = context.getString(when (kind) {
+        CommitMessageSuggester.Verb.ADD -> R.string.commit_msg_verb_add
+        CommitMessageSuggester.Verb.UPDATE -> R.string.commit_msg_verb_update
+        CommitMessageSuggester.Verb.REFINE -> R.string.commit_msg_verb_refine
+        CommitMessageSuggester.Verb.REMOVE -> R.string.commit_msg_verb_remove
+        CommitMessageSuggester.Verb.RENAME -> R.string.commit_msg_verb_rename
+    })
+    override fun note(kind: CommitMessageSuggester.NoteKind) = context.getString(when (kind) {
+        CommitMessageSuggester.NoteKind.DAILY -> R.string.commit_msg_daily_note
+        CommitMessageSuggester.NoteKind.WEEKLY -> R.string.commit_msg_weekly_note
+        CommitMessageSuggester.NoteKind.MONTHLY -> R.string.commit_msg_monthly_note
+    })
+    override fun shortDate(date: java.time.LocalDate): String {
+        val pattern = android.text.format.DateFormat.getBestDateTimePattern(locale, "MMMd")
+        val instant = date.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()
+        return java.text.SimpleDateFormat(pattern, locale).format(java.util.Date.from(instant))
+    }
+    override fun update(subject: String) = context.getString(R.string.commit_msg_update_subject, subject)
+    override fun updateNotes() = context.getString(R.string.commit_msg_update_notes)
+    override fun backup(day: String) = context.getString(R.string.vault_m3_suggest_backup, day)
+    override fun notes(count: Int) = context.getString(R.string.commit_msg_notes_count, count)
+    override fun inFolder(folder: String) = context.getString(R.string.commit_msg_in_folder, folder)
+    override fun andMore(count: Int) =
+        if (count == 1) context.getString(R.string.commit_msg_and_one_more) else context.getString(R.string.commit_msg_and_n_more, count)
 }

@@ -1,1 +1,1 @@
-Klonuj, commituj, pulluj i pushuj repozytoria GitHub na Androidzie.
+Klient Git do notatek Markdown i sejfów: edycja, diff, commit, pobieranie, push.

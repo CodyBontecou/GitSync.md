@@ -758,7 +758,7 @@ struct VaultView: View {
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("vault.hero.primary")
+        .e2eIdentifier("vault.hero.primary")
     }
 
     private func heroSecondary(_ title: String, action: @escaping () -> Void) -> some View {
@@ -859,7 +859,7 @@ struct VaultView: View {
                 bannerButton(String(localized: "Finish Update"), tint: Tide.behind) {
                     Task { await state.finishPendingCheckout(repoID: repoID) }
                 }
-                .accessibilityIdentifier("pull.finishUpdate")
+                .e2eIdentifier("pull.finishUpdate")
                 .padding(.leading, 38)
             } else if outcome.kind == .diverged, activeConflict == nil {
                 HStack(spacing: 8) {
@@ -977,6 +977,7 @@ struct VaultView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(selected ? .isSelected : [])
+                .e2eIdentifier("vault.tab.\(tab.rawValue)")
             }
         }
         .padding(4)
@@ -1154,6 +1155,7 @@ struct VaultView: View {
         .frame(minHeight: 44)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
+        .e2eIdentifier("vault.change.\(entry.path)")
         .accessibilityLabel(entry.path + ", " + (entry.isConflicted
             ? String(localized: "conflict")
             : kind.map(fileStatusLabel) ?? "")
@@ -1305,6 +1307,8 @@ struct VaultView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint(String(localized: "Shows the commit's changed files"))
+        .e2eIdentifier("history.commit." + (commit.message.components(separatedBy: .newlines).first ?? "")
+            .replacingOccurrences(of: " ", with: "-"))
     }
 
     private func commitText(_ commit: GitCommitSummary, meta: String? = nil) -> some View {

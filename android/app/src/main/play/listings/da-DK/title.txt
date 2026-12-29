@@ -1,1 +1,1 @@
-GitSync.md
+GitSync.md: Git Markdown-noter

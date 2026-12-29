@@ -1,0 +1,98 @@
+# PAT sign-in from the "Sync is paused" recovery card. Expects: the card's
+# "Use a Personal Access Token" button opens the sheet; a bad token shows an
+# inline error, no global "Error" alert, and the sheet stays open; Cancel
+# closes the sheet and the card is still shown (sync stays paused).
+# Not covered: success (the sheet closing and the card going away) needs a
+# real GitHub token, which only the owner has; the unit tests cover the
+# failure path and the code path for success is shared with onboarding.
+# Prerequisites: DEBUG build of GitSync.md (bontecou.Sync-md) on an iOS
+# simulator, English locale, network optional (a bad token fails offline too).
+# Side effects: `-UITestSignInExpired` (DEBUG only) clears the app's sign-in,
+# marks onboarding done and seeds one sample vault (example.com, no real
+# repository) with an expired GitHub sign-in. No account or real token is used.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch with an expired sign-in. Expect the Sync is paused card
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSignInExpired
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Sync is paused.
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.signInExpired.usePAT
+      timeoutMs: 5000
+  - await: { idle: true, stableFor: 1000, timeout: 8000 }
+  - echo: Tap Use a Personal Access Token. Expect the token sheet
+  # frame centre of home.signInExpired.usePAT
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.465
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: patSignIn.token
+      timeoutMs: 10000
+  - echo: Type a bad token and tap Sign In. Expect an inline error
+  - tool: keyboard
+    args:
+      text: ghp_invalidtokenfortest
+  # frame centre of patSignIn.submit
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.37
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: patSignIn.error
+      timeoutMs: 30000
+  - echo: Expect no global alert and the sheet still open
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Error
+      timeoutMs: 3000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: patSignIn.token
+      timeoutMs: 3000
+  - echo: Cancel the sheet. Expect the paused card to remain
+  # frame centre of the sheet Cancel button
+  - tool: gesture-tap
+    args:
+      x: 0.147
+      y: 0.115
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: patSignIn.token
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Sync is paused.
+      timeoutMs: 5000

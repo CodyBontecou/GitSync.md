@@ -1,0 +1,70 @@
+# PAT sign-in from the signed-out Home toolbar. Expects: the key button opens
+# the "Use a Personal Access Token" sheet; submitting a bad token shows an
+# inline error, no global "Error" alert, and the sheet stays open.
+# Prerequisites: DEBUG build of GitSync.md (bontecou.Sync-md) on an iOS
+# simulator, English locale, network optional (a bad token fails offline too).
+# Coordinates are frame centres from `e2e-tree` on an iPhone SE (3rd gen)-size
+# screen; SwiftUI ids are used for waits, taps use the centres.
+# Side effects: `-UITestSkipOnboarding` (DEBUG only) clears the app's sign-in
+# and saved vaults and marks onboarding done. No account or real token is used.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch signed out with onboarding skipped. Expect the toolbar key button
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSkipOnboarding
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.signInWithToken
+      timeoutMs: 20000
+  - echo: Tap the key button. Expect the token sheet
+  # frame centre of home.signInWithToken
+  - tool: gesture-tap
+    args:
+      x: 0.786
+      y: 0.0955
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: patSignIn.token
+      timeoutMs: 10000
+  - echo: Type a bad token and tap Sign In. Expect an inline error
+  - tool: keyboard
+    args:
+      text: ghp_invalidtokenfortest
+  # frame centre of patSignIn.submit
+  - tool: gesture-tap
+    args:
+      x: 0.5
+      y: 0.37
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: patSignIn.error
+      timeoutMs: 30000
+  - echo: Expect no global alert and the sheet still open
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Error
+      timeoutMs: 3000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: patSignIn.token
+      timeoutMs: 3000

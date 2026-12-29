@@ -432,6 +432,22 @@ extension AppState {
     func reauthenticateGitHub() async {
         let before = pat
         await signInWithGitHub()
+        await resumeAfterReauthentication(previousToken: before)
+    }
+
+    /// "Use a Personal Access Token": validate and store a new token, then
+    /// resume held vaults. Errors are returned for the token sheet to show.
+    func reauthenticateWithPAT(token: String) async -> GitHubSignInResult {
+        let before = pat
+        let result = await signInWithPAT(
+            token: token.trimmingCharacters(in: .whitespacesAndNewlines),
+            showsErrorAlert: false
+        )
+        if result == .signedIn { await resumeAfterReauthentication(previousToken: before) }
+        return result
+    }
+
+    private func resumeAfterReauthentication(previousToken before: String) async {
         let after = pat
         guard isSignedIn, !after.isEmpty, after != before else { return }
         let waiting = authExpiredRepoIDs

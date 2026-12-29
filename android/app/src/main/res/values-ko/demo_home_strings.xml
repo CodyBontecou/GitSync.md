@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">데모 모드</string>
+    <string name="m3home_demo_exit">나가기</string>
+    <string name="m3home_demo_title">내 노트를 사용할 준비가 되셨나요?</string>
+    <string name="m3home_demo_detail">데모를 종료하고 GitHub, 토큰 또는 SSH로 볼트를 연결하세요.</string>
+    <string name="m3home_demo_use_own">내 저장소 사용</string>
+</resources>

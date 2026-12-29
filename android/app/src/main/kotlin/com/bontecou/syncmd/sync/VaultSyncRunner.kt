@@ -45,6 +45,22 @@ import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/** A push that published [count] commits. */
+data class PushedCommits(val count: Int)
+
+/** The snackbar's action: Undo for exactly one pushed commit, View (History) for several, none otherwise. */
+enum class PushSnackbarAction { UNDO, VIEW }
+
+fun VaultSyncResult.Done.pushSnackbarAction(): PushSnackbarAction? = when {
+    pushed == null -> null
+    pushed.count == 1 && undo?.pushed == true -> PushSnackbarAction.UNDO
+    pushed.count > 1 -> PushSnackbarAction.VIEW
+    else -> null
+}
+
+/** How long the push snackbar stays up. */
+const val PUSH_SNACKBAR_MILLIS = 5_000L
+
 /** What a vault sync is doing (the hero names it: "Pushing…", "Pulling…"). */
 enum class VaultSyncKind { PUSH, COMMIT_PUSH, PULL, PULL_THEN_PUSH, PUSH_BRANCH }
 
@@ -59,7 +75,9 @@ data class SyncStep(val id: SyncStepId, val state: SyncStepState = SyncStepState
 /** How a sync ended. */
 sealed interface VaultSyncResult {
     /** [attention]: the pull finished but left something to look at (e.g. LFS files not downloaded). */
-    data class Done(val message: UiText, val attention: Boolean = false) : VaultSyncResult
+    data class Done(val message: UiText, val attention: Boolean = false, val queued: Boolean = false,
+        /** Offline commit or one pushed commit: what Undo resets or reverts. */ val undo: UndoCommit? = null,
+        /** A push that published commits: shown as the snackbar (Undo for one commit, View for several). */ val pushed: PushedCommits? = null) : VaultSyncResult
     /** The remote refused the push: show the inline Push rejected state. */
     data class Rejected(val divergence: RemoteDivergence?, val gitLine: String) : VaultSyncResult
     /** Pull needs the local changes committed first (the existing resolve flow). */
@@ -120,6 +138,8 @@ class VaultSyncRunner @Inject constructor(
     private val historyService: HistoryService,
     private val remoteMerge: RepositoryRemoteMerge,
     private val authors: RepositoryAuthors,
+    private val connectivity: com.bontecou.syncmd.services.ConnectivityMonitor,
+    private val queue: OfflineQueue,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val jobs = ConcurrentHashMap<String, Job>()
@@ -133,13 +153,20 @@ class VaultSyncRunner @Inject constructor(
         begin(SyncStepId.COMMIT)
         val author = authors.resolve(path)
         diffService.commit(path, message, author.first, author.second).getOrThrow()
-        done(SyncStepId.COMMIT, historyService.getLatestCommit(path).getOrNull()?.shortHash)
+        val latest = historyService.getLatestCommit(path).getOrNull()
+        val sha = latest?.shortHash
+        done(SyncStepId.COMMIT, sha)
+        if (!online()) return@start queued(path, QueuedOp.PUSH, sha, latest)
         pushSteps()
     }
 
-    fun push(path: String) = start(path, VaultSyncKind.PUSH, listOf(SyncStepId.CHECK, SyncStepId.UPLOAD)) { pushSteps() }
+    fun push(path: String) = start(path, VaultSyncKind.PUSH, listOf(SyncStepId.CHECK, SyncStepId.UPLOAD)) {
+        if (!online()) return@start queued(path, QueuedOp.PUSH)
+        pushSteps()
+    }
 
     fun pull(path: String) = start(path, VaultSyncKind.PULL, listOf(SyncStepId.DOWNLOAD, SyncStepId.UPDATE)) {
+        if (!online()) return@start queued(path, QueuedOp.PULL)
         begin(SyncStepId.DOWNLOAD)
         withContext(sink) { pullService.fetch(path).getOrThrow() }
         val before = VaultInsights.overview(path)
@@ -156,6 +183,7 @@ class VaultSyncRunner @Inject constructor(
      * is in the way (no uncommitted changes, no unpushed commits). Otherwise it stops and says why.
      */
     fun fetchAndFastForward(path: String) = start(path, VaultSyncKind.PULL, listOf(SyncStepId.DOWNLOAD, SyncStepId.UPDATE)) {
+        if (!online()) return@start queued(path, QueuedOp.PULL)
         begin(SyncStepId.DOWNLOAD)
         withContext(sink) { pullService.fetch(path).getOrThrow() }
         val before = VaultInsights.overview(path)
@@ -198,6 +226,7 @@ class VaultSyncRunner @Inject constructor(
 
     fun pullThenPush(path: String) = start(path, VaultSyncKind.PULL_THEN_PUSH,
         listOf(SyncStepId.DOWNLOAD, SyncStepId.MERGE, SyncStepId.UPLOAD)) {
+        if (!online()) return@start queued(path, QueuedOp.SYNC)
         begin(SyncStepId.DOWNLOAD)
         val plan = withContext(sink) { remoteMerge.plan(path) }
         done(SyncStepId.DOWNLOAD, "↓${plan.behind}")
@@ -213,6 +242,30 @@ class VaultSyncRunner @Inject constructor(
         VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_to, plan.upstream))
     }
 
+    /** A queued SYNC: fetch and update, then push anything the vault is ahead by. Never merges on its own. */
+    fun sync(path: String) = start(path, VaultSyncKind.PULL_THEN_PUSH,
+        listOf(SyncStepId.DOWNLOAD, SyncStepId.UPDATE, SyncStepId.UPLOAD)) {
+        if (!online()) return@start queued(path, QueuedOp.SYNC)
+        begin(SyncStepId.DOWNLOAD)
+        withContext(sink) { pullService.fetch(path).getOrThrow() }
+        done(SyncStepId.DOWNLOAD)
+        begin(SyncStepId.UPDATE)
+        val result = withContext(sink) { pullService.pull(path).getOrThrow() }
+        if (!result.success) throw IllegalStateException(result.message.ifBlank { "Pull did not complete" })
+        done(SyncStepId.UPDATE, result.commitsApplied.takeIf { it > 0 }?.let { "↓$it" }, none = result.commitsApplied == 0)
+        if ((VaultInsights.overview(path).ahead ?: 0) > 0) pushSteps()
+        else VaultSyncResult.Done(result.attention?.let(UiText::Raw) ?: UiText.res(R.string.vault_m3_pulled, run().target), attention = result.attention != null)
+    }
+
+    /** Replays one queued operation and waits for it to end. */
+    suspend fun replay(path: String, op: QueuedOp) {
+        if (isRunning(path)) return
+        when (op) { QueuedOp.PUSH -> push(path); QueuedOp.PULL -> pull(path); QueuedOp.SYNC -> sync(path) }
+        jobs[path]?.join()
+    }
+
+    private fun online() = connectivity.online.value
+
     fun pushToBranch(path: String) = start(path, VaultSyncKind.PUSH_BRANCH, listOf(SyncStepId.BRANCH, SyncStepId.UPLOAD)) {
         begin(SyncStepId.BRANCH)
         val overview = VaultInsights.overview(path)
@@ -227,6 +280,29 @@ class VaultSyncRunner @Inject constructor(
         done(SyncStepId.BRANCH, name)
         upload(path, name, remote, name)
         VaultSyncResult.Done(UiText.res(R.string.vault_m3_branch_pushed, name))
+    }
+
+    /** Undo on an offline commit's result: reset the commit and drop its queue entry. */
+    fun undo(path: String, undo: UndoCommit) {
+        if (isRunning(path)) return
+        if (undo.pushed) { undoPush(path, undo.sha); return }
+        scope.launch {
+            OfflineCommitUndo(historyService, queue, com.bontecou.syncmd.services.git.UnpushedCommitUndo()).undo(path, undo)
+                .onSuccess { dismiss(path) }
+                .onFailure { failure ->
+                    _runs.update { all -> all[path]?.let { all + (path to it.copy(result = VaultSyncResult.Failed(failure.gitOpsText(R.string.gitops_action_failed)))) } ?: all }
+                }
+        }
+    }
+
+    /**
+     * Undo on a single pushed commit: revert it (history is never rewritten) and push the revert, but only
+     * when the revert is clean. Not a sync the person asked for, so it never counts toward review prompts.
+     */
+    private fun undoPush(path: String, sha: String) = start(path, VaultSyncKind.PUSH, listOf(SyncStepId.CHECK, SyncStepId.UPLOAD), countsAsSync = false) {
+        val pushed = PushedCommitUndo(historyService) { pushSteps() }.undo(path, sha).getOrThrow()
+        // A rejected or queued push left the revert on this phone only: report that, not "Push undone".
+        pushUndoOutcome(pushed, VaultSyncResult.Done(UiText.res(R.string.vault_m3_push_undone)))
     }
 
     fun cancel(path: String) { jobs[path]?.cancel() }
@@ -277,6 +353,21 @@ class VaultSyncRunner @Inject constructor(
             }
         }
 
+        /** Offline: remember the operation for when the connection returns. */
+        fun queued(path: String, op: QueuedOp, sha: String? = null, commit: com.bontecou.syncmd.data.models.Commit? = null): VaultSyncResult {
+            val earlier = queue.get(path)
+            queue.enqueue(path, op)
+            runCatching { OfflineQueueJobs.schedule(context) }
+            val vault = java.io.File(path).name
+            val message = when {
+                op == QueuedOp.PUSH && sha != null -> UiText.res(R.string.vault_m3_committed_queued, vault, sha)
+                op == QueuedOp.PUSH && run().kind == VaultSyncKind.COMMIT_PUSH -> UiText.res(R.string.vault_m3_committed_queued_no_sha, vault)
+                else -> UiText.res(R.string.vault_m3_offline_queued, vault)
+            }
+            val undo = commit?.parentHashes?.firstOrNull()?.let { UndoCommit(commit.hash, it, clearsQueue = earlier == null) }
+            return VaultSyncResult.Done(message, queued = true, undo = undo)
+        }
+
         suspend fun pushSteps(): VaultSyncResult {
             val overview = VaultInsights.overview(path)
             val branch = overview.branch ?: throw UiTextFailure(R.string.l10n_push_local_branch)
@@ -306,12 +397,21 @@ class VaultSyncRunner @Inject constructor(
                 return VaultSyncResult.Rejected(divergence, rejected.gitLine(branch))
             }
             done(SyncStepId.LFS); done(SyncStepId.UPLOAD)
-            return VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_to, "$remote/$remoteBranch"))
+            val count = outgoing?.commits ?: 0
+            val head = if (count >= 1) historyService.getLatestCommit(path).getOrNull() else null
+            return when {
+                count == 1 && head != null -> VaultSyncResult.Done(
+                    UiText.res(R.string.vault_m3_pushed_one, java.io.File(path).name, head.shortHash),
+                    undo = UndoCommit(head.hash, head.parentHashes.firstOrNull().orEmpty(), clearsQueue = false, pushed = true),
+                    pushed = PushedCommits(1))
+                count > 1 -> VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_many, count), pushed = PushedCommits(count))
+                else -> VaultSyncResult.Done(UiText.res(R.string.vault_m3_pushed_to, "$remote/$remoteBranch"))
+            }
         }
     }
 
     private fun start(path: String, kind: VaultSyncKind, steps: List<SyncStepId>, files: Int = 0,
-        block: suspend Session.() -> VaultSyncResult) {
+        countsAsSync: Boolean = true, block: suspend Session.() -> VaultSyncResult) {
         if (path.isBlank() || isRunning(path)) return
         val session = Session(path)
         _runs.update { it + (path to VaultSyncRun(path, kind, steps.map { SyncStep(it) }, target = "", hostLabel = null, files = files)) }
@@ -334,12 +434,14 @@ class VaultSyncRunner @Inject constructor(
                 if (jobs[path]?.isCancelled == true) VaultSyncResult.Cancelled
                 else VaultSyncResult.Failed(failure.gitOpsText(R.string.gitops_action_failed))
             }
+            // Any successful network round trip means nothing is left waiting for this vault.
+            if (result is VaultSyncResult.Done && !result.queued) queue.clear(path)
             withContext(NonCancellable) { session.update { it.copy(result = result, transfer = null) } }
             // Every caller is a vault screen button the person pressed: Rejected, LocalChangesBlocked,
             // Failed (diverged, conflicts, local edits in the way) and Cancelled never count or prompt.
-            if (result is VaultSyncResult.Done && !result.attention) com.bontecou.syncmd.review.ReviewPrompts.shared?.userSyncSucceeded(path)
+            if (countsAsSync && result is VaultSyncResult.Done && !result.attention && !result.queued) com.bontecou.syncmd.review.ReviewPrompts.shared?.userSyncSucceeded(path)
             // Anonymous setup counts: the install's first successful pull / push (never the demo vault).
-            if (result is VaultSyncResult.Done) com.bontecou.syncmd.milestones.Milestones.synced(path, com.bontecou.syncmd.milestones.MilestoneLabels.sync(kind))
+            if (countsAsSync && result is VaultSyncResult.Done && !result.queued) com.bontecou.syncmd.milestones.Milestones.synced(path, com.bontecou.syncmd.milestones.MilestoneLabels.sync(kind))
         }
         jobs[path] = job
         job.invokeOnCompletion { jobs.remove(path, job) }

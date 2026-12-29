@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">Ordenar</string>
+    <string name="files_sort_name">Nombre</string>
+    <string name="files_sort_created">Fecha de creación</string>
+    <string name="files_sort_modified">Fecha de modificación</string>
+    <string name="files_sort_ascending">Ascendente</string>
+    <string name="files_sort_descending">Descendente</string>
+    <string name="m3home_offline_queued_op">En cola · se sincroniza al estar en línea</string>
+    <string name="vault_m3_committed_queued">Commit creado · se sincroniza al estar en línea · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">Commit creado · se sincroniza al estar en línea · %1$s</string>
+    <string name="vault_m3_offline_queued">Sin conexión · %1$s · se sincroniza cuando vuelvas a estar en línea</string>
+    <string name="vault_m3_undo">Deshacer</string>
+</resources>

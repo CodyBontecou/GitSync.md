@@ -38,6 +38,23 @@ class LfsObjectStore(private val repository: Repository) {
         return file
     }
     fun contains(pointer: LfsPointer) = verified(pointer) != null
+    /** Resumable download state lives at .git/lfs/incomplete/<oid>, as in git-lfs and the iOS app. */
+    fun incomplete(pointer: LfsPointer): File {
+        val directory = safeDirectory(File(repository.directory.canonicalFile, "lfs/incomplete"))
+        return File(directory, pointer.oid).also { require(!Files.isSymbolicLink(it.toPath())) { "Git LFS partial downloads cannot be symbolic links" } }
+    }
+    /** Verifies a finished partial download and moves it into the store atomically; a mismatch deletes it. */
+    fun publish(partial: File, expected: LfsPointer) {
+        val actual = try { hash(partial) } catch (failure: Exception) { Files.deleteIfExists(partial.toPath()); throw failure }
+        if (actual != expected) {
+            Files.deleteIfExists(partial.toPath())
+            throw IllegalStateException("Git LFS object failed its SHA256 or size check")
+        }
+        val destination = objectFile(expected)
+        if (Files.exists(destination.toPath(), NOFOLLOW_LINKS)) require(destination.isFile && !Files.isSymbolicLink(destination.toPath()))
+        try { Files.move(partial.toPath(), destination.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING) }
+        catch (_: java.nio.file.AtomicMoveNotSupportedException) { Files.move(partial.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING) }
+    }
     /** Streams even multi-gigabyte objects with a bounded buffer; cancellation never publishes a partial object. */
     fun put(input: InputStream, expected: LfsPointer? = null): LfsPointer {
         val temporary = Files.createTempFile(root.toPath(), ".incoming-", ".tmp").toFile()

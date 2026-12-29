@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">1 commit pusholva · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">%1$d commit pusholva</string>
+    <string name="vault_m3_push_undone">Push visszavonva · Egy revert commit push-olva lett.</string>
+    <string name="push_undo_error_moved">Az ág azóta elmozdult, ezért ez a commit itt nem vonható vissza.</string>
+    <string name="push_undo_error_on_remote">Ez a commit már a távolin van, ezért itt nem vonható vissza.</string>
+    <string name="push_undo_error_single_parent">Csak egyszülős commit vonható vissza.</string>
+    <string name="push_undo_error_no_head">A HEAD nem oldható fel</string>
+    <string name="push_undo_error_local_changes">A visszaállítás (Revert) a helyi módosítások védelmében le van tiltva. Előbb commitold, tedd félre (stash) vagy vesd el a módosításokat.</string>
+    <string name="push_undo_error_conflicts">„Revert\" funkcióban konfliktusok vannak.</string>
+</resources>

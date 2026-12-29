@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">並べ替え</string>
+    <string name="files_sort_name">名前</string>
+    <string name="files_sort_created">作成日</string>
+    <string name="files_sort_modified">変更日</string>
+    <string name="files_sort_ascending">昇順</string>
+    <string name="files_sort_descending">降順</string>
+    <string name="m3home_offline_queued_op">キューに追加済み · オンライン時に同期</string>
+    <string name="vault_m3_committed_queued">コミット済み · オンライン時に同期 · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">コミット済み · オンライン時に同期 · %1$s</string>
+    <string name="vault_m3_offline_queued">オフラインです · %1$s · オンラインに戻ると同期します</string>
+    <string name="vault_m3_undo">元に戻す</string>
+</resources>

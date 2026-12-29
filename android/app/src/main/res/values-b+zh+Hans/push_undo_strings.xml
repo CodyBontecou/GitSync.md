@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push snackbar and Undo after a push (#458). -->
+<resources>
+    <string name="vault_m3_pushed_one">已推送 1 个提交 · %1$s · %2$s</string>
+    <string name="vault_m3_pushed_many">已推送 %1$d 个提交</string>
+    <string name="vault_m3_push_undone">已撤销推送 · 已推送一个还原提交。</string>
+    <string name="push_undo_error_moved">该提交之后分支已有变动，因此无法在此撤销。</string>
+    <string name="push_undo_error_on_remote">该提交已在远程上，因此无法在此撤销。</string>
+    <string name="push_undo_error_single_parent">只能撤销单个父提交的提交。</string>
+    <string name="push_undo_error_no_head">无法解析 HEAD</string>
+    <string name="push_undo_error_local_changes">“还原提交”操作已被阻止，以保护本地编辑内容。请先提交、储藏或丢弃更改。</string>
+    <string name="push_undo_error_conflicts">“Revert”功能存在冲突</string>
+</resources>

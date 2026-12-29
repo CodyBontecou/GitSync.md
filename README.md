@@ -18,14 +18,14 @@ GitSync.md clones GitHub repos directly to your iPhone or iPad using [libgit2](h
 - **Full Git toolkit** — Branches (create/switch/delete/merge, check out remote branches as tracking branches, ahead-behind tracking), three-way merge with a conflict center, revert, stash (apply/pop/drop, optional untracked), annotated & lightweight tags (create/delete/push), unified diffs with rename detection, paginated commit history + per-commit detail, per-file stage/unstage, discard file or all changes.
 - **Conflict resolution** — Ours/theirs/manual strategies, side-by-side 3-way viewer, rename/rename and delete/modify handling, merge & rebase continue/abort.
 - **Git LFS** — Automatic object hydration after clone/pull, pointer staging with auto-tracking prompts and `.gitattributes` management, LFS uploads before push, file locking with push guards, self-hosted LFS endpoints, and LFS-over-SSH via `git-lfs-authenticate`.
-- **Any remote** — GitHub (OAuth or PAT), self-hosted HTTPS, git://, public repos, existing local repositories, and SSH remotes (Ed25519/ECDSA/RSA keys, per-repo credentials, TOFU host-key trust with fingerprint prompts).
+- **Any remote** — GitHub (OAuth or PAT), self-hosted HTTPS, git://, public repos, existing local repositories, and SSH remotes (Ed25519/ECDSA/RSA keys, per-repo credentials, TOFU host-key trust with fingerprint prompts, and a Trusted SSH hosts screen in Settings to review or forget saved hosts).
 - **Multiple GitHub accounts** — Sign in with several accounts, switch between them, and keep repos scoped to the account that owns them.
 - **Publish a local folder** — In Add Repository, choose Publish a Folder to review files, save an initial commit in place, and separately create/publish a public or private repository in your personal GitHub account. Visibility defaults to private, and saved progress preserves your choice through interrupted creation and push. The first scope supports local Files application Documents folders and regular files up to 10 MiB; cloud providers and LFS publication are gated. [Implementation and qualification notes](docs/folder-to-github-feasibility.md).
 - **Try Demo mode** — Explore without an account: "Try Demo" on the setup screen loads a demo repository with sample notes and simulated git operations; exiting demo mode removes all demo data.
 - **Multiple repos & storage** — Manage many repositories, each with its own branch, author identity, and custom save location (or app-managed storage); re-add previously cloned repos in one tap; scan GitSync.md storage or any Files folder to rediscover and reconnect existing clones in a batch; removing a repo keeps your files by default.
 - **Built-in editor & files** — Syntax-highlighted editor (Swift, Markdown, JSON, YAML, JS/TS, Python, Bash, HTML, CSS; VSCode Dark+/Light+ themes), file browser with git status badges and sorting (name, created, modified), create/rename/delete files, and line-by-line diff viewing.
 - **Edit anywhere** — Files live in the Files app; edit with Obsidian, ia Writer, or any editor, then sync from GitSync.md.
-- **Obsidian & automation** — `syncmd://x-callback-url` API (pull/push/sync/status with `message` param and optional result callbacks) plus Apple Shortcuts intents ("Pull All Repositories", "Pull Repository", "Push Repository", "Sync Repository" — configured not to request a foreground app launch).
+- **Obsidian & automation** — `syncmd://x-callback-url` API (pull/push/sync/status with `message` param and optional result callbacks) plus Apple Shortcuts intents ("Pull All Repositories", "Pull Repository", "Push Repository", "Sync Repository", "Sync All Repositories", "Get Repository Status", "Open Repository" — all but Open Repository are configured not to request a foreground app launch).
 - **Obsidian Git connection preview** — The [GitSync.md Connect companion](obsidian-plugin/README.md) imports GitHub credentials after cloning through an encrypted vault handoff, with no second GitHub sign-in. Install and enable the companion and Obsidian Git in the vault once. Explicit reconnection renews credentials without recloning.
 - **One-tap pull buttons** — A Home Screen widget ("Pull All Repositories") and an iOS 18 Control Center control ("Pull All") trigger an explicit pull-only pass across cloned repositories. They work independently of automatic Background Sync and never publish local changes.
 - **Push Sync (optional)** — Opt in under Settings, connect the GitSync.md GitHub App once per personal account or organization, and choose all or selected repositories—no per-repository webhook setup or shared secret. A GitHub push produces a visible notification that also asks iOS to wake GitSync.md and reconcile the matching branch when Background Sync and automatic pull are enabled; separately consented publishing keeps the normal safety gates. If iOS suppresses that best-effort attempt, tapping performs an explicit pull-only fallback. The [Cloudflare relay](push-worker/) stores repository names, verified GitHub installation/account identifiers, and APNs registration data, but never file contents, credentials, or local paths.
@@ -159,8 +159,11 @@ For automations that should not request an app switch (e.g. "When Obsidian close
 | Pull Repository | Fetch and fast-forward one repository | Dialog summary |
 | Push Repository | Stage all changes, commit, and push one repository | `status` (`pushed`/`noChanges`), `commitSHA`, `message` |
 | Sync Repository | Pull, then stage/commit/push (blocked pulls never push) | `status` (`pushed`/`noChanges`/`blocked`), `commitSHA`, `message` |
+| Sync All Repositories | Pull every cloned repository, then commit and push local edits; stops safely on conflicts | Dialog summary |
+| Get Repository Status | Report changed files and commits to push or pull, without the network | Dialog and text value |
+| Open Repository | Open one repository in the app | None |
 
-All four are configured not to bring GitSync.md to the foreground, but iOS can delay or suppress Personal Automations. Push/Sync safety stops such as divergence return `blocked`, and nothing-to-push returns `noChanges`; missing repositories, authentication/trust prompts, and hard operation failures throw so Shortcuts can branch on them. Push staging matches the x-callback-url path (rename/copy+delete tolerant).
+All except Open Repository (which brings GitSync.md to the foreground) are configured not to, but iOS can delay or suppress Personal Automations. Push/Sync/Sync All safety stops such as divergence return `blocked`, and nothing-to-push returns `noChanges`; missing repositories, authentication/trust prompts, and hard operation failures throw so Shortcuts can branch on them. Push staging matches the x-callback-url path (rename/copy+delete tolerant).
 
 ## Building
 
@@ -248,6 +251,10 @@ xcode-build-server config -project Sync.md.xcodeproj -scheme Sync.md
 ```
 
 The generated `buildServer.json` is gitignored. Build in Xcode once afterwards so the LSP picks up the compiler index.
+
+## Support GitSync.md
+
+GitSync.md is open source. If it's useful to you, you can support its development through [GitHub Sponsors](https://github.com/sponsors/CodyBontecou) or [Ko-fi](https://ko-fi.com/codybontecou).
 
 ## License
 

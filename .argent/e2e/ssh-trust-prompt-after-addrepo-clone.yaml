@@ -1,0 +1,109 @@
+# Issue #324 (follow-up): adding an SSH vault from the add-repo flow must show
+# the "Trust SSH Host?" prompt when the server's host key is unknown.
+#
+# Bug: after Check & clone (the moment right after paying for Full Access),
+# the clone starts while the add-repo sheet and vault-check cover are being
+# dismissed. The trust request is raised during that animation, the root alert
+# never presents, and the request stays pending, so every later clone also
+# fails silently until the app is force-quit. The vault stays "Not cloned".
+#
+# Prerequisites:
+# - DEBUG build of GitSync.md (bontecou.Sync-md) on an iOS simulator, English.
+# - A local SSH git server with a fresh host key (real libgit2 path, no fixture):
+#     scripts/e2e/ssh-test-server.sh start   # prints REMOTE_URL
+#   then run with --var REMOTE_URL="$(scripts/e2e/ssh-test-server.sh url)".
+#   Stop it afterwards with scripts/e2e/ssh-test-server.sh stop.
+# Side effects: the first launch (-UITestSSHHostKeyFixture seed) forgets every
+# trusted SSH host in the app and replaces its vaults; -UITestFullAccess removes the app's saved vaults and sign-in and
+# pins Full Access to unlocked for this launch; creates an "iPhone key" SSH key
+# in the simulator Keychain. The host is never trusted (the test cancels).
+version: 3
+requires:
+  platform: ios
+vars:
+  REMOTE_URL: ssh://user@127.0.0.1:2222/notes.git  # user = your macOS login
+steps:
+  - echo: Forget every trusted SSH host (fixture seed launch)
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSSHHostKeyFixture
+          - seed
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: home.appSettings } }
+  - echo: Add-repo sheet, Full Access unlocked (as right after paying)
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - unlocked
+          - -UITestOpen
+          - addRepo
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: addRepository.addAndClone } }
+  - type:
+      into:
+        text: Repository URL
+        role: AXTextField
+      text: "{{var:REMOTE_URL}}"
+      submit: false
+  - await: { idle: true, stableFor: 800, timeout: 5000 }
+  # The iPhone key survives in the Keychain between runs; create it only once.
+  - when: { visible: { id: addRepository.createDeviceKey } }
+    steps:
+      - tap:
+          id: addRepository.createDeviceKey
+  - await: { visible: { id: addRepository.copyPublicKey } }
+  # Tap a static heading to dismiss the keyboard.
+  - tap:
+      text: Any git host
+  - scroll-to:
+      target:
+        id: addRepository.addAndClone
+      direction: down
+  - type:
+      into:
+        text: Your Name
+        role: AXTextField
+      text: Sample Developer
+      submit: false
+  - type:
+      into:
+        text: you@example.com
+        role: AXTextField
+      text: developer@example.com
+      submit: false
+  # Tap a static heading to dismiss the keyboard.
+  - tap:
+      text: CLONE TO
+  - scroll-to:
+      target:
+        id: addRepository.addAndClone
+      direction: down
+  - echo: Check & clone; the unknown host key must be offered for trust
+  - tap:
+      id: addRepository.addAndClone
+  - await:
+      visible:
+        text: Trust SSH Host?
+      timeout: 20000
+  - assert:
+      visible:
+        text: Trust Host
+  - echo: Cancel so the throwaway host is never trusted
+  - tap:
+      text: Cancel
+      role: AXButton
+  - await:
+      hidden:
+        text: Trust SSH Host?

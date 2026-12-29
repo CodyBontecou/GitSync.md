@@ -1,27 +1,34 @@
-GitSync.md tuo aidot Git-työnkulut Androidille. Yhdistä GitHub, kloonaa repositorioita sovelluksen tallennustilaan, tarkastele muutoksia ja synkronoi koodia tai markdownia turvallisesti puhelimellasi.
+GitSync.md on Git-asiakasohjelma Markdown-muistiinpanoille Android-puhelimessa, -tabletissa ja taittuvassa laitteessa. Pidä paikallinen työkopio muistiinpanoholvistasi tai mistä tahansa muusta Git-tietovarastosta, muokkaa tiedostoja, tarkastele diffejä ja päätä itse, mitä commitoit, noudat ja työnnät.
 
-TEHTY OIKEILLE REPOILLE
-- Selaa GitHub-repositorioita kirjauduttuasi OAuthilla tai henkilökohtaisella käyttötunnuksella
-- Kloonaa projektit suoraan Android-sovelluksen tallennustilaan
-- Suorita Git-toimintoja ilman järjestelmän git-ohjelmaa
+TARKISTA HOLVISI ENSIN
+Lataa sovellus ja tarkista tietovarasto ennen ostamista. Tarkistus varmistaa yhteyden ja valitun haaran. Tuetuissa GitHub-yhteyksissä se voi lisäksi tarkastaa kirjoitusoikeuden, tietovaraston koon, Git LFS:n käytön ja Obsidian-kansion. Tarkistukset, joita ei voida suorittaa loppuun, merkitään sovelluksessa.
 
-SYNKRONOI LUOTTAVAISIN MIELIN
-- Näe branch, puhdas tai muutettu tila, stagetut tiedostot ja seuraamattomat tiedostot
-- Pullaa turvallisesti repositorion tilan tarkistamisen jälkeen
-- Tarkastele diffejä rivi riviltä ennen muutosten hylkäämistä tai commitoimista
-- Commitoi ja pushaa paikalliset muutokset takaisin remoteen
+Täyden käyttöoikeuden kertaostos Google Playn kautta avaa holvien kloonauksen, linkittämisen ja julkaisemisen. Tilausta ei ole. Google Play näyttää nykyisen hinnan omassa valuutassasi ennen vahvistusta ja tukee kelvollisten ostojen palauttamista.
 
-PAIKALLINEN GIT-TYÖKALUPAKKI
-- Stageta ja unstageta yksittäisiä tiedostoja
-- Luo, vaihda, mergeä ja poista brancheja
-- Ratkaise konfliktit valinnoilla ours, theirs tai manuaalisesti
-- Selaa historiaa, luo ja palauta stasheja sekä hallitse tageja
+TYÖSKENTELE TIEDOSTOJESI KANSSA
+- Kloonaa tietovarasto tai linkitä olemassa oleva paikallinen Git-työkopio
+- Käytä sovelluksen tallennustilaa tai tuettuja laitteen kansioita tarvittavalla tallennustilan käyttöoikeudella
+- Selaa, luo, nimeä uudelleen ja muokkaa Markdown-muistiinpanoja ja muita tiedostoja Markdown-esikatselun kanssa
+- Tarkastele rivikohtaisia diffejä ja vaiheista yksittäisiä tiedostoja tai poista niiden vaiheistus
+- Commitoi paikallisesti, nouda etämuutokset ja työnnä commitisi
 
-SUUNNITELTU MOBIILIIN
-- Nopea Jetpack Compose -käyttöliittymä
-- Tumma ja vaalea tila
-- Kloonaussijainti sovelluksen tallennustilassa Android-yhteensopivuuden vuoksi
-- Ilmainen lataus ja kertaluonteinen Täysi käyttöoikeus -sovellusosto Google Playn kautta
-- Ei mainoksia eikä tilauksia
+PIDÄ HISTORIA HALLINNASSASI
+- Luo, vaihda, yhdistä ja poista haaroja
+- Ratkaise ristiriidat valitsemalla jompikumpi versio tai muokkaamalla käsin
+- Selaa commiteja, tarkastele kätköjä ja hallitse tunnisteita
+- Tarkista tuhoavat toiminnot ennen kuin hylkäät työtä tai poistat kätkön
+- Tarkastele Git LFS -päätepisteitä, -siirtoja ja -lukkoja, kun tietovarastosi käyttää niitä
 
-GitSync.md on tehty kehittäjille, kirjoittajille ja kaikille, jotka hallitsevat GitHubiin tallennettuja tiedostoja Androidilla. Yksityisiä repositorioita varten kirjaudu GitHubilla tai anna henkilökohtainen käyttötunnus. Tunnukset tallennetaan paikallisesti laitteellesi.
+SYNKRONOI OBSIDIAN-HOLVISI GITILLÄ
+Kloonaa Obsidian-holvisi koko historioineen GitHubista tai muulta Git-palvelimelta kansioon, jonka Androidin Obsidian voi avata. Siitä eteenpäin Obsidian Git -laajennus voi jatkaa. Kirjautuminen onnistuu GitHubilla, SSH:lla tai tunnuksella ilman päätettä tai asetustiedostoja. GitSync.md voi myös lopettaa jokaisella laitteella muuttuvien Obsidianin työtilatiedostojen seurannan. Sama toimii mille tahansa Markdown-muistiinpanojen kansiolle: synkronoi se laitteidesi välillä versionhallinnalla, jota pystyt lukemaan. Jokainen muutos on commit, jonka voit tarkastella, joten näet, mikä muuttui ja milloin.
+
+YHDISTÄ HALUAMALLASI TAVALLA
+Selaa GitHub-tietovarastoja OAuthilla tai henkilökohtaisella käyttötunnuksella. Yhdistä muihin tuettuihin Git-palvelimiin URL-osoitteella HTTPS-tunnistetiedoilla tai SSH-avaimilla. Tunnistetiedot tallennetaan laitteellesi; SSH-palvelimien luotettavuus ja erillinen LFS-päätepisteiden käyttöoikeus tarkistetaan erikseen.
+
+VALINNAINEN TAUSTASYNKRONOINTI
+Valitse tietovarastot ja haarat, jotka saavat synkronoitua taustalla, sekä Wi-Fi- ja latausehdot. Android päättää, milloin taustatehtävät suoritetaan, ja akku- tai verkkorajoitukset voivat viivästyttää niitä. GitHub Push Sync edellyttää GitSync.md GitHub App -sovellusta ja yhteensopivaa yhteyttä; paikalliset muokkaukset tai erkaantuneet historiat voivat vaatia tarkistuksen etualalla.
+
+TEHTY ANDROIDILLE
+Vaalea ja tumma teema, mukautuvat asettelut puhelimille, tableteille ja taittuville laitteille sekä paikalliset Git-toiminnot ilman järjestelmän Git-binääriä. Pilvipalvelujen dokumenttitarjoajia, jotka eivät tarjoa kirjoitettavia tiedostojärjestelmän kansioita, ei voi käyttää Git-työkopioina.
+
+GitSync.md on itsenäinen sovellus, eikä se ole sidoksissa GitHubiin tai Obsidianiin.

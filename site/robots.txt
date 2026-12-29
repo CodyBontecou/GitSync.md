@@ -1,3 +1,5 @@
+# Production robots.txt. Never add a blanket "Disallow: /" (that belongs to staging/preview
+# only); scripts/check_site_seo.py fails if any public page is disallowed.
 User-agent: *
 Allow: /
 # App Store campaign links: tracking redirects, not pages.

@@ -1,0 +1,126 @@
+# Issue #324 (follow-up): after Check & clone in the add-repo flow, trusting an
+# unknown SSH host key lets the clone finish. Companion to
+# ssh-trust-prompt-after-addrepo-clone.yaml (which cancels the prompt).
+#
+# Prerequisites:
+# - DEBUG build of GitSync.md (bontecou.Sync-md) on an iOS simulator, English.
+# - The local SSH git server (real libgit2 path, no fixture):
+#     scripts/e2e/ssh-test-server.sh start
+#   run with --var REMOTE_URL="$(scripts/e2e/ssh-test-server.sh url)",
+#   then scripts/e2e/ssh-test-server.sh stop.
+# Side effects: the first launch (-UITestSSHHostKeyFixture seed) forgets every
+# trusted SSH host in the app and replaces its vaults with a fixture vault; the
+# second (-UITestFullAccess) removes saved vaults and sign-in and pins Full
+# Access to unlocked. Creates an "iPhone key" in the simulator Keychain if none
+# exists, copies its public key to the simulator pasteboard, authorizes it on
+# the local sshd, trusts the local sshd's host key, and clones its one-commit
+# repo into the app's Documents folder.
+version: 3
+requires:
+  platform: ios
+vars:
+  REMOTE_URL: ssh://user@127.0.0.1:2222/notes.git  # user = your macOS login
+steps:
+  - echo: Forget every trusted SSH host (fixture seed launch)
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSSHHostKeyFixture
+          - seed
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: home.appSettings } }
+  - echo: Add-repo sheet, Full Access unlocked (as right after paying)
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - unlocked
+          - -UITestOpen
+          - addRepo
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: addRepository.addAndClone } }
+  - type:
+      into:
+        text: Repository URL
+        role: AXTextField
+      text: "{{var:REMOTE_URL}}"
+      submit: false
+  - await: { idle: true, stableFor: 800, timeout: 5000 }
+  # The iPhone key survives in the Keychain between runs; create it only once.
+  - when: { visible: { id: addRepository.createDeviceKey } }
+    steps:
+      - tap:
+          id: addRepository.createDeviceKey
+  - await: { visible: { id: addRepository.copyPublicKey } }
+  # Coordinate swipe: the URL field keeps the keyboard up and its top edge
+  # covers the Copy button; scrolling the form lifts the button above it.
+  - swipe:
+      from: { x: 0.5, y: 0.6 }
+      to: { x: 0.5, y: 0.4 }
+      momentum: false
+      duration: 300
+  - await: { idle: true, stableFor: 500, timeout: 5000 }
+  - tap:
+      id: addRepository.copyPublicKey
+  - echo: Authorize the copied key on the local sshd
+  - script: { path: ../../scripts/e2e/authorize-sim-ssh-key.mjs }
+  - assert: { output: authorizedKeyType, exists: true }
+  - scroll-to:
+      target:
+        id: addRepository.addAndClone
+      direction: down
+  - type:
+      into:
+        text: Your Name
+        role: AXTextField
+      text: Sample Developer
+      submit: false
+  - type:
+      into:
+        text: you@example.com
+        role: AXTextField
+      text: developer@example.com
+      submit: false
+  # Tap a static heading to dismiss the keyboard.
+  - tap:
+      text: CLONE TO
+  - scroll-to:
+      target:
+        id: addRepository.addAndClone
+      direction: down
+  - echo: Check & clone, then trust the unknown host key
+  - tap:
+      id: addRepository.addAndClone
+  - await:
+      visible:
+        text: Trust SSH Host?
+      timeout: 20000
+  - tap:
+      text: Trust Host
+      role: AXButton
+  - await:
+      hidden:
+        text: Trust SSH Host?
+  - echo: The clone finishes and the vault is in sync
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: All in sync.
+      timeoutMs: 30000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Not cloned
+      timeoutMs: 5000

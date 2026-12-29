@@ -1,6 +1,6 @@
 import Foundation
 
-// Background Sync is part of the paid-up-front app: no subscription,
+// Background Sync is part of the app: no subscription,
 // entitlement, or installation-identity types remain. The models below cover
 // per-repository automatic sync policy, health, and aggregate status only.
 

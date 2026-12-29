@@ -452,6 +452,16 @@ final class SerializedGitRepository: GitRepositoryProtocol, @unchecked Sendable 
 
     func discardAllChanges() async throws { try await run { try await $0.discardAllChanges() } }
 
+    func resetPreview(to targetSHA: String) async throws -> LocalGitService.ResetPreview {
+        try await run { try await $0.resetPreview(to: targetSHA) }
+    }
+
+    func resetCurrentBranch(to targetSHA: String, mode: GitResetMode) async throws {
+        try await run { try await $0.resetCurrentBranch(to: targetSHA, mode: mode) }
+    }
+
+    func resetToRemote() async throws { try await run { try await $0.resetToRemote() } }
+
     func trackedPaths(matching target: GitUntrackTarget) async throws -> [String] {
         try await run { try await $0.trackedPaths(matching: target) }
     }
