@@ -939,6 +939,10 @@ extension AppState {
     }
 
     func requestNotificationAuthorizationIfNeeded() {
+        #if DEBUG
+        // e2e (`.argent/e2e/issue518-*.yaml`): keep the system prompt off the screen under test.
+        if ProcessInfo.processInfo.arguments.contains("-UITestSkipNotificationPrompt") { return }
+        #endif
         Task {
             let center = UNUserNotificationCenter.current()
             let settings = await center.notificationSettings()

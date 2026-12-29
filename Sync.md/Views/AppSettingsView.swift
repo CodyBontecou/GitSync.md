@@ -138,6 +138,7 @@ struct AppSettingsView: View {
                                     )
                                 }
                                 .buttonStyle(.plain)
+                                .e2eIdentifier("appSettings.backgroundSync")
                                 .accessibilityLabel(String(localized: "Background Sync"))
                                 .accessibilityValue(backgroundSyncValue)
                                 .accessibilityHint(String(localized: "Independent automatic pull and push controls"))

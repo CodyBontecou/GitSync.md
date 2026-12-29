@@ -1,0 +1,120 @@
+# Issue #518: when iOS Background App Refresh is off for GitSync.md, the app says so.
+# Checks: the Settings row reads "on · App Refresh off"; the Background Sync screen
+# shows the blocker card with an Open Settings button; after a relaunch with refresh
+# available (the simulator can't toggle the iOS setting, so a DEBUG-only launch
+# argument `-UITestBackgroundRefreshStatus denied|available` stands in for it) the
+# row and the card are gone.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale).
+# `-UITestSkipNotificationPrompt` (DEBUG only) keeps the notification prompt off screen.
+# Local only: no repository, network, account or personal data. The launch
+# arguments (NSArgumentDomain) turn Background Sync on for that launch;
+# `-UITestFullAccess locked` marks onboarding done and removes saved vaults.
+# Side effects: removes the app's saved vaults and sign-in on the simulator.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Refresh denied; open Settings with Background Sync on
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSkipNotificationPrompt
+          - -UITestFullAccess
+          - locked
+          - -UITestOpen
+          - settings
+          - -premium.automatic-sync.v1
+          - "YES"
+          - -premium.automatic-pull.v1
+          - "YES"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -UITestBackgroundRefreshStatus
+          - denied
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "appSettings.fullAccess"
+      timeoutMs: 20000
+  - scroll-to: { target: { id: appSettings.backgroundSync } }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: "appSettings.backgroundSync"
+      expectedText: "on · App Refresh off"
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tap: { id: appSettings.backgroundSync }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Background App Refresh is off"
+      timeoutMs: 15000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "backgroundSync.openSystemSettings"
+      timeoutMs: 15000
+  - echo: Refresh available again after returning to the app; expect no card and a normal row
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSkipNotificationPrompt
+          - -UITestFullAccess
+          - locked
+          - -UITestOpen
+          - settings
+          - -premium.automatic-sync.v1
+          - "YES"
+          - -premium.automatic-pull.v1
+          - "YES"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -UITestBackgroundRefreshStatus
+          - available
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "appSettings.fullAccess"
+      timeoutMs: 20000
+  - scroll-to: { target: { id: appSettings.backgroundSync } }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: "appSettings.backgroundSync"
+      expectedText: "on · 0 vaults"
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tap: { id: appSettings.backgroundSync }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: "backgroundSync.lastRun"
+      timeoutMs: 15000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Background App Refresh is off"
+      timeoutMs: 5000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: "backgroundSync.openSystemSettings"
+      timeoutMs: 5000

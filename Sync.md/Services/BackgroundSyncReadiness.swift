@@ -26,8 +26,13 @@ enum BackgroundSyncBlocker: Equatable {
 
     @MainActor
     static var currentSystemBlocker: BackgroundSyncBlocker? {
-        current(
-            refreshStatus: UIApplication.shared.backgroundRefreshStatus,
+        #if DEBUG
+        let status = UITestBackgroundSyncFixture.refreshStatusOverride ?? UIApplication.shared.backgroundRefreshStatus
+        #else
+        let status = UIApplication.shared.backgroundRefreshStatus
+        #endif
+        return current(
+            refreshStatus: status,
             lowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled
         )
     }
