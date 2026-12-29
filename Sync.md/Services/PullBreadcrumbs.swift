@@ -25,7 +25,23 @@ enum PullBreadcrumbs {
         var records = load(fileURL)
         records[repositoryPath] = Record(repositoryPath: repositoryPath, stage: stage, date: now)
         save(records, to: fileURL)
+        #if DEBUG
+        // e2e tests simulate the system ending the app at a given stage
+        // (`-UITestKillAtPullStage <stage>`): SIGKILL runs no handlers, like
+        // a memory termination. The breadcrumb is already on disk.
+        if fileURL == defaultFileURL, stage == debugKillStage {
+            kill(getpid(), SIGKILL)
+        }
+        #endif
     }
+
+    #if DEBUG
+    private static let debugKillStage: String? = {
+        let args = ProcessInfo.processInfo.arguments
+        guard let index = args.firstIndex(of: "-UITestKillAtPullStage"), index + 1 < args.count else { return nil }
+        return args[index + 1]
+    }()
+    #endif
 
     /// The pull finished (successfully or with an error it reported itself).
     static func end(repositoryPath: String, fileURL: URL = defaultFileURL) {
