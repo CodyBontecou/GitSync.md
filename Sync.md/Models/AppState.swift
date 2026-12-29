@@ -124,7 +124,13 @@ private struct MergePushExecution: Sendable {
 
 private struct FinalizeMergePushExecution: Sendable {
     let result: MergeFinalizeResult
+    let headSHA: String
     let pushErrorMessage: String?
+    /// True when the remote had moved and its new commits were merged in.
+    let integratedRemote: Bool
+    /// True when integrating the moved remote hit new conflicts.
+    let hasNewConflicts: Bool
+    let pushed: Bool
 }
 
 private struct RebasePullExecution: Sendable {
@@ -2477,6 +2483,7 @@ final class AppState {
             let serialized = try serializedRepository(repoID: repoID)
             let execution = try await serialized.withLease { repository in
                 guard repository.hasGitDirectory else { throw LocalGitError.notCloned }
+                try await repository.fetchRemote(pat: credentials)
                 let result = try await repository.mergeBranch(
                     name: "origin/\(branch)",
                     authorName: repo.authorName,
@@ -2581,12 +2588,17 @@ final class AppState {
         }
     }
 
-    func completeMerge(repoID: UUID, message: String = "") async {
+    /// Finishes the merge in progress. The two-parent merge commit is always
+    /// created first and kept locally. With `push`, the remote is fetched and
+    /// any commits that arrived during the resolution are merged in before the
+    /// push; only genuinely new conflicts ask the user for input again.
+    func completeMerge(repoID: UUID, message: String = "", push: Bool = true) async {
         guard let repo = repo(id: repoID), repo.isCloned, !isDemoMode else { return }
         let commitMessage = message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             ? String(localized: "Merge branch")
             : message
         let credentials = authPayload(for: repo)
+        let branch = repo.gitState.branch.isEmpty ? "main" : repo.gitState.branch
         isSyncing = true
         syncingRepoID = repoID
         syncProgress = String(localized: "Finalizing merge...")
@@ -2601,30 +2613,80 @@ final class AppState {
                     authorName: repo.authorName,
                     authorEmail: repo.authorEmail
                 )
+                guard push else {
+                    return FinalizeMergePushExecution(
+                        result: result, headSHA: result.newCommitSHA, pushErrorMessage: nil,
+                        integratedRemote: false, hasNewConflicts: false, pushed: false
+                    )
+                }
+                var headSHA = result.newCommitSHA
+                var integrated = false
                 var pushErrorMessage: String?
+                do {
+                    // The remote may have moved while the conflicts were being
+                    // resolved. Fetch, then merge only what is new.
+                    try await repository.fetchRemote(pat: credentials)
+                    let merged = try await repository.mergeBranch(
+                        name: "origin/\(branch)",
+                        authorName: repo.authorName,
+                        authorEmail: repo.authorEmail
+                    )
+                    if merged.kind != .upToDate {
+                        integrated = true
+                        headSHA = merged.newCommitSHA
+                    }
+                } catch LocalGitError.mergeConflictsDetected {
+                    return FinalizeMergePushExecution(
+                        result: result, headSHA: headSHA, pushErrorMessage: nil,
+                        integratedRemote: false, hasNewConflicts: true, pushed: false
+                    )
+                } catch LocalGitError.branchNotFound {
+                    // No remote-tracking branch yet: nothing to integrate.
+                } catch {
+                    // Offline or a failed fetch: still try the push below,
+                    // which reports its own error.
+                }
                 do {
                     try await repository.pushCurrentBranch(pat: credentials)
                 } catch {
                     pushErrorMessage = error.localizedDescription
                 }
-                return FinalizeMergePushExecution(result: result, pushErrorMessage: pushErrorMessage)
+                return FinalizeMergePushExecution(
+                    result: result, headSHA: headSHA, pushErrorMessage: pushErrorMessage,
+                    integratedRemote: integrated, hasNewConflicts: false, pushed: pushErrorMessage == nil
+                )
             }
 
             markRepositoryMutated(repoID: repoID)
             if let currentIndex = repoIndex(id: repoID) {
-                repos[currentIndex].gitState.commitSHA = execution.result.newCommitSHA
+                repos[currentIndex].gitState.commitSHA = execution.headSHA
                 repos[currentIndex].gitState.lastSyncDate = Date()
                 saveRepos()
                 clearCommitHistoryCache(for: repoID)
             }
-            if let message = execution.pushErrorMessage {
+            if let detail = execution.pushErrorMessage {
+                let message = String(localized: "Your merge is saved on this device, but the push failed: \(detail) Pull to bring in the latest changes, then push again.")
                 setPullOutcome(repoID: repoID, kind: .failed, message: message)
                 showError(message: message)
+            } else if execution.hasNewConflicts {
+                setPullOutcome(
+                    repoID: repoID,
+                    kind: .diverged,
+                    message: String(localized: "Your merge is saved. The remote changed meanwhile and has new conflicts — tap a conflicted file to resolve")
+                )
+            } else if !execution.pushed {
+                setPullOutcome(
+                    repoID: repoID,
+                    kind: .fastForwarded,
+                    message: String(localized: "Merge saved on this device. Push when you're ready.")
+                )
             } else {
                 setPullOutcome(
                     repoID: repoID,
                     kind: .fastForwarded,
-                    message: String(localized: "Merge resolved and pushed successfully")
+                    message: execution.integratedRemote
+                        ? String(localized: "Merge resolved, new remote changes merged and pushed")
+                        : String(localized: "Merge resolved and pushed successfully")
                 )
             }
             detectChanges(repoID: repoID)
@@ -3932,7 +3994,7 @@ final class AppState {
     }
 
     @discardableResult
-    func push(repoID: UUID, message: String) async -> Bool {
+    func push(repoID: UUID, message: String, pushAfter: Bool = true) async -> Bool {
         guard let repo = repo(id: repoID) else {
             showError(message: String(localized: "Repository not found"))
             return false
@@ -3945,7 +4007,7 @@ final class AppState {
         // didn't, we'd lose the two-parent merge topology.
         if let session = conflictSessionByRepo[repoID] {
             if session.kind == .merge {
-                await completeMerge(repoID: repoID, message: message)
+                await completeMerge(repoID: repoID, message: message, push: pushAfter)
                 return conflictSessionByRepo[repoID]?.isActive == false
                     && pullOutcomeByRepo[repoID]?.kind != .failed
             }
