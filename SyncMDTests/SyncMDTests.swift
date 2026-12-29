@@ -135,6 +135,21 @@ final class SyncMDTests: XCTestCase {
     }
 
     @MainActor
+    func testObsidianConnectWaitsForUserConfirmation() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [fixture.repoConfig]
+        let url = URL(string: "syncmd://obsidian/connect?repoID=\(fixture.repoConfig.id.uuidString)&vault=Notes&requestID=\(UUID().uuidString)")!
+        state.handleObsidianConnection(url)
+        XCTAssertEqual(state.pendingObsidianConnection?.url, url)
+        state.declinePendingObsidianConnection()
+        XCTAssertNil(state.pendingObsidianConnection)
+        state.approvePendingObsidianConnection()
+        XCTAssertNil(state.pendingObsidianConnection)
+    }
+
+    @MainActor
     func testAppStateRejectsTagControlsBeforeDelegation() async throws {
         let fixture = try GitFixtureFactory.make(state: .clean)
         defer { fixture.cleanup() }

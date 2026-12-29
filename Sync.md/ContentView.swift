@@ -22,6 +22,19 @@ struct ContentView: View {
             }
         }
         .opacity(showContent ? 1 : 0)
+        #if DEBUG
+        .overlay(alignment: .bottom) {
+            if MarketingCapture.isObsidianConnectFixtureActive {
+                // Evidence for the e2e test: callback status and whether the
+                // encrypted response file exists in the fixture vault.
+                Text(verbatim: "obsidian-callback=\(state.obsidianCallbackDebugStatus) response=\(UITestObsidianConnectFixture.responseExists(state))")
+                    .font(.caption2)
+                    .padding(4)
+                    .allowsHitTesting(false)
+                    .accessibilityIdentifier("e2e.obsidian.evidence")
+            }
+        }
+        #endif
         .overlay(alignment: .top) {
             if state.isBackgroundSyncing {
                 BackgroundSyncBanner(repositoryCount: state.backgroundSyncRepoCount)
@@ -71,6 +84,19 @@ struct ContentView: View {
             Button(String(localized: "Not Now"), role: .cancel) {}
         } message: {
             Text(String(localized: "GitSync.md stopped unexpectedly during the last automatic sync, so automatic sync is paused. Pull a vault yourself to see what went wrong, then resume automatic sync or turn off Background Sync."))
+        }
+        .alert(
+            String(localized: "Connect Obsidian?"),
+            isPresented: Binding(
+                get: { state.pendingObsidianConnection != nil },
+                set: { if !$0 { state.declinePendingObsidianConnection() } }
+            ),
+            presenting: state.pendingObsidianConnection
+        ) { _ in
+            Button(String(localized: "Connect")) { state.approvePendingObsidianConnection() }
+            Button(String(localized: "Cancel"), role: .cancel) {}
+        } message: { pending in
+            Text(String(localized: "Obsidian vault \"\(pending.vaultName)\" is asking to use the GitHub sign-in for \"\(pending.repoName)\". Only continue if you started this from Obsidian."))
         }
         .task(id: state.reviewPromptRequestID) {
             guard state.pendingReviewMoment != nil else { return }

@@ -79,13 +79,14 @@ final class ObsidianCredentialHandoff {
     /// Called only after a successful authenticated GitHub HTTPS clone. This also
     /// works when the user installs the companion after opening the cloned vault.
     @discardableResult
-    func prepare(vaultURL: URL, repoID: UUID, remoteURL: String) throws -> Request {
+    func prepare(vaultURL: URL, repoID: UUID, remoteURL: String,
+                 requestID: String = UUID().uuidString) throws -> Request {
         guard Self.isGitHubHTTPS(remoteURL) else { throw HandoffError.unsupportedRemote }
         let directory = try checkedDirectory(vaultURL: vaultURL, create: true)
         guard Self.originURL(in: String(decoding: try read(vaultURL.appendingPathComponent(".git/config")), as: UTF8.self)) == remoteURL else {
             throw HandoffError.unsupportedRemote
         }
-        let request = Request(version: 1, requestID: UUID().uuidString, repoID: repoID.uuidString,
+        let request = Request(version: 1, requestID: requestID, repoID: repoID.uuidString,
                               remoteURL: remoteURL, expiresAt: now().timeIntervalSince1970 + 7 * 86_400)
         for name in ["recipient.json", "response.json"] {
             let file = directory.appendingPathComponent(name)
