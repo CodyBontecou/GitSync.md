@@ -490,6 +490,7 @@ struct VaultCommitAuthorSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel")) { dismiss() }
+                        .e2eIdentifier("vaultCommitAuthor.cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(String(localized: "Done")) { save() }

@@ -20,8 +20,6 @@ steps:
   - tap: { id: home.vault.git-tools-fixture }
   - await: { visible: { id: vault.tab.git } }
   - tap: { id: vault.tab.git }
-  - tool: await-ui-element
-    args: { condition: exists, selector: { identifier: vault.git.commitAs }, timeoutMs: 8000 }
   - scroll-to: { target: { id: vault.git.commitAs } }
   - tap: { id: vault.git.commitAs }
   - echo: The sheet opens on the vault's current author
@@ -39,10 +37,14 @@ steps:
       selector: { identifier: vaultCommitAuthor.email }
       expectedText: developer@example.com
       textMatch: equals
+  - await: { idle: true }
   - tap: { id: vaultCommitAuthor.name }
+  - await: { idle: true, stableFor: 800 }
   - tool: keyboard
     args: { clear: true, text: Edited Author }
+  - await: { idle: true }
   - tap: { id: vaultCommitAuthor.email }
+  - await: { idle: true, stableFor: 800 }
   - tool: keyboard
     args: { clear: true, text: edited@example.com }
   - tap: { id: vaultCommitAuthor.done }
@@ -62,7 +64,8 @@ steps:
       expectedText: edited@example.com
       textMatch: equals
       timeoutMs: 8000
-  - tap: { text: Cancel }
+  - await: { idle: true }
+  - tap: { id: vaultCommitAuthor.cancel }
   - await: { hidden: { id: vaultCommitAuthor.done } }
   - echo: The next commit uses the new author
   - scroll-to: { target: { id: vault.hero.primary }, direction: up }

@@ -27,14 +27,14 @@ steps:
   - tool: await-ui-element
     args: { condition: hidden, selector: { text: Git Tools }, timeoutMs: 3000 }
   - tap: { text: Vault settings }
+  - await: { idle: true }
   - tool: await-ui-element
-    args: { condition: visible, selector: { identifier: repositorySettings.branch }, timeoutMs: 8000 }
-  - tap: { text: Cancel }
-  - await: { hidden: { id: repositorySettings.branch } }
+    args: { condition: visible, selector: { text: Save }, timeoutMs: 8000 }
+  - tap: { id: vaultSettings.cancel }
+  - tool: await-ui-element
+    args: { condition: hidden, selector: { text: Save }, timeoutMs: 8000 }
   - echo: Git Tools opens from the Git tab
   - tap: { id: vault.tab.git }
-  - tool: await-ui-element
-    args: { condition: exists, selector: { identifier: vault.git.gitTools }, timeoutMs: 8000 }
   - scroll-to: { target: { id: vault.git.gitTools } }
   - tap: { id: vault.git.gitTools }
   - tool: await-ui-element

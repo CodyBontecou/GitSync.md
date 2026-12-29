@@ -922,7 +922,14 @@ enum UITestGitFixtures {
     /// a fixed absolute path is addressable from both sides.
     static var rootPath: String {
         #if targetEnvironment(simulator)
-        return "/tmp/syncmd-uitest-fixtures"
+        // A leftover folder owned by another user (shared CI host) can't be
+        // rebuilt, so fall back to the app's own container in that case.
+        let shared = "/tmp/syncmd-uitest-fixtures"
+        let fm = FileManager.default
+        if fm.fileExists(atPath: shared), !fm.isWritableFile(atPath: shared) {
+            return fm.temporaryDirectory.appendingPathComponent("syncmd-uitest-fixtures").path
+        }
+        return shared
         #else
         // Physical apps cannot write the simulator's host-shared /tmp path.
         return FileManager.default.temporaryDirectory.appendingPathComponent("syncmd-uitest-fixtures").path

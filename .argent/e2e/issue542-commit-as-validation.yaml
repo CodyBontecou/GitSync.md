@@ -19,13 +19,14 @@ steps:
   - tap: { id: home.vault.git-tools-fixture }
   - await: { visible: { id: vault.tab.git } }
   - tap: { id: vault.tab.git }
-  - tool: await-ui-element
-    args: { condition: exists, selector: { identifier: vault.git.commitAs }, timeoutMs: 8000 }
   - scroll-to: { target: { id: vault.git.commitAs } }
   - tap: { id: vault.git.commitAs }
-  - await: { visible: { id: vaultCommitAuthor.email } }
+  - tool: await-ui-element
+    args: { condition: exists, selector: { identifier: vaultCommitAuthor.email }, timeoutMs: 8000 }
   - echo: Invalid email
+  - await: { idle: true }
   - tap: { id: vaultCommitAuthor.email }
+  - await: { idle: true, stableFor: 800 }
   - tool: keyboard
     args: { clear: true, text: not-an-email }
   - tool: await-ui-element
@@ -34,8 +35,11 @@ steps:
       selector: { identifier: vaultCommitAuthor.issue }
       expectedText: That doesn't look like an email address.
       timeoutMs: 8000
+  - echo: Done is disabled, so tapping it leaves the sheet and the message in place
+  - tap: { id: vaultCommitAuthor.done }
+  - await: { idle: true }
   - tool: await-ui-element
-    args: { condition: exists, selector: { identifier: vaultCommitAuthor.done, enabled: false }, timeoutMs: 5000 }
+    args: { condition: visible, selector: { identifier: vaultCommitAuthor.issue }, timeoutMs: 5000 }
   - echo: Empty email
   - tool: keyboard
     args: { clear: true }
@@ -45,12 +49,15 @@ steps:
       selector: { identifier: vaultCommitAuthor.issue }
       expectedText: Author Email is required before Git can create commits.
       timeoutMs: 8000
+  - echo: Done is disabled, so tapping it leaves the sheet and the message in place
+  - tap: { id: vaultCommitAuthor.done }
+  - await: { idle: true }
   - tool: await-ui-element
-    args: { condition: exists, selector: { identifier: vaultCommitAuthor.done, enabled: false }, timeoutMs: 5000 }
+    args: { condition: visible, selector: { identifier: vaultCommitAuthor.issue }, timeoutMs: 5000 }
   - echo: A valid email re-enables Done
   - tool: keyboard
     args: { text: ok@example.com }
   - tool: await-ui-element
     args: { condition: hidden, selector: { identifier: vaultCommitAuthor.issue }, timeoutMs: 8000 }
-  - tool: await-ui-element
-    args: { condition: exists, selector: { identifier: vaultCommitAuthor.done, enabled: true }, timeoutMs: 5000 }
+  - tap: { id: vaultCommitAuthor.done }
+  - await: { hidden: { id: vaultCommitAuthor.done } }
