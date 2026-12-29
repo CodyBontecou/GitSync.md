@@ -16439,3 +16439,53 @@ final class NewFileTemplateTests: XCTestCase {
         XCTAssertEqual(NewFileSheet.readTemplates(vaultRoot: folder), [])
     }
 }
+
+@MainActor
+final class DebugLogRedactionTests: XCTestCase {
+    private let secrets = [
+        "ghp_abcdefghijklmnopqrstuvwxyz0123456789",
+        "github_pat_11ABCDEFG0abcdefghijklmnop_qrstuvwxyz",
+        "gho_abcdefghijklmnopqrstuvwxyz0123456789",
+        "glpat-abcdefghij0123456789",
+        "hunter2secret",
+        "s3cr3tT0kenValue",
+    ]
+
+    func testRedactRemovesCredentials() {
+        let inputs = [
+            "push failed for https://x-access-token:\(secrets[0])@github.com/o/r.git",
+            "using \(secrets[1]) and \(secrets[2]) and \(secrets[3])",
+            "clone https://alice:\(secrets[4])@example.com/r.git failed",
+            "Authorization: Bearer \(secrets[5])",
+            "request failed access_token=\(secrets[5])&x=1",
+            "{\"password\": \"\(secrets[4])\"}",
+        ]
+        for input in inputs {
+            let output = DebugLogger.redact(input)
+            for secret in secrets {
+                XCTAssertFalse(output.contains(secret), "\(secret) leaked in: \(output)")
+            }
+            XCTAssertTrue(output.contains(DebugLogger.redactionMarker), output)
+        }
+    }
+
+    func testRedactLeavesOrdinaryTextAlone() {
+        let text = "Pull failed: could not resolve host github.com (origin/main)"
+        XCTAssertEqual(DebugLogger.redact(text), text)
+    }
+
+    func testLoggedAndExportedTextNeverContainsCredentials() {
+        let logger = DebugLogger.shared
+        logger.clear()
+        defer { logger.clear() }
+        logger.error("push", "Push failed using \(secrets[0])",
+                     detail: "https://x-access-token:\(secrets[2])@github.com/o/r.git")
+        let shown = logger.entries.map { ($0.message) + ($0.detail ?? "") }.joined()
+        let exported = logger.exportText()
+        for secret in secrets {
+            XCTAssertFalse(shown.contains(secret))
+            XCTAssertFalse(exported.contains(secret))
+        }
+        XCTAssertTrue(exported.contains("Push failed"))
+    }
+}

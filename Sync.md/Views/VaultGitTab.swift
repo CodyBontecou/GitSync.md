@@ -63,6 +63,14 @@ struct VaultGitTab: View {
                 }
             }
 
+            TideGroupedCard {
+                NavigationLink { DebugLogView() } label: {
+                    TideValueRow(title: String(localized: "Debug log"), value: "\(DebugLogger.shared.entries.count)")
+                }
+                .e2eIdentifier("gitTab.debugLog")
+            }
+            .padding(.top, 18)
+
             TideSectionLabel(title: String(localized: "Connection"))
                 .padding(.horizontal, 4)
                 .padding(.top, 18)

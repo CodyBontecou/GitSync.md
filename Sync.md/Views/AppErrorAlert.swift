@@ -5,6 +5,7 @@ import SwiftUI
 private struct AppErrorAlert: ViewModifier {
     @Environment(AppState.self) private var state
     @State private var presenterID = UUID()
+    @State private var showsDebugLog = false
     var isRoot: Bool
     var isEnabled: Bool
 
@@ -19,8 +20,12 @@ private struct AppErrorAlert: ViewModifier {
                 set: { if ownsError { state.showError = $0 } }
             )) {
                 Button("OK", role: .cancel) {}
+                Button(String(localized: "Debug log")) { showsDebugLog = true }
             } message: {
                 Text(state.lastError ?? String(localized: "Unknown error"))
+            }
+            .sheet(isPresented: $showsDebugLog) {
+                NavigationStack { DebugLogView(isPresentedModally: true) }
             }
             .onAppear { register() }
             .onChange(of: isEnabled) { _, _ in register() }
