@@ -1,0 +1,82 @@
+# Git LFS endpoint approval (issue #550). A repository whose .lfsconfig names a
+# server other than its origin shows a "Git LFS endpoint" section in Repository
+# Settings. Approve, Update and Revoke change its state; a pull stops with the
+# approval-required error until the endpoint is approved, and afterwards it no
+# longer shows that error.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). The `-UITestGitToolsFixture lfs-endpoint` launch argument rebuilds a
+# local file:// fixture repository (sample data, no network, accounts or
+# personal data) whose .lfsconfig points at https://lfs.example.invalid/sample.
+# Side effects: resets the fixture area and the app's repo list on the
+# simulator; approving stores an approval for the sample endpoint, which the test
+# revokes again at the end.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, lfs-endpoint, -AppleLanguages, '(en)', -AppleLocale, en_US]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.hero.primary } }
+  - echo: Pull before approval; expect the approval-required error
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { text: Approve it under Repository Settings }
+      timeoutMs: 20000
+  - echo: Pull again; the pointer still needs the endpoint, so the error stays
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { text: Approve it under Repository Settings }
+      timeoutMs: 20000
+  - echo: Open Repository Settings; expect the Git LFS endpoint section, not yet approved
+  - await: { idle: true }
+  - tap: { id: vault.moreOptions }
+  - await: { idle: true }
+  - await: { visible: { id: gearshape } }
+  - await: { idle: true }
+  - tap: { id: gearshape }
+  - await: { visible: { id: vaultSettings.cancel } }
+  - await: { idle: true }
+  - scroll-to: { target: { id: lfsEndpoint.info } }
+  - await: { visible: { id: lfsEndpoint.approve } }
+  - await: { hidden: { id: lfsEndpoint.revoke } }
+  - echo: Approve; expect Update and Revoke
+  - tap: { id: lfsEndpoint.approve }
+  - await: { visible: { id: lfsEndpoint.update } }
+  - await: { visible: { id: lfsEndpoint.revoke } }
+  - echo: Update keeps it approved
+  - tap: { id: lfsEndpoint.update }
+  - await: { visible: { id: lfsEndpoint.revoke } }
+  - echo: Pull after approval; expect no approval-required error
+  - tap: { id: vaultSettings.cancel }
+  - await: { visible: { id: vault.hero.primary } }
+  - tap: { id: vault.hero.primary }
+  # The request now goes out (the sample host does not exist), so the failure is
+  # a network one rather than the approval-required error.
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { text: A server with the specified hostname could not be found }
+      timeoutMs: 20000
+  - await: { hidden: { text: Approve it under Repository Settings } }
+  - echo: Revoke; expect the section back to not approved
+  - await: { idle: true }
+  - tap: { id: vault.moreOptions }
+  - await: { idle: true }
+  - await: { visible: { id: gearshape } }
+  - await: { idle: true }
+  - tap: { id: gearshape }
+  - await: { visible: { id: vaultSettings.cancel } }
+  - await: { idle: true }
+  - scroll-to: { target: { id: lfsEndpoint.revoke } }
+  - tap: { id: lfsEndpoint.revoke }
+  - await: { visible: { id: lfsEndpoint.approve } }
+  - await: { hidden: { id: lfsEndpoint.revoke } }

@@ -40,6 +40,9 @@ struct SettingsView: View {
     @State private var isPinned = false
     @State private var displayName = ""
     @State private var showStopTracking = false
+    @State private var lfsEndpointUsername = ""
+    @State private var lfsEndpointPassword = ""
+    @State private var lfsApprovalRevision = 0
 
     private var repo: RepoConfig? { state.repo(id: repoID) }
     private var canDeleteLocalFiles: Bool { repo?.isGitSyncManagedStorage == true }
@@ -156,6 +159,8 @@ struct SettingsView: View {
 
                         authenticationSection
 
+                        lfsEndpointSection
+
                         // Git Author Section
                         settingsSection(title: String(localized: "Git author")) {
                             settingsInputRow(label: String(localized: "Name")) {
@@ -266,6 +271,7 @@ struct SettingsView: View {
                         dismiss()
                     }
                     .tint(Tide.ink)
+                    .e2eIdentifier("vaultSettings.cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button(isSaving ? String(localized: "Saving…") : String(localized: "Save")) {
@@ -684,6 +690,62 @@ struct SettingsView: View {
     }
 
     // MARK: - Authentication
+
+    /// A repository-supplied Git LFS endpoint on another server is only used
+    /// after the user approves that exact endpoint. It never receives the
+    /// repository's saved credentials; any it needs are entered here.
+    @ViewBuilder
+    private var lfsEndpointSection: some View {
+        let _ = lfsApprovalRevision
+        if let repoURL = state.vaultURL(for: repoID),
+           let endpoint = GitLFSService.endpointNeedingApproval(localURL: repoURL) {
+            let approved = GitLFSEndpointApprovalStore.shared.isApproved(endpoint, repository: repoURL)
+            settingsSection(title: String(localized: "Git LFS endpoint")) {
+                Text(String(localized: "This repository asks Git LFS to use \(endpoint.absoluteString), which is not the repository's own server. Your saved credentials are never sent there."))
+                    .font(TideFont.sans(13, relativeTo: .footnote))
+                    .foregroundStyle(Tide.inkFaint)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 12)
+                    .e2eIdentifier("lfsEndpoint.info")
+                rowSeparator
+                settingsInputRow(label: String(localized: "Username")) {
+                    TextField("Optional", text: $lfsEndpointUsername)
+                        .multilineTextAlignment(.trailing)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .foregroundStyle(Tide.ink)
+                }
+                rowSeparator
+                settingsInputRow(label: String(localized: "Password or token")) {
+                    SecureField("Optional", text: $lfsEndpointPassword)
+                        .multilineTextAlignment(.trailing)
+                        .foregroundStyle(Tide.ink)
+                }
+                rowSeparator
+                HStack {
+                    Button(approved ? String(localized: "Update approval") : String(localized: "Approve endpoint")) {
+                        GitLFSEndpointApprovalStore.shared.approve(
+                            endpoint, repository: repoURL,
+                            username: lfsEndpointUsername, password: lfsEndpointPassword
+                        )
+                        lfsEndpointPassword = ""
+                        lfsApprovalRevision += 1
+                    }
+                    .e2eIdentifier(approved ? "lfsEndpoint.update" : "lfsEndpoint.approve")
+                    if approved {
+                        Spacer()
+                        Button(String(localized: "Revoke"), role: .destructive) {
+                            GitLFSEndpointApprovalStore.shared.revoke(endpoint, repository: repoURL)
+                            lfsApprovalRevision += 1
+                        }
+                        .e2eIdentifier("lfsEndpoint.revoke")
+                    }
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
+            }
+        }
+    }
 
     private var authenticationSection: some View {
         let isSSH = parsedRemote?.isSSH == true

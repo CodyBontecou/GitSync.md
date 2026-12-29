@@ -147,7 +147,7 @@ Pipeline order (per `localization/README.md`): `translate_catalog.py` (machine t
 ## 8. Marketing assets (`marketing/`, gitignored)
 - `app-store-localization-tests/` — per-locale screenshot experiments (e.g., es-ES iPad dark-v2 5-frame set: "Real Git", "control total repos", "flujo Git", "revisa cambios") with manifests.
 - `app-store-dark-campaign-v1/`, `iphone/`, `iPad/` screenshot sets; `contact-sheets/` — per-locale × form-factor JPEG contact sheets (uk, tr, pt-BR, zh-Hant, vi, he, fr-FR, de-DE, …) for human review of 26-locale captures.
-- Repo root also has `screenshots/` and sales report TSVs (`sales_report_2026-03-29_SALES.tsv[.gz]`).
+- Repo root also has `screenshots/`.
 
 ---
 
@@ -205,5 +205,4 @@ Plus **site-router** (section 3) and the independently opted-in **push-worker** 
 - `worker/src` (receipt-verifier) wrangler.toml lists no routes — production hostname/trigger inferred, not evidenced.
 - App Store metadata in `localization/app-store/metadata/{current,proposed}` contents not fully enumerated here (app-info/version JSON per locale).
 - Localizable.xcstrings: en has only 274 explicit entries (others inherit from `source`), so "complete coverage" is approximate; count from Python analysis of the JSON.
-- `sales_report_*.tsv` at repo root suggest App Store Connect sales exports are dropped in-repo (untracked workflow).
 - `.github/scripts/` contents not inspected in detail. **Resolved: directory is empty** (checked 2026-08-22); the workflows that reference scripts use inline run blocks.

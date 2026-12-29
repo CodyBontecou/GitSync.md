@@ -135,6 +135,21 @@ final class SyncMDTests: XCTestCase {
     }
 
     @MainActor
+    func testObsidianConnectWaitsForUserConfirmation() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [fixture.repoConfig]
+        let url = URL(string: "syncmd://obsidian/connect?repoID=\(fixture.repoConfig.id.uuidString)&vault=Notes&requestID=\(UUID().uuidString)")!
+        state.handleObsidianConnection(url)
+        XCTAssertEqual(state.pendingObsidianConnection?.url, url)
+        state.declinePendingObsidianConnection()
+        XCTAssertNil(state.pendingObsidianConnection)
+        state.approvePendingObsidianConnection()
+        XCTAssertNil(state.pendingObsidianConnection)
+    }
+
+    @MainActor
     func testAppStateRejectsTagControlsBeforeDelegation() async throws {
         let fixture = try GitFixtureFactory.make(state: .clean)
         defer { fixture.cleanup() }
@@ -3740,7 +3755,7 @@ final class SyncMDTests: XCTestCase {
     }
 
     @MainActor
-    func testForegroundSceneLifecycleBackgroundCancelsAndImmediateActivationRetries() async {
+    func testForegroundSceneLifecycleExpiredBackgroundTimeCancelsAndActivationRetries() async {
         var repo = RepoConfig(
             repoURL: "owner/repo", branch: "main", authorName: "Tests",
             authorEmail: "tests@example.com", vaultFolderName: "scene-background"
@@ -3749,7 +3764,8 @@ final class SyncMDTests: XCTestCase {
         let harness = await PremiumRuntimeTestHarness.make(
             repo: repo, backgroundScheduler: NoopPremiumBackgroundProcessingScheduler()
         )
-        let lifecycle = ForegroundSyncLifecycle(runtime: harness.runtime)
+        let time = FakeForegroundBackgroundTime()
+        let lifecycle = ForegroundSyncLifecycle(runtime: harness.runtime, backgroundTime: time)
         defer { lifecycle.scenePhaseChanged(to: .background); harness.cleanup() }
         await harness.runtime.setAutomaticallySyncAllRepositories(true)
         let gate = AsyncGate()
@@ -3758,16 +3774,173 @@ final class SyncMDTests: XCTestCase {
         lifecycle.scenePhaseChanged(to: .active)
         await waitUntil { harness.repository.executePullOnlyCallCount == 1 }
         lifecycle.scenePhaseChanged(to: .background)
-        lifecycle.scenePhaseChanged(to: .active)
-        // Bounce again while the successor still waits for the cancelled pass.
-        lifecycle.scenePhaseChanged(to: .background)
+        XCTAssertEqual(time.beginCount, 1, "A running pass asks iOS for time instead of being cancelled")
+        time.expire()
         lifecycle.scenePhaseChanged(to: .active)
         await gate.open()
         await waitUntil { harness.provider.repo.assist.health.kind == .upToDate }
 
         XCTAssertEqual(harness.provider.repo.assist.health.kind, .upToDate)
         XCTAssertEqual(harness.repository.executePullOnlyCallCount, 2,
-                       "Background cancels the old flight; only the latest activation retries after it unwinds")
+                       "Expiry cancels the old flight; the next activation retries after it unwinds")
+    }
+
+    @MainActor
+    func testForegroundSceneLifecycleBackgroundLetsRunningPullFinishThenEndsBackgroundTime() async {
+        var repo = RepoConfig(
+            repoURL: "owner/repo", branch: "main", authorName: "Tests",
+            authorEmail: "tests@example.com", vaultFolderName: "scene-finish"
+        )
+        repo.gitState.commitSHA = String(repeating: "1", count: 40)
+        let harness = await PremiumRuntimeTestHarness.make(
+            repo: repo, backgroundScheduler: NoopPremiumBackgroundProcessingScheduler()
+        )
+        let time = FakeForegroundBackgroundTime()
+        let lifecycle = ForegroundSyncLifecycle(runtime: harness.runtime, backgroundTime: time)
+        defer { harness.cleanup() }
+        await harness.runtime.setAutomaticallySyncAllRepositories(true)
+        let gate = AsyncGate()
+        harness.repository.executePullOnlyGate = gate
+
+        lifecycle.scenePhaseChanged(to: .active)
+        await waitUntil { harness.repository.executePullOnlyCallCount == 1 }
+        lifecycle.scenePhaseChanged(to: .background)
+        XCTAssertEqual(time.beginCount, 1)
+        XCTAssertEqual(time.endCount, 0, "Background time is held while the pull runs")
+
+        await gate.open()
+        await waitUntil { harness.provider.repo.assist.health.kind == .upToDate }
+        await waitUntil { time.endCount == 1 }
+        XCTAssertEqual(harness.provider.repo.assist.health.kind, .upToDate,
+                       "The pull finished after the app left the foreground")
+        XCTAssertEqual(harness.repository.executePullOnlyCallCount, 1, "Never cancelled or restarted")
+        XCTAssertEqual(time.endCount, 1)
+    }
+
+    @MainActor
+    func testForegroundSceneLifecycleBackgroundWithoutRunningPassAsksForNoTime() async {
+        let harness = await PremiumRuntimeTestHarness.make(
+            backgroundScheduler: NoopPremiumBackgroundProcessingScheduler()
+        )
+        defer { harness.cleanup() }
+        let time = FakeForegroundBackgroundTime()
+        let lifecycle = ForegroundSyncLifecycle(runtime: harness.runtime, backgroundTime: time)
+        lifecycle.scenePhaseChanged(to: .background)
+        XCTAssertEqual(time.beginCount, 0)
+    }
+
+    @MainActor
+    func testEnteringBackgroundRequestsNextScheduledRun() async {
+        let scheduler = RecordingBackgroundProcessingScheduler()
+        let harness = await PremiumRuntimeTestHarness.make(backgroundScheduler: scheduler)
+        defer { harness.cleanup() }
+        await harness.runtime.setAutomaticallySyncAllRepositories(true)
+        let before = scheduler.scheduleCount
+        harness.runtime.applicationDidEnterBackground()
+        XCTAssertEqual(scheduler.scheduleCount, before + 1)
+    }
+
+    @MainActor
+    func testScheduledRunReschedulesAfterSuccessFailureAndExpiry() async {
+        var repo = RepoConfig(
+            repoURL: "owner/repo", branch: "main", authorName: "Tests",
+            authorEmail: "tests@example.com", vaultFolderName: "reschedule"
+        )
+        repo.gitState.commitSHA = String(repeating: "1", count: 40)
+        let scheduler = RecordingBackgroundProcessingScheduler()
+        let harness = await PremiumRuntimeTestHarness.make(repo: repo, backgroundScheduler: scheduler)
+        defer { harness.cleanup() }
+        await harness.runtime.setAutomaticallySyncAllRepositories(true)
+        let remote = String(repeating: "b", count: 40)
+        harness.repository.pullPlanResult = PullPlan(
+            action: .fastForward, branch: "main",
+            localCommitSHA: String(repeating: "1", count: 40), remoteCommitSHA: remote,
+            hasLocalChanges: false, aheadBy: 0, behindBy: 1
+        )
+
+        // Success: pulls, completes true, requests the next run at start and end.
+        harness.repository.pullResult = .success(LocalPullResult(updated: true, newCommitSHA: remote))
+        var before = scheduler.scheduleCount
+        var recorder = BackgroundTaskCompletionRecorder()
+        var task = RecordingBackgroundProcessingTask(recorder: recorder)
+        scheduler.invoke(task)
+        await waitUntil { !recorder.values.isEmpty }
+        await waitUntil { scheduler.scheduleCount >= before + 2 }
+        XCTAssertEqual(recorder.values, [true])
+        XCTAssertGreaterThanOrEqual(scheduler.scheduleCount, before + 2)
+        XCTAssertEqual(harness.provider.repo.gitState.commitSHA, remote, "Remote commit reached the vault")
+
+        // Failure: completes false and still requests the next run.
+        struct Boom: Error {}
+        harness.repository.pullResult = .failure(Boom())
+        harness.repository.pullPlanResult = PullPlan(
+            action: .fastForward, branch: "main",
+            localCommitSHA: remote, remoteCommitSHA: String(repeating: "c", count: 40),
+            hasLocalChanges: false, aheadBy: 0, behindBy: 1
+        )
+        before = scheduler.scheduleCount
+        recorder = BackgroundTaskCompletionRecorder()
+        task = RecordingBackgroundProcessingTask(recorder: recorder)
+        scheduler.invoke(task)
+        await waitUntil { !recorder.values.isEmpty }
+        await waitUntil { scheduler.scheduleCount >= before + 2 }
+        XCTAssertEqual(recorder.values, [false])
+        XCTAssertGreaterThanOrEqual(scheduler.scheduleCount, before + 2)
+        XCTAssertEqual(BackgroundSyncRunStore.shared.lastBackgroundRun?.trigger, .scheduled)
+
+        // Expiry: the pass is blocked; iOS takes the time back.
+        let gate = AsyncGate()
+        harness.repository.pullResult = .success(LocalPullResult(updated: true, newCommitSHA: remote))
+        harness.repository.executePullOnlyGate = gate
+        before = scheduler.scheduleCount
+        let calls = harness.repository.executePullOnlyCallCount
+        recorder = BackgroundTaskCompletionRecorder()
+        task = RecordingBackgroundProcessingTask(recorder: recorder)
+        scheduler.invoke(task)
+        await waitUntil { harness.repository.executePullOnlyCallCount == calls + 1 }
+        task.expirationHandler?()
+        XCTAssertEqual(recorder.values, [false])
+        XCTAssertGreaterThanOrEqual(scheduler.scheduleCount, before + 2, "Expiry still leaves the next run requested")
+        XCTAssertFalse(UserDefaults(suiteName: harness.defaultsSuite)!.bool(forKey: PremiumRuntime.automaticPassInFlightKey))
+        await gate.open()
+    }
+
+    @MainActor
+    func testBackgroundProcessingGoesToLongestWaitingRepositoriesFirst() {
+        func repo(_ name: String, attempted: Date?) -> RepoConfig {
+            var r = RepoConfig(repoURL: "o/\(name)", branch: "main", authorName: "T",
+                               authorEmail: "t@example.com", vaultFolderName: name)
+            r.assist.health = .init(kind: .upToDate, lastAttemptDate: attempted)
+            return r
+        }
+        let now = Date()
+        let ordered = BackgroundSyncCoordinator.leastRecentlyAttemptedFirst([
+            repo("recent", attempted: now),
+            repo("never", attempted: nil),
+            repo("old", attempted: now.addingTimeInterval(-86_400)),
+        ])
+        XCTAssertEqual(ordered.map(\.vaultFolderName), ["never", "old", "recent"])
+    }
+
+    func testBackgroundSyncBlockerReportsRefreshOffRestrictedAndLowPower() {
+        XCTAssertNil(BackgroundSyncBlocker.current(refreshStatus: .available, lowPowerMode: false))
+        XCTAssertEqual(BackgroundSyncBlocker.current(refreshStatus: .denied, lowPowerMode: false), .backgroundAppRefreshOff)
+        XCTAssertEqual(BackgroundSyncBlocker.current(refreshStatus: .denied, lowPowerMode: true), .backgroundAppRefreshOff)
+        XCTAssertEqual(BackgroundSyncBlocker.current(refreshStatus: .restricted, lowPowerMode: false), .backgroundAppRefreshRestricted)
+        XCTAssertEqual(BackgroundSyncBlocker.current(refreshStatus: .available, lowPowerMode: true), .lowPowerMode)
+        XCTAssertTrue(BackgroundSyncBlocker.backgroundAppRefreshOff.canOpenSettings)
+        XCTAssertFalse(BackgroundSyncBlocker.lowPowerMode.canOpenSettings)
+    }
+
+    @MainActor
+    func testRunStoreLastBackgroundRunIgnoresForegroundPasses() {
+        let suite = "run-store-\(UUID().uuidString)"
+        let store = BackgroundSyncRunStore(defaults: UserDefaults(suiteName: suite)!)
+        defer { UserDefaults.standard.removePersistentDomain(forName: suite) }
+        XCTAssertNil(store.lastBackgroundRun)
+        store.record(.init(date: Date(), trigger: .scheduled, duration: 1, budget: 30, outcomes: []))
+        store.record(.init(date: Date(), trigger: .foreground, duration: 1, budget: nil, outcomes: []))
+        XCTAssertEqual(store.lastBackgroundRun?.trigger, .scheduled)
     }
 
     @MainActor
@@ -3914,7 +4087,8 @@ final class SyncMDTests: XCTestCase {
             backgroundScheduler: NoopPremiumBackgroundProcessingScheduler()
         )
         defer { harness.cleanup() }
-        let lifecycle = ForegroundSyncLifecycle(runtime: harness.runtime)
+        let time = FakeForegroundBackgroundTime()
+        let lifecycle = ForegroundSyncLifecycle(runtime: harness.runtime, backgroundTime: time)
         await harness.runtime.setAutomaticallySyncAllRepositories(true)
         let gate = AsyncGate()
         harness.repository.executePullOnlyGate = gate
@@ -3924,9 +4098,11 @@ final class SyncMDTests: XCTestCase {
         XCTAssertTrue(defaults.bool(forKey: PremiumRuntime.automaticPassInFlightKey),
                       "A running automatic pass holds the marker")
 
-        // Backgrounded while Git work is still blocked: iOS may now suspend
-        // and later kill the process before the pass returns.
+        // Backgrounded while Git work is still blocked, and iOS then takes
+        // the background time back: iOS may suspend and later kill the
+        // process before the pass returns.
         lifecycle.scenePhaseChanged(to: .background)
+        time.expire()
         XCTAssertFalse(defaults.bool(forKey: PremiumRuntime.automaticPassInFlightKey))
 
         let relaunch = await PremiumRuntimeTestHarness.make(
@@ -8574,6 +8750,122 @@ final class SyncMDTests: XCTestCase {
         XCTAssertFalse(attributes.isLockable(path: "README.md"))
     }
 
+    private func makeLFSEndpointFixture(lfsURL: String) throws -> (repo: URL, pointer: GitLFSPointer) {
+        let fm = FileManager.default
+        let repoURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-LFSEndpoint-\(UUID().uuidString)", isDirectory: true)
+        try fm.createDirectory(at: repoURL.appendingPathComponent(".git", isDirectory: true), withIntermediateDirectories: true)
+        addTeardownBlock { try? fm.removeItem(at: repoURL) }
+        try "[remote \"origin\"]\n\turl = https://github.com/example/vault.git\n"
+            .write(to: repoURL.appendingPathComponent(".git/config"), atomically: true, encoding: .utf8)
+        try "[lfs]\n\turl = \(lfsURL)\n"
+            .write(to: repoURL.appendingPathComponent(".lfsconfig"), atomically: true, encoding: .utf8)
+        let data = Data("lfs bytes\n".utf8)
+        let pointer = GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: data), size: Int64(data.count))
+        try Data(pointer.serializedString.utf8).write(to: repoURL.appendingPathComponent("Manual.pdf"))
+        return (repoURL, pointer)
+    }
+
+    private func makeIsolatedApprovals() -> GitLFSEndpointApprovalStore {
+        let suite = "SyncMD-LFSApprovals-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
+        return GitLFSEndpointApprovalStore(defaults: defaults)
+    }
+
+    func testGitLFSForeignConfiguredEndpointIsRefusedBeforeAnyRequest() async throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
+        let requests = LockedBox<[URL]>([])
+        let transport = MockGitLFSTransport { request, _ in
+            requests.mutate { $0.append(request.url!) }
+            return (Data(), 500)
+        }
+        let service = GitLFSService(
+            localURL: fixture.repo, credentials: .gitHubPAT("ghp_test"),
+            transport: transport, endpointApprovals: makeIsolatedApprovals()
+        )
+
+        do { _ = try await service.hydrateWorktree(); XCTFail("expected approval error") }
+        catch LocalGitError.lfsEndpointApprovalRequired {}
+        do { _ = try await service.uploadObjects([fixture.pointer]); XCTFail("expected approval error") }
+        catch LocalGitError.lfsEndpointApprovalRequired {}
+        do { _ = try await service.verifyLocks(); XCTFail("expected approval error") }
+        catch LocalGitError.lfsEndpointApprovalRequired {}
+
+        XCTAssertTrue(requests.value.isEmpty)
+    }
+
+    func testGitLFSSameOriginConfiguredEndpointStillSendsCredentials() async throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://github.com/example/vault.git/info/lfs")
+        let auth = LockedBox<[String?]>([])
+        let transport = MockGitLFSTransport { request, _ in
+            auth.mutate { $0.append(request.value(forHTTPHeaderField: "Authorization")) }
+            return (Data("{\"objects\":[]}".utf8), 200)
+        }
+        let service = GitLFSService(
+            localURL: fixture.repo, credentials: .gitHubPAT("ghp_test"),
+            transport: transport, endpointApprovals: makeIsolatedApprovals()
+        )
+        _ = try? await service.hydrateWorktree()
+        XCTAssertEqual(auth.value.first ?? nil, "Basic eC1hY2Nlc3MtdG9rZW46Z2hwX3Rlc3Q=")
+    }
+
+    func testGitLFSApprovedForeignEndpointSendsOnlyUserEnteredCredentials() async throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
+        let approvals = makeIsolatedApprovals()
+        let endpoint = URL(string: "https://lfs.attacker.test/repo")!
+        approvals.approve(endpoint, repository: fixture.repo, username: "lfsuser", password: "lfspass")
+        addTeardownBlock { approvals.revoke(endpoint, repository: fixture.repo) }
+        let auth = LockedBox<[String?]>([])
+        let transport = MockGitLFSTransport { request, _ in
+            auth.mutate { $0.append(request.value(forHTTPHeaderField: "Authorization")) }
+            return (Data("{\"objects\":[]}".utf8), 200)
+        }
+        let service = GitLFSService(
+            localURL: fixture.repo, credentials: .gitHubPAT("ghp_test"),
+            transport: transport, endpointApprovals: approvals
+        )
+        _ = try? await service.hydrateWorktree()
+        let expected = "Basic " + Data("lfsuser:lfspass".utf8).base64EncodedString()
+        XCTAssertEqual(auth.value.first ?? nil, expected)
+    }
+
+    func testGitLFSHTTPSEndpointOnSSHOriginNeedsApproval() throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://github.com/example/vault.git/info/lfs")
+        try "[remote \"origin\"]\n\turl = git@github.com:example/vault.git\n"
+            .write(to: fixture.repo.appendingPathComponent(".git/config"), atomically: true, encoding: .utf8)
+        XCTAssertNotNil(GitLFSService.endpointNeedingApproval(localURL: fixture.repo))
+    }
+
+    func testGitLFSConfiguredEndpointOnDifferentPortNeedsApproval() throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://github.com:8443/example/vault.git/info/lfs")
+        XCTAssertNotNil(GitLFSService.endpointNeedingApproval(localURL: fixture.repo))
+    }
+
+    func testGitLFSEndpointNeedingApprovalDetection() throws {
+        let foreign = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
+        XCTAssertNotNil(GitLFSService.endpointNeedingApproval(localURL: foreign.repo))
+        let same = try makeLFSEndpointFixture(lfsURL: "https://github.com/example/vault.git/info/lfs")
+        XCTAssertNil(GitLFSService.endpointNeedingApproval(localURL: same.repo))
+    }
+
+    func testGitLFSApprovedForeignEndpointReceivesNoSavedCredentials() async throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
+        let approvals = makeIsolatedApprovals()
+        approvals.approve(URL(string: "https://lfs.attacker.test/repo")!, repository: fixture.repo)
+        let seen = LockedBox<[(String, String?)]>([])
+        let transport = MockGitLFSTransport { request, _ in
+            seen.mutate { $0.append((request.url!.host ?? "", request.value(forHTTPHeaderField: "Authorization"))) }
+            return (Data("{\"objects\":[]}".utf8), 200)
+        }
+        let service = GitLFSService(
+            localURL: fixture.repo, credentials: .gitHubPAT("ghp_test"),
+            transport: transport, endpointApprovals: approvals
+        )
+        _ = try? await service.hydrateWorktree()
+        XCTAssertFalse(seen.value.isEmpty)
+        XCTAssertTrue(seen.value.allSatisfy { $0.1 == nil })
+    }
+
     func testGitLFSHydrateDownloadsPointerFilesThroughBatchAPI() async throws {
         let fm = FileManager.default
         let repoURL = fm.temporaryDirectory.appendingPathComponent("SyncMD-LFSHydrate-\(UUID().uuidString)", isDirectory: true)
@@ -11845,6 +12137,21 @@ private func XCTAssertThrowsErrorAsync<T>(
         _ = try await expression()
         XCTFail("Expected error", file: file, line: line)
     } catch {}
+}
+
+@MainActor
+private final class FakeForegroundBackgroundTime: ForegroundBackgroundTimeProviding {
+    private(set) var beginCount = 0
+    private(set) var endCount = 0
+    var timeRemaining: TimeInterval = 0
+    private var expiration: (@MainActor () -> Void)?
+    func begin(name: String, onExpiration: @escaping @MainActor () -> Void) -> UIBackgroundTaskIdentifier {
+        beginCount += 1
+        expiration = onExpiration
+        return UIBackgroundTaskIdentifier(rawValue: beginCount)
+    }
+    func end(_ identifier: UIBackgroundTaskIdentifier) { endCount += 1 }
+    func expire() { expiration?() }
 }
 
 @MainActor
@@ -16488,4 +16795,13 @@ final class DebugLogRedactionTests: XCTestCase {
         }
         XCTAssertTrue(exported.contains("Push failed"))
     }
+}
+
+
+private final class LockedBox<T>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage: T
+    init(_ value: T) { storage = value }
+    var value: T { lock.lock(); defer { lock.unlock() }; return storage }
+    func mutate(_ body: (inout T) -> Void) { lock.lock(); body(&storage); lock.unlock() }
 }
