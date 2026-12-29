@@ -141,7 +141,7 @@ enum LocalGitError: LocalizedError {
         case .lfsFailed(let msg):
             return String(localized: "Git LFS failed: \(msg)")
         case .lfsEndpointApprovalRequired(let endpoint):
-            return String(localized: "Git LFS endpoint \(endpoint) is not the repository's own server, so no saved credentials were sent and no request was made. Approve this endpoint for this repository to continue.")
+            return String(localized: "Git LFS endpoint \(endpoint) is not the repository's own server, so no saved credentials were sent and no request was made. Approve it under Repository Settings → Git LFS endpoint to continue.")
         case .lfsHydrationBlockedByLocalChanges:
             return String(localized: "Pull blocked to protect local edits. Commit, stash, or discard local changes first.")
         case .invalidAuthorIdentity(let msg):

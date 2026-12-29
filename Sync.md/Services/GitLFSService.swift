@@ -1630,6 +1630,10 @@ final class GitLFSService: @unchecked Sendable {
     }
 
     private func configuredLFSURL() -> URL? {
+        Self.configuredLFSURL(localURL: localURL)
+    }
+
+    private static func configuredLFSURL(localURL: URL) -> URL? {
         for url in [
             localURL.appendingPathComponent(".lfsconfig"),
             localURL.appendingPathComponent(".git/config")
@@ -1647,7 +1651,7 @@ final class GitLFSService: @unchecked Sendable {
             throw LocalGitError.lfsFailed(String(localized: "Configured Git LFS URL must be HTTP(S) for this build: \(url.absoluteString)"))
         }
         let base = lfsBaseURL(from: url)
-        if isSameOriginAsRemote(base) {
+        if Self.isSameOriginAsRemote(base, localURL: localURL) {
             return GitLFSAccess(href: base, headers: basicAuthHeaders())
         }
         // A repository-supplied endpoint is untrusted: never attach the saved
@@ -1655,13 +1659,31 @@ final class GitLFSService: @unchecked Sendable {
         guard endpointApprovals.isApproved(base, repository: localURL) else {
             throw LocalGitError.lfsEndpointApprovalRequired(Self.endpointKey(base))
         }
-        return GitLFSAccess(href: base, headers: [:])
+        // Only credentials the user entered for this exact endpoint are sent.
+        var headers: [String: String] = [:]
+        if let entered = endpointApprovals.credentials(for: base, repository: localURL) {
+            let token = Data("\(entered.username):\(entered.password)".utf8).base64EncodedString()
+            headers["Authorization"] = "Basic \(token)"
+        }
+        return GitLFSAccess(href: base, headers: headers)
     }
 
-    private func isSameOriginAsRemote(_ url: URL) -> Bool {
-        guard let remote = originRemoteURL(),
-              let remoteURL = URL(string: remote.trimmingCharacters(in: .whitespacesAndNewlines)) else { return false }
-        return Self.endpointKey(url) == Self.endpointKey(remoteURL) && url.scheme?.lowercased() == "https"
+    /// The repository-configured LFS endpoint when it is not the origin's own
+    /// HTTPS server (so it needs the user's approval), else nil.
+    static func endpointNeedingApproval(localURL: URL) -> URL? {
+        guard let configured = configuredLFSURL(localURL: localURL),
+              let scheme = configured.scheme?.lowercased(), scheme == "http" || scheme == "https",
+              !isSameOriginAsRemote(configured, localURL: localURL) else { return nil }
+        return configured
+    }
+
+    private static func isSameOriginAsRemote(_ url: URL, localURL: URL) -> Bool {
+        // scp-style and ssh remotes don't parse as URLs with an https scheme, so
+        // an https LFS endpoint on an SSH origin always needs approval.
+        guard let remote = gitConfigValue(fileURL: localURL.appendingPathComponent(".git/config"), section: "remote \"origin\"", key: "url"),
+              let remoteURL = URL(string: remote.trimmingCharacters(in: .whitespacesAndNewlines)),
+              remoteURL.scheme?.lowercased() == "https" else { return false }
+        return url.scheme?.lowercased() == "https" && endpointKey(url) == endpointKey(remoteURL)
     }
 
     /// `scheme://host:port` with the scheme's default port made explicit.
@@ -2432,11 +2454,37 @@ final class GitLFSEndpointApprovalStore: @unchecked Sendable {
         return load().contains(entry(endpoint, repository))
     }
 
-    func approve(_ endpoint: URL, repository: URL) {
+    func approve(_ endpoint: URL, repository: URL, username: String = "", password: String = "") {
         lock.lock(); defer { lock.unlock() }
         var all = load()
         all.insert(entry(endpoint, repository))
         defaults.set(Array(all), forKey: storageKey)
+        let user = username.trimmingCharacters(in: .whitespacesAndNewlines)
+        if user.isEmpty || password.isEmpty {
+            KeychainService.delete(key: credentialKey(endpoint, repository))
+        } else {
+            KeychainService.save(key: credentialKey(endpoint, repository), value: "\(user)\n\(password)")
+        }
+    }
+
+    func revoke(_ endpoint: URL, repository: URL) {
+        lock.lock(); defer { lock.unlock() }
+        var all = load()
+        all.remove(entry(endpoint, repository))
+        defaults.set(Array(all), forKey: storageKey)
+        KeychainService.delete(key: credentialKey(endpoint, repository))
+    }
+
+    /// Credentials the user entered for this endpoint (never the repository's saved ones).
+    func credentials(for endpoint: URL, repository: URL) -> (username: String, password: String)? {
+        lock.lock(); defer { lock.unlock() }
+        guard let stored = KeychainService.load(key: credentialKey(endpoint, repository)),
+              let split = stored.firstIndex(of: "\n") else { return nil }
+        return (String(stored[..<split]), String(stored[stored.index(after: split)...]))
+    }
+
+    private func credentialKey(_ endpoint: URL, _ repository: URL) -> String {
+        "lfs-endpoint:" + entry(endpoint, repository)
     }
 
     private func load() -> Set<String> {

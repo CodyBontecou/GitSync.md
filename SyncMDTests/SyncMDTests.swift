@@ -8633,6 +8633,33 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(auth.value.first ?? nil, "Basic eC1hY2Nlc3MtdG9rZW46Z2hwX3Rlc3Q=")
     }
 
+    func testGitLFSApprovedForeignEndpointSendsOnlyUserEnteredCredentials() async throws {
+        let fixture = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
+        let approvals = makeIsolatedApprovals()
+        let endpoint = URL(string: "https://lfs.attacker.test/repo")!
+        approvals.approve(endpoint, repository: fixture.repo, username: "lfsuser", password: "lfspass")
+        addTeardownBlock { approvals.revoke(endpoint, repository: fixture.repo) }
+        let auth = LockedBox<[String?]>([])
+        let transport = MockGitLFSTransport { request, _ in
+            auth.mutate { $0.append(request.value(forHTTPHeaderField: "Authorization")) }
+            return (Data("{\"objects\":[]}".utf8), 200)
+        }
+        let service = GitLFSService(
+            localURL: fixture.repo, credentials: .gitHubPAT("ghp_test"),
+            transport: transport, endpointApprovals: approvals
+        )
+        _ = try? await service.hydrateWorktree()
+        let expected = "Basic " + Data("lfsuser:lfspass".utf8).base64EncodedString()
+        XCTAssertEqual(auth.value.first ?? nil, expected)
+    }
+
+    func testGitLFSEndpointNeedingApprovalDetection() throws {
+        let foreign = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
+        XCTAssertNotNil(GitLFSService.endpointNeedingApproval(localURL: foreign.repo))
+        let same = try makeLFSEndpointFixture(lfsURL: "https://github.com/example/vault.git/info/lfs")
+        XCTAssertNil(GitLFSService.endpointNeedingApproval(localURL: same.repo))
+    }
+
     func testGitLFSApprovedForeignEndpointReceivesNoSavedCredentials() async throws {
         let fixture = try makeLFSEndpointFixture(lfsURL: "https://lfs.attacker.test/repo")
         let approvals = makeIsolatedApprovals()
