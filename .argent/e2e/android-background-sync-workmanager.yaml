@@ -1,0 +1,52 @@
+# Background Sync still works on Android after the WorkManager 2.12.0, appcompat 1.8.0 and
+# material 1.14.0 bumps (dependabot PR #538): the app launches, the main screens render, and the
+# Background Sync screen (which reads WorkManager's work infos) opens and reschedules work.
+#
+# Prerequisites: the DEBUG build of GitSync.md for Android (com.bontecou.syncmd.debug) installed on
+# an Android emulator or device, English locale, freshly installed or not. The debug-only fixture
+# link `syncmd://qa-fixture/demo-home` (debug/QaFixtures.kt, debug manifest only) marks onboarding
+# finished and resets the vault list to the on-device sample vault; the open-url step is state setup.
+#
+# Covers: launch without a crash (Hilt + WorkManager initialisation), vault screen, vault list,
+# Settings, the Background Sync screen with its toggles and Run button, and a conditions toggle
+# (Wi-Fi only) that makes BackgroundSyncJobs cancel and reschedule its WorkManager jobs without
+# the screen failing. The screen stays on "Background Sync" with no error note afterwards.
+#
+# Side effects: sets the Wi-Fi-only background condition in the debug app's preferences; the
+# sample vault (filesDir/sample-workspace) is used; no account, network or personal data.
+# Coordinate exceptions: none.
+version: 2
+requires:
+  platform: android
+steps:
+  - echo: Restart the GitSync.md debug build
+  - launch: com.bontecou.syncmd.debug
+  - echo: Debug fixture (state setup) finishes onboarding and opens the sample vault. Expect the vault screen
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home
+  - await: { visible: { id: vault-title }, timeout: 20000 }
+  - await: { idle: true }
+  - echo: Back to the vault list. Expect the Settings button
+  - tap: { text: Back }
+  - await: { visible: { id: open-settings }, timeout: 10000 }
+  - echo: Open Settings. Expect the Settings screen
+  - tap: { id: open-settings }
+  - await: { visible: { id: settings-title }, timeout: 10000 }
+  - await: { idle: true }
+  - echo: Open Background Sync. Expect its screen with the Run button
+  - scroll-to: { target: { id: settings-background-sync } }
+  - tap: { id: settings-background-sync }
+  - await: { visible: { id: background-screen }, timeout: 15000 }
+  - await: { visible: { id: background-run }, timeout: 10000 }
+  - await: { idle: true }
+  - echo: Toggle Wi-Fi only, which reschedules the WorkManager jobs. Expect the screen to stay up with no error
+  - tap: { id: background-wifi }
+  - await: { idle: true }
+  - assert: { visible: { id: background-screen } }
+  - assert: { visible: { id: background-run } }
+  - assert: { hidden: { id: background-error } }
+  - echo: Turn it back off
+  - tap: { id: background-wifi }
+  - await: { idle: true }
+  - assert: { visible: { id: background-screen } }
