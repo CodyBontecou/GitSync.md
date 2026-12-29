@@ -39,6 +39,7 @@ steps:
   - tap: { id: settings-background-sync }
   - await: { visible: { id: background-screen }, timeout: 15000 }
   - await: { visible: { id: background-run }, timeout: 10000 }
+  - assert: { hidden: { id: upgrade-screen } }
   - await: { idle: true }
   - echo: Toggle Wi-Fi only, which reschedules the WorkManager jobs. Expect the screen to stay up with no error
   - tap: { id: background-wifi }
