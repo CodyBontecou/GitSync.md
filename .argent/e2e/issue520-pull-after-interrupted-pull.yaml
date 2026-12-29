@@ -1,0 +1,39 @@
+# Issue #520, iOS: after the app is killed in the middle of a pull, the next pull of the
+# same vault succeeds, with no "index is locked" or other stale-lock error.
+# What it checks: the app is ended with SIGKILL while it holds the pull's index and ref
+# locks (DEBUG-only launch argument `-UITestKillAtPullStage checkout`); after relaunch the
+# Pull button fast-forwards the vault.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale). Never
+# run it on a real phone: `-UITestGitToolsFixture behind` replaces the app's vault list.
+# Local-only fixture under /tmp/syncmd-uitest-fixtures; no network, accounts or personal data.
+# Side effects: resets the fixture area and the app's Documents/git-tools-fixture folder.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: First launch ends the app when the pull reaches checkout
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, behind, -UITestKillAtPullStage, checkout]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.hero.primary } }
+  - tap: { id: vault.hero.primary }
+  - wait: 3000
+  - echo: Relaunch on the same vault and pull again; expect a fast-forward
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, behind, -UITestKeepFixture, "1"]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.hero.primary } }
+  - tap: { id: vault.hero.primary }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Pulled latest changes (fast-forward) }
+      timeoutMs: 20000

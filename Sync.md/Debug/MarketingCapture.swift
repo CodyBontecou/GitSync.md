@@ -46,6 +46,11 @@ enum MarketingCapture {
         value(for: "-UITestGitToolsFixture")
     }
 
+    /// Relaunch without rebuilding the Git Tools fixture (see `seedUITestGitToolsFixture`).
+    static var keepsExistingFixture: Bool {
+        value(for: "-UITestKeepFixture") == "1"
+    }
+
     static var isBookmarkRecoveryFixture: Bool {
         ["bookmark-direct", "bookmark-parent", "bookmark-discovery", "bookmark-resume"]
             .contains(gitToolsUITestScenario ?? "")
@@ -713,68 +718,80 @@ enum MarketingDemoSeeder {
         }
 
         do {
-            try UITestGitFixtures.resetFixtureArea()
-            try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Base state")
-            try UITestGitFixtures.clone(fromBareAtPath: remotePath, toWorktreeAtPath: vaultURL.path)
-            try UITestGitFixtures.seedBranchAndStash(atPath: vaultURL.path)
+            // `-UITestKeepFixture 1` reuses the vault and remote an earlier
+            // launch built, so a test can relaunch after the app was killed
+            // mid-pull and look at what that left behind.
+            let keepsExistingFixture = MarketingCapture.keepsExistingFixture
+                && FileManager.default.fileExists(atPath: vaultURL.appendingPathComponent(".git").path)
+            if !keepsExistingFixture {
+                // A fresh fixture starts with an empty debug log and no
+                // leftover pull breadcrumbs from an earlier run.
+                _ = PullBreadcrumbs.takeInterrupted()
+                DebugLogger.shared.clear()
+                try UITestGitFixtures.resetFixtureArea()
+                try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Base state")
+                try UITestGitFixtures.clone(fromBareAtPath: remotePath, toWorktreeAtPath: vaultURL.path)
+                try UITestGitFixtures.seedBranchAndStash(atPath: vaultURL.path)
 
-            if scenario == "ahead" || scenario == "diverged" || scenario == "ahead-dirty" {
-                try UITestGitFixtures.commitWorktreeFiles(
-                    atPath: vaultURL.path,
-                    files: ["README.md": Data("# Git Tools Fixture\n\nCommitted local note.\n".utf8)],
-                    message: "Local note"
-                )
-            }
-            if scenario == "behind" || scenario == "diverged" || scenario == "checkout-incomplete"
-                || scenario == "detached-head" || scenario == "stale-worktree" || scenario == "checkout-partial"
-                || isLFSEndpoint {
-                if isLFSEndpoint {
-                    let sample = Data("sample lfs object\n".utf8)
-                    files["Manual.pdf"] = Data(GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: sample), size: Int64(sample.count)).serializedString.utf8)
+                if scenario == "ahead" || scenario == "diverged" || scenario == "ahead-dirty" {
+                    try UITestGitFixtures.commitWorktreeFiles(
+                        atPath: vaultURL.path,
+                        files: ["README.md": Data("# Git Tools Fixture\n\nCommitted local note.\n".utf8)],
+                        message: "Local note"
+                    )
                 }
-                files["notes/hello.md"] = Data("# Hello\n\nUpdated remote note.\n".utf8)
-                if scenario == "checkout-partial" {
-                    files["README.md"] = Data("# Git Tools Fixture\n\nUpdated remote readme.\n".utf8)
+                if scenario == "behind" || scenario == "diverged" || scenario == "checkout-incomplete"
+                    || scenario == "detached-head" || scenario == "stale-worktree" || scenario == "checkout-partial"
+                    || isLFSEndpoint {
+                    if isLFSEndpoint {
+                        let sample = Data("sample lfs object\n".utf8)
+                        files["Manual.pdf"] = Data(GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: sample), size: Int64(sample.count)).serializedString.utf8)
+                    }
+                    files["notes/hello.md"] = Data("# Hello\n\nUpdated remote note.\n".utf8)
+                    if scenario == "checkout-partial" {
+                        files["README.md"] = Data("# Git Tools Fixture\n\nUpdated remote readme.\n".utf8)
+                    }
+                    try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Remote note")
+                    try UITestGitFixtures.fetchOrigin(atPath: vaultURL.path)
                 }
-                try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Remote note")
-                try UITestGitFixtures.fetchOrigin(atPath: vaultURL.path)
-            }
-            if isIncomingUntrack {
-                files[workspacePath] = nil
-                files[".gitignore"] = Data("/.obsidian/workspace*.json\n".utf8)
-                try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Stop tracking .obsidian/workspace*.json")
-                try UITestGitFixtures.fetchOrigin(atPath: vaultURL.path)
-                try Data("{\n  \"active\": \"notes/hello.md\"\n}\n".utf8)
-                    .write(to: vaultURL.appendingPathComponent(workspacePath))
-            }
-            if isIssueQA {
-                files["notes/hello.md"] = Data("# Hello\n\nUnfetched remote note.\n".utf8)
-                try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Unfetched remote note")
-                let lockURL = vaultURL.appendingPathComponent(".git/index.lock")
-                try Data("interrupted writer\n".utf8).write(to: lockURL)
-                try FileManager.default.setAttributes(
-                    [.modificationDate: Date().addingTimeInterval(-600)], ofItemAtPath: lockURL.path
-                )
-            }
-            if scenario == "stale-worktree" {
-                try UITestGitFixtures.moveBranchToOriginWithoutCheckout(atPath: vaultURL.path)
-            }
-            // Issue #201: another machine pushed a new branch after this vault
-            // was cloned. It is not fetched yet, so it appears only after Fetch.
-            if scenario == "remote-branch" {
-                var desktopFiles = files
-                desktopFiles["notes/desktop.md"] = Data("# Desktop\n\nWritten on the desktop branch.\n".utf8)
-                try UITestGitFixtures.commitToBare(
-                    atPath: remotePath, files: desktopFiles, message: "Desktop branch note", branch: "desktop/feature-x"
-                )
-            }
-            if isDirty {
-                try Data("# Git Tools Fixture\n\nUnstaged local note.\n".utf8)
-                    .write(to: vaultURL.appendingPathComponent("README.md"))
-            }
-            if isWorkspaceFile {
-                try Data("{\n  \"active\": \"notes/hello.md\"\n}\n".utf8)
-                    .write(to: vaultURL.appendingPathComponent(workspacePath))
+                if isIncomingUntrack {
+                    files[workspacePath] = nil
+                    files[".gitignore"] = Data("/.obsidian/workspace*.json\n".utf8)
+                    try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Stop tracking .obsidian/workspace*.json")
+                    try UITestGitFixtures.fetchOrigin(atPath: vaultURL.path)
+                    try Data("{\n  \"active\": \"notes/hello.md\"\n}\n".utf8)
+                        .write(to: vaultURL.appendingPathComponent(workspacePath))
+                }
+                if isIssueQA {
+                    files["notes/hello.md"] = Data("# Hello\n\nUnfetched remote note.\n".utf8)
+                    try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Unfetched remote note")
+                    let lockURL = vaultURL.appendingPathComponent(".git/index.lock")
+                    try Data("interrupted writer\n".utf8).write(to: lockURL)
+                    try FileManager.default.setAttributes(
+                        [.modificationDate: Date().addingTimeInterval(-600)], ofItemAtPath: lockURL.path
+                    )
+                }
+                if scenario == "stale-worktree" {
+                    try UITestGitFixtures.moveBranchToOriginWithoutCheckout(atPath: vaultURL.path)
+                }
+                // Issue #201: another machine pushed a new branch after this vault
+                // was cloned. It is not fetched yet, so it appears only after Fetch.
+                if scenario == "remote-branch" {
+                    var desktopFiles = files
+                    desktopFiles["notes/desktop.md"] = Data("# Desktop\n\nWritten on the desktop branch.\n".utf8)
+                    try UITestGitFixtures.commitToBare(
+                        atPath: remotePath, files: desktopFiles, message: "Desktop branch note", branch: "desktop/feature-x"
+                    )
+                }
+                if isDirty {
+                    try Data("# Git Tools Fixture\n\nUnstaged local note.\n".utf8)
+                        .write(to: vaultURL.appendingPathComponent("README.md"))
+                }
+                if isWorkspaceFile {
+                    try Data("{\n  \"active\": \"notes/hello.md\"\n}\n".utf8)
+                        .write(to: vaultURL.appendingPathComponent(workspacePath))
+                }
+
             }
 
             let headSHA = try UITestGitFixtures.headHexSHA(atPath: vaultURL.path)
