@@ -921,6 +921,12 @@ enum UITestGitFixtures {
     /// Simulator processes (app and UI-test runner) share the host `/tmp`, so
     /// a fixed absolute path is addressable from both sides.
     static var rootPath: String {
+        // `-UITestFixtureInContainer`: keep the fixtures inside the app's own
+        // container, for tests that need no script to reach them and for hosts
+        // where the shared /tmp area belongs to another user.
+        if ProcessInfo.processInfo.arguments.contains("-UITestFixtureInContainer") {
+            return FileManager.default.temporaryDirectory.appendingPathComponent("syncmd-uitest-fixtures").path
+        }
         #if targetEnvironment(simulator)
         return "/tmp/syncmd-uitest-fixtures"
         #else

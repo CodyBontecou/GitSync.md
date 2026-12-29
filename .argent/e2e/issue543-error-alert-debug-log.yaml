@@ -3,6 +3,7 @@
 # makes the pull fail with an error alert (DEBUG builds only), so no network is
 # needed. The failure is also written to the log, which the sheet shows.
 # Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale).
+# `-UITestFixtureInContainer` keeps the fixture inside the app container.
 # Never run on a real phone: `-UITestGitToolsFixture behind` replaces the app's
 # vault list with a local fixture vault (file:// remote under
 # /tmp/syncmd-uitest-fixtures; no network, accounts or personal data) and skips
@@ -17,7 +18,7 @@ steps:
       native: bontecou.Sync-md
       ios:
         app: bontecou.Sync-md
-        args: [-UITestGitToolsFixture, behind, -UITestPullFails, -AppleLanguages, (en), -AppleLocale, en_US]
+        args: [-UITestGitToolsFixture, behind, -UITestFixtureInContainer, -UITestPullFails, -AppleLanguages, (en), -AppleLocale, en_US]
   - await: { visible: { id: home.vault.git-tools-fixture } }
   - tap: { id: home.vault.git-tools-fixture }
   - await: { visible: { id: vault.hero.primary }, timeout: 20000 }

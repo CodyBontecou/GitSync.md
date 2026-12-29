@@ -1,6 +1,7 @@
 # Issue #543: the vault's Git tab has a Debug log row with the entry count; it
 # opens the log, which can be copied and shared from there.
 # Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale).
+# `-UITestFixtureInContainer` keeps the fixture inside the app container.
 # Never run on a real phone: `-UITestGitToolsFixture behind` replaces the app's
 # vault list with a local fixture vault (file:// remote under
 # /tmp/syncmd-uitest-fixtures; no network, accounts or personal data) and skips
@@ -16,7 +17,7 @@ steps:
       native: bontecou.Sync-md
       ios:
         app: bontecou.Sync-md
-        args: [-UITestGitToolsFixture, behind, -AppleLanguages, (en), -AppleLocale, en_US]
+        args: [-UITestGitToolsFixture, behind, -UITestFixtureInContainer, -AppleLanguages, (en), -AppleLocale, en_US]
   - await: { visible: { id: home.vault.git-tools-fixture } }
   - tap: { id: home.vault.git-tools-fixture }
   - await: { visible: { id: vault.hero.primary }, timeout: 20000 }
@@ -32,7 +33,7 @@ steps:
   - tool: await-ui-element
     args:
       condition: exists
-      selector: { identifier: gitTab.debugLog }
+      selector: { identifier: gitTab.stashes }
       timeoutMs: 8000
   - scroll-to: { target: { id: gitTab.debugLog } }
   - tap: { id: gitTab.debugLog }
