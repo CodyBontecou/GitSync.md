@@ -1155,6 +1155,7 @@ struct VaultView: View {
         .frame(minHeight: 44)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
+        .e2eIdentifier("vault.change.\(entry.path)")
         .accessibilityLabel(entry.path + ", " + (entry.isConflicted
             ? String(localized: "conflict")
             : kind.map(fileStatusLabel) ?? "")
@@ -1306,6 +1307,8 @@ struct VaultView: View {
         }
         .buttonStyle(.plain)
         .accessibilityHint(String(localized: "Shows the commit's changed files"))
+        .e2eIdentifier("history.commit." + (commit.message.components(separatedBy: .newlines).first ?? "")
+            .replacingOccurrences(of: " ", with: "-"))
     }
 
     private func commitText(_ commit: GitCommitSummary, meta: String? = nil) -> some View {

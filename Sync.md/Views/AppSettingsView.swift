@@ -211,7 +211,7 @@ struct AppSettingsView: View {
                                 )
                             }
                             .buttonStyle(.plain)
-                            .accessibilityIdentifier("appSettings.trustedSSHHosts")
+                            .e2eIdentifier("appSettings.trustedSSHHosts")
 
                             AppSettingsSeparator()
 
@@ -310,6 +310,7 @@ struct AppSettingsView: View {
                     Button("Done") {
                         dismiss()
                     }
+                    .e2eIdentifier("appSettings.done")
                     .fontWeight(.semibold)
                     .tint(Tide.ink)
                 }

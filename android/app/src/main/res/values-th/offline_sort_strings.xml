@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">เรียงลำดับ</string>
+    <string name="files_sort_name">ชื่อ</string>
+    <string name="files_sort_created">วันที่สร้าง</string>
+    <string name="files_sort_modified">วันที่แก้ไข</string>
+    <string name="files_sort_ascending">น้อยไปมาก</string>
+    <string name="files_sort_descending">มากไปน้อย</string>
+    <string name="m3home_offline_queued_op">อยู่ในคิว · ซิงค์เมื่อออนไลน์</string>
+    <string name="vault_m3_committed_queued">คอมมิตแล้ว · ซิงค์เมื่อออนไลน์ · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">คอมมิตแล้ว · ซิงค์เมื่อออนไลน์ · %1$s</string>
+    <string name="vault_m3_offline_queued">คุณออฟไลน์อยู่ · %1$s · ซิงค์เมื่อกลับมาออนไลน์</string>
+    <string name="vault_m3_undo">เลิกทำ</string>
+</resources>

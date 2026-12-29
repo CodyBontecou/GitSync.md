@@ -14,6 +14,8 @@ class SyncMdApplication : Application() {
     @javax.inject.Inject lateinit var lfsEndpoints: com.bontecou.syncmd.security.LfsEndpointStore
     @javax.inject.Inject lateinit var diagnostics: com.bontecou.syncmd.diagnostics.AppDiagnostics
     @javax.inject.Inject lateinit var appUnlock: com.bontecou.syncmd.billing.AppUnlock
+    @javax.inject.Inject lateinit var offlineReplay: com.bontecou.syncmd.sync.OfflineReplay
+    @javax.inject.Inject lateinit var connectivity: com.bontecou.syncmd.services.ConnectivityMonitor
     override fun onCreate() {
         super.onCreate()
         automationLocales = resources.configuration.locales.toLanguageTags()
@@ -29,6 +31,7 @@ class SyncMdApplication : Application() {
             com.bontecou.syncmd.review.ReviewPromptPolicy(com.bontecou.syncmd.review.PrefsReviewPromptStore(this)),
             BuildConfig.VERSION_NAME))
         com.bontecou.syncmd.push.PushRuntime.ready.complete(Unit)
+        offlineReplay.start(kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO), connectivity)
         installMilestones()
         // Installs that already hold vaults when the paywall arrives stay unlocked.
         val savedCount = getSharedPreferences("sync_md_prefs", MODE_PRIVATE).all["repository_count"]

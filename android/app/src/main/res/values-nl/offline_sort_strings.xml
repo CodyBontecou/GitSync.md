@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">Sorteren</string>
+    <string name="files_sort_name">Naam</string>
+    <string name="files_sort_created">Aanmaakdatum</string>
+    <string name="files_sort_modified">Wijzigingsdatum</string>
+    <string name="files_sort_ascending">Oplopend</string>
+    <string name="files_sort_descending">Aflopend</string>
+    <string name="m3home_offline_queued_op">In wachtrij · synchroniseert wanneer online</string>
+    <string name="vault_m3_committed_queued">Commit gemaakt · synchroniseert wanneer online · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">Commit gemaakt · synchroniseert wanneer online · %1$s</string>
+    <string name="vault_m3_offline_queued">Je bent offline · %1$s · synchroniseert zodra je weer online bent</string>
+    <string name="vault_m3_undo">Ongedaan maken</string>
+</resources>

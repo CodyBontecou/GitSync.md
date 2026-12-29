@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home demo-mode card (#461). -->
+<resources>
+    <string name="m3home_demo_mode">Демо-режим</string>
+    <string name="m3home_demo_exit">Вийти</string>
+    <string name="m3home_demo_title">Готові до власних нотаток?</string>
+    <string name="m3home_demo_detail">Вийдіть із демо, щоб підключити сховище через GitHub, токен або SSH.</string>
+    <string name="m3home_demo_use_own">Використати мій репозиторій</string>
+</resources>

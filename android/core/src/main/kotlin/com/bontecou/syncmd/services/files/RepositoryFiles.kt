@@ -48,7 +48,35 @@ data class RepositoryFile(
     val isDirectory: Boolean,
     val size: Long,
     val gitStatus: String? = null,
+    /** Creation time in epoch milliseconds, or null when the file system doesn't report one. */
+    val created: Long? = null,
+    /** Last-modified time in epoch milliseconds, or null when unavailable. */
+    val modified: Long? = null,
 )
+
+/** What the file list is ordered by. Folders always stay grouped before files. */
+enum class FileSortField { NAME, CREATED, MODIFIED }
+
+/** Mirrors iOS `FileSort`: folders first, ties fall back to name A–Z, undated items last in either direction. */
+data class FileSort(val field: FileSortField = FileSortField.NAME, val ascending: Boolean = true) {
+    val comparator: Comparator<RepositoryFile> = Comparator { a, b ->
+        if (a.isDirectory != b.isDirectory) return@Comparator if (a.isDirectory) -1 else 1
+        val byName = String.CASE_INSENSITIVE_ORDER.compare(a.name, b.name)
+        if (field == FileSortField.NAME) return@Comparator if (ascending) byName else -byName
+        val x = if (field == FileSortField.CREATED) a.created else a.modified
+        val y = if (field == FileSortField.CREATED) b.created else b.modified
+        when {
+            x != null && y != null && x != y -> if (ascending) x.compareTo(y) else y.compareTo(x)
+            x != null && y == null -> -1
+            x == null && y != null -> 1
+            else -> byName
+        }
+    }
+
+    companion object { val DEFAULT = FileSort() }
+}
+
+fun List<RepositoryFile>.sortedBy(sort: FileSort): List<RepositoryFile> = sortedWith(sort.comparator)
 
 data class FileDocument(
     val path: String,
@@ -64,7 +92,7 @@ class RepositoryFiles {
         const val MAX_EDITOR_BYTES = 2 * 1024 * 1024
     }
 
-    suspend fun list(rootPath: String, directory: String = "", showHidden: Boolean = false): List<RepositoryFile> =
+    suspend fun list(rootPath: String, directory: String = "", showHidden: Boolean = false, sort: FileSort = FileSort.DEFAULT): List<RepositoryFile> =
         RepositoryOperationCoordinator.withRepository(rootPath) {
             val root = File(rootPath).canonicalFile
             val folder = resolve(root, directory, allowRoot = true)
@@ -92,10 +120,15 @@ class RepositoryFiles {
                         val nested = statuses.filterKeys { it.startsWith("$relative/") }.values
                         if (nested.contains("!")) "!" else nested.firstOrNull()
                     } else null
-                    RepositoryFile(relative, file.name, file.isDirectory, file.length(), status)
+                    val attributes = runCatching { Files.readAttributes(file.toPath(), java.nio.file.attribute.BasicFileAttributes::class.java) }.getOrNull()
+                    RepositoryFile(
+                        relative, file.name, file.isDirectory, file.length(), status,
+                        created = attributes?.creationTime()?.toMillis()?.takeIf { it > 0 },
+                        modified = attributes?.lastModifiedTime()?.toMillis()?.takeIf { it > 0 },
+                    )
                 }
-                .sortedWith(compareBy<RepositoryFile> { !it.isDirectory }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.name })
                 .toList()
+                .sortedBy(sort)
         }
 
     suspend fun read(rootPath: String, path: String): FileDocument =

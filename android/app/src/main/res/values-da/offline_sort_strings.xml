@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">Sortér</string>
+    <string name="files_sort_name">Navn</string>
+    <string name="files_sort_created">Oprettelsesdato</string>
+    <string name="files_sort_modified">Ændringsdato</string>
+    <string name="files_sort_ascending">Stigende</string>
+    <string name="files_sort_descending">Faldende</string>
+    <string name="m3home_offline_queued_op">I kø · synkroniserer, når du er online</string>
+    <string name="vault_m3_committed_queued">Committet · synkroniserer, når du er online · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">Committet · synkroniserer, når du er online · %1$s</string>
+    <string name="vault_m3_offline_queued">Du er offline · %1$s · synkroniserer, når du er online igen</string>
+    <string name="vault_m3_undo">Fortryd</string>
+</resources>

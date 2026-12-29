@@ -41,7 +41,7 @@
     "https://gitsync.md/screenshots/workflow-vault-view.png"
   ],
   "datePublished": "2026-08-22",
-  "dateModified": "2026-08-22",
+  "dateModified": "2026-12-28",
   "author": {
     "@type": "Person",
     "name": "Cody Bontecou",
@@ -110,7 +110,7 @@
         <h1>Automate Git pulls with Apple Shortcuts<span class="accent">.</span></h1>
         <p class="subtitle">GitSync.md ships native App Intents, so the Shortcuts app can attempt to pull all your repositories — or just one — with a tap, a Siri phrase, or an app-open Personal Automation. No URL building required.</p>
         <div class="meta-line"><span>By <a href="/about" rel="author">Cody Bontecou</a></span>
-          <span>August 22, 2026</span>
+          <span>Updated December 28, 2026</span>
           <span>Guide</span>
           <span>iPhone + iPad</span>
         </div>
@@ -121,7 +121,7 @@
         <h2>Details checked</h2>
         <p>This guide matches the current GitSync.md capabilities:</p>
         <ul>
-          <li>App Intents: Pull All Repositories, Pull Repository, Push Repository, Sync Repository</li>
+          <li>App Intents: Pull All Repositories, Pull Repository, Push Repository, Sync Repository, Sync All Repositories, Get Repository Status, Open Repository</li>
           <li>Siri phrases as shipped in AppShortcutsProvider</li>
           <li>Result dialogs with per-repo attention details</li>
           <li>Structured push/sync results with fail-closed conflict and remote-state checks</li>
@@ -131,7 +131,7 @@
         <nav class="toc-card" aria-label="Article outline">
         <div class="toc-title">What this covers</div>
         <ol>
-          <li><a href="#two-actions">The four built-in Shortcuts actions</a></li>
+          <li><a href="#two-actions">The seven built-in Shortcuts actions</a></li>
           <li><a href="#siri">Siri phrases you can use</a></li>
           <li><a href="#auto-pull">Attempt a pull when the app opens</a></li>
           <li><a href="#reading-results">What the result dialogs tell you</a></li>
@@ -140,7 +140,7 @@
       </nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
-          <p class="aside-cta-price">iPhone + iPad: free to download, $19.99 once to unlock · No subscription</p>
+          <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
           <a class="aside-cta-button" href="/v/web-homepage-106" target="_blank" rel="noopener">Download on the App Store</a>
         </div>
         </div>
@@ -155,7 +155,7 @@
           </ol>
         </div>
 
-        <h2 id="two-actions">Four actions, built in</h2>
+        <h2 id="two-actions">Seven actions, built in</h2>
         <div class="callout">
           <div class="callout-label">Pull All Repositories</div>
           <p>No parameters. Walks every cloned repository, attempts each pull, and reports a summary: how many updated, how many were already current, how many need your attention, and how many failed — with details for the first few that need attention.</p>
@@ -172,7 +172,19 @@
           <div class="callout-label">Sync Repository</div>
           <p>Runs a configured-branch, clean-fast-forward pull first, then stages, commits, and pushes only when remote state remains safe. It returns structured status, commit SHA, and message fields for later Shortcut steps.</p>
         </div>
-        <p>All four actions appear automatically in the Shortcuts app's action list under GitSync.md — nothing to install or enable. They return dialogs or structured results so they compose cleanly with notifications, logging, Home Screen buttons, and Personal Automations.</p>
+        <div class="callout">
+          <div class="callout-label">Sync All Repositories</div>
+          <p>No parameters. Pulls every cloned repository, then commits and pushes local edits, and stops safely on conflicts instead of guessing.</p>
+        </div>
+        <div class="callout">
+          <div class="callout-label">Get Repository Status</div>
+          <p>Takes one repository and reports how many files changed on the device and how many commits are waiting to push or pull. It does not use the network.</p>
+        </div>
+        <div class="callout">
+          <div class="callout-label">Open Repository</div>
+          <p>Takes one repository and opens it in GitSync.md. Unlike the other actions, it brings the app to the foreground.</p>
+        </div>
+        <p>All seven actions appear automatically in the Shortcuts app's action list under GitSync.md — nothing to install or enable. They return dialogs or structured results so they compose cleanly with notifications, logging, Home Screen buttons, and Personal Automations.</p>
 
         <h2 id="siri">Siri phrases</h2>
         <p>Because the actions are exposed as App Shortcuts, Siri understands them out of the box:</p>
@@ -181,6 +193,9 @@
           <li>"Sync all repositories in GitSync.md"</li>
           <li>"Update my notes in GitSync.md"</li>
           <li>"Pull <em>&lt;repository name&gt;</em> in GitSync.md"</li>
+          <li>"Sync everything in GitSync.md"</li>
+          <li>"Check <em>&lt;repository name&gt;</em> in GitSync.md"</li>
+          <li>"Open <em>&lt;repository name&gt;</em> in GitSync.md"</li>
         </ul>
 
         <h2 id="auto-pull">Attempt a pull when you open the app</h2>
@@ -201,7 +216,7 @@
         </ul>
 
         <h2 id="pull-only">Publishing stays explicit and fail-closed</h2>
-        <p>Pull actions never publish. Push Repository and Sync Repository publish only when you deliberately add those actions to a Shortcut or Personal Automation. They stage all non-ignored changes and push directly to the repository's configured remote.</p>
+        <p>Pull actions never publish. Push Repository, Sync Repository and Sync All Repositories publish only when you deliberately add those actions to a Shortcut or Personal Automation. They stage all non-ignored changes and push directly to the repository's configured remote.</p>
         <p>Anything that would require a judgment call — an active conflict, divergence, remote work arriving alongside local edits, an SSH trust prompt, or the wrong checked-out branch — stops and reports attention instead of guessing. Shortcut publishing never merges, rebases, switches branches, resolves conflicts, or force-pushes.</p>
 
         <h2 id="recap">Recap</h2>
@@ -228,7 +243,7 @@
           <a class="store-badge store-badge-apple" href="/v/web-homepage-106" target="_blank" rel="noopener"><img src="../assets/store-badges/download-on-app-store.svg" width="120" height="40" alt="Download GitSync.md on the App Store" decoding="async"></a>
           <a class="store-badge store-badge-google" href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener"><img src="../assets/store-badges/get-it-on-google-play.png" width="646" height="250" alt="Get GitSync.md on Google Play" decoding="async"></a>
         </div>
-        <p class="purchase-note"><span>iPhone + iPad: free to download, $19.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $19.99 once to unlock.</span><span>No subscriptions.</span></p>
+        <p class="purchase-note"><span>iPhone + iPad: free to download, $9.99 once to unlock. Unlimited repositories.</span><span>Android: free to download, $9.99 once to unlock.</span><span>No subscriptions.</span></p>
       </div>
     </div>
   </section>

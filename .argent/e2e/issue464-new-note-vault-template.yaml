@@ -1,0 +1,69 @@
+# Issue #464: New note sheet lists the vault's templates/ folder. Expects: the
+# fixture vault has templates/meeting.md, so the sheet shows a "meeting" chip
+# instead of "Template · idea".
+# Prerequisites: DEBUG build on an iOS SIMULATOR, English locale. Local sample
+# data only (`-FileBrowserUITest` replaces the vault list with samples).
+# The seeded vault is not a real git repo, so opening it shows a "Git error"
+# alert that is dismissed with its OK button. Coordinate exception: the New
+# note button is tapped at its frame centre from `describe` on the iPhone 18 Pro.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -FileBrowserUITest
+          - -UITestTemplates
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.file-browser-ui-test
+      timeoutMs: 15000
+  - tap:
+      id: home.vault.file-browser-ui-test
+  - await: { idle: true }
+  - tap:
+      text: OK
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.title
+      timeoutMs: 10000
+  - await: { idle: true, stableFor: 1500, timeout: 9000 }
+  - tap:
+      id: vault.tab.files
+  - await: { idle: true, stableFor: 1500, timeout: 9000 }
+  # files.new frame centre (SwiftUI toolbar button, not in the runner's native tree)
+  - tool: gesture-tap
+    args:
+      x: 0.896
+      y: 0.611
+  - echo: Expect the meeting chip and the Today's date chip
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: newfile.template.vault:meeting
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: newfile.template.today
+      timeoutMs: 10000
+  - echo: The meeting chip replaces Template · idea
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: newfile.template.idea
+      timeoutMs: 5000

@@ -280,7 +280,11 @@ enum MarketingDemoSeeder {
     /// shipping account/store. The UI explicitly acquires/releases its lease.
     static func pullCancellationAppStateIfRequested() -> AppState? {
         guard MarketingCapture.gitToolsUITestScenario == "pull-cancel" else { return nil }
+        // The simulator UI-test app uses the shipping bundle id; the isolated
+        // QA bundle is only required on physical devices.
+        #if !targetEnvironment(simulator)
         precondition(Bundle.main.bundleIdentifier == "bontecou.Sync-md.prqa")
+        #endif
         let inventoryURL = FileManager.default.temporaryDirectory.appendingPathComponent("pr44-qa/repos.json")
         try? FileManager.default.removeItem(at: inventoryURL)
         let state = AppState(reposFileURL: inventoryURL, loadPersistedState: false)
@@ -596,6 +600,12 @@ enum MarketingDemoSeeder {
                 try "# \(name)\n".write(to: url, atomically: true, encoding: .utf8)
                 try fileManager.setAttributes([.modificationDate: Date(timeIntervalSince1970: time)], ofItemAtPath: url.path)
             }
+            if ProcessInfo.processInfo.arguments.contains("-UITestTemplates") {
+                let templates = vaultDirectory.appendingPathComponent("templates", isDirectory: true)
+                try fileManager.createDirectory(at: templates, withIntermediateDirectories: true)
+                try "# {{title}}\n\nDate: {{date}} {{time}}\n\n## Agenda\n"
+                    .write(to: templates.appendingPathComponent("meeting.md"), atomically: true, encoding: .utf8)
+            }
             try "# Meeting Notes\n\nSample notes for the GitSync.md screenshot demo.\n"
                 .write(
                     to: notesDirectory.appendingPathComponent("meeting-notes.md"),
@@ -657,7 +667,7 @@ enum MarketingDemoSeeder {
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let vaultURL = documents.appendingPathComponent("git-tools-fixture", isDirectory: true)
         let remotePath = UITestGitFixtures.gitToolsBareRemotePath
-        let isDirty = scenario == "dirty" || scenario == "syncing" || scenario == "pull-cancel"
+        let isDirty = scenario == "dirty" || scenario == "ahead-dirty" || scenario == "syncing" || scenario == "pull-cancel"
         var files = [
             "README.md": Data("# Git Tools Fixture\n\nBase note.\n".utf8),
             "notes/hello.md": Data("# Hello\n\nBase remote note.\n".utf8),
@@ -689,7 +699,7 @@ enum MarketingDemoSeeder {
             try UITestGitFixtures.clone(fromBareAtPath: remotePath, toWorktreeAtPath: vaultURL.path)
             try UITestGitFixtures.seedBranchAndStash(atPath: vaultURL.path)
 
-            if scenario == "ahead" || scenario == "diverged" {
+            if scenario == "ahead" || scenario == "diverged" || scenario == "ahead-dirty" {
                 try UITestGitFixtures.commitWorktreeFiles(
                     atPath: vaultURL.path,
                     files: ["README.md": Data("# Git Tools Fixture\n\nCommitted local note.\n".utf8)],
@@ -777,7 +787,7 @@ enum MarketingDemoSeeder {
             ] : []]
             let syncState: RepoSyncState
             switch scenario {
-            case "ahead": syncState = .ahead
+            case "ahead", "ahead-dirty": syncState = .ahead
             case "behind", "checkout-incomplete", "checkout-partial", "detached-head", "incoming-untrack": syncState = .behind
             case "diverged": syncState = .diverged
             default: syncState = .upToDate

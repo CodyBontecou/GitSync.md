@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- File sorting (#479) and offline queue (#477) strings. -->
+<resources>
+    <string name="files_sort">Urutkan</string>
+    <string name="files_sort_name">Nama</string>
+    <string name="files_sort_created">Tanggal Dibuat</string>
+    <string name="files_sort_modified">Tanggal Diubah</string>
+    <string name="files_sort_ascending">Naik</string>
+    <string name="files_sort_descending">Turun</string>
+    <string name="m3home_offline_queued_op">Dalam antrean · sinkron saat online</string>
+    <string name="vault_m3_committed_queued">Commit dibuat · sinkron saat online · %1$s · %2$s</string>
+    <string name="vault_m3_committed_queued_no_sha">Commit dibuat · sinkron saat online · %1$s</string>
+    <string name="vault_m3_offline_queued">Anda sedang offline · %1$s · sinkron saat kembali online</string>
+    <string name="vault_m3_undo">Urungkan</string>
+</resources>
