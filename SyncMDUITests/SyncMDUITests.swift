@@ -159,8 +159,10 @@ final class SyncMDUITests: XCTestCase {
 
     func testGitToolsFailureKeepsSheetDraftAndRejectedBranch() {
         let app = launchGitToolsFixture("dirty")
-        app.buttons["More vault options"].tap()
-        app.buttons["Git Tools"].tap()
+        openGitTab(in: app)
+        let gitToolsEntry = app.buttons["Git Tools"]
+        XCTAssertTrue(reveal(gitToolsEntry, in: app), "Git Tools should be reachable from the Git tab")
+        gitToolsEntry.tap()
         XCTAssertTrue(app.buttons["Close"].waitForExistence(timeout: 5))
         let draft = app.descendants(matching: .any)["gitTools.commitMessage"].firstMatch
         XCTAssertTrue(reveal(draft, in: app), "Commit message draft must be reachable")
@@ -193,7 +195,7 @@ final class SyncMDUITests: XCTestCase {
     func testSettingsRejectsInvalidBranchAndAllowsCorrection() {
         let app = launchGitToolsFixture("clean")
         app.buttons["More vault options"].tap()
-        app.buttons["Settings"].tap()
+        app.buttons["Vault settings"].tap()
         let branch = app.textFields["repositorySettings.branch"]
         XCTAssertTrue(reveal(branch, in: app))
         replaceText(in: branch, with: "bad..settings")
@@ -209,7 +211,7 @@ final class SyncMDUITests: XCTestCase {
         app.buttons["Save"].firstMatch.tap()
         XCTAssertTrue(waitUntil(timeout: 5) { !app.buttons["Cancel"].exists })
         app.buttons["More vault options"].tap()
-        app.buttons["Settings"].tap()
+        app.buttons["Vault settings"].tap()
         XCTAssertTrue(reveal(branch, in: app))
         XCTAssertEqual(branch.value as? String, "main")
     }
@@ -329,7 +331,7 @@ final class SyncMDUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["gitTools.observedBranch"].label, "feature")
         tapFirstHittableButton(labeled: "Close", in: app)
         tapWhenHittable(app.buttons["More vault options"], in: app, message: "Open repository settings")
-        tapFirstHittableButton(labeled: "Settings", in: app)
+        tapFirstHittableButton(labeled: "Vault settings", in: app)
         let configuredBranch = app.textFields["repositorySettings.branch"]
         XCTAssertTrue(reveal(configuredBranch, in: app))
         XCTAssertEqual(configuredBranch.value as? String, "main", "Observed branch must not rewrite the automatic-sync target")
@@ -580,8 +582,10 @@ final class SyncMDUITests: XCTestCase {
     /// Metadata-only checks must not resolve `feature` by label: it appears
     /// both as the current branch and in the branch list after an external switch.
     private func openObservedGitTools(in app: XCUIApplication) {
-        tapWhenHittable(app.buttons["More vault options"], in: app, message: "Open observed Git metadata")
-        tapFirstHittableButton(labeled: "Git Tools", in: app)
+        openGitTab(in: app)
+        let tools = app.buttons["Git Tools"]
+        XCTAssertTrue(reveal(tools, in: app), "Git Tools should be reachable from the Git tab")
+        tools.tap()
         XCTAssertTrue(app.navigationBars.staticTexts["Git Tools"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["gitTools.observedHEAD"].waitForExistence(timeout: 5))
     }
@@ -1767,7 +1771,7 @@ final class SyncMDUITests: XCTestCase {
         let moreOptions = app.buttons["More vault options"]
         XCTAssertTrue(moreOptions.waitForExistence(timeout: 10), "Vault should expose its options menu")
         moreOptions.tap()
-        let settingsGear = app.buttons["Settings"]
+        let settingsGear = app.buttons["Vault settings"]
         XCTAssertTrue(
             settingsGear.waitForExistence(timeout: 10),
             "Vault should expose the per-repo Settings action as a labelled button"
@@ -2084,7 +2088,7 @@ final class SyncMDUITests: XCTestCase {
         // Vault settings live in the vault's ⋯ menu.
         let menu = app.buttons["More vault options"].firstMatch
         tapWhenHittable(menu, in: app, message: "The vault's options menu should be tappable by label")
-        let settings = app.buttons["Settings"].firstMatch
+        let settings = app.buttons["Vault settings"].firstMatch
         tapWhenHittable(settings, in: app, message: "Repository Settings should be tappable by label")
         XCTAssertTrue(
             app.staticTexts["REPOSITORY"].waitForExistence(timeout: 10),

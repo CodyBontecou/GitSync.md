@@ -435,3 +435,93 @@ struct SettingsDetailFootnote: View {
             .padding(.horizontal, 20)
     }
 }
+
+// MARK: - Commit as (one vault)
+
+/// Author name and email for commits in a single vault, opened directly from
+/// the vault's Git tab. App-wide defaults for new vaults live in `CommitAuthorSettingsView`.
+struct VaultCommitAuthorSheet: View {
+    let repoID: UUID
+    @Environment(AppState.self) private var state
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var email = ""
+    @State private var loaded = false
+
+    private var identityIssue: String? {
+        GitIdentityValidation.nameIssue(name) ?? GitIdentityValidation.emailIssue(email)
+    }
+
+    private var isComplete: Bool {
+        !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && !email.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        NavigationStack {
+            SettingsDetailScaffold(title: String(localized: "Commit as")) {
+                SettingsDetailCard {
+                    fieldRow(label: String(localized: "Name"), text: $name,
+                             contentType: .name, keyboard: .default, capitalization: .words)
+                    AppSettingsSeparator()
+                    fieldRow(label: String(localized: "Email"), text: $email,
+                             contentType: .emailAddress, keyboard: .emailAddress, capitalization: .never)
+                }
+                if let identityIssue {
+                    Text(identityIssue)
+                        .font(TideFont.sans(13, .medium, relativeTo: .footnote))
+                        .foregroundStyle(Tide.ahead)
+                        .padding(.horizontal, 20)
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(String(localized: "Cancel")) { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(String(localized: "Done")) { save() }
+                        .disabled(!isComplete || identityIssue != nil)
+                        .accessibilityIdentifier("vaultCommitAuthor.done")
+                }
+            }
+        }
+        .onAppear {
+            guard !loaded else { return }
+            loaded = true
+            if let repo = state.repos.first(where: { $0.id == repoID }) {
+                name = repo.authorName
+                email = repo.authorEmail
+            }
+        }
+    }
+
+    private func fieldRow(label: String, text: Binding<String>, contentType: UITextContentType,
+                          keyboard: UIKeyboardType, capitalization: TextInputAutocapitalization) -> some View {
+        HStack(spacing: 12) {
+            Text(label)
+                .font(TideFont.body)
+                .foregroundStyle(Tide.ink)
+                .frame(width: 64, alignment: .leading)
+            TextField(label, text: text)
+                .font(TideFont.mono(14, relativeTo: .subheadline))
+                .foregroundStyle(Tide.ink)
+                .textContentType(contentType)
+                .keyboardType(keyboard)
+                .textInputAutocapitalization(capitalization)
+                .autocorrectionDisabled()
+        }
+        .padding(.horizontal, 18)
+        .frame(minHeight: 52)
+    }
+
+    private func save() {
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard identityIssue == nil, isComplete else { return }
+        state.updateRepo(id: repoID) { repo in
+            repo.authorName = trimmedName
+            repo.authorEmail = trimmedEmail
+        }
+        dismiss()
+    }
+}

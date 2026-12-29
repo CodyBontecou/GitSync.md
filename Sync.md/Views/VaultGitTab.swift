@@ -14,6 +14,8 @@ struct VaultGitTab: View {
     let onOpenSettings: () -> Void
     /// Opens the Git Tools sheet (staging, conflicts, merge, rebase).
     let onOpenGitTools: () -> Void
+    /// Opens the vault's commit author (name and email) directly.
+    let onOpenCommitAuthor: () -> Void
     /// Opens the "stop tracking Obsidian workspace files" confirmation.
     var onStopTrackingWorkspace: () -> Void = {}
 
@@ -72,7 +74,7 @@ struct VaultGitTab: View {
                     TideValueRow(title: String(localized: "Remote"), value: remoteSummary, mono: true)
                 }
                 TideRowDivider()
-                Button(action: onOpenSettings) {
+                Button(action: onOpenCommitAuthor) {
                     TideValueRow(title: String(localized: "Commit as"), value: repo?.authorName ?? "")
                 }
                 TideRowDivider()

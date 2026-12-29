@@ -13,6 +13,7 @@ struct VaultView: View {
     @State private var showSettings = false
     @State private var showCommitSheet = false
     @State private var showGitTools = false
+    @State private var showCommitAuthor = false
     @State private var selectedTab: VaultTab = .changes
     @State private var showRevertAllConfirm = false
     @State private var revertFilePath: String? = nil
@@ -107,12 +108,7 @@ struct VaultView: View {
                     Button {
                         showSettings = true
                     } label: {
-                        Label(String(localized: "Settings"), systemImage: "gearshape")
-                    }
-                    Button {
-                        showGitTools = true
-                    } label: {
-                        Label(String(localized: "Git Tools"), systemImage: "wrench.and.screwdriver")
+                        Label(String(localized: "Vault settings"), systemImage: "gearshape")
                     }
                     Button { openInFilesApp() } label: {
                         Label(String(localized: "Open in Files"), systemImage: "folder")
@@ -174,6 +170,7 @@ struct VaultView: View {
         }
         .sheet(isPresented: $showCommitSheet) { CommitSheetView(repoID: repoID) }
         .sheet(isPresented: $showGitTools) { GitControlSheet(repoID: repoID) }
+        .sheet(isPresented: $showCommitAuthor) { VaultCommitAuthorSheet(repoID: repoID) }
         .sheet(isPresented: $showSettings) { SettingsView(repoID: repoID) }
         .sheet(item: $selectedCommit) { commit in
             CommitDetailSheet(repoID: repoID, commit: commit)
@@ -1469,6 +1466,7 @@ struct VaultView: View {
             onDiscardChanges: { showRevertAllConfirm = true },
             onOpenSettings: { showSettings = true },
             onOpenGitTools: { showGitTools = true },
+            onOpenCommitAuthor: { showCommitAuthor = true },
             onStopTrackingWorkspace: { showStopTrackingWorkspace = true }
         )
     }
