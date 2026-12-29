@@ -80,11 +80,21 @@ struct GitLFSPointer: Equatable, Hashable, Sendable {
 
         var hasher = SHA256()
         var totalSize: Int64 = 0
-        while true {
-            let chunk = try handle.read(upToCount: 1024 * 1024) ?? Data()
-            if chunk.isEmpty { break }
-            hasher.update(data: chunk)
-            totalSize += Int64(chunk.count)
+        var reachedEnd = false
+        while !reachedEnd {
+            // Each 1 MB chunk is autoreleased Foundation storage. Without a
+            // pool per iteration none of it is freed until the loop ends, so
+            // hashing a multi-GB object held the whole file in memory and
+            // could get the app terminated mid-pull (issue #520).
+            try autoreleasepool {
+                let chunk = try handle.read(upToCount: 1024 * 1024) ?? Data()
+                if chunk.isEmpty {
+                    reachedEnd = true
+                } else {
+                    hasher.update(data: chunk)
+                    totalSize += Int64(chunk.count)
+                }
+            }
         }
 
         let digest = hasher.finalize()
@@ -1085,6 +1095,7 @@ final class GitLFSService: @unchecked Sendable {
             try await downloadObjects(missingPointers)
         }
 
+        PullBreadcrumbs.stage("LFS checkout", repositoryPath: localURL.path)
         var checkedOut = 0
         var cleanCacheRecords: [GitLFSCleanStatusCacheStore.FileRecord] = []
         for item in discovered {
@@ -1338,6 +1349,7 @@ final class GitLFSService: @unchecked Sendable {
     /// request, so a background run that runs out of time keeps its bytes
     /// for the next run instead of starting over (issue #353).
     private func downloadObjects(_ pointers: [GitLFSPointer]) async throws {
+        PullBreadcrumbs.stage("LFS download", repositoryPath: localURL.path)
         let ordered = pointers.sorted { ($0.size, $0.oid) < ($1.size, $1.oid) }
         let progress = GitLFSDownloadProgress(
             path: localURL.path,
@@ -1440,6 +1452,7 @@ final class GitLFSService: @unchecked Sendable {
             writer.close()
         }
 
+        PullBreadcrumbs.stage("LFS checksum", repositoryPath: localURL.path)
         let verified = try GitLFSPointer.sha256HexAndSize(forFileAt: partialURL)
         guard verified.size == pointer.size, verified.oid == pointer.oid else {
             try? fileManager.removeItem(at: partialURL)

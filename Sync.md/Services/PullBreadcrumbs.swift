@@ -1,0 +1,78 @@
+import Foundation
+
+/// Records which stage a pull has reached, on disk as it happens, so that a
+/// process that dies mid-pull (memory termination, native crash, watchdog)
+/// leaves something to read at the next launch (issue #520). Local to the
+/// device: nothing here is sent anywhere.
+enum PullBreadcrumbs {
+    struct Record: Codable, Equatable, Sendable {
+        let repositoryPath: String
+        let stage: String
+        let date: Date
+    }
+
+    private static let lock = NSLock()
+
+    static var defaultFileURL: URL {
+        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? FileManager.default.temporaryDirectory
+        return base.appendingPathComponent("syncmd-pull-breadcrumbs.json")
+    }
+
+    /// Notes that the pull of `repositoryPath` is now in `stage`.
+    static func stage(_ stage: String, repositoryPath: String, fileURL: URL = defaultFileURL, now: Date = Date()) {
+        lock.lock(); defer { lock.unlock() }
+        var records = load(fileURL)
+        records[repositoryPath] = Record(repositoryPath: repositoryPath, stage: stage, date: now)
+        save(records, to: fileURL)
+    }
+
+    /// The pull finished (successfully or with an error it reported itself).
+    static func end(repositoryPath: String, fileURL: URL = defaultFileURL) {
+        lock.lock(); defer { lock.unlock() }
+        var records = load(fileURL)
+        guard records.removeValue(forKey: repositoryPath) != nil else { return }
+        save(records, to: fileURL)
+    }
+
+    /// Returns the pulls a previous process never finished and forgets them.
+    /// Call once at launch, before any pull starts.
+    static func takeInterrupted(fileURL: URL = defaultFileURL) -> [Record] {
+        lock.lock(); defer { lock.unlock() }
+        let records = load(fileURL)
+        guard !records.isEmpty else { return [] }
+        save([:], to: fileURL)
+        return records.values.sorted { $0.date < $1.date }
+    }
+
+    /// Writes one error entry per interrupted pull to the in-app log.
+    @MainActor
+    static func reportInterruptedPulls() {
+        for record in takeInterrupted() {
+            let name = URL(fileURLWithPath: record.repositoryPath).lastPathComponent
+            DebugLogger.shared.error(
+                "pull",
+                "The previous pull ended unexpectedly during: \(record.stage)",
+                detail: "The app was closed or terminated before the pull finished. Last stage reached at \(record.date.formatted(date: .omitted, time: .standard)).",
+                repo: name
+            )
+        }
+    }
+
+    private static func load(_ fileURL: URL) -> [String: Record] {
+        guard let data = try? Data(contentsOf: fileURL),
+              let records = try? JSONDecoder().decode([String: Record].self, from: data) else { return [:] }
+        return records
+    }
+
+    private static func save(_ records: [String: Record], to fileURL: URL) {
+        if records.isEmpty {
+            try? FileManager.default.removeItem(at: fileURL)
+            return
+        }
+        try? FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if let data = try? JSONEncoder().encode(records) {
+            try? data.write(to: fileURL, options: .atomic)
+        }
+    }
+}

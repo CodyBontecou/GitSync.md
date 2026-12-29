@@ -165,6 +165,7 @@ struct Sync_mdApp: App {
                 .task {
                     let isTestProcess = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
                     if !isTestProcess {
+                        PullBreadcrumbs.reportInterruptedPulls()
                         appUnlock.start(hasExistingVaults: !appState.isDemoMode && !appState.repos.isEmpty)
                     }
                     let isActiveLaunch = UIApplication.shared.applicationState == .active
