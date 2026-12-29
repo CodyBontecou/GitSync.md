@@ -2250,6 +2250,8 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             }
 
             try cancellationSignal.checkCancellation()
+            PullBreadcrumbs.stage("fetch", repositoryPath: path)
+            defer { PullBreadcrumbs.end(repositoryPath: path) }
             try Self.fetchOrigin(repo: repo, pat: pat, cancellationSignal: cancellationSignal)
             try cancellationSignal.checkCancellation()
 
@@ -2421,6 +2423,9 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
     /// `.gitignore`), then puts them back as ignored, untracked files. On any
     /// failure the edits are restored as they were (issue #137).
     private func performSafeFastForward(branch: String, pat: String, refetch: Bool, isPullOnly: Bool) async throws -> LocalPullResult {
+        let breadcrumbPath = localURL.path
+        PullBreadcrumbs.stage("fast-forward", repositoryPath: breadcrumbPath)
+        defer { PullBreadcrumbs.end(repositoryPath: breadcrumbPath) }
         let carried = try await setAsideIncomingUntrackedChanges(branch: branch)
         do {
             let result = try await performSafeFastForwardCore(branch: branch, pat: pat, refetch: refetch, isPullOnly: isPullOnly)
@@ -2683,6 +2688,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             // form one short noninterruptible coherence window. The index swap
             // retains the old index at `.git/index.lock` until checkout ends.
             try cancellationSignal.checkCancellation()
+            PullBreadcrumbs.stage("checkout", repositoryPath: path)
             var lfsNormalizations: [GitLFSCheckoutNormalization] = []
             do {
                 lfsNormalizations = try GitLFSService.normalizeHydratedFilesForSafeCheckout(
@@ -5981,6 +5987,8 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         // record behind, and the next pull finishes the job even when HEAD is
         // already current (issue #353).
         let pending = GitLFSPendingHydration.merge(candidatePaths, into: localURL)
+        PullBreadcrumbs.stage("LFS", repositoryPath: localURL.path)
+        defer { PullBreadcrumbs.end(repositoryPath: localURL.path) }
         let result = try await GitLFSService(
             localURL: localURL,
             credentials: GitRemoteCredentials.fromTransportPayload(pat),
