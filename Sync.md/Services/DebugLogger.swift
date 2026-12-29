@@ -75,8 +75,8 @@ final class DebugLogger {
     ///   - background: marks entries written by Background Sync work.
     func log(_ level: LogLevel, category: String, _ message: String, detail: String? = nil,
              repo: String? = nil, background: Bool = false) {
-        let entry = LogEntry(level: level, category: category, message: message, detail: detail,
-                             repoName: repo, isBackground: background)
+        let entry = LogEntry(level: level, category: category, message: Self.redact(message),
+                             detail: detail.map(Self.redact), repoName: repo, isBackground: background)
         entries.append(entry)
         if entries.count > maxEntries {
             entries.removeFirst(entries.count - maxEntries)
@@ -117,12 +117,48 @@ final class DebugLogger {
             var line = "[\(iso.string(from: entry.date))] [\(entry.level.rawValue.uppercased())] [\(entry.category)]"
             if entry.isBackground { line += " [BG]" }
             if let repo = entry.repoName { line += " [\(repo)]" }
-            line += " \(entry.message)"
+            line += " \(Self.redact(entry.message))"
             if let detail = entry.detail {
-                line += "\n  → \(detail)"
+                line += "\n  → \(Self.redact(detail))"
             }
             return line
         }.joined(separator: "\n")
+    }
+
+    // MARK: - Redaction
+
+    static let redactionMarker = "[redacted]"
+
+    private static let redactionRules: [(NSRegularExpression, String)] = {
+        let marker = redactionMarker
+        let rules: [(String, String)] = [
+            // Provider tokens: GitHub (classic, OAuth, app, fine-grained), GitLab.
+            (#"\b(?:gh[pousr]_[A-Za-z0-9]{8,}|github_pat_[A-Za-z0-9_]{8,}|glpat-[A-Za-z0-9_\-]{8,})"#, marker),
+            // user:password@ inside a URL.
+            (#"(?<=://)[^/\s:@]+:[^/\s@]+(?=@)"#, marker),
+            // Authorization headers.
+            (#"(?i)\b(authorization\s*[:=]\s*)(?:(?:bearer|basic|token)\s+)?[^\s,;"']+"#, "$1" + marker),
+            // key=value / key: value pairs naming a credential.
+            (#"(?i)\b((?:access_token|refresh_token|id_token|client_secret|token|password|passwd|passphrase|secret|api_key|apikey)["']?\s*[:=]\s*["']?)[^\s,;&"']+"#, "$1" + marker),
+            // x-access-token:<secret>
+            (#"(?i)(x-access-token:)[^\s@/]+"#, "$1" + marker),
+            // PEM private keys.
+            (#"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$)"#, marker),
+        ]
+        return rules.compactMap { pattern, template in
+            (try? NSRegularExpression(pattern: pattern)).map { ($0, template) }
+        }
+    }()
+
+    /// Removes access tokens and other credentials from text that is logged,
+    /// shown, copied or shared.
+    nonisolated static func redact(_ text: String) -> String {
+        var result = text
+        for (regex, template) in redactionRules {
+            result = regex.stringByReplacingMatches(
+                in: result, range: NSRange(result.startIndex..., in: result), withTemplate: template)
+        }
+        return result
     }
 
     // MARK: - Persistence

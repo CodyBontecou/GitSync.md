@@ -1,6 +1,9 @@
 import SwiftUI
 
 struct DebugLogView: View {
+    /// True when shown in a sheet (from an error alert): adds a Done button.
+    var isPresentedModally = false
+    @Environment(\.dismiss) private var dismiss
     @State private var entries: [LogEntry] = DebugLogger.shared.entries
     @State private var filter: LogFilter = .all
     @State private var showShareSheet = false
@@ -79,6 +82,12 @@ struct DebugLogView: View {
         .animation(.spring(duration: 0.35, bounce: 0.12), value: showCopiedToast)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            if isPresentedModally {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(String(localized: "Done")) { dismiss() }
+                        .e2eIdentifier("debugLog.done")
+                }
+            }
             ToolbarItem(placement: .primaryAction) {
                 Button(role: .destructive) {
                     showClearConfirm = true
@@ -223,13 +232,13 @@ struct DebugLogView: View {
                     .foregroundStyle(levelTint)
             }
 
-            Text(entry.message)
+            Text(DebugLogger.redact(entry.message))
                 .foregroundStyle(isError ? Tide.danger : Tide.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .textSelection(.enabled)
 
             if let detail = entry.detail {
-                Text(detail)
+                Text(DebugLogger.redact(detail))
                     .font(TideFont.mono(11))
                     .foregroundStyle(Tide.inkMid)
                     .fixedSize(horizontal: false, vertical: true)
@@ -267,6 +276,7 @@ struct DebugLogView: View {
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
+            .e2eIdentifier("debugLog.copy")
             .accessibilityLabel(String(localized: "Copy to Clipboard"))
 
             Button {
@@ -280,6 +290,7 @@ struct DebugLogView: View {
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
+            .e2eIdentifier("debugLog.share")
             .accessibilityLabel(String(localized: "Share Logs"))
         }
         .disabled(entries.isEmpty)
