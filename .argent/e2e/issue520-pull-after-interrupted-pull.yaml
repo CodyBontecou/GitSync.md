@@ -21,7 +21,7 @@ steps:
   - tap: { id: home.vault.git-tools-fixture }
   - await: { visible: { id: vault.hero.primary } }
   - tap: { id: vault.hero.primary }
-  - await: { idle: true }
+  - wait: 3000
   - echo: Relaunch on the same vault and pull again; expect a fast-forward
   - launch:
       native: bontecou.Sync-md

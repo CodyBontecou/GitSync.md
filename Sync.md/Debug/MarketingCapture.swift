@@ -705,6 +705,10 @@ enum MarketingDemoSeeder {
             let keepsExistingFixture = MarketingCapture.keepsExistingFixture
                 && FileManager.default.fileExists(atPath: vaultURL.appendingPathComponent(".git").path)
             if !keepsExistingFixture {
+                // A fresh fixture starts with an empty debug log and no
+                // leftover pull breadcrumbs from an earlier run.
+                _ = PullBreadcrumbs.takeInterrupted()
+                DebugLogger.shared.clear()
                 try UITestGitFixtures.resetFixtureArea()
                 try UITestGitFixtures.commitToBare(atPath: remotePath, files: files, message: "Base state")
                 try UITestGitFixtures.clone(fromBareAtPath: remotePath, toWorktreeAtPath: vaultURL.path)

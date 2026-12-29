@@ -26,7 +26,7 @@ steps:
   - tap: { id: home.vault.git-tools-fixture }
   - await: { visible: { id: vault.hero.primary } }
   - tap: { id: vault.hero.primary }
-  - await: { idle: true }
+  - wait: 3000
   - echo: Relaunch on the same vault; the log should name the interrupted stage
   - launch:
       native: bontecou.Sync-md
@@ -37,11 +37,7 @@ steps:
   - tap: { id: home.vault.git-tools-fixture }
   - await: { visible: { id: vault.tab.git } }
   - tap: { id: vault.tab.git }
-  - tool: await-ui-element
-    args:
-      condition: exists
-      selector: { identifier: gitTab.debugLog }
-      timeoutMs: 8000
+  - wait: 1500
   - scroll-to: { target: { id: gitTab.debugLog } }
   - tap: { id: gitTab.debugLog }
   - tool: await-ui-element
