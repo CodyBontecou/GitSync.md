@@ -1,0 +1,74 @@
+# Issue #520, iOS: when the app is killed in the middle of a pull, the next launch writes
+# "The previous pull ended unexpectedly during: <stage>" to the in-app debug log, and a
+# second relaunch does not repeat it.
+# What it checks: the app is ended with SIGKILL (no handlers run, like a memory
+# termination) when the pull reaches its checkout stage, using the DEBUG-only launch
+# argument `-UITestKillAtPullStage checkout`; the stage breadcrumb on disk then shows up
+# in the debug log after relaunch, once. The fixture remote is a file:// repo, so it has
+# no LFS server: the LFS stages share the same breadcrumb code but are covered by unit
+# tests, not here.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale). Never
+# run it on a real phone: `-UITestGitToolsFixture behind` replaces the app's vault list.
+# Local-only fixture under /tmp/syncmd-uitest-fixtures; no network, accounts or personal data.
+# Side effects: resets the fixture area, the app's Documents/git-tools-fixture folder, and
+# leaves entries in the app's debug log.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: First launch ends the app when the pull reaches checkout
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, behind, -UITestKillAtPullStage, checkout]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.hero.primary } }
+  - tap: { id: vault.hero.primary }
+  - wait: 3000
+  - echo: Relaunch on the same vault; the log should name the interrupted stage
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, behind, -UITestKeepFixture, "1"]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.tab.git } }
+  - tap: { id: vault.tab.git }
+  - wait: 1500
+  - scroll-to: { target: { id: gitTab.debugLog } }
+  - tap: { id: gitTab.debugLog }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "The previous pull ended unexpectedly during: checkout" }
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "Errors 1" }
+      timeoutMs: 3000
+  - echo: Relaunch again; the entry is reported once, so a new one must not appear
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, behind, -UITestKeepFixture, "1"]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.tab.git } }
+  - tap: { id: vault.tab.git }
+  - scroll-to: { target: { id: gitTab.debugLog } }
+  - tap: { id: gitTab.debugLog }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "The previous pull ended unexpectedly during: checkout" }
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "Errors 1" }
+      timeoutMs: 3000
