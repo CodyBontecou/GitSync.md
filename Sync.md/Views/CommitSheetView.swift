@@ -345,7 +345,6 @@ struct CommitSheetView: View {
             Toggle("", isOn: $pushRightAfter)
                 .labelsHidden()
                 .tint(Tide.synced)
-                .disabled(inConflictOperation)
                 .accessibilityLabel(String(localized: "Push right after"))
         }
         .padding(.horizontal, 16)
@@ -377,7 +376,7 @@ struct CommitSheetView: View {
 
     // MARK: - Primary button
 
-    private var willPush: Bool { pushRightAfter || inConflictOperation }
+    private var willPush: Bool { pushRightAfter }
 
     private var commitButton: some View {
         let title: String

@@ -6567,6 +6567,107 @@ final class SyncMDTests: XCTestCase {
     }
 
     @MainActor
+    func testAppStateCompleteMergeFetchesAndMergesMovedRemoteBeforePush() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        fixture.repository.mergeFinalizeResult = MergeFinalizeResult(newCommitSHA: "cccccccccccccccccccccccccccccccccccccccc")
+        let integratedSHA = "dddddddddddddddddddddddddddddddddddddddd"
+        fixture.repository.mergeResult = MergeResult(kind: .mergeCommitted, sourceBranch: "origin/main", newCommitSHA: integratedSHA)
+        let appState = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        appState.repos = [fixture.repoConfig]
+
+        await appState.completeMerge(repoID: fixture.repoConfig.id, message: "Resolve")
+
+        XCTAssertEqual(fixture.repository.fetchRemoteCallCount, 1)
+        XCTAssertEqual(fixture.repository.mergeBranchCallCount, 1)
+        XCTAssertEqual(fixture.repository.pushCurrentBranchCallCount, 1)
+        XCTAssertEqual(appState.repos.first?.gitState.commitSHA, integratedSHA)
+    }
+
+    @MainActor
+    func testAppStateCompleteMergeWithoutPushCommitsLocallyOnly() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let sha = "cccccccccccccccccccccccccccccccccccccccc"
+        fixture.repository.mergeFinalizeResult = MergeFinalizeResult(newCommitSHA: sha)
+        let appState = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        appState.repos = [fixture.repoConfig]
+
+        await appState.completeMerge(repoID: fixture.repoConfig.id, message: "Resolve", push: false)
+
+        XCTAssertEqual(fixture.repository.completeMergeCallCount, 1)
+        XCTAssertEqual(fixture.repository.fetchRemoteCallCount, 0)
+        XCTAssertEqual(fixture.repository.mergeBranchCallCount, 0)
+        XCTAssertEqual(fixture.repository.pushCurrentBranchCallCount, 0)
+        XCTAssertEqual(appState.repos.first?.gitState.commitSHA, sha)
+        XCTAssertNotEqual(appState.pullOutcomeByRepo[fixture.repoConfig.id]?.kind, .failed)
+    }
+
+    @MainActor
+    func testAppStateCompleteMergeRejectedPushKeepsMergeAndExplainsNextStep() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let sha = "cccccccccccccccccccccccccccccccccccccccc"
+        fixture.repository.mergeFinalizeResult = MergeFinalizeResult(newCommitSHA: sha)
+        fixture.repository.pushCurrentBranchResult = .failure(LocalGitError.libgit2("rejected: non-fast-forward"))
+        let appState = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        appState.repos = [fixture.repoConfig]
+
+        await appState.completeMerge(repoID: fixture.repoConfig.id, message: "Resolve")
+
+        XCTAssertEqual(appState.repos.first?.gitState.commitSHA, sha)
+        let outcome = try XCTUnwrap(appState.pullOutcomeByRepo[fixture.repoConfig.id])
+        XCTAssertEqual(outcome.kind, .failed)
+        XCTAssertTrue(outcome.message.contains("saved on this device"))
+        XCTAssertTrue(outcome.message.contains("Pull"))
+    }
+
+    @MainActor
+    func testAppStateCompleteMergeNewRemoteConflictsSkipPushAndKeepResolvedMerge() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let sha = "cccccccccccccccccccccccccccccccccccccccc"
+        fixture.repository.mergeFinalizeResult = MergeFinalizeResult(newCommitSHA: sha)
+        fixture.repository.mergeBranchError = LocalGitError.mergeConflictsDetected
+        let appState = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        appState.repos = [fixture.repoConfig]
+
+        await appState.completeMerge(repoID: fixture.repoConfig.id, message: "Resolve")
+
+        XCTAssertEqual(fixture.repository.pushCurrentBranchCallCount, 0)
+        XCTAssertEqual(appState.repos.first?.gitState.commitSHA, sha)
+        XCTAssertEqual(appState.pullOutcomeByRepo[fixture.repoConfig.id]?.kind, .diverged)
+    }
+
+    @MainActor
+    func testAppStateMergeWithRemoteFetchesFirst() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        let appState = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        appState.repos = [fixture.repoConfig]
+
+        await appState.mergeWithRemote(repoID: fixture.repoConfig.id)
+
+        XCTAssertEqual(fixture.repository.fetchRemoteCallCount, 1)
+        XCTAssertEqual(fixture.repository.mergeBranchCallCount, 1)
+    }
+
+    @MainActor
+    func testCommitSelectedDuringMergeWithPushOffDoesNotPush() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        fixture.repository.mergeFinalizeResult = MergeFinalizeResult(newCommitSHA: "cccccccccccccccccccccccccccccccccccccccc")
+        let appState = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        appState.repos = [fixture.repoConfig]
+        appState.conflictSessionByRepo[fixture.repoConfig.id] = ConflictSession(kind: .merge, unmergedPaths: [])
+
+        _ = await appState.commitSelected(repoID: fixture.repoConfig.id, included: [], message: "Merge", push: false)
+
+        XCTAssertEqual(fixture.repository.completeMergeCallCount, 1)
+        XCTAssertEqual(fixture.repository.pushCurrentBranchCallCount, 0)
+    }
+
+    @MainActor
     func testAppStateAbortMergeDelegatesToGitRepository() async throws {
         let fixture = try GitFixtureFactory.make(state: .clean)
         defer { fixture.cleanup() }
@@ -10975,6 +11076,117 @@ final class SyncMDTests: XCTestCase {
         } catch LocalGitError.branchNotFound {}
     }
 
+    /// Issue #541: a merge finished while the remote moved. The push is
+    /// rejected, the two-parent merge commit stays, and integrating the new
+    /// remote commit neither brings the resolved conflict back nor loses work.
+    /// The base holds a Git LFS pointer file when `withLFSPointer` is set.
+    private func runResolvedMergeSurvivesRejectedPush(withLFSPointer: Bool) async throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent("SyncMD-ResolvedMerge-\(UUID().uuidString)", isDirectory: true)
+        defer { try? fm.removeItem(at: root) }
+        let seedURL = root.appendingPathComponent("seed", isDirectory: true)
+        let originURL = root.appendingPathComponent("origin.git", isDirectory: true)
+        try fm.createDirectory(at: seedURL, withIntermediateDirectories: true)
+        var seedRepo: OpaquePointer?
+        XCTAssertEqual(git_repository_init(&seedRepo, seedURL.path, 0), 0)
+        if let seedRepo { git_repository_free(seedRepo) }
+        let seed = LocalGitService(localURL: seedURL)
+        try "base\n".write(to: seedURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await seed.stage(path: "README.md")
+        if withLFSPointer {
+            try "*.bin filter=lfs diff=lfs merge=lfs -text\n".write(to: seedURL.appendingPathComponent(".gitattributes"), atomically: true, encoding: .utf8)
+            let pointer = "version https://git-lfs.github.com/spec/v1\noid sha256:\(String(repeating: "a", count: 64))\nsize 12\n"
+            try pointer.write(to: seedURL.appendingPathComponent("asset.bin"), atomically: true, encoding: .utf8)
+            try await seed.stage(path: ".gitattributes")
+            try await seed.stage(path: "asset.bin")
+        }
+        let baseSHA = try await seed.commitLocal(message: "Base", authorName: "Tests", authorEmail: "tests@example.com")
+        try makeBareOrigin(at: originURL, copyingObjectsFrom: seedURL, headSHA: baseSHA)
+
+        func clone(_ name: String) async throws -> (LocalGitService, URL) {
+            let url = root.appendingPathComponent(name, isDirectory: true)
+            let service = LocalGitService(localURL: url)
+            _ = try await service.clone(remoteURL: originURL.absoluteString, pat: "", branch: "main")
+            return (service, url)
+        }
+        func commit(_ service: LocalGitService, _ url: URL, file: String, text: String, message: String) async throws {
+            try text.write(to: url.appendingPathComponent(file), atomically: true, encoding: .utf8)
+            try await service.stage(path: file)
+            _ = try await service.commitLocal(message: message, authorName: "Tests", authorEmail: "tests@example.com")
+        }
+        func read(_ url: URL, _ file: String) throws -> String {
+            try String(contentsOf: url.appendingPathComponent(file), encoding: .utf8)
+        }
+
+        let (phone, phoneURL) = try await clone("phone")
+        let (desktop, desktopURL) = try await clone("desktop")
+
+        // Both sides edit README.md; the desktop pushes first.
+        try await commit(desktop, desktopURL, file: "README.md", text: "desktop\n", message: "Desktop edit")
+        try await desktop.pushCurrentBranch(pat: "")
+        try await commit(phone, phoneURL, file: "README.md", text: "phone\n", message: "Phone edit")
+        let phoneEditSHA = try await phone.repoInfo().commitSHA
+
+        try await phone.fetchRemote(pat: "")
+        do {
+            _ = try await phone.mergeBranch(name: "origin/main", authorName: "Tests", authorEmail: "tests@example.com")
+            XCTFail("Expected conflicts")
+        } catch LocalGitError.mergeConflictsDetected {}
+
+        try "resolved\n".write(to: phoneURL.appendingPathComponent("README.md"), atomically: true, encoding: .utf8)
+        try await phone.resolveConflict(path: "README.md", strategy: .manual)
+        let merge = try await phone.completeMerge(message: "Resolve", authorName: "Tests", authorEmail: "tests@example.com")
+
+        // The remote moves while the user was resolving, so the push is rejected.
+        try await commit(desktop, desktopURL, file: "other.md", text: "new remote\n", message: "Desktop other")
+        try await desktop.pushCurrentBranch(pat: "")
+        do {
+            try await phone.pushCurrentBranch(pat: "")
+            XCTFail("The push must be rejected: the remote moved")
+        } catch {}
+
+        // The merge commit is kept, with both parents.
+        let kept = try await phone.repoInfo()
+        XCTAssertEqual(kept.commitSHA, merge.newCommitSHA)
+        var gitRepo: OpaquePointer?
+        defer { if let gitRepo { git_repository_free(gitRepo) } }
+        XCTAssertEqual(git_repository_open(&gitRepo, phoneURL.path), 0)
+        var oid = git_oid()
+        XCTAssertEqual(merge.newCommitSHA.withCString { git_oid_fromstr(&oid, $0) }, 0)
+        var mergeCommit: OpaquePointer?
+        defer { if let mergeCommit { git_commit_free(mergeCommit) } }
+        XCTAssertEqual(git_commit_lookup(&mergeCommit, gitRepo, &oid), 0)
+        XCTAssertEqual(git_commit_parentcount(mergeCommit), 2)
+        let firstParent = String(cString: git_oid_tostr_s(git_commit_parent_id(mergeCommit, 0)))
+        XCTAssertEqual(firstParent, phoneEditSHA)
+
+        // Integrating only the new remote commit raises no conflict.
+        try await phone.fetchRemote(pat: "")
+        let integrated = try await phone.mergeBranch(name: "origin/main", authorName: "Tests", authorEmail: "tests@example.com")
+        XCTAssertNotEqual(integrated.kind, .upToDate)
+        XCTAssertEqual(try await phone.conflictSession(), .none)
+        XCTAssertEqual(try read(phoneURL, "README.md"), "resolved\n")
+        XCTAssertEqual(try read(phoneURL, "other.md"), "new remote\n")
+        if withLFSPointer {
+            XCTAssertTrue(try read(phoneURL, "asset.bin").hasPrefix("version https://git-lfs.github.com/spec/v1"))
+        }
+
+        // The push now goes through without force, and the remote keeps both sides.
+        try await phone.pushCurrentBranch(pat: "")
+        let (check, checkURL) = try await clone("check")
+        XCTAssertEqual(try await check.repoInfo().commitSHA, integrated.newCommitSHA)
+        XCTAssertEqual(try read(checkURL, "README.md"), "resolved\n")
+        XCTAssertEqual(try read(checkURL, "other.md"), "new remote\n")
+    }
+
+    func testResolvedMergeSurvivesRejectedPushAndRemoteMovingMidResolution() async throws {
+        try await runResolvedMergeSurvivesRejectedPush(withLFSPointer: false)
+    }
+
+    func testResolvedMergeSurvivesRejectedPushWithLFSPointerFiles() async throws {
+        try await runResolvedMergeSurvivesRejectedPush(withLFSPointer: true)
+    }
+
     func testLocalGitPushCurrentBranchRemainsSuccessfulWhenOriginBecomesUnavailableAfterAcceptance() async throws {
         let fm = FileManager.default
         let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-AheadPushAccepted")
@@ -12267,6 +12479,8 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
     var pullRebaseCallCount = 0
     var continueRebaseCallCount = 0
     var mergeBranchCallCount = 0
+    var mergeBranchError: Error?
+    var fetchRemoteCallCount = 0
     var completeMergeCallCount = 0
     var commitLocalCallCount = 0
     var pushCurrentBranchResult: Result<Void, Error>?
@@ -12441,6 +12655,7 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
 
     func mergeBranch(name: String, authorName: String, authorEmail: String) async throws -> MergeResult {
         mergeBranchCallCount += 1
+        if let mergeBranchError { throw mergeBranchError }
         adoptHEAD(mergeResult.newCommitSHA)
         return mergeResult
     }
@@ -12466,7 +12681,7 @@ private final class FakeGitRepository: GitRepositoryProtocol, @unchecked Sendabl
         }
     }
 
-    func fetchRemote(pat: String) async throws {}
+    func fetchRemote(pat: String) async throws { fetchRemoteCallCount += 1 }
 
     func revertCommit(oid: String, message: String, authorName: String, authorEmail: String) async throws -> RevertResult {
         if let sha = revertResult.newCommitSHA { adoptHEAD(sha) }
