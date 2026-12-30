@@ -74,7 +74,11 @@ struct GitLFSPointer: Equatable, Hashable, Sendable {
         return digest.map { String(format: "%02x", $0) }.joined()
     }
 
-    static func sha256HexAndSize(forFileAt url: URL) throws -> (oid: String, size: Int64) {
+    /// Throws `CancellationError` between chunks once `isCancelled` is true.
+    static func sha256HexAndSize(
+        forFileAt url: URL,
+        isCancelled: (() -> Bool)? = nil
+    ) throws -> (oid: String, size: Int64) {
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
 
@@ -82,6 +86,7 @@ struct GitLFSPointer: Equatable, Hashable, Sendable {
         var totalSize: Int64 = 0
         var reachedEnd = false
         while !reachedEnd {
+            if isCancelled?() == true { throw CancellationError() }
             // Each 1 MB chunk is autoreleased Foundation storage. Without a
             // pool per iteration none of it is freed until the loop ends, so
             // hashing a multi-GB object held the whole file in memory and
@@ -2226,12 +2231,15 @@ extension GitLFSService {
         )
     }
 
+    /// Returns false when `isCancelled` stopped the check; a caller that passes
+    /// it must check for cancellation before using the result.
     static func isCleanHydratedLFSFile(
         repo: OpaquePointer?,
         index: OpaquePointer?,
         repositoryURL: URL?,
         path: String,
-        statusFlags: UInt32
+        statusFlags: UInt32,
+        isCancelled: (() -> Bool)? = nil
     ) -> Bool {
         let indexMask = GIT_STATUS_INDEX_NEW.rawValue
             | GIT_STATUS_INDEX_MODIFIED.rawValue
@@ -2255,7 +2263,9 @@ extension GitLFSService {
         // Metadata and cached-object similarity are hints only: status suppresses
         // this difference exclusively after streaming the current worktree bytes
         // through SHA-256 and matching both digest and size to the index pointer.
-        guard let info = try? GitLFSPointer.sha256HexAndSize(forFileAt: fileURL) else { return false }
+        guard let info = try? GitLFSPointer.sha256HexAndSize(forFileAt: fileURL, isCancelled: isCancelled) else {
+            return false
+        }
         let isClean = info.oid == pointer.oid && info.size == pointer.size
         if isClean {
             GitLFSCleanStatusCacheStore.markClean(
