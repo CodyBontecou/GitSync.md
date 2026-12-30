@@ -903,7 +903,7 @@ nonisolated enum GitOwnLockJournal {
         var retained: FileIdentity? = nil
     }
 
-    private static let libgit2Initialized: Int32 = git_libgit2_init()
+    private static let libgit2Initialized: Int32 = clibgit2_init()
 
     private static let mutex = NSLock()
     /// Locked sections currently open in this process, per Git directory.
@@ -1962,7 +1962,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
     private let pushAccepted: (@Sendable () -> Void)?
 
     /// One-time libgit2 global init.
-    private static let initOnce: Void = { git_libgit2_init() }()
+    private static let initOnce: Void = { clibgit2_init() }()
 
     /// Read the configured origin without network access or parent-directory
     /// discovery. libgit2 resolves .git pointer files and shared worktree config.
