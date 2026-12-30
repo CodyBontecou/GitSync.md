@@ -1,10 +1,11 @@
 import Foundation
 import Clibgit2
+import Clibgit2Sys
 import libgit2
 
 /// Validate Swift input before libgit2 converts it to a NUL-terminated string.
 enum GitTagName {
-    private static let initialized: Int32 = git_libgit2_init()
+    private static let initialized: Int32 = clibgit2_init()
 
     static func validationMessage(_ raw: String) -> String? {
         _ = initialized

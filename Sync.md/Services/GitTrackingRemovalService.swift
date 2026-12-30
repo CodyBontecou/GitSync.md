@@ -2,6 +2,7 @@ import Foundation
 import CryptoKit
 import Darwin
 import Clibgit2
+import Clibgit2Sys
 import libgit2
 
 enum GitTrackingRemovalError: LocalizedError, Sendable, Equatable {
@@ -125,7 +126,7 @@ struct GitTrackingRemovalResult: Sendable {
 /// verifies the relocated original, then deletes only reviewed metadata through
 /// directory descriptors. Callers retain all selected folders' security scope.
 final class GitTrackingRemovalService: @unchecked Sendable {
-    private static let initializeLibrary: Void = { _ = git_libgit2_init() }()
+    private static let initializeLibrary: Void = { _ = clibgit2_init() }()
     private let enforceLocalStorage: Bool
     private let copyMetadata: @Sendable (URL, URL) throws -> Void
     private let availableCapacity: @Sendable (URL) throws -> Int64
