@@ -2253,6 +2253,32 @@ extension GitLFSService {
         }
     }
 
+    /// Records the pointer's own size for LFS entries that have none. A
+    /// downloaded file then differs from it at a glance and goes to
+    /// `isCleanHydratedLFSFile`; without a size libgit2 reads the whole file
+    /// first. An entry whose file still is the pointer is read, as before.
+    static func recordPointerSizes(repo: OpaquePointer?, index: OpaquePointer?) throws {
+        guard let repo, let index else { return }
+        var odb: OpaquePointer?
+        defer { if let odb { git_odb_free(odb) } }
+        try lfsGitCheck(git_repository_odb(&odb, repo), context: "Open object database")
+        for position in 0..<git_index_entrycount(index) {
+            guard let entry = git_index_get_byindex(index, position), entry.pointee.file_size == 0 else { continue }
+            // Only the header: looking up a blob loads all of it into memory.
+            var oid = entry.pointee.id
+            var size = 0
+            var type = GIT_OBJECT_ANY
+            guard git_odb_read_header(&size, &type, odb, &oid) == 0, type == GIT_OBJECT_BLOB, size <= 2048,
+                  let path = entry.pointee.path.map({ String(cString: $0) }),
+                  let data = indexPointerData(repo: repo, index: index, path: path),
+                  GitLFSPointer(data: data) != nil else { continue }
+            var updated = entry.pointee
+            updated.file_size = UInt32(data.count)
+            // Same path and stage, so the entry is replaced in place.
+            try lfsGitCheck(git_index_add(index, &updated), context: "Record LFS pointer size")
+        }
+    }
+
     static func isCleanHydratedLFSFile(repo: OpaquePointer?, path: String, statusFlags: UInt32) -> Bool {
         guard let repo, let workdirPointer = git_repository_workdir(repo) else { return false }
         var index: OpaquePointer?
