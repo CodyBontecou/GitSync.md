@@ -32,11 +32,8 @@ steps:
         identifier: unlock.restore
       timeoutMs: 20000
   - echo: Tap Restore Purchases. Expect the nothing-found message
-  # unlock.restore frame centre (SwiftUI ids are not tappable by selector here)
-  - tool: gesture-tap
-    args:
-      x: 0.423
-      y: 0.851
+  - tap:
+      id: unlock.restore
   - tool: await-ui-element
     args:
       condition: visible

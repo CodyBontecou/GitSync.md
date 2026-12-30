@@ -30,11 +30,8 @@ steps:
         identifier: home.appSettings
       timeoutMs: 20000
   - echo: Open App Settings. Expect the account card and the token row
-  # frame centre of home.appSettings (toolbar gear)
-  - tool: gesture-tap
-    args:
-      x: 0.896
-      y: 0.0975
+  - tap:
+      id: home.appSettings
   - tool: await-ui-element
     args:
       condition: visible
@@ -49,11 +46,8 @@ steps:
       timeoutMs: 5000
   - await: { idle: true, stableFor: 1000, timeout: 8000 }
   - echo: Tap the token row. Expect the token sheet
-  # frame centre of settings.usePAT
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.339
+  - tap:
+      id: settings.usePAT
   - tool: await-ui-element
     args:
       condition: visible
