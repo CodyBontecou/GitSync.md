@@ -2,6 +2,7 @@
 import SwiftUI
 import UIKit
 import Clibgit2
+import Clibgit2Sys
 import libgit2
 
 // MARK: - Core Utilities
@@ -1019,7 +1020,7 @@ enum UITestGitFixtures {
             try fm.removeItem(atPath: rootPath)
         }
         try fm.createDirectory(atPath: rootPath, withIntermediateDirectories: true)
-        git_libgit2_init()
+        clibgit2_init()
     }
 
     // MARK: - Bare Remote Construction

@@ -2,6 +2,7 @@ import Foundation
 import CryptoKit
 import Darwin
 import Clibgit2
+import Clibgit2Sys
 import libgit2
 
 enum FolderGitServiceError: LocalizedError, Sendable {
@@ -63,7 +64,7 @@ struct FolderGitService: FolderGitHandling {
     static let maximumSelectedFiles = 10_000
     static let maximumSelectedBytes: Int64 = 256 * 1024 * 1024
     static let maximumInspectedFiles = 50_000
-    private static let initializeLibrary: Void = { _ = git_libgit2_init() }()
+    private static let initializeLibrary: Void = { _ = clibgit2_init() }()
     private let enforceLocalStorage: Bool
     private let availableCapacityProvider: @Sendable (URL) throws -> Int64
 

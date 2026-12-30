@@ -1,9 +1,10 @@
 import Foundation
 import Clibgit2
+import Clibgit2Sys
 import libgit2
 
 enum GitBranchName {
-    private static let initialized: Int32 = git_libgit2_init()
+    private static let initialized: Int32 = clibgit2_init()
 
     static func validationMessage(_ name: String) -> String? {
         _ = initialized
