@@ -7,9 +7,9 @@
 # /tmp/syncmd-uitest-fixtures) and turn Background Sync on for that launch;
 # `-UITestAutomaticSyncCrash this-version|older-version` (DEBUG only) stores what a
 # crash leaves behind. `-UITestSkipNotificationPrompt` keeps that prompt away.
-# Side effects: resets the fixture area and the app's repo list; Resume and the
-# second launch each run automatic passes against the local fixture remote (no
-# network, accounts or personal data).
+# Side effects: resets the fixture area and the app's repo list; Resume
+# runs one automatic pass against the local fixture remote (no network, accounts
+# or personal data).
 version: 2
 requires:
   platform: ios
@@ -78,7 +78,10 @@ steps:
       selector:
         text: "Background Sync · Fast-forwarded"
       timeoutMs: 20000
-  - echo: An older version left the pause. Expect no pause and a sync on launch
+  # Only the pause is checked: this fixture adds its vault as the UI appears, after
+  # the launch pass, so it never syncs by itself. That sync runs again is covered by
+  # the unit test testCrashPauseIsLiftedOncePerAppVersion.
+  - echo: An older version left the pause. Expect no pause on Home or on the vault
   - launch:
       native: bontecou.Sync-md
       ios:
@@ -103,14 +106,20 @@ steps:
       selector:
         identifier: home.vault.git-tools-fixture
       timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Automatic sync paused
+      timeoutMs: 5000
   - await: { idle: true }
   - tap: { id: home.vault.git-tools-fixture }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        text: "Background Sync · Fast-forwarded"
-      timeoutMs: 20000
+        identifier: vault.hero.primary
+      timeoutMs: 15000
   - tool: await-ui-element
     args:
       condition: hidden

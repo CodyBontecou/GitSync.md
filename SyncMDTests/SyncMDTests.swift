@@ -4194,8 +4194,19 @@ final class SyncMDTests: XCTestCase {
             ).runtime
         }
 
-        let updated = await launch("3.1.0")
+        var repo = RepoConfig(repoURL: "owner/repo", branch: "main", authorName: "One",
+                              authorEmail: "one@example.com", vaultFolderName: "one")
+        repo.gitState.commitSHA = String(repeating: "1", count: 40)
+        let first = await PremiumRuntimeTestHarness.make(
+            defaultsSuite: defaultsSuite,
+            repo: repo,
+            backgroundScheduler: NoopPremiumBackgroundProcessingScheduler(),
+            appVersion: "3.1.0"
+        )
+        let updated = first.runtime
         XCTAssertFalse(updated.automaticSyncPausedAfterCrash)
+        await updated.reconcileForeground()
+        XCTAssertEqual(first.repository.executePullOnlyCallCount, 1, "Sync runs again without a tap")
         XCTAssertFalse(updated.showsAutomaticSyncPausedNotice)
 
         defaults.set(true, forKey: PremiumRuntime.automaticPassInFlightKey)

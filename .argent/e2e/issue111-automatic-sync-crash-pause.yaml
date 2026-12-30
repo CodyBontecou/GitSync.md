@@ -1,9 +1,9 @@
 # Issue #111 crash-loop guard: when the previous launch died during an automatic
 # (Background Sync) pass, the next launch must open to a usable screen, pause
 # automatic sync, explain it, show "paused" in Settings, and resume on request.
-# Prerequisites: a DEBUG build of GitSync.md installed on an iOS simulator, and the
-# app's notification permission prompt already answered once (the app asks when
-# Background Sync is on; iOS shows it only the first time, over the alert below).
+# Prerequisites: a DEBUG build of GitSync.md installed on an iOS simulator.
+# `-UITestSkipNotificationPrompt` (DEBUG only) keeps iOS's notification prompt from
+# covering the alert below.
 # The launch arguments seed the local-only `behind` fixture (file:// remote under
 # /tmp/syncmd-uitest-fixtures), turn Background Sync on through the NSArgumentDomain,
 # and (`-UITestAutomaticSyncCrash this-version`, DEBUG only) store the in-flight
@@ -23,6 +23,7 @@ steps:
       ios:
         app: bontecou.Sync-md
         args:
+          - -UITestSkipNotificationPrompt
           - -UITestGitToolsFixture
           - behind
           - -premium.automatic-sync.v1
