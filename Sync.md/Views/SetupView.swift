@@ -148,6 +148,7 @@ struct SetupView: View {
                 completedSignIn = .noGitHub
                 presentSaveLocationStep()
             }
+            .e2eIdentifier("setup.continueWithoutGitHub")
 
             Text(String(localized: "Without GitHub: SSH, HTTPS tokens, any host, or local folders."))
                 .font(TideFont.sans(13, relativeTo: .footnote))
@@ -488,5 +489,6 @@ struct SetupView: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .e2eIdentifier("setup.chooseAnother")
     }
 }

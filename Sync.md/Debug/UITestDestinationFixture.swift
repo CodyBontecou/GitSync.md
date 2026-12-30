@@ -105,6 +105,10 @@ enum UITestDestinationFixture {
         state.hasSeenOnboarding = true
         state.isDemoMode = false
         state.gitHubUsername = "sample-developer"
+        let account = GitHubAccount(login: "sample-developer", displayName: "Sample Developer",
+                                    avatarURL: "", email: "developer@example.com")
+        state.gitHubAccounts = [account]
+        state.activeGitHubAccountLogin = account.login
         state.pat = "fixture-placeholder-token"
         state.defaultAuthorName = "Sample Developer"
         state.defaultAuthorEmail = "developer@example.com"

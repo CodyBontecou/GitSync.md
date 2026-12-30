@@ -1,0 +1,85 @@
+# Choosing a vault as the save location (issue #583). Expects: on the first-run
+# save-location step, picking a folder that itself holds `.obsidian` explains
+# that it is a vault, not Obsidian's folder, and offers "Choose again" and
+# "Use anyway"; "Use anyway" keeps that folder with Continue; picking a folder
+# named Obsidian then shows the Obsidian label, the check mark text and
+# Continue, and Continue finishes the first run.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR, English
+# locale. No account, network or purchase.
+# Side effects: `-UITestDestinationFixture first-run` resets the app's saved
+# sign-in, vaults, onboarding flags and default save location on every launch.
+# `-UITestPickFolder vault,vault,obsidian` answers the three folder pickers from
+# sample folders it creates in the app's own container (MyVault with
+# `.obsidian`, then Obsidian), so no system picker is used.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch on the first-run save-location step with scripted folder picks
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestDestinationFixture
+          - first-run
+          - -UITestPickFolder
+          - vault,vault,obsidian
+          - -UITestFullAccess
+          - locked
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await: { visible: { id: setup.chooseObsidianFolder }, timeout: 20000 }
+  - echo: First pick is a vault; expect the explanation with both choices
+  - tap: { id: setup.chooseObsidianFolder }
+  - await: { visible: { id: setup.chooseAgain } }
+  - await: { visible: { id: setup.useAnyway } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "is a vault, not Obsidian’s folder."
+      timeoutMs: 10000
+  - echo: Use anyway keeps the vault folder and offers Continue
+  - tap: { id: setup.useAnyway }
+  - await: { visible: { id: setup.continue } }
+  - await: { hidden: { id: setup.useAnyway } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "MyVault"
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Your vaults will show up in Obsidian."
+      timeoutMs: 10000
+  - echo: Choose again picks the vault once more; Choose again then picks Obsidian
+  - tap: { id: setup.chooseAnother }
+  - await: { visible: { id: setup.useAnyway } }
+  - tap: { id: setup.chooseAgain }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Your vaults will show up in Obsidian."
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "On My iPhone › Obsidian"
+      timeoutMs: 10000
+  - await: { hidden: { id: setup.useAnyway } }
+  - echo: Continue finishes the first run on the empty Home
+  - tap: { id: setup.continue }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Connect your GitHub"
+      timeoutMs: 15000

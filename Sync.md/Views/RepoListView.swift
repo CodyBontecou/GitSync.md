@@ -241,7 +241,7 @@ struct RepoListView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(String(localized: "App Settings"))
-                            .accessibilityIdentifier("home.appSettings")
+                            .e2eIdentifier("home.appSettings")
                         }
                         .foregroundStyle(Tide.ink)
                     }
@@ -603,6 +603,7 @@ struct RepoListView: View {
 
                     VStack(spacing: 0) {
                         emptyStartRow(
+                            id: "home.cloneFromGitHub",
                             title: String(localized: "Clone from GitHub"),
                             detail: state.isSignedIn && !state.gitHubRepos.isEmpty
                                 ? String(localized: "\(state.gitHubRepos.count) repos available")
@@ -611,12 +612,14 @@ struct RepoListView: View {
                         )
                         Rectangle().fill(Tide.line).frame(height: 1)
                         emptyStartRow(
+                            id: "home.findClones",
                             title: String(localized: "Find clones on this iPhone").forThisDevice,
                             detail: String(localized: "Obsidian, Working Copy…"),
                             action: { showEmptyDiscovery = true }
                         )
                         Rectangle().fill(Tide.line).frame(height: 1)
                         emptyStartRow(
+                            id: "home.publishFolder",
                             title: String(localized: "Publish an existing folder"),
                             detail: String(localized: "creates a private repo"),
                             action: { showEmptyFolderPublication = true }
@@ -698,7 +701,7 @@ struct RepoListView: View {
         .accessibilityLabel(String(localized: "An empty sync rail waiting for its first vault"))
     }
 
-    private func emptyStartRow(title: String, detail: String, action: @escaping () -> Void) -> some View {
+    private func emptyStartRow(id: String, title: String, detail: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
@@ -720,6 +723,7 @@ struct RepoListView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .e2eIdentifier(id)
     }
 
     // MARK: - Repo List
@@ -1404,7 +1408,7 @@ struct RepoListView: View {
                 imageName: showsGitHubLogo ? "GitHubLogo" : nil,
                 action: action
             )
-            .accessibilityIdentifier("home.connectGitHub")
+            .e2eIdentifier("home.connectGitHub")
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)

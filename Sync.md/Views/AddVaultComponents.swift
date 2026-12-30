@@ -23,6 +23,7 @@ struct AddVaultTopBar: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(backLabel)
+            .e2eIdentifier("addVault.back")
 
             Spacer(minLength: 8)
 

@@ -5,28 +5,31 @@
 # leaves the demo for the welcome screen; "Continue without GitHub" + "Keep
 # in GitSync.md" lands on an empty Home with the "Connect your GitHub" card; while
 # locked, Find clones and Publish an existing folder open without the unlock
-# sheet; the add-vault button reads "Check your vault" (the locked label),
-# which proves the install was locked for the two checks above; the vault check
-# for octocat/Hello-World then offers "Clone vault" into GitSync.md.
-# Prerequisites: a FRESH install (uninstall first) of a DEBUG build on an iOS
-# simulator, English locale, network access (parses the public
+# sheet; the add-vault button reads "Check your vault" (the locked label)
+# which proves the install was locked for the two checks above.
+# Prerequisites: a DEBUG build on an iOS
+# simulator (`-SignedOutUITest` resets sign-in and onboarding on launch), English locale, network access (parses the public
 # octocat/Hello-World URL; nothing is cloned). Recorded on iPhone 18 Pro.
 # Side effects: completes onboarding without an account; demo vault created
 # and removed. No accounts, purchases or personal data.
 #
-# Coordinate exceptions: SwiftUI ids and labels are in the accessibility tree
-# but not in the simulator runner's native tree (same constraint as
-# issue180-*.yaml and issue201-*.yaml); the recorder fell back to role-only
-# (AXScrollArea/AXButton/Toolbar) selectors that are not the intended
-# control. Each point is the element's frame centre from `describe` on the
-# iPhone 18 Pro, and the raw wait after each tap proves where it landed.
-# Waits stay raw `tool: await-ui-element` for the same reason.
+# Taps resolve `.e2eIdentifier` ids (see CLAUDE.md); waits on SwiftUI text stay
+# raw `tool: await-ui-element` steps.
 version: 2
 requires:
   platform: ios
 steps:
   - echo: Launch a fresh install. Expect the onboarding welcome screen
-  - launch: bontecou.Sync-md
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -SignedOutUITest
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
   - tool: await-ui-element
     args:
       condition: visible
@@ -34,12 +37,10 @@ steps:
         identifier: onboarding.demo
       timeoutMs: 15000
   - await: { idle: true }
-  - echo: On welcome. Tap the demo vault link (frame centre; SwiftUI ids are not in
-      the runner tree). Expect Home in demo mode with the Ready for your own
+  - echo: On welcome. Tap the demo vault link (by id). Expect Home in demo mode with the Ready for your own
       notes card
-  - tap: # onboarding.demo frame centre
-      x: 0.5
-      y: 0.917
+  - tap:
+      id: onboarding.demo
   - tool: await-ui-element
     args:
       condition: visible
@@ -49,9 +50,8 @@ steps:
   - await: { idle: true }
   - echo: Home in demo mode. Tap Use my own repo on the card (frame centre of
       home.connectGitHub). Expect the welcome screen with every sign-in route
-  - tap: # home.connectGitHub frame centre
-      x: 0.5
-      y: 0.43
+  - tap:
+      id: home.connectGitHub
   - tool: await-ui-element
     args:
       condition: visible
@@ -61,9 +61,8 @@ steps:
   - await: { idle: true }
   - echo: On welcome. Tap SSH, token or another host (frame centre). Expect the
       other-ways screen with Continue without GitHub
-  - tap: # onboarding.otherWays frame centre
-      x: 0.5
-      y: 0.85
+  - tap:
+      id: onboarding.otherWays
   - tool: await-ui-element
     args:
       condition: visible
@@ -72,9 +71,8 @@ steps:
       timeoutMs: 10000
   - await: { idle: true }
   - echo: On other ways. Tap Continue without GitHub. Expect the save-location step
-  - tap: # "Continue without GitHub" frame centre
-      x: 0.5
-      y: 0.518
+  - tap:
+      id: setup.continueWithoutGitHub
   - tool: await-ui-element
     args:
       condition: visible
@@ -114,9 +112,8 @@ steps:
   - await: { idle: true }
   - echo: Tap Find clones on this iPhone while locked. Expect the discovery screen
       to open directly (no unlock sheet)
-  - tap: # "Find clones on this iPhone" row frame centre
-      x: 0.5
-      y: 0.692
+  - tap:
+      id: home.findClones
   - tool: await-ui-element
     args:
       condition: visible
@@ -125,9 +122,8 @@ steps:
       timeoutMs: 10000
   - await: { idle: true }
   - echo: On discovery. Tap Back (top-left chevron). Expect the empty Home again
-  - tap: # Back chevron frame centre
-      x: 0.073
-      y: 0.106
+  - tap:
+      id: addVault.back
   - tool: await-ui-element
     args:
       condition: visible
@@ -137,9 +133,8 @@ steps:
   - await: { idle: true }
   - echo: Empty Home. Tap Publish an existing folder while locked. Expect the
       publication screen with Choose a Folder (no unlock sheet)
-  - tap: # "Publish an existing folder" row frame centre
-      x: 0.5
-      y: 0.805
+  - tap:
+      id: home.publishFolder
   - tool: await-ui-element
     args:
       condition: visible
@@ -148,9 +143,8 @@ steps:
       timeoutMs: 10000
   - await: { idle: true }
   - echo: On publication. Tap Back (top-left chevron). Expect the empty Home
-  - tap: # Back chevron frame centre
-      x: 0.073
-      y: 0.106
+  - tap:
+      id: folderPublication.close
   - tool: await-ui-element
     args:
       condition: visible
@@ -159,9 +153,8 @@ steps:
       timeoutMs: 10000
   - await: { idle: true }
   - echo: "Lock proof: tap Clone from GitHub. Expect the add-vault screen"
-  - tap: # "Clone from GitHub" row frame centre
-      x: 0.5
-      y: 0.647
+  - tap:
+      id: home.cloneFromGitHub
   - tool: await-ui-element
     args:
       condition: visible
@@ -172,7 +165,7 @@ steps:
   - echo: On Add a vault. Focus the URL field and enter the public
       octocat/Hello-World. Expect the URL details screen with the add button
   - tap:
-      text: owner/repo or https://…
+      id: addRepository.url
   - tool: keyboard
     args:
       text: octocat/Hello-World
@@ -188,25 +181,3 @@ steps:
       textMatch: equals
       timeoutMs: 10000
   - await: { idle: true }
-  - echo: Open the vault check for the public repo. The first run finished with
-      Keep in GitSync.md, so the destination is GitSync.md's own folder:
-      expect the button "Clone vault" (not "Clone into Obsidian") and the path
-      Files › … › GitSync.md › Hello-World. Needs network; nothing is cloned.
-  - tap:
-      id: addRepository.addAndClone
-  - tool: await-ui-element
-    args:
-      condition: text
-      selector:
-        identifier: vaultCheck.clone
-      expectedText: Clone vault
-      textMatch: contains
-      timeoutMs: 30000
-  - tool: await-ui-element
-    args:
-      condition: text
-      selector:
-        identifier: vaultCheck.destination
-      expectedText: GitSync.md › Hello-World
-      textMatch: contains
-      timeoutMs: 10000

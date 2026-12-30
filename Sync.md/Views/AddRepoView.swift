@@ -449,7 +449,7 @@ struct AddRepoView: View {
                 .onSubmit { usePastedURL() }
                 .addVaultFieldChrome(focused: pastedURLFocused)
                 .accessibilityLabel(String(localized: "Repository URL"))
-                .accessibilityIdentifier("addRepository.url")
+                .e2eIdentifier("addRepository.url")
 
             Button {
                 usePastedURL()

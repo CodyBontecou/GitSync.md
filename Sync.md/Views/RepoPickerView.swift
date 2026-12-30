@@ -175,12 +175,10 @@ struct RepoPickerView: View {
                 VaultCheckView(
                     preflight: check,
                     destination: CloneDestination.classify(parent: state.resolvedDefaultSaveURL),
-                    destinationPath: vaultCheckRepo.map { repo in
-                        destinationLabel(folderName: Self.availableFolderName(
-                            repo.name,
-                            in: state.resolvedDefaultSaveURL ?? AppState.appDocumentsDirectory
-                        ))
-                    } ?? "",
+                    destinationPath: destinationLabel(folderName: Self.availableFolderName(
+                        check.target.name,
+                        in: state.resolvedDefaultSaveURL ?? AppState.appDocumentsDirectory
+                    )),
                     onChangeLocation: { url in
                         // The choice becomes the default save location; the
                         // folder name is recomputed from the new parent on
