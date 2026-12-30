@@ -40,6 +40,7 @@
 		E521593405CC32EAA5834832 /* GitLFSChecksumMemoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E520593405CC32EAA5834832 /* GitLFSChecksumMemoryTests.swift */; };
 		E523593405CC32EAA5834832 /* LargeFileLineEndingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E522593405CC32EAA5834832 /* LargeFileLineEndingTests.swift */; };
 		E5235934C5CC32EAA5835203 /* PullScanCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5225934C5CC32EAA5835202 /* PullScanCancellationTests.swift */; };
+		E5235934C5CC32EAA5835205 /* LFSCleanCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5225934C5CC32EAA5835204 /* LFSCleanCacheTests.swift */; };
 		E52155802DE79FF202DCD102 /* GitLFSStandaloneBreadcrumbTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52055802DE79FF202DCD102 /* GitLFSStandaloneBreadcrumbTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -111,6 +112,7 @@
 		E520593405CC32EAA5834832 /* GitLFSChecksumMemoryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitLFSChecksumMemoryTests.swift; sourceTree = "<group>"; };
 		E522593405CC32EAA5834832 /* LargeFileLineEndingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LargeFileLineEndingTests.swift; sourceTree = "<group>"; };
 		E5225934C5CC32EAA5835202 /* PullScanCancellationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PullScanCancellationTests.swift; sourceTree = "<group>"; };
+		E5225934C5CC32EAA5835204 /* LFSCleanCacheTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LFSCleanCacheTests.swift; sourceTree = "<group>"; };
 		E52055802DE79FF202DCD102 /* GitLFSStandaloneBreadcrumbTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitLFSStandaloneBreadcrumbTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -211,6 +213,7 @@
 				E520593405CC32EAA5834832 /* GitLFSChecksumMemoryTests.swift */,
 				E522593405CC32EAA5834832 /* LargeFileLineEndingTests.swift */,
 				E5225934C5CC32EAA5835202 /* PullScanCancellationTests.swift */,
+				E5225934C5CC32EAA5835204 /* LFSCleanCacheTests.swift */,
 				E520FD7E69442EB528D0DCE4 /* PullBreadcrumbLifecycleTests.swift */,
 				E520BBDA90BF5DEDBCEA1335 /* PullBreadcrumbsTests.swift */,
 			);
@@ -494,6 +497,7 @@
 				E521593405CC32EAA5834832 /* GitLFSChecksumMemoryTests.swift in Sources */,
 				E523593405CC32EAA5834832 /* LargeFileLineEndingTests.swift in Sources */,
 				E5235934C5CC32EAA5835203 /* PullScanCancellationTests.swift in Sources */,
+				E5235934C5CC32EAA5835205 /* LFSCleanCacheTests.swift in Sources */,
 				E521FD7E69442EB528D0DCE4 /* PullBreadcrumbLifecycleTests.swift in Sources */,
 				E521BBDA90BF5DEDBCEA1335 /* PullBreadcrumbsTests.swift in Sources */,
 				B6C100000000000000000001 /* BackgroundProcessingSchedulerTests.swift in Sources */,

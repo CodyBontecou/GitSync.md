@@ -6437,6 +6437,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         let repositoryURL = git_repository_workdir(repo).map {
             URL(fileURLWithPath: String(cString: $0), isDirectory: true)
         }
+        defer { if let repositoryURL { GitLFSCleanStatusCacheStore.save(repositoryURL: repositoryURL) } }
         var lfsIndex: OpaquePointer?
         defer { if let lfsIndex { git_index_free(lfsIndex) } }
         if git_repository_index(&lfsIndex, repo) != 0 {
