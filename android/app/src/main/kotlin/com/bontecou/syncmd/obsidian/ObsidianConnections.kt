@@ -138,11 +138,25 @@ class ObsidianConnections @Inject constructor(@ApplicationContext context: Conte
         }
         return recovered
     }
-    suspend fun handle(incoming: ObsidianIncoming): String {
+    /** What the confirmation dialog shows. [recipient] fingerprints recipient.json as it was when the dialog opened. */
+    data class Preview(val vault: String, val repository: String, val account: String, val recipient: String?)
+    fun preview(incoming: ObsidianIncoming): Preview {
+        val selected = read()[incoming.repoID] ?: error("Unknown connection")
+        val account = auth.accountSummary(selected.account)
+        return Preview(incoming.vault, File(selected.path).name, account?.login ?: account?.name ?: selected.account, recipientFingerprint(selected.path))
+    }
+    private fun recipientFingerprint(path: String): String? {
+        val file = File(path, ".git/gitsync-obsidian/recipient.json")
+        if (!file.isFile) return null
+        return java.security.MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
+    }
+    /** Call only after the user approved [incoming]; a changed recipient.json since [Preview] is rejected. */
+    suspend fun handle(incoming: ObsidianIncoming, expectedRecipient: String? = null, checkRecipient: Boolean = false): String {
         val selected = read()[incoming.repoID] ?: error("Unknown connection")
         return RepositoryOperationCoordinator.withRepository(selected.path) {
             require(read()[incoming.repoID] == selected)
             requireCurrent(selected, access(selected.path))
+            if (checkRecipient) require(recipientFingerprint(selected.path) == expectedRecipient) { "The recipient changed after the request was shown" }
             if (incoming.prepare) {
                 val request = prepareLocked(selected.path, selected)
                 incoming.destination("prepared", request.requestID)

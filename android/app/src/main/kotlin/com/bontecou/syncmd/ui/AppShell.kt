@@ -289,8 +289,21 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
         if (!obsidianState.ready) return@LaunchedEffect
         navController.awaitResumedNavigationEntry()
         if (!com.bontecou.syncmd.obsidian.ObsidianRequests.consume(incoming)) return@LaunchedEffect
-        obsidian.accept(incoming)
+        obsidian.offer(incoming)
         if (navController.currentDestination?.route != Routes.OBSIDIAN) navController.navigateSafe(Routes.OBSIDIAN)
+    }
+
+    obsidianState.pending?.let { pending ->
+        val preview = obsidianState.preview
+        com.bontecou.syncmd.ui.theme.M3Dialog(onDismissRequest = { obsidian.cancel() },
+            title = stringResource(R.string.obsidian_confirm_title),
+            text = if (preview == null) stringResource(R.string.obsidian_confirm_unknown)
+                else stringResource(R.string.obsidian_confirm_body, preview.vault, preview.repository, preview.account),
+            modifier = Modifier.testTag("obsidian-confirm-dialog")) {
+            com.bontecou.syncmd.ui.theme.M3DialogAction(stringResource(R.string.obsidian_confirm_cancel), { obsidian.cancel() }, Modifier.testTag("obsidian-confirm-cancel"))
+            com.bontecou.syncmd.ui.theme.M3DialogAction(stringResource(R.string.obsidian_confirm_connect), { obsidian.approve() },
+                Modifier.testTag("obsidian-confirm-approve"), filled = true, enabled = preview != null)
+        }
     }
 
     LaunchedEffect(registeredRepositories, pushSyncState.enabled) {
