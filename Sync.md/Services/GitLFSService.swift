@@ -109,56 +109,112 @@ struct GitLFSPointer: Equatable, Hashable, Sendable {
 
 // MARK: - Hydrated LFS Clean-Status Cache
 
-private enum GitLFSCleanStatusCacheStore {
-    struct FileRecord {
-        let path: String
-        let pointer: GitLFSPointer
-        let fileURL: URL
+/// Remembers which downloaded LFS files were proven unchanged by reading them
+/// in full, so a scan doesn't read them again (issue #520: a pull scans up to
+/// five times). An entry counts only while the file's inode, size,
+/// modification time and change time are all the same. The file system sets the
+/// change time on every write, and restoring the modification time sets it
+/// too, so size and date alone never prove a file clean.
+///
+/// Only status scans use this. A pull hashes each LFS file again right before
+/// replacing it (`normalizeHydratedFilesForSafeCheckout`).
+enum GitLFSCleanStatusCacheStore {
+    struct FileIdentity: Codable, Equatable {
+        let inode: UInt64
+        let size: Int64
+        let modifiedSeconds: Int
+        let modifiedNanoseconds: Int
+        let changedSeconds: Int
+        let changedNanoseconds: Int
     }
 
-    private struct Entry: Codable {
+    private struct Entry: Codable, Equatable {
         let pointerOID: String
-        let pointerSize: Int64
-        let fileSize: Int64
-        let modificationTime: TimeInterval
+        let identity: FileIdentity
     }
 
     private struct Cache: Codable {
         var entries: [String: Entry] = [:]
     }
 
+    /// A file changed this recently could change again without its change time
+    /// moving, so it is read again next time.
+    static let settleTime: TimeInterval = 1
+    private static let saveInterval: TimeInterval = 2
+
     private static let lock = NSLock()
     private static var memory: [String: Cache] = [:]
+    private static var unsaved: Set<String> = []
+    private static var lastSave: [String: Date] = [:]
 
-    static func markClean(repositoryURL: URL, records: [FileRecord]) {
-        guard !records.isEmpty else { return }
-        let cacheURL = cacheURL(repositoryURL: repositoryURL)
+    /// Nil for anything but a regular file on APFS. Other file systems (a
+    /// folder on a USB drive or a server) may not keep a real change time.
+    static func identity(of fileURL: URL) -> FileIdentity? {
+        var info = stat()
+        guard lstat(fileURL.path, &info) == 0, info.st_mode & S_IFMT == S_IFREG else { return nil }
+        var volume = statfs()
+        guard statfs(fileURL.path, &volume) == 0 else { return nil }
+        let type = withUnsafeBytes(of: &volume.f_fstypename) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+        guard type == "apfs" else { return nil }
+        return FileIdentity(
+            inode: UInt64(info.st_ino),
+            size: Int64(info.st_size),
+            modifiedSeconds: info.st_mtimespec.tv_sec,
+            modifiedNanoseconds: info.st_mtimespec.tv_nsec,
+            changedSeconds: info.st_ctimespec.tv_sec,
+            changedNanoseconds: info.st_ctimespec.tv_nsec
+        )
+    }
 
+    static func isKnownClean(repositoryURL: URL, path: String, pointer: GitLFSPointer, identity: FileIdentity) -> Bool {
         lock.lock()
         defer { lock.unlock() }
+        let entry = loadLocked(cacheURL: cacheURL(repositoryURL: repositoryURL)).entries[normalizedPath(path)]
+        return entry == Entry(pointerOID: pointer.oid, identity: identity) && identity.size == pointer.size
+    }
 
+    /// Call only after reading the whole file and matching it to `pointer`.
+    /// `identity` is from before the read, which began at `readStarted`.
+    static func markClean(
+        repositoryURL: URL,
+        path: String,
+        pointer: GitLFSPointer,
+        fileURL: URL,
+        identity: FileIdentity,
+        readStarted: Date
+    ) {
+        let changed = TimeInterval(identity.changedSeconds) + TimeInterval(identity.changedNanoseconds) / 1e9
+        guard readStarted.timeIntervalSince1970 - changed >= settleTime,
+              self.identity(of: fileURL) == identity else { return }
+
+        let cacheURL = cacheURL(repositoryURL: repositoryURL)
+        lock.lock()
+        defer { lock.unlock() }
         var cache = loadLocked(cacheURL: cacheURL)
-        var didChange = false
-
-        for record in records {
-            let key = normalizedPath(record.path)
-            guard let metadata = metadata(for: record.fileURL), metadata.fileSize == record.pointer.size else {
-                if cache.entries.removeValue(forKey: key) != nil { didChange = true }
-                continue
-            }
-
-            cache.entries[key] = Entry(
-                pointerOID: record.pointer.oid,
-                pointerSize: record.pointer.size,
-                fileSize: metadata.fileSize,
-                modificationTime: metadata.modificationTime
-            )
-            didChange = true
-        }
-
-        guard didChange else { return }
+        cache.entries[normalizedPath(path)] = Entry(pointerOID: pointer.oid, identity: identity)
         memory[cacheURL.path] = cache
-        saveLocked(cache, cacheURL: cacheURL)
+        unsaved.insert(cacheURL.path)
+        // Saved during the scan as well, so one that is stopped partway
+        // doesn't start over.
+        if Date().timeIntervalSince(lastSave[cacheURL.path] ?? .distantPast) >= saveInterval {
+            saveLocked(cacheURL: cacheURL)
+        }
+    }
+
+    static func save(repositoryURL: URL) {
+        let cacheURL = cacheURL(repositoryURL: repositoryURL)
+        lock.lock()
+        defer { lock.unlock() }
+        saveLocked(cacheURL: cacheURL)
+    }
+
+    /// Forces the next lookup to read the saved file, as after a relaunch.
+    static func forgetMemory() {
+        lock.lock()
+        defer { lock.unlock() }
+        memory = [:]
+        unsaved = []
+        lastSave = [:]
     }
 
     private static func cacheURL(repositoryURL: URL) -> URL {
@@ -171,29 +227,21 @@ private enum GitLFSCleanStatusCacheStore {
         path.replacingOccurrences(of: "\\", with: "/").precomposedStringWithCanonicalMapping
     }
 
-    private static func metadata(for fileURL: URL) -> (fileSize: Int64, modificationTime: TimeInterval)? {
-        guard let values = try? fileURL.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey]),
-              let fileSize = values.fileSize else { return nil }
-        return (Int64(fileSize), values.contentModificationDate?.timeIntervalSince1970 ?? 0)
-    }
-
     private static func loadLocked(cacheURL: URL) -> Cache {
         if let cached = memory[cacheURL.path] { return cached }
-        guard let data = try? Data(contentsOf: cacheURL),
-              let cache = try? JSONDecoder().decode(Cache.self, from: data) else {
-            let empty = Cache()
-            memory[cacheURL.path] = empty
-            return empty
-        }
+        // Files written by older versions don't decode and are replaced.
+        let cache = (try? Data(contentsOf: cacheURL))
+            .flatMap { try? JSONDecoder().decode(Cache.self, from: $0) } ?? Cache()
         memory[cacheURL.path] = cache
         return cache
     }
 
-    private static func saveLocked(_ cache: Cache, cacheURL: URL) {
+    private static func saveLocked(cacheURL: URL) {
+        guard unsaved.remove(cacheURL.path) != nil, let cache = memory[cacheURL.path] else { return }
+        lastSave[cacheURL.path] = Date()
         do {
             try FileManager.default.createDirectory(at: cacheURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-            let data = try JSONEncoder().encode(cache)
-            try data.write(to: cacheURL, options: .atomic)
+            try JSONEncoder().encode(cache).write(to: cacheURL, options: .atomic)
         } catch {
             // Best-effort performance cache only; correctness falls back to hashing.
         }
@@ -1105,7 +1153,6 @@ final class GitLFSService: @unchecked Sendable {
 
         PullBreadcrumbs.advance("LFS checkout", repositoryPath: localURL.path)
         var checkedOut = 0
-        var cleanCacheRecords: [GitLFSCleanStatusCacheStore.FileRecord] = []
         for item in discovered {
             let objectURL = cachedObjectURL(for: item.pointer)
             guard fileManager.fileExists(atPath: objectURL.path) else {
@@ -1118,12 +1165,8 @@ final class GitLFSService: @unchecked Sendable {
             // and the old remove-then-copy partial replacement hazard.
             beforeReplacement?(item.path)
             try replaceDiscoveredPointer(item, withObjectAt: objectURL)
-            cleanCacheRecords.append(
-                GitLFSCleanStatusCacheStore.FileRecord(path: item.path, pointer: item.pointer, fileURL: item.fileURL)
-            )
             checkedOut += 1
         }
-        GitLFSCleanStatusCacheStore.markClean(repositoryURL: localURL, records: cleanCacheRecords)
 
         return GitLFSHydrateResult(
             pointerCount: discovered.count,
@@ -2059,7 +2102,6 @@ extension GitLFSService {
         var attributes = GitLFSAttributes(text: attributesText)
         let paths = try candidatePaths ?? enumerateWorktreeFiles(in: repositoryURL)
         var didModifyAttributes = false
-        var cleanCacheRecords: [GitLFSCleanStatusCacheStore.FileRecord] = []
 
         for rawPath in paths {
             let path = rawPath.replacingOccurrences(of: "\\", with: "/")
@@ -2102,12 +2144,7 @@ extension GitLFSService {
             }
 
             try addPointer(pointer, path: path, to: index)
-            cleanCacheRecords.append(
-                GitLFSCleanStatusCacheStore.FileRecord(path: path, pointer: pointer, fileURL: fileURL)
-            )
         }
-
-        GitLFSCleanStatusCacheStore.markClean(repositoryURL: repositoryURL, records: cleanCacheRecords)
 
         if didModifyAttributes {
             try stageGitattributes(in: index)
@@ -2216,6 +2253,32 @@ extension GitLFSService {
         }
     }
 
+    /// Records the pointer's own size for LFS entries that have none. A
+    /// downloaded file then differs from it at a glance and goes to
+    /// `isCleanHydratedLFSFile`; without a size libgit2 reads the whole file
+    /// first. An entry whose file still is the pointer is read, as before.
+    static func recordPointerSizes(repo: OpaquePointer?, index: OpaquePointer?) throws {
+        guard let repo, let index else { return }
+        var odb: OpaquePointer?
+        defer { if let odb { git_odb_free(odb) } }
+        try lfsGitCheck(git_repository_odb(&odb, repo), context: "Open object database")
+        for position in 0..<git_index_entrycount(index) {
+            guard let entry = git_index_get_byindex(index, position), entry.pointee.file_size == 0 else { continue }
+            // Only the header: looking up a blob loads all of it into memory.
+            var oid = entry.pointee.id
+            var size = 0
+            var type = GIT_OBJECT_ANY
+            guard git_odb_read_header(&size, &type, odb, &oid) == 0, type == GIT_OBJECT_BLOB, size <= 2048,
+                  let path = entry.pointee.path.map({ String(cString: $0) }),
+                  let data = indexPointerData(repo: repo, index: index, path: path),
+                  GitLFSPointer(data: data) != nil else { continue }
+            var updated = entry.pointee
+            updated.file_size = UInt32(data.count)
+            // Same path and stage, so the entry is replaced in place.
+            try lfsGitCheck(git_index_add(index, &updated), context: "Record LFS pointer size")
+        }
+    }
+
     static func isCleanHydratedLFSFile(repo: OpaquePointer?, path: String, statusFlags: UInt32) -> Bool {
         guard let repo, let workdirPointer = git_repository_workdir(repo) else { return false }
         var index: OpaquePointer?
@@ -2260,17 +2323,29 @@ extension GitLFSService {
         let fileURL = repositoryURL.appendingPathComponent(path)
 
         // Hydrated LFS files intentionally differ from the pointer in the index.
-        // Metadata and cached-object similarity are hints only: status suppresses
-        // this difference exclusively after streaming the current worktree bytes
-        // through SHA-256 and matching both digest and size to the index pointer.
+        // A match is proven only by streaming the worktree bytes through SHA-256.
+        // That proof is reused while the file system shows the file wasn't
+        // touched since; size, date or a similar cached object never count.
+        let readStarted = Date()
+        let identity = GitLFSCleanStatusCacheStore.identity(of: fileURL)
+        if let identity {
+            guard identity.size == pointer.size else { return false }
+            if GitLFSCleanStatusCacheStore.isKnownClean(
+                repositoryURL: repositoryURL, path: path, pointer: pointer, identity: identity
+            ) { return true }
+        }
         guard let info = try? GitLFSPointer.sha256HexAndSize(forFileAt: fileURL, isCancelled: isCancelled) else {
             return false
         }
         let isClean = info.oid == pointer.oid && info.size == pointer.size
-        if isClean {
+        if isClean, let identity {
             GitLFSCleanStatusCacheStore.markClean(
                 repositoryURL: repositoryURL,
-                records: [GitLFSCleanStatusCacheStore.FileRecord(path: path, pointer: pointer, fileURL: fileURL)]
+                path: path,
+                pointer: pointer,
+                fileURL: fileURL,
+                identity: identity,
+                readStarted: readStarted
             )
         }
         return isClean
