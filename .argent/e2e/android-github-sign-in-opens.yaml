@@ -1,0 +1,91 @@
+# GitHub sign-in on Android: Add a GitHub account sends the browser tab through the
+# sign-in server (oauth-server/) to GitHub's login form for GitSync.md. Closing the tab
+# and going Back leaves the existing account signed in.
+# Run it after changes to oauth-server/ or to the Android sign-in, and after deploying the server.
+# Does not cover: logging in, or the callback back to the app (the state cookie check).
+# oauth-server/test covers the server's side of that; the full round trip needs a person.
+# Prerequisites: debug build (com.bontecou.syncmd.debug), English UI, already signed in to
+# GitHub, What's New for this version dismissed, a browser with Custom Tabs (tested with
+# Chrome; `close_button` is Chrome's id), internet access. Uses the live sign-in server.
+# Side effects: opens one sign-in attempt and abandons it. No account, vault or Git change.
+# GitHub owns the login page: if only `login_field` or the page wording fails, check whether
+# GitHub changed its page before suspecting the app or the server.
+version: 3
+requires:
+  platform: android
+  runtimeKind: mobile
+steps:
+  - echo: Start on Home, signed in to GitHub
+  - launch: com.bontecou.syncmd.debug
+  - await:
+      visible:
+        id: home-add-vault
+      timeout: 20000
+  - await:
+      visible:
+        text:
+          matches: "^Settings, signed in as "
+  - echo: Open Settings, then the GitHub accounts. Expect the accounts screen
+  - tap:
+      text:
+        matches: "^Settings, signed in as "
+  - await:
+      visible:
+        id: settings-title
+  - assert:
+      text:
+        in:
+          id: settings-account
+        contains: signed in
+  - tap:
+      id: settings-account
+  - await:
+      visible:
+        id: accounts-title
+  - echo: Add a GitHub account. Expect the app's sign-in screen
+  - tap:
+      id: account-add
+  - await:
+      visible:
+        id: login-github
+  - tap:
+      id: login-github
+  - echo: The sign-in server sends the browser tab to GitHub. Expect GitHub's login
+      form for GitSync.md
+  - await:
+      visible:
+        id: login_field
+      timeout: 30000
+  - assert:
+      visible:
+        text: to continue to
+  - assert:
+      visible:
+        text:
+          equals: GitSync.md
+  - echo: Close the tab without signing in. Expect the app to keep waiting, then
+      Back to cancel
+  - tap:
+      id: close_button
+  - await:
+      visible:
+        id: login-waiting
+  - tap:
+      text:
+        equals: Back to accounts
+  - await:
+      hidden:
+        id: login-waiting
+  - tap:
+      text:
+        equals: Back to accounts
+  - await:
+      visible:
+        id: accounts-title
+  - echo: Restart. Expect the existing account to be signed in still
+  - launch: com.bontecou.syncmd.debug
+  - await:
+      visible:
+        text:
+          matches: "^Settings, signed in as "
+      timeout: 20000
