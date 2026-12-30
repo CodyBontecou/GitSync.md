@@ -22,9 +22,18 @@ iPhone 18 Pro simulator, iOS 27.3, DEBUG build, local fixture vaults only.
 
 The e2e tests ran on builds with the same app code as the tested commit; only a unit test changed after them.
 
+## Physical iPhone (Wi-Fi)
+
+iPhone 17 Pro, DEBUG build installed over TestFlight 3.0.5, driven from a MacBook over the local network. No fixture launch arguments: they would replace the real vault list. Automatic push was off.
+
+- A local, uncommitted variant of `issue518-crash-pause-on-vault` passes (19 steps): pause on Home and on the vault, Resume, then no pause after a pause left by an older version.
+- The Resume half run alone (12 steps) recorded a new successful sync at that moment, so Resume syncs a real vault.
+- Launching and going straight to the Home Screen also recorded a successful sync. It took about a second, so it doesn't show a long sync finishing in the background.
+- The vault list, exclusions and commits were unchanged afterwards.
+
 ## Not covered
 
-- Real background wakes on a physical iPhone. Timeouts are covered by unit tests only.
+- Scheduled and push wakes on a physical iPhone, and iOS cutting a sync short. Timeouts are covered by unit tests only.
 - That a sync runs after an update lifts the pause is a unit test (`testCrashPauseIsLiftedOncePerAppVersion`): the e2e fixture adds its vault after the launch pass.
 - The reporter's device: a crash pause is the likely cause, not a confirmed one.
 
