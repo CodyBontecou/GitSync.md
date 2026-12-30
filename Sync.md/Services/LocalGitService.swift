@@ -2265,7 +2265,9 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
                     branch: branch,
                     localCommitSHA: localCommitSHA,
                     remoteCommitSHA: "",
-                    hasLocalChanges: try Self.hasUncommittedChanges(repo: repo),
+                    hasLocalChanges: try Self.hasUncommittedChanges(
+                        repo: repo, cancellationSignal: cancellationSignal
+                    ),
                     aheadBy: 0,
                     behindBy: 0,
                     remoteIdentity: plannedRemoteIdentity
@@ -2305,7 +2307,8 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             // the fast-forward carries them over as ignored files (issue #137).
             PullBreadcrumbs.stage("scan", repositoryPath: path)
             let hasLocalChanges = try Self.hasBlockingLocalChanges(
-                repo: repo, localOID: localOidPtr, remoteOID: remoteOidPtr
+                repo: repo, localOID: localOidPtr, remoteOID: remoteOidPtr,
+                cancellationSignal: cancellationSignal
             )
             // Stale pre-update files also look like local changes; tell them apart
             // so the user is offered Finish Update instead of commit/discard.
@@ -2457,7 +2460,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             try cancellationSignal.checkCancellation()
             Self.setPrecomposeUnicode(repo: repo)
 
-            if try Self.hasUncommittedChanges(repo: repo) {
+            if try Self.hasUncommittedChanges(repo: repo, cancellationSignal: cancellationSignal) {
                 throw LocalGitError.pullBlockedByLocalChanges
             }
 
@@ -2542,7 +2545,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             // Re-read immediately before checkout. Another process or Files
             // provider may have changed the worktree since planning or the
             // earlier guard; automation must fail closed rather than overwrite.
-            if try Self.hasUncommittedChanges(repo: repo) {
+            if try Self.hasUncommittedChanges(repo: repo, cancellationSignal: cancellationSignal) {
                 throw LocalGitError.pullBlockedByLocalChanges
             }
             if isPullOnly { pullOnlyBeforeCheckout?() }
@@ -2652,7 +2655,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
                   git_oid_equal(lockedLocalOid, &expectedLocalOid) != 0 else {
                 throw LocalGitError.pullDiverged
             }
-            if try Self.hasUncommittedChanges(repo: repo) {
+            if try Self.hasUncommittedChanges(repo: repo, cancellationSignal: cancellationSignal) {
                 throw LocalGitError.pullBlockedByLocalChanges
             }
 
@@ -6397,15 +6400,24 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         try cancellationSignal?.checkCancellation()
     }
 
-    private static func hasUncommittedChanges(repo: OpaquePointer?) throws -> Bool {
+    private static func hasUncommittedChanges(
+        repo: OpaquePointer?,
+        cancellationSignal: LocalGitCancellationSignal? = nil
+    ) throws -> Bool {
         // Reuse statusEntries so that spurious-rename filtering (NFC/NFD on
         // APFS) is applied consistently. A discrepancy between the two code
         // paths caused pulls to be blocked even when the health card showed
         // 0 changed/untracked files.
-        return try !statusEntries(repo: repo).isEmpty
+        return try !statusEntries(repo: repo, cancellationSignal: cancellationSignal).isEmpty
     }
 
-    private static func statusEntries(repo: OpaquePointer?) throws -> [GitStatusEntry] {
+    /// With a `cancellationSignal`, throws `CancellationError` soon after it is
+    /// cancelled. Each downloaded LFS file is hashed in full here, which can
+    /// take longer than iOS lets a pull run in the background (issue #520).
+    private static func statusEntries(
+        repo: OpaquePointer?,
+        cancellationSignal: LocalGitCancellationSignal? = nil
+    ) throws -> [GitStatusEntry] {
         var statusOpts = git_status_options()
         git_status_options_init(&statusOpts, UInt32(GIT_STATUS_OPTIONS_VERSION))
         statusOpts.show = GIT_STATUS_SHOW_INDEX_AND_WORKDIR
@@ -6436,6 +6448,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         entries.reserveCapacity(entryCount)
 
         for index in 0..<entryCount {
+            try cancellationSignal?.checkCancellation()
             guard let entryPtr = git_status_byindex(statusList, index) else { continue }
             let entry = entryPtr.pointee
             let statusFlags = entry.status.rawValue
@@ -6515,15 +6528,17 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
                 }
             }
 
-            if GitLFSService.isCleanHydratedLFSFile(
+            let isCleanLFSFile = GitLFSService.isCleanHydratedLFSFile(
                 repo: repo,
                 index: lfsIndex,
                 repositoryURL: repositoryURL,
                 path: path,
-                statusFlags: effectiveFlags
-            ) {
-                continue
-            }
+                statusFlags: effectiveFlags,
+                isCancelled: cancellationSignal.map { signal in { signal.isCancelled } }
+            )
+            // A cancelled check reads as "not clean"; never report that.
+            try cancellationSignal?.checkCancellation()
+            if isCleanLFSFile { continue }
 
             entries.append(
                 GitStatusEntry(
@@ -7521,9 +7536,10 @@ extension LocalGitService {
     fileprivate static func hasBlockingLocalChanges(
         repo: OpaquePointer?,
         localOID: UnsafePointer<git_oid>,
-        remoteOID: UnsafePointer<git_oid>
+        remoteOID: UnsafePointer<git_oid>,
+        cancellationSignal: LocalGitCancellationSignal
     ) throws -> Bool {
-        let entries = try statusEntries(repo: repo)
+        let entries = try statusEntries(repo: repo, cancellationSignal: cancellationSignal)
         guard !entries.isEmpty else { return false }
         let carried = try incomingUntrackedPaths(repo: repo, entries: entries, localOID: localOID, remoteOID: remoteOID)
         return entries.contains { !carried.contains($0.path) }
@@ -7535,7 +7551,8 @@ extension LocalGitService {
     func setAsideIncomingUntrackedChanges(branch: String) async throws -> [IncomingUntrackCarry] {
         let path = self.localURL.path
         let root = self.localURL
-        return try await Task.detached {
+        let cancellationSignal = LocalGitCancellationSignal()
+        let task = Task.detached { () throws -> [IncomingUntrackCarry] in
             var repo: OpaquePointer?
             defer { if let repo { git_repository_free(repo) } }
             try git2Check(git_repository_open(&repo, path), context: "Open repo")
@@ -7556,7 +7573,7 @@ extension LocalGitService {
             guard git_graph_ahead_behind(&ahead, &behind, repo, localOID, remoteOID) == 0,
                   ahead == 0, behind > 0 else { return [] }
 
-            let entries = try Self.statusEntries(repo: repo)
+            let entries = try Self.statusEntries(repo: repo, cancellationSignal: cancellationSignal)
             guard !entries.isEmpty else { return [] }
             let carriedPaths = try Self.incomingUntrackedPaths(
                 repo: repo, entries: entries, localOID: localOID, remoteOID: remoteOID
@@ -7595,7 +7612,12 @@ extension LocalGitService {
                 throw error
             }
             return carried
-        }.value
+        }
+        return try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            cancellationSignal.cancel()
+        }
     }
 
     /// Writes set-aside edits back (or re-deletes files that were deleted).
