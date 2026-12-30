@@ -1,0 +1,40 @@
+# Issue #581, Android: with no saved choice the commit sheet opens with "Push right after" on and offers
+# "Commit & push". Turned off, then closed and reopened, the sheet still has it off and offers only
+# "Commit locally".
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale; a fresh install is fine.
+# The debug-only link syncmd://qa-fixture/commit-message (debug/QaFixtures.kt) is the state setup: it finishes
+# onboarding, clears the saved switch, rebuilds the sample vault with two changes and opens it.
+# The sheet is a dialog window, which exposes no resource ids to the runner, so it is found by text. Steps wait
+# for an enabled "Commit locally" (the sheet has loaded and staged) rather than for idle, which errors when a
+# just-booted emulator is slow to return the UI tree.
+# Home (home-hero) stays in the tree until the slide to the vault ends, so waiting for it to go keeps the tap from
+# landing on a screen that is still moving.
+# Side effects: replaces the debug app's sample workspace and leaves the switch off. Commits and pushes nothing.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/commit-message
+  - await: { visible: { id: vault-commit, disabled: false }, timeout: 60000 }
+  - await: { hidden: { id: home-hero }, timeout: 30000 }
+  - tap: { id: vault-commit }
+  - echo: No saved choice. Expect the switch on and Commit & push offered
+  - await: { visible: { text: "Commit locally", disabled: false }, timeout: 30000 }
+  - await: { visible: { text: "Push right after", checked: true }, timeout: 15000 }
+  - await: { visible: { text: "Commit & push" }, timeout: 15000 }
+  - echo: Turn it off. Expect only Commit locally
+  - tap: { text: "Push right after" }
+  - await: { visible: { text: "Push right after", checked: false }, timeout: 15000 }
+  - await: { hidden: { text: "Commit & push" }, timeout: 15000 }
+  - echo: Close the sheet and reopen it. Expect the switch still off and only Commit locally
+  - tool: button
+    args: { button: back }
+  - await: { hidden: { text: "Push right after" }, timeout: 15000 }
+  - await: { visible: { id: vault-commit, disabled: false }, timeout: 30000 }
+  - tap: { id: vault-commit }
+  - await: { visible: { text: "Commit locally", disabled: false }, timeout: 30000 }
+  - await: { visible: { text: "Push right after", checked: false }, timeout: 15000 }
+  - assert: { hidden: { text: "Commit & push" } }

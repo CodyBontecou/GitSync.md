@@ -27,6 +27,12 @@ object CommitSheetPreferences {
         pushRightAfter.value = value
     }
 
+    /** Debug fixtures: clears the saved choice, as on a fresh install. */
+    internal fun reset(context: Context) {
+        check(context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().commit())
+        pushRightAfter.value = null
+    }
+
     /** Drops the in-memory value so the next read comes from storage, as after an app restart. */
     @androidx.annotation.VisibleForTesting
     internal fun forgetLoaded() { pushRightAfter.value = null }
