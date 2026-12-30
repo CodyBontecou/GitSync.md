@@ -86,7 +86,7 @@ struct WhatsNewSheet: View {
                 .fixedSize()
                 .accessibilityLabel(String(localized: "Media"))
                 .accessibilityHint(String(localized: "Shows or hides every video and image"))
-                .accessibilityIdentifier("whatsNew.mediaSwitch")
+                .e2eIdentifier("whatsNew.mediaSwitch")
             }
         }
         .padding(.horizontal, 24)
@@ -149,7 +149,7 @@ struct WhatsNewSheet: View {
             .accessibilityLabel(versionAccessibilityLabel(version))
             .accessibilityValue(isOpen ? String(localized: "Expanded") : String(localized: "Collapsed"))
             .accessibilityHint(isOpen ? String(localized: "Collapse this version") : String(localized: "Expand this version"))
-            .accessibilityIdentifier("whatsNew.version.\(version.version)")
+            .e2eIdentifier("whatsNew.version.\(version.version)")
 
             if isOpen {
                 ForEach(Array(version.sections.enumerated()), id: \.offset) { sectionIndex, section in
@@ -261,7 +261,7 @@ struct WhatsNewSheet: View {
         .buttonStyle(.plain)
         .accessibilityLabel(label)
         .accessibilityValue(open ? String(localized: "Expanded") : String(localized: "Collapsed"))
-        .accessibilityIdentifier("whatsNew.mediaToggle.\(key)")
+        .e2eIdentifier("whatsNew.mediaToggle.\(key)")
 
         if open {
             WhatsNewMediaBox(media: media)
@@ -285,7 +285,7 @@ struct WhatsNewSheet: View {
                     .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("whatsNew.continue")
+            .e2eIdentifier("whatsNew.continue")
 
             // Hidden when the sheet already lists every version.
             if !isFullMode && versions.count < AppReleaseNotes.allVersions.count {
@@ -300,7 +300,7 @@ struct WhatsNewSheet: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier("whatsNew.fullChangelog")
+                .e2eIdentifier("whatsNew.fullChangelog")
             }
         }
         .padding(.horizontal, 24)

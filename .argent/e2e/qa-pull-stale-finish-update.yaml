@@ -8,8 +8,6 @@
 # accounts or personal data. Deterministic: each run starts from the same fixture.
 # Side effects: resets /tmp/syncmd-uitest-fixtures and the app's
 # Documents/git-tools-fixture folder and repo list on the simulator.
-# Waits are raw `tool: await-ui-element` steps: these SwiftUI ids/labels are in
-# the accessibility tree but not in the runner's native tree.
 version: 1
 requires:
   platform: ios
@@ -33,13 +31,8 @@ steps:
   - await: { idle: true }
   - echo: Home lists the fixture vault as in sync (the misleading state). Open it;
       expect the vault screen
-  # Coordinate exception: home.vault.git-tools-fixture (proven above) is not in
-  # the runner tree. It is the only row on Home (Discord promo is hidden for
-  # fixtures); the vault.title wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.233
-      y: 0.35
+  - tap:
+      id: home.vault.git-tools-fixture
   - tool: await-ui-element
     args:
       condition: visible
@@ -57,13 +50,8 @@ steps:
   - echo: "Baseline proven: vault reads In sync with Check for changes. Tap it
       (pull). Acceptance: must NOT say Already up to date; expect Pull didn't
       finish with Finish Update"
-  # Coordinate exception: vault.hero.primary (proven above) is not in the runner
-  # tree; the recorder's role-only AXScrollArea fallback is not this button. The
-  # banner waits below prove the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.462
+  - tap:
+      id: vault.hero.primary
   - tool: await-ui-element
     args:
       condition: visible
@@ -94,12 +82,8 @@ steps:
   - await: { idle: true, stableFor: 1500, timeout: 9000 }
   - echo: Banner shows Finish Update; hello.md is listed as a staged change
       (pre-pull content). Tap Finish Update
-  # Coordinate exception: pull.finishUpdate (proven above) is not in the runner
-  # tree. The hidden waits on the same selectors below prove the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.328
-      y: 0.669
+  - tap:
+      id: pull.finishUpdate
   - tool: await-ui-element
     args:
       condition: hidden
@@ -127,12 +111,8 @@ steps:
   - await: { idle: true }
   - echo: Finish Update done; no changes left. Open the Files tab to read
       notes/hello.md; expect the pulled text Updated remote note.
-  # Coordinate exception: the Files segment has no id and the recorder fell back
-  # to a role-only selector; the folder-row wait below proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.386
-      y: 0.636
+  - tap:
+      id: vault.tab.files
   - tool: await-ui-element
     args:
       condition: visible
@@ -140,12 +120,8 @@ steps:
         text: notes, 1
       timeoutMs: 5000
   - await: { idle: true }
-  # Coordinate exception: folder row has no id (role-only fallback); the
-  # hello.md row wait below proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.213
-      y: 0.762
+  - tap:
+      id: files.item.notes
   - tool: await-ui-element
     args:
       condition: visible
@@ -153,12 +129,8 @@ steps:
         text: hello.md, edited
       timeoutMs: 5000
   - await: { idle: true }
-  # Coordinate exception: file row has no id (role-only fallback); the editor
-  # content wait below proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.238
-      y: 0.225
+  - tap:
+      id: files.item.hello.md
   - tool: await-ui-element
     args:
       condition: text

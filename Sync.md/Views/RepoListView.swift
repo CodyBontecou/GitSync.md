@@ -228,7 +228,7 @@ struct RepoListView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(String(localized: "Use a Personal Access Token"))
-                            .accessibilityIdentifier("home.signInWithToken")
+                            .e2eIdentifier("home.signInWithToken")
 
                             Button {
                                 showAppSettings = true
@@ -241,7 +241,7 @@ struct RepoListView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(String(localized: "App Settings"))
-                            .accessibilityIdentifier("home.appSettings")
+                            .e2eIdentifier("home.appSettings")
                         }
                         .foregroundStyle(Tide.ink)
                     }

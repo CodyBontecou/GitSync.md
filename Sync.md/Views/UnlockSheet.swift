@@ -120,7 +120,7 @@ struct UnlockSheet: View {
                             .contentShape(Rectangle())
                         }
                         .disabled(unlock.isPurchasing || unlock.isRestoring)
-                        .accessibilityIdentifier("unlock.restore")
+                        .e2eIdentifier("unlock.restore")
                         Button {
                             if let url = URL(string: "https://gitsync.md/terms") { openURL(url) }
                         } label: {

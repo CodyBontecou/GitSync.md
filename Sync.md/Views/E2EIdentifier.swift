@@ -18,10 +18,21 @@ extension View {
     /// the plain accessibility identifier.
     func e2eIdentifier(_ identifier: String) -> some View {
         #if DEBUG
-        accessibilityIdentifier(identifier)
-            .background(E2EAnchorView(identifier: identifier).allowsHitTesting(false))
+        accessibilityIdentifier(identifier).e2eAnchor(identifier)
         #else
         accessibilityIdentifier(identifier)
+        #endif
+    }
+
+    /// Only the hidden DEBUG anchor, for a control whose accessibility
+    /// identifier is shared, such as the rows of a list. Does nothing in
+    /// release builds.
+    @ViewBuilder
+    func e2eAnchor(_ identifier: String) -> some View {
+        #if DEBUG
+        background(E2EAnchorView(identifier: identifier).allowsHitTesting(false))
+        #else
+        self
         #endif
     }
 }

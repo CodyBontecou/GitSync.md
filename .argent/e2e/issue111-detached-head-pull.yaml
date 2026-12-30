@@ -26,14 +26,7 @@ steps:
       selector:
         identifier: home.vault.git-tools-fixture
       timeoutMs: 15000
-  # Coordinate exception: the SwiftUI id home.vault.git-tools-fixture is in the
-  # accessibility tree (raw waits above/below use it) but not in the runner's
-  # native tree, so a `tap: { id }` directive cannot resolve it. The fixture row
-  # sits at a fixed spot on the iPhone 17 home list; the next wait proves it opened.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.522
+  - tap: { id: home.vault.git-tools-fixture }
   - tool: await-ui-element
     args:
       condition: visible
@@ -43,12 +36,7 @@ steps:
   - await: { idle: true }
   - echo: Vault open with HEAD detached. Tap Pull. Before the fix the app crashed
       here (LocalGitService.swift:1380); expect a readable detached-HEAD error
-  # Coordinate exception: same tree mismatch for vault.hero.primary (the Pull
-  # button, proven visible above); the following OK/detached-HEAD waits prove the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.512
+  - tap: { id: vault.hero.primary }
   - tool: await-ui-element
     args:
       condition: visible
@@ -63,13 +51,7 @@ steps:
         text: detached HEAD
       timeoutMs: 5000
   - await: { idle: true }
-  # Coordinate exception: the error alert's OK button is only in the
-  # accessibility tree (raw waits before/after see it); a `tap: { text: OK }`
-  # directive resolves against the runner's tree and missed it on replay.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.591
+  - tap: { text: OK }
   - tool: await-ui-element
     args:
       condition: hidden
