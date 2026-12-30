@@ -50,6 +50,7 @@ steps:
   - tool: button
     args:
       button: home
+  - wait: 2500
   - tool: launch-app
     args:
       bundleId: com.bontecou.syncmd.debug
