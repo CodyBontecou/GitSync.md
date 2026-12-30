@@ -125,9 +125,11 @@ object QaFixtures {
                 // Issue #459: sample vault with two changes, a new daily/2026-11-01.md and an edited README.md.
                 // `merge=1` leaves .git/MERGE_HEAD, `layout=split` forces the split-screen board and
                 // `pause=<ms>` shortens the auto-commit pause. Nothing persists the layout or the pause.
+                // Also puts the commit sheet's saved "Push right after" back to its default, on (issue #581).
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
                     .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
                 guideChanged.value += 1
+                com.bontecou.syncmd.storage.CommitSheetPreferences.setPushRightAfter(context, true)
                 val workspace = File(context.filesDir, "sample-workspace")
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
                 val vault = File(workspace, "sample-repository")
