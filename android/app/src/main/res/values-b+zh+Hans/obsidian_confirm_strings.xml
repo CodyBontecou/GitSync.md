@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">连接 Obsidian？</string>
+    <string name="obsidian_confirm_body">Obsidian 库“%1$s”请求通过 GitHub 账号 %3$s 使用仓库“%2$s”。连接会与该库共享此账号的访问权限。仅在由你发起时继续。</string>
+    <string name="obsidian_confirm_unknown">此连接请求与已准备好的库不匹配，无法批准。</string>
+    <string name="obsidian_confirm_connect">连接</string>
+    <string name="obsidian_confirm_cancel">取消</string>
+</resources>

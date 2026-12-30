@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">هل تريد ربط Obsidian؟</string>
+    <string name="obsidian_confirm_body">يطلب مستودع Obsidian «%1$s» استخدام المستودع «%2$s» مع حساب GitHub %3$s. يؤدي الربط إلى مشاركة صلاحيات هذا الحساب مع المستودع. تابع فقط إذا كنت أنت من بدأ ذلك.</string>
+    <string name="obsidian_confirm_unknown">لا يطابق طلب الاتصال هذا مستودعًا جاهزًا، ولا يمكن الموافقة عليه.</string>
+    <string name="obsidian_confirm_connect">ربط</string>
+    <string name="obsidian_confirm_cancel">إلغاء</string>
+</resources>

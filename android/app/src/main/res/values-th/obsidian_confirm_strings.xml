@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">เชื่อมต่อ Obsidian หรือไม่?</string>
+    <string name="obsidian_confirm_body">ห้องนิรภัย Obsidian \"%1$s\" ขอใช้ที่เก็บ \"%2$s\" ด้วยบัญชี GitHub %3$s การเชื่อมต่อจะแชร์สิทธิ์เข้าถึงของบัญชีนั้นกับห้องนิรภัย ดำเนินการต่อเฉพาะเมื่อคุณเป็นผู้เริ่มเอง</string>
+    <string name="obsidian_confirm_unknown">คำขอเชื่อมต่อนี้ไม่ตรงกับห้องนิรภัยที่เตรียมไว้ จึงอนุมัติไม่ได้</string>
+    <string name="obsidian_confirm_connect">เชื่อมต่อ</string>
+    <string name="obsidian_confirm_cancel">ยกเลิก</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Obsidian を接続しますか？</string>
+    <string name="obsidian_confirm_body">Obsidian の保管庫「%1$s」が、GitHub アカウント %3$s でリポジトリ「%2$s」を使おうとしています。接続すると、そのアカウントのアクセス権が保管庫と共有されます。自分で開始した場合のみ続行してください。</string>
+    <string name="obsidian_confirm_unknown">この接続リクエストは準備済みの保管庫と一致しないため、承認できません。</string>
+    <string name="obsidian_confirm_connect">接続</string>
+    <string name="obsidian_confirm_cancel">キャンセル</string>
+</resources>
