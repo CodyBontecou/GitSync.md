@@ -2694,6 +2694,11 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             }
             try git2Check(git_index_read_tree(publicationIndex, remoteTree), context: "Build remote-tree publication index")
             try GitLFSService.recordPointerSizes(repo: repo, index: publicationIndex)
+            // After the publication index was seeded: these details are only
+            // for the checkout below and must not reach the shared index.
+            try Self.matchUntouchedFilesForCheckout(
+                index: checkoutIndex, root: localURL, changedPaths: Set(changedPaths)
+            )
             try indexLock.prepare(index: publicationIndex)
             try git2Check(
                 git_transaction_set_target(refTransaction, localRefName, &remoteOidCopy, nil, "pull: fast-forward"),
@@ -6334,6 +6339,37 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             }
         }
         return paths.sorted()
+    }
+
+    /// Gives a private checkout index the current size and date of every file
+    /// the update leaves alone. A SAFE checkout does nothing to those files
+    /// whatever they contain, but reads one in full when these don't match, as
+    /// they never do for a downloaded LFS file (issue #520). Changed paths are
+    /// left as they are, so checkout still compares their contents.
+    ///
+    /// Never use this on the repository's own index: it would hide edits.
+    static func matchUntouchedFilesForCheckout(
+        index: OpaquePointer?,
+        root: URL,
+        changedPaths: Set<String>
+    ) throws {
+        for position in 0..<git_index_entrycount(index) {
+            guard let entry = git_index_get_byindex(index, position),
+                  let path = entry.pointee.path.map({ String(cString: $0) }),
+                  !changedPaths.contains(path) else { continue }
+            var info = stat()
+            guard lstat(root.path + "/" + path, &info) == 0, info.st_mode & S_IFMT == S_IFREG else { continue }
+            var updated = entry.pointee
+            updated.file_size = UInt32(truncatingIfNeeded: info.st_size)
+            updated.mtime.seconds = Int32(truncatingIfNeeded: info.st_mtimespec.tv_sec)
+            updated.mtime.nanoseconds = UInt32(info.st_mtimespec.tv_nsec)
+            guard updated.file_size != entry.pointee.file_size
+                    || updated.mtime.seconds != entry.pointee.mtime.seconds
+                    || updated.mtime.nanoseconds != entry.pointee.mtime.nanoseconds else { continue }
+            // Same path and stage, so the entry is replaced in place.
+            try git2Check(git_index_add(index, &updated), context: "Match untouched file for checkout")
+        }
+        try git2Check(git_index_write(index), context: "Write private checkout index")
     }
 
     private static func changedPathsBetween(

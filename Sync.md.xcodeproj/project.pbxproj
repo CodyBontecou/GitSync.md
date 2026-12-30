@@ -42,6 +42,7 @@
 		E5235934C5CC32EAA5835203 /* PullScanCancellationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5225934C5CC32EAA5835202 /* PullScanCancellationTests.swift */; };
 		E5235934C5CC32EAA5835205 /* LFSCleanCacheTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5225934C5CC32EAA5835204 /* LFSCleanCacheTests.swift */; };
 		E5235934C5CC32EAA5835207 /* PullIndexDetailsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5225934C5CC32EAA5835206 /* PullIndexDetailsTests.swift */; };
+		E5235934C5CC32EAA5835209 /* PullCheckoutReadsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5225934C5CC32EAA5835208 /* PullCheckoutReadsTests.swift */; };
 		E52155802DE79FF202DCD102 /* GitLFSStandaloneBreadcrumbTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52055802DE79FF202DCD102 /* GitLFSStandaloneBreadcrumbTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -115,6 +116,7 @@
 		E5225934C5CC32EAA5835202 /* PullScanCancellationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PullScanCancellationTests.swift; sourceTree = "<group>"; };
 		E5225934C5CC32EAA5835204 /* LFSCleanCacheTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LFSCleanCacheTests.swift; sourceTree = "<group>"; };
 		E5225934C5CC32EAA5835206 /* PullIndexDetailsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PullIndexDetailsTests.swift; sourceTree = "<group>"; };
+		E5225934C5CC32EAA5835208 /* PullCheckoutReadsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PullCheckoutReadsTests.swift; sourceTree = "<group>"; };
 		E52055802DE79FF202DCD102 /* GitLFSStandaloneBreadcrumbTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitLFSStandaloneBreadcrumbTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -217,6 +219,7 @@
 				E5225934C5CC32EAA5835202 /* PullScanCancellationTests.swift */,
 				E5225934C5CC32EAA5835204 /* LFSCleanCacheTests.swift */,
 				E5225934C5CC32EAA5835206 /* PullIndexDetailsTests.swift */,
+				E5225934C5CC32EAA5835208 /* PullCheckoutReadsTests.swift */,
 				E520FD7E69442EB528D0DCE4 /* PullBreadcrumbLifecycleTests.swift */,
 				E520BBDA90BF5DEDBCEA1335 /* PullBreadcrumbsTests.swift */,
 			);
@@ -502,6 +505,7 @@
 				E5235934C5CC32EAA5835203 /* PullScanCancellationTests.swift in Sources */,
 				E5235934C5CC32EAA5835205 /* LFSCleanCacheTests.swift in Sources */,
 				E5235934C5CC32EAA5835207 /* PullIndexDetailsTests.swift in Sources */,
+				E5235934C5CC32EAA5835209 /* PullCheckoutReadsTests.swift in Sources */,
 				E521FD7E69442EB528D0DCE4 /* PullBreadcrumbLifecycleTests.swift in Sources */,
 				E521BBDA90BF5DEDBCEA1335 /* PullBreadcrumbsTests.swift in Sources */,
 				B6C100000000000000000001 /* BackgroundProcessingSchedulerTests.swift in Sources */,
