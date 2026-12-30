@@ -3,8 +3,6 @@
 # inline error, no global "Error" alert, and the sheet stays open.
 # Prerequisites: DEBUG build of GitSync.md (bontecou.Sync-md) on an iOS
 # simulator, English locale, network optional (a bad token fails offline too).
-# Coordinates are frame centres from `e2e-tree` on an iPhone SE (3rd gen)-size
-# screen; SwiftUI ids are used for waits, taps use the centres.
 # Side effects: `-UITestSkipOnboarding` (DEBUG only) clears the app's sign-in
 # and saved vaults and marks onboarding done. No account or real token is used.
 version: 2
@@ -29,11 +27,8 @@ steps:
         identifier: home.signInWithToken
       timeoutMs: 20000
   - echo: Tap the key button. Expect the token sheet
-  # frame centre of home.signInWithToken
-  - tool: gesture-tap
-    args:
-      x: 0.786
-      y: 0.0955
+  - tap:
+      id: home.signInWithToken
   - tool: await-ui-element
     args:
       condition: visible
@@ -44,11 +39,8 @@ steps:
   - tool: keyboard
     args:
       text: ghp_invalidtokenfortest
-  # frame centre of patSignIn.submit
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.37
+  - tap:
+      id: patSignIn.submit
   - tool: await-ui-element
     args:
       condition: visible

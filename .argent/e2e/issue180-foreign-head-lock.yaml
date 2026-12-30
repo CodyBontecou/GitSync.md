@@ -15,12 +15,7 @@
 # Side effects: resets the fixture area and the app's Documents/git-tools-fixture
 # folder and repo list on the simulator.
 #
-# Coordinate exceptions: SwiftUI ids and labels are in the accessibility tree
-# but not in the simulator runner's native tree (same constraint as
-# issue137-pull-after-remote-stops-tracking.yaml); the recorder's role-only
-# AXScrollArea fallback is not the intended control. Each point is the
-# element's frame centre from `describe` on the iPhone 18 Pro; the wait after
-# each tap proves it. Waits stay raw `tool: await-ui-element` for the same reason.
+# One coordinate exception, explained at its step: the Remove Lock popover.
 version: 2
 requires:
   platform: ios
@@ -46,12 +41,8 @@ steps:
   - script:
       path: scripts/issue180-plant-foreign-head-lock.mjs
   - echo: Open the fixture vault; expect the vault screen
-  # Coordinate exception: the fixture vault row (home.vault.git-tools-fixture,
-  # frame 0.040,0.376,0.920,0.128), the only row on Home.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.44
+  - tap:
+      id: home.vault.git-tools-fixture
   - tool: await-ui-element
     args:
       condition: visible
@@ -62,12 +53,8 @@ steps:
   - echo: 'Vault is 1 to pull with a foreign HEAD.lock. Tap Pull. Expect it to fail
       (after the 3 s retry) with "Could not lock .git/HEAD.lock: the lock file
       already exists"'
-  # Coordinate exception: the hero's Pull button (vault.hero.primary, frame
-  # 0.090,0.434,0.821,0.057); the error wait below proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.462
+  - tap:
+      id: vault.hero.primary
   - tool: await-ui-element
     args:
       condition: visible
@@ -90,12 +77,8 @@ steps:
   - await: { idle: true }
   - echo: Open the Git tab, as the message says; expect the GIT BRANCH LOCKED card
       for HEAD.lock
-  # Coordinate exception: the Git tab button (frame 0.733,0.724,0.217,0.039 with
-  # the Pull failed card shown); the GIT BRANCH LOCKED wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.841
-      y: 0.744
+  - tap:
+      id: vault.tab.git
   - tool: await-ui-element
     args:
       condition: visible
@@ -118,13 +101,8 @@ steps:
   # Readiness: a tap while the list is still settling after the swipe is lost.
   - await: { idle: true }
   - echo: Tap Remove Lock; expect a Remove HEAD.lock? confirmation
-  # Coordinate exception: Remove Lock (gitIndexLock.remove, frame
-  # 0.080,0.958,0.841,0.042, the visible top of the button at the bottom edge
-  # of the screen); the confirmation wait proves it.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.978
+  - tap:
+      id: gitIndexLock.remove
   - tool: await-ui-element
     args:
       condition: visible
@@ -171,12 +149,8 @@ steps:
   - await: { idle: true }
   - echo: Tap Pull again; expect a fast-forward, 0 ahead 0 behind, and no lock files
       or journal left behind
-  # Coordinate exception: the hero's Pull button again (vault.hero.primary,
-  # frame 0.090,0.434,0.821,0.057); the Pulled wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.462
+  - tap:
+      id: vault.hero.primary
   - tool: await-ui-element
     args:
       condition: visible

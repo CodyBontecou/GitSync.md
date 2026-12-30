@@ -4,12 +4,32 @@
 // Simulator only: never point them at a real device or vault.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
-const POINTER = '/tmp/syncmd-uitest-fixtures/git-tools-worktree-path';
+const SHARED = '/tmp/syncmd-uitest-fixtures';
+const POINTER = 'git-tools-worktree-path';
+
+/// Where the app wrote the pointer: the shared /tmp folder or, when another
+/// macOS user owns that folder, the app container's own tmp (the same fallback
+/// as UITestGitFixtures.rootPath). The newest one is the app just launched.
+function pointerFile() {
+  try {
+    fs.accessSync(SHARED, fs.constants.W_OK);
+    return path.join(SHARED, POINTER);
+  } catch {
+    const devices = path.join(os.homedir(), 'Library/Developer/CoreSimulator/Devices');
+    const found = fs
+      .globSync(`*/data/Containers/Data/Application/*/tmp/syncmd-uitest-fixtures/${POINTER}`, { cwd: devices })
+      .map((f) => path.join(devices, f))
+      .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+    if (!found.length) throw new Error(`No fixture pointer in ${SHARED} or any simulator container`);
+    return found[0];
+  }
+}
 
 export function fixtureGitDir() {
-  const worktree = fs.readFileSync(POINTER, 'utf8').trim();
+  const worktree = fs.readFileSync(pointerFile(), 'utf8').trim();
   if (!worktree.includes('/CoreSimulator/Devices/')) {
     throw new Error(`Refusing: ${worktree} is not inside a simulator container`);
   }

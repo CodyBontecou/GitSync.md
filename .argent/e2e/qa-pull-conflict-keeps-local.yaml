@@ -12,8 +12,6 @@
 # same fixture.
 # Side effects: resets /tmp/syncmd-uitest-fixtures and the app's
 # Documents/git-tools-fixture folder and repo list on the simulator.
-# Waits are raw `tool: await-ui-element` steps: these SwiftUI ids/labels are in
-# the accessibility tree but not in the runner's native tree.
 version: 1
 requires:
   platform: ios
@@ -37,12 +35,8 @@ steps:
       timeoutMs: 15000
   - await: { idle: true }
   - echo: Home shows the vault with 1 to pull. Open it; expect the vault screen
-  # Coordinate exception: home.vault.git-tools-fixture (proven above) is not in
-  # the runner tree; it is the only row on Home. vault.title proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.258
-      y: 0.411
+  - tap:
+      id: home.vault.git-tools-fixture
   - tool: await-ui-element
     args:
       condition: visible
@@ -67,12 +61,8 @@ steps:
   - echo: "Baseline proven: 1 to pull, no local changes. Tap Pull; the fixture
       rewrites hello.md during checkout. Acceptance: Working tree needs
       attention naming notes/hello.md as kept; README.md still updated"
-  # Coordinate exception: vault.hero.primary (proven above) is not in the runner
-  # tree; the banner wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.462
+  - tap:
+      id: vault.hero.primary
   - tool: await-ui-element
     args:
       condition: visible
@@ -107,12 +97,8 @@ steps:
   - echo: Toast gone (it covers the file list). Open Files and README.md; expect the
       pulled text Updated remote readme. (the non-conflicting file was still
       written)
-  # Coordinate exception: the Files segment has no id (role-only fallback);
-  # the README row wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.386
-      y: 0.664
+  - tap:
+      id: vault.tab.files
   - tool: await-ui-element
     args:
       condition: visible
@@ -120,12 +106,8 @@ steps:
         text: README.md, edited
       timeoutMs: 5000
   - await: { idle: true, stableFor: 1500, timeout: 9000 }
-  # Coordinate exception: file row has no id (role-only fallback); the editor
-  # content wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.273
-      y: 0.846
+  - tap:
+      id: files.item.README.md
   - tool: await-ui-element
     args:
       condition: text
@@ -145,12 +127,8 @@ steps:
         text: notes, modified
       timeoutMs: 5000
   - await: { idle: true, stableFor: 1500, timeout: 9000 }
-  # Coordinate exception: folder row has no id (role-only fallback); the
-  # hello.md row wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.213
-      y: 0.791
+  - tap:
+      id: files.item.notes
   - tool: await-ui-element
     args:
       condition: visible
@@ -158,12 +136,8 @@ steps:
         text: hello.md, edited
       timeoutMs: 5000
   - await: { idle: true, stableFor: 1500, timeout: 9000 }
-  # Coordinate exception: file row has no id (role-only fallback); the editor
-  # content wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.238
-      y: 0.225
+  - tap:
+      id: files.item.hello.md
   - tool: await-ui-element
     args:
       condition: text
@@ -194,12 +168,8 @@ steps:
       timeoutMs: 5000
   # Banner buttons stay disabled briefly after navigation settles.
   - await: { idle: true, stableFor: 1500, timeout: 9000 }
-  # Coordinate exception: the secondary Pull button has no id (role-only
-  # fallback); the outcome waits prove the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.833
-      y: 0.453
+  - tap:
+      id: vault.hero.secondary
   - tool: await-ui-element
     args:
       condition: visible
