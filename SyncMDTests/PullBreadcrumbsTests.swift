@@ -61,4 +61,37 @@ final class PullBreadcrumbsTests: XCTestCase {
         PullBreadcrumbs.reportInterruptedPulls(fileURL: fileURL, logger: DebugLogger.shared)
         XCTAssertEqual(DebugLogger.shared.entries.count, before)
     }
+
+    func testVitalsFollowMemoryAndAppStateUntilThePullStops() throws {
+        defer { PullBreadcrumbs.setInBackground(false, fileURL: fileURL) }
+        let start = Date(timeIntervalSince1970: 1_000)
+        PullBreadcrumbs.setInBackground(false, fileURL: fileURL, now: start)
+        PullBreadcrumbs.stage("scan", repositoryPath: "/vault/a", fileURL: fileURL, now: start)
+        XCTAssertEqual(PullBreadcrumbs.current(fileURL: fileURL).first?.vitals?.inBackground, false)
+
+        PullBreadcrumbs.setInBackground(true, fileURL: fileURL, now: start.addingTimeInterval(30))
+        let record = try XCTUnwrap(PullBreadcrumbs.current(fileURL: fileURL).first)
+        let vitals = try XCTUnwrap(record.vitals)
+        XCTAssertEqual(record.stage, "scan")
+        XCTAssertEqual(record.date, start, "The stage's own start time is kept")
+        XCTAssertEqual(vitals.date, start.addingTimeInterval(30))
+        XCTAssertTrue(vitals.inBackground)
+        XCTAssertGreaterThan(vitals.memoryMB, 0)
+        XCTAssertGreaterThanOrEqual(vitals.peakMemoryMB, vitals.memoryMB)
+        XCTAssertTrue(PullBreadcrumbs.detail(for: record).contains("in the background"))
+    }
+
+    func testRefreshingVitalsNeverCreatesABreadcrumb() {
+        PullBreadcrumbs.refreshVitals(fileURL: fileURL)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fileURL.path))
+    }
+
+    func testBreadcrumbFromAnOlderBuildStillReads() throws {
+        let old = #"{"/vault/a":{"repositoryPath":"/vault/a","stage":"fetch","date":1000}}"#
+        try Data(old.utf8).write(to: fileURL)
+        let record = try XCTUnwrap(PullBreadcrumbs.takeInterrupted(fileURL: fileURL).first)
+        XCTAssertEqual(record.stage, "fetch")
+        XCTAssertNil(record.vitals)
+        XCTAssertFalse(PullBreadcrumbs.detail(for: record).contains("Memory"))
+    }
 }
