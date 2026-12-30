@@ -1,5 +1,4 @@
 import SwiftUI
-import UniformTypeIdentifiers
 
 /// The one pre-clone screen (Tide): "Checking your vault." → "Your vault is
 /// ready." (or "One thing to fix first.") → `UnlockSheet` while the app is
@@ -72,13 +71,8 @@ struct VaultCheckView: View {
                 clone()
             }
         }
-        .fileImporter(
-            isPresented: $showFolderPicker,
-            allowedContentTypes: [.folder],
-            allowsMultipleSelection: false
-        ) { result in
-            // Cancelling keeps the current destination.
-            guard case .success(let urls) = result, let url = urls.first else { return }
+        // Cancelling the picker keeps the current destination.
+        .folderPicker(isPresented: $showFolderPicker) { url in
             locationError = onChangeLocation?(url)
         }
         .sheet(isPresented: $showUnlock) {
@@ -213,7 +207,7 @@ struct VaultCheckView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(String(localized: "Change where this vault is saved"))
-                .accessibilityIdentifier("vaultCheck.changeLocation")
+                .e2eIdentifier("vaultCheck.changeLocation")
             }
             Text(verbatim: destinationPath)
                 .font(TideFont.mono(12))
@@ -240,7 +234,7 @@ struct VaultCheckView: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier("vaultCheck.chooseObsidianFolder")
+                .e2eIdentifier("vaultCheck.chooseObsidianFolder")
             }
         }
         .padding(.top, 12)
@@ -312,7 +306,7 @@ struct VaultCheckView: View {
                         }
                     }
                 }
-                .accessibilityIdentifier("vaultCheck.clone")
+                .e2eIdentifier("vaultCheck.clone")
                 if !unlock.isUnlocked {
                     Text(String(localized: "One-time purchase. No subscription."))
                         .font(TideFont.sans(13, relativeTo: .footnote))

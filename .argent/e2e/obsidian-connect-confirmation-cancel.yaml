@@ -35,7 +35,7 @@ steps:
   - await: { idle: true }
   - echo: Cancel; expect no response file and no callback
   - tap: { text: Cancel, within: { text: Connect Obsidian? } }
-  - await: { hidden: { text: Connect Obsidian? } }
+  - await: { hidden: { text: "Connect Obsidian?" } }
   - await: { idle: true }
   - tool: await-ui-element
     args:

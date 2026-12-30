@@ -364,6 +364,15 @@ struct RepoPickerView: View {
         }
     }
 
+    /// DEBUG e2e: show the vault check even when unlocked (no purchase needed).
+    private var alwaysShowsVaultCheck: Bool {
+        #if DEBUG
+        UITestDestinationFixture.alwaysShowsVaultCheck
+        #else
+        false
+        #endif
+    }
+
     /// `emphasized` rows (notes-like repos) get the filled ink Clone pill.
     private func repoRow(_ repo: GitHubRepo, isAdded: Bool, emphasized: Bool = false) -> some View {
         let isCloningThis = cloning?.name == repo.name && cloning?.finished == false
@@ -372,7 +381,7 @@ struct RepoPickerView: View {
             // send it through the form instead of cloning inline.
             if isAdded {
                 customize(repo)
-            } else if unlock.isUnlocked {
+            } else if unlock.isUnlocked && !alwaysShowsVaultCheck {
                 cloneDirectly(repo)
             } else {
                 checkThenClone(repo)
@@ -421,6 +430,7 @@ struct RepoPickerView: View {
         }
         .buttonStyle(.plain)
         .disabled(isCloneBlocked)
+        .e2eIdentifier("repoPicker.repo.\(repo.name)")
         .contextMenu {
             Button {
                 customize(repo)

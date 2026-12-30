@@ -817,21 +817,24 @@ final class AppState {
     /// previous location when access to the folder can't be saved.
     @discardableResult
     func setDefaultSaveLocation(_ url: URL) -> Bool {
-        guard url.startAccessingSecurityScopedResource() else { return false }
+        // Folders inside the app's own container need no security scope.
+        let scoped = url.startAccessingSecurityScopedResource()
+        let homePath = Self.canonicalFilePath(for: URL(fileURLWithPath: NSHomeDirectory()))
+        guard scoped || Self.canonicalFilePath(for: url).hasPrefix(homePath + "/") else { return false }
 
         guard let bookmark = try? url.bookmarkData(
             options: [],
             includingResourceValuesForKeys: nil,
             relativeTo: nil
         ) else {
-            url.stopAccessingSecurityScopedResource()
+            if scoped { url.stopAccessingSecurityScopedResource() }
             return false
         }
 
         clearDefaultSaveLocation()
         defaultSaveLocationBookmarkData = bookmark
         resolvedDefaultSaveURL = url
-        defaultSaveAccessingScope = true
+        defaultSaveAccessingScope = scoped
         saveGlobalSettings()
         return true
     }

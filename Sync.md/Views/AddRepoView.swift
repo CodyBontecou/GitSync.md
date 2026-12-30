@@ -155,6 +155,12 @@ struct AddRepoView: View {
                    ProcessInfo.processInfo.arguments[i + 1] == "addRepo" {
                     showManualEntry = true
                 }
+                // Destination e2e: `-UITestOpen addRepoPicker` opens the GitHub picker.
+                if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-UITestOpen"),
+                   i + 1 < ProcessInfo.processInfo.arguments.count,
+                   ProcessInfo.processInfo.arguments[i + 1] == "addRepoPicker" {
+                    showRepoPicker = true
+                }
                 #endif
                 if deviceKey == nil { deviceKey = DeviceSSHKeyService.load() }
                 if authorName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -418,7 +424,7 @@ struct AddRepoView: View {
         }
         .buttonStyle(.plain)
         .padding(.horizontal, Tide.gutter)
-        .accessibilityIdentifier("addRepository.pickFromGitHub")
+        .e2eIdentifier("addRepository.pickFromGitHub")
     }
 
     private var gitHubRepoSummary: String {
@@ -586,6 +592,7 @@ struct AddRepoView: View {
                 .addVaultFieldChrome(focused: remoteURLFocused)
                 .padding(.horizontal, Tide.gutter)
                 .accessibilityLabel(String(localized: "Repository URL"))
+                .e2eIdentifier("addRepository.remoteURL")
                 .onChange(of: selectedRepoURL) { _, newValue in
                     if let parsed = GitRemoteURL.parse(newValue) {
                         applyDefaultFolderName(parsed.repoName)
@@ -1091,7 +1098,7 @@ struct AddRepoView: View {
         ) {
             addAndClone()
         }
-        .accessibilityIdentifier("addRepository.addAndClone")
+        .e2eIdentifier("addRepository.addAndClone")
     }
 
     /// "Files › On My iPhone › GitSync.md › notes".

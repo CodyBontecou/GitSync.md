@@ -85,14 +85,8 @@ struct SetupView: View {
             } message: {
                 Text(state.lastError ?? String(localized: "Unknown error"))
             }
-            .fileImporter(
-                isPresented: $showFolderPicker,
-                allowedContentTypes: [.folder],
-                allowsMultipleSelection: false
-            ) { result in
-                if case .success(let urls) = result, let url = urls.first {
-                    handlePickedFolder(url)
-                }
+            .folderPicker(isPresented: $showFolderPicker) { url in
+                handlePickedFolder(url)
             }
             .onAppear {
                 milestones.recordStep(showSaveLocationStep ? .saveLocation : .otherWays)

@@ -1,0 +1,74 @@
+# First-run save-location step (issue #583). Expects: the step asks "Where do
+# your notes live?", offers "Choose Obsidian folder" and "Keep in GitSync.md"
+# with the Obsidian help line, and "Keep in GitSync.md" finishes the first run
+# on the empty Home.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR, English
+# locale. Nothing else: no account, network or purchase.
+# Side effects: `-UITestDestinationFixture first-run` resets the app's saved
+# sign-in, vaults, onboarding flags and default save location on every launch
+# and opens straight on the save-location step.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch on the first-run save-location step
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestDestinationFixture
+          - first-run
+          - -UITestFullAccess
+          - locked
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Where do your notes live?"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Using Obsidian? Choose its folder so your vault shows up there."
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Pick the Obsidian folder itself, not a vault inside it."
+      timeoutMs: 10000
+  - await: { visible: { id: setup.chooseObsidianFolder } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Choose Obsidian folder"
+      timeoutMs: 10000
+  - await: { visible: { id: setup.keepInApp } }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Keep in GitSync.md"
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "No Obsidian folder? Open Obsidian, create a vault with iCloud off, then come back."
+      timeoutMs: 10000
+  - echo: Keep in GitSync.md finishes the first run on the empty Home
+  - tap: { id: setup.keepInApp }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Connect your GitHub"
+      timeoutMs: 15000
+  - await: { hidden: { id: setup.keepInApp } }

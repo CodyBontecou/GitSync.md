@@ -100,6 +100,7 @@ struct Sync_mdApp: App {
             // A fresh sim would otherwise show What's New over the screen under test.
             AppReleaseNotes.markCurrentVersionAsSeen(defaults: defaults)
         }
+        UITestDestinationFixture.prepareBeforeLaunch()
         UITestBackgroundSyncFixture.applyRunsIfRequested()
         #endif
         #if DEBUG

@@ -287,7 +287,7 @@ struct RepoListView: View {
                 let args = ProcessInfo.processInfo.arguments
                 if let i = args.firstIndex(of: "-UITestOpen"), i + 1 < args.count {
                     if args[i + 1] == "settings" { showAppSettings = true }
-                    if args[i + 1] == "addRepo" { showAddRepo = true }
+                    if args[i + 1] == "addRepo" || args[i + 1] == "addRepoPicker" { showAddRepo = true }
                 }
                 guard MarketingCapture.isActive,
                       !MarketingCaptureCoordinator.shared.hasStarted else { return }
