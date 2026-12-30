@@ -2303,6 +2303,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
 
             // Edits to files the incoming commits stop tracking don't block:
             // the fast-forward carries them over as ignored files (issue #137).
+            PullBreadcrumbs.stage("scan", repositoryPath: path)
             let hasLocalChanges = try Self.hasBlockingLocalChanges(
                 repo: repo, localOID: localOidPtr, remoteOID: remoteOidPtr
             )
@@ -2310,6 +2311,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             // so the user is offered Finish Update instead of commit/discard.
             let pendingCheckout = hasLocalChanges ? (try? PendingCheckoutInspector.inspect(repo: repo)) : nil
 
+            PullBreadcrumbs.stage("compare", repositoryPath: path)
             var ahead: Int = 0
             var behind: Int = 0
             try git2Check(
