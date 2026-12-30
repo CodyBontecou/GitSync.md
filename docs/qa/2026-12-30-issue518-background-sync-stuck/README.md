@@ -1,6 +1,6 @@
 ---
 status: active
-covers: [issue#518]
+covers: [pr#595, issue#518]
 tested: 5a264726bf2414ea41bafeaf5aede0f287b11893
 updated: 2026-12-30
 ---
