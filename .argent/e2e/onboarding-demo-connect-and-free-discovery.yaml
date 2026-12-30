@@ -2,11 +2,12 @@
 # demo keep a visible way to a real vault, and the unlock is no longer asked
 # for just to open "Find clones" or "Publish a folder".
 # Expects: demo Home shows the "Ready for your own notes?" card; its button
-# leaves the demo for the welcome screen; "Continue without GitHub" + "Skip
-# for Now" lands on an empty Home with the "Connect your GitHub" card; while
+# leaves the demo for the welcome screen; "Continue without GitHub" + "Keep
+# in GitSync.md" lands on an empty Home with the "Connect your GitHub" card; while
 # locked, Find clones and Publish an existing folder open without the unlock
 # sheet; the add-vault button reads "Check your vault" (the locked label),
-# which proves the install was locked for the two checks above.
+# which proves the install was locked for the two checks above; the vault check
+# for octocat/Hello-World then offers "Clone vault" into GitSync.md.
 # Prerequisites: a FRESH install (uninstall first) of a DEBUG build on an iOS
 # simulator, English locale, network access (parses the public
 # octocat/Hello-World URL; nothing is cloned). Recorded on iPhone 18 Pro.
@@ -78,14 +79,13 @@ steps:
     args:
       condition: visible
       selector:
-        text: Skip for Now
+        text: Keep in GitSync.md
       timeoutMs: 10000
   - await: { idle: true }
-  - echo: On save location. Tap Skip for Now. Expect the empty Home with the
+  - echo: On save location. Tap Keep in GitSync.md. Expect the empty Home with the
       signed-out Connect your GitHub card
-  - tap: # "Skip for Now" frame centre
-      x: 0.5
-      y: 0.589
+  - tap:
+      id: setup.keepInApp
   - tool: await-ui-element
     args:
       condition: visible
@@ -188,3 +188,25 @@ steps:
       textMatch: equals
       timeoutMs: 10000
   - await: { idle: true }
+  - echo: Open the vault check for the public repo. The first run finished with
+      Keep in GitSync.md, so the destination is GitSync.md's own folder:
+      expect the button "Clone vault" (not "Clone into Obsidian") and the path
+      Files › … › GitSync.md › Hello-World. Needs network; nothing is cloned.
+  - tap:
+      id: addRepository.addAndClone
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.clone
+      expectedText: Clone vault
+      textMatch: contains
+      timeoutMs: 30000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.destination
+      expectedText: GitSync.md › Hello-World
+      textMatch: contains
+      timeoutMs: 10000

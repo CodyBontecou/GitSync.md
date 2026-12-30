@@ -813,10 +813,11 @@ final class AppState {
 
     // MARK: - Default Save Location
 
-    func setDefaultSaveLocation(_ url: URL) {
-        clearDefaultSaveLocation()
-
-        guard url.startAccessingSecurityScopedResource() else { return }
+    /// Saves `url` as the default save location. Returns `false` and keeps the
+    /// previous location when access to the folder can't be saved.
+    @discardableResult
+    func setDefaultSaveLocation(_ url: URL) -> Bool {
+        guard url.startAccessingSecurityScopedResource() else { return false }
 
         guard let bookmark = try? url.bookmarkData(
             options: [],
@@ -824,13 +825,15 @@ final class AppState {
             relativeTo: nil
         ) else {
             url.stopAccessingSecurityScopedResource()
-            return
+            return false
         }
 
+        clearDefaultSaveLocation()
         defaultSaveLocationBookmarkData = bookmark
         resolvedDefaultSaveURL = url
         defaultSaveAccessingScope = true
         saveGlobalSettings()
+        return true
     }
 
     func clearDefaultSaveLocation() {

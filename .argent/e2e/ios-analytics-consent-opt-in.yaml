@@ -64,13 +64,11 @@ steps:
     args:
       condition: visible
       selector:
-        text: Skip for Now
+        text: Keep in GitSync.md
       timeoutMs: 10000
-  - echo: On save location. Tap Skip for Now. Expect the empty Home
-  # Coordinate tap: frame centre of "Skip for Now" (button has no id).
+  - echo: On save location. Tap Keep in GitSync.md. Expect the empty Home
   - tap:
-      x: 0.5
-      y: 0.708
+      id: setup.keepInApp
   - tool: await-ui-element
     args:
       condition: visible

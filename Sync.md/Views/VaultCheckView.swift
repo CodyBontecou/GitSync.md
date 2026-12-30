@@ -1,12 +1,18 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// The one pre-clone screen (Tide): "Checking your vault." → "Your vault is
 /// ready." (or "One thing to fix first.") → `UnlockSheet` while the app is
 /// locked → clone. Nothing is downloaded until `onClone` runs.
 struct VaultCheckView: View {
     @State var preflight: VaultPreflight
+    /// Where the clone goes: the parent folder's kind and label.
+    let destination: CloneDestination
     /// "Files › On My iPhone › Obsidian › notes".
-    let destination: String
+    let destinationPath: String
+    /// A new parent folder from the picker. Returns an inline message when the
+    /// choice couldn't be saved (the old destination stays), `nil` on success.
+    var onChangeLocation: ((URL) -> String?)? = nil
     /// Long-press "Customize before cloning" (the GitHub picker). The
     /// presenter closes this screen.
     var onCustomize: (() -> Void)? = nil
@@ -20,6 +26,8 @@ struct VaultCheckView: View {
     @Environment(\.openURL) private var openURL
     @State private var showUnlock = false
     @State private var didClone = false
+    @State private var showFolderPicker = false
+    @State private var locationError: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -31,7 +39,7 @@ struct VaultCheckView: View {
                         .padding(.top, 10)
 
                     if preflight.phase == .ready {
-                        VaultCheckRail()
+                        VaultCheckRail(toObsidian: destination.kind == .obsidian)
                             .padding(.horizontal, 20)
                             .padding(.top, 22)
                     }
@@ -64,6 +72,15 @@ struct VaultCheckView: View {
                 clone()
             }
         }
+        .fileImporter(
+            isPresented: $showFolderPicker,
+            allowedContentTypes: [.folder],
+            allowsMultipleSelection: false
+        ) { result in
+            // Cancelling keeps the current destination.
+            guard case .success(let urls) = result, let url = urls.first else { return }
+            locationError = onChangeLocation?(url)
+        }
         .sheet(isPresented: $showUnlock) {
             UnlockSheet(context: .vaultCheck, vaultName: preflight.target.name, stamp: unlockStamp) {
                 clone()
@@ -93,7 +110,7 @@ struct VaultCheckView: View {
         case .ready:
             return preflight.acceptedReadOnly
                 ? String(localized: "It will clone read-only. You can pull, but pushes will be refused.")
-                : String(localized: "Everything checks out. One clone and Obsidian opens it with history intact.")
+                : readyText
         case .blocked(.readOnly):
             return String(localized: "GitSync.md can read this repo but can’t push to it. Ask the owner for write access, then check again.")
         case .blocked(.connection(let reason)):
@@ -103,12 +120,14 @@ struct VaultCheckView: View {
         }
     }
 
-    private var isObsidianDestination: Bool {
-        destination.localizedCaseInsensitiveContains("Obsidian")
+    private var readyText: String {
+        destination.kind == .obsidian
+            ? String(localized: "Everything checks out. One clone and Obsidian opens it with history intact.")
+            : String(localized: "Everything checks out. Your notes and their full history will be saved in the folder below.")
     }
 
     private var cloneTitle: String {
-        isObsidianDestination ? String(localized: "Clone into Obsidian") : String(localized: "Clone vault")
+        destination.kind == .obsidian ? String(localized: "Clone into Obsidian") : String(localized: "Clone vault")
     }
 
     private var unlockStamp: String {
@@ -170,17 +189,61 @@ struct VaultCheckView: View {
                 }
 
                 if preflight.phase == .ready {
-                    VStack(alignment: .leading, spacing: 4) {
-                        TideSectionLabel(title: String(localized: "Clones to"))
-                        Text(verbatim: destination)
-                            .font(TideFont.mono(12))
-                            .foregroundStyle(Tide.ink)
-                            .lineLimit(2)
-                    }
-                    .padding(.top, 12)
+                    clonesToSection
                 }
             }
         }
+    }
+
+    private var suggestsObsidianFolder: Bool {
+        destination.kind == .appFolder && preflight.facts?.hasObsidianFolder == true
+    }
+
+    private var clonesToSection: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .center, spacing: 8) {
+                TideSectionLabel(title: String(localized: "Clones to"))
+                Spacer(minLength: 8)
+                Button { showFolderPicker = true } label: {
+                    Text(String(localized: "Change"))
+                        .font(TideFont.sans(13, .medium, relativeTo: .footnote))
+                        .foregroundStyle(Tide.behind)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(String(localized: "Change where this vault is saved"))
+                .accessibilityIdentifier("vaultCheck.changeLocation")
+            }
+            Text(verbatim: destinationPath)
+                .font(TideFont.mono(12))
+                .foregroundStyle(Tide.ink)
+                .lineLimit(4)
+                .truncationMode(.middle)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("vaultCheck.destination")
+            if let locationError {
+                TideInlineWarning(text: locationError)
+                    .padding(.top, 4)
+            }
+            if suggestsObsidianFolder {
+                Text(String(localized: "To open this vault in Obsidian, save it in Obsidian’s folder."))
+                    .font(TideFont.sans(13, relativeTo: .footnote))
+                    .foregroundStyle(Tide.inkMid)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 4)
+                Button { showFolderPicker = true } label: {
+                    Text(String(localized: "Choose Obsidian folder"))
+                        .font(TideFont.sans(13, .medium, relativeTo: .footnote))
+                        .foregroundStyle(Tide.behind)
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("vaultCheck.chooseObsidianFolder")
+            }
+        }
+        .padding(.top, 12)
     }
 
     @ViewBuilder private var statePill: some View {
@@ -470,12 +533,19 @@ private struct VaultCheckPill: View {
 /// GitHub on the left, Obsidian on the right, remote commits waiting at the
 /// sync point. Same vocabulary as `SyncRail`.
 private struct VaultCheckRail: View {
+    /// Names Obsidian only when the clone really lands in Obsidian's folder.
+    let toObsidian: Bool
+
+    private var endName: String {
+        toObsidian ? "Obsidian" : String(localized: "this iPhone").forThisDevice
+    }
+
     var body: some View {
         VStack(spacing: 8) {
             HStack {
                 Text(verbatim: "GitHub")
                 Spacer()
-                Text(verbatim: "Obsidian")
+                Text(verbatim: endName)
             }
             .font(TideFont.mono(11))
             .foregroundStyle(Tide.inkFaint)
@@ -497,6 +567,6 @@ private struct VaultCheckRail: View {
             .background(Rectangle().fill(Tide.line).frame(height: 1))
         }
         .accessibilityElement()
-        .accessibilityLabel(String(localized: "Commits on GitHub, ready to come down to Obsidian"))
+        .accessibilityLabel(String(localized: "Commits on GitHub, ready to come down to \(endName)"))
     }
 }
