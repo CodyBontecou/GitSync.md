@@ -138,7 +138,16 @@ class ObsidianConnections @Inject constructor(@ApplicationContext context: Conte
         }
         return recovered
     }
-    suspend fun handle(incoming: ObsidianIncoming): String {
+    /** What the confirmation dialog shows. [recipient] fingerprints recipient.json as it was when the dialog opened. */
+    data class Preview(val vault: String, val repository: String, val account: String, val recipient: String?)
+    fun preview(incoming: ObsidianIncoming): Preview {
+        val selected = read()[incoming.repoID] ?: error("Unknown connection")
+        val account = auth.accountSummary(selected.account)
+        return Preview(incoming.vault, File(selected.path).name, account?.login ?: account?.name ?: selected.account, recipientFingerprint(selected.path))
+    }
+    private fun recipientFingerprint(path: String) = handoff.recipientFingerprint(path)
+    /** Call only after the user approved [incoming]; a changed recipient.json since [Preview] is rejected. */
+    suspend fun handle(incoming: ObsidianIncoming, expectedRecipient: String? = null, checkRecipient: Boolean = false): String {
         val selected = read()[incoming.repoID] ?: error("Unknown connection")
         return RepositoryOperationCoordinator.withRepository(selected.path) {
             require(read()[incoming.repoID] == selected)
@@ -155,7 +164,7 @@ class ObsidianConnections @Inject constructor(@ApplicationContext context: Conte
                 val author = if (!plan.name.isNullOrBlank() || !plan.email.isNullOrBlank()) RepositoryIdentity.validated(plan.name.orEmpty(), plan.email.orEmpty())
                     else RepositoryIdentity.validated(fallback.first, fallback.second)
                 val coroutine = currentCoroutineContext()
-                handoff.respond(binding.path, binding.request, "x-access-token", access.token, author) {
+                handoff.respond(binding.path, binding.request, "x-access-token", access.token, author, expectedRecipient, checkRecipient) {
                     coroutine.ensureActive()
                     val latest = access(binding.path); requireCurrent(binding, latest)
                     require(latest.token == access.token)

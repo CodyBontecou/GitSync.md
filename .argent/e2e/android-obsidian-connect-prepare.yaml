@@ -1,0 +1,33 @@
+# Android: a syncmd://obsidian/prepare link asks first too. The "Connect Obsidian?" dialog appears and
+# the connection is not renewed (no prepared notice) until Connect is tapped; then the Obsidian screen
+# reports the connection prepared. No response.json is written by a prepare request.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only
+# links syncmd://qa-fixture/obsidian-seed and obsidian-link (debug/ObsidianQaFixture.kt) set up a
+# synthetic signed-in account and an app-owned vault with a prepared Obsidian connection, then deliver
+# the real syncmd://obsidian link through MainActivity's link handler. The open-url steps are this
+# setup, not navigation. Debug builds show a corner label qa-response:absent|present for the vault's
+# response.json, because the runner cannot read files.
+# Side effects: replaces the debug app's files/qa-obsidian vault, its synthetic sign-in and its Obsidian
+# connection. No real account, repository or token.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-seed
+  - await: { idle: true }
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-link?kind=prepare
+  - echo: Expect the confirmation first
+  - await: { visible: { text: Connect Obsidian? }, timeout: 20000 }
+  - assert: { visible: { text: { matches: ".*fixture-owner.*" } } }
+  - assert: { visible: { text: "qa-response:absent" } }
+  - assert: { hidden: { id: obsidian-notice } }
+  - echo: Connect. Expect the prepared notice and still no response.json
+  - tap: { text: { equals: Connect } }
+  - await: { hidden: { text: Connect Obsidian? }, timeout: 10000 }
+  - await: { visible: { id: obsidian-notice }, timeout: 20000 }
+  - assert: { visible: { text: "qa-response:absent" } }

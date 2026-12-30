@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Kết nối Obsidian?</string>
+    <string name="obsidian_confirm_body">Kho Obsidian \"%1$s\" muốn dùng kho lưu trữ \"%2$s\" với tài khoản GitHub %3$s. Kết nối sẽ chia sẻ quyền truy cập của tài khoản đó với kho. Chỉ tiếp tục nếu chính bạn đã bắt đầu việc này.</string>
+    <string name="obsidian_confirm_unknown">Yêu cầu kết nối này không khớp với kho đã chuẩn bị nên không thể phê duyệt.</string>
+    <string name="obsidian_confirm_connect">Kết nối</string>
+    <string name="obsidian_confirm_cancel">Hủy</string>
+</resources>

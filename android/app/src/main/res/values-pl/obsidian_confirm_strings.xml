@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Połączyć Obsidian?</string>
+    <string name="obsidian_confirm_body">Skarbiec Obsidian „%1$s” prosi o użycie repozytorium „%2$s” z kontem GitHub %3$s. Połączenie udostępnia dostęp tego konta skarbcowi. Kontynuuj tylko wtedy, gdy sam to zainicjowałeś.</string>
+    <string name="obsidian_confirm_unknown">To żądanie połączenia nie pasuje do przygotowanego skarbca i nie można go zatwierdzić.</string>
+    <string name="obsidian_confirm_connect">Połącz</string>
+    <string name="obsidian_confirm_cancel">Anuluj</string>
+</resources>

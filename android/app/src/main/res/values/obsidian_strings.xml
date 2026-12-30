@@ -4,4 +4,9 @@
     <string name="obsidian_interrupted">Connection stopped. No request will replay automatically. Prepare a new connection before retrying in Obsidian.</string>
     <string name="obsidian_return">Return to Obsidian</string>
     <string name="obsidian_forgotten">Future handoffs are disabled. Prepare a new connection to reconnect this folder.</string>
+    <string name="obsidian_confirm_title">Connect Obsidian?</string>
+    <string name="obsidian_confirm_body">Obsidian vault \"%1$s\" is asking to use the repository \"%2$s\" with the GitHub account %3$s. Connecting shares that account\'s access with the vault. Only continue if you started this.</string>
+    <string name="obsidian_confirm_unknown">This connection request does not match a prepared vault. It cannot be approved.</string>
+    <string name="obsidian_confirm_connect">Connect</string>
+    <string name="obsidian_confirm_cancel">Cancel</string>
 </resources>

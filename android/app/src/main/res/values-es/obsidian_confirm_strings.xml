@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">¿Conectar Obsidian?</string>
+    <string name="obsidian_confirm_body">La bóveda de Obsidian «%1$s» solicita usar el repositorio «%2$s» con la cuenta de GitHub %3$s. Conectar comparte el acceso de esa cuenta con la bóveda. Continúa solo si lo iniciaste tú.</string>
+    <string name="obsidian_confirm_unknown">Esta solicitud de conexión no coincide con una bóveda preparada y no se puede aprobar.</string>
+    <string name="obsidian_confirm_connect">Conectar</string>
+    <string name="obsidian_confirm_cancel">Cancelar</string>
+</resources>
