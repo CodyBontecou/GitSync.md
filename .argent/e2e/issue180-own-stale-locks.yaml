@@ -14,13 +14,6 @@
 # outside a simulator container.
 # Side effects: resets the fixture area and the app's Documents/git-tools-fixture
 # folder and repo list on the simulator.
-#
-# Coordinate exceptions: SwiftUI ids and labels are in the accessibility tree
-# but not in the simulator runner's native tree (same constraint as
-# issue180-foreign-head-lock.yaml); the recorder's role-only AXScrollArea
-# fallback is not the intended control. Each point is the element's frame
-# centre from `describe` on the iPhone 18 Pro; the wait after each tap proves
-# it. Waits stay raw `tool: await-ui-element` for the same reason.
 version: 2
 requires:
   platform: ios
@@ -47,12 +40,8 @@ steps:
   - script:
       path: scripts/issue180-plant-own-stale-locks.mjs
   - echo: Open the fixture vault; expect the vault screen, still 1 to pull
-  # Coordinate exception: the fixture vault row (home.vault.git-tools-fixture,
-  # frame 0.040,0.376,0.920,0.128), the only row on Home.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.44
+  - tap:
+      id: home.vault.git-tools-fixture
   - tool: await-ui-element
     args:
       condition: visible
@@ -62,12 +51,8 @@ steps:
   - await: { idle: true }
   - echo: Tap Pull. Expect the app to clear its own leftover locks and fast-forward,
       with no lock error
-  # Coordinate exception: the hero's Pull button (vault.hero.primary, frame
-  # 0.090,0.434,0.821,0.057); the Pulled wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.462
+  - tap:
+      id: vault.hero.primary
   - tool: await-ui-element
     args:
       condition: visible

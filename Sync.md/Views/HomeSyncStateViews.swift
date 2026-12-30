@@ -360,7 +360,7 @@ struct SignInExpiredHomeView: View {
             }
             .buttonStyle(.plain)
             .disabled(isSigningIn)
-            .accessibilityIdentifier("home.signInExpired.usePAT")
+            .e2eIdentifier("home.signInExpired.usePAT")
         }
         .sheet(isPresented: $showPATSheet) {
             PATSignInSheet { token in await state.reauthenticateWithPAT(token: token) }

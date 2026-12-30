@@ -39,11 +39,8 @@ steps:
       timeoutMs: 5000
   - await: { idle: true, stableFor: 1000, timeout: 8000 }
   - echo: Tap Use a Personal Access Token. Expect the token sheet
-  # frame centre of home.signInExpired.usePAT
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.465
+  - tap:
+      id: home.signInExpired.usePAT
   - tool: await-ui-element
     args:
       condition: visible
@@ -54,11 +51,8 @@ steps:
   - tool: keyboard
     args:
       text: ghp_invalidtokenfortest
-  # frame centre of patSignIn.submit
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.37
+  - tap:
+      id: patSignIn.submit
   - tool: await-ui-element
     args:
       condition: visible
@@ -79,11 +73,8 @@ steps:
         identifier: patSignIn.token
       timeoutMs: 3000
   - echo: Cancel the sheet. Expect the paused card to remain
-  # frame centre of the sheet Cancel button
-  - tool: gesture-tap
-    args:
-      x: 0.147
-      y: 0.115
+  - tap:
+      id: patSignIn.cancel
   - tool: await-ui-element
     args:
       condition: hidden
