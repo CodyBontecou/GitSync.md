@@ -1,6 +1,7 @@
 import Foundation
 import Darwin
 import Clibgit2
+import Clibgit2Sys
 import libgit2
 
 // MARK: - Models
@@ -57,7 +58,7 @@ enum VaultInsightsError: LocalizedError {
 /// Read-only libgit2 queries backing the Home / Vault / History / Git tab
 /// insights. Every function is synchronous; callers run them off the main actor.
 enum VaultInsightsService {
-    private static let initializeLibrary: Void = { _ = git_libgit2_init() }()
+    private static let initializeLibrary: Void = { _ = clibgit2_init() }()
 
     // MARK: Meta
 
