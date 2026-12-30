@@ -1,0 +1,73 @@
+# Android: a syncmd://obsidian/connect link that the user does not approve shares nothing.
+# Cancel, dismissing the dialog (Back) and sending the app to the background each drop the request:
+# response.json is never written and Obsidian is not opened. A second link sent while the dialog is
+# open does not replace the first: approving afterwards completes the first (connect) request.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only
+# links syncmd://qa-fixture/obsidian-seed and obsidian-link (debug/ObsidianQaFixture.kt) set up a
+# synthetic signed-in account and an app-owned vault with a prepared Obsidian connection, then deliver
+# the real syncmd://obsidian link through MainActivity's link handler. The open-url steps are this
+# setup, not navigation. Debug builds show a corner label qa-response:absent|present for the vault's
+# response.json, because the runner cannot read files.
+# Side effects: replaces the debug app's files/qa-obsidian vault, its synthetic sign-in and its Obsidian
+# connection. No real account, repository or token.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-seed
+  - await: { idle: true }
+  - echo: Cancel. Expect the dialog gone, no response.json and no Return to Obsidian
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-link?kind=connect
+  - await: { visible: { text: Connect Obsidian? }, timeout: 20000 }
+  - assert: { visible: { text: "qa-response:absent" } }
+  - tap: { text: { equals: Cancel } }
+  - await: { hidden: { text: Connect Obsidian? }, timeout: 10000 }
+  - await: { visible: { text: "qa-response:absent" }, timeout: 10000 }
+  - assert: { hidden: { id: obsidian-return } }
+  - assert: { hidden: { id: obsidian-notice } }
+  - echo: Dismiss with Back. Expect the same
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-link?kind=connect
+  - await: { visible: { text: Connect Obsidian? }, timeout: 20000 }
+  - tool: button
+    args:
+      button: back
+  - await: { hidden: { text: Connect Obsidian? }, timeout: 10000 }
+  - await: { visible: { text: "qa-response:absent" }, timeout: 10000 }
+  - assert: { hidden: { id: obsidian-return } }
+  - assert: { hidden: { id: obsidian-notice } }
+  - echo: Send the app to the background. Expect the request dropped when it comes back
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-link?kind=connect
+  - await: { visible: { text: Connect Obsidian? }, timeout: 20000 }
+  - tool: button
+    args:
+      button: home
+  - tool: launch-app
+    args:
+      bundleId: com.bontecou.syncmd.debug
+  - await: { visible: { text: "qa-response:absent" }, timeout: 20000 }
+  - await: { hidden: { text: Connect Obsidian? }, timeout: 10000 }
+  - assert: { hidden: { id: obsidian-return } }
+  - echo: A second link while the dialog is open. Expect the first request to stay and win
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-link?kind=connect
+  - await: { visible: { text: Connect Obsidian? }, timeout: 20000 }
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-link?kind=prepare
+  - await: { idle: true }
+  - await: { visible: { text: Connect Obsidian? }, timeout: 10000 }
+  - assert: { visible: { text: "qa-response:absent" } }
+  - tap: { text: { equals: Connect } }
+  - echo: The connect request was approved, so response.json exists (a prepare request never writes it)
+  - await: { visible: { text: "qa-response:present" }, timeout: 20000 }
+  - await: { hidden: { text: Connect Obsidian? }, timeout: 10000 }

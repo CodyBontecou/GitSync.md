@@ -145,18 +145,13 @@ class ObsidianConnections @Inject constructor(@ApplicationContext context: Conte
         val account = auth.accountSummary(selected.account)
         return Preview(incoming.vault, File(selected.path).name, account?.login ?: account?.name ?: selected.account, recipientFingerprint(selected.path))
     }
-    private fun recipientFingerprint(path: String): String? {
-        val file = File(path, ".git/gitsync-obsidian/recipient.json")
-        if (!file.isFile) return null
-        return java.security.MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
-    }
+    private fun recipientFingerprint(path: String) = handoff.recipientFingerprint(path)
     /** Call only after the user approved [incoming]; a changed recipient.json since [Preview] is rejected. */
     suspend fun handle(incoming: ObsidianIncoming, expectedRecipient: String? = null, checkRecipient: Boolean = false): String {
         val selected = read()[incoming.repoID] ?: error("Unknown connection")
         return RepositoryOperationCoordinator.withRepository(selected.path) {
             require(read()[incoming.repoID] == selected)
             requireCurrent(selected, access(selected.path))
-            if (checkRecipient) require(recipientFingerprint(selected.path) == expectedRecipient) { "The recipient changed after the request was shown" }
             if (incoming.prepare) {
                 val request = prepareLocked(selected.path, selected)
                 incoming.destination("prepared", request.requestID)
@@ -169,7 +164,7 @@ class ObsidianConnections @Inject constructor(@ApplicationContext context: Conte
                 val author = if (!plan.name.isNullOrBlank() || !plan.email.isNullOrBlank()) RepositoryIdentity.validated(plan.name.orEmpty(), plan.email.orEmpty())
                     else RepositoryIdentity.validated(fallback.first, fallback.second)
                 val coroutine = currentCoroutineContext()
-                handoff.respond(binding.path, binding.request, "x-access-token", access.token, author) {
+                handoff.respond(binding.path, binding.request, "x-access-token", access.token, author, expectedRecipient, checkRecipient) {
                     coroutine.ensureActive()
                     val latest = access(binding.path); requireCurrent(binding, latest)
                     require(latest.token == access.token)

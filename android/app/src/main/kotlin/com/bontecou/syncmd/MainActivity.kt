@@ -26,6 +26,10 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var authManager: GitHubAuthManager
     @Inject
+    lateinit var obsidianConnections: com.bontecou.syncmd.obsidian.ObsidianConnections
+    @Inject
+    lateinit var repositoryCredentials: com.bontecou.syncmd.security.RepositoryCredentialStore
+    @Inject
     lateinit var appUnlock: com.bontecou.syncmd.billing.AppUnlock
     @Inject
     lateinit var syncRunner: com.bontecou.syncmd.sync.VaultSyncRunner
@@ -43,7 +47,7 @@ class MainActivity : ComponentActivity() {
         handleCallbackIntent(intent, savedInstanceState == null)
         handleObsidianIntent(intent, savedInstanceState == null)
         handlePushLinkIntent(intent, savedInstanceState == null)
-        if (savedInstanceState == null) com.bontecou.syncmd.debug.QaFixtures.handle(this, intent)
+        if (savedInstanceState == null) debugFixtures(intent)
         // Play's in-app review, for user-started moments only (see review/ReviewPrompts).
         com.bontecou.syncmd.review.ReviewPrompts.shared?.let { prompts ->
             com.bontecou.syncmd.review.ReviewPromptHost(this, prompts,
@@ -75,6 +79,12 @@ class MainActivity : ComponentActivity() {
         handleCallbackIntent(intent, true)
         handleObsidianIntent(intent, true)
         handlePushLinkIntent(intent, true)
+        debugFixtures(intent)
+    }
+    private fun debugFixtures(intent: Intent?) {
+        // Debug builds only: the Obsidian fixture links are consumed here, the rest go to QaFixtures.
+        if (com.bontecou.syncmd.debug.ObsidianQaFixture.handle(this, intent, obsidianConnections, authManager, repositoryCredentials) {
+                link -> handleObsidianIntent(link, true) }) return
         com.bontecou.syncmd.debug.QaFixtures.handle(this, intent)
     }
     override fun onStop() {

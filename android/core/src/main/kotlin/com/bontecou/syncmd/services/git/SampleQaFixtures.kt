@@ -93,4 +93,16 @@ object SampleQaFixtures {
     fun markMergeInProgress(working: File) {
         Git.open(working).use { git -> File(working, ".git/MERGE_HEAD").writeText(git.repository.resolve("HEAD").name + "\n") }
     }
+
+    /** Obsidian connection QA: a one-commit repository whose origin is a GitHub URL (never contacted). */
+    fun createObsidianVault(root: File, remote: String) {
+        Git.init().setDirectory(root).setInitialBranch("main").call().use { git ->
+            // Set explicitly so JGit never resolves a default email through a hostname lookup (main thread).
+            git.repository.config.apply { setString("user", null, "name", "Fixture"); setString("user", null, "email", "fixture@example.invalid"); save() }
+            File(root, "note.md").writeText("Keep this note\n"); git.add().addFilepattern(".").call()
+            git.commit().setMessage("Initial").setAuthor("Fixture", "fixture@example.invalid")
+                .setCommitter("Fixture", "fixture@example.invalid").setSign(false).call()
+            git.repository.config.apply { setString("remote", "origin", "url", remote); save() }
+        }
+    }
 }

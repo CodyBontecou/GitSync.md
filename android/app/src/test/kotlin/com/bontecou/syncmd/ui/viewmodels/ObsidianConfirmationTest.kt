@@ -59,7 +59,7 @@ class ObsidianConfirmationTest {
         runBlocking { verify(connections).handle(eq(first), anyOrNull(), any()) }
     }
     @Test fun unknownConnectionCannotBeApproved() {
-        whenever(connections.preview(any())).thenThrow(IllegalStateException("Unknown connection"))
+        doThrow(IllegalStateException("Unknown connection")).whenever(connections).preview(any())
         model.offer(link()); model.approve()
         runBlocking { verify(connections, never()).handle(any(), anyOrNull(), any()) }
     }
