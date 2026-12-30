@@ -1,16 +1,14 @@
 # QA (issue #130): while a pull is unfinished (pre-pull files still staged),
 # Commit & push must be refused with an explanation instead of committing the
 # old file over HEAD and pushing a silent revert of the incoming change.
-# Prerequisites: DEBUG build of GitSync.md on an iOS simulator (iPhone 18 Pro
-# layout). `-UITestGitToolsFixture stale-worktree` rebuilds a local-only vault on
+# Prerequisites: DEBUG build of GitSync.md on an iOS simulator.
+# `-UITestGitToolsFixture stale-worktree` rebuilds a local-only vault on
 # every launch (file:// remote under /tmp/syncmd-uitest-fixtures): refs/heads/main
 # moved to origin/main, index and files still at the base commit. No network,
 # accounts or personal data. Deterministic: each run starts from the same fixture.
 # Side effects: resets /tmp/syncmd-uitest-fixtures and the app's
 # Documents/git-tools-fixture folder and repo list on the simulator. The refused
 # commit creates nothing (verified host-side with git log during authoring).
-# Waits are raw `tool: await-ui-element` steps: these SwiftUI ids/labels are in
-# the accessibility tree but not in the runner's native tree.
 version: 1
 requires:
   platform: ios
@@ -33,12 +31,7 @@ steps:
       timeoutMs: 15000
   - await: { idle: true }
   - echo: Open the fixture vault; expect the vault screen
-  # Coordinate exception: home.vault.git-tools-fixture (proven above) is not in
-  # the runner tree; it is the only row on Home. vault.title proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.233
-      y: 0.35
+  - tap: { id: home.vault.git-tools-fixture }
   - tool: await-ui-element
     args:
       condition: visible
@@ -55,12 +48,7 @@ steps:
       timeoutMs: 5000
   - echo: Pull; expect Pull didn't finish and the hero offering Commit and push (the
       risky action)
-  # Coordinate exception: vault.hero.primary (proven above) is not in the runner
-  # tree; the Finish Update wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.462
+  - tap: { id: vault.hero.primary }
   - tool: await-ui-element
     args:
       condition: visible
@@ -79,12 +67,7 @@ steps:
   - echo: "Tap Commit and push while the pull is unfinished. Acceptance: the commit
       is refused with a didn't finish updating explanation (committing would
       revert the incoming change)"
-  # Coordinate exception: vault.hero.primary now reads Commit & push (proven
-  # above) and is not in the runner tree; commitSheet.title proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.412
-      y: 0.453
+  - tap: { id: vault.hero.primary }
   - tool: await-ui-element
     args:
       condition: visible
@@ -92,12 +75,7 @@ steps:
         identifier: commitSheet.title
       timeoutMs: 5000
   - await: { idle: true }
-  # Coordinate exception: commitSheet.commit is not in the runner tree (the
-  # recorder kept the point); the refusal text below proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.917
+  - tap: { id: commitSheet.commit }
   - tool: await-ui-element
     args:
       condition: visible
@@ -115,12 +93,7 @@ steps:
   - await: { idle: true }
   - echo: Commit refused. Dismiss the alert and cancel the sheet; expect the vault
       with Finish Update still offered and hello.md still an uncommitted change
-  # Coordinate exception: the alert's OK button is only in the accessibility tree
-  # (same as issue111-detached-head-pull); the hidden wait proves the tap.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.591
+  - tap: { text: OK }
   - tool: await-ui-element
     args:
       condition: hidden
@@ -128,14 +101,7 @@ steps:
         text: OK
         role: button
       timeoutMs: 5000
-  # Coordinate exception: the sheet's Cancel has no id; the recorder derived
-  # `id: chevron.backward`, which is the vault's Back button behind the sheet.
-  # The hidden commitSheet.title wait proves the sheet closed, and the
-  # pull.finishUpdate wait (vault-only) proves the app stayed on the vault.
-  - tool: gesture-tap
-    args:
-      x: 0.109
-      y: 0.107
+  - tap: { id: commitSheet.cancel }
   - tool: await-ui-element
     args:
       condition: hidden
