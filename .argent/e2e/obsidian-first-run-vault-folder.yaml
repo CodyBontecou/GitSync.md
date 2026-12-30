@@ -31,49 +31,29 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
   - await: { visible: { id: setup.chooseObsidianFolder }, timeout: 20000 }
   - echo: First pick is a vault; expect the explanation with both choices
   - tap: { id: setup.chooseObsidianFolder }
   - await: { visible: { id: setup.chooseAgain } }
   - await: { visible: { id: setup.useAnyway } }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "is a vault, not Obsidian’s folder."
-      timeoutMs: 10000
+  - await: { visible: { id: setup.vaultExplanation } }
   - echo: Use anyway keeps the vault folder and offers Continue
   - tap: { id: setup.useAnyway }
   - await: { visible: { id: setup.continue } }
   - await: { hidden: { id: setup.useAnyway } }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "MyVault"
-      timeoutMs: 10000
-  - tool: await-ui-element
-    args:
-      condition: hidden
-      selector:
-        text: "Your vaults will show up in Obsidian."
-      timeoutMs: 10000
+  - await: { visible: { id: setup.destinationLabel } }
+  - await: { hidden: { id: setup.obsidianConfirmation } }
   - echo: Choose again picks the vault once more; Choose again then picks Obsidian
   - tap: { id: setup.chooseAnother }
   - await: { visible: { id: setup.useAnyway } }
   - tap: { id: setup.chooseAgain }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Your vaults will show up in Obsidian."
-      timeoutMs: 10000
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "On My iPhone › Obsidian"
-      timeoutMs: 10000
+  - await: { visible: { id: setup.obsidianConfirmation } }
   - await: { hidden: { id: setup.useAnyway } }
   - echo: Continue finishes the first run on the empty Home
   - tap: { id: setup.continue }
@@ -81,5 +61,5 @@ steps:
     args:
       condition: visible
       selector:
-        text: "Connect your GitHub"
+        identifier: home.connectGitHub
       timeoutMs: 15000

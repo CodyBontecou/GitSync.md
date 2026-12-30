@@ -317,6 +317,7 @@ struct SetupView: View {
                 subtitle: String(localized: "Using Obsidian? Choose its folder so your vault shows up there."),
                 size: 38
             )
+            .e2eIdentifier("setup.heading")
             .padding(.top, 18)
 
             saveLocationBody
@@ -340,6 +341,7 @@ struct SetupView: View {
                 .font(TideFont.sans(13, relativeTo: .footnote))
                 .foregroundStyle(Tide.inkMid)
                 .fixedSize(horizontal: false, vertical: true)
+                .e2eIdentifier("setup.hint")
                 .padding(.horizontal, Tide.gutter)
 
             if let saveLocationError {
@@ -364,6 +366,7 @@ struct SetupView: View {
                 .font(TideFont.sans(13, relativeTo: .footnote))
                 .foregroundStyle(Tide.inkFaint)
                 .fixedSize(horizontal: false, vertical: true)
+                .e2eIdentifier("setup.helpLine")
                 .padding(.horizontal, Tide.gutter)
                 .padding(.top, 14)
         }
@@ -395,6 +398,7 @@ struct SetupView: View {
                             .font(TideFont.sans(16, .semibold, relativeTo: .body))
                             .foregroundStyle(Tide.ink)
                             .fixedSize(horizontal: false, vertical: true)
+                            .e2eIdentifier("setup.destinationLabel")
                         Text(verbatim: url.path)
                             .font(TideFont.mono(11))
                             .foregroundStyle(Tide.inkFaint)
@@ -412,6 +416,7 @@ struct SetupView: View {
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                             .padding(.top, 2)
+                            .e2eIdentifier("setup.obsidianConfirmation")
                         }
                     }
                     Spacer(minLength: 0)
@@ -440,6 +445,7 @@ struct SetupView: View {
                             .font(TideFont.sans(16, .semibold, relativeTo: .body))
                             .foregroundStyle(Tide.ink)
                             .fixedSize(horizontal: false, vertical: true)
+                            .e2eIdentifier("setup.vaultExplanation")
                         Text(String(localized: "It already holds an .obsidian folder. Obsidian lists vaults that sit inside its own folder, so choose that folder instead."))
                             .font(TideFont.sans(13, relativeTo: .footnote))
                             .foregroundStyle(Tide.inkMid)

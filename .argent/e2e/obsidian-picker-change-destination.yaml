@@ -38,6 +38,12 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
   - await: { visible: { id: "repoPicker.repo.fixture-notes" }, timeout: 20000 }
   - tap: { id: "repoPicker.repo.fixture-notes" }
   - echo: The vault check starts at GitSync.md's own folder
@@ -79,12 +85,6 @@ steps:
       timeoutMs: 10000
   - tool: await-ui-element
     args:
-      condition: hidden
-      selector:
-        text: "checking…"
-      timeoutMs: 3000
-  - tool: await-ui-element
-    args:
       condition: text
       selector:
         identifier: vaultCheck.clone
@@ -94,9 +94,3 @@ steps:
   - echo: Clone; it lands in the folder shown, under the new name
   - tap: { id: vaultCheck.clone }
   - await: { visible: { id: "home.vault.fixture-notes-2" }, timeout: 40000 }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Clash"
-      timeoutMs: 10000

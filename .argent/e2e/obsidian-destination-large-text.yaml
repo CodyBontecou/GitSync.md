@@ -35,32 +35,22 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Where do your notes live?"
-      timeoutMs: 20000
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
+  - await: { visible: { id: setup.heading }, timeout: 20000 }
   - scroll-to: { target: { id: setup.chooseObsidianFolder } }
   - await: { visible: { id: setup.chooseObsidianFolder } }
   - scroll-to: { target: { id: setup.keepInApp } }
   - await: { visible: { id: setup.keepInApp } }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Keep in GitSync.md"
-      timeoutMs: 10000
   - scroll-to: { target: { id: setup.chooseObsidianFolder } }
   - echo: Pick the long folder; its path wraps and Continue stays reachable
   - tap: { id: setup.chooseObsidianFolder }
   - scroll-to: { target: { id: setup.continue } }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "A-very-long-folder-name-for-checking-how-long-paths-wrap-at-the-largest-text-size"
-      timeoutMs: 10000
+  - await: { visible: { id: setup.destinationLabel } }
   - assert: { visible: { id: setup.continue } }
   - echo: Vault check at the largest text size, with the long folder as the destination
   - launch:
@@ -83,6 +73,12 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
   - await: { visible: { id: "repoPicker.repo.fixture-notes" }, timeout: 20000 }
   - tap: { id: "repoPicker.repo.fixture-notes" }
   - tool: await-ui-element

@@ -25,50 +25,23 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Where do your notes live?"
-      timeoutMs: 20000
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Using Obsidian? Choose its folder so your vault shows up there."
-      timeoutMs: 10000
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Pick the Obsidian folder itself, not a vault inside it."
-      timeoutMs: 10000
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
+  - await: { visible: { id: setup.heading }, timeout: 20000 }
+  - await: { visible: { id: setup.hint } }
   - await: { visible: { id: setup.chooseObsidianFolder } }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Choose Obsidian folder"
-      timeoutMs: 10000
   - await: { visible: { id: setup.keepInApp } }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Keep in GitSync.md"
-      timeoutMs: 10000
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "No Obsidian folder? Open Obsidian, create a vault with iCloud off, then come back."
-      timeoutMs: 10000
+  - await: { visible: { id: setup.helpLine } }
   - echo: Keep in GitSync.md finishes the first run on the empty Home
   - tap: { id: setup.keepInApp }
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        text: "Connect your GitHub"
+        identifier: home.connectGitHub
       timeoutMs: 15000
   - await: { hidden: { id: setup.keepInApp } }

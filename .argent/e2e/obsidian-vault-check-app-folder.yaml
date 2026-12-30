@@ -27,6 +27,12 @@ steps:
           - (en)
           - -AppleLocale
           - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
   - await: { visible: { id: setup.keepInApp }, timeout: 20000 }
   - tap: { id: setup.keepInApp }
   - echo: Home opens the add-vault form; enter the public repo
@@ -58,12 +64,6 @@ steps:
       textMatch: contains
       timeoutMs: 10000
   - assert: { visible: { id: vaultCheck.changeLocation } }
-  - tool: await-ui-element
-    args:
-      condition: visible
-      selector:
-        text: "Change"
-      timeoutMs: 10000
   - tool: await-ui-element
     args:
       condition: hidden
