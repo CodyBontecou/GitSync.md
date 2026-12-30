@@ -103,7 +103,7 @@ export class FcmSender {
         data: { type: "gitsync.push.v1", repo: notification.repo, branch: notification.branch, hint: notification.hint,
           ...(notification.head ? { head: notification.head } : {}), title: notification.title, body: notification.body },
         android: { priority: "HIGH", ttl: "3600s", collapse_key: notification.collapseId,
-          restricted_package_name: notification.environment === "development" ? "md.gitsync.md.debug" : "md.gitsync.md" },
+          restricted_package_name: notification.environment === "development" ? "com.bontecou.syncmd.debug" : "com.bontecou.syncmd" },
       } }),
     });
     const data = object(await boundedJSON(response));

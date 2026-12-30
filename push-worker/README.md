@@ -163,7 +163,8 @@ webhook shares one OAuth exchange across its fan-out. Responses are bounded,
 redirects are refused, and failures never log provider response bodies or tokens.
 Only typed UNREGISTERED responses prune an Android registration; permission,
 project, payload and transient failures preserve opt-in for a later retry.
-Package restrictions separate md.gitsync.md and md.gitsync.md.debug delivery.
+Package restrictions separate com.bontecou.syncmd and com.bontecou.syncmd.debug delivery
+(the Android applicationId and its .debug suffix; the pre-1.1.0 md.gitsync.md id is not sent to).
 Data-only hints carry no Git credentials and trigger Android's own visible
 notification and durable pull-only worker. The hint SHA is metadata, never an
 authoritative checkout target. FCM delivery remains best effort; notification
