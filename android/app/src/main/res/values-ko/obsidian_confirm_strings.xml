@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Obsidian을 연결할까요?</string>
+    <string name="obsidian_confirm_body">Obsidian 보관함 \"%1$s\"이(가) GitHub 계정 %3$s(으)로 저장소 \"%2$s\"을(를) 사용하려고 합니다. 연결하면 해당 계정의 액세스 권한이 보관함과 공유됩니다. 직접 시작한 경우에만 계속하세요.</string>
+    <string name="obsidian_confirm_unknown">이 연결 요청은 준비된 보관함과 일치하지 않아 승인할 수 없습니다.</string>
+    <string name="obsidian_confirm_connect">연결</string>
+    <string name="obsidian_confirm_cancel">취소</string>
+</resources>

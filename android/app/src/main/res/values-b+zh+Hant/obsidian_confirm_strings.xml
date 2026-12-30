@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">連接 Obsidian？</string>
+    <string name="obsidian_confirm_body">Obsidian 庫「%1$s」要求透過 GitHub 帳號 %3$s 使用儲存庫「%2$s」。連接會與該庫共用此帳號的存取權限。僅在由你發起時繼續。</string>
+    <string name="obsidian_confirm_unknown">此連接要求與已準備好的庫不符，無法核准。</string>
+    <string name="obsidian_confirm_connect">連接</string>
+    <string name="obsidian_confirm_cancel">取消</string>
+</resources>

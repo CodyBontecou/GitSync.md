@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Koble til Obsidian?</string>
+    <string name="obsidian_confirm_body">Obsidian-hvelvet «%1$s» ber om å bruke depotet «%2$s» med GitHub-kontoen %3$s. Tilkobling deler kontoens tilgang med hvelvet. Fortsett bare hvis du startet dette selv.</string>
+    <string name="obsidian_confirm_unknown">Denne tilkoblingsforespørselen samsvarer ikke med et forberedt hvelv og kan ikke godkjennes.</string>
+    <string name="obsidian_confirm_connect">Koble til</string>
+    <string name="obsidian_confirm_cancel">Avbryt</string>
+</resources>

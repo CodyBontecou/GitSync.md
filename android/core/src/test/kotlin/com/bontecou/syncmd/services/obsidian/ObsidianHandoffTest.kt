@@ -154,6 +154,29 @@ class ObsidianHandoffTest {
         assertTrue(runCatching { service.finishPreparation(root.path, plan) }.isFailure)
         assertEquals(first, ObsidianHandoff.parseRequest(artifact("request").readText()))
     }
+    @Test fun aRecipientChangedAfterTheRequestWasShownIsRejectedAndNothingIsWritten() {
+        val request = request(); recipient(request)
+        val shown = service.recipientFingerprint(root.path)
+        assertNotNull(shown)
+        assertFalse(artifact("response").exists())
+        recipient(request) // a different public key replaces the one the user was shown
+        var authorized = false
+        assertTrue(runCatching { service.respond(root.path, request, "user", "fixture", "Author" to "a@example.invalid", shown, true) { authorized = true } }.isFailure)
+        assertFalse(authorized); assertFalse(artifact("response").exists())
+    }
+    @Test fun anUnchangedRecipientIsAcceptedOnlyWhenApprovedAndAnAbsentOneIsRejected() {
+        val request = request()
+        assertNull(service.recipientFingerprint(root.path))
+        recipient(request)
+        val shown = service.recipientFingerprint(root.path)
+        assertFalse(artifact("response").exists()) // viewing or cancelling never writes a response
+        service.respond(root.path, request, "user", "fixture", "Author" to "a@example.invalid", shown, true) {}
+        assertTrue(artifact("response").isFile)
+        artifact("response").delete()
+        // The recipient file did not exist when the request was shown.
+        assertTrue(runCatching { service.respond(root.path, request, "user", "fixture", "Author" to "a@example.invalid", null, true) {} }.isFailure)
+        assertFalse(artifact("response").exists())
+    }
     @Test fun envelopeDecryptsWithIndependentHkdfAndAuthenticatesTheRequest() {
         val request = request(); val pair = recipient(request); var authorized = false
         service.respond(root.path, request, "x-access-token", "synthetic-obsidian-token", "東京 Fixture" to "fixture@example.invalid") { authorized = true }

@@ -1,0 +1,38 @@
+# Android: a syncmd://obsidian/connect link only asks. It shows "Connect Obsidian?" naming the
+# vault, the repository and the GitHub account, and nothing is shared (no response.json, no
+# return to Obsidian) until Connect is tapped. Connect then writes response.json once and offers
+# Return to Obsidian.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The
+# debug-only link syncmd://qa-fixture/obsidian-seed (debug/ObsidianQaFixture.kt) finishes
+# onboarding, signs a synthetic account in, creates an app-owned vault with a github.com origin
+# (never contacted), prepares its Obsidian connection and writes a recipient.json. The
+# obsidian-link fixture then delivers the real syncmd://obsidian/connect link through
+# MainActivity's own link handler. The open-url steps are this setup, not navigation. In debug
+# builds a small corner label reads qa-response:absent or qa-response:present for the vault's
+# response.json, since the runner cannot read files.
+# Side effects: replaces the debug app's files/qa-obsidian vault, its synthetic sign-in and its
+# Obsidian connection. No real account, repository or token.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-seed
+  - await: { idle: true }
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/obsidian-link?kind=connect
+  - echo: Expect the confirmation, naming the vault, the repository and the account
+  - await: { visible: { text: Connect Obsidian? }, timeout: 20000 }
+  - assert: { visible: { text: { matches: ".*fixture-owner.*" } } }
+  - assert: { visible: { text: { matches: ".*Notes.*" } } }
+  - echo: Nothing is shared yet. No response.json, and no Return to Obsidian
+  - assert: { visible: { text: "qa-response:absent" } }
+  - assert: { hidden: { id: obsidian-return } }
+  - echo: Connect. Expect response.json written and the Return to Obsidian action
+  - tap: { text: { equals: Connect } }
+  - await: { visible: { text: "qa-response:present" }, timeout: 20000 }
+  - await: { hidden: { text: Connect Obsidian? }, timeout: 10000 }
+  - await: { visible: { id: obsidian-return }, timeout: 20000 }

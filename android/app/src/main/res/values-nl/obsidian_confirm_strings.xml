@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Obsidian koppelen?</string>
+    <string name="obsidian_confirm_body">De Obsidian-kluis \"%1$s\" vraagt om repository \"%2$s\" te gebruiken met GitHub-account %3$s. Koppelen deelt de toegang van dat account met de kluis. Ga alleen door als je dit zelf hebt gestart.</string>
+    <string name="obsidian_confirm_unknown">Dit koppelverzoek komt niet overeen met een voorbereide kluis en kan niet worden goedgekeurd.</string>
+    <string name="obsidian_confirm_connect">Koppelen</string>
+    <string name="obsidian_confirm_cancel">Annuleren</string>
+</resources>

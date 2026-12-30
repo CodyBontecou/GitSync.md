@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Forbind Obsidian?</string>
+    <string name="obsidian_confirm_body">Obsidian-vaulten \"%1$s\" vil bruge repositoriet \"%2$s\" med GitHub-kontoen %3$s. Forbindelsen deler kontoens adgang med vaulten. Fortsæt kun, hvis du selv startede dette.</string>
+    <string name="obsidian_confirm_unknown">Denne forbindelsesanmodning passer ikke til en forberedt vault og kan ikke godkendes.</string>
+    <string name="obsidian_confirm_connect">Forbind</string>
+    <string name="obsidian_confirm_cancel">Annuller</string>
+</resources>

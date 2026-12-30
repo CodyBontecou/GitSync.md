@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Connecter Obsidian ?</string>
+    <string name="obsidian_confirm_body">Le coffre Obsidian « %1$s » demande à utiliser le dépôt « %2$s » avec le compte GitHub %3$s. La connexion partage l’accès de ce compte avec le coffre. Continuez uniquement si vous êtes à l’origine de cette demande.</string>
+    <string name="obsidian_confirm_unknown">Cette demande de connexion ne correspond à aucun coffre préparé et ne peut pas être approuvée.</string>
+    <string name="obsidian_confirm_connect">Connecter</string>
+    <string name="obsidian_confirm_cancel">Annuler</string>
+</resources>

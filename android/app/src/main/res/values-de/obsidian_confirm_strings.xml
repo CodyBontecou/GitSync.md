@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Obsidian verbinden?</string>
+    <string name="obsidian_confirm_body">Der Obsidian-Vault „%1$s“ möchte das Repository „%2$s“ mit dem GitHub-Konto %3$s nutzen. Beim Verbinden wird der Zugriff dieses Kontos mit dem Vault geteilt. Fahre nur fort, wenn du das selbst gestartet hast.</string>
+    <string name="obsidian_confirm_unknown">Diese Verbindungsanfrage passt zu keinem vorbereiteten Vault und kann nicht bestätigt werden.</string>
+    <string name="obsidian_confirm_connect">Verbinden</string>
+    <string name="obsidian_confirm_cancel">Abbrechen</string>
+</resources>
