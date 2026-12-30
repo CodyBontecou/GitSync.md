@@ -3,6 +3,7 @@ import UniformTypeIdentifiers
 
 struct VaultView: View {
     @Environment(AppState.self) private var state
+    @Environment(PremiumRuntime.self) private var premiumRuntime: PremiumRuntime?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     let repoID: UUID
@@ -399,7 +400,11 @@ struct VaultView: View {
                        !(state.conflictSessionByRepo[repoID].map { $0.isActive && !$0.hasConflicts } ?? false) {
                         pullOutcomeBanner(outcome)
                     }
-                    if FeatureFlags.gitSyncAssistEnabled, repo.assist.enabled || repo.assist.health.kind != .never {
+                    if FeatureFlags.gitSyncAssistEnabled, repo.isCloned, !repo.assist.excludedFromAutomaticSync,
+                       let premiumRuntime, premiumRuntime.automaticSyncPausedAfterCrash {
+                        // Nothing runs while paused, so an older result would mislead.
+                        backgroundSyncPausedCard(premiumRuntime)
+                    } else if FeatureFlags.gitSyncAssistEnabled, repo.assist.enabled || repo.assist.health.kind != .never {
                         assistHealthCard(repo.assist.health)
                     }
                     if let result = callbackResult {
@@ -933,12 +938,26 @@ struct VaultView: View {
         )
     }
 
+    private func backgroundSyncPausedCard(_ runtime: PremiumRuntime) -> some View {
+        tideBanner(
+            icon: "pause.circle.fill",
+            tint: Tide.ahead,
+            title: String(localized: "Automatic sync paused"),
+            message: String(localized: "GitSync.md stopped unexpectedly during the last automatic sync, so automatic sync is paused. Pull a vault yourself to see what went wrong, then resume automatic sync or turn off Background Sync.")
+        ) {
+            bannerButton(String(localized: "Resume Automatic Sync"), tint: Tide.ahead) {
+                Task { await runtime.resumeAutomaticSyncAfterCrash() }
+            }
+            .e2eIdentifier("vault.resumeAutomaticSync")
+        }
+    }
+
     private func assistHealthLabel(_ health: RepoAssistHealth) -> String {
         switch health.kind {
         case .never: String(localized: "Waiting for first wake")
         case .updated: String(localized: "Fast-forwarded")
         case .upToDate: String(localized: "Up to date")
-        case .deferred: String(localized: "Deferred by policy")
+        case .deferred: String(localized: "Deferred")
         case .attention: String(localized: "Attention required")
         case .failed: String(localized: "Last attempt failed")
         }

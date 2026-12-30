@@ -346128,6 +346128,314 @@
           }
         }
       }
+    },
+    "iOS stopped the last sync before it finished. Open GitSync.md to let it finish.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقف iOS المزامنة الأخيرة قبل أن تنتهي. افتح GitSync.md لإكمالها."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS stoppede den seneste synkronisering, før den var færdig. Åbn GitSync.md for at lade den blive færdig."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS hat die letzte Synchronisierung gestoppt, bevor sie fertig war. Öffne GitSync.md, damit sie abgeschlossen wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS detuvo la última sincronización antes de que terminara. Abre GitSync.md para que se complete."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS pysäytti viimeisimmän synkronoinnin ennen kuin se valmistui. Avaa GitSync.md, jotta se voi valmistua."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS a arrêté la dernière synchronisation avant la fin. Ouvrez GitSync.md pour la terminer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS עצר את הסנכרון האחרון לפני שהסתיים. יש לפתוח את GitSync.md כדי להשלים אותו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ने पिछला सिंक पूरा होने से पहले रोक दिया। इसे पूरा करने के लिए GitSync.md खोलें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az iOS leállította a legutóbbi szinkronizálást, mielőtt befejeződött volna. Nyisd meg a GitSync.md appot a befejezéshez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS menghentikan sinkronisasi terakhir sebelum selesai. Buka GitSync.md untuk menyelesaikannya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS ha interrotto l’ultima sincronizzazione prima che finisse. Apri GitSync.md per completarla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前回の同期は完了前に iOS によって停止されました。GitSync.md を開くと同期を完了できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 동기화가 끝나기 전에 iOS가 중단했습니다. 동기화를 완료하려면 GitSync.md를 여세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS stoppet den siste synkroniseringen før den var ferdig. Åpne GitSync.md for å la den bli ferdig."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS heeft de laatste synchronisatie gestopt voordat die klaar was. Open GitSync.md om die af te ronden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS zatrzymał ostatnią synchronizację przed jej ukończeniem. Otwórz GitSync.md, aby ją dokończyć."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O iOS interrompeu a última sincronização antes de ela terminar. Abra o GitSync.md para concluí-la."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS остановила последнюю синхронизацию до её завершения. Откройте GitSync.md, чтобы завершить её."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS stoppade den senaste synkroniseringen innan den var klar. Öppna GitSync.md så att den kan slutföras."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS หยุดการซิงค์ครั้งล่าสุดก่อนที่จะเสร็จสิ้น เปิด GitSync.md เพื่อซิงค์ให้เสร็จ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS son eşitlemeyi tamamlanmadan durdurdu. Tamamlanması için GitSync.md uygulamasını açın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS зупинила останню синхронізацію до її завершення. Відкрийте GitSync.md, щоб завершити її."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS đã dừng lần đồng bộ gần nhất trước khi hoàn tất. Mở GitSync.md để hoàn tất đồng bộ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 在上次同步完成前将其停止。打开 GitSync.md 以完成同步。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 在上次同步完成前將其停止。打開 GitSync.md 以完成同步。"
+          }
+        }
+      }
+    },
+    "The remote has new commits, but “Pull remote changes” is off in Background Sync. Turn it on, or pull this vault yourself.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توجد commits جديدة على remote، لكن خيار «سحب تغييرات remote» متوقف في Background Sync. فعّله، أو نفّذ pull لهذه الخزانة بنفسك."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der er nye commits på remote, men “Pull remote-ændringer” er slået fra i Background Sync. Slå det til, eller pull selv denne vault."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Remote gibt es neue Commits, aber „Remote-Änderungen pullen“ ist im Hintergrund-Sync deaktiviert. Aktiviere die Option oder pulle diesen Vault selbst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay commits nuevos en el remoto, pero «Hacer pull de los cambios remotos» está desactivado en Background Sync. Actívalo o haz pull de esta bóveda manualmente."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remotessa on uusia committeja, mutta ”Pullaa remoten muutokset” on pois päältä Background Syncissä. Ota se käyttöön tai pullaa tämä holvi itse."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il y a de nouveaux commits sur le dépôt distant, mais « Récupérer les modifications distantes » est désactivé dans Background Sync. Activez cette option ou faites vous-même un pull de ce coffre."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש commits חדשים ב־remote, אבל האפשרות ”משיכת שינויים מה־remote“ כבויה ב־Background Sync. אפשר להפעיל אותה או לבצע pull לכספת הזו ידנית."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remote पर नए commits हैं, लेकिन Background Sync में “remote बदलावों को pull करें” बंद है। इसे चालू करें या इस वॉल्ट को खुद pull करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Új commitok vannak a remote-on, de a „Távoli módosítások pullolása” ki van kapcsolva a Background Syncben. Kapcsold be, vagy pullold ezt a széfet saját magad."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ada commit baru di remote, tetapi “Pull perubahan remote” nonaktif di Background Sync. Aktifkan, atau pull vault ini sendiri."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ci sono nuovi commit sul remote, ma “Esegui il pull delle modifiche remote” è disattivato in Background Sync. Attivalo oppure esegui tu il pull di questo vault."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リモートに新しいコミットがありますが、Background Syncの「リモートの変更を pull」がオフです。オンにするか、この保管庫 を手動で pull してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remote에 새 커밋이 있지만 Background Sync에서 “remote 변경 사항 pull”이(가) 꺼져 있습니다. 이 옵션을 켜거나 이 보관함을 직접 pull하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finnes nye commits på remote, men «Pull remote-endringer» er slått av i Background Sync. Slå det på, eller pull dette hvelvet selv."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn nieuwe commits op de remote, maar ‘Remote wijzigingen pullen’ staat uit bij Background Sync. Zet dit aan of pull deze kluis zelf."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W zdalnym repozytorium są nowe commity, ale opcja „Pobierz zmiany zdalne” jest wyłączona w Background Sync. Włącz ją lub samodzielnie wykonaj pull tego sejfu."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Há novos commits no remoto, mas “Fazer pull das alterações remotas” está desativado no Background Sync. Ative essa opção ou faça pull deste cofre manualmente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В удалённом репозитории есть новые коммиты, но параметр «Получить удалённые изменения» выключен в Background Sync. Включите его или выполните pull этого хранилища вручную."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det finns nya commits på fjärren, men ”Hämta fjärrändringar” är avstängt i Background Sync. Slå på det eller pulla det här valvet själv."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มี commit ใหม่บน remote แต่ “Pull การเปลี่ยนแปลงจาก remote” ปิดอยู่ในBackground Sync เปิดใช้งาน หรือ pull vault นี้ด้วยตัวเอง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uzak depoda yeni commit’ler var, ancak Background Sync’te “Uzak değişiklikleri pull et” kapalı. Bu seçeneği açın veya bu kasayı kendiniz pull edin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У віддаленому репозиторії є нові коміти, але параметр «Отримати віддалені зміни через pull» вимкнено у Background Sync. Увімкніть його або виконайте pull цього сховища вручну."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có commit mới trên remote, nhưng “Pull các thay đổi từ xa” đang tắt trong Background Sync. Hãy bật tùy chọn này hoặc tự pull vault này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远程有新的提交，但Background Sync 中的“Pull 远程更改”已关闭。请将其打开，或自行 pull 此库。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遠端有新的提交，但Background Sync 中的「Pull 遠端變更」已關閉。請將其開啟，或自行 pull 此保險庫。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

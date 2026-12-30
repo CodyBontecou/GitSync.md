@@ -5,8 +5,9 @@
 # app's notification permission prompt already answered once (the app asks when
 # Background Sync is on; iOS shows it only the first time, over the alert below).
 # The launch arguments seed the local-only `behind` fixture (file:// remote under
-# /tmp/syncmd-uitest-fixtures) and set, through the NSArgumentDomain, Background
-# Sync on plus the automatic-pass in-flight marker the crashed launch would leave.
+# /tmp/syncmd-uitest-fixtures), turn Background Sync on through the NSArgumentDomain,
+# and (`-UITestAutomaticSyncCrash this-version`, DEBUG only) store the in-flight
+# marker a crash in this app version would leave.
 # Side effects: resets the fixture area and repo list; stores the crash-pause flag
 # in the app's UserDefaults until Resume clears it; Resume runs one automatic pass
 # against the local fixture remote (no network, accounts or personal data).
@@ -28,8 +29,8 @@ steps:
           - YES
           - -premium.automatic-pull.v1
           - YES
-          - -premium.automatic-sync.pass-in-flight.v1
-          - YES
+          - -UITestAutomaticSyncCrash
+          - this-version
   - tool: await-ui-element
     args:
       condition: visible

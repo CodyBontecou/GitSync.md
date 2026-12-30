@@ -1,0 +1,119 @@
+# Issue #518: after a crash during an automatic sync, the vault itself says that
+# automatic sync is paused and offers Resume, instead of showing an old warning.
+# A pause stored by an older app version is lifted on the first launch after an
+# update.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale).
+# The launch arguments seed the local-only `behind` fixture (file:// remote under
+# /tmp/syncmd-uitest-fixtures) and turn Background Sync on for that launch;
+# `-UITestAutomaticSyncCrash this-version|older-version` (DEBUG only) stores what a
+# crash leaves behind. `-UITestSkipNotificationPrompt` keeps that prompt away.
+# Side effects: resets the fixture area and the app's repo list; Resume and the
+# second launch each run automatic passes against the local fixture remote (no
+# network, accounts or personal data).
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: This version crashed mid-sync. Expect the pause on Home and on the vault
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSkipNotificationPrompt
+          - -UITestGitToolsFixture
+          - behind
+          - -premium.automatic-sync.v1
+          - "YES"
+          - -premium.automatic-pull.v1
+          - "YES"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -UITestAutomaticSyncCrash
+          - this-version
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Not Now
+        role: button
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tap: { text: Not Now }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Not Now
+        role: button
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Automatic sync paused
+      timeoutMs: 10000
+  - await: { idle: true }
+  - tap: { id: home.vault.git-tools-fixture }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: vault.resumeAutomaticSync
+      timeoutMs: 15000
+  - await: { idle: true }
+  - echo: Resume from the vault; the paused card goes away and the vault is pulled
+  - tap: { id: vault.resumeAutomaticSync }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: vault.resumeAutomaticSync
+      timeoutMs: 15000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Background Sync · Fast-forwarded"
+      timeoutMs: 20000
+  - echo: An older version left the pause. Expect no pause and a sync on launch
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestSkipNotificationPrompt
+          - -UITestGitToolsFixture
+          - behind
+          - -premium.automatic-sync.v1
+          - "YES"
+          - -premium.automatic-pull.v1
+          - "YES"
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+          - -UITestAutomaticSyncCrash
+          - older-version
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.vault.git-tools-fixture
+      timeoutMs: 20000
+  - await: { idle: true }
+  - tap: { id: home.vault.git-tools-fixture }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: "Background Sync · Fast-forwarded"
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        identifier: vault.resumeAutomaticSync
+      timeoutMs: 5000
