@@ -82,6 +82,7 @@ final class PremiumRuntime {
     let coordinator: BackgroundSyncCoordinator
     private let backgroundScheduler: any PremiumBackgroundProcessingScheduling
     private let defaults: UserDefaults
+    private let appVersion: String
     private weak var repositoryProvider: (any AssistRepositoryProviding)?
     private var configurationTask: Task<Void, Never>?
     private var reconciliationTask: Task<Void, Never>?
@@ -108,6 +109,11 @@ final class PremiumRuntime {
     /// returns. Still present at launch means the process died mid-pass.
     static let automaticPassInFlightKey = "premium.automatic-sync.pass-in-flight.v1"
     static let automaticSyncPausedAfterCrashKey = "premium.automatic-sync.paused-after-crash.v1"
+    /// App version that ran the pass in `automaticPassInFlightKey`, and the one
+    /// that `automaticSyncPausedAfterCrashKey` applies to. Missing for values
+    /// written before issue #518, which therefore count as an older version.
+    static let automaticPassVersionKey = "premium.automatic-sync.pass-version.v1"
+    static let automaticSyncPausedVersionKey = "premium.automatic-sync.paused-version.v1"
     /// Historical subscription-era installations scoped their automatic-sync
     /// preferences to a per-installation UUID. This migration adopts those
     /// values under the modern fixed keys exactly once.
@@ -119,7 +125,9 @@ final class PremiumRuntime {
          backgroundScheduler: any PremiumBackgroundProcessingScheduling,
          assistFeatureIsEnabled: @escaping () -> Bool = { FeatureFlags.gitSyncAssistEnabled },
          foregroundReconciliationCooldown: TimeInterval = 30,
-         defaults: UserDefaults = .standard) {
+         defaults: UserDefaults = .standard,
+         appVersion: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") {
+        self.appVersion = appVersion
         self.coordinator = coordinator; self.repositoryProvider = repositoryProvider
         self.backgroundScheduler = backgroundScheduler
         self.assistFeatureIsEnabled = assistFeatureIsEnabled
@@ -131,10 +139,22 @@ final class PremiumRuntime {
         let storedAutomaticPull = defaults.object(forKey: Self.automaticPullKey) as? NSNumber
         automaticallyPullRemoteChanges = storedAutomaticPull?.boolValue ?? restoredAutomaticSync
         automaticallyPushLocalChanges = defaults.bool(forKey: Self.automaticPushKey)
-        let crashedDuringAutomaticPass = defaults.bool(forKey: Self.automaticPassInFlightKey)
+        let passWasInFlight = defaults.bool(forKey: Self.automaticPassInFlightKey)
+        // An update may have fixed the crash (and installing one also ends the
+        // app mid-pass), so a pause lasts for one app version. If this version
+        // crashes too, it pauses again until the person resumes (issue #518).
+        let crashedDuringAutomaticPass = passWasInFlight
+            && defaults.string(forKey: Self.automaticPassVersionKey) == appVersion
         defaults.removeObject(forKey: Self.automaticPassInFlightKey)
+        defaults.removeObject(forKey: Self.automaticPassVersionKey)
         if crashedDuringAutomaticPass && restoredAutomaticSync {
             defaults.set(true, forKey: Self.automaticSyncPausedAfterCrashKey)
+            defaults.set(appVersion, forKey: Self.automaticSyncPausedVersionKey)
+        } else if defaults.bool(forKey: Self.automaticSyncPausedAfterCrashKey),
+                  defaults.string(forKey: Self.automaticSyncPausedVersionKey) != appVersion {
+            defaults.removeObject(forKey: Self.automaticSyncPausedAfterCrashKey)
+            defaults.removeObject(forKey: Self.automaticSyncPausedVersionKey)
+            DebugLogger.shared.info("background-sync", "Automatic sync resumed after an app update.")
         }
         automaticSyncPausedAfterCrash = restoredAutomaticSync
             && defaults.bool(forKey: Self.automaticSyncPausedAfterCrashKey)
@@ -279,9 +299,9 @@ final class PremiumRuntime {
         updateBackgroundProcessingSchedule()
     }
 
-    func cancelForegroundReconciliation() {
+    func cancelForegroundReconciliation(ranOutOfTime: Bool = false) {
         clearAutomaticPassMarker()
-        coordinator.cancelForegroundReconciliation()
+        coordinator.cancelForegroundReconciliation(ranOutOfTime: ranOutOfTime)
     }
 
     // MARK: - Crash-loop guard (issue #111)
@@ -298,6 +318,7 @@ final class PremiumRuntime {
         guard automaticSyncPausedAfterCrash || defaults.bool(forKey: Self.automaticSyncPausedAfterCrashKey) else { return }
         automaticSyncPausedAfterCrash = false
         defaults.removeObject(forKey: Self.automaticSyncPausedAfterCrashKey)
+        defaults.removeObject(forKey: Self.automaticSyncPausedVersionKey)
         updateBackgroundProcessingSchedule()
     }
 
@@ -313,7 +334,10 @@ final class PremiumRuntime {
     /// crash inside `body` pauses automatic sync on the next launch.
     private func withAutomaticPassMarker<T>(_ body: () async -> T) async -> T {
         automaticPassDepth += 1
-        if automaticPassDepth == 1 { defaults.set(true, forKey: Self.automaticPassInFlightKey) }
+        if automaticPassDepth == 1 {
+            defaults.set(appVersion, forKey: Self.automaticPassVersionKey)
+            defaults.set(true, forKey: Self.automaticPassInFlightKey)
+        }
         defer {
             automaticPassDepth -= 1
             if automaticPassDepth == 0 { defaults.removeObject(forKey: Self.automaticPassInFlightKey) }
