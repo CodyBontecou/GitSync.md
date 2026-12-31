@@ -30,6 +30,12 @@ class ObsidianConfirmationTest {
         whenever(connections.preview(any())).thenReturn(preview)
         runBlocking { whenever(connections.handle(any(), anyOrNull(), any())).thenReturn("obsidian://gitsync-connect?vault=Notes&requestID=x&status=ready") }
         model = ObsidianViewModel(connections) { delivered += it }
+        awaitIdle() // the view model's initial reload runs on IO; approve() is ignored while it is busy
+    }
+    private fun awaitIdle() {
+        val deadline = System.nanoTime() + 5_000_000_000L
+        while (model.state.value.busy && System.nanoTime() < deadline) Thread.sleep(5)
+        assertFalse("view model still busy", model.state.value.busy)
     }
     @After fun cleanup() { ViewModelStore().apply { put("obsidian", model); clear() }; Dispatchers.resetMain() }
 
@@ -48,14 +54,14 @@ class ObsidianConfirmationTest {
         assertTrue(delivered.isEmpty())
     }
     @Test fun approveHandlesOnceWithTheRecipientSeenWhenShown() {
-        val incoming = link(); model.offer(incoming); model.approve()
+        val incoming = link(); model.offer(incoming); model.approve(); awaitIdle()
         runBlocking { verify(connections).handle(eq(incoming), eq("abc"), eq(true)) }
         assertNull(model.state.value.pending)
     }
     @Test fun aSecondLinkCannotReplaceThePendingOne() {
         val first = link(); model.offer(first); model.offer(link())
         assertEquals(first, model.state.value.pending)
-        model.approve()
+        model.approve(); awaitIdle()
         runBlocking { verify(connections).handle(eq(first), anyOrNull(), any()) }
     }
     @Test fun unknownConnectionCannotBeApproved() {
