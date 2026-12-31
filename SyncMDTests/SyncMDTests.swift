@@ -14385,6 +14385,52 @@ final class TideGitWorkTests: XCTestCase {
         let missing = try await service.commitSummary(revision: "MERGE_HEAD")
         XCTAssertNil(missing)
     }
+
+    func testFileHistoryOfFolderListsOnlyCommitsInsideIt() async throws {
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-FolderHistory")
+        defer { try? FileManager.default.removeItem(at: repoURL) }
+        let service = LocalGitService(localURL: repoURL)
+        func commit(_ content: String?, to path: String, message: String) async throws {
+            let url = repoURL.appendingPathComponent(path)
+            if let content {
+                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try content.write(to: url, atomically: true, encoding: .utf8)
+            } else {
+                try FileManager.default.removeItem(at: url)
+            }
+            try await service.stageAll()
+            _ = try await service.commitLocal(message: message, authorName: "Tests", authorEmail: "tests@example.com")
+        }
+
+        try await commit("root\n", to: "readme.md", message: "Add readme")
+        try await commit("one\n", to: "notes/ideas/one.md", message: "Add one")
+        try await commit("sibling\n", to: "notes/log.md", message: "Add sibling")
+        try await commit("prefix\n", to: "notes/ideas-old/x.md", message: "Add similar name")
+        try await commit("deep\n", to: "notes/ideas/deep/two.md", message: "Add deep")
+        try await commit("one, edited\n", to: "notes/ideas/one.md", message: "Edit one")
+        try await commit("root, edited\n", to: "readme.md", message: "Edit readme")
+        try await commit(nil, to: "notes/ideas/one.md", message: "Delete one")
+
+        // The path exactly as the file browser hands it to the history sheet.
+        let items = try FileBrowserView.listContents(
+            of: repoURL.appendingPathComponent("notes", isDirectory: true), parentRelativePath: "notes")
+        let folder = try XCTUnwrap(items.first { $0.name == "ideas" })
+        XCTAssertTrue(folder.isDirectory)
+        XCTAssertEqual(folder.relativePath, "notes/ideas")
+
+        let nested = try await service.fileHistory(path: folder.relativePath)
+        XCTAssertEqual(nested.map(\.message), ["Delete one", "Edit one", "Add deep", "Add one"])
+        let parent = try await service.fileHistory(path: "notes")
+        XCTAssertEqual(parent.map(\.message),
+                       ["Delete one", "Edit one", "Add deep", "Add similar name", "Add sibling", "Add one"])
+
+        // Deleting the last file removes the folder's entry; that commit still counts.
+        try await commit(nil, to: "notes/ideas/deep/two.md", message: "Delete deep")
+        let removed = try await service.fileHistory(path: folder.relativePath)
+        XCTAssertEqual(removed.map(\.message), ["Delete deep", "Delete one", "Edit one", "Add deep", "Add one"])
+        let unknown = try await service.fileHistory(path: "notes/new")
+        XCTAssertTrue(unknown.isEmpty)
+    }
 }
 
 // MARK: - Vault watch (Split View "watching" panel)
