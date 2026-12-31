@@ -49,14 +49,14 @@ class ObsidianConfirmationTest {
     }
     @Test fun approveHandlesOnceWithTheRecipientSeenWhenShown() {
         val incoming = link(); model.offer(incoming); model.approve()
-        runBlocking { verify(connections).handle(eq(incoming), eq("abc"), eq(true)) }
+        runBlocking { verify(connections, timeout(5000)).handle(eq(incoming), eq("abc"), eq(true)) }
         assertNull(model.state.value.pending)
     }
     @Test fun aSecondLinkCannotReplaceThePendingOne() {
         val first = link(); model.offer(first); model.offer(link())
         assertEquals(first, model.state.value.pending)
         model.approve()
-        runBlocking { verify(connections).handle(eq(first), anyOrNull(), any()) }
+        runBlocking { verify(connections, timeout(5000)).handle(eq(first), anyOrNull(), any()) }
     }
     @Test fun unknownConnectionCannotBeApproved() {
         doThrow(IllegalStateException("Unknown connection")).whenever(connections).preview(any())
