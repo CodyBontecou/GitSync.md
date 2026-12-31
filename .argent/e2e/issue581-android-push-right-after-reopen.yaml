@@ -9,7 +9,7 @@
 # just-booted emulator is slow to return the UI tree.
 # Home (home-hero) stays in the tree until the slide to the vault ends, so waiting for it to go keeps the tap from
 # landing on a screen that is still moving.
-# Side effects: replaces the debug app's sample workspace and leaves the switch off. Commits and pushes nothing.
+# Side effects: replaces the debug app's sample workspace and leaves the switch on. Commits and pushes nothing.
 version: 3
 requires:
   platform: android
@@ -38,3 +38,7 @@ steps:
   - await: { visible: { text: "Commit locally", disabled: false }, timeout: 30000 }
   - await: { visible: { text: "Push right after", checked: false }, timeout: 15000 }
   - assert: { hidden: { text: "Commit & push" } }
+  - echo: Leave the switch on, as it was found
+  - tap: { text: "Push right after" }
+  - await: { visible: { text: "Push right after", checked: true }, timeout: 15000 }
+  - await: { visible: { text: "Commit & push" }, timeout: 15000 }

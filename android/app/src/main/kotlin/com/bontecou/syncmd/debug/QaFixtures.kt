@@ -98,6 +98,8 @@ object QaFixtures {
             }
             "remote-only-branch", "remote-only-branch-dirty" -> {
                 // Issue #443: sample vault with a remote-only branch (dirty: plus an uncommitted edit).
+                // Clears the saved "Push right after": the issue #460 flows commit and push from the sheet.
+                com.bontecou.syncmd.storage.CommitSheetPreferences.reset(context)
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
                     .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
                 guideChanged.value += 1

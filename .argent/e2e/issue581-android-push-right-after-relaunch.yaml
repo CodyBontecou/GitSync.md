@@ -10,8 +10,9 @@
 # just-booted emulator is slow to return the UI tree.
 # Home (home-hero) stays in the tree until the slide to the vault ends, so waiting for it to go keeps the tap from
 # landing on a screen that is still moving.
-# Side effects: replaces the debug app's sample and second workspaces, lists "Second vault" on Home and leaves
-# the switch on. Commits and pushes nothing.
+# Side effects: replaces the debug app's sample and second workspaces and leaves the switch on. Commits and pushes
+# nothing. Cleanup opens syncmd://qa-fixture/demo-home, which lists only the sample vault again, because other
+# flows expect one vault on Home.
 version: 3
 requires:
   platform: android
@@ -50,3 +51,8 @@ steps:
   - tap: { text: "Push right after" }
   - await: { visible: { text: "Push right after", checked: true }, timeout: 15000 }
   - await: { visible: { text: "Commit & push" }, timeout: 15000 }
+shutdown:
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home
+  - await: { visible: { id: vault-tab-files }, timeout: 30000 }
