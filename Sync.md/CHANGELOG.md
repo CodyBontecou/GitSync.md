@@ -11,8 +11,17 @@ convenient. CI (scripts/check_changelog_versions.py) requires an entry for the c
 
 ## [3.0.9] - 2026-12-30
 
+### Added
+- On iPhone and iPad, touch and hold a folder and choose History to see every commit that changed something inside it.
+- On Android, connecting Obsidian now asks you to confirm the vault, repository and account before anything is set up.
+
 ### Changed
 - Signing in with GitHub now has stronger protection, with extra checks that the sign-in you finish is the one you started.
+- History on iPhone and iPad now goes further back, showing up to 200 commits instead of 50.
+- If a push fails after a merge on iPhone or iPad, the message now tells you your merge is saved on your device and what to do next.
+
+### Fixed
+- On Android, Push Sync messages now reach the current version of the app.
 
 ## [3.0.8] - 2026-12-23
 
