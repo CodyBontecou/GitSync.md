@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d tahun lalu"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Periksa perubahan"</string>
     <string name="files_m3_delete" formatted="false">"Hapus"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Hanya folder kosong yang bisa dihapus di sini."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Hapus folder?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Ambil %1$s dari remote"</string>

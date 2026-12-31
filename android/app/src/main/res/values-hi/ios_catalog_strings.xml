@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d साल पहले"</string>
     <string name="files_m3_check_for_changes" formatted="false">"बदलाव जाँचें"</string>
     <string name="files_m3_delete" formatted="false">"हटाएँ"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"यहां केवल खाली फ़ोल्डर्स को हटाया जा सकता है।"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"फ़ोल्डर हटाएं?"</string>
     <string name="files_m3_fetch" formatted="false">"फ़ेच"</string>
     <string name="files_m3_fetch_cd">"रिमोट से %1$s प्राप्त करें"</string>

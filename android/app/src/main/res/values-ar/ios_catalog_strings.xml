@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"قبل %1$d سنة"</string>
     <string name="files_m3_check_for_changes" formatted="false">"تحقق من التغييرات"</string>
     <string name="files_m3_delete" formatted="false">"حذف"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"يمكن حذف المجلدات الفارغة فقط هنا."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"هل تريد حذف المجلد؟"</string>
     <string name="files_m3_fetch" formatted="false">"جلب"</string>
     <string name="files_m3_fetch_cd">"جلب %1$s من المستودع البعيد"</string>

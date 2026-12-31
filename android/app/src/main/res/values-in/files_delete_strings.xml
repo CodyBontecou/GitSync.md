@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">Folder ini kosong.</string>
+    <string name="files_m3_delete_folder_contents">“%1$s” dan semua isinya akan dihapus (%2$s, termasuk subfolder dan file tersembunyi). File yang belum di-commit tidak dapat dipulihkan.</string>
+    <string name="files_m3_delete_folder_failed_title">Folder tidak dapat dihapus</string>
+    <string name="files_m3_delete_folder_blocked">“%1$s” tidak dapat dihapus. Tidak ada yang dihapus.</string>
+    <string name="files_m3_delete_folder_partial">“%1$s” tidak dapat dihapus, jadi sisa folder dipertahankan. Sudah dihapus: %2$s.</string>
+    <string name="file_issue_nested_repository">Folder ini berisi repositori Git lain, jadi tidak dapat dihapus di sini. Tidak ada yang dihapus.</string>
+</resources>

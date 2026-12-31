@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"לפני %1$d שנים"</string>
     <string name="files_m3_check_for_changes" formatted="false">"בדיקת שינויים"</string>
     <string name="files_m3_delete" formatted="false">"מחיקה"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"ניתן למחוק כאן רק תיקיות ריקות."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"למחוק תיקייה?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"‏Fetch של %1$s מהמאגר המרוחק"</string>

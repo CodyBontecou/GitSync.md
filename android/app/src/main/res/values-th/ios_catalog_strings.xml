@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d ปีที่แล้ว"</string>
     <string name="files_m3_check_for_changes" formatted="false">"ตรวจหาการเปลี่ยนแปลง"</string>
     <string name="files_m3_delete" formatted="false">"ลบ"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"ที่นี่สามารถลบได้เฉพาะโฟลเดอร์ว่างเท่านั้น"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"ลบโฟลเดอร์หรือไม่?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"ดึง %1$s จากรีโมต"</string>

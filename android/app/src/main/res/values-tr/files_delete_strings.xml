@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">Bu klasör boş.</string>
+    <string name="files_m3_delete_folder_contents">“%1$s” ve içindeki her şey silinecek (%2$s, alt klasörler ve gizli dosyalar dahil). Commit etmediğiniz dosyalar kurtarılamaz.</string>
+    <string name="files_m3_delete_folder_failed_title">Klasör silinemedi</string>
+    <string name="files_m3_delete_folder_blocked">“%1$s” silinemedi. Hiçbir şey silinmedi.</string>
+    <string name="files_m3_delete_folder_partial">“%1$s” silinemediği için klasörün geri kalanı korundu. Zaten silinen: %2$s.</string>
+    <string name="file_issue_nested_repository">Bu klasörün içinde başka bir Git deposu var, bu yüzden burada silinemez. Hiçbir şey silinmedi.</string>
+</resources>

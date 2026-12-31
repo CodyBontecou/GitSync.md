@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">此資料夾是空的。</string>
+    <string name="files_m3_delete_folder_contents">「%1$s」及其中的所有內容都會被刪除（%2$s，包括子資料夾和隱藏檔案）。尚未提交的檔案無法復原。</string>
+    <string name="files_m3_delete_folder_failed_title">無法刪除資料夾</string>
+    <string name="files_m3_delete_folder_blocked">無法刪除「%1$s」。未刪除任何內容。</string>
+    <string name="files_m3_delete_folder_partial">無法刪除「%1$s」，因此保留了資料夾的其餘內容。已刪除：%2$s。</string>
+    <string name="file_issue_nested_repository">此資料夾中包含另一個 Git 儲存庫，因此無法在此刪除。未刪除任何內容。</string>
+</resources>

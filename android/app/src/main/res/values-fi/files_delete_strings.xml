@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">Tämä kansio on tyhjä.</string>
+    <string name="files_m3_delete_folder_contents">”%1$s” ja kaikki sen sisältö poistetaan (%2$s, alikansiot ja piilotetut tiedostot mukaan lukien). Tiedostoja, joita ei ole commitoitu, ei voi palauttaa.</string>
+    <string name="files_m3_delete_folder_failed_title">Kansiota ei voitu poistaa</string>
+    <string name="files_m3_delete_folder_blocked">Kohdetta ”%1$s” ei voitu poistaa. Mitään ei poistettu.</string>
+    <string name="files_m3_delete_folder_partial">Kohdetta ”%1$s” ei voitu poistaa, joten kansion loppuosa säilytettiin. Jo poistettu: %2$s.</string>
+    <string name="file_issue_nested_repository">Tässä kansiossa on toinen Git-repositorio, joten sitä ei voi poistaa täällä. Mitään ei poistettu.</string>
+</resources>

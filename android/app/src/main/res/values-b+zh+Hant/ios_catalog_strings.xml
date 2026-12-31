@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d 年前"</string>
     <string name="files_m3_check_for_changes" formatted="false">"檢查變更"</string>
     <string name="files_m3_delete" formatted="false">"刪除"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"此處只能刪除空資料夾。"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"刪除資料夾？"</string>
     <string name="files_m3_fetch" formatted="false">"擷取"</string>
     <string name="files_m3_fetch_cd">"從遠端抓取 %1$s"</string>

@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d éve"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Módosítások keresése"</string>
     <string name="files_m3_delete" formatted="false">"törlés"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Itt csak üres mappák törölhetők."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Törölje a mappát?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"%1$s lekérése a távoli helyről"</string>

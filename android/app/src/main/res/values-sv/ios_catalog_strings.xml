@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d år sedan"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Sök efter ändringar"</string>
     <string name="files_m3_delete" formatted="false">"Ta bort"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Endast tomma mappar kan raderas här."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Radera mapp?"</string>
     <string name="files_m3_fetch" formatted="false">"Hämta"</string>
     <string name="files_m3_fetch_cd">"Hämta %1$s från fjärranslutningen"</string>

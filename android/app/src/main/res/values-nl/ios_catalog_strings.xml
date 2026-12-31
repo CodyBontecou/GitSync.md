@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d j geleden"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Controleren op wijzigingen"</string>
     <string name="files_m3_delete" formatted="false">"Verwijderen"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Alleen lege mappen kunnen hier worden verwijderd."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Map verwijderen?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Haal %1$s op van de externe server"</string>

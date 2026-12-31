@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d年前"</string>
     <string name="files_m3_check_for_changes" formatted="false">"変更を確認"</string>
     <string name="files_m3_delete" formatted="false">"削除"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"ここでは空のフォルダーのみ削除できます。"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"フォルダーを削除しますか？"</string>
     <string name="files_m3_fetch" formatted="false">"フェッチ"</string>
     <string name="files_m3_fetch_cd">"リモートから %1$s を取得"</string>

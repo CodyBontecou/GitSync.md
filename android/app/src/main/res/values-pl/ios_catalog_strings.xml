@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d l. temu"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Sprawdź zmiany"</string>
     <string name="files_m3_delete" formatted="false">"Usuń"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Tylko puste foldery mogą być tutaj usunięte."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Usunąć folder?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Pobierz %1$s z zdalnego serwera"</string>

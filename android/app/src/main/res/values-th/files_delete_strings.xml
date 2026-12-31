@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">โฟลเดอร์นี้ว่างเปล่า</string>
+    <string name="files_m3_delete_folder_contents">“%1$s” และทุกอย่างข้างในจะถูกลบ (%2$s รวมโฟลเดอร์ย่อยและไฟล์ที่ซ่อนอยู่) ไฟล์ที่ยังไม่ได้คอมมิตจะกู้คืนไม่ได้</string>
+    <string name="files_m3_delete_folder_failed_title">ลบโฟลเดอร์ไม่ได้</string>
+    <string name="files_m3_delete_folder_blocked">ลบ “%1$s” ไม่ได้ ไม่มีอะไรถูกลบ</string>
+    <string name="files_m3_delete_folder_partial">ลบ “%1$s” ไม่ได้ จึงเก็บส่วนที่เหลือของโฟลเดอร์ไว้ ลบไปแล้ว: %2$s</string>
+    <string name="file_issue_nested_repository">โฟลเดอร์นี้มีที่เก็บ Git อื่นอยู่ข้างใน จึงลบที่นี่ไม่ได้ ไม่มีอะไรถูกลบ</string>
+</resources>

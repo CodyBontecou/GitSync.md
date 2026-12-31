@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d yıl önce"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Değişiklikleri denetle"</string>
     <string name="files_m3_delete" formatted="false">"Sil"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Burada sadece boş klasörler silinebilir."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Klasör silinsin mi?"</string>
     <string name="files_m3_fetch" formatted="false">"Al"</string>
     <string name="files_m3_fetch_cd">"Uzaktaki %1$s al"</string>

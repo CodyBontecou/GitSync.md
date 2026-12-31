@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"Hace %1$d años"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Buscar cambios"</string>
     <string name="files_m3_delete" formatted="false">"Eliminar"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Aquí solo se pueden eliminar carpetas vacías."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"¿Eliminar carpeta?"</string>
     <string name="files_m3_fetch" formatted="false">"Recuperar"</string>
     <string name="files_m3_fetch_cd">"Obtener %1$s del remoto"</string>

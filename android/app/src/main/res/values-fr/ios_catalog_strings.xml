@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"Il y a %1$d an(s)"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Rechercher des modifications"</string>
     <string name="files_m3_delete" formatted="false">"Supprimer"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Seules les dossiers vides peuvent être supprimés ici."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Supprimer le dossier ?"</string>
     <string name="files_m3_fetch" formatted="false">"chercher"</string>
     <string name="files_m3_fetch_cd">"Récupérer %1$s depuis le système distant"</string>

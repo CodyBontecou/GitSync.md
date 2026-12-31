@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">התיקייה הזו ריקה.</string>
+    <string name="files_m3_delete_folder_contents">התיקייה „%1$s” וכל מה שבתוכה יימחקו (%2$s, כולל תיקיות משנה וקבצים מוסתרים). אי אפשר לשחזר קבצים שלא נכללו ב-commit.</string>
+    <string name="files_m3_delete_folder_failed_title">לא ניתן למחוק את התיקייה</string>
+    <string name="files_m3_delete_folder_blocked">לא ניתן למחוק את „%1$s”. שום דבר לא נמחק.</string>
+    <string name="files_m3_delete_folder_partial">לא ניתן למחוק את „%1$s”, ולכן שאר התיקייה נשמרה. כבר נמחקו: %2$s.</string>
+    <string name="file_issue_nested_repository">בתוך התיקייה הזו יש מאגר Git נוסף, ולכן אי אפשר למחוק אותה כאן. שום דבר לא נמחק.</string>
+</resources>

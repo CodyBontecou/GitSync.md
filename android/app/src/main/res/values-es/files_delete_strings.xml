@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">Esta carpeta está vacía.</string>
+    <string name="files_m3_delete_folder_contents">Se eliminará «%1$s» con todo su contenido (%2$s, contando subcarpetas y archivos ocultos). Los archivos sin commit no se pueden recuperar.</string>
+    <string name="files_m3_delete_folder_failed_title">No se pudo eliminar la carpeta</string>
+    <string name="files_m3_delete_folder_blocked">No se pudo eliminar «%1$s». No se eliminó nada.</string>
+    <string name="files_m3_delete_folder_partial">No se pudo eliminar «%1$s», así que se conservó el resto de la carpeta. Ya eliminado: %2$s.</string>
+    <string name="file_issue_nested_repository">Esta carpeta contiene otro repositorio Git, así que no se puede eliminar aquí. No se eliminó nada.</string>
+</resources>

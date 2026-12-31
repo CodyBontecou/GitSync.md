@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">Dieser Ordner ist leer.</string>
+    <string name="files_m3_delete_folder_contents">„%1$s“ und der gesamte Inhalt werden gelöscht (%2$s, einschließlich Unterordnern und versteckter Dateien). Nicht committete Dateien können nicht wiederhergestellt werden.</string>
+    <string name="files_m3_delete_folder_failed_title">Ordner konnte nicht gelöscht werden</string>
+    <string name="files_m3_delete_folder_blocked">„%1$s“ konnte nicht gelöscht werden. Es wurde nichts gelöscht.</string>
+    <string name="files_m3_delete_folder_partial">„%1$s“ konnte nicht gelöscht werden, daher blieb der Rest des Ordners erhalten. Bereits gelöscht: %2$s.</string>
+    <string name="file_issue_nested_repository">Dieser Ordner enthält ein weiteres Git-Repository und kann hier deshalb nicht gelöscht werden. Es wurde nichts gelöscht.</string>
+</resources>

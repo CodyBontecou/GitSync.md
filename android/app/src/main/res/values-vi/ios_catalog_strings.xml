@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d năm trước"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Kiểm tra thay đổi"</string>
     <string name="files_m3_delete" formatted="false">"Xóa"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Chỉ các thư mục trống mới có thể bị xóa ở đây."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Xóa thư mục?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Fetch %1$s từ remote"</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">Ten folder jest pusty.</string>
+    <string name="files_m3_delete_folder_contents">„%1$s” i cała zawartość zostaną usunięte (%2$s, łącznie z podfolderami i ukrytymi plikami). Plików, których nie zacommitowano, nie da się odzyskać.</string>
+    <string name="files_m3_delete_folder_failed_title">Nie udało się usunąć folderu</string>
+    <string name="files_m3_delete_folder_blocked">Nie udało się usunąć „%1$s”. Niczego nie usunięto.</string>
+    <string name="files_m3_delete_folder_partial">Nie udało się usunąć „%1$s”, więc reszta folderu została zachowana. Już usunięto: %2$s.</string>
+    <string name="file_issue_nested_repository">W tym folderze jest inne repozytorium Git, więc nie można go tutaj usunąć. Niczego nie usunięto.</string>
+</resources>

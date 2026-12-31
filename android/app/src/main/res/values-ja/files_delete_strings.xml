@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">このフォルダは空です。</string>
+    <string name="files_m3_delete_folder_contents">「%1$s」とその中身がすべて削除されます（%2$s、サブフォルダと隠しファイルを含む）。コミットしていないファイルは復元できません。</string>
+    <string name="files_m3_delete_folder_failed_title">フォルダを削除できませんでした</string>
+    <string name="files_m3_delete_folder_blocked">「%1$s」を削除できませんでした。何も削除されていません。</string>
+    <string name="files_m3_delete_folder_partial">「%1$s」を削除できなかったため、フォルダの残りはそのまま残っています。削除済み：%2$s。</string>
+    <string name="file_issue_nested_repository">このフォルダの中に別の Git リポジトリがあるため、ここでは削除できません。何も削除されていません。</string>
+</resources>

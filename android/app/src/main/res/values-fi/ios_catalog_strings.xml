@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$dv sitten"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Tarkista muutokset"</string>
     <string name="files_m3_delete" formatted="false">"Poista"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Vain tyhjiä kansioita voidaan poistaa tästä."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Poistetaanko kansio?"</string>
     <string name="files_m3_fetch" formatted="false">"Hae"</string>
     <string name="files_m3_fetch_cd">"Hae %1$s etätietovarastosta"</string>

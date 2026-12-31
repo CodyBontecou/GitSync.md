@@ -257,7 +257,7 @@ fun FilesScreen(
                         },
                         onRename = { actionsFor = null; renameItem = entry },
                         onHistory = { actionsFor = null; onOpenHistory(entry.path) },
-                        onDelete = { actionsFor = null; deleteItem = entry },
+                        onDelete = { actionsFor = null; if (entry.isDirectory) viewModel.requestFolderDeletion(entry) else deleteItem = entry },
                     )
                 }
                 if (state.entries.isNotEmpty()) item(key = "footnote") {
@@ -295,12 +295,39 @@ fun FilesScreen(
     }
     deleteItem?.let { entry ->
         FileConfirmation(
-            title = stringResource(if (entry.isDirectory) R.string.files_m3_delete_folder_title else R.string.file_delete_title),
-            message = stringResource(if (entry.isDirectory) R.string.files_m3_delete_folder_body else R.string.file_delete_body),
+            title = stringResource(R.string.file_delete_title),
+            message = stringResource(R.string.file_delete_body),
             action = stringResource(R.string.ui_delete_e2d0a549),
             subject = entry.path,
             onDismiss = { deleteItem = null },
         ) { deleteItem = null; viewModel.delete(entry) }
+    }
+    state.folderDeletion?.let { (folder, items) ->
+        FileConfirmation(
+            title = stringResource(R.string.files_m3_delete_folder_title),
+            message = if (items == 0) stringResource(R.string.files_m3_delete_folder_empty)
+                else stringResource(R.string.files_m3_delete_folder_contents, folder.name, pluralStringResource(R.plurals.files_m3_items, items, items)),
+            action = stringResource(R.string.ui_delete_e2d0a549),
+            subject = folder.path,
+            onDismiss = viewModel::cancelFolderDeletion,
+            onConfirm = viewModel::confirmFolderDeletion,
+        )
+    }
+    state.folderDeletionFailure?.let { failure ->
+        val blocked = failure.blockedPath
+        M3Dialog(
+            onDismissRequest = viewModel::clearFolderDeletionFailure,
+            title = stringResource(R.string.files_m3_delete_folder_failed_title),
+            modifier = Modifier.testTag("folder-delete-failed"),
+            text = when {
+                blocked == null -> stringResource(failure.issue.resourceId)
+                failure.deleted == 0 -> stringResource(R.string.files_m3_delete_folder_blocked, blocked)
+                else -> stringResource(R.string.files_m3_delete_folder_partial, blocked,
+                    pluralStringResource(R.plurals.files_m3_items, failure.deleted, failure.deleted))
+            },
+        ) {
+            M3DialogAction(stringResource(R.string.ui_ok_565339bc), viewModel::clearFolderDeletionFailure, Modifier.testTag("folder-delete-failed-ok"))
+        }
     }
 }
 
@@ -392,7 +419,7 @@ private fun FileRow(
                 if (!entry.isDirectory) M3MenuItem(stringResource(R.string.files_m3_open_in), onOpenIn, Modifier.testTag("file-action-open-in"), icon = R.drawable.ic_m3_open_in_new)
                 M3MenuItem(stringResource(R.string.files_m3_rename), onRename, Modifier.testTag("file-action-rename"), icon = R.drawable.ic_m3_edit)
                 M3MenuItem(stringResource(R.string.files_m3_history), onHistory, Modifier.testTag("file-action-history"), icon = R.drawable.ic_m3_history)
-                if (!entry.isDirectory || insight?.childCount == 0) M3MenuItem(stringResource(R.string.files_m3_delete), onDelete,
+                M3MenuItem(stringResource(R.string.files_m3_delete), onDelete,
                     Modifier.testTag("file-action-delete"), icon = R.drawable.ic_m3_delete, destructive = true)
             }
         }

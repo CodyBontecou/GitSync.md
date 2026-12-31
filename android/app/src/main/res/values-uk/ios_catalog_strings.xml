@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d років тому"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Перевірити зміни"</string>
     <string name="files_m3_delete" formatted="false">"Видалити"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Тут можна видаляти лише порожні папки."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Видалити папку?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Отримати %1$s з віддаленого сервера"</string>

@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"%1$d år siden"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Se etter endringer"</string>
     <string name="files_m3_delete" formatted="false">"Slett"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Bare tomme mapper kan slettes her."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Slette mappe?"</string>
     <string name="files_m3_fetch" formatted="false">"Hent"</string>
     <string name="files_m3_fetch_cd">"Hent %1$s fra remote"</string>

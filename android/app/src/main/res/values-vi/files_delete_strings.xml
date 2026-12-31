@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_m3_delete_folder_empty">Thư mục này trống.</string>
+    <string name="files_m3_delete_folder_contents">“%1$s” và mọi thứ bên trong sẽ bị xóa (%2$s, tính cả thư mục con và tệp ẩn). Không thể khôi phục các tệp bạn chưa commit.</string>
+    <string name="files_m3_delete_folder_failed_title">Không thể xóa thư mục</string>
+    <string name="files_m3_delete_folder_blocked">Không thể xóa “%1$s”. Chưa có gì bị xóa.</string>
+    <string name="files_m3_delete_folder_partial">Không thể xóa “%1$s” nên phần còn lại của thư mục được giữ lại. Đã xóa: %2$s.</string>
+    <string name="file_issue_nested_repository">Thư mục này chứa một kho Git khác nên không thể xóa tại đây. Chưa có gì bị xóa.</string>
+</resources>

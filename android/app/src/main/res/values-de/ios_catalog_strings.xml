@@ -688,7 +688,6 @@
     <string name="files_m3_age_years">"vor %1$d J."</string>
     <string name="files_m3_check_for_changes" formatted="false">"Auf Änderungen prüfen"</string>
     <string name="files_m3_delete" formatted="false">"Löschen"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Hier können nur leere Ordner gelöscht werden."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Ordner löschen?"</string>
     <string name="files_m3_fetch" formatted="false">"Abrufen"</string>
     <string name="files_m3_fetch_cd">"%1$s vom Remote abrufen"</string>
