@@ -1,11 +1,13 @@
 ---
-status: active
+status: merged
 covers: [pr#615]
 tested: 3d4164ff636cdf7e694b0ef7ff4bf3bd3b8103a6
 updated: 2026-12-31
 ---
 
 # Vault settings crash
+
+PR #615 merged as b1f8653b55a90eb8524b194d4d01bc4c5d50d795.
 
 Opening Vault settings overflowed the iPhone's 1 MB main-thread stack in debug builds.
 
