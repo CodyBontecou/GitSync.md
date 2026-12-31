@@ -2519,7 +2519,8 @@ final class AppState {
                 saveRepos()
                 clearCommitHistoryCache(for: repoID)
             }
-            if let message = execution.pushErrorMessage {
+            if let detail = execution.pushErrorMessage {
+                let message = String(localized: "Your merge is saved on this device, but the push failed: \(detail) Pull to bring in the latest changes, then push again.")
                 setPullOutcome(repoID: repoID, kind: .failed, message: message)
                 showError(message: message)
             } else {
