@@ -59,7 +59,7 @@ class PushSyncBackend(val store: PushStateStore, private val api: PushRelayApi, 
             val token = state.token ?: (withTimeoutOrNull(30_000) { platform.token() }
                 ?: error("Notification registration unavailable"))
             authorize(generation); tokenChanged(token); state = store.read()
-            val body = PushSyncProtocol.registration(token, state.secret, repositories(generation), BuildConfig.DEBUG)
+            val body = PushSyncProtocol.registration(token, state.secret, repositories(generation), BuildConfig.DEBUG, BuildConfig.APPLICATION_ID)
             val fingerprint = PushStateStore.digest(body); val now = System.currentTimeMillis()
             if (fingerprint != state.fingerprint || now < state.registeredAt || now - state.registeredAt >= 7 * 86400_000L) {
                 authorize(generation); ok(api.post("register", body)); authorize(generation)

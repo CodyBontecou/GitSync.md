@@ -45,12 +45,13 @@ object PushSyncProtocol {
         }
         repositoryName(uri.path.orEmpty().trim('/').removeSuffix(".git"))
     }.getOrNull()
-    fun registration(token: String, secret: String, repositories: List<String>, debug: Boolean): String {
+    fun registration(token: String, secret: String, repositories: List<String>, debug: Boolean, packageName: String? = null): String {
         require(token.matches(Regex("[A-Za-z0-9_.:-]{32,4096}")) && secret.matches(Regex("[A-Za-z0-9-]{8,64}")))
         val names = repositories.map(::repositoryName).distinct().sorted(); require(names.size <= 200)
         return JsonObject().apply {
             addProperty("platform", "android"); addProperty("token", token); addProperty("deviceSecret", secret)
             addProperty("environment", if (debug) "development" else "production")
+            packageName?.let { addProperty("package", it) }
             add("repos", com.google.gson.JsonArray().apply { names.forEach { add(it) } })
         }.toString().also { require(it.toByteArray(Charsets.UTF_8).size <= 16384) }
     }

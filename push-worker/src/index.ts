@@ -1,5 +1,5 @@
 import { sendApns, type ApnsConfig } from "./apns";
-import { FcmSender, FCM_TOKEN_RE, fcmConfigurationIsPresent } from "./fcm";
+import { FcmSender, FCM_TOKEN_RE, androidPackageAllowed, fcmConfigurationIsPresent } from "./fcm";
 import {
   exchangeGitHubOAuthCode,
   findExistingInstallation,
@@ -28,6 +28,7 @@ export interface Env extends GitHubAppEnv {
 
 interface DeviceRecord {
   platform?: "android";
+  androidPackage?: string;
   token: string;
   environment: "development" | "production";
   repos: string[];
@@ -86,10 +87,11 @@ const MAX_WEBHOOK_BYTES = 10 * 1024 * 1024;
 
 export function parseRegisterRequest(body: unknown): DeviceRecord | null {
   if (typeof body !== "object" || body === null) return null;
-  const { token, environment, repos, deviceSecret, platform } = body as Record<string, unknown>;
+  const { token, environment, repos, deviceSecret, platform, package: packageName } = body as Record<string, unknown>;
   if (platform !== undefined && platform !== "ios" && platform !== "android") return null;
   if (typeof token !== "string" || !(platform === "android" ? FCM_TOKEN_RE : DEVICE_TOKEN_RE).test(token)) return null;
   if (environment !== "development" && environment !== "production") return null;
+  if (packageName !== undefined && (platform !== "android" || typeof packageName !== "string" || !androidPackageAllowed(environment, packageName))) return null;
   if (typeof deviceSecret !== "string" || !DEVICE_SECRET_RE.test(deviceSecret)) return null;
   if (!Array.isArray(repos) || repos.length > 200) return null;
   const seen = new Set<string>();
@@ -107,6 +109,7 @@ export function parseRegisterRequest(body: unknown): DeviceRecord | null {
   }
   return {
     ...(platform === "android" ? { platform: "android" as const } : {}),
+    ...(typeof packageName === "string" ? { androidPackage: packageName } : {}),
     token,
     environment,
     repos: normalized,
@@ -127,6 +130,8 @@ export function parseStoredDeviceRecord(raw: string): DeviceRecord | null {
   if (value.platform !== undefined && value.platform !== "android") return null;
   if (typeof value.token !== "string" || !(value.platform === "android" ? FCM_TOKEN_RE : DEVICE_TOKEN_RE).test(value.token)) return null;
   if (value.environment !== "development" && value.environment !== "production") return null;
+  if (value.androidPackage !== undefined && (value.platform !== "android" || typeof value.androidPackage !== "string"
+      || !androidPackageAllowed(value.environment, value.androidPackage))) return null;
   if (!Array.isArray(value.repos) || value.repos.length > 200) return null;
   const repos: string[] = [];
   const seenRepos = new Set<string>();
@@ -155,6 +160,7 @@ export function parseStoredDeviceRecord(raw: string): DeviceRecord | null {
   }
   return {
     ...(value.platform === "android" ? { platform: "android" as const } : {}),
+    ...(typeof value.androidPackage === "string" ? { androidPackage: value.androidPackage } : {}),
     token: value.token,
     environment: value.environment,
     repos,
@@ -1005,6 +1011,7 @@ async function handleGithubWebhook(env: Env, request: Request, ctx: ExecutionCon
               const delivered = await fcmSender.send({ token: device.token, environment: device.environment,
                 title: text.title, body: text.body, collapseId: apnsCollapseID,
                 repo: summary.repoFullName!, branch: summary.branch!, hint: hintID,
+                ...(device.androidPackage ? { androidPackage: device.androidPackage } : {}),
                 ...(summary.headSHA ? { head: summary.headSHA } : {}) });
               if (delivered.ok) {
                 deliverySummary.accepted += 1;

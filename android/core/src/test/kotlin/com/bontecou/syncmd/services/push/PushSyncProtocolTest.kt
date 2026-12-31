@@ -31,6 +31,12 @@ class PushSyncProtocolTest {
         assertEquals(listOf("acme/notes", "other/repo"), json["repos"].asJsonArray.map { it.asString })
         assertTrue(runCatching { PushSyncProtocol.registration("invalid token", "synthetic-device-secret", emptyList(), false) }.isFailure)
     }
+    @Test fun registrationCarriesThePackageOnlyWhenGiven() {
+        val token = "synthetic-token:" + "a".repeat(80)
+        val withPackage = JsonParser.parseString(PushSyncProtocol.registration(token, "synthetic-device-secret", emptyList(), false, "com.bontecou.syncmd")).asJsonObject
+        assertEquals("com.bontecou.syncmd", withPackage["package"].asString)
+        assertNull(JsonParser.parseString(PushSyncProtocol.registration(token, "synthetic-device-secret", emptyList(), false)).asJsonObject["package"])
+    }
     @Test fun githubAppStartAndCallbackRequireTheExactStateAndOrigins() {
         val raw = "{\"ok\":true,\"state\":\"$state\",\"url\":\"https://github.com/apps/gitsync-md-push-sync/installations/new?state=$state\"}"
         assertEquals(state, PushSyncProtocol.linkStart(raw).state)

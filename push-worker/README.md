@@ -163,8 +163,10 @@ webhook shares one OAuth exchange across its fan-out. Responses are bounded,
 redirects are refused, and failures never log provider response bodies or tokens.
 Only typed UNREGISTERED responses prune an Android registration; permission,
 project, payload and transient failures preserve opt-in for a later retry.
-Package restrictions separate com.bontecou.syncmd and com.bontecou.syncmd.debug delivery
-(the Android applicationId and its .debug suffix; the pre-1.1.0 md.gitsync.md id is not sent to).
+Android registrations carry an optional `package` (the app's applicationId). The relay accepts only an
+allowlist per environment (production: `com.bontecou.syncmd`, `md.gitsync.md`; development: their `.debug`
+variants), stores it, and sends FCM with `restricted_package_name` set to it. Registrations without a package
+(made before the field existed) are sent without the restriction, since they may be on either app.
 Data-only hints carry no Git credentials and trigger Android's own visible
 notification and durable pull-only worker. The hint SHA is metadata, never an
 authoritative checkout target. FCM delivery remains best effort; notification
