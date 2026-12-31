@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"bare på Wi-Fi mens den lader"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"bare mens den lader"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"bare på Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Kjører %1$s, som alle inkluderte hvelv."</string>
+    <string name="settings_m3_bg_conditions_apply">"Kjører %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Koble til"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Kunne ikke synkronisere"</string>
     <string name="settings_m3_bg_include_cd">"Inkluder %1$s i Background Sync"</string>

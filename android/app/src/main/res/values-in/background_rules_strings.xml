@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_m3_vault_wifi_only">Hanya Wi-Fi</string>
+    <string name="settings_m3_vault_charging_only">Hanya saat mengisi daya</string>
+    <string name="settings_m3_bg_mixed">Aktif untuk beberapa brankas</string>
+    <string name="settings_m3_vault_rules_locked">Sertakan brankas ini dahulu</string>
+</resources>

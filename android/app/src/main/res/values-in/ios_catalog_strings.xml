@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"hanya melalui Wi-Fi saat mengisi daya"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"hanya saat mengisi daya"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"hanya melalui Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Menjalankan %1$s, seperti setiap brankas yang disertakan."</string>
+    <string name="settings_m3_bg_conditions_apply">"Berjalan %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Hubungkan"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Tidak dapat menyinkronkan"</string>
     <string name="settings_m3_bg_include_cd">"Sertakan %1$s dalam Background Sync"</string>

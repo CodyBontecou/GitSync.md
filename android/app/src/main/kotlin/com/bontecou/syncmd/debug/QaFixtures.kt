@@ -53,6 +53,22 @@ object QaFixtures {
     /** Bumped when a fixture rewrote the app guide preferences; AppShell reloads the guide. */
     val guideChanged = kotlinx.coroutines.flow.MutableStateFlow(0)
 
+    /**
+     * Issue #578: `demo-home?second=1&rules=1` also includes both vaults in Background Sync (pull on), the second
+     * one Wi-Fi only. The reviewed remote is a reserved address that doesn't match, so no pass reaches the network.
+     */
+    private fun seedBackgroundRules(context: Context) {
+        fun policy(workspace: String, name: String, wifiOnly: Boolean): com.bontecou.syncmd.services.background.BackgroundPolicy {
+            val path = com.bontecou.syncmd.services.git.SampleRepository.openOrCreate(File(context.filesDir, workspace)).canonicalPath
+            val url = "https://example.invalid/qa/notes.git"
+            return com.bontecou.syncmd.services.background.BackgroundPolicy(java.util.UUID.randomUUID().toString(),
+                com.bontecou.syncmd.services.automation.PullAllTarget(path, name), "qa-fixture", "main", "origin", "main", url, url, null, wifiOnly = wifiOnly)
+        }
+        val policies = listOf(policy("sample-workspace", "Sample repository", false), policy("qa-second-workspace", "Second vault", true))
+        val store = com.bontecou.syncmd.background.BackgroundSyncStore(context)
+        store.configure(store.read().generation) { it.copy(pull = true, push = false, policies = policies.associateBy { p -> p.target.path }) }
+    }
+
     /** Handles `-e syncmd.qaFixture <scenario>` or `syncmd://qa-fixture/<scenario>` (debug manifest only). */
     fun handle(context: Context, intent: Intent?) {
         if (!BuildConfig.DEBUG || intent == null) return
@@ -187,6 +203,7 @@ object QaFixtures {
                 } else {
                     check(prefs.edit().putInt("repository_count", 0).commit())
                 }
+                if (second && data?.getQueryParameter("rules") == "1") seedBackgroundRules(context)
                 openSample.value = true
             }
             "stale-worktree" -> {

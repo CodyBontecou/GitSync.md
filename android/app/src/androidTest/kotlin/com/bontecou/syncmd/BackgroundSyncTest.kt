@@ -140,6 +140,76 @@ class BackgroundSyncTest {
         backend.exclude(root.path, store.read().generation); conditions = BackgroundConditions(true, true, true)
         assertTrue(backend.run().isEmpty()); assertEquals(before, head()); assertArrayEquals(index, File(root, ".git/index").readBytes())
     }
+    /** A second included vault; its folder isn't needed because only settings are read. */
+    private fun addSecondVault(wifi: Boolean, power: Boolean = false): String {
+        val path = File(workspace, "Media").path
+        store.configure(store.read().generation) { state ->
+            val first = state.policies.values.single()
+            state.copy(policies = state.policies + (path to first.copy(id = UUID.randomUUID().toString(), target = PullAllTarget(path, "Media"), wifiOnly = wifi, externalPowerOnly = power)))
+        }
+        return path
+    }
+    @Test fun differingVaultRulesCarryOverAndTheGlobalSwitchShowsMixedThenSetsEveryVault() = runBlocking<Unit> {
+        include(); val media = addSecondVault(wifi = true, power = true); val before = store.read()
+        val model = model()
+        assertEquals("Opening the screen must not rewrite existing rules", before, store.read()); assertEquals(0, schedules)
+        assertNull(model.state.value.wifiOnly); assertNull(model.state.value.chargingOnly)
+        val indeterminate = SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.ToggleableState, androidx.compose.ui.state.ToggleableState.Indeterminate)
+        compose.onNodeWithTag("background-wifi").performScrollTo().assert(indeterminate).assertTextContains("On for some vaults")
+        // A mixed switch turns on for every vault, and leaves the other rule as each vault has it.
+        compose.onNodeWithTag("background-wifi").performClick(); ready(model)
+        compose.onNodeWithTag("background-wifi").assertIsOn(); compose.onNodeWithTag("background-power").performScrollTo().assert(indeterminate)
+        assertTrue(store.read().policies.values.all { it.wifiOnly })
+        assertFalse(store.read().policies.getValue(root.path).externalPowerOnly); assertTrue(store.read().policies.getValue(media).externalPowerOnly)
+        compose.onNodeWithTag("background-wifi").performScrollTo().performClick(); ready(model)
+        compose.onNodeWithTag("background-wifi").assertIsOff(); assertTrue(store.read().policies.values.none { it.wifiOnly })
+        // Excluded vaults don't count, and an excluded vault comes back with its own rules.
+        backend.vaultConditions(root.path, true, null, store.read().generation)
+        backend.exclude(root.path, store.read().generation); compose.runOnIdle { model.reload() }; compose.waitUntil(10_000) { model.state.value.wifiOnly == false }
+        assertEquals(true, model.state.value.chargingOnly); ready(model)
+        compose.runOnIdle { model.review(model.state.value.rows.first { it.target.path == root.path }) }
+        compose.waitUntil(10_000) { model.state.value.review != null && !model.state.value.busy }
+        assertEquals(BackgroundConditionDefaults.Values(true, false), model.state.value.reviewRules)
+    }
+    @Test fun vaultSettingsChangeOnlyThatVaultsRules() = runBlocking<Unit> {
+        lateinit var model: com.bontecou.syncmd.ui.viewmodels.VaultSettingsViewModel
+        val owner = ViewModelStore()
+        try {
+            compose.runOnIdle {
+                model = com.bontecou.syncmd.ui.viewmodels.VaultSettingsViewModel(host, com.bontecou.syncmd.storage.VaultPreferences(host, backend),
+                    com.bontecou.syncmd.diagnostics.AppDiagnostics(File(workspace, "diagnostics")), store)
+                owner.put("vault", model); model.open(root.path)
+            }
+            fun rules(editable: Boolean, wifi: Boolean, power: Boolean) = compose.waitUntil(10_000) {
+                model.state.value.run { !busy && rulesEditable == editable && rules == BackgroundConditionDefaults.Values(wifi, power) }
+            }
+            rules(editable = false, wifi = false, power = false)
+            include(); val media = addSecondVault(wifi = false); rules(editable = true, wifi = false, power = false)
+            compose.runOnIdle { model.setWifiOnly(true) }; rules(editable = true, wifi = true, power = false)
+            compose.runOnIdle { model.setChargingOnly(true) }; rules(editable = true, wifi = true, power = true)
+            assertNull(model.state.value.error)
+            store.read().policies.getValue(media).let { assertFalse(it.wifiOnly); assertFalse(it.externalPowerOnly) }
+            // Excluding and changing a rule keeps the vault excluded.
+            compose.runOnIdle { model.setIncluded(false) }; compose.waitUntil(10_000) { !model.state.value.busy && store.read().policies.getValue(root.path).included.not() }
+            compose.runOnIdle { model.setWifiOnly(false) }; rules(editable = true, wifi = false, power = true)
+            assertFalse(store.read().policies.getValue(root.path).included)
+        } finally { compose.runOnIdle { owner.clear() } }
+    }
+    @Test fun periodicWorkWaitsForWifiOrChargingOnlyWhenEveryIncludedVaultDoes() = runBlocking<Unit> {
+        include(wifi = true, power = true); backend.modes(true, false, store.read().generation)
+        BackgroundSyncJobs.periodicConstraints(store.read()).let {
+            val request = requireNotNull(it.requiredNetworkRequest)
+            assertTrue(request.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI))
+            assertFalse("A VPN over Wi-Fi must still count", request.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_NOT_VPN))
+            assertTrue(it.requiresCharging())
+        }
+        val media = addSecondVault(wifi = false)
+        BackgroundSyncJobs.periodicConstraints(store.read()).let {
+            assertNull(it.requiredNetworkRequest); assertEquals(NetworkType.CONNECTED, it.requiredNetworkType); assertFalse(it.requiresCharging())
+        }
+        backend.exclude(media, store.read().generation)
+        assertNotNull(BackgroundSyncJobs.periodicConstraints(store.read()).requiredNetworkRequest)
+    }
     @Test fun corruptSettingsFailClosedAndOnlyTheirExactConfirmedVersionCanBeReset() = runBlocking<Unit> {
         include(); val before = head(); val prefs = host.getSharedPreferences("background_sync", 0)
         check(prefs.edit().putInt("state", 5).commit()); assertTrue(runCatching { backend.run() }.isFailure)
@@ -154,7 +224,7 @@ class BackgroundSyncTest {
         compose.runOnIdle { dark.value = true }; scroll("background-push"); compose.onNodeWithTag("background-push").performClick()
         compose.onNodeWithTag("background-confirm-push").assertIsDisplayed(); capture("background-publish-dark-xl.png")
         compose.onNodeWithTag("background-confirm-push").performClick(); ready(model); assertTrue(store.read().push)
-        // "Only when" is global now: set it on the main screen, then the reviewed inclusion takes it.
+        // "Only when" set before any vault is included: the reviewed inclusion starts with it.
         compose.onNodeWithTag("background-wifi").performScrollTo().performClick(); ready(model)
         compose.onNodeWithTag("background-power").performScrollTo().performClick(); ready(model)
         compose.onNodeWithTag("background-wifi").assertIsOn(); compose.onNodeWithTag("background-power").assertIsOn()

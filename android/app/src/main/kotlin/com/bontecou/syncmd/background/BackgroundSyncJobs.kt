@@ -1,9 +1,12 @@
 package com.bontecou.syncmd.background
 
 import android.content.Context
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import androidx.work.*
 import com.bontecou.syncmd.push.BackgroundPullNotifications
 import com.bontecou.syncmd.push.PushRuntime
+import com.bontecou.syncmd.services.background.BackgroundConfiguration
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -17,13 +20,26 @@ object BackgroundSyncJobs {
     const val PERIODIC = "background-sync-periodic"
     const val NOW = "background-sync-now"
     private fun constraints() = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
+    /**
+     * The loosest constraints any included vault needs; the runner then checks each vault's own rules.
+     * Wi-Fi is the transport, as in [BackgroundSyncBackend.systemConditions], so metered Wi-Fi counts and
+     * unmetered mobile data doesn't. A VPN over Wi-Fi counts too.
+     */
+    internal fun periodicConstraints(configuration: BackgroundConfiguration): Constraints = Constraints.Builder().apply {
+        if (configuration.needsWifi) setRequiredNetworkRequest(NetworkRequest.Builder()
+            .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+            .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN).addTransportType(NetworkCapabilities.TRANSPORT_WIFI).build(), NetworkType.CONNECTED)
+        else setRequiredNetworkType(NetworkType.CONNECTED)
+        setRequiresCharging(configuration.needsExternalPower)
+    }.build()
     fun schedule(context: Context) {
         val work = WorkManager.getInstance(context)
-        val active = runCatching { BackgroundSyncStore(context).read().active }.getOrDefault(false)
-        if (!active) { work.cancelUniqueWork(PERIODIC); work.cancelUniqueWork(NOW); return }
+        val configuration = runCatching { BackgroundSyncStore(context).read() }.getOrNull()
+        if (configuration?.active != true) { work.cancelUniqueWork(PERIODIC); work.cancelUniqueWork(NOW); return }
         work.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<BackgroundSyncWorker>(15, TimeUnit.MINUTES).setInitialDelay(15, TimeUnit.MINUTES).setConstraints(constraints()).build())
+            PeriodicWorkRequestBuilder<BackgroundSyncWorker>(15, TimeUnit.MINUTES).setInitialDelay(15, TimeUnit.MINUTES).setConstraints(periodicConstraints(configuration)).build())
     }
+    /** Needs only a connection, so a vault that has to wait says "Waiting for Wi-Fi" right away instead of staying queued. */
     fun now(context: Context) {
         require(BackgroundSyncStore(context).read().active)
         WorkManager.getInstance(context).enqueueUniqueWork(NOW, ExistingWorkPolicy.KEEP,

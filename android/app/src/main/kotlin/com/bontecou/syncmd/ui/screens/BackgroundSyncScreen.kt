@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.bontecou.syncmd.R
+import com.bontecou.syncmd.background.BackgroundConditionDefaults
 import com.bontecou.syncmd.background.BackgroundRun
 import com.bontecou.syncmd.background.BackgroundRunVault
 import com.bontecou.syncmd.services.automation.PullAllTarget
@@ -100,8 +101,8 @@ fun BackgroundSyncScreen(model: BackgroundSyncViewModel, onBack: () -> Unit, onO
             if (it) publish = Triple(state.configuration.pull, true, state.configuration.generation)
             else model.modes(state.configuration.pull, false, state.configuration.generation)
         },
-        onWifi = { model.conditions(it, state.chargingOnly) },
-        onCharging = { model.conditions(state.wifiOnly, it) },
+        onWifi = { model.conditions(wifiOnly = it) },
+        onCharging = { model.conditions(chargingOnly = it) },
         onPushSync = onPushSync,
         onReset = { reset = state.recovery },
         onExclude = model::exclude,
@@ -127,7 +128,7 @@ fun BackgroundSyncScreen(model: BackgroundSyncViewModel, onBack: () -> Unit, onO
                     Text(it, Modifier.padding(top = 6.dp), style = M3Type.meta.copy(textDirection = TextDirection.Ltr), color = c.onVar)
                 }
             }
-            Text(stringResource(R.string.settings_m3_bg_conditions_apply, conditionsLabel(state.wifiOnly, state.chargingOnly)), Modifier.padding(top = 10.dp))
+            Text(stringResource(R.string.settings_m3_bg_conditions_apply, conditionsLabel(state.reviewRules)), Modifier.padding(top = 10.dp))
         }) {
             M3DialogAction(stringResource(android.R.string.cancel), model::dismissReview, enabled = !state.busy)
             M3DialogAction(stringResource(R.string.background_include), model::includeReviewed, Modifier.testTag("background-confirm-include"),
@@ -145,12 +146,15 @@ fun BackgroundSyncScreen(model: BackgroundSyncViewModel, onBack: () -> Unit, onO
 }
 
 @Composable
-private fun conditionsLabel(wifi: Boolean, charging: Boolean): String = when {
-    wifi && charging -> stringResource(R.string.settings_m3_bg_cond_both)
-    wifi -> stringResource(R.string.settings_m3_bg_cond_wifi)
-    charging -> stringResource(R.string.settings_m3_bg_cond_charging)
+internal fun conditionsLabel(rules: BackgroundConditionDefaults.Values): String = when {
+    rules.wifiOnly && rules.chargingOnly -> stringResource(R.string.settings_m3_bg_cond_both)
+    rules.wifiOnly -> stringResource(R.string.settings_m3_bg_cond_wifi)
+    rules.chargingOnly -> stringResource(R.string.settings_m3_bg_cond_charging)
     else -> stringResource(R.string.settings_m3_bg_cond_any)
 }
+
+@Composable
+private fun mixedLabel(rule: Boolean?): String? = if (rule == null) stringResource(R.string.settings_m3_bg_mixed) else null
 
 @Composable
 private fun BackgroundSyncContent(
@@ -193,9 +197,9 @@ private fun BackgroundSyncContent(
             }
             M3Group(stringResource(R.string.settings_m3_bg_only_when)) {
                 M3SettingsRow(stringResource(R.string.settings_m3_bg_wifi), Modifier.testTag("background-wifi"), icon = R.drawable.ic_m3_wifi,
-                    checked = state.wifiOnly, onCheckedChange = onWifi, enabled = editable)
+                    subtitle = mixedLabel(state.wifiOnly), checked = state.wifiOnly == true, mixed = state.wifiOnly == null, onCheckedChange = onWifi, enabled = editable)
                 M3SettingsRow(stringResource(R.string.settings_m3_bg_charging), Modifier.testTag("background-power"), icon = R.drawable.ic_m3_battery,
-                    checked = state.chargingOnly, onCheckedChange = onCharging, enabled = editable, divider = true)
+                    subtitle = mixedLabel(state.chargingOnly), checked = state.chargingOnly == true, mixed = state.chargingOnly == null, onCheckedChange = onCharging, enabled = editable, divider = true)
             }
             M3Group(stringResource(R.string.settings_m3_push_title)) {
                 M3SettingsRow(stringResource(R.string.settings_m3_bg_nudge), Modifier.testTag("background-push-sync"), icon = R.drawable.ic_m3_notifications,
@@ -322,7 +326,7 @@ private fun previewState(running: Boolean = false): BackgroundSyncViewModel.Stat
     val policy = previewPolicy(BackgroundHealthKind.UPDATED)
     val now = System.currentTimeMillis()
     return BackgroundSyncViewModel.State(
-        ready = true, running = running, wifiOnly = true,
+        ready = true, running = running, wifiOnly = null,
         configuration = BackgroundConfiguration(pull = true, push = false, policies = mapOf(policy.target.path to policy)),
         rows = listOf(BackgroundSyncViewModel.Row(policy.target, policy, true), BackgroundSyncViewModel.Row(PullAllTarget("/storage/emulated/0/VoxVault", "VoxVault"), null, true)),
         runs = listOf(

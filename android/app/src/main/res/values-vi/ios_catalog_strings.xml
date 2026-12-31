@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"chỉ trên Wi-Fi khi sạc"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"chỉ khi đang sạc"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"chỉ trên Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Chạy %1$s, như mọi vault được bao gồm."</string>
+    <string name="settings_m3_bg_conditions_apply">"Chạy %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Kết nối"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Không thể đồng bộ"</string>
     <string name="settings_m3_bg_include_cd">"Bao gồm %1$s trong Background Sync"</string>

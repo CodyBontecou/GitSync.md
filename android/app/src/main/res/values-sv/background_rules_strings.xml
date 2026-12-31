@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_m3_vault_wifi_only">Endast Wi-Fi</string>
+    <string name="settings_m3_vault_charging_only">Endast vid laddning</string>
+    <string name="settings_m3_bg_mixed">På för vissa valv</string>
+    <string name="settings_m3_vault_rules_locked">Inkludera det här valvet först</string>
+</resources>

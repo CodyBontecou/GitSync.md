@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"uniquement sur Wi-Fi pendant la charge"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"uniquement pendant la charge"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"uniquement sur Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Exécute %1$s, comme chaque coffre inclus."</string>
+    <string name="settings_m3_bg_conditions_apply">"S’exécute %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Connecter"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Impossible de synchroniser"</string>
     <string name="settings_m3_bg_include_cd">"Inclure %1$s dans Background Sync"</string>

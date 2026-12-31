@@ -8894,7 +8894,7 @@
     },
     {
       "name": "settings_m3_bg_conditions_apply",
-      "source": "Runs %1$s, like every included vault.",
+      "source": "Runs %1$s.",
       "arguments": 1
     },
     {
@@ -17527,7 +17527,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "يعمل %1$s، مثل كل خزنة مضمّنة."
+        "source": "يعمل %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -27625,7 +27625,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Kører %1$s, som alle inkluderede vaults."
+        "source": "Kører %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -37723,7 +37723,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Führt %1$s aus, wie jeder enthaltene Tresor."
+        "source": "Läuft: %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -47821,7 +47821,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Ejecuta %1$s, como en cada bóveda incluida."
+        "source": "Se ejecuta %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -57919,7 +57919,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Toimii %1$s, kuten jokainen mukana tuleva holvi."
+        "source": "Toimii %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -68017,7 +68017,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Exécute %1$s, comme chaque coffre inclus."
+        "source": "S’exécute %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -78115,7 +78115,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "מריץ %1$s, כמו כל כספת כלולה."
+        "source": "פועל %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -88213,7 +88213,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "प्रत्येक सम्मिलित वॉल्ट की तरह, %1$s चलाता है।"
+        "source": "कब चलता है: %1$s।"
       },
       {
         "name": "settings_m3_bg_connect",
@@ -98311,7 +98311,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "%1$s fut, mint minden bevont széf."
+        "source": "Futás: %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -108409,7 +108409,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Menjalankan %1$s, seperti setiap brankas yang disertakan."
+        "source": "Berjalan %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -118507,7 +118507,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Esegue %1$s, come ogni vault incluso."
+        "source": "Viene eseguito %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -128605,7 +128605,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "対象のすべての保管庫と同様に %1$s を実行します。"
+        "source": "実行条件: %1$s"
       },
       {
         "name": "settings_m3_bg_connect",
@@ -138703,7 +138703,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "모든 포함된 보관함처럼 %1$s을(를) 실행합니다."
+        "source": "실행 조건: %1$s"
       },
       {
         "name": "settings_m3_bg_connect",
@@ -148801,7 +148801,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Kjører %1$s, som alle inkluderte hvelv."
+        "source": "Kjører %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -158899,7 +158899,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Draait %1$s, zoals elke inbegrepen kluis."
+        "source": "Draait %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -168997,7 +168997,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Działa %1$s, jak każdy dołączony sejf."
+        "source": "Działa %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -179095,7 +179095,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Executa %1$s, como todos os cofres incluídos."
+        "source": "Executa %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -189193,7 +189193,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Запускается %1$s, как и все включённые хранилища."
+        "source": "Запускается %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -199291,7 +199291,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Körs %1$s, precis som alla inkluderade valv."
+        "source": "Körs %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -209389,7 +209389,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "รัน %1$s เหมือนทุก vault ที่รวมอยู่"
+        "source": "ทำงาน %1$s"
       },
       {
         "name": "settings_m3_bg_connect",
@@ -219487,7 +219487,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Her dahil edilen kasayla olduğu gibi %1$s çalıştırır."
+        "source": "Çalışma koşulu: %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -229585,7 +229585,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Запускається %1$s, як і всі включені сховища."
+        "source": "Запускається %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -239683,7 +239683,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "Chạy %1$s, như mọi vault được bao gồm."
+        "source": "Chạy %1$s."
       },
       {
         "name": "settings_m3_bg_connect",
@@ -249781,7 +249781,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "运行 %1$s，像每个包含的保险库一样。"
+        "source": "运行条件：%1$s。"
       },
       {
         "name": "settings_m3_bg_connect",
@@ -259879,7 +259879,7 @@
       },
       {
         "name": "settings_m3_bg_conditions_apply",
-        "source": "運行 %1$s，就像每個包含的保險庫一樣。"
+        "source": "執行條件：%1$s。"
       },
       {
         "name": "settings_m3_bg_connect",

@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"csak Wi-Fi-n, töltés közben"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"csak töltés közben"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"csak Wi-Fi-n"</string>
-    <string name="settings_m3_bg_conditions_apply">"%1$s fut, mint minden bevont széf."</string>
+    <string name="settings_m3_bg_conditions_apply">"Futás: %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Csatlakozás"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Nem sikerült szinkronizálni"</string>
     <string name="settings_m3_bg_include_cd">"%1$s bevonása a Background Syncbe"</string>

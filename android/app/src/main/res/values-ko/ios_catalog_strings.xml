@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"충전 중에만 Wi-Fi 사용 시"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"충전 중에만"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"Wi-Fi에서만"</string>
-    <string name="settings_m3_bg_conditions_apply">"모든 포함된 보관함처럼 %1$s을(를) 실행합니다."</string>
+    <string name="settings_m3_bg_conditions_apply">"실행 조건: %1$s"</string>
     <string name="settings_m3_bg_connect" formatted="false">"연결"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"동기화할 수 없음"</string>
     <string name="settings_m3_bg_include_cd">"Background Sync에 %1$s 포함"</string>

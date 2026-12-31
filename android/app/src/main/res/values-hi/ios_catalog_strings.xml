@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"चार्ज करते समय केवल वाई-फ़ाई पर"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"केवल चार्ज करते समय"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"केवल वाई-फाई पर"</string>
-    <string name="settings_m3_bg_conditions_apply">"प्रत्येक सम्मिलित वॉल्ट की तरह, %1$s चलाता है।"</string>
+    <string name="settings_m3_bg_conditions_apply">"कब चलता है: %1$s।"</string>
     <string name="settings_m3_bg_connect" formatted="false">"कनेक्ट करें"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"सिंक नहीं हो सका"</string>
     <string name="settings_m3_bg_include_cd">"Background Sync में %1$s शामिल करें"</string>

@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"тільки через Wi-Fi під час заряджання"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"тільки під час заряджання"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"тільки через Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Запускається %1$s, як і всі включені сховища."</string>
+    <string name="settings_m3_bg_conditions_apply">"Запускається %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Підключити"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Не вдалося синхронізувати"</string>
     <string name="settings_m3_bg_include_cd">"Включити %1$s у Background Sync"</string>

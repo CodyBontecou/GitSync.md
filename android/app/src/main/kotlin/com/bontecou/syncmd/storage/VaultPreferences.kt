@@ -56,6 +56,8 @@ interface VaultBackgroundInclusion {
     suspend fun review(repositoryId: String): RepositoryActionPlan
     suspend fun include(plan: RepositoryActionPlan, wifiOnly: Boolean?, externalPowerOnly: Boolean?)
     suspend fun exclude(repositoryId: String)
+    /** Changes a vault's own Wi-Fi/charging rules; null leaves that rule as it is. */
+    suspend fun setConditions(repositoryId: String, wifiOnly: Boolean?, externalPowerOnly: Boolean?)
 }
 
 @Singleton
@@ -108,6 +110,10 @@ class VaultPreferences(
         background.include(plan, wifiOnly, externalPowerOnly)
 
     suspend fun excludeFromBackgroundSync(repositoryId: String) = background.exclude(repositoryId)
+
+    /** One vault's own Wi-Fi/charging rules; null leaves that rule as it is. The vault must have been included before. */
+    suspend fun setBackgroundConditions(repositoryId: String, wifiOnly: Boolean? = null, externalPowerOnly: Boolean? = null) =
+        background.setConditions(repositoryId, wifiOnly, externalPowerOnly)
 
     /** Carries pinned and display name to a vault's new folder after a move. */
     fun move(fromId: String, toId: String) {
@@ -189,6 +195,11 @@ class VaultPreferences(
                 BackgroundSyncJobs.preferencesChanged(context)
             }
         }
+        override suspend fun setConditions(repositoryId: String, wifiOnly: Boolean?, externalPowerOnly: Boolean?) = withContext(Dispatchers.IO) {
+            val configuration = backend.store.read()
+            backend.vaultConditions(repositoryId, wifiOnly, externalPowerOnly, configuration.generation)
+            if (configuration.policies[repositoryId]?.included == true) BackgroundSyncJobs.preferencesChanged(context)
+        }
     }
 }
 
@@ -210,4 +221,5 @@ object NoBackgroundInclusion : VaultBackgroundInclusion {
     override suspend fun review(repositoryId: String): RepositoryActionPlan = throw UiTextFailure(R.string.l10n_background_unavailable)
     override suspend fun include(plan: RepositoryActionPlan, wifiOnly: Boolean?, externalPowerOnly: Boolean?) = Unit
     override suspend fun exclude(repositoryId: String) = Unit
+    override suspend fun setConditions(repositoryId: String, wifiOnly: Boolean?, externalPowerOnly: Boolean?) = Unit
 }

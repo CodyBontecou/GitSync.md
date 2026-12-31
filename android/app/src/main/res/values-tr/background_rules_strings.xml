@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_m3_vault_wifi_only">Yalnızca Wi-Fi</string>
+    <string name="settings_m3_vault_charging_only">Yalnızca şarj olurken</string>
+    <string name="settings_m3_bg_mixed">Bazı kasalar için açık</string>
+    <string name="settings_m3_vault_rules_locked">Önce bu kasayı dahil edin</string>
+</resources>

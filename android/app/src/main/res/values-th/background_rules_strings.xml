@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_m3_vault_wifi_only">เฉพาะ Wi-Fi</string>
+    <string name="settings_m3_vault_charging_only">เฉพาะขณะชาร์จ</string>
+    <string name="settings_m3_bg_mixed">เปิดสำหรับบาง vault</string>
+    <string name="settings_m3_vault_rules_locked">รวม vault นี้ก่อน</string>
+</resources>

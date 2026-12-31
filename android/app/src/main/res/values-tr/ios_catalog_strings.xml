@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"yalnızca Wi-Fi üzerindeyken ve şarj olurken"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"yalnızca şarj olurken"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"yalnızca Wi-Fi üzerindeyken"</string>
-    <string name="settings_m3_bg_conditions_apply">"Her dahil edilen kasayla olduğu gibi %1$s çalıştırır."</string>
+    <string name="settings_m3_bg_conditions_apply">"Çalışma koşulu: %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Bağlan"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Senkronize edilemedi"</string>
     <string name="settings_m3_bg_include_cd">"%1$s\'i Background Sync\'e dahil et"</string>

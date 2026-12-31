@@ -1710,7 +1710,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"vain Wi-Fi-verkossa latauksen aikana"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"vain latauksen aikana"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"vain Wi-Fi-verkossa"</string>
-    <string name="settings_m3_bg_conditions_apply">"Toimii %1$s, kuten jokainen mukana tuleva holvi."</string>
+    <string name="settings_m3_bg_conditions_apply">"Toimii %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Yhdistä"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Synkronointi ei onnistunut"</string>
     <string name="settings_m3_bg_include_cd">"Sisällytä %1$s Background Synciin"</string>

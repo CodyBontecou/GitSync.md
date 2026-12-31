@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_m3_vault_wifi_only">Tylko Wi-Fi</string>
+    <string name="settings_m3_vault_charging_only">Tylko podczas ładowania</string>
+    <string name="settings_m3_bg_mixed">Włączone dla niektórych sejfów</string>
+    <string name="settings_m3_vault_rules_locked">Najpierw dołącz ten sejf</string>
+</resources>

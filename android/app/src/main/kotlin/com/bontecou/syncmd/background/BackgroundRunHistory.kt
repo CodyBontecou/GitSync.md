@@ -90,9 +90,10 @@ class BackgroundRunHistory(context: Context) {
 }
 
 /**
- * Background Sync › "Only when": one Wi-Fi and one Charging switch for every included vault.
- * The per-vault conditions from before this setting existed migrate on first read: if any
- * included vault waited for Wi-Fi (or charging), the global switch starts on.
+ * Background Sync › "Only when": the last choice made with the global switches. Each vault keeps its
+ * own Wi-Fi and charging rule in its policy; this is only the starting point for a vault added while
+ * the others differ (or while there are none). On first read it starts on if any included vault
+ * already waits for Wi-Fi (or charging).
  */
 class BackgroundConditionDefaults(context: Context) {
     private val app = context.applicationContext
@@ -106,10 +107,17 @@ class BackgroundConditionDefaults(context: Context) {
         check(prefs.edit().putBoolean("wifi", values.wifiOnly).putBoolean("power", values.chargingOnly).commit()) { app.getString(R.string.l10n_save_conditions) }
     }
 
-    /** The current global conditions; migrates from [store]'s per-vault policies the first time. */
+    /** The last global choice; starts from [store]'s per-vault policies the first time. */
     fun read(store: BackgroundSyncStore): Values = stored() ?: run {
         val included = runCatching { store.read().policies.values.filter { it.included } }.getOrDefault(emptyList())
         Values(included.any { it.wifiOnly }, included.any { it.externalPowerOnly }).also(::save)
+    }
+
+    /** What the vault at [path] runs with: its own rules, else what every included vault shares, else the last global choice. */
+    fun forVault(path: String, store: BackgroundSyncStore): Values {
+        val configuration = store.read(); val own = configuration.policies[path]; val last = read(store)
+        return Values(own?.wifiOnly ?: configuration.shared { it.wifiOnly } ?: last.wifiOnly,
+            own?.externalPowerOnly ?: configuration.shared { it.externalPowerOnly } ?: last.chargingOnly)
     }
 }
 
