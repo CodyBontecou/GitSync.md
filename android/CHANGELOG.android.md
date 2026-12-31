@@ -17,6 +17,11 @@ shows a version only once it runs that versionName or newer, so notes can land b
 date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
 (scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
+## [1.1.11] - 2026-12-31
+
+### Changed
+- Connecting Obsidian now shows you the vault, repository and account first, and nothing is set up until you tap Connect.
+
 ## [1.1.10] - 2026-12-29
 
 ### Changed

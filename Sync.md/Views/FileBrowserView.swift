@@ -102,7 +102,7 @@ struct FileSortMenu: View {
                 .contentShape(Rectangle())
         }
         .accessibilityLabel(String(localized: "Sort"))
-        .accessibilityIdentifier("files.sort")
+        .e2eIdentifier("files.sort")
     }
 }
 
@@ -449,6 +449,7 @@ struct FileBrowserListing: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier(item.isDirectory ? "files.row.folder" : "files.row.file")
+        .e2eAnchor("files.item.\(item.name)")
         .contextMenu { actions(for: item) }
     }
 

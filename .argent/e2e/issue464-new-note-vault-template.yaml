@@ -4,8 +4,7 @@
 # Prerequisites: DEBUG build on an iOS SIMULATOR, English locale. Local sample
 # data only (`-FileBrowserUITest` replaces the vault list with samples).
 # The seeded vault is not a real git repo, so opening it shows a "Git error"
-# alert that is dismissed with its OK button. Coordinate exception: the New
-# note button is tapped at its frame centre from `describe` on the iPhone 18 Pro.
+# alert that is dismissed with its OK button.
 version: 2
 requires:
   platform: ios
@@ -42,11 +41,8 @@ steps:
   - tap:
       id: vault.tab.files
   - await: { idle: true, stableFor: 1500, timeout: 9000 }
-  # files.new frame centre (SwiftUI toolbar button, not in the runner's native tree)
-  - tool: gesture-tap
-    args:
-      x: 0.896
-      y: 0.611
+  - tap:
+      id: files.new
   - echo: Expect the meeting chip and the Today's date chip
   - tool: await-ui-element
     args:

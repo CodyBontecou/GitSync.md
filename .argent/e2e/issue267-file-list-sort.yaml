@@ -10,12 +10,8 @@
 # Side effects: rebuilds the sample vault folder file-browser-ui-test in the
 # app's Documents and clears the saved file sort (`-UITestResetFileSort`).
 #
-# Coordinate exceptions: SwiftUI ids are in the accessibility tree but not in
-# the simulator runner's native tree (same constraint as issue201-*.yaml), so
-# waits are raw `tool: await-ui-element` and the Home vault row, the Files
-# segment and the sort button are tapped at their frame centres from
-# `describe` on the iPhone 18 Pro. The seeded vault is not a real git repo, so
-# opening it shows a "Git error" alert that is dismissed with OK.
+# The seeded vault is not a real git repo, so opening it shows a "Git error"
+# alert that is dismissed with OK.
 version: 2
 requires:
   platform: ios
@@ -39,17 +35,11 @@ steps:
         identifier: home.vault.file-browser-ui-test
       timeoutMs: 15000
   - echo: Open the vault Files tab. Expect the sort menu and alpha.md first (default)
-  # home.vault.file-browser-ui-test frame centre
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.52
+  - tap:
+      id: home.vault.file-browser-ui-test
   - await: { idle: true }
-  # OK button of the Git error alert (frame centre).
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.648
+  - tap:
+      text: OK
   - tool: await-ui-element
     args:
       condition: visible
@@ -57,11 +47,8 @@ steps:
         identifier: vault.title
       timeoutMs: 10000
   - await: { idle: true }
-  # the Files segment of the vault tabs
-  - tool: gesture-tap
-    args:
-      x: 0.386
-      y: 0.547
+  - tap:
+      id: vault.tab.files
   - tool: await-ui-element
     args:
       condition: visible
@@ -76,11 +63,8 @@ steps:
       expectedText: alpha.md
       timeoutMs: 10000
   - echo: Sort by Date Modified (ascending). alpha.md (2020) stays first
-  # files.sort frame centre
-  - tool: gesture-tap
-    args:
-      x: 0.646
-      y: 0.61
+  - tap:
+      id: files.sort
   - tap:
       text: Date Modified
   - await: { idle: true }
@@ -92,11 +76,8 @@ steps:
       expectedText: alpha.md
       timeoutMs: 10000
   - echo: Switch to Descending. Expect zeta.md (2024) first
-  # files.sort frame centre
-  - tool: gesture-tap
-    args:
-      x: 0.646
-      y: 0.61
+  - tap:
+      id: files.sort
   - tap:
       text: Descending
   - await: { idle: true }
@@ -131,17 +112,11 @@ steps:
       selector:
         identifier: home.vault.file-browser-ui-test
       timeoutMs: 15000
-  # home.vault.file-browser-ui-test frame centre
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.52
+  - tap:
+      id: home.vault.file-browser-ui-test
   - await: { idle: true }
-  # OK button of the Git error alert (frame centre).
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.648
+  - tap:
+      text: OK
   - tool: await-ui-element
     args:
       condition: visible
@@ -149,11 +124,8 @@ steps:
         identifier: vault.title
       timeoutMs: 10000
   - await: { idle: true }
-  # the Files segment of the vault tabs
-  - tool: gesture-tap
-    args:
-      x: 0.386
-      y: 0.547
+  - tap:
+      id: vault.tab.files
   - tool: await-ui-element
     args:
       condition: visible

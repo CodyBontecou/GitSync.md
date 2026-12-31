@@ -69,7 +69,7 @@ struct PATSignInSheet: View {
                         .frame(maxWidth: .infinity)
                     }
                     .disabled(trimmedToken.isEmpty || isSigningIn)
-                    .accessibilityIdentifier("patSignIn.submit")
+                    .e2eIdentifier("patSignIn.submit")
                 }
             }
             .navigationTitle(title)
@@ -77,6 +77,7 @@ struct PATSignInSheet: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel")) { dismiss() }
+                        .e2eIdentifier("patSignIn.cancel")
                         .disabled(isSigningIn)
                 }
             }

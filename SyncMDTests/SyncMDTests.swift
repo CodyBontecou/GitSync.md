@@ -14497,8 +14497,18 @@ final class NameValidationTests: XCTestCase {
             "The folder “%@” is outside this vault's location. Remove this vault and add it again with a different folder name.",
         ]
         let appBundle = Bundle(for: AppState.self)
-        let languages = appBundle.localizations.filter { $0 != "en" && $0 != "Base" }
-        XCTAssertGreaterThanOrEqual(languages.count, 25, "\(appBundle.localizations)")
+        // The languages the app ships are the project's knownRegions. The catalog can also hold languages isobot's
+        // i18n train is still filling in, a few thousand strings a night, which can't have every string yet.
+        let project = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sync.md.xcodeproj/project.pbxproj")
+        let regions = try XCTUnwrap(String(contentsOf: project, encoding: .utf8)
+            .components(separatedBy: "knownRegions = (").dropFirst().first?
+            .components(separatedBy: ");").first)
+        let languages = regions.components(separatedBy: ",")
+            .map { $0.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "\""))) }
+            .filter { !$0.isEmpty && $0 != "en" && $0 != "Base" }
+        XCTAssertGreaterThanOrEqual(languages.count, 25, "\(languages)")
         for language in languages {
             let path = try XCTUnwrap(appBundle.path(forResource: language, ofType: "lproj"), language)
             let bundle = try XCTUnwrap(Bundle(path: path), language)

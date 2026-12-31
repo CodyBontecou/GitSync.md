@@ -586,7 +586,7 @@ struct PremiumSettingsView: View {
             ) {
                 Task { await runtime.resumeAutomaticSyncAfterCrash() }
             }
-            .accessibilityIdentifier("backgroundSync.resumeAfterCrash")
+            .e2eIdentifier("backgroundSync.resumeAfterCrash")
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
