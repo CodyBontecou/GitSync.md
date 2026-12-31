@@ -689,13 +689,15 @@ class FileNavigationTest {
         }
         awaitTag("vault-change:long-000.md")
         compose.onNodeWithTag("vault-changes").assertExists()
+        // The tag switches to vault-loading while the open vault refreshes.
+        val list = compose.onNode(hasTestTag("vault-ready") or hasTestTag("vault-loading"))
         val built = compose.onAllNodes(row, useUnmergedTree = true).fetchSemanticsNodes().size
         assertTrue("$built rows were built", built in 1..60)
-        compose.onNodeWithTag("vault-ready").performScrollToNode(hasTestTag("vault-change:long-399.md"))
+        list.performScrollToNode(hasTestTag("vault-change:long-399.md"))
         compose.onNodeWithTag("vault-change:long-399.md").assertIsDisplayed()
-        compose.onNodeWithTag("vault-ready").performScrollToNode(hasTestTag("vault-latest-commit"))
+        list.performScrollToNode(hasTestTag("vault-latest-commit"))
         compose.onNodeWithTag("vault-latest-commit").assertExists()
-        compose.onNodeWithTag("vault-ready").performScrollToNode(hasTestTag("vault-change:long-200.md"))
+        list.performScrollToNode(hasTestTag("vault-change:long-200.md"))
         compose.onNodeWithTag("vault-change:long-200.md").performClick()
         awaitText("New note 200")
     }
