@@ -14,11 +14,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Text
@@ -234,8 +234,8 @@ internal fun InlineCommitFormContent(
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 Text(stringResource(R.string.adaptive_include), Modifier.padding(bottom = 6.dp),
                     style = M3Type.caption.copy(fontWeight = FontWeight.Medium), color = c.onVar)
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                    files.forEach { file ->
+                LazyColumn(Modifier.weight(1f)) {
+                    items(files) { file ->
                         val count = counts[file.path]
                         val (letter, tone) = when { file.deleted -> "D" to M3Tone.Warn; file.added -> "A" to M3Tone.Ok; else -> "M" to M3Tone.Ahead }
                         Row(
