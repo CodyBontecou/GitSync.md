@@ -114,7 +114,6 @@ class FilesScreenTest {
         compose.onNodeWithText("“archive” and everything in it", substring = true).assertIsDisplayed()
         compose.onNodeWithText("4 items", substring = true).assertIsDisplayed()
         compose.onNodeWithText("Files you haven’t committed can’t be recovered.", substring = true).assertIsDisplayed()
-        capture("delete-folder-confirmation")
         compose.onNodeWithTag("file-confirm-cancel").performClick()
         compose.onNodeWithTag("file-confirm-accept").assertDoesNotExist()
         assertEquals("a", File(folder, "a.md").readText())
