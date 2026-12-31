@@ -1,0 +1,12 @@
+# Opens a vault whose Changes list holds thousands of edited files.
+# Prerequisites: a throwaway debug app (never the owner's) with one registered
+# vault named "Notes" that has 6,000 tracked files f00000.md to f05999.md, the
+# first 2,949 of them edited, and onboarding completed.
+# Side effects: none.
+version: 3
+requires: { platform: android }
+steps:
+  - launch: com.bontecou.syncmd.killqa
+  - await: { visible: { id: open-settings }, timeout: 20000 }
+  - tap: { text: Notes }
+  - await: { visible: { id: "vault-change:f00000.md" }, timeout: 40000 }
