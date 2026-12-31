@@ -38,7 +38,7 @@ Checked against the app's own run history and the vault's commit. The slow and s
 - **Push wake (DEBUG build): pass.** With the app in the background, a commit was pushed to a private test repository at 13:19:26. The phone recorded a push run at 13:19:27 that pulled it in 1.3 s.
 - **iOS cuts off a sync after leaving the app (DEBUG build): pass.** iOS stopped a slow pull about 27 s after going Home. The vault stayed on its old commit and said "iOS stopped the last sync before it finished. Open GitSync.md to let it finish." Reopening the app finished the pull and cleared the message.
 - **Scheduled wake (Release build): pass.** The app went to the background at 13:27:40. iOS woke it at 15:01:35, and it pulled the waiting commit in 0.8 s.
-- **iOS cuts off a sync during a scheduled wake: not observed.** A slow commit was waiting from 15:02, but the phone recorded no further wake by 17:12.
+- **iOS cuts off a sync during a scheduled wake: not observed.** A slow commit was waiting from 15:02, but the phone recorded no further wake by 21:57, when the test was stopped. The history from the previous build also has long gaps (over 4 hours one afternoon), and this PR doesn't change how wakes are requested.
 
 ### Debug build crash
 
