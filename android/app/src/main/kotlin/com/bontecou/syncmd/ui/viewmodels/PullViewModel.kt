@@ -77,7 +77,8 @@ class PullViewModel @Inject constructor(private val pullService: PullService) : 
     fun loadStatus() {
         if (mutationRunning) { refreshPending = true; return }
         _pullPlan.value = null
-        read({ pullService.getStatus(it).getOrThrow() }) { _status.value = it }
+        // Reading status can clear the lock of a pull that was cut off, so look for locks again after it.
+        read({ pullService.getStatus(it).getOrThrow() }) { _status.value = it; checkLocks() }
         checkLocks()
     }
     /** Looks for lingering lock files without taking the repository lease. */

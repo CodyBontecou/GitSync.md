@@ -154,12 +154,14 @@ class LocalPullRepository(
                             verifySnapshot(git, before)
                             requireClean(git, PullCheck.BEFORE_MERGE, carried.size)
                             kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                            InterruptedPull.begin(git.repository, before.head, target)
                             val merged = git.merge().include(target).setFastForward(MergeCommand.FastForwardMode.FF_ONLY).call()
                             check(merged.mergeStatus.isSuccessful) { "Pull could not fast-forward; refresh repository status before retrying" }
                             // JGit checks out before moving the branch, so the new HEAD is known coherent.
                             git.repository.resolve("HEAD")?.let { head ->
                                 runCatching { File(git.repository.directory, PendingCheckoutInspector.VERIFIED_FILE).writeText(head.name + "\n") }
                             }
+                            InterruptedPull.finished(git.repository)
                         }
                     } finally {
                         // After the update the edits come back as ignored files; on failure as they were.
