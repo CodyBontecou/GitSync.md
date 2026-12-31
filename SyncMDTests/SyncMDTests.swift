@@ -14385,6 +14385,119 @@ final class TideGitWorkTests: XCTestCase {
         let missing = try await service.commitSummary(revision: "MERGE_HEAD")
         XCTAssertNil(missing)
     }
+
+    func testFileHistoryWalksMergedBranchCommitsAndSkipsUnrelatedMerges() async throws {
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-MergeHistory")
+        defer { try? FileManager.default.removeItem(at: repoURL) }
+        let service = LocalGitService(localURL: repoURL)
+        func commit(_ content: String, to path: String, message: String) async throws {
+            try content.write(to: repoURL.appendingPathComponent(path), atomically: true, encoding: .utf8)
+            try await service.stage(path: path)
+            _ = try await service.commitLocal(message: message, authorName: "Tests", authorEmail: "tests@example.com")
+        }
+
+        try await commit("one\n", to: "note.md", message: "Add note")
+        try await commit("x\n", to: "other.md", message: "Add other")
+        let mainBranch = try await service.repoInfo().branch
+        try await service.createBranch(name: "feature")
+        try await service.switchBranch(name: "feature")
+        try await commit("two\n", to: "note.md", message: "Edit note on feature")
+        try await service.switchBranch(name: mainBranch)
+        try await commit("y\n", to: "other.md", message: "Edit other on main")
+
+        // Merge commit with parents [main, feature]: note.md matches the feature parent.
+        try "two\n".write(to: repoURL.appendingPathComponent("note.md"), atomically: true, encoding: .utf8)
+        try await service.stage(path: "note.md")
+        try await Task.detached {
+            var repo: OpaquePointer?
+            defer { if let repo { git_repository_free(repo) } }
+            XCTAssertEqual(git_repository_open(&repo, repoURL.path), 0)
+            var index: OpaquePointer?
+            defer { if let index { git_index_free(index) } }
+            XCTAssertEqual(git_repository_index(&index, repo), 0)
+            var treeOID = git_oid()
+            XCTAssertEqual(git_index_write_tree(&treeOID, index), 0)
+            var tree: OpaquePointer?
+            defer { if let tree { git_tree_free(tree) } }
+            XCTAssertEqual(git_tree_lookup(&tree, repo, &treeOID), 0)
+            var headRef: OpaquePointer?
+            defer { if let headRef { git_reference_free(headRef) } }
+            XCTAssertEqual(git_repository_head(&headRef, repo), 0)
+            var mainOID = git_reference_target(headRef).pointee
+            var featureRef: OpaquePointer?
+            defer { if let featureRef { git_reference_free(featureRef) } }
+            XCTAssertEqual(git_reference_lookup(&featureRef, repo, "refs/heads/feature"), 0)
+            var featureOID = git_reference_target(featureRef).pointee
+            var mainCommit: OpaquePointer?
+            var featureCommit: OpaquePointer?
+            defer {
+                if let mainCommit { git_commit_free(mainCommit) }
+                if let featureCommit { git_commit_free(featureCommit) }
+            }
+            XCTAssertEqual(git_commit_lookup(&mainCommit, repo, &mainOID), 0)
+            XCTAssertEqual(git_commit_lookup(&featureCommit, repo, &featureOID), 0)
+            var sig: UnsafeMutablePointer<git_signature>?
+            defer { if let sig { git_signature_free(sig) } }
+            XCTAssertEqual(git_signature_now(&sig, "Tests", "tests@example.com"), 0)
+            var parents: [OpaquePointer?] = [mainCommit, featureCommit]
+            var mergeOID = git_oid()
+            XCTAssertEqual(
+                git_commit_create(&mergeOID, repo, "HEAD", sig, sig, nil, "Merge feature", tree, 2, &parents),
+                0
+            )
+        }.value
+
+        let history = try await service.fileHistory(path: "note.md")
+        XCTAssertEqual(history.map(\.message), ["Edit note on feature", "Add note"])
+        let other = try await service.fileHistory(path: "other.md")
+        XCTAssertEqual(other.map(\.message), ["Edit other on main", "Add other"])
+    }
+
+    func testFileHistoryOfFolderListsOnlyCommitsInsideIt() async throws {
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-FolderHistory")
+        defer { try? FileManager.default.removeItem(at: repoURL) }
+        let service = LocalGitService(localURL: repoURL)
+        func commit(_ content: String?, to path: String, message: String) async throws {
+            let url = repoURL.appendingPathComponent(path)
+            if let content {
+                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try content.write(to: url, atomically: true, encoding: .utf8)
+            } else {
+                try FileManager.default.removeItem(at: url)
+            }
+            try await service.stageAll()
+            _ = try await service.commitLocal(message: message, authorName: "Tests", authorEmail: "tests@example.com")
+        }
+
+        try await commit("root\n", to: "readme.md", message: "Add readme")
+        try await commit("one\n", to: "notes/ideas/one.md", message: "Add one")
+        try await commit("sibling\n", to: "notes/log.md", message: "Add sibling")
+        try await commit("prefix\n", to: "notes/ideas-old/x.md", message: "Add similar name")
+        try await commit("deep\n", to: "notes/ideas/deep/two.md", message: "Add deep")
+        try await commit("one, edited\n", to: "notes/ideas/one.md", message: "Edit one")
+        try await commit("root, edited\n", to: "readme.md", message: "Edit readme")
+        try await commit(nil, to: "notes/ideas/one.md", message: "Delete one")
+
+        // The path exactly as the file browser hands it to the history sheet.
+        let items = try FileBrowserView.listContents(
+            of: repoURL.appendingPathComponent("notes", isDirectory: true), parentRelativePath: "notes")
+        let folder = try XCTUnwrap(items.first { $0.name == "ideas" })
+        XCTAssertTrue(folder.isDirectory)
+        XCTAssertEqual(folder.relativePath, "notes/ideas")
+
+        let nested = try await service.fileHistory(path: folder.relativePath)
+        XCTAssertEqual(nested.map(\.message), ["Delete one", "Edit one", "Add deep", "Add one"])
+        let parent = try await service.fileHistory(path: "notes")
+        XCTAssertEqual(parent.map(\.message),
+                       ["Delete one", "Edit one", "Add deep", "Add similar name", "Add sibling", "Add one"])
+
+        // Deleting the last file removes the folder's entry; that commit still counts.
+        try await commit(nil, to: "notes/ideas/deep/two.md", message: "Delete deep")
+        let removed = try await service.fileHistory(path: folder.relativePath)
+        XCTAssertEqual(removed.map(\.message), ["Delete deep", "Delete one", "Edit one", "Add deep", "Add one"])
+        let unknown = try await service.fileHistory(path: "notes/new")
+        XCTAssertTrue(unknown.isEmpty)
+    }
 }
 
 // MARK: - Vault watch (Split View "watching" panel)

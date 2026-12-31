@@ -130,6 +130,21 @@ object PendingCheckoutInspector {
         val repository = git.repository
         val report = inspect(repository, useCache = false)
             ?: return PendingCheckoutCompletion(emptyList(), emptyList(), emptyList())
+        applyHead(git, report)
+        val remaining = inspect(repository, useCache = false)?.stalePaths.orEmpty()
+        return PendingCheckoutCompletion(
+            restoredPaths = report.stalePaths.filterNot { it in remaining },
+            keptLocalPaths = report.localEditPaths,
+            remainingStalePaths = remaining,
+        )
+    }
+
+    /**
+     * Writes HEAD's version over the stale paths of [report]. The base may also be newer than HEAD:
+     * [InterruptedPull] uses that to take back a fast-forward that never reached the branch.
+     */
+    internal fun applyHead(git: Git, report: PendingCheckoutReport) {
+        val repository = git.repository
         val base = ObjectId.fromString(report.baseCommit)
         val head = ObjectId.fromString(report.headCommit)
 
@@ -156,13 +171,6 @@ object PendingCheckoutInspector {
                 if (DirCache.read(repository).getEntry(path) != null) git.rm().setCached(true).addFilepattern(path).call()
             }
         }
-
-        val remaining = inspect(repository, useCache = false)?.stalePaths.orEmpty()
-        return PendingCheckoutCompletion(
-            restoredPaths = report.stalePaths.filterNot { it in remaining },
-            keptLocalPaths = report.localEditPaths,
-            remainingStalePaths = remaining,
-        )
     }
 
     /** The value the branch had before its latest update, when that update should have rewritten files. */
@@ -208,6 +216,17 @@ object PendingCheckoutInspector {
             }
         }
         return result
+    }
+
+    /** Every path that differs between two commits. */
+    internal fun changedPaths(repository: Repository, first: ObjectId, second: ObjectId): List<String> = buildList {
+        RevWalk(repository).use { revWalk ->
+            TreeWalk(repository).use { walk ->
+                walk.addTree(revWalk.parseCommit(first).tree); walk.addTree(revWalk.parseCommit(second).tree)
+                walk.isRecursive = true; walk.filter = ChangedBetweenFirstTwo
+                while (walk.next()) add(walk.pathString)
+            }
+        }
     }
 
     private fun isSpecial(mode: Int) = mode != 0 && (FileMode.GITLINK.equals(mode) || FileMode.SYMLINK.equals(mode))

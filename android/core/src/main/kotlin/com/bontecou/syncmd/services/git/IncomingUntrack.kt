@@ -5,6 +5,7 @@ import org.eclipse.jgit.api.Status
 import org.eclipse.jgit.ignore.IgnoreNode
 import org.eclipse.jgit.lib.Constants
 import org.eclipse.jgit.lib.ObjectId
+import org.eclipse.jgit.lib.Repository
 import org.eclipse.jgit.revwalk.RevWalk
 import org.eclipse.jgit.treewalk.TreeWalk
 import java.io.File
@@ -20,6 +21,8 @@ import java.io.File
  * updates, and writes it back as an ignored, untracked file.
  */
 internal object IncomingUntrack {
+    const val SAVED_FOLDER = "gitsync-set-aside"
+
     class Carry(val path: String, val bytes: ByteArray?)
 
     /** Changed paths, as JGit's `Status.isClean` counts them. */
@@ -83,18 +86,48 @@ internal object IncomingUntrack {
             val file = File(workTree, path)
             Carry(path, if (file.isFile) file.readBytes() else null)
         }
+        save(git.repository, saved)
         try {
             git.reset().apply { carried.forEach { addPath(it) } }.call()
             git.checkout().apply { carried.forEach { addPath(it) } }.call()
         } catch (failure: Exception) {
-            restore(workTree, saved)
+            restore(git.repository, saved)
             throw failure
         }
         return saved
     }
 
+    /** Copies the edits into `.git` before their files are reset, so a killed app can't lose them. */
+    private fun save(repository: Repository, carried: List<Carry>) {
+        val partial = File(repository.directory, "$SAVED_FOLDER.tmp").apply { deleteRecursively(); check(mkdirs()) { "Can't save local edits before updating" } }
+        carried.forEachIndexed { index, item ->
+            File(partial, "$index.path").writeText(item.path)
+            item.bytes?.let { File(partial, "$index.data").writeBytes(it) }
+        }
+        // The folder only gets its final name once it is complete.
+        val folder = File(repository.directory, SAVED_FOLDER).apply { deleteRecursively() }
+        check(partial.renameTo(folder)) { "Can't save local edits before updating" }
+    }
+
+    /** Puts back edits whose pull was killed. A file changed since then is newer and is kept. */
+    fun restoreSaved(git: Git) {
+        val repository = git.repository
+        val folder = File(repository.directory, SAVED_FOLDER)
+        if (!folder.isDirectory) return
+        val saved = folder.listFiles().orEmpty().filter { it.name.endsWith(".path") }.map { entry ->
+            Carry(entry.readText(), File(folder, entry.name.removeSuffix(".path") + ".data").takeIf { it.isFile }?.readBytes())
+        }
+        val headTree = RevWalk(repository).use { walk -> walk.parseCommit(repository.resolve(Constants.HEAD)).tree.id }
+        val edited = git.status().apply { saved.forEach { addPath(it.path) } }.call().uncommittedChanges
+        restore(repository, saved.filter { item ->
+            !File(repository.workTree, item.path).exists() ||
+                (TreeWalk.forPath(repository, item.path, headTree)?.use { true } == true && item.path !in edited)
+        })
+    }
+
     /** Writes set-aside edits back, or re-deletes files that were deleted locally. */
-    fun restore(workTree: File, carried: List<Carry>) {
+    fun restore(repository: Repository, carried: List<Carry>) {
+        val workTree = repository.workTree
         for (item in carried) {
             val file = File(workTree, item.path)
             val bytes = item.bytes
@@ -105,5 +138,6 @@ internal object IncomingUntrack {
                 file.delete()
             }
         }
+        File(repository.directory, SAVED_FOLDER).deleteRecursively()
     }
 }

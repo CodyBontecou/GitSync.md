@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +33,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bontecou.syncmd.R
+import com.bontecou.syncmd.ui.screens.LONG_CHANGE_LIST
 import com.bontecou.syncmd.data.models.DiffLineType
 import com.bontecou.syncmd.data.models.DiffStatus
 import com.bontecou.syncmd.services.git.CommitMessageSuggester
@@ -197,7 +200,7 @@ fun CommitSheet(
         M3InsetList {
             if (files.isEmpty()) Text(stringResource(R.string.ui_no_local_changes_56319dc5), style = M3Type.bodyMedium, color = c.onVar,
                 modifier = Modifier.padding(16.dp))
-            files.forEachIndexed { index, file ->
+            val row: @Composable (Int, CommitFile) -> Unit = { index, file ->
                 val count = counts[file.path]
                 M3CheckboxRow(
                     label = if (file.deleted) stringResource(R.string.vault_m3_deleted_path, file.path) else file.path,
@@ -211,6 +214,10 @@ fun CommitSheet(
                     } } else null,
                 )
             }
+            // A long list scrolls inside the sheet and builds only the rows near the screen.
+            if (files.size > LONG_CHANGE_LIST) LazyColumn(Modifier.heightIn(max = 360.dp).testTag("commit-sheet-files")) {
+                itemsIndexed(files) { index, file -> row(index, file) }
+            } else files.forEachIndexed { index, file -> row(index, file) }
         }
         Row(
             Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp)

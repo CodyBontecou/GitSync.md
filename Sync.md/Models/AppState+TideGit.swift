@@ -327,7 +327,7 @@ extension AppState {
 
     // MARK: - File history & commit lookup
 
-    func fileHistory(repoID: UUID, path: String, limit: Int = 50) async -> [GitCommitSummary] {
+    func fileHistory(repoID: UUID, path: String, limit: Int = 200) async -> [GitCommitSummary] {
         guard let repo = repo(id: repoID), repo.isCloned, !isDemoMode,
               let url = vaultURL(for: repoID) else { return [] }
         let service = LocalGitService(localURL: url)
