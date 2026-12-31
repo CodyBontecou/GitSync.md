@@ -1166,7 +1166,13 @@ struct RepoListView: View {
 
     private func assistNeedsAttention(_ repo: RepoConfig) -> Bool {
         FeatureFlags.gitSyncAssistEnabled
-            && (repo.assist.health.kind == .attention || repo.assist.health.kind == .failed)
+            && (automaticSyncIsPaused(for: repo)
+                || repo.assist.health.kind == .attention || repo.assist.health.kind == .failed)
+    }
+
+    /// Nothing syncs by itself after a crash until the person resumes (issue #518).
+    private func automaticSyncIsPaused(for repo: RepoConfig) -> Bool {
+        !repo.assist.excludedFromAutomaticSync && premiumRuntime.automaticSyncPausedAfterCrash
     }
 
     private func needsAttention(_ repo: RepoConfig) -> Bool {
@@ -1247,7 +1253,12 @@ struct RepoListView: View {
                 }
 
                 if assistNeedsAttention(repo) {
-                    Label(String(localized: "Background Sync needs attention"), systemImage: "exclamationmark.triangle.fill")
+                    Label(
+                        automaticSyncIsPaused(for: repo)
+                            ? String(localized: "Automatic sync paused")
+                            : String(localized: "Background Sync needs attention"),
+                        systemImage: automaticSyncIsPaused(for: repo) ? "pause.circle.fill" : "exclamationmark.triangle.fill"
+                    )
                         .font(TideFont.mono(11.5, .medium))
                         .foregroundStyle(Tide.ahead)
                 }
