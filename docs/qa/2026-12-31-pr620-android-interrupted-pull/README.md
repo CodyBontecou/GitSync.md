@@ -1,11 +1,13 @@
 ---
-status: active
+status: merged
 covers: [pr#620]
 tested: e7bd4e8fc210d15595a244ead10c3e3489eb6092
 updated: 2026-12-31
 ---
 
 # Android: app killed in the middle of a pull
+
+PR #620 merged as a3345e2a7f1b09096fa74a4bf2785626f170f45d.
 
 Pixel 7, Android 17, debug build under a separate app ID, driven by a throwaway debug receiver (not committed). The vault has 6,000 generated notes and a remote on the phone; the incoming commit changes all of them. A background pull was started and the process killed itself (SIGKILL) while files were being replaced, about halfway.
 
