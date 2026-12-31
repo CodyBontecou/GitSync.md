@@ -1,0 +1,94 @@
+# Issue #580: History on a folder. In the vault's Files tab, long-pressing the
+# "notes" folder offers History, which lists the commit that touched it ("Base
+# state") and not the one that only changed README.md ("Local note"). A new,
+# uncommitted folder says that no commits touch this folder yet.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). Never run on a real phone: `-UITestGitToolsFixture ahead` replaces the
+# app's vault list. Local file:// remote inside the app's container; no network,
+# accounts or personal data.
+# Side effects: resets the fixture area and Documents/git-tools-fixture, and
+# creates an empty "drafts" folder there.
+#
+# `clock.arrow.circlepath` is the History item of the context menu: its text
+# alone also matches the vault's History tab.
+version: 3
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestGitToolsFixture
+          - ahead
+          - -UITestFixtureInContainer
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await:
+      visible:
+        id: home.vault.git-tools-fixture
+      timeout: 20000
+  - tap:
+      id: home.vault.git-tools-fixture
+  - await:
+      visible:
+        id: vault.tab.files
+  - await:
+      idle: true
+  - tap:
+      id: vault.tab.files
+  - await:
+      visible:
+        id: files.item.notes
+  - long-press:
+      on:
+        id: files.item.notes
+      duration: 900
+  - tap:
+      id: clock.arrow.circlepath
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: Base state
+      timeoutMs: 8000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: Local note
+      timeoutMs: 3000
+  - tap:
+      text: Done
+  - await:
+      idle: true
+  - tap:
+      id: files.new
+  - tap:
+      text: Folder
+      role: button
+  - tool: keyboard
+    args:
+      text: drafts
+  - tap:
+      text: Create folder
+  - await:
+      visible:
+        id: files.item.drafts
+  - await:
+      idle: true
+  - long-press:
+      on:
+        id: files.item.drafts
+      duration: 900
+  - tap:
+      id: clock.arrow.circlepath
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        text: No commits touch this folder yet.
+      timeoutMs: 8000

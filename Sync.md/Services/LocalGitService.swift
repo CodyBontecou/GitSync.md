@@ -7395,7 +7395,8 @@ extension LocalGitService {
 extension LocalGitService {
     /// Commits that changed `path`, newest first. A commit counts when the
     /// tree entry at `path` differs from its first parent's (content, mode, adds, deletes).
-    func fileHistory(path: String, limit: Int = 50) async throws -> [GitCommitSummary] {
+    /// A folder's tree entry changes with anything inside it, so `path` can be a folder too.
+    func fileHistory(path: String, limit: Int = 200) async throws -> [GitCommitSummary] {
         let repoPath = self.localURL.path
         // Git tree paths are byte-exact; normalizing Unicode can select a different entry.
         let target = path

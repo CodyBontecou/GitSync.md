@@ -322,7 +322,7 @@ struct FileBrowserListing: View {
             }
         }
         .sheet(item: Binding(get: { historyItem.map(HistoryTarget.init) }, set: { historyItem = $0?.item })) { target in
-            FileHistorySheet(repoID: repoID, path: target.item.relativePath)
+            FileHistorySheet(repoID: repoID, path: target.item.relativePath, isDirectory: target.item.isDirectory)
         }
         .sheet(item: Binding(get: { shareItem.map(HistoryTarget.init) }, set: { shareItem = $0?.item })) { target in
             if state.hasLocalRepositoryAccess(repoID: repoID) {
@@ -463,10 +463,8 @@ struct FileBrowserListing: View {
         Button { beginRename(item) } label: {
             Label(String(localized: "Rename"), systemImage: "pencil")
         }
-        if !item.isDirectory {
-            Button { historyItem = item } label: {
-                Label(String(localized: "History"), systemImage: "clock.arrow.circlepath")
-            }
+        Button { historyItem = item } label: {
+            Label(String(localized: "History"), systemImage: "clock.arrow.circlepath")
         }
         if meta[item.id]?.lfsPointer != nil {
             Button { fetch(item) } label: {
