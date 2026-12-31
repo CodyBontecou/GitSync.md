@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Підключити Obsidian?</string>
+    <string name="obsidian_confirm_body">Сховище Obsidian «%1$s» просить використовувати репозиторій «%2$s» з обліковим записом GitHub %3$s. Підключення надасть сховищу доступ цього облікового запису. Продовжуйте, лише якщо ви самі це почали.</string>
+    <string name="obsidian_confirm_unknown">Цей запит на підключення не відповідає підготовленому сховищу, і його не можна схвалити.</string>
+    <string name="obsidian_confirm_connect">Підключити</string>
+    <string name="obsidian_confirm_cancel">Скасувати</string>
+</resources>

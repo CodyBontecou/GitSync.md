@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Anslut Obsidian?</string>
+    <string name="obsidian_confirm_body">Obsidian-valvet ”%1$s” vill använda arkivet ”%2$s” med GitHub-kontot %3$s. Anslutningen delar kontots åtkomst med valvet. Fortsätt bara om du startade detta själv.</string>
+    <string name="obsidian_confirm_unknown">Den här anslutningsbegäran matchar inget förberett valv och kan inte godkännas.</string>
+    <string name="obsidian_confirm_connect">Anslut</string>
+    <string name="obsidian_confirm_cancel">Avbryt</string>
+</resources>

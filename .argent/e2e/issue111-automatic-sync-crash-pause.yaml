@@ -1,12 +1,13 @@
 # Issue #111 crash-loop guard: when the previous launch died during an automatic
 # (Background Sync) pass, the next launch must open to a usable screen, pause
 # automatic sync, explain it, show "paused" in Settings, and resume on request.
-# Prerequisites: a DEBUG build of GitSync.md installed on an iOS simulator, and the
-# app's notification permission prompt already answered once (the app asks when
-# Background Sync is on; iOS shows it only the first time, over the alert below).
+# Prerequisites: a DEBUG build of GitSync.md installed on an iOS simulator.
+# `-UITestSkipNotificationPrompt` (DEBUG only) keeps iOS's notification prompt from
+# covering the alert below.
 # The launch arguments seed the local-only `behind` fixture (file:// remote under
-# /tmp/syncmd-uitest-fixtures) and set, through the NSArgumentDomain, Background
-# Sync on plus the automatic-pass in-flight marker the crashed launch would leave.
+# /tmp/syncmd-uitest-fixtures), turn Background Sync on through the NSArgumentDomain,
+# and (`-UITestAutomaticSyncCrash this-version`, DEBUG only) store the in-flight
+# marker a crash in this app version would leave.
 # Side effects: resets the fixture area and repo list; stores the crash-pause flag
 # in the app's UserDefaults until Resume clears it; Resume runs one automatic pass
 # against the local fixture remote (no network, accounts or personal data).
@@ -22,14 +23,15 @@ steps:
       ios:
         app: bontecou.Sync-md
         args:
+          - -UITestSkipNotificationPrompt
           - -UITestGitToolsFixture
           - behind
           - -premium.automatic-sync.v1
           - YES
           - -premium.automatic-pull.v1
           - YES
-          - -premium.automatic-sync.pass-in-flight.v1
-          - YES
+          - -UITestAutomaticSyncCrash
+          - this-version
   - tool: await-ui-element
     args:
       condition: visible
@@ -38,13 +40,8 @@ steps:
         role: button
       timeoutMs: 15000
   - await: { idle: true }
-  # Coordinate exception: alert buttons are only in the accessibility tree, so a
-  # `tap: { text: Not Now }` directive (runner tree) cannot reach them. The raw
-  # waits before and after prove the alert's buttons and its dismissal.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.679
+  - tap:
+      text: Not Now
   - tool: await-ui-element
     args:
       condition: hidden
@@ -59,12 +56,8 @@ steps:
         identifier: home.vault.git-tools-fixture
       timeoutMs: 10000
   - await: { idle: true }
-  # Coordinate exception: the App Settings gear has no id and the runner tree
-  # resolves its role to another button; the next wait proves Settings opened.
-  - tool: gesture-tap
-    args:
-      x: 0.896
-      y: 0.0965
+  - tap:
+      id: home.appSettings
   - tool: await-ui-element
     args:
       condition: visible
@@ -80,12 +73,8 @@ steps:
       expectedText: paused
       timeoutMs: 5000
   - await: { idle: true }
-  # Coordinate exception: the Background Sync row (proven above) is not in the
-  # runner tree; the next wait proves the Background Sync screen opened.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.389
+  - tap:
+      id: appSettings.backgroundSync
   - tool: await-ui-element
     args:
       condition: visible
@@ -95,12 +84,8 @@ steps:
   - await: { idle: true }
   - echo: Background Sync settings show the paused card. Tap Resume Automatic Sync;
       expect the card to disappear
-  # Coordinate exception: the Resume button (proven visible above) is not in the
-  # runner tree; the hidden wait below proves the tap resumed automatic sync.
-  - tool: gesture-tap
-    args:
-      x: 0.5
-      y: 0.516
+  - tap:
+      id: backgroundSync.resumeAfterCrash
   - tool: await-ui-element
     args:
       condition: hidden

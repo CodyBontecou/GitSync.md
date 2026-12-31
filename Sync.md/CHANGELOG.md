@@ -9,6 +9,11 @@ release straight under `## [X.Y.Z]`. The app shows a version only once it runs t
 so notes can land before the release. The date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when
 convenient. CI (scripts/check_changelog_versions.py) requires an entry for the current version.
 
+## [3.0.9] - 2026-12-30
+
+### Changed
+- Signing in with GitHub now has stronger protection, with extra checks that the sign-in you finish is the one you started.
+
 ## [3.0.8] - 2026-12-23
 
 ### Added

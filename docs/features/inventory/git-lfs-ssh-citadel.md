@@ -31,11 +31,11 @@ Sources read in full:
 ## Feature 3: Hydrated-LFS Clean-Status Cache (performance)
 
 1. **Name**: GitLFSCleanStatusCacheStore
-2. **Mechanics**: Hydrated LFS files always differ from the pointer blob in the index, so libgit2 flags them WT_MODIFIED; hashing every file on every status pass stalls large vaults. Cache at `.git/syncmd/lfs-clean-cache.json` maps path → {pointerOID, pointerSize, fileSize, mtime}. `isKnownClean` short-circuits hashing. `isCachedObjectMirror` migrates pre-cache clones by matching worktree file size+mtime (<1s tolerance) against the cached object in `.git/lfs/objects/aa/bb/<oid>`. In-memory cache per repo path under NSLock; atomic JSON writes; failures ignored (falls back to hashing).
-3. **Entry points**: `GitLFSService.isCleanHydratedLFSFile(...)`, `hydrateWorktree`, `cleanAndStageLFSFiles`.
+2. **Mechanics**: Hydrated LFS files always differ from the pointer blob in the index, so libgit2 flags them WT_MODIFIED; hashing every file on every status pass stalls large vaults. Cache at `.git/syncmd/lfs-clean-cache.json` maps path → {pointerOID, inode, size, mtime, ctime}. An entry is written only after a full SHA-256 of the file matched the pointer, and `isKnownClean` skips hashing only while all of those values are unchanged. Not used for files changed within a second of the read or for non-APFS volumes. A pull still hashes each LFS file right before replacing it. In-memory cache per repo path under NSLock; atomic JSON writes; failures ignored (falls back to hashing).
+3. **Entry points**: `GitLFSService.isCleanHydratedLFSFile(...)`.
 4. **User-visible**: faster launch/pull/push screens on media-heavy vaults; no UI.
 5. **Security**: cache is inside `.git/`, no secrets.
-6. **Source**: lines 92–212. Comment at lines ~1634–1652 explains rationale.
+6. **Source**: `GitLFSCleanStatusCacheStore` in `GitLFSService.swift`. Tests: `LFSCleanCacheTests`.
 
 ## Feature 4: LFS Auto-Tracking Policy (clean filter + .gitattributes auto-append)
 

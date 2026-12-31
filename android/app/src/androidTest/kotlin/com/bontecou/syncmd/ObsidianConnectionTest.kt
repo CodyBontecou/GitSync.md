@@ -236,7 +236,7 @@ class ObsidianConnectionTest {
         compose.waitUntil(10_000) { !model.state.value.busy && model.state.value.notice == "prepared" }
         screenshot("obsidian-prepared-light.png")
         val request = ObsidianHandoff.parseRequest(file("request").readText()); recipient(request)
-        compose.runOnIdle { model.foreground(true); model.accept(incoming(request)) }
+        compose.runOnIdle { model.foreground(true); model.offer(incoming(request)); model.approve() }
         compose.waitUntil(10_000) { !model.state.value.busy && model.state.value.returned }
         assertEquals(1, deliveries.size); assertEquals("ready", Uri.parse(deliveries.single()).getQueryParameter("status"))
         compose.runOnIdle { model.returnToObsidian() }; assertEquals(1, deliveries.size)
@@ -257,7 +257,7 @@ class ObsidianConnectionTest {
         val request = service.prepare(root.path); recipient(request)
         var attempts = 0
         val model = show { url -> attempts++; if (attempts == 1) throw android.content.ActivityNotFoundException("Fixture receiver unavailable") else deliveries += url }
-        compose.runOnIdle { model.foreground(true); model.accept(incoming(request)) }
+        compose.runOnIdle { model.foreground(true); model.offer(incoming(request)); model.approve() }
         compose.waitUntil(10_000) { !model.state.value.busy && model.state.value.deliveryFailed }
         val ciphertext = file("response").readBytes(); assertEquals(1, attempts)
         compose.onNodeWithTag("obsidian-screen").performScrollToNode(hasTestTag("obsidian-return"))
@@ -273,7 +273,7 @@ class ObsidianConnectionTest {
         val blocker = CoroutineScope(Dispatchers.IO).launch { com.bontecou.syncmd.services.git.RepositoryOperationCoordinator.withRepository(root.path) { entered.complete(Unit); release.await() } }
         try {
             entered.await()
-            compose.runOnIdle { model.foreground(true); model.accept(incoming(request)) }
+            compose.runOnIdle { model.foreground(true); model.offer(incoming(request)); model.approve() }
             compose.waitUntil(10_000) { model.state.value.busy }
             compose.runOnIdle { model.foreground(false); model.stop() }
             compose.waitUntil(10_000) { !model.state.value.busy }

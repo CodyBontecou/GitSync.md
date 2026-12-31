@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Obsidian कनेक्ट करें?</string>
+    <string name="obsidian_confirm_body">Obsidian वॉल्ट \"%1$s\" GitHub खाते %3$s के साथ रिपॉज़िटरी \"%2$s\" का उपयोग करना चाहता है। कनेक्ट करने से उस खाते की पहुँच वॉल्ट के साथ साझा होती है। केवल तभी आगे बढ़ें जब यह आपने शुरू किया हो।</string>
+    <string name="obsidian_confirm_unknown">यह कनेक्शन अनुरोध किसी तैयार वॉल्ट से मेल नहीं खाता और स्वीकृत नहीं किया जा सकता।</string>
+    <string name="obsidian_confirm_connect">कनेक्ट करें</string>
+    <string name="obsidian_confirm_cancel">रद्द करें</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Yhdistetäänkö Obsidian?</string>
+    <string name="obsidian_confirm_body">Obsidian-holvi \"%1$s\" pyytää käyttämään repositoriota \"%2$s\" GitHub-tilillä %3$s. Yhdistäminen jakaa tilin käyttöoikeudet holvin kanssa. Jatka vain, jos aloitit tämän itse.</string>
+    <string name="obsidian_confirm_unknown">Tämä yhteyspyyntö ei vastaa valmisteltua holvia, eikä sitä voi hyväksyä.</string>
+    <string name="obsidian_confirm_connect">Yhdistä</string>
+    <string name="obsidian_confirm_cancel">Peruuta</string>
+</resources>

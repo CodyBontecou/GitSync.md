@@ -9,8 +9,18 @@ export interface FcmNotification {
   branch: string;
   head?: string;
   hint: string;
+  // The package the device registered with. Absent for registrations made before the field existed.
+  androidPackage?: string;
 }
 export interface FcmDelivery { ok: boolean; status: number; unregistered: boolean }
+// Android applicationIds a registration may name, per environment: the current app
+// (com.bontecou.syncmd since 1.1.0) and the paid listing md.gitsync.md (1.0.x), plus their .debug builds.
+export const ANDROID_PACKAGES: Record<"development" | "production", readonly string[]> = {
+  production: ["com.bontecou.syncmd", "md.gitsync.md"],
+  development: ["com.bontecou.syncmd.debug", "md.gitsync.md.debug"],
+};
+export const androidPackageAllowed = (environment: "development" | "production", value: string) =>
+  ANDROID_PACKAGES[environment].includes(value);
 export const FCM_TOKEN_RE = /^[A-Za-z0-9_.:-]{32,4096}$/;
 const OAUTH_URL = "https://oauth2.googleapis.com/token";
 const SCOPE = "https://www.googleapis.com/auth/firebase.messaging";
@@ -92,6 +102,7 @@ export class FcmSender {
         || !notification.branch || new TextEncoder().encode(notification.branch).length > 255
         || /[\u0000-\u001f\u007f]/.test(notification.branch)
         || notification.title.length > 256 || notification.body.length > 1024
+        || notification.androidPackage !== undefined && !androidPackageAllowed(notification.environment, notification.androidPackage)
         || notification.head !== undefined && !/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(notification.head)) throw new Error("FcmNotificationInvalid");
     this.authorization ??= this.authorize();
     const authorization = await this.authorization;
@@ -103,7 +114,9 @@ export class FcmSender {
         data: { type: "gitsync.push.v1", repo: notification.repo, branch: notification.branch, hint: notification.hint,
           ...(notification.head ? { head: notification.head } : {}), title: notification.title, body: notification.body },
         android: { priority: "HIGH", ttl: "3600s", collapse_key: notification.collapseId,
-          restricted_package_name: notification.environment === "development" ? "md.gitsync.md.debug" : "md.gitsync.md" },
+          // Registrations without a package (made before the field existed) may be on either the current or the
+          // old app, so they are sent unrestricted: the FCM token already addresses a single app instance.
+          ...(notification.androidPackage ? { restricted_package_name: notification.androidPackage } : {}) },
       } }),
     });
     const data = object(await boundedJSON(response));

@@ -2525,7 +2525,8 @@ final class AppState {
                 saveRepos()
                 clearCommitHistoryCache(for: repoID)
             }
-            if let message = execution.pushErrorMessage {
+            if let detail = execution.pushErrorMessage {
+                let message = String(localized: "Your merge is saved on this device, but the push failed: \(detail) Pull to bring in the latest changes, then push again.")
                 setPullOutcome(repoID: repoID, kind: .failed, message: message)
                 showError(message: message)
             } else {
@@ -3507,6 +3508,7 @@ final class AppState {
             finishSyncActivity(repoID: repoID, success: true)
         }
         didFinishPull(repoID: repoID, result: result, previousSHA: previousSHA)
+        if result.completedWithoutAttention { clearBackgroundSyncWarning(repoID: repoID, after: .pull) }
 
         switch result {
         case .updated(_, let commitSHA):
@@ -3746,6 +3748,14 @@ final class AppState {
         } else if let pull = result.pull {
             didFinishPull(repoID: repoID, result: pull, previousSHA: previousSHA)
             if let push = result.push { classifyPushResult(repoID: repoID, result: push) }
+        }
+        switch result.outcome {
+        case .upToDate, .pulled, .pushed, .pulledAndPushed:
+            // Pull and push both finished, so nothing is left unpublished.
+            clearBackgroundSyncWarning(repoID: repoID, after: .pull)
+            clearBackgroundSyncWarning(repoID: repoID, after: .push)
+        default:
+            break
         }
         if let sha = result.finalLocalCommitSHA, !sha.isEmpty, let index = repoIndex(id: repoID) {
             repos[index].gitState.commitSHA = sha

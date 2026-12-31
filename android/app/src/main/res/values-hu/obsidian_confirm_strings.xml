@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Összekapcsolod az Obsidiant?</string>
+    <string name="obsidian_confirm_body">A(z) \"%1$s\" Obsidian-széf a(z) \"%2$s\" tárolót szeretné használni a(z) %3$s GitHub-fiókkal. Az összekapcsolás megosztja a fiók hozzáférését a széffel. Csak akkor folytasd, ha te indítottad.</string>
+    <string name="obsidian_confirm_unknown">Ez a kapcsolódási kérés nem felel meg egyetlen előkészített széfnek sem, ezért nem hagyható jóvá.</string>
+    <string name="obsidian_confirm_connect">Összekapcsolás</string>
+    <string name="obsidian_confirm_cancel">Mégse</string>
+</resources>

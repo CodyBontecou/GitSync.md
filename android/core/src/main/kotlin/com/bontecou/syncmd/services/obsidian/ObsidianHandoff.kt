@@ -99,6 +99,9 @@ class ObsidianHandoff(private val now: () -> Double = { System.currentTimeMillis
         .joinToString("") { "%02x".format(it) }
     private fun fingerprint(file: File): String? = if (Files.exists(file.toPath(), LinkOption.NOFOLLOW_LINKS)) digest(read(file)) else null
 
+    /** Fingerprint of recipient.json (null when absent), taken when a connection request is shown to the user. */
+    fun recipientFingerprint(path: String): String? = fingerprint(File(checkedDirectory(path, false), "recipient.json"))
+
     /** Read-only check for a verified vault relocation; never renews or consumes the request. */
     fun verifyConnection(path: String, request: ObsidianRequest, pending: Boolean = true) {
         val directory = checkedDirectory(path, false)
@@ -113,13 +116,15 @@ class ObsidianHandoff(private val now: () -> Double = { System.currentTimeMillis
 
     /** The host consumes its private authorization in beforePublish, before ciphertext becomes visible. */
     fun respond(path: String, request: ObsidianRequest, username: String, token: String,
-        author: Pair<String, String>, beforePublish: () -> Unit) {
+        author: Pair<String, String>, expectedRecipient: String? = null, checkRecipient: Boolean = false, beforePublish: () -> Unit) {
         require(request.expiresAt > now() && request.expiresAt.isFinite() && username.isNotBlank() && token.isNotBlank())
         require(username.length <= 1024 && token.length <= 32768 && isGitHubHTTPS(request.remoteURL))
         uuid(request.repoID); uuid(request.requestID)
         val directory = checkedDirectory(path, false)
         require(originURL(read(File(path, ".git/config"))) == request.remoteURL)
         require(parseRequest(read(File(directory, "request.json"))) == request)
+        fun recipientUnchanged() = !checkRecipient || fingerprint(File(directory, "recipient.json")) == expectedRecipient
+        require(recipientUnchanged()) { "The recipient changed after the request was shown" }
         val recipient = json(read(File(directory, "recipient.json")))
         require(recipient.keySet() == setOf("version", "requestID", "publicKey") && integer(recipient, "version") == 1)
         require(string(recipient, "requestID") == request.requestID)
@@ -157,6 +162,7 @@ class ObsidianHandoff(private val now: () -> Double = { System.currentTimeMillis
             require(parseRequest(read(File(directory, "request.json"))) == request)
             require(originURL(read(File(path, ".git/config"))) == request.remoteURL)
             require(request.expiresAt > now())
+            require(recipientUnchanged()) { "The recipient changed after the request was shown" }
             beforePublish()
         }
     }

@@ -28,7 +28,7 @@ Source: `Sync.md/Shortcuts/SyncShortcuts.swift` (entire file).
 - `SyncRepositoryIntent` runs configured-branch pull-first reconciliation under one repository lease, then publishes only when conflict and remote-state checks remain safe. It never merges, rebases, switches branches, resolves conflicts, or force-pushes.
 
 ### 1.5 `SyncMDAppShortcutsProvider`
-- App shortcuts expose Pull All Repositories, Pull Repository, Push Repository, and Sync Repository with repository entity parameters and Siri phrases.
+- App shortcuts expose seven intents with Siri phrases: Pull All Repositories, Pull Repository, Push Repository, Sync Repository, Sync All Repositories, Get Repository Status and Open Repository (all but Pull All and Sync All take a repository entity parameter).
 - `shortcutTileColor = .blue`. `Sync_mdApp.init` calls `updateAppShortcutParameters()` (skipped under XCTest).
 
 ## 2. x-callback-url (Obsidian integration)

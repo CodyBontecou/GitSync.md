@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">לחבר את Obsidian?</string>
+    <string name="obsidian_confirm_body">הכספת של Obsidian‏ \"%1$s\" מבקשת להשתמש במאגר \"%2$s\" עם חשבון GitHub‏ %3$s. החיבור משתף את הגישה של החשבון עם הכספת. המשך רק אם אתה יזמת זאת.</string>
+    <string name="obsidian_confirm_unknown">בקשת החיבור הזו אינה תואמת לכספת מוכנה ולא ניתן לאשר אותה.</string>
+    <string name="obsidian_confirm_connect">חבר</string>
+    <string name="obsidian_confirm_cancel">ביטול</string>
+</resources>

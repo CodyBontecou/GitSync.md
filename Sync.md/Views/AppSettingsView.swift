@@ -269,7 +269,7 @@ struct AppSettingsView: View {
                                 )
                             }
                             .buttonStyle(.plain)
-                            .accessibilityIdentifier("appSettings.whatsNew")
+                            .e2eIdentifier("appSettings.whatsNew")
 
                             AppSettingsSeparator()
 
@@ -454,7 +454,7 @@ struct AppSettingsView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("settings.usePAT")
+        .e2eIdentifier("settings.usePAT")
     }
 
     // MARK: - Default save location

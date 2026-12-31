@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Obsidian bağlansın mı?</string>
+    <string name="obsidian_confirm_body">\"%1$s\" Obsidian kasası, \"%2$s\" deposunu %3$s GitHub hesabıyla kullanmak istiyor. Bağlanmak, o hesabın erişimini kasayla paylaşır. Yalnızca bunu siz başlattıysanız devam edin.</string>
+    <string name="obsidian_confirm_unknown">Bu bağlantı isteği hazırlanmış bir kasayla eşleşmiyor ve onaylanamaz.</string>
+    <string name="obsidian_confirm_connect">Bağlan</string>
+    <string name="obsidian_confirm_cancel">İptal</string>
+</resources>

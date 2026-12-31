@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Collegare Obsidian?</string>
+    <string name="obsidian_confirm_body">Il vault Obsidian \"%1$s\" chiede di usare il repository \"%2$s\" con l’account GitHub %3$s. Il collegamento condivide l’accesso di quell’account con il vault. Continua solo se l’hai avviato tu.</string>
+    <string name="obsidian_confirm_unknown">Questa richiesta di collegamento non corrisponde a nessun vault preparato e non può essere approvata.</string>
+    <string name="obsidian_confirm_connect">Collega</string>
+    <string name="obsidian_confirm_cancel">Annulla</string>
+</resources>

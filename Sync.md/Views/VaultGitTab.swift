@@ -257,7 +257,7 @@ struct VaultGitTab: View {
                     .buttonStyle(.plain)
                     .disabled(state.isSyncing)
                     .accessibilityHint(String(localized: "Choose another branch to check out"))
-                    .accessibilityIdentifier("gitTab.switchBranch")
+                    .e2eIdentifier("gitTab.switchBranch")
                 }
                 upstreamLine
                 if let upstream = currentBranch?.upstreamShortName, isDiverged {
@@ -560,7 +560,7 @@ struct BranchPickerSheet: View {
         }
         .buttonStyle(.plain)
         .disabled(state.isSyncing)
-        .accessibilityIdentifier("branchPicker.remote.\(branch.shortName)")
+        .e2eIdentifier("branchPicker.remote.\(branch.shortName)")
     }
 
     private func branchButton(_ name: String, detail: String?, isCurrent: Bool) -> some View {

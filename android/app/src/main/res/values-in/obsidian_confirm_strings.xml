@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="obsidian_confirm_title">Hubungkan Obsidian?</string>
+    <string name="obsidian_confirm_body">Vault Obsidian \"%1$s\" meminta menggunakan repositori \"%2$s\" dengan akun GitHub %3$s. Menghubungkan akan membagikan akses akun itu ke vault. Lanjutkan hanya jika Anda yang memulainya.</string>
+    <string name="obsidian_confirm_unknown">Permintaan koneksi ini tidak cocok dengan vault yang sudah disiapkan dan tidak dapat disetujui.</string>
+    <string name="obsidian_confirm_connect">Hubungkan</string>
+    <string name="obsidian_confirm_cancel">Batal</string>
+</resources>
