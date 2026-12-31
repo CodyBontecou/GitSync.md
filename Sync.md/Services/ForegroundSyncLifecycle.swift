@@ -112,7 +112,7 @@ final class ForegroundSyncLifecycle {
         DebugLogger.shared.info("sync", "Background time expired; cancelling the running sync")
         SyncBackgroundExpiry.handle(
             backgroundTimeRemaining: backgroundTime.timeRemaining,
-            cancel: { cancelFlight() },
+            cancel: { cancelFlight(ranOutOfTime: true) },
             end: { [weak self] in
                 guard let self, self.assertion == expiring, expiring != .invalid else { return }
                 self.endAssertion()
@@ -121,9 +121,9 @@ final class ForegroundSyncLifecycle {
         )
     }
 
-    private func cancelFlight() {
+    private func cancelFlight(ranOutOfTime: Bool = false) {
         flight?.task.cancel()
-        runtime.cancelForegroundReconciliation()
+        runtime.cancelForegroundReconciliation(ranOutOfTime: ranOutOfTime)
     }
 
     private func endAssertion() {

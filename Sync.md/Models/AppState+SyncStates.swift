@@ -836,6 +836,7 @@ extension AppState {
     /// Called by the sync paths after a push published commits.
     func didFinishPush(repoID: UUID, commitSHA: String, commits: Int) {
         didSyncSuccessfully(repoID: repoID)
+        clearBackgroundSyncWarning(repoID: repoID, after: .push)
         if !isDemoMode { AppMilestoneRecorder.shared.recordInForeground(.firstSync, "push") }
         guard let repo = repo(id: repoID) else { return }
         let count = max(commits, 1)
@@ -862,6 +863,28 @@ extension AppState {
             persistSyncStates()
         }
     }
+
+    /// A manual pull or push that succeeded settles an older Background Sync
+    /// warning; only background passes used to replace it, so it could outlive
+    /// its cause for days (issue #518). Warnings the operation can't have fixed
+    /// stay: a pull doesn't publish a saved commit, a push doesn't fetch LFS files.
+    func clearBackgroundSyncWarning(repoID: UUID, after operation: ManualSyncOperation) {
+        guard let index = repoIndex(id: repoID) else { return }
+        var health = repos[index].assist.health
+        guard health.kind == .attention || health.kind == .failed else { return }
+        switch (operation, health.attention) {
+        case (.pull, .unpushedCommit), (.push, .lfsHydration): return
+        default: break
+        }
+        health.kind = .upToDate
+        health.attention = nil
+        health.message = nil
+        health.lastSuccessDate = Date()
+        repos[index].assist.health = health
+        saveRepos()
+    }
+
+    enum ManualSyncOperation { case pull, push }
 
     // MARK: - Background runs (banners + notifications)
 
