@@ -207,6 +207,7 @@ final class BackgroundSyncCoordinator {
             pushFlightGenerations.removeValue(forKey: key)
             guard inFlight[key.repoID]?.generation == generation else { continue }
             inFlight.removeValue(forKey: key.repoID)?.task.cancel()
+            recordRanOutOfTime(repoID: key.repoID)
         }
     }
 
@@ -277,11 +278,14 @@ final class BackgroundSyncCoordinator {
         inFlight.removeValue(forKey: repoID)?.task.cancel()
     }
 
-    func cancelForegroundReconciliation() {
+    /// `ranOutOfTime` is true when iOS took back the app's background time, as
+    /// opposed to the person or the app stopping the work on purpose.
+    func cancelForegroundReconciliation(ranOutOfTime: Bool = false) {
         let foreground = foregroundFlightGenerations
         foregroundFlightGenerations.removeAll()
         for (repoID, generation) in foreground where inFlight[repoID]?.generation == generation {
             inFlight.removeValue(forKey: repoID)?.task.cancel()
+            if ranOutOfTime { recordRanOutOfTime(repoID: repoID) }
         }
     }
 
@@ -290,6 +294,7 @@ final class BackgroundSyncCoordinator {
         processingFlightGenerations.removeAll()
         for (repoID, generation) in processing where inFlight[repoID]?.generation == generation {
             inFlight.removeValue(forKey: repoID)?.task.cancel()
+            recordRanOutOfTime(repoID: repoID)
         }
     }
 
@@ -426,6 +431,23 @@ final class BackgroundSyncCoordinator {
 
     private func preserved(_ old: RepoAssistHealth, kind: RepoAssistHealthKind, attention: RepoAssistAttention? = nil, message: String, at: Date, commitSHA: String? = nil, transferred: Bool = false) -> RepoAssistHealth {
         .init(kind: kind, attention: attention, message: message, lastAttemptDate: at, lastSuccessDate: transferred ? at : old.lastSuccessDate, commitSHA: commitSHA ?? old.commitSHA)
+    }
+    static var ranOutOfTimeMessage: String {
+        String(localized: "iOS stopped the last sync before it finished. Open GitSync.md to let it finish.")
+    }
+
+    /// Recorded when the time runs out, not when the cancelled Git work
+    /// unwinds: iOS may suspend the app before that, and the vault would keep
+    /// saying "Waiting for first wake" (issue #518). A warning that still needs
+    /// the person stays; only its attempt time moves.
+    private func recordRanOutOfTime(repoID: UUID) {
+        guard var health = repositoryProvider?.assistRepository(id: repoID)?.assist.health else { return }
+        if health.kind == .attention || health.kind == .failed {
+            health.lastAttemptDate = now()
+        } else {
+            health = preserved(health, kind: .deferred, message: Self.ranOutOfTimeMessage, at: now())
+        }
+        repositoryProvider?.recordAssist(result: nil, health: health, repoID: repoID)
     }
     private func recordDeferred(repoID: UUID, message: String) -> BackgroundSyncDisposition {
         let old = repositoryProvider?.assistRepository(id: repoID)?.assist.health ?? .never

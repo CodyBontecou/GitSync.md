@@ -380,7 +380,26 @@ struct RepositoryPushRunner: Sendable {
 /// Push-only mode still fetches and validates remote state but never checks out
 /// remote content. No automatic merge, rebase, branch switch, conflict
 /// resolution, branch creation, or force push is reachable here.
+///
+/// If the remote advances between the pull and the push, a pull+push run pulls
+/// and tries to push once more (issue #518). The same rules apply to the second
+/// attempt, so diverged history or local edits still stop for the person.
 struct RepositoryReconciliationRunner: Sendable {
+    /// Set by the push validation when the remote is ahead of the local branch.
+    private actor RemoteAheadFlag {
+        private(set) var isSet = false
+        func set() { isSet = true }
+    }
+
+    static var pullIsOffMessage: String {
+        String(localized: "The remote has new commits, but “Pull remote changes” is off in Background Sync. Turn it on, or pull this vault yourself.")
+    }
+
+    private static func didUpdate(_ pull: RepositoryPullResult?) -> Bool {
+        if case .updated? = pull { return true }
+        return false
+    }
+
     func run(
         serialized: SerializedGitRepository,
         repo: RepoConfig,
@@ -392,7 +411,7 @@ struct RepositoryReconciliationRunner: Sendable {
     ) async -> RepositoryReconciliationResult {
         do {
             return try await serialized.withLease { repository in
-            let pull: RepositoryPullResult?
+            var pull: RepositoryPullResult?
             if allowsPull {
                 let result = await RepositoryPullRunner().run(
                     repository: repository,
@@ -415,22 +434,40 @@ struct RepositoryReconciliationRunner: Sendable {
                 }
             }
 
-            let push = await RepositoryPushRunner().runUnserialized(
-                repository: repository,
-                repo: repo,
-                credentials: credentials,
-                message: message
-            ) { plan in
-                if let expectedBranch, plan.branch != expectedBranch {
-                    throw LocalGitError.wrongBranch(expected: expectedBranch, actual: plan.branch)
+            var pulled = Self.didUpdate(pull)
+            var (push, remoteAhead) = await attemptPush(
+                repository: repository, repo: repo, credentials: credentials,
+                expectedBranch: expectedBranch, message: message
+            )
+            if remoteAhead, !allowsPull {
+                push = .blocked(message: Self.pullIsOffMessage)
+            } else if remoteAhead, !Task.isCancelled {
+                let retry = await RepositoryPullRunner().run(
+                    repository: repository,
+                    credentials: credentials,
+                    expectedBranch: expectedBranch
+                )
+                guard retry.completedWithoutAttention else {
+                    let stopped = RepositoryReconciliationResult.pullOnly(retry)
+                    guard pulled else { return stopped }
+                    // The first pull already moved HEAD; keep reporting it.
+                    if case .updatedWithAttention = retry { return stopped }
+                    return .init(
+                        outcome: stopped.outcome,
+                        pull: pull,
+                        push: nil,
+                        finalLocalCommitSHA: pull?.newCommitSHA,
+                        message: stopped.message
+                    )
                 }
-                if plan.aheadBy > 0 && plan.behindBy > 0 { throw LocalGitError.pullDiverged }
-                if plan.behindBy > 0 { throw LocalGitError.pullBlockedByLocalChanges }
-                if plan.action == .remoteBranchMissing { throw LocalGitError.pullRemoteBranchMissing(plan.branch) }
+                if Self.didUpdate(retry) || !pulled { pull = retry }
+                pulled = pulled || Self.didUpdate(retry)
+                (push, _) = await attemptPush(
+                    repository: repository, repo: repo, credentials: credentials,
+                    expectedBranch: expectedBranch, message: message
+                )
             }
 
-            let pulled: Bool
-            if case .updated? = pull { pulled = true } else { pulled = false }
             let finalSHA = push.finalLocalCommitSHA ?? pull?.newCommitSHA
             switch push {
             case .pushed:
@@ -469,5 +506,34 @@ struct RepositoryReconciliationRunner: Sendable {
                 message: error.localizedDescription
             )
         }
+    }
+
+    /// One validated push. `remoteAhead` is true when it stopped only because
+    /// the remote has commits this branch lacks and the branch has none of its own.
+    private func attemptPush(
+        repository: any GitRepositoryProtocol,
+        repo: RepoConfig,
+        credentials: String,
+        expectedBranch: String?,
+        message: String?
+    ) async -> (result: RepositoryPushResult, remoteAhead: Bool) {
+        let flag = RemoteAheadFlag()
+        let result = await RepositoryPushRunner().runUnserialized(
+            repository: repository,
+            repo: repo,
+            credentials: credentials,
+            message: message
+        ) { plan in
+            if let expectedBranch, plan.branch != expectedBranch {
+                throw LocalGitError.wrongBranch(expected: expectedBranch, actual: plan.branch)
+            }
+            if plan.aheadBy > 0 && plan.behindBy > 0 { throw LocalGitError.pullDiverged }
+            if plan.behindBy > 0 {
+                await flag.set()
+                throw LocalGitError.pullBlockedByLocalChanges
+            }
+            if plan.action == .remoteBranchMissing { throw LocalGitError.pullRemoteBranchMissing(plan.branch) }
+        }
+        return (result, await flag.isSet)
     }
 }
