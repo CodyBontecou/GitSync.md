@@ -165,7 +165,7 @@ class LocalPullRepository(
                         }
                     } finally {
                         // After the update the edits come back as ignored files; on failure as they were.
-                        IncomingUntrack.restore(git.repository.workTree, carried)
+                        IncomingUntrack.restore(git.repository, carried)
                     }
                     val lfsAttention = try {
                         com.bontecou.syncmd.services.git.lfs.LfsRepository.hydrate(git.repository, auth)

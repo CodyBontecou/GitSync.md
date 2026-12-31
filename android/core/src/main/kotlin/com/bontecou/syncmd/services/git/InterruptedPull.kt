@@ -18,7 +18,7 @@ import java.util.UUID
  * [begin] records the update before the first file changes. The next operation on the repository
  * finds the record, removes the locks that update left, and puts back only paths that still hold
  * exactly the incoming version. Any other content is a local edit and is kept. A normal pull can
- * then start again.
+ * then start again. Edits that pull had set aside ([IncomingUntrack]) are put back too.
  */
 object InterruptedPull {
     const val MARKER_FILE = "gitsync-pull-in-progress"
@@ -45,8 +45,13 @@ object InterruptedPull {
     /** Call with the repository lease held. Never throws: on a problem the record stays for the next operation. */
     internal fun recover(path: String, now: Long = System.currentTimeMillis()) {
         val marker = marker(File(path, ".git"))
-        if (!marker.isFile) return
-        runCatching { LocalPullRepository().open(path).use { recover(it, marker, now) } }
+        if (!marker.isFile && !File(path, ".git/${IncomingUntrack.SAVED_FOLDER}").isDirectory) return
+        runCatching {
+            LocalPullRepository().open(path).use { git ->
+                if (marker.isFile) recover(git, marker, now)
+                if (!marker.exists()) IncomingUntrack.restoreSaved(git)
+            }
+        }
     }
 
     private fun recover(git: Git, marker: File, now: Long) {
