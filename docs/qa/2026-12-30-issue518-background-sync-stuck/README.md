@@ -1,11 +1,13 @@
 ---
-status: active
+status: merged
 covers: [pr#595, issue#518]
 tested: 5a264726bf2414ea41bafeaf5aede0f287b11893
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # Background Sync stuck on an old warning
+
+PR #595 merged as 2b536efe14272ad294d264094a24a7caba0050ca. Issue #518 stays open until the reporter confirms.
 
 A user on 3.0.8 saw "Attention required" for days on iPhone and iPad, got new-commit alerts, and nothing synced by itself.
 
