@@ -7394,7 +7394,8 @@ extension LocalGitService {
 
 extension LocalGitService {
     /// Commits that changed `path`, newest first. A commit counts when the
-    /// tree entry at `path` differs from its first parent's (content, mode, adds, deletes).
+    /// tree entry at `path` differs from every parent's (content, mode, adds, deletes); merges whose
+    /// entry matches a parent are skipped and the commits they brought in are listed.
     /// A folder's tree entry changes with anything inside it, so `path` can be a folder too.
     func fileHistory(path: String, limit: Int = 200) async throws -> [GitCommitSummary] {
         let repoPath = self.localURL.path
@@ -7412,8 +7413,6 @@ extension LocalGitService {
             defer { if let walk { git_revwalk_free(walk) } }
             try git2Check(git_revwalk_new(&walk, repo), context: "Create revwalk")
             git_revwalk_sorting(walk, UInt32(GIT_SORT_TOPOLOGICAL.rawValue | GIT_SORT_TIME.rawValue))
-            git_revwalk_simplify_first_parent(walk)
-
             let pushHeadCode = git_revwalk_push_head(walk)
             if pushHeadCode == GIT_EUNBORNBRANCH.rawValue || pushHeadCode == GIT_ENOTFOUND.rawValue {
                 return []
@@ -7447,15 +7446,26 @@ extension LocalGitService {
                 var oidCopy = oid
                 guard git_commit_lookup(&commit, repo, &oidCopy) == 0 else { continue }
 
-                var parent: OpaquePointer?
-                defer { if let parent { git_commit_free(parent) } }
-                if git_commit_parentcount(commit) > 0 { _ = git_commit_parent(&parent, commit, 0) }
-
-                let changed: Bool
-                switch (entryState(in: commit), entryState(in: parent)) {
-                case (nil, nil): changed = false
-                case (var a?, var b?): changed = a.mode != b.mode || git_oid_equal(&a.oid, &b.oid) == 0
-                default: changed = true
+                // Like `git log -- path` and JGit's path filter: walk every parent, and
+                // skip a commit whose entry matches any parent (merges that bring nothing new).
+                let own = entryState(in: commit)
+                let parentCount = git_commit_parentcount(commit)
+                var changed = true
+                if parentCount == 0 {
+                    changed = own != nil
+                } else {
+                    for index in 0..<parentCount {
+                        var parent: OpaquePointer?
+                        defer { if let parent { git_commit_free(parent) } }
+                        guard git_commit_parent(&parent, commit, index) == 0 else { continue }
+                        let same: Bool
+                        switch (own, entryState(in: parent)) {
+                        case (nil, nil): same = true
+                        case (var a?, var b?): same = a.mode == b.mode && git_oid_equal(&a.oid, &b.oid) != 0
+                        default: same = false
+                        }
+                        if same { changed = false; break }
+                    }
                 }
                 guard changed else { continue }
 
