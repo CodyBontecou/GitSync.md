@@ -6633,11 +6633,6 @@
       "arguments": 1
     },
     {
-      "name": "files_m3_delete_folder_body",
-      "source": "Only empty folders can be deleted here.",
-      "arguments": 0
-    },
-    {
       "name": "files_m3_delete_folder_title",
       "source": "Delete folder?",
       "arguments": 0
@@ -13436,10 +13431,6 @@
       {
         "name": "files_m3_delete",
         "source": "حذف"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "يمكن حذف المجلدات الفارغة فقط هنا."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -23536,10 +23527,6 @@
         "source": "Slet"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "Kun tomme mapper kan slettes her."
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "Slet mappe?"
       },
@@ -33632,10 +33619,6 @@
       {
         "name": "files_m3_delete",
         "source": "Löschen"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Hier können nur leere Ordner gelöscht werden."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -43732,10 +43715,6 @@
         "source": "Eliminar"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "Aquí solo se pueden eliminar carpetas vacías."
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "¿Eliminar carpeta?"
       },
@@ -53828,10 +53807,6 @@
       {
         "name": "files_m3_delete",
         "source": "Poista"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Vain tyhjiä kansioita voidaan poistaa tästä."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -63928,10 +63903,6 @@
         "source": "Supprimer"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "Seules les dossiers vides peuvent être supprimés ici."
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "Supprimer le dossier ?"
       },
@@ -74024,10 +73995,6 @@
       {
         "name": "files_m3_delete",
         "source": "מחיקה"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "ניתן למחוק כאן רק תיקיות ריקות."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -84124,10 +84091,6 @@
         "source": "हटाएँ"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "यहां केवल खाली फ़ोल्डर्स को हटाया जा सकता है।"
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "फ़ोल्डर हटाएं?"
       },
@@ -94220,10 +94183,6 @@
       {
         "name": "files_m3_delete",
         "source": "törlés"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Itt csak üres mappák törölhetők."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -104320,10 +104279,6 @@
         "source": "Hapus"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "Hanya folder kosong yang bisa dihapus di sini."
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "Hapus folder?"
       },
@@ -114416,10 +114371,6 @@
       {
         "name": "files_m3_delete",
         "source": "Eliminare"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Solo le cartelle vuote possono essere eliminate qui."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -124516,10 +124467,6 @@
         "source": "削除"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "ここでは空のフォルダーのみ削除できます。"
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "フォルダーを削除しますか？"
       },
@@ -134612,10 +134559,6 @@
       {
         "name": "files_m3_delete",
         "source": "삭제"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "여기서는 빈 폴더만 삭제할 수 있습니다."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -144712,10 +144655,6 @@
         "source": "Slett"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "Bare tomme mapper kan slettes her."
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "Slette mappe?"
       },
@@ -154808,10 +154747,6 @@
       {
         "name": "files_m3_delete",
         "source": "Verwijderen"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Alleen lege mappen kunnen hier worden verwijderd."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -164908,10 +164843,6 @@
         "source": "Usuń"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "Tylko puste foldery mogą być tutaj usunięte."
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "Usunąć folder?"
       },
@@ -175004,10 +174935,6 @@
       {
         "name": "files_m3_delete",
         "source": "Excluir"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Apenas pastas vazias podem ser deletadas aqui."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -185104,10 +185031,6 @@
         "source": "Удалить"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "Здесь можно удалять только пустые папки."
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "Удалить папку?"
       },
@@ -195200,10 +195123,6 @@
       {
         "name": "files_m3_delete",
         "source": "Ta bort"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Endast tomma mappar kan raderas här."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -205300,10 +205219,6 @@
         "source": "ลบ"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "ที่นี่สามารถลบได้เฉพาะโฟลเดอร์ว่างเท่านั้น"
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "ลบโฟลเดอร์หรือไม่?"
       },
@@ -215396,10 +215311,6 @@
       {
         "name": "files_m3_delete",
         "source": "Sil"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Burada sadece boş klasörler silinebilir."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -225496,10 +225407,6 @@
         "source": "Видалити"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "Тут можна видаляти лише порожні папки."
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "Видалити папку?"
       },
@@ -235592,10 +235499,6 @@
       {
         "name": "files_m3_delete",
         "source": "Xóa"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "Chỉ các thư mục trống mới có thể bị xóa ở đây."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -245692,10 +245595,6 @@
         "source": "删除"
       },
       {
-        "name": "files_m3_delete_folder_body",
-        "source": "这里只有空文件夹可以被删除。"
-      },
-      {
         "name": "files_m3_delete_folder_title",
         "source": "删除文件夹吗？"
       },
@@ -255788,10 +255687,6 @@
       {
         "name": "files_m3_delete",
         "source": "刪除"
-      },
-      {
-        "name": "files_m3_delete_folder_body",
-        "source": "此處只能刪除空資料夾。"
       },
       {
         "name": "files_m3_delete_folder_title",
