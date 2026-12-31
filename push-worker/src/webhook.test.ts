@@ -5,6 +5,7 @@ import worker, {
   notificationText,
   opaqueRateLimitKey,
   parseRegisterRequest,
+  parseStoredDeviceRecord,
   shouldPruneDevice,
   summarizePushEvent,
   timingSafeEqualHex,
@@ -1578,6 +1579,27 @@ describe("Android FCM device routing", () => {
     expect(parseRegisterRequest({ ...base, platform: "android", token })?.platform).toBe("android");
     expect(parseRegisterRequest({ ...base, token })).toBeNull();
     expect(parseRegisterRequest({ ...base, platform: "unknown", token: "a".repeat(64) })).toBeNull();
+  });
+  it("accepts only the allowlisted Android package for the environment and keeps registrations without one", () => {
+    const base = { platform: "android", deviceSecret: "synthetic-device-secret", repos: ["Acme/Notes"], token };
+    for (const [environment, name] of [["production", "com.bontecou.syncmd"], ["production", "md.gitsync.md"],
+      ["development", "com.bontecou.syncmd.debug"], ["development", "md.gitsync.md.debug"]] as const)
+      expect(parseRegisterRequest({ ...base, environment, package: name })?.androidPackage).toBe(name);
+    for (const environment of ["production", "development"] as const)
+      expect(parseRegisterRequest({ ...base, environment })?.androidPackage).toBeUndefined();
+    for (const [environment, name] of [["production", "com.bontecou.syncmd.debug"], ["development", "md.gitsync.md"], ["production", "evil.app"], ["production", 7]] as const)
+      expect(parseRegisterRequest({ ...base, environment, package: name })).toBeNull();
+    expect(parseRegisterRequest({ ...base, platform: undefined, token: "a".repeat(64), environment: "production", package: "com.bontecou.syncmd" })).toBeNull();
+  });
+  it("hands the stored package to FCM, omits it for older records and drops a record naming another app", async () => {
+    const stored = (extra: object) => JSON.stringify({ ...JSON.parse(deviceRecord(token, ["acme/notes"])), platform: "android", ...extra });
+    registry.store.set("device:synthetic-android", stored({ androidPackage: "md.gitsync.md.debug" }));
+    await runWebhook(env, await signedWebhookRequest("push", pushEvent("acme/notes")));
+    expect(send.mock.calls[0][0].androidPackage).toBe("md.gitsync.md.debug");
+    registry.store.set("device:synthetic-android", stored({}));
+    await runWebhook(env, await signedWebhookRequest("push", pushEvent("acme/notes", 2, "topic")));
+    expect(send.mock.calls[1][0].androidPackage).toBeUndefined();
+    expect(parseStoredDeviceRecord(stored({ androidPackage: "evil.app" }))).toBeNull();
   });
   it("reports unavailable registration before storing a device when FCM is unconfigured", async () => {
     const response = await worker.fetch(registerRequest({ token, platform: "android", environment: "production", deviceSecret: "synthetic-device-secret", repos: ["acme/notes"] }), env, {} as ExecutionContext);
