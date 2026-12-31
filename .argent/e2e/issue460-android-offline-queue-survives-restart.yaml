@@ -27,7 +27,7 @@ steps:
   - echo: Offline Commit & push queues a PUSH; with the PULL it merges into one SYNC
   - tap: { id: vault-commit }
   - await: { visible: { text: "Suggested from the diff" }, timeout: 10000 }
-  - tap: { text: "Update README" }
+  - assert: { visible: { text: "Update README" } }
   - tap: { text: "Commit & push" }
   - await: { visible: { id: vault-sync-done }, timeout: 20000 }
   - assert: { visible: { text: "Committed · syncs when online" } }
