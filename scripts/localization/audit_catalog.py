@@ -64,6 +64,7 @@ def main() -> None:
             "placeholderParity": [],
             "protectedTerms": [],
             "leakedMachineTokens": [],
+            "replacementCharacter": [],
             "unexpectedLocales": [],
             "identicalWithoutAllowlist": [],
             "allowlistMismatch": [],
@@ -128,6 +129,8 @@ def main() -> None:
                 failures["protectedTerms"].append(
                     {"key": key, "locale": locale, "terms": missing_terms}
                 )
+            if "\ufffd" in value:
+                failures["replacementCharacter"].append({"key": key, "locale": locale})
             if LEAKED_TOKEN_RE.search(value):
                 failures["leakedMachineTokens"].append({"key": key, "locale": locale})
             if value == source:
