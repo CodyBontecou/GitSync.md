@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"فقط على شبكة Wi-Fi أثناء الشحن"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"فقط أثناء الشحن"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"فقط على شبكة Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"يعمل %1$s، مثل كل خزنة مضمّنة."</string>
+    <string name="settings_m3_bg_conditions_apply">"يعمل %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"اتصال"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"تعذرت المزامنة"</string>
     <string name="settings_m3_bg_include_cd">"تضمين %1$s في Background Sync"</string>

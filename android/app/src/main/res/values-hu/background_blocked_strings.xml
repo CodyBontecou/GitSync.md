@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">A háttértevékenység korlátozott</string>
+    <string name="background_blocked_restricted_detail">Az Android nem futtatja a háttérben a GitSync.md ütemezett szinkronizálásait. Nyisd meg az alkalmazás akkumulátorbeállításait, és engedélyezd a háttérben való használatot. Addig a tárolók csak akkor frissülnek, amikor az alkalmazás nyitva van.</string>
+    <string name="background_blocked_battery_saver">Az Akkumulátorkímélő mód be van kapcsolva</string>
+    <string name="background_blocked_battery_saver_detail">Az Android késlelteti a háttérmunkát, amíg az Akkumulátorkímélő mód be van kapcsolva, ezért az ütemezett szinkronizálások késhetnek, vagy megvárják, amíg megnyitod az alkalmazást.</string>
+    <string name="background_blocked_data_saver">Az Adatforgalom-csökkentő be van kapcsolva</string>
+    <string name="background_blocked_data_saver_detail">Az Android letiltja a háttéradatokat mobiladat-kapcsolaton és más, forgalmi díjas kapcsolatokon, ezért az ütemezett szinkronizálások nem forgalmi díjas Wi-Fi-re várnak, vagy arra, hogy megnyisd az alkalmazást. Engedélyezheted a GitSync.md számára a korlátlan adathasználatot.</string>
+    <string name="background_blocked_open_settings">Beállítások megnyitása</string>
+</resources>

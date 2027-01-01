@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Đã tạm dừng đồng bộ tự động</string>
+    <string name="background_paused_detail">GitSync.md đã dừng đột ngột trong lần đồng bộ tự động gần nhất, nên đồng bộ tự động đã được tạm dừng. Hãy tự pull một kho để xem lỗi là gì, rồi tiếp tục đồng bộ tự động hoặc tắt Background Sync.</string>
+    <string name="background_paused_resume">Tiếp tục đồng bộ tự động</string>
+    <string name="background_paused_turn_off">Tắt Background Sync</string>
+</resources>

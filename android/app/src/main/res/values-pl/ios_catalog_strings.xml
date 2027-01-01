@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"tylko przy Wi-Fi podczas ładowania"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"tylko podczas ładowania"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"tylko przy Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Działa %1$s, jak każdy dołączony sejf."</string>
+    <string name="settings_m3_bg_conditions_apply">"Działa %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Połącz"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Nie udało się zsynchronizować"</string>
     <string name="settings_m3_bg_include_cd">"Dołącz %1$s do Background Sync"</string>

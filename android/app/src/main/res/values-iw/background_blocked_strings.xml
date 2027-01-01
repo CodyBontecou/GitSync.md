@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">הפעילות ברקע מוגבלת</string>
+    <string name="background_blocked_restricted_detail">Android לא יריץ ברקע סנכרונים מתוזמנים של GitSync.md. פתחו את הגדרות הסוללה של האפליקציה ואפשרו שימוש ברקע. עד אז, הכספות מתעדכנות רק כשהאפליקציה פתוחה.</string>
+    <string name="background_blocked_battery_saver">התכונה ״חיסכון בסוללה״ פועלת</string>
+    <string name="background_blocked_battery_saver_detail">Android מעכב עבודה ברקע כשהתכונה ״חיסכון בסוללה״ פועלת, ולכן סנכרונים מתוזמנים עשויים לרוץ באיחור או להמתין עד שתפתחו את האפליקציה.</string>
+    <string name="background_blocked_data_saver">התכונה ״חוסך הנתונים״ פועלת</string>
+    <string name="background_blocked_data_saver_detail">Android חוסם נתונים ברקע בגלישה סלולרית ובחיבורים אחרים שנמדדים לפי שימוש, ולכן סנכרונים מתוזמנים ממתינים ל-Wi-Fi ללא מדידת שימוש או עד שתפתחו את האפליקציה. אפשר להתיר ל-GitSync.md שימוש בלתי מוגבל בנתונים.</string>
+    <string name="background_blocked_open_settings">פתיחת ההגדרות</string>
+</resources>

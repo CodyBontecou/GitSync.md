@@ -1,5 +1,6 @@
 package com.bontecou.syncmd.ui.screens
 
+import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
@@ -33,8 +35,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.bontecou.syncmd.R
+import com.bontecou.syncmd.background.AutomaticSyncPause
+import com.bontecou.syncmd.background.BackgroundConditionDefaults
 import com.bontecou.syncmd.background.BackgroundRun
 import com.bontecou.syncmd.background.BackgroundRunVault
+import com.bontecou.syncmd.background.BackgroundSyncBlocker
+import com.bontecou.syncmd.debug.qaResourceIds
 import com.bontecou.syncmd.services.automation.PullAllTarget
 import com.bontecou.syncmd.services.automation.RepositoryActionProblem
 import com.bontecou.syncmd.services.background.BackgroundConfiguration
@@ -72,12 +78,16 @@ import com.bontecou.syncmd.ui.viewmodels.BackgroundSyncViewModel
 /**
  * [pushSyncOn] and [onPushSync] drive the "Push Sync" row ("Connect" until it's on). Vault
  * inclusion lives on each vault's settings page; the "Vaults" group here keeps review, exclude and
- * forget for every registered vault, including ones whose folder went away.
+ * forget for every registered vault, including ones whose folder went away. [readBlocker] is the
+ * system setting that holds Background Sync back, if any.
  */
 @Composable
 fun BackgroundSyncScreen(model: BackgroundSyncViewModel, onBack: () -> Unit, onOpenRepository: (String) -> Unit = {},
-    pushSyncOn: Boolean = false, onPushSync: () -> Unit = {}) {
+    pushSyncOn: Boolean = false, onPushSync: () -> Unit = {},
+    readBlocker: (Context) -> BackgroundSyncBlocker? = BackgroundSyncBlocker::current) {
     val state by model.state.collectAsState()
+    val context = LocalContext.current
+    val blocker = rememberBackgroundSyncBlocker(readBlocker)
     var publish by remember { mutableStateOf<Triple<Boolean, Boolean, Long>?>(null) }
     var reset by remember { mutableStateOf<String?>(null) }
     val owner = LocalLifecycleOwner.current
@@ -91,17 +101,20 @@ fun BackgroundSyncScreen(model: BackgroundSyncViewModel, onBack: () -> Unit, onO
     BackHandler { model.stopReview(); onBack() }
     BackgroundSyncContent(
         state = state,
+        blocker = blocker,
         pushSyncOn = pushSyncOn,
         onBack = { model.stopReview(); onBack() },
         onRun = model::runNow,
+        onResume = model::resumeAfterCrash,
         onStop = model::stopWork,
+        onOpenSettings = { it.openSettings(context) },
         onPull = { model.modes(it, state.configuration.push, state.configuration.generation) },
         onPush = {
             if (it) publish = Triple(state.configuration.pull, true, state.configuration.generation)
             else model.modes(state.configuration.pull, false, state.configuration.generation)
         },
-        onWifi = { model.conditions(it, state.chargingOnly) },
-        onCharging = { model.conditions(state.wifiOnly, it) },
+        onWifi = { model.conditions(wifiOnly = it) },
+        onCharging = { model.conditions(chargingOnly = it) },
         onPushSync = onPushSync,
         onReset = { reset = state.recovery },
         onExclude = model::exclude,
@@ -127,7 +140,7 @@ fun BackgroundSyncScreen(model: BackgroundSyncViewModel, onBack: () -> Unit, onO
                     Text(it, Modifier.padding(top = 6.dp), style = M3Type.meta.copy(textDirection = TextDirection.Ltr), color = c.onVar)
                 }
             }
-            Text(stringResource(R.string.settings_m3_bg_conditions_apply, conditionsLabel(state.wifiOnly, state.chargingOnly)), Modifier.padding(top = 10.dp))
+            Text(stringResource(R.string.settings_m3_bg_conditions_apply, conditionsLabel(state.reviewRules)), Modifier.padding(top = 10.dp))
         }) {
             M3DialogAction(stringResource(android.R.string.cancel), model::dismissReview, enabled = !state.busy)
             M3DialogAction(stringResource(R.string.background_include), model::includeReviewed, Modifier.testTag("background-confirm-include"),
@@ -144,21 +157,40 @@ fun BackgroundSyncScreen(model: BackgroundSyncViewModel, onBack: () -> Unit, onO
     }
 }
 
+/** The system setting that holds Background Sync back, read again on every resume (the person may come back from system settings). */
 @Composable
-private fun conditionsLabel(wifi: Boolean, charging: Boolean): String = when {
-    wifi && charging -> stringResource(R.string.settings_m3_bg_cond_both)
-    wifi -> stringResource(R.string.settings_m3_bg_cond_wifi)
-    charging -> stringResource(R.string.settings_m3_bg_cond_charging)
+internal fun rememberBackgroundSyncBlocker(read: (Context) -> BackgroundSyncBlocker? = BackgroundSyncBlocker::current): BackgroundSyncBlocker? {
+    val context = LocalContext.current
+    val owner = LocalLifecycleOwner.current
+    var blocker by remember { mutableStateOf(read(context)) }
+    DisposableEffect(owner, context) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) blocker = read(context) }
+        owner.lifecycle.addObserver(observer); onDispose { owner.lifecycle.removeObserver(observer) }
+    }
+    return blocker
+}
+
+@Composable
+internal fun conditionsLabel(rules: BackgroundConditionDefaults.Values): String = when {
+    rules.wifiOnly && rules.chargingOnly -> stringResource(R.string.settings_m3_bg_cond_both)
+    rules.wifiOnly -> stringResource(R.string.settings_m3_bg_cond_wifi)
+    rules.chargingOnly -> stringResource(R.string.settings_m3_bg_cond_charging)
     else -> stringResource(R.string.settings_m3_bg_cond_any)
 }
 
 @Composable
+private fun mixedLabel(rule: Boolean?): String? = if (rule == null) stringResource(R.string.settings_m3_bg_mixed) else null
+
+@Composable
 private fun BackgroundSyncContent(
     state: BackgroundSyncViewModel.State,
+    blocker: BackgroundSyncBlocker?,
     pushSyncOn: Boolean,
     onBack: () -> Unit,
     onRun: () -> Unit,
+    onResume: () -> Unit,
     onStop: () -> Unit,
+    onOpenSettings: (BackgroundSyncBlocker) -> Unit,
     onPull: (Boolean) -> Unit,
     onPush: (Boolean) -> Unit,
     onWifi: (Boolean) -> Unit,
@@ -178,6 +210,16 @@ private fun BackgroundSyncContent(
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             SettingsIntro(stringResource(R.string.settings_m3_bg_intro))
             if (state.busy) M3IndeterminateProgressBar(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp))
+            if (state.pause != null) M3Note(stringResource(R.string.background_paused_detail), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp).testTag("background-paused"),
+                tone = M3NoteTone.Ahead, title = stringResource(R.string.background_paused), action = {
+                    M3FilledButton(stringResource(R.string.background_paused_resume), onResume, Modifier.testTag("background-resume"), size = M3ButtonSize.Medium,
+                        enabled = !state.busy)
+                })
+            if (blocker != null && state.configuration.active) M3Note(stringResource(blocker.detail), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp).testTag("background-blocked"),
+                tone = M3NoteTone.Ahead, icon = R.drawable.ic_m3_warning, title = stringResource(blocker.title), action = {
+                    M3OutlinedButton(stringResource(R.string.background_blocked_open_settings), { onOpenSettings(blocker) },
+                        Modifier.testTag("background-open-system-settings"), size = M3ButtonSize.Medium)
+                })
             if (state.failed) M3Note(stringResource(R.string.background_error), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp).testTag("background-error"),
                 tone = M3NoteTone.Warn)
             if (state.recovery != null) M3Note(stringResource(R.string.background_reset_detail), Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
@@ -193,9 +235,9 @@ private fun BackgroundSyncContent(
             }
             M3Group(stringResource(R.string.settings_m3_bg_only_when)) {
                 M3SettingsRow(stringResource(R.string.settings_m3_bg_wifi), Modifier.testTag("background-wifi"), icon = R.drawable.ic_m3_wifi,
-                    checked = state.wifiOnly, onCheckedChange = onWifi, enabled = editable)
+                    subtitle = mixedLabel(state.wifiOnly), checked = state.wifiOnly == true, mixed = state.wifiOnly == null, onCheckedChange = onWifi, enabled = editable)
                 M3SettingsRow(stringResource(R.string.settings_m3_bg_charging), Modifier.testTag("background-power"), icon = R.drawable.ic_m3_battery,
-                    checked = state.chargingOnly, onCheckedChange = onCharging, enabled = editable, divider = true)
+                    subtitle = mixedLabel(state.chargingOnly), checked = state.chargingOnly == true, mixed = state.chargingOnly == null, onCheckedChange = onCharging, enabled = editable, divider = true)
             }
             M3Group(stringResource(R.string.settings_m3_push_title)) {
                 M3SettingsRow(stringResource(R.string.settings_m3_bg_nudge), Modifier.testTag("background-push-sync"), icon = R.drawable.ic_m3_notifications,
@@ -227,7 +269,7 @@ private fun BackgroundSyncContent(
                 Text(stringResource(if (state.running) R.string.background_running else R.string.background_queued), style = M3Type.meta, color = c.onVar)
             } else {
                 M3FilledButton(stringResource(R.string.background_run), onRun, Modifier.fillMaxWidth().testTag("background-run"), size = M3ButtonSize.XLarge,
-                    enabled = state.configuration.active && !state.busy && state.recovery == null)
+                    enabled = state.configuration.active && !state.busy && state.recovery == null && state.pause == null)
             }
         }
     }
@@ -258,6 +300,22 @@ private fun VaultRow(row: BackgroundSyncViewModel.Row, busy: Boolean, reviewable
 }
 
 private data class RunRow(val label: String, val time: String, val dot: Color)
+
+/** Shown once, on the first launch after the app died during an automatic run. */
+@Composable
+fun AutomaticSyncPausedNotice(model: BackgroundSyncViewModel) {
+    val state by model.state.collectAsState()
+    if (state.pause?.announce != true) return
+    M3Dialog(onDismissRequest = model::pauseNoticeSeen, title = stringResource(R.string.background_paused), modifier = Modifier.testTag("background-paused-notice").qaResourceIds(),
+        text = stringResource(R.string.background_paused_detail), stackedActions = true) {
+        M3DialogAction(stringResource(R.string.background_paused_resume), model::resumeAfterCrash, Modifier.testTag("background-paused-resume"),
+            filled = true, enabled = !state.busy)
+        // Push Sync alone can pause too; then there is no Background Sync to turn off.
+        if (state.configuration.active) M3DialogAction(stringResource(R.string.background_paused_turn_off), { model.modes(false, false, state.configuration.generation) },
+            Modifier.testTag("background-paused-turn-off"), destructive = true, enabled = !state.busy)
+        M3DialogAction(stringResource(R.string.settings_m3_not_now), model::pauseNoticeSeen, Modifier.testTag("background-paused-not-now"), enabled = !state.busy)
+    }
+}
 
 /** One row per vault that changed or stopped; a quiet pass reads "4 vaults, nothing new". Newest first, at most 6. */
 @Composable
@@ -318,11 +376,11 @@ private fun previewPolicy(kind: BackgroundHealthKind) = BackgroundPolicy(
     health = BackgroundHealth(kind, attemptedAt = System.currentTimeMillis() - 14 * 60_000L),
 )
 
-private fun previewState(running: Boolean = false): BackgroundSyncViewModel.State {
+private fun previewState(running: Boolean = false, pause: AutomaticSyncPause? = null): BackgroundSyncViewModel.State {
     val policy = previewPolicy(BackgroundHealthKind.UPDATED)
     val now = System.currentTimeMillis()
     return BackgroundSyncViewModel.State(
-        ready = true, running = running, wifiOnly = true,
+        ready = true, running = running, pause = pause, wifiOnly = null,
         configuration = BackgroundConfiguration(pull = true, push = false, policies = mapOf(policy.target.path to policy)),
         rows = listOf(BackgroundSyncViewModel.Row(policy.target, policy, true), BackgroundSyncViewModel.Row(PullAllTarget("/storage/emulated/0/VoxVault", "VoxVault"), null, true)),
         runs = listOf(
@@ -334,11 +392,17 @@ private fun previewState(running: Boolean = false): BackgroundSyncViewModel.Stat
 }
 
 @Composable
-private fun BackgroundPreview(state: BackgroundSyncViewModel.State) =
-    BackgroundSyncContent(state, false, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+private fun BackgroundPreview(state: BackgroundSyncViewModel.State, blocker: BackgroundSyncBlocker? = null) =
+    BackgroundSyncContent(state, blocker, false, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 
 @Preview(name = "17 · Background Sync", heightDp = 1500)
 @Composable private fun BackgroundOnPreview() = SyncMdTheme(darkTheme = false) { BackgroundPreview(previewState()) }
+
+@Preview(name = "17 · Background Sync · paused", heightDp = 1500)
+@Composable private fun BackgroundPausedPreview() = SyncMdTheme(darkTheme = false) { BackgroundPreview(previewState(pause = AutomaticSyncPause("/n", 0, announce = false))) }
+
+@Preview(name = "17 · Background Sync · held back by the system", heightDp = 1500)
+@Composable private fun BackgroundBlockedPreview() = SyncMdTheme(darkTheme = false) { BackgroundPreview(previewState(), BackgroundSyncBlocker.BATTERY_SAVER) }
 
 @Preview(name = "17 · Background Sync · running · dark", heightDp = 1500)
 @Composable private fun BackgroundRunningDarkPreview() = SyncMdTheme(darkTheme = true) { BackgroundPreview(previewState(running = true)) }

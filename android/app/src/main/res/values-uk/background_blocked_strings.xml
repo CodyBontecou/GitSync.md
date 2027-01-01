@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Фонову активність обмежено</string>
+    <string name="background_blocked_restricted_detail">Android не виконуватиме заплановані синхронізації GitSync.md у фоні. Відкрийте налаштування батареї застосунку й дозвольте роботу у фоновому режимі. До того сховища оновлюються, лише поки застосунок відкритий.</string>
+    <string name="background_blocked_battery_saver">Режим енергозбереження ввімкнено</string>
+    <string name="background_blocked_battery_saver_detail">Android відкладає фонову роботу, поки ввімкнено режим енергозбереження, тому заплановані синхронізації можуть запізнюватися або чекати, доки ви не відкриєте застосунок.</string>
+    <string name="background_blocked_data_saver">Заощадження трафіку ввімкнено</string>
+    <string name="background_blocked_data_saver_detail">Android блокує фонову передачу даних через мобільну мережу та інші підключення з тарифікацією трафіку, тому заплановані синхронізації чекають на безлімітну мережу Wi-Fi або на відкриття застосунку. Ви можете дозволити GitSync.md необмежену передачу даних.</string>
+    <string name="background_blocked_open_settings">Відкрити налаштування</string>
+</resources>

@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"רק ב-Wi-Fi בזמן טעינה"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"רק בזמן טעינה"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"רק ב-Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"מריץ %1$s, כמו כל כספת כלולה."</string>
+    <string name="settings_m3_bg_conditions_apply">"פועל %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"התחברות"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"לא ניתן היה לסנכרן"</string>
     <string name="settings_m3_bg_include_cd">"כלול %1$s ב-Background Sync"</string>

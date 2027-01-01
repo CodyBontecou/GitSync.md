@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"solo su Wi-Fi durante la ricarica"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"solo durante la ricarica"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"solo su Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Esegue %1$s, come ogni vault incluso."</string>
+    <string name="settings_m3_bg_conditions_apply">"Viene eseguito %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Collega"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Impossibile sincronizzare"</string>
     <string name="settings_m3_bg_include_cd">"Includi %1$s in Background Sync"</string>

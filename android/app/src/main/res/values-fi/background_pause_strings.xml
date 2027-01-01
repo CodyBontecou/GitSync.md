@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Automaattinen synkronointi on keskeytetty</string>
+    <string name="background_paused_detail">GitSync.md pysähtyi odottamatta viimeisimmän automaattisen synkronoinnin aikana, joten automaattinen synkronointi on keskeytetty. Tee holvin pull itse nähdäksesi, mikä meni vikaan, ja jatka sitten automaattista synkronointia tai poista Background Sync käytöstä.</string>
+    <string name="background_paused_resume">Jatka automaattista synkronointia</string>
+    <string name="background_paused_turn_off">Poista Background Sync käytöstä</string>
+</resources>

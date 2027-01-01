@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A system setting delays or stops Background Sync (#576). Setting names as Android shows them. -->
+    <string name="background_blocked_restricted">Background activity is restricted</string>
+    <string name="background_blocked_restricted_detail">Android won’t run scheduled syncs for GitSync.md in the background. Open the app’s battery settings and allow background usage. Until then, vaults only update while the app is open.</string>
+    <string name="background_blocked_battery_saver">Battery Saver is on</string>
+    <string name="background_blocked_battery_saver_detail">Android delays background work while Battery Saver is on, so scheduled syncs can run late or wait until you open the app.</string>
+    <string name="background_blocked_data_saver">Data Saver is on</string>
+    <string name="background_blocked_data_saver_detail">Android blocks background data on mobile data and other metered connections, so scheduled syncs wait for unmetered Wi-Fi or until you open the app. You can allow unrestricted data for GitSync.md.</string>
+    <string name="background_blocked_open_settings">Open settings</string>
+</resources>

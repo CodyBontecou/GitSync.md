@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Automatische Synchronisierung pausiert</string>
+    <string name="background_paused_detail">GitSync.md wurde während der letzten automatischen Synchronisierung unerwartet beendet, daher ist die automatische Synchronisierung pausiert. Führe selbst einen Pull für einen Vault aus, um zu sehen, was schiefgelaufen ist, und setze dann die automatische Synchronisierung fort oder schalte Hintergrund-Sync aus.</string>
+    <string name="background_paused_resume">Automatische Synchronisierung fortsetzen</string>
+    <string name="background_paused_turn_off">Hintergrund-Sync ausschalten</string>
+</resources>

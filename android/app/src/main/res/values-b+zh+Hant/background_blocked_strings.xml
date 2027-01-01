@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">背景活動受限</string>
+    <string name="background_blocked_restricted_detail">Android 不會在背景為 GitSync.md 執行排定的同步。請開啟此應用程式的電池設定並允許背景使用。在此之前，儲存庫只會在應用程式開啟時更新。</string>
+    <string name="background_blocked_battery_saver">省電模式已開啟</string>
+    <string name="background_blocked_battery_saver_detail">省電模式開啟時，Android 會延後背景工作，因此排定的同步可能會延遲，或等到你開啟應用程式時才執行。</string>
+    <string name="background_blocked_data_saver">數據節省模式已開啟</string>
+    <string name="background_blocked_data_saver_detail">Android 會在行動數據和其他計量付費連線上封鎖背景數據，因此排定的同步會等待非計量付費的 Wi-Fi，或等到你開啟應用程式。你可以允許 GitSync.md 無限制使用數據。</string>
+    <string name="background_blocked_open_settings">開啟設定</string>
+</resources>

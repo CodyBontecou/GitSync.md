@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"alleen op Wi-Fi tijdens het opladen"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"alleen tijdens het opladen"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"alleen op Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Draait %1$s, zoals elke inbegrepen kluis."</string>
+    <string name="settings_m3_bg_conditions_apply">"Draait %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Verbinden"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Kon niet synchroniseren"</string>
     <string name="settings_m3_bg_include_cd">"Neem %1$s op in Background Sync"</string>

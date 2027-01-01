@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">تم إيقاف المزامنة التلقائية مؤقتًا</string>
+    <string name="background_paused_detail">توقف GitSync.md بشكل غير متوقع أثناء آخر مزامنة تلقائية، لذا تم إيقاف المزامنة التلقائية مؤقتًا. اسحب مخزنًا بنفسك لمعرفة ما حدث، ثم استأنف المزامنة التلقائية أو أوقف Background Sync.</string>
+    <string name="background_paused_resume">استئناف المزامنة التلقائية</string>
+    <string name="background_paused_turn_off">إيقاف Background Sync</string>
+</resources>

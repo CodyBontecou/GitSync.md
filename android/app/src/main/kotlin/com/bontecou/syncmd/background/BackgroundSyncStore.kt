@@ -15,6 +15,8 @@ import javax.inject.Singleton
 class BackgroundSyncStore @Inject constructor(@ApplicationContext context: Context) {
     private val prefs = context.getSharedPreferences("background_sync", Context.MODE_PRIVATE)
     val changes get() = changed
+    /** The pause after a crash lives apart from the settings; turning Background Sync off lifts it. */
+    val guard = AutomaticSyncGuard(context)
     fun read(): BackgroundConfiguration = synchronized(lock) {
         val raw = prefs.getString("state", null) ?: return@synchronized BackgroundConfiguration()
         require(raw.length <= 1024 * 1024)
@@ -35,7 +37,7 @@ class BackgroundSyncStore @Inject constructor(@ApplicationContext context: Conte
     }
     fun configure(expectedGeneration: Long, change: (BackgroundConfiguration) -> BackgroundConfiguration): BackgroundConfiguration = synchronized(lock) {
         val before = read(); require(before.generation == expectedGeneration) { "Background Sync settings changed" }
-        change(before).copy(generation = Math.addExact(before.generation, 1)).also(::write)
+        change(before).copy(generation = Math.addExact(before.generation, 1)).also(::write).also { if (before.active && !it.active) guard.resume() }
     }
     fun record(generation: Long, policy: BackgroundPolicy, health: BackgroundHealth) = synchronized(lock) {
         val current = read(); val old = current.policies[policy.target.path]
@@ -48,6 +50,7 @@ class BackgroundSyncStore @Inject constructor(@ApplicationContext context: Conte
         require(recoveryVersion() == expectedVersion) { "Background Sync data changed. Reload first." }
         val before = prefs.all.toMap()
         if (!prefs.edit().clear().commit()) { restore(before); error("Could not reset Background Sync settings") }
+        guard.resume()
         changed.value = changed.value + 1
     }
     private fun fingerprint(): String {
