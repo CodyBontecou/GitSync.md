@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Aktivitas latar belakang dibatasi</string>
+    <string name="background_blocked_restricted_detail">Android tidak akan menjalankan sinkronisasi terjadwal GitSync.md di latar belakang. Buka setelan baterai aplikasi dan izinkan penggunaan di latar belakang. Sampai saat itu, vault hanya diperbarui saat aplikasi terbuka.</string>
+    <string name="background_blocked_battery_saver">Penghemat Baterai aktif</string>
+    <string name="background_blocked_battery_saver_detail">Android menunda pekerjaan latar belakang saat Penghemat Baterai aktif, jadi sinkronisasi terjadwal bisa terlambat atau menunggu sampai Anda membuka aplikasi.</string>
+    <string name="background_blocked_data_saver">Penghemat Data aktif</string>
+    <string name="background_blocked_data_saver_detail">Android memblokir data latar belakang di data seluler dan koneksi berkuota lainnya, jadi sinkronisasi terjadwal menunggu Wi-Fi tanpa kuota atau sampai Anda membuka aplikasi. Anda dapat mengizinkan data tanpa batasan untuk GitSync.md.</string>
+    <string name="background_blocked_open_settings">Buka pengaturan</string>
+</resources>

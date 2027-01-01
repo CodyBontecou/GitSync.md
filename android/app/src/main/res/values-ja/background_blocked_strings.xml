@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">バックグラウンドでの動作が制限されています</string>
+    <string name="background_blocked_restricted_detail">AndroidはGitSync.mdのスケジュール同期をバックグラウンドで実行しません。アプリのバッテリー設定を開き、バックグラウンドでの使用を許可してください。それまでは、アプリを開いている間だけ保管庫が更新されます。</string>
+    <string name="background_blocked_battery_saver">バッテリーセーバーがオンです</string>
+    <string name="background_blocked_battery_saver_detail">バッテリーセーバーがオンの間、Androidはバックグラウンド処理を遅らせます。スケジュール同期が遅れたり、アプリを開くまで待機したりすることがあります。</string>
+    <string name="background_blocked_data_saver">データセーバーがオンです</string>
+    <string name="background_blocked_data_saver_detail">Androidはモバイルデータやその他の従量制接続でバックグラウンドデータをブロックします。スケジュール同期は、定額制のWi-Fiに接続するか、アプリを開くまで待機します。GitSync.mdにデータの無制限使用を許可することもできます。</string>
+    <string name="background_blocked_open_settings">設定を開く</string>
+</resources>
