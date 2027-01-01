@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"solo en Wi-Fi mientras se carga"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"solo mientras se carga"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"solo en Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Ejecuta %1$s, como en cada bóveda incluida."</string>
+    <string name="settings_m3_bg_conditions_apply">"Se ejecuta %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Conectar"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"No se pudo sincronizar"</string>
     <string name="settings_m3_bg_include_cd">"Incluir %1$s en Background Sync"</string>

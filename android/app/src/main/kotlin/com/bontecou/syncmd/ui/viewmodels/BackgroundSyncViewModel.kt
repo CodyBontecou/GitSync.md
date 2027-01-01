@@ -27,7 +27,11 @@ class BackgroundSyncViewModel(val backend: BackgroundSyncBackend, private val re
     data class State(val ready: Boolean = false, val busy: Boolean = false, val configuration: BackgroundConfiguration = BackgroundConfiguration(),
         val rows: List<Row> = emptyList(), val review: RepositoryActionPlan? = null, val reviewGeneration: Long = 0,
         val recovery: String? = null, val failed: Boolean = false, val running: Boolean = false, val queued: Boolean = false,
-        val runs: List<BackgroundRun> = emptyList(), val wifiOnly: Boolean = false, val chargingOnly: Boolean = false) {
+        val runs: List<BackgroundRun> = emptyList(),
+        /** The global "Only when" switches; null when included vaults differ. */
+        val wifiOnly: Boolean? = false, val chargingOnly: Boolean? = false,
+        /** The rules the vault in [review] will run with. */
+        val reviewRules: BackgroundConditionDefaults.Values = BackgroundConditionDefaults.Values(false, false)) {
         val includedCount get() = configuration.policies.values.count { it.included }
     }
     private val mutable = MutableStateFlow(State()); val state = mutable.asStateFlow()
@@ -47,45 +51,42 @@ class BackgroundSyncViewModel(val backend: BackgroundSyncBackend, private val re
             configuration to (targets.map { Row(it, configuration.policies[it.path], true) } +
                 configuration.policies.values.filter { p -> targets.none { it.path == p.target.path } }.map { Row(it.target, it, false) })
         }
-        val conditions = withContext(Dispatchers.IO) {
-            val migrating = defaults != null && defaults.stored() == null
-            defaults?.read(backend.store)?.also { values ->
-                // First run with global conditions: every vault takes the same Wi-Fi and charging rule.
-                if (migrating && configuration.policies.values.any { it.wifiOnly != values.wifiOnly || it.externalPowerOnly != values.chargingOnly })
-                    runCatching { backend.conditions(values.wifiOnly, values.chargingOnly, configuration.generation); reschedule() }
-            }
-        }
+        val last = withContext(Dispatchers.IO) { defaults?.read(backend.store) }
+        // With no vault included the switches show the last choice; otherwise what the vaults have, or null when they differ.
+        fun global(last: Boolean?, rule: (BackgroundPolicy) -> Boolean) =
+            if (configuration.included.isEmpty()) last ?: false else configuration.shared(rule)
         mutable.value = mutable.value.copy(configuration = configuration, rows = rows, recovery = null,
-            wifiOnly = conditions?.wifiOnly ?: false, chargingOnly = conditions?.chargingOnly ?: false)
+            wifiOnly = global(last?.wifiOnly) { it.wifiOnly }, chargingOnly = global(last?.chargingOnly) { it.externalPowerOnly })
         loadRuns()
     }
     private suspend fun loadRuns() {
         val runs = withContext(Dispatchers.IO) { history?.runs().orEmpty() }
         mutable.value = mutable.value.copy(runs = runs)
     }
-    /** "Only when": saves the global switches and applies them to every vault's policy. */
-    fun conditions(wifiOnly: Boolean, chargingOnly: Boolean) = launch {
+    /** "Only when": sets one condition for every vault. The other, null, stays as each vault has it. */
+    fun conditions(wifiOnly: Boolean? = null, chargingOnly: Boolean? = null) = launch {
         withContext(Dispatchers.IO) {
-            defaults?.save(BackgroundConditionDefaults.Values(wifiOnly, chargingOnly))
+            defaults?.setGlobal(wifiOnly, chargingOnly, backend.store)
             val configuration = backend.store.read()
             if (configuration.policies.isNotEmpty()) backend.conditions(wifiOnly, chargingOnly, configuration.generation)
         }
         reschedule(); load()
     }
-    /** Include the reviewed vault with the global "Only when" conditions. */
-    fun includeReviewed() = include(mutable.value.wifiOnly, mutable.value.chargingOnly)
+    /** Include the reviewed vault with the rules its review showed. */
+    fun includeReviewed() = include(mutable.value.reviewRules.wifiOnly, mutable.value.reviewRules.chargingOnly)
     fun modes(pull: Boolean, push: Boolean, generation: Long) = launch {
         withContext(Dispatchers.IO) { backend.modes(pull, push, generation) }; reschedule(); load()
     }
     fun review(row: Row) = launch(cancelOnBackground = true) {
         val generation = mutable.value.configuration.generation
-        val plan = withContext(Dispatchers.IO) { backend.review(row.target) }
-        mutable.value = mutable.value.copy(review = plan, reviewGeneration = generation)
+        val (plan, rules) = withContext(Dispatchers.IO) { backend.review(row.target) to defaults?.forVault(row.target.path, backend.store) }
+        mutable.value = mutable.value.copy(review = plan, reviewGeneration = generation,
+            reviewRules = rules ?: BackgroundConditionDefaults.Values(false, false))
     }
     fun dismissReview() { mutable.value = mutable.value.copy(review = null) }
     fun include(wifiOnly: Boolean, powerOnly: Boolean) = launch {
         val plan = requireNotNull(mutable.value.review); val generation = mutable.value.reviewGeneration
-        withContext(Dispatchers.IO) { backend.include(plan, generation, wifiOnly, powerOnly) }
+        withContext(Dispatchers.IO) { backend.include(plan, generation, wifiOnly, powerOnly); defaults?.clearChoice(plan.target.path) }
         mutable.value = mutable.value.copy(review = null); reschedule(); load()
     }
     fun exclude(row: Row) = launch {

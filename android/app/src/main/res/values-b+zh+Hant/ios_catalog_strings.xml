@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"只在充電且使用 Wi-Fi 時"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"只在充電時"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"只在 Wi-Fi 下"</string>
-    <string name="settings_m3_bg_conditions_apply">"運行 %1$s，就像每個包含的保險庫一樣。"</string>
+    <string name="settings_m3_bg_conditions_apply">"執行條件：%1$s。"</string>
     <string name="settings_m3_bg_connect" formatted="false">"連接"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"無法同步"</string>
     <string name="settings_m3_bg_include_cd">"在 Background Sync 中包括 %1$s"</string>

@@ -1,0 +1,50 @@
+# Issue #578, Android: "Wi-Fi only" and "Only while charging" are per vault. The global "Only when"
+# switches show "On for some vaults" when vaults differ, and tapping one sets every vault.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only
+# link syncmd://qa-fixture/demo-home?second=1&rules=1 (debug/QaFixtures.kt) registers two app-owned
+# sample vaults and includes both in Background Sync, the second one Wi-Fi only. The open-url step is
+# state setup, not navigation.
+# Side effects: replaces the debug app's saved vault list and Background Sync settings.
+# Coordinate exceptions: none.
+version: 2
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home?second=1&rules=1
+  - await: { visible: { id: vault-tab-files }, timeout: 30000 }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: open-settings }, timeout: 15000 }
+  - tap: { id: open-settings }
+  - await: { visible: { id: settings-background-sync }, timeout: 10000 }
+  - tap: { id: settings-background-sync }
+  - await: { visible: { id: background-wifi }, timeout: 15000 }
+  - echo: One of two vaults is Wi-Fi only, so the Wi-Fi switch is mixed
+  - await: { visible: { text: On for some vaults }, timeout: 10000 }
+  - echo: Tapping the mixed switch turns it on for every vault
+  - tap: { id: background-wifi }
+  - await: { hidden: { text: On for some vaults }, timeout: 10000 }
+  - echo: Open the second vault's settings from its row. Both rules are there, Wi-Fi only is on
+  - scroll-to: { target: { text: Second vault } }
+  - tap: { text: Second vault }
+  - await: { visible: { id: vault-settings }, timeout: 20000 }
+  - tap: { id: vault-settings }
+  - await: { visible: { id: vault-wifi-only }, timeout: 15000 }
+  - assert: { visible: { id: vault-charging-only } }
+  - echo: Turn Wi-Fi only off for this vault alone. The global switch is mixed again
+  - tap: { id: vault-wifi-only }
+  - await: { idle: true }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: vault-settings }, timeout: 10000 }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: background-screen }, timeout: 15000 }
+  - scroll-to: { target: { id: background-wifi }, direction: up }
+  - await: { visible: { text: On for some vaults }, timeout: 10000 }

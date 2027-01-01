@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"только через Wi-Fi во время зарядки"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"только во время зарядки"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"только через Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Запускается %1$s, как и все включённые хранилища."</string>
+    <string name="settings_m3_bg_conditions_apply">"Запускается %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Подключить"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Не удалось синхронизировать"</string>
     <string name="settings_m3_bg_include_cd">"Включить %1$s в Background Sync"</string>

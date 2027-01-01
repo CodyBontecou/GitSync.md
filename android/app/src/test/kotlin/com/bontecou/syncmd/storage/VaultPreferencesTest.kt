@@ -26,6 +26,7 @@ class VaultPreferencesTest {
         override suspend fun review(repositoryId: String): RepositoryActionPlan = error("not used")
         override suspend fun include(plan: RepositoryActionPlan, wifiOnly: Boolean?, externalPowerOnly: Boolean?) = Unit
         override suspend fun exclude(repositoryId: String) { excluded += repositoryId; ids.value = ids.value - repositoryId }
+        override suspend fun setConditions(repositoryId: String, wifiOnly: Boolean?, externalPowerOnly: Boolean?) = Unit
     }
 
     @Test

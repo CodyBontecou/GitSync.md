@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"Während des Ladevorgangs nur über WLAN"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"nur während des Ladevorgangs"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"nur über WLAN"</string>
-    <string name="settings_m3_bg_conditions_apply">"Führt %1$s aus, wie jeder enthaltene Tresor."</string>
+    <string name="settings_m3_bg_conditions_apply">"Läuft: %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Verbinden"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Synchronisierung konnte nicht durchgeführt werden"</string>
     <string name="settings_m3_bg_include_cd">"%1$s in Hintergrund-Sync einbeziehen"</string>

@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"เฉพาะบน Wi-Fi ขณะชาร์จ"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"เฉพาะขณะชาร์จ"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"เฉพาะบน Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"รัน %1$s เหมือนทุก vault ที่รวมอยู่"</string>
+    <string name="settings_m3_bg_conditions_apply">"ทำงาน %1$s"</string>
     <string name="settings_m3_bg_connect" formatted="false">"เชื่อมต่อ"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"ไม่สามารถซิงค์ได้"</string>
     <string name="settings_m3_bg_include_cd">"รวม %1$s ใน Background Sync"</string>

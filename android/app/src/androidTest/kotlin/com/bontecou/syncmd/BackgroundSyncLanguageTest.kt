@@ -150,8 +150,8 @@ class BackgroundSyncLanguageTest {
                     compose.onNodeWithTag("background-include-${root.path}").assertIsOff()
                     click("background-include-${root.path}");compose.waitUntil(10_000) { model.state.value.review!=null };compose.onNodeWithTag("background-confirm-include").assertIsDisplayed()
                     val plan=requireNotNull(model.state.value.review)
-                    // The review states the global "Only when" conditions the vault will take.
-                    val state=model.state.value
+                    // The review states the conditions the vault will take.
+                    val state=model.state.value.reviewRules
                     val condition=text(when { state.wifiOnly&&state.chargingOnly->R.string.settings_m3_bg_cond_both; state.wifiOnly->R.string.settings_m3_bg_cond_wifi
                         state.chargingOnly->R.string.settings_m3_bg_cond_charging; else->R.string.settings_m3_bg_cond_any })
                     fits(compose.onNode(hasText(activity.getString(R.string.settings_m3_bg_conditions_apply,condition)) and hasAnyAncestor(isDialog()),useUnmergedTree=true).performScrollTo(),"$tag/review-conditions",true)
