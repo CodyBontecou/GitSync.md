@@ -73,9 +73,11 @@ class PushEventWorker @JvmOverloads constructor(context: Context, parameters: Wo
         PushRuntime.ready.await()
         val id = inputData.getString("event") ?: error("Missing event")
         val service = overrideBackend ?: backend(applicationContext)
-        if (service.store.event(id) != null) {
+        val guard = com.bontecou.syncmd.background.AutomaticSyncGuard(applicationContext)
+        // While automatic sync is paused after a crash, only tapping the notification pulls.
+        if (service.store.event(id) != null && guard.pause() == null) {
             val before = BackgroundPullNotifications.heads(applicationContext)
-            val results = service.reconcile(id)
+            val results = service.reconcile(id, inFlight = guard::during)
             runCatching { BackgroundPullNotifications.afterPull(applicationContext, id, results, before) }
         }
         Result.success()

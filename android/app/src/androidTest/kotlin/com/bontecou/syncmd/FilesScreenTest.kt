@@ -95,6 +95,73 @@ class FilesScreenTest {
         capture("files-light")
     }
 
+    private fun askToDelete(folder: String) {
+        waitFor("file-row-$folder")
+        compose.onNodeWithTag("file-row-$folder").performTouchInput { longClick() }
+        compose.onNodeWithTag("file-action-delete").performClick()
+    }
+
+    @Test fun folderWithContentsIsDeletedOnlyAfterConfirmation() {
+        val folder = File(root, "archive")
+        File(folder, "old/older").mkdirs()
+        File(folder, "a.md").writeText("a")
+        File(folder, "old/.hidden").writeText("b")
+        val viewModel = FilesViewModel()
+        compose.setContent { SyncMdTheme(darkTheme = false) { FilesScreen(root.path, "", {}, {}, {}, viewModel) } }
+        askToDelete("archive")
+        waitFor("file-confirm-accept")
+        // Names the folder, counts everything inside (2 folders, 2 files) and warns about uncommitted files.
+        compose.onNodeWithText("“archive” and everything in it", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("4 items", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Files you haven’t committed can’t be recovered.", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("file-confirm-cancel").performClick()
+        compose.onNodeWithTag("file-confirm-accept").assertDoesNotExist()
+        assertEquals("a", File(folder, "a.md").readText())
+
+        askToDelete("archive")
+        waitFor("file-confirm-accept")
+        compose.onNodeWithTag("file-confirm-accept").performClick()
+        compose.waitUntil(10_000) { viewModel.state.value.let { state -> !state.isLoading && state.entries.none { it.name == "archive" } } }
+        compose.onNodeWithTag("file-row-archive").assertDoesNotExist()
+        assertFalse(folder.exists())
+        assertTrue(File(root, "notes.md").exists())
+    }
+
+    @Test fun folderWithANestedRepositoryIsRefusedWithAReason() {
+        val nested = File(root, "projects/app/.git").apply { mkdirs() }
+        val viewModel = FilesViewModel()
+        compose.setContent { SyncMdTheme { FilesScreen(root.path, "", {}, {}, {}, viewModel) } }
+        askToDelete("projects")
+        waitFor("folder-delete-failed")
+        compose.onNodeWithText("another Git repository inside it", substring = true).assertIsDisplayed()
+        compose.onNodeWithTag("file-confirm-accept").assertDoesNotExist()
+        compose.onNodeWithTag("folder-delete-failed-ok").performClick()
+        compose.onNodeWithTag("folder-delete-failed").assertDoesNotExist()
+        assertTrue(nested.exists())
+    }
+
+    @Test fun partialFolderDeletionNamesTheItemAndReloadsTheList() {
+        val folder = File(root, "archive")
+        val inner = File(folder, "inner").apply { mkdirs() }
+        File(inner, "one.md").writeText("1")
+        val viewModel = FilesViewModel()
+        compose.setContent { SyncMdTheme { FilesScreen(root.path, "", {}, {}, {}, viewModel) } }
+        askToDelete("archive")
+        waitFor("file-confirm-accept")
+        assertTrue(folder.setWritable(false))
+        try {
+            compose.onNodeWithTag("file-confirm-accept").performClick()
+            waitFor("folder-delete-failed")
+            compose.onNodeWithText("“archive/inner” couldn’t be deleted", substring = true).assertIsDisplayed()
+            compose.onNodeWithText("Already deleted: 1 item.", substring = true).assertIsDisplayed()
+            // The reload after the failure must not take the message away.
+            compose.waitUntil(10_000) { !viewModel.state.value.isLoading && !viewModel.state.value.isMutating }
+            compose.onNodeWithTag("folder-delete-failed").assertExists()
+        } finally { folder.setWritable(true) }
+        assertTrue(inner.isDirectory)
+        assertFalse(File(inner, "one.md").exists())
+    }
+
     @Test fun failedCreationCanRetryAfterEditingTheName() {
         val opened = AtomicReference<String>()
         val viewModel = FilesViewModel()

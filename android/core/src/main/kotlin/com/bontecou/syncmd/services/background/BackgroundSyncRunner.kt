@@ -37,7 +37,13 @@ data class BackgroundPolicy(val id: String, val target: PullAllTarget, val ident
 data class BackgroundConfiguration(val generation: Long = 0, val pull: Boolean = false, val push: Boolean = false,
     val policies: Map<String, BackgroundPolicy> = emptyMap()) {
     init { require(generation >= 0 && policies.size <= 1000 && policies.all { (path, policy) -> path == policy.target.path }) }
+    val included get() = policies.values.filter { it.included }
     val active get() = (pull || push) && policies.values.any { it.included }
+    /** [rule]'s value when every included vault agrees; null when vaults differ or none is included. */
+    fun shared(rule: (BackgroundPolicy) -> Boolean): Boolean? = included.map(rule).distinct().singleOrNull()
+    /** The loosest schedule: work waits for Wi-Fi or charging only when no included vault could run without it. */
+    val needsWifi get() = shared { it.wifiOnly } == true
+    val needsExternalPower get() = shared { it.externalPowerOnly } == true
 }
 /** [pulled] is true when this pass fast-forwarded the checkout to commits fetched from the remote. */
 data class BackgroundRunResult(val policy: BackgroundPolicy, val health: BackgroundHealth, val pulled: Boolean = false)
@@ -46,7 +52,9 @@ data class BackgroundRunResult(val policy: BackgroundPolicy, val health: Backgro
 class BackgroundSyncRunner(private val actions: RepositoryActionRunner, private val catalog: () -> List<PullAllTarget>,
     private val configuration: () -> BackgroundConfiguration, private val conditions: () -> BackgroundConditions,
     private val record: (Long, BackgroundPolicy, BackgroundHealth) -> Unit, private val now: () -> Long = System::currentTimeMillis,
-    private val connectionRevision: (RepositoryActionPlan) -> String? = { it.credentialRevision }) {
+    private val connectionRevision: (RepositoryActionPlan) -> String? = { it.credentialRevision },
+    /** Wraps the Git work of one vault, so the host can tell when the process dies during it. */
+    private val inFlight: suspend (String, suspend () -> Unit) -> Unit = { _, work -> work() }) {
     suspend fun run(): List<BackgroundRunResult> {
         val initial = configuration()
         if (!initial.active) return emptyList()
@@ -80,7 +88,7 @@ class BackgroundSyncRunner(private val actions: RepositoryActionRunner, private 
                 consent()
                 val deferred = waiting()
                 if (deferred != null) { save(deferred); continue }
-                RepositoryOperationCoordinator.withRepository(policy.target.path) {
+                inFlight(policy.target.path) { RepositoryOperationCoordinator.withRepository(policy.target.path) {
                     currentCoroutineContext().ensureActive(); consent()
                     waiting()?.let { save(it); return@withRepository }
                     val target = catalog().singleOrNull { it.path == policy.target.path && it.registration == policy.target.registration }
@@ -108,7 +116,7 @@ class BackgroundSyncRunner(private val actions: RepositoryActionRunner, private 
                         result.outcome in setOf(RepositoryActionOutcome.UP_TO_DATE, RepositoryActionOutcome.NO_CHANGES) -> BackgroundHealthKind.UP_TO_DATE
                         else -> BackgroundHealthKind.UPDATED
                     }, result)
-                }
+                } }
             } catch (cancelled: CancellationException) {
                 record(initial.generation, policy, policy.health.copy(kind = BackgroundHealthKind.STOPPED, attemptedAt = now()))
                 throw cancelled

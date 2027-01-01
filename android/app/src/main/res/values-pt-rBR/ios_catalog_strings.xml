@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"O arquivo não está mais disponível. Verifique o acesso ao armazenamento."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"A pasta não está mais disponível. Verifique o acesso ao armazenamento."</string>
     <string name="file_issue_invalid_name" formatted="false">"Digite um nome de arquivo sem separadores de caminho."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Esta pasta contém outro repositório Git, então não pode ser excluída aqui. Nada foi excluído."</string>
     <string name="file_issue_not_utf8" formatted="false">"Este arquivo não é texto UTF-8. Abra-o em um editor externo."</string>
     <string name="file_issue_operation_failed" formatted="false">"A operação no arquivo falhou. Verifique o acesso ao armazenamento e tente novamente."</string>
     <string name="file_issue_protected_path" formatted="false">"Escolha um arquivo neste repositório, fora dos metadados do Git e dos links simbólicos."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d anos atrás"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Verificar alterações"</string>
     <string name="files_m3_delete" formatted="false">"Excluir"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Apenas pastas vazias podem ser deletadas aqui."</string>
+    <string name="files_m3_delete_folder_blocked">"Não foi possível excluir “%1$s”. Nada foi excluído."</string>
+    <string name="files_m3_delete_folder_contents">"“%1$s” e tudo o que há nela serão excluídos (%2$s, contando subpastas e arquivos ocultos). Arquivos sem commit não podem ser recuperados."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Esta pasta está vazia."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Não foi possível excluir a pasta"</string>
+    <string name="files_m3_delete_folder_partial">"Não foi possível excluir “%1$s”, então o restante da pasta foi mantido. Já excluído: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Deletar pasta?"</string>
     <string name="files_m3_fetch" formatted="false">"Buscar"</string>
     <string name="files_m3_fetch_cd">"Buscar %1$s do remoto"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"apenas no Wi-Fi enquanto carrega"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"apenas enquanto carrega"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"apenas no Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Executa %1$s, como todos os cofres incluídos."</string>
+    <string name="settings_m3_bg_conditions_apply">"Executa %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Conectar"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Não pôde sincronizar"</string>
     <string name="settings_m3_bg_include_cd">"Incluir %1$s em Background Sync"</string>

@@ -21,6 +21,13 @@
     <exclude domain="sharedpref" path="obsidian_connections.xml" />
     <exclude domain="sharedpref" path="push_sync_state.xml" />
     <exclude domain="sharedpref" path="background_sync.xml" />
+    <exclude domain="sharedpref" path="background_sync_globals.xml" />
+    <exclude domain="sharedpref" path="background_sync_guard.xml" />
+    <exclude domain="sharedpref" path="background_runs.xml" />
+    <exclude domain="sharedpref" path="vault_preferences.xml" />
+    <exclude domain="sharedpref" path="auto_commit.xml" />
+    <exclude domain="sharedpref" path="vault_widgets.xml" />
+    <exclude domain="sharedpref" path="device_ssh_keys.xml" />
     <exclude domain="database" path="androidx.work.workdb" />
     <exclude domain="sharedpref" path="ssh_known_hosts.xml" />
         <exclude domain="sharedpref" path="lfs_endpoint_approvals.xml" />

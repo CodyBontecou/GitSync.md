@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Otomatik eşitleme duraklatıldı</string>
+    <string name="background_paused_detail">GitSync.md son otomatik eşitleme sırasında beklenmedik şekilde durdu, bu yüzden otomatik eşitleme duraklatıldı. Neyin ters gittiğini görmek için bir kasayı kendiniz pull edin, ardından otomatik eşitlemeyi sürdürün veya Background Sync’i kapatın.</string>
+    <string name="background_paused_resume">Otomatik eşitlemeyi sürdür</string>
+    <string name="background_paused_turn_off">Background Sync’i kapat</string>
+</resources>

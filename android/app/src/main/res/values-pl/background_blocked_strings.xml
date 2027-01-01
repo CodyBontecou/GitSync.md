@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Aktywność w tle jest ograniczona</string>
+    <string name="background_blocked_restricted_detail">Android nie będzie uruchamiać w tle zaplanowanych synchronizacji GitSync.md. Otwórz ustawienia baterii aplikacji i zezwól na użycie w tle. Do tego czasu sejfy aktualizują się tylko wtedy, gdy aplikacja jest otwarta.</string>
+    <string name="background_blocked_battery_saver">Oszczędzanie baterii jest włączone</string>
+    <string name="background_blocked_battery_saver_detail">Android opóźnia pracę w tle, gdy włączone jest Oszczędzanie baterii, więc zaplanowane synchronizacje mogą się opóźnić lub poczekać, aż otworzysz aplikację.</string>
+    <string name="background_blocked_data_saver">Oszczędzanie danych jest włączone</string>
+    <string name="background_blocked_data_saver_detail">Android blokuje dane w tle w sieci komórkowej i innych połączeniach z pomiarem użycia danych, więc zaplanowane synchronizacje czekają na Wi-Fi bez pomiaru lub na otwarcie aplikacji. Możesz zezwolić GitSync.md na nieograniczone użycie danych.</string>
+    <string name="background_blocked_open_settings">Otwórz ustawienia</string>
+</resources>

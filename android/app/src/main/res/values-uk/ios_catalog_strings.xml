@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Файл більше недоступний. Перевірте доступ до сховища."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Папка більше недоступна. Перевірте доступ до сховища."</string>
     <string name="file_issue_invalid_name" formatted="false">"Введіть ім’я файлу без роздільників шляху."</string>
+    <string name="file_issue_nested_repository" formatted="false">"У цій папці є інший репозиторій Git, тому видалити її тут не можна. Нічого не видалено."</string>
     <string name="file_issue_not_utf8" formatted="false">"Цей файл не є текстом UTF-8. Відкрийте його в зовнішньому редакторі."</string>
     <string name="file_issue_operation_failed" formatted="false">"Операція з файлом не вдалася. Перевірте доступ до сховища й повторіть спробу."</string>
     <string name="file_issue_protected_path" formatted="false">"Виберіть файл у цьому репозиторії, поза метаданими Git і символічними посиланнями."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d років тому"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Перевірити зміни"</string>
     <string name="files_m3_delete" formatted="false">"Видалити"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Тут можна видаляти лише порожні папки."</string>
+    <string name="files_m3_delete_folder_blocked">"Не вдалося видалити «%1$s». Нічого не видалено."</string>
+    <string name="files_m3_delete_folder_contents">"Папку «%1$s» і весь її вміст буде видалено (%2$s, включно з вкладеними папками та прихованими файлами). Файли без коміту неможливо відновити."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Ця папка порожня."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Не вдалося видалити папку"</string>
+    <string name="files_m3_delete_folder_partial">"Не вдалося видалити «%1$s», тому решту папки збережено. Уже видалено: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Видалити папку?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Отримати %1$s з віддаленого сервера"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"тільки через Wi-Fi під час заряджання"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"тільки під час заряджання"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"тільки через Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Запускається %1$s, як і всі включені сховища."</string>
+    <string name="settings_m3_bg_conditions_apply">"Запускається %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Підключити"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Не вдалося синхронізувати"</string>
     <string name="settings_m3_bg_include_cd">"Включити %1$s у Background Sync"</string>

@@ -1,0 +1,84 @@
+# Issue #576, Android: when a background restriction, Battery Saver or Data Saver holds Background Sync back, the
+# Settings row and the top of the Background Sync screen name it, and "Open settings" leads to the matching system
+# screen. Back in the app, the note is read again on resume, and goes away once the cause is gone.
+# The system states are real: scripts/issue576-android-system-state.mjs sets them with adb.
+# Prerequisites: an EMULATOR (the script refuses anything else) on API 28+, adb, the debug build
+# (com.bontecou.syncmd.debug) installed, English locale. The open-url step is state setup, not navigation.
+# Side effects: replaces the debug app's saved vault list with sample vaults and turns Background Sync (pull) on;
+# toggles the emulator's Battery Saver, Data Saver, fake battery state and the app's background restriction, all
+# reset at the end. The seeded remote is a reserved address, so no pass reaches the network.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - script: { path: scripts/issue576-android-system-state.mjs, env: { BLOCKER: none } }
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home?second=1&rules=1
+  - await: { visible: { id: vault-tab-files }, timeout: 30000 }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: open-settings }, timeout: 15000 }
+  - echo: Nothing blocks Background Sync, so the row and the screen say nothing
+  - tap: { id: open-settings }
+  - await: { visible: { id: settings-background-sync }, timeout: 15000 }
+  - assert: { hidden: { text: Battery Saver is on } }
+  - tap: { id: settings-background-sync }
+  - await: { visible: { id: background-pull, checked: true }, timeout: 15000 }
+  - assert: { hidden: { id: background-blocked } }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: settings-background-sync }, timeout: 15000 }
+
+  - echo: Battery Saver, turned on while the app is in the background
+  - tool: button
+    args:
+      button: home
+  - await: { hidden: { id: settings-background-sync }, timeout: 10000 }
+  - script: { path: scripts/issue576-android-system-state.mjs, env: { BLOCKER: battery-saver } }
+  - tool: launch-app
+    args:
+      bundleId: com.bontecou.syncmd.debug
+  - await: { visible: { text: Battery Saver is on }, timeout: 15000 }
+  - tap: { id: settings-background-sync }
+  - await: { visible: { id: background-blocked }, timeout: 15000 }
+  - assert: { visible: { text: Battery Saver is on } }
+  - tap: { id: background-open-system-settings }
+  - await: { hidden: { id: background-screen }, timeout: 15000 }
+  - await: { visible: { text: Use Battery Saver }, timeout: 15000 }
+
+  - echo: Data Saver, turned on while the system screen is open; the note follows on return
+  - script: { path: scripts/issue576-android-system-state.mjs, env: { BLOCKER: data-saver } }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { text: Data Saver is on }, timeout: 15000 }
+  - assert: { hidden: { text: Battery Saver is on } }
+  - tap: { id: background-open-system-settings }
+  - await: { hidden: { id: background-screen }, timeout: 15000 }
+  - await: { visible: { text: Unrestricted }, timeout: 15000 }
+
+  - echo: Background restriction opens the app's own details
+  - script: { path: scripts/issue576-android-system-state.mjs, env: { BLOCKER: restricted } }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { text: Background activity is restricted }, timeout: 15000 }
+  - tap: { id: background-open-system-settings }
+  - await: { hidden: { id: background-screen }, timeout: 15000 }
+  - await: { visible: { text: App info }, timeout: 15000 }
+
+  - echo: Nothing blocks any more; the note is gone and pull is still on
+  - script: { path: scripts/issue576-android-system-state.mjs, env: { BLOCKER: none } }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: background-screen }, timeout: 15000 }
+  - await: { hidden: { id: background-blocked }, timeout: 15000 }
+  - assert: { visible: { id: background-pull, checked: true } }
+shutdown:
+  - script: { path: scripts/issue576-android-system-state.mjs, env: { BLOCKER: none } }

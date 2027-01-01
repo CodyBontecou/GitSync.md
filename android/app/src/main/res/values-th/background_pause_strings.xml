@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">หยุดการซิงค์อัตโนมัติชั่วคราว</string>
+    <string name="background_paused_detail">GitSync.md หยุดทำงานโดยไม่คาดคิดระหว่างการซิงค์อัตโนมัติครั้งล่าสุด จึงหยุดการซิงค์อัตโนมัติไว้ชั่วคราว ลอง pull vault ด้วยตัวเองเพื่อดูว่าเกิดอะไรขึ้น แล้วกลับมาใช้ซิงค์อัตโนมัติต่อหรือปิด Background Sync</string>
+    <string name="background_paused_resume">ซิงค์อัตโนมัติต่อ</string>
+    <string name="background_paused_turn_off">ปิด Background Sync</string>
+</resources>

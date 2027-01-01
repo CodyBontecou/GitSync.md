@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Plik nie jest już dostępny. Sprawdź dostęp do pamięci."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Folder nie jest już dostępny. Sprawdź dostęp do pamięci."</string>
     <string name="file_issue_invalid_name" formatted="false">"Wpisz nazwę pliku bez separatorów ścieżki."</string>
+    <string name="file_issue_nested_repository" formatted="false">"W tym folderze jest inne repozytorium Git, więc nie można go tutaj usunąć. Niczego nie usunięto."</string>
     <string name="file_issue_not_utf8" formatted="false">"Ten plik nie jest tekstem UTF-8. Otwórz go w zewnętrznym edytorze."</string>
     <string name="file_issue_operation_failed" formatted="false">"Operacja na pliku nie powiodła się. Sprawdź dostęp do pamięci i spróbuj ponownie."</string>
     <string name="file_issue_protected_path" formatted="false">"Wybierz plik w tym repozytorium, poza metadanymi Git i dowiązaniami symbolicznymi."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d l. temu"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Sprawdź zmiany"</string>
     <string name="files_m3_delete" formatted="false">"Usuń"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Tylko puste foldery mogą być tutaj usunięte."</string>
+    <string name="files_m3_delete_folder_blocked">"Nie udało się usunąć „%1$s”. Niczego nie usunięto."</string>
+    <string name="files_m3_delete_folder_contents">"„%1$s” i cała zawartość zostaną usunięte (%2$s, łącznie z podfolderami i ukrytymi plikami). Plików, których nie zacommitowano, nie da się odzyskać."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Ten folder jest pusty."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Nie udało się usunąć folderu"</string>
+    <string name="files_m3_delete_folder_partial">"Nie udało się usunąć „%1$s”, więc reszta folderu została zachowana. Już usunięto: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Usunąć folder?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Pobierz %1$s z zdalnego serwera"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"tylko przy Wi-Fi podczas ładowania"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"tylko podczas ładowania"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"tylko przy Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Działa %1$s, jak każdy dołączony sejf."</string>
+    <string name="settings_m3_bg_conditions_apply">"Działa %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Połącz"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Nie udało się zsynchronizować"</string>
     <string name="settings_m3_bg_include_cd">"Dołącz %1$s do Background Sync"</string>

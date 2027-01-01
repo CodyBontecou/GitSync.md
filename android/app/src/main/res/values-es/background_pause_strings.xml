@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Sincronización automática en pausa</string>
+    <string name="background_paused_detail">GitSync.md se detuvo inesperadamente durante la última sincronización automática, así que la sincronización automática está en pausa. Haz pull de una bóveda tú mismo para ver qué falló y luego reanuda la sincronización automática o desactiva Background Sync.</string>
+    <string name="background_paused_resume">Reanudar sincronización automática</string>
+    <string name="background_paused_turn_off">Desactivar Background Sync</string>
+</resources>

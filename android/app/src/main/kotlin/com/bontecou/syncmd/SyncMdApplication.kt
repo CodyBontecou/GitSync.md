@@ -30,6 +30,8 @@ class SyncMdApplication : Application() {
         com.bontecou.syncmd.review.ReviewPrompts.install(com.bontecou.syncmd.review.ReviewPrompts(
             com.bontecou.syncmd.review.ReviewPromptPolicy(com.bontecou.syncmd.review.PrefsReviewPromptStore(this)),
             BuildConfig.VERSION_NAME))
+        // Before ready: the workers wait for it, so the run that crashed can't restart ahead of the pause.
+        runCatching { pauseAutomaticSyncAfterCrash() }
         com.bontecou.syncmd.push.PushRuntime.ready.complete(Unit)
         offlineReplay.start(kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO), connectivity)
         installMilestones()
@@ -41,6 +43,17 @@ class SyncMdApplication : Application() {
             runCatching { com.bontecou.syncmd.push.PushSyncJobs.maintain(this@SyncMdApplication) }
             runCatching { com.bontecou.syncmd.background.BackgroundSyncJobs.schedule(this@SyncMdApplication) }
         }
+    }
+
+    private fun pauseAutomaticSyncAfterCrash() {
+        val store = com.bontecou.syncmd.background.BackgroundSyncStore(this)
+        val crashed = store.guard.processStarted({ com.bontecou.syncmd.background.AutomaticSyncGuard.previousExit(this, it) }) {
+            runCatching { store.read().active }.getOrDefault(false) ||
+                runCatching { com.bontecou.syncmd.push.PushStateStore(this).read().enabled }.getOrDefault(false)
+        } ?: return
+        com.bontecou.syncmd.services.diagnostics.Diagnostics.record(com.bontecou.syncmd.services.diagnostics.DiagnosticOperation.APP,
+            com.bontecou.syncmd.services.diagnostics.DiagnosticOutcome.STOPPED, com.bontecou.syncmd.services.diagnostics.DiagnosticReason.UNKNOWN,
+            vault = com.bontecou.syncmd.services.diagnostics.Diagnostics.vaultKey(crashed.vault), background = true)
     }
 
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">A atividade em segundo plano está restrita</string>
+    <string name="background_blocked_restricted_detail">O Android não executará as sincronizações agendadas do GitSync.md em segundo plano. Abra as configurações de bateria do app e permita o uso em segundo plano. Até lá, os cofres só são atualizados enquanto o app está aberto.</string>
+    <string name="background_blocked_battery_saver">A Economia de bateria está ativada</string>
+    <string name="background_blocked_battery_saver_detail">O Android adia o trabalho em segundo plano enquanto a Economia de bateria está ativada, então as sincronizações agendadas podem atrasar ou esperar até você abrir o app.</string>
+    <string name="background_blocked_data_saver">A Economia de dados está ativada</string>
+    <string name="background_blocked_data_saver_detail">O Android bloqueia dados em segundo plano nos dados móveis e em outras conexões limitadas, então as sincronizações agendadas esperam por um Wi-Fi ilimitado ou até você abrir o app. Você pode permitir dados irrestritos para o GitSync.md.</string>
+    <string name="background_blocked_open_settings">Abrir configurações</string>
+</resources>

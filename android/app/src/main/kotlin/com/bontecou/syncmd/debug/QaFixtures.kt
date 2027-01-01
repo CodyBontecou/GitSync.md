@@ -24,6 +24,11 @@ import java.io.File
  *   `zeta-new.md` 2024, the rest 2019); clears the saved file sort. Marks onboarding finished and
  *   opens the sample vault.
  *
+ * - `folder-delete` (issue #579, .argent/e2e/issue579-android-delete-folder.yaml): the sample vault with
+ *   `archive/` (4 items inside: a committed note, a subfolder with an uncommitted note, a hidden file)
+ *   and `projects/`, which has another Git repository inside. Marks onboarding finished and opens the
+ *   sample vault.
+ *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
  *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
@@ -52,6 +57,28 @@ object QaFixtures {
 
     /** Bumped when a fixture rewrote the app guide preferences; AppShell reloads the guide. */
     val guideChanged = kotlinx.coroutines.flow.MutableStateFlow(0)
+
+    /**
+     * Issue #578: `demo-home?second=1&rules=1` also includes both vaults in Background Sync (pull on), the second
+     * one Wi-Fi only. The reviewed remote is a reserved address that doesn't match, so no pass reaches the network.
+     * With `crash=1` (issue #577) the app then really crashes during an automatic run of the sample vault, so the next
+     * launch finds automatic sync paused.
+     * `demo-home?rules=0` clears Background Sync instead: no vault has been included and no rule picked.
+     */
+    private fun resetBackgroundSync(context: Context) = listOf("background_sync", "background_sync_globals", "background_sync_guard").forEach {
+        check(context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit())
+    }
+    private fun seedBackgroundRules(context: Context) {
+        fun policy(workspace: String, name: String, wifiOnly: Boolean): com.bontecou.syncmd.services.background.BackgroundPolicy {
+            val path = com.bontecou.syncmd.services.git.SampleRepository.openOrCreate(File(context.filesDir, workspace)).canonicalPath
+            val url = "https://example.invalid/qa/notes.git"
+            return com.bontecou.syncmd.services.background.BackgroundPolicy(java.util.UUID.randomUUID().toString(),
+                com.bontecou.syncmd.services.automation.PullAllTarget(path, name), "qa-fixture", "main", "origin", "main", url, url, null, wifiOnly = wifiOnly)
+        }
+        val policies = listOf(policy("sample-workspace", "Sample repository", false), policy("qa-second-workspace", "Second vault", true))
+        val store = com.bontecou.syncmd.background.BackgroundSyncStore(context)
+        store.configure(store.read().generation) { it.copy(pull = true, push = false, policies = policies.associateBy { p -> p.target.path }) }
+    }
 
     /** Handles `-e syncmd.qaFixture <scenario>` or `syncmd://qa-fixture/<scenario>` (debug manifest only). */
     fun handle(context: Context, intent: Intent?) {
@@ -168,6 +195,20 @@ object QaFixtures {
                 com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, com.bontecou.syncmd.services.files.FileSort.DEFAULT)
                 openSample.value = true
             }
+            "folder-delete" -> {
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
+                val vault = File(workspace, "sample-repository")
+                File(vault, "archive/old").mkdirs()
+                com.bontecou.syncmd.services.git.SampleQaFixtures.commitLocalFile(vault, "archive/committed.md", "# Committed\n")
+                File(vault, "archive/old/draft.md").writeText("# Never committed\n")
+                File(vault, "archive/.hidden").writeText("hidden\n")
+                File(vault, "projects/app/.git").mkdirs()
+                openSample.value = true
+            }
             "demo-home" -> {
                 // Issue #461: Home with the on-device sample as the only vault (second=1 adds a real
                 // second vault, an app-owned local repository, to the catalog first). The sample opens
@@ -186,6 +227,15 @@ object QaFixtures {
                         .putString("repo_${count}_alias", "").putLong("repo_${count}_date", System.currentTimeMillis()).commit())
                 } else {
                     check(prefs.edit().putInt("repository_count", 0).commit())
+                }
+                when (data?.getQueryParameter("rules")) {
+                    "0" -> resetBackgroundSync(context)
+                    "1" -> if (second) seedBackgroundRules(context)
+                }
+                if (data?.getQueryParameter("crash") == "1") {
+                    com.bontecou.syncmd.background.BackgroundSyncStore(context).guard.begin(File(context.filesDir, "sample-workspace/sample-repository").canonicalPath)
+                    android.os.Handler(android.os.Looper.getMainLooper()).post { throw IllegalStateException(scenario) }
+                    return
                 }
                 openSample.value = true
             }

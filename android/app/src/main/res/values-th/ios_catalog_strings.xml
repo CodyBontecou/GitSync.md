@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"ไฟล์ไม่พร้อมใช้งานแล้ว ตรวจสอบสิทธิ์เข้าถึงพื้นที่จัดเก็บ"</string>
     <string name="file_issue_folder_unavailable" formatted="false">"โฟลเดอร์ไม่พร้อมใช้งานแล้ว ตรวจสอบสิทธิ์เข้าถึงพื้นที่จัดเก็บ"</string>
     <string name="file_issue_invalid_name" formatted="false">"ป้อนชื่อไฟล์โดยไม่มีตัวคั่นพาธ"</string>
+    <string name="file_issue_nested_repository" formatted="false">"โฟลเดอร์นี้มีที่เก็บ Git อื่นอยู่ข้างใน จึงลบที่นี่ไม่ได้ ไม่มีอะไรถูกลบ"</string>
     <string name="file_issue_not_utf8" formatted="false">"ไฟล์นี้ไม่ใช่ข้อความ UTF-8 เปิดด้วยตัวแก้ไขภายนอก"</string>
     <string name="file_issue_operation_failed" formatted="false">"การดำเนินการกับไฟล์ล้มเหลว ตรวจสอบสิทธิ์เข้าถึงพื้นที่จัดเก็บแล้วลองอีกครั้ง"</string>
     <string name="file_issue_protected_path" formatted="false">"เลือกไฟล์ภายในที่เก็บนี้ โดยไม่ใช่ข้อมูลเมตา Git หรือลิงก์สัญลักษณ์"</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d ปีที่แล้ว"</string>
     <string name="files_m3_check_for_changes" formatted="false">"ตรวจหาการเปลี่ยนแปลง"</string>
     <string name="files_m3_delete" formatted="false">"ลบ"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"ที่นี่สามารถลบได้เฉพาะโฟลเดอร์ว่างเท่านั้น"</string>
+    <string name="files_m3_delete_folder_blocked">"ลบ “%1$s” ไม่ได้ ไม่มีอะไรถูกลบ"</string>
+    <string name="files_m3_delete_folder_contents">"“%1$s” และทุกอย่างข้างในจะถูกลบ (%2$s รวมโฟลเดอร์ย่อยและไฟล์ที่ซ่อนอยู่) ไฟล์ที่ยังไม่ได้คอมมิตจะกู้คืนไม่ได้"</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"โฟลเดอร์นี้ว่างเปล่า"</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"ลบโฟลเดอร์ไม่ได้"</string>
+    <string name="files_m3_delete_folder_partial">"ลบ “%1$s” ไม่ได้ จึงเก็บส่วนที่เหลือของโฟลเดอร์ไว้ ลบไปแล้ว: %2$s"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"ลบโฟลเดอร์หรือไม่?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"ดึง %1$s จากรีโมต"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"เฉพาะบน Wi-Fi ขณะชาร์จ"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"เฉพาะขณะชาร์จ"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"เฉพาะบน Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"รัน %1$s เหมือนทุก vault ที่รวมอยู่"</string>
+    <string name="settings_m3_bg_conditions_apply">"ทำงาน %1$s"</string>
     <string name="settings_m3_bg_connect" formatted="false">"เชื่อมต่อ"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"ไม่สามารถซิงค์ได้"</string>
     <string name="settings_m3_bg_include_cd">"รวม %1$s ใน Background Sync"</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Автоматичну синхронізацію призупинено</string>
+    <string name="background_paused_detail">GitSync.md неочікувано зупинився під час останньої автоматичної синхронізації, тому автоматичну синхронізацію призупинено. Виконайте pull сховища вручну, щоб побачити, що пішло не так, а потім відновіть автоматичну синхронізацію або вимкніть Background Sync.</string>
+    <string name="background_paused_resume">Відновити автоматичну синхронізацію</string>
+    <string name="background_paused_turn_off">Вимкнути Background Sync</string>
+</resources>

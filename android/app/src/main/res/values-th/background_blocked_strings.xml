@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">กิจกรรมในเบื้องหลังถูกจำกัด</string>
+    <string name="background_blocked_restricted_detail">Android จะไม่เรียกใช้การซิงค์ตามกำหนดเวลาของ GitSync.md ในเบื้องหลัง เปิดการตั้งค่าแบตเตอรี่ของแอปแล้วอนุญาตการใช้งานในเบื้องหลัง จนกว่าจะถึงตอนนั้น vault จะอัปเดตเฉพาะขณะที่แอปเปิดอยู่</string>
+    <string name="background_blocked_battery_saver">โหมดประหยัดแบตเตอรี่เปิดอยู่</string>
+    <string name="background_blocked_battery_saver_detail">Android จะเลื่อนงานในเบื้องหลังออกไปขณะที่โหมดประหยัดแบตเตอรี่เปิดอยู่ การซิงค์ตามกำหนดเวลาจึงอาจทำงานช้าหรือรอจนกว่าคุณจะเปิดแอป</string>
+    <string name="background_blocked_data_saver">โหมดประหยัดอินเทอร์เน็ตเปิดอยู่</string>
+    <string name="background_blocked_data_saver_detail">Android จะบล็อกข้อมูลในเบื้องหลังเมื่อใช้เน็ตมือถือและการเชื่อมต่ออื่นๆ ที่จำกัดปริมาณ การซิงค์ตามกำหนดเวลาจึงรอ Wi-Fi ที่ไม่จำกัดปริมาณหรือรอจนกว่าคุณจะเปิดแอป คุณอนุญาตให้ GitSync.md ใช้ข้อมูลแบบไม่จำกัดได้</string>
+    <string name="background_blocked_open_settings">เปิดการตั้งค่า</string>
+</resources>

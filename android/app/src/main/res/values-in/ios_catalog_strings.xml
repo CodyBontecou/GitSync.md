@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"File tidak lagi tersedia. Periksa akses penyimpanan."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Folder tidak lagi tersedia. Periksa akses penyimpanan."</string>
     <string name="file_issue_invalid_name" formatted="false">"Masukkan nama file tanpa pemisah jalur."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Folder ini berisi repositori Git lain, jadi tidak dapat dihapus di sini. Tidak ada yang dihapus."</string>
     <string name="file_issue_not_utf8" formatted="false">"File ini bukan teks UTF-8. Buka di editor eksternal."</string>
     <string name="file_issue_operation_failed" formatted="false">"Operasi file gagal. Periksa akses penyimpanan dan coba lagi."</string>
     <string name="file_issue_protected_path" formatted="false">"Pilih file di dalam repositori ini, di luar metadata Git dan tautan simbolis."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d tahun lalu"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Periksa perubahan"</string>
     <string name="files_m3_delete" formatted="false">"Hapus"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Hanya folder kosong yang bisa dihapus di sini."</string>
+    <string name="files_m3_delete_folder_blocked">"“%1$s” tidak dapat dihapus. Tidak ada yang dihapus."</string>
+    <string name="files_m3_delete_folder_contents">"“%1$s” dan semua isinya akan dihapus (%2$s, termasuk subfolder dan file tersembunyi). File yang belum di-commit tidak dapat dipulihkan."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Folder ini kosong."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Folder tidak dapat dihapus"</string>
+    <string name="files_m3_delete_folder_partial">"“%1$s” tidak dapat dihapus, jadi sisa folder dipertahankan. Sudah dihapus: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Hapus folder?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Ambil %1$s dari remote"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"hanya melalui Wi-Fi saat mengisi daya"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"hanya saat mengisi daya"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"hanya melalui Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Menjalankan %1$s, seperti setiap brankas yang disertakan."</string>
+    <string name="settings_m3_bg_conditions_apply">"Berjalan %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Hubungkan"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Tidak dapat menyinkronkan"</string>
     <string name="settings_m3_bg_include_cd">"Sertakan %1$s dalam Background Sync"</string>

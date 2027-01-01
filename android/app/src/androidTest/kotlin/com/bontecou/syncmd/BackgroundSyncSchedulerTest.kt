@@ -61,6 +61,15 @@ class BackgroundSyncSchedulerTest {
             val periodic = work.getWorkInfosForUniqueWork(BackgroundSyncJobs.PERIODIC).get(10, TimeUnit.SECONDS).single { !it.state.isFinished }
             assertEquals(15 * 60_000L, periodic.periodicityInfo?.repeatIntervalMillis)
             assertEquals(NetworkType.CONNECTED, periodic.constraints.requiredNetworkType)
+            // When every vault needs Wi-Fi, the stored periodic request waits for it; Run now still needs only a connection.
+            store.configure(store.read().generation) { it.copy(policies = it.policies.mapValues { (_, p) -> p.copy(wifiOnly = true) }) }
+            BackgroundSyncJobs.preferencesChanged(context)
+            withTimeout(15_000) {
+                while (work.getWorkInfosForUniqueWork(BackgroundSyncJobs.PERIODIC).get(10, TimeUnit.SECONDS).none {
+                        !it.state.isFinished && it.constraints.requiredNetworkRequest?.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) == true }) delay(50)
+            }
+            store.configure(store.read().generation) { it.copy(policies = it.policies.mapValues { (_, p) -> p.copy(wifiOnly = false) }) }
+            BackgroundSyncJobs.preferencesChanged(context)
             BackgroundSyncJobs.now(context)
             withTimeout(30_000) {
                 while (work.getWorkInfosForUniqueWork(BackgroundSyncJobs.NOW).get(10, TimeUnit.SECONDS).none { it.state == WorkInfo.State.SUCCEEDED }) delay(50)

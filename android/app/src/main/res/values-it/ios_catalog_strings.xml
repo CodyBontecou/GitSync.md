@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Il file non è più disponibile. Verifica l’accesso all’archiviazione."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"La cartella non è più disponibile. Verifica l’accesso all’archiviazione."</string>
     <string name="file_issue_invalid_name" formatted="false">"Inserisci un nome file senza separatori di percorso."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Questa cartella contiene un altro repository Git, quindi non può essere eliminata qui. Non è stato eliminato nulla."</string>
     <string name="file_issue_not_utf8" formatted="false">"Questo file non è testo UTF-8. Aprilo in un editor esterno."</string>
     <string name="file_issue_operation_failed" formatted="false">"Operazione sul file non riuscita. Verifica l’accesso all’archiviazione e riprova."</string>
     <string name="file_issue_protected_path" formatted="false">"Scegli un file in questo repository, fuori dai metadati Git e dai collegamenti simbolici."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d anni fa"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Controlla modifiche"</string>
     <string name="files_m3_delete" formatted="false">"Eliminare"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Solo le cartelle vuote possono essere eliminate qui."</string>
+    <string name="files_m3_delete_folder_blocked">"Impossibile eliminare “%1$s”. Non è stato eliminato nulla."</string>
+    <string name="files_m3_delete_folder_contents">"“%1$s” e tutto il suo contenuto verranno eliminati (%2$s, incluse sottocartelle e file nascosti). I file senza commit non possono essere recuperati."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Questa cartella è vuota."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Impossibile eliminare la cartella"</string>
+    <string name="files_m3_delete_folder_partial">"Impossibile eliminare “%1$s”, quindi il resto della cartella è stato conservato. Già eliminati: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Eliminare la cartella?"</string>
     <string name="files_m3_fetch" formatted="false">"Recupero"</string>
     <string name="files_m3_fetch_cd">"Recupera %1$s dal remoto"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"solo su Wi-Fi durante la ricarica"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"solo durante la ricarica"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"solo su Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Esegue %1$s, come ogni vault incluso."</string>
+    <string name="settings_m3_bg_conditions_apply">"Viene eseguito %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Collega"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Impossibile sincronizzare"</string>
     <string name="settings_m3_bg_include_cd">"Includi %1$s in Background Sync"</string>
