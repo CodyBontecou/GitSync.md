@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidian을 기다리는 중"</string>
     <string name="settings_m3_off" formatted="false">"끔"</string>
     <string name="settings_m3_on" formatted="false">"켬"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub에 푸시하면 몇 초 안에 앱에 알림이 갑니다."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync로 즉시 풀"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward만 수행합니다. 평소와 다른 일이 생기면 사용자를 기다립니다."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"백그라운드에서 풀"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"기본적으로 꺼져 있습니다. 게시할 보관함은 사용자가 선택합니다."</string>

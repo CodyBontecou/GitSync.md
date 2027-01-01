@@ -43,6 +43,9 @@ class PushSyncBackend(val store: PushStateStore, private val api: PushRelayApi, 
     private suspend fun repositories(generation: Long): List<String> {
         return PushRepositoryInventory.names(catalog.snapshot(), catalog::requireCurrent) { authorize(generation) }
     }
+    /** Whether any vault has a GitHub remote: the only kind Push Sync can speed up. */
+    suspend fun hasGitHubVault(): Boolean =
+        catalog.snapshot().any { PushRepositoryInventory.names(listOf(it), catalog::requireCurrent) {}.isNotEmpty() }
     suspend fun maintain(): List<PushInstallation> = registration.withLock {
         var state = store.read()
         if (state.enabled && !allowed()) { disable(); state = store.read() }

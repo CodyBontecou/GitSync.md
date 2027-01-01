@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">任意。GitHub へのプッシュでアプリが起動できます。</string>
+    <string name="push_setup_done">Background Sync はオンです</string>
+    <string name="push_setup_title">Push Sync のために GitHub を一度接続</string>
+    <string name="push_setup_body">GitHub が変わった瞬間に通知を受け取り、すぐにプルを開始できます。</string>
+    <string name="push_setup_privacy">GitHub が開き、リポジトリを選べます。リレーが保存するのはリポジトリ名、GitHub アカウント情報、通知トークンだけで、ファイルや Git の認証情報は保存しません。</string>
+    <string name="push_setup_later">あとで「設定」から接続できます。</string>
+</resources>

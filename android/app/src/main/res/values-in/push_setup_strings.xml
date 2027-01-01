@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Opsional. Push di GitHub dapat membangunkan app.</string>
+    <string name="push_setup_done">Background Sync aktif</string>
+    <string name="push_setup_title">Hubungkan GitHub sekali untuk Push Sync</string>
+    <string name="push_setup_body">Dapatkan pemberitahuan begitu GitHub berubah, agar pull bisa segera dimulai.</string>
+    <string name="push_setup_privacy">GitHub terbuka agar Anda dapat memilih repositori. Relay kami menyimpan nama repositori, detail akun GitHub, dan token notifikasi, tidak pernah file atau kredensial Git Anda.</string>
+    <string name="push_setup_later">Anda dapat menghubungkannya nanti di Pengaturan.</string>
+</resources>

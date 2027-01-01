@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">可选。推送到 GitHub 可以唤醒 App。</string>
+    <string name="push_setup_done">Background Sync 已开启</string>
+    <string name="push_setup_title">为 Push Sync 连接一次 GitHub</string>
+    <string name="push_setup_body">GitHub 一有变化就收到提醒，以便立即开始拉取。</string>
+    <string name="push_setup_privacy">GitHub 会打开，供你选择仓库。我们的中继会存储仓库名称、GitHub 账户信息和通知令牌，绝不存储你的文件或 Git 凭据。</string>
+    <string name="push_setup_later">你可以稍后在“设置”中连接。</string>
+</resources>

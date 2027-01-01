@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Push Sync step after turning on Background Sync. Translations match the iOS catalog. -->
+    <string name="push_setup_perk_body">Optional. A GitHub push can wake the app.</string>
+    <string name="push_setup_done">Background Sync is on</string>
+    <string name="push_setup_title">Connect GitHub once for Push Sync</string>
+    <string name="push_setup_body">Get a nudge the moment GitHub changes, so the pull can start right away.</string>
+    <string name="push_setup_privacy">GitHub opens so you can choose repositories. Our relay stores repository names, GitHub account details, and a notification token, never your files or Git credentials.</string>
+    <string name="push_setup_later">You can connect it later in Settings.</string>
+</resources>

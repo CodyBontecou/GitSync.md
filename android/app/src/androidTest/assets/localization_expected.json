@@ -9303,16 +9303,6 @@
       "arguments": 0
     },
     {
-      "name": "settings_m3_perk_nudge_body",
-      "source": "A GitHub push nudges the app within seconds.",
-      "arguments": 0
-    },
-    {
-      "name": "settings_m3_perk_nudge_title",
-      "source": "Instant pulls with Push Sync",
-      "arguments": 0
-    },
-    {
       "name": "settings_m3_push_all_repos",
       "source": "All repositories, including new ones",
       "arguments": 0
@@ -18049,14 +18039,6 @@
       {
         "name": "settings_m3_on",
         "source": "مفعّل"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "ينبّه push على GitHub التطبيق خلال ثوانٍ."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "عمليات سحب فورية باستخدام Push Sync"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -28169,14 +28151,6 @@
         "source": "til"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Et push til GitHub giver appen besked inden for få sekunder."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Øjeblikkelige pulls med Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "Kun fast-forward. Alt usædvanligt venter på dig."
       },
@@ -38285,14 +38259,6 @@
       {
         "name": "settings_m3_on",
         "source": "ein"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Ein GitHub-Push stößt die App innerhalb von Sekunden an."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Sofortige Pulls mit Push-Sync"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -48405,14 +48371,6 @@
         "source": "activado"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Un push a GitHub avisa a la app en segundos."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Extracciones instantáneas con Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "Solo fast-forward. Lo inusual te espera."
       },
@@ -58521,14 +58479,6 @@
       {
         "name": "settings_m3_on",
         "source": "päällä"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Push GitHubiin herättelee sovelluksen sekunneissa."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Välittömät pullit Push Syncillä"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -68641,14 +68591,6 @@
         "source": "activé"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Un push vers GitHub alerte l’application en quelques secondes."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Récupérations instantanées avec Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "Fast-forward uniquement. Tout ce qui est inhabituel vous attend."
       },
@@ -78757,14 +78699,6 @@
       {
         "name": "settings_m3_on",
         "source": "פועל"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "push ב-GitHub מתריע לאפליקציה תוך שניות."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "משיכה מיידית עם Push Sync"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -88877,14 +88811,6 @@
         "source": "चालू"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "GitHub पर push कुछ ही सेकंड में ऐप को संकेत भेजता है।"
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Push Sync के साथ तुरंत पुल"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "केवल fast-forward। कुछ भी असामान्य आपकी प्रतीक्षा करता है।"
       },
@@ -98993,14 +98919,6 @@
       {
         "name": "settings_m3_on",
         "source": "be"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Egy GitHub push másodperceken belül jelez az alkalmazásnak."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Azonnali lehúzások Push Sync használatával"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -109113,14 +109031,6 @@
         "source": "aktif"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Push di GitHub memberi sinyal ke aplikasi dalam hitungan detik."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Pull instan dengan Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "Hanya fast-forward. Hal yang tidak biasa menunggu Anda."
       },
@@ -119229,14 +119139,6 @@
       {
         "name": "settings_m3_on",
         "source": "attivo"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Un push GitHub avvisa l’app in pochi secondi."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Pull istantanei con Push Sync"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -129349,14 +129251,6 @@
         "source": "オン"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "GitHub にプッシュがあると、数秒以内にアプリに通知が届きます。"
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Push Sync で即時プル"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "fast-forward のみ。いつもと違うことがあれば、あなたを待ちます。"
       },
@@ -139465,14 +139359,6 @@
       {
         "name": "settings_m3_on",
         "source": "켬"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "GitHub에 푸시하면 몇 초 안에 앱에 알림이 갑니다."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Push Sync로 즉시 풀"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -149585,14 +149471,6 @@
         "source": "på"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "En GitHub-push gir appen et dytt i løpet av sekunder."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Umiddelbare pull med Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "Kun fast-forward. Alt uvanlig venter på deg."
       },
@@ -159701,14 +159579,6 @@
       {
         "name": "settings_m3_on",
         "source": "aan"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Een GitHub-push geeft de app binnen enkele seconden een seintje."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Directe pulls met Push Sync"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -169821,14 +169691,6 @@
         "source": "wł."
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Push na GitHubie powiadamia aplikację w ciągu kilku sekund."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Natychmiastowy pull dzięki Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "Tylko fast-forward. Wszystko nietypowe czeka na Ciebie."
       },
@@ -179937,14 +179799,6 @@
       {
         "name": "settings_m3_on",
         "source": "ativado"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Um push GitHub notifica o app em segundos."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Pulls instantâneos com Push Sync"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -190057,14 +189911,6 @@
         "source": "вкл."
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Push в GitHub подталкивает приложение за считанные секунды."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Мгновенные загрузки с Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "Только fast-forward. Всё необычное ждёт вас."
       },
@@ -200173,14 +200019,6 @@
       {
         "name": "settings_m3_on",
         "source": "på"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "En GitHub push knuffar appen inom sekunder."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Omedelbara hämtningar med Push Sync"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -210293,14 +210131,6 @@
         "source": "เปิด"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "การพุชบน GitHub จะกระตุ้นแอปภายในไม่กี่วินาที"
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "พูลทันทีด้วย Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "fast-forward เท่านั้น สิ่งผิดปกติจะรอคุณ"
       },
@@ -220409,14 +220239,6 @@
       {
         "name": "settings_m3_on",
         "source": "açık"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Bir GitHub push'u uygulamayı saniyeler içinde uyarır."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Push Sync ile anında pull"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -230529,14 +230351,6 @@
         "source": "увімк."
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Push у GitHub підштовхує застосунок за лічені секунди."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Миттєвий pull з Push Sync"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "Лише fast-forward. Усе незвичне чекає на вас."
       },
@@ -240645,14 +240459,6 @@
       {
         "name": "settings_m3_on",
         "source": "bật"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "Một lần push lên GitHub sẽ báo cho ứng dụng trong vài giây."
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "Pull ngay với Push Sync"
       },
       {
         "name": "settings_m3_perk_pull_body",
@@ -250765,14 +250571,6 @@
         "source": "开"
       },
       {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "GitHub 推送在几秒钟内唤起应用。"
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "使用 Push Sync 即时拉取"
-      },
-      {
         "name": "settings_m3_perk_pull_body",
         "source": "仅快进。遇到异常情况会等你处理。"
       },
@@ -260881,14 +260679,6 @@
       {
         "name": "settings_m3_on",
         "source": "開啟"
-      },
-      {
-        "name": "settings_m3_perk_nudge_body",
-        "source": "GitHub 推送在幾秒內提示應用。"
-      },
-      {
-        "name": "settings_m3_perk_nudge_title",
-        "source": "使用 Push Sync 即時拉取"
       },
       {
         "name": "settings_m3_perk_pull_body",

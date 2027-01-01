@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Optioneel. Een GitHub-push kan de app wekken.</string>
+    <string name="push_setup_done">Background Sync staat aan</string>
+    <string name="push_setup_title">Koppel GitHub één keer voor Push Sync</string>
+    <string name="push_setup_body">Krijg een seintje zodra GitHub verandert, zodat de pull meteen kan starten.</string>
+    <string name="push_setup_privacy">GitHub wordt geopend zodat je repository\'s kunt kiezen. Onze relay bewaart repositorynamen, GitHub-accountgegevens en een meldingstoken, nooit je bestanden of Git-inloggegevens.</string>
+    <string name="push_setup_later">Je kunt het later koppelen in Instellingen.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Facoltativo. Un push su GitHub può riattivare l\'app.</string>
+    <string name="push_setup_done">Background Sync è attivo</string>
+    <string name="push_setup_title">Collega GitHub una volta per Push Sync</string>
+    <string name="push_setup_body">Ricevi un avviso appena GitHub cambia, così il pull può partire subito.</string>
+    <string name="push_setup_privacy">Si apre GitHub per farti scegliere i repository. Il nostro relay conserva nomi dei repository, dettagli dell\'account GitHub e un token di notifica, mai i tuoi file o le credenziali Git.</string>
+    <string name="push_setup_later">Puoi collegarlo più tardi in Impostazioni.</string>
+</resources>

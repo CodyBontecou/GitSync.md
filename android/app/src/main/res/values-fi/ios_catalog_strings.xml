@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Odotetaan Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"pois"</string>
     <string name="settings_m3_on" formatted="false">"päällä"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Push GitHubiin herättelee sovelluksen sekunneissa."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Välittömät pullit Push Syncillä"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Vain pikakelaus. Kaikki poikkeava odottaa sinua."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Hae taustalla"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Oletuksena pois. Sinä valitset, mitkä holvit julkaisevat."</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Tùy chọn. Một lần push lên GitHub có thể đánh thức ứng dụng.</string>
+    <string name="push_setup_done">Background Sync đang bật</string>
+    <string name="push_setup_title">Kết nối GitHub một lần cho Push Sync</string>
+    <string name="push_setup_body">Nhận thông báo ngay khi GitHub thay đổi để pull có thể bắt đầu ngay.</string>
+    <string name="push_setup_privacy">GitHub sẽ mở để bạn chọn kho lưu trữ. Máy chủ chuyển tiếp của chúng tôi lưu tên kho, thông tin tài khoản GitHub và mã thông báo, không bao giờ lưu tệp hay thông tin xác thực Git của bạn.</string>
+    <string name="push_setup_later">Bạn có thể kết nối sau trong Cài đặt.</string>
+</resources>
