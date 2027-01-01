@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">이 폴더는 비어 있습니다.</string>
-    <string name="files_m3_delete_folder_contents">“%1$s” 및 그 안의 모든 내용이 삭제됩니다(%2$s, 하위 폴더와 숨김 파일 포함). 커밋하지 않은 파일은 복구할 수 없습니다.</string>
-    <string name="files_m3_delete_folder_failed_title">폴더를 삭제할 수 없음</string>
-    <string name="files_m3_delete_folder_blocked">“%1$s” 항목을 삭제할 수 없습니다. 아무것도 삭제되지 않았습니다.</string>
-    <string name="files_m3_delete_folder_partial">“%1$s” 항목을 삭제할 수 없어 폴더의 나머지는 그대로 두었습니다. 이미 삭제됨: %2$s.</string>
-    <string name="file_issue_nested_repository">이 폴더 안에 다른 Git 저장소가 있어 여기에서 삭제할 수 없습니다. 아무것도 삭제되지 않았습니다.</string>
-</resources>

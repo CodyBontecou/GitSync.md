@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Tiedosto ei ole enää käytettävissä. Tarkista tallennustilan käyttöoikeus."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Kansio ei ole enää käytettävissä. Tarkista tallennustilan käyttöoikeus."</string>
     <string name="file_issue_invalid_name" formatted="false">"Anna tiedostonimi ilman polkuerottimia."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Tässä kansiossa on toinen Git-repositorio, joten sitä ei voi poistaa täällä. Mitään ei poistettu."</string>
     <string name="file_issue_not_utf8" formatted="false">"Tiedosto ei ole UTF-8-tekstiä. Avaa se ulkoisessa editorissa."</string>
     <string name="file_issue_operation_failed" formatted="false">"Tiedostotoiminto epäonnistui. Tarkista tallennustilan käyttöoikeus ja yritä uudelleen."</string>
     <string name="file_issue_protected_path" formatted="false">"Valitse tiedosto tämän tietovaraston sisältä, Git-metatietojen ja symbolisten linkkien ulkopuolelta."</string>
@@ -688,6 +689,11 @@
     <string name="files_m3_age_years">"%1$dv sitten"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Tarkista muutokset"</string>
     <string name="files_m3_delete" formatted="false">"Poista"</string>
+    <string name="files_m3_delete_folder_blocked">"Kohdetta ”%1$s” ei voitu poistaa. Mitään ei poistettu."</string>
+    <string name="files_m3_delete_folder_contents">"”%1$s” ja kaikki sen sisältö poistetaan (%2$s, alikansiot ja piilotetut tiedostot mukaan lukien). Tiedostoja, joita ei ole commitoitu, ei voi palauttaa."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Tämä kansio on tyhjä."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Kansiota ei voitu poistaa"</string>
+    <string name="files_m3_delete_folder_partial">"Kohdetta ”%1$s” ei voitu poistaa, joten kansion loppuosa säilytettiin. Jo poistettu: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Poistetaanko kansio?"</string>
     <string name="files_m3_fetch" formatted="false">"Hae"</string>
     <string name="files_m3_fetch_cd">"Hae %1$s etätietovarastosta"</string>

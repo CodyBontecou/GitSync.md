@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">Ce dossier est vide.</string>
-    <string name="files_m3_delete_folder_contents">« %1$s » et tout son contenu seront supprimés (%2$s, sous-dossiers et fichiers masqués compris). Les fichiers non commités ne pourront pas être récupérés.</string>
-    <string name="files_m3_delete_folder_failed_title">Impossible de supprimer le dossier</string>
-    <string name="files_m3_delete_folder_blocked">Impossible de supprimer « %1$s ». Rien n’a été supprimé.</string>
-    <string name="files_m3_delete_folder_partial">Impossible de supprimer « %1$s » : le reste du dossier a été conservé. Déjà supprimé : %2$s.</string>
-    <string name="file_issue_nested_repository">Ce dossier contient un autre dépôt Git et ne peut donc pas être supprimé ici. Rien n’a été supprimé.</string>
-</resources>

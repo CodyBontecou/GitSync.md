@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">यह फ़ोल्डर खाली है।</string>
-    <string name="files_m3_delete_folder_contents">“%1$s” और उसके अंदर की हर चीज़ हटा दी जाएगी (%2$s, सबफ़ोल्डर और छिपी हुई फ़ाइलों सहित)। जिन फ़ाइलों को आपने कमिट नहीं किया है, उन्हें वापस नहीं लाया जा सकता।</string>
-    <string name="files_m3_delete_folder_failed_title">फ़ोल्डर हटाया नहीं जा सका</string>
-    <string name="files_m3_delete_folder_blocked">“%1$s” को हटाया नहीं जा सका। कुछ भी नहीं हटाया गया।</string>
-    <string name="files_m3_delete_folder_partial">“%1$s” को हटाया नहीं जा सका, इसलिए फ़ोल्डर का बाकी हिस्सा रखा गया। पहले ही हटाए गए: %2$s।</string>
-    <string name="file_issue_nested_repository">इस फ़ोल्डर के अंदर एक और Git रिपॉज़िटरी है, इसलिए इसे यहाँ से नहीं हटाया जा सकता। कुछ भी नहीं हटाया गया।</string>
-</resources>

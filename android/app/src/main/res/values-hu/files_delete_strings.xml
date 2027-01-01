@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">Ez a mappa üres.</string>
-    <string name="files_m3_delete_folder_contents">A(z) „%1$s” és teljes tartalma törlődik (%2$s, az almappákkal és a rejtett fájlokkal együtt). A nem commitolt fájlok nem állíthatók vissza.</string>
-    <string name="files_m3_delete_folder_failed_title">A mappa nem törölhető</string>
-    <string name="files_m3_delete_folder_blocked">A(z) „%1$s” nem törölhető. Semmi sem lett törölve.</string>
-    <string name="files_m3_delete_folder_partial">A(z) „%1$s” nem törölhető, ezért a mappa többi része megmaradt. Már törölve: %2$s.</string>
-    <string name="file_issue_nested_repository">Ebben a mappában egy másik Git-tároló van, ezért itt nem törölhető. Semmi sem lett törölve.</string>
-</resources>

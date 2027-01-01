@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">Esta pasta está vazia.</string>
-    <string name="files_m3_delete_folder_contents">“%1$s” e tudo o que há nela serão excluídos (%2$s, contando subpastas e arquivos ocultos). Arquivos sem commit não podem ser recuperados.</string>
-    <string name="files_m3_delete_folder_failed_title">Não foi possível excluir a pasta</string>
-    <string name="files_m3_delete_folder_blocked">Não foi possível excluir “%1$s”. Nada foi excluído.</string>
-    <string name="files_m3_delete_folder_partial">Não foi possível excluir “%1$s”, então o restante da pasta foi mantido. Já excluído: %2$s.</string>
-    <string name="file_issue_nested_repository">Esta pasta contém outro repositório Git, então não pode ser excluída aqui. Nada foi excluído.</string>
-</resources>

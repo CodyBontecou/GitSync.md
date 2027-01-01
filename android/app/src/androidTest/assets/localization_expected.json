@@ -10198,6 +10198,36 @@
       "arguments": 0
     },
     {
+      "name": "file_issue_nested_repository",
+      "source": "This folder has another Git repository inside it, so it can’t be deleted here. Nothing was deleted.",
+      "arguments": 0
+    },
+    {
+      "name": "files_m3_delete_folder_blocked",
+      "source": "“%1$s” couldn’t be deleted. Nothing was deleted.",
+      "arguments": 1
+    },
+    {
+      "name": "files_m3_delete_folder_contents",
+      "source": "“%1$s” and everything in it will be deleted (%2$s, counting subfolders and hidden files). Files you haven’t committed can’t be recovered.",
+      "arguments": 2
+    },
+    {
+      "name": "files_m3_delete_folder_empty",
+      "source": "This folder is empty.",
+      "arguments": 0
+    },
+    {
+      "name": "files_m3_delete_folder_failed_title",
+      "source": "Couldn’t delete folder",
+      "arguments": 0
+    },
+    {
+      "name": "files_m3_delete_folder_partial",
+      "source": "“%1$s” couldn’t be deleted, so the rest of the folder was kept. Already deleted: %2$s.",
+      "arguments": 2
+    },
+    {
       "name": "adaptive_badge_ahead",
       "source": "↑%1$d",
       "arguments": 1
@@ -13321,6 +13351,10 @@
         "source": "أدخل اسم ملف دون فواصل المسارات."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "يحتوي هذا المجلد على مستودع Git آخر، لذلك لا يمكن حذفه هنا. لم يُحذف أي شيء."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "هذا الملف ليس نصًا بترميز UTF-8. افتحه في محرر خارجي."
       },
@@ -13431,6 +13465,26 @@
       {
         "name": "files_m3_delete",
         "source": "حذف"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "تعذّر حذف «%1$s». لم يُحذف أي شيء."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "سيتم حذف «%1$s» وكل ما بداخله (%2$s، بما في ذلك المجلدات الفرعية والملفات المخفية). لا يمكن استعادة الملفات التي لم تُنشئ لها commit."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "هذا المجلد فارغ."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "تعذّر حذف المجلد"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "تعذّر حذف «%1$s»، لذلك تم الاحتفاظ ببقية المجلد. ما حُذف بالفعل: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -23415,6 +23469,10 @@
         "source": "Angiv et filnavn uden stiseparatorer."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Denne mappe indeholder et andet Git-repository, så den kan ikke slettes her. Intet blev slettet."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Filen er ikke UTF-8-tekst. Åbn den i en ekstern editor."
       },
@@ -23525,6 +23583,26 @@
       {
         "name": "files_m3_delete",
         "source": "Slet"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "“%1$s” kunne ikke slettes. Intet blev slettet."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” og alt indholdet slettes (%2$s, inklusive undermapper og skjulte filer). Filer, du ikke har committet, kan ikke gendannes."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Denne mappe er tom."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Mappen kunne ikke slettes"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "“%1$s” kunne ikke slettes, så resten af mappen blev bevaret. Allerede slettet: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -33509,6 +33587,10 @@
         "source": "Gib einen Dateinamen ohne Pfadtrennzeichen ein."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Dieser Ordner enthält ein weiteres Git-Repository und kann hier deshalb nicht gelöscht werden. Es wurde nichts gelöscht."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Diese Datei ist kein UTF-8-Text. Öffne sie in einem externen Editor."
       },
@@ -33619,6 +33701,26 @@
       {
         "name": "files_m3_delete",
         "source": "Löschen"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "„%1$s“ konnte nicht gelöscht werden. Es wurde nichts gelöscht."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "„%1$s“ und der gesamte Inhalt werden gelöscht (%2$s, einschließlich Unterordnern und versteckter Dateien). Nicht committete Dateien können nicht wiederhergestellt werden."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Dieser Ordner ist leer."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Ordner konnte nicht gelöscht werden"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "„%1$s“ konnte nicht gelöscht werden, daher blieb der Rest des Ordners erhalten. Bereits gelöscht: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -43603,6 +43705,10 @@
         "source": "Introduce un nombre de archivo sin separadores de ruta."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Esta carpeta contiene otro repositorio Git, así que no se puede eliminar aquí. No se eliminó nada."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Este archivo no es texto UTF-8. Ábrelo en un editor externo."
       },
@@ -43713,6 +43819,26 @@
       {
         "name": "files_m3_delete",
         "source": "Eliminar"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "No se pudo eliminar «%1$s». No se eliminó nada."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "Se eliminará «%1$s» con todo su contenido (%2$s, contando subcarpetas y archivos ocultos). Los archivos sin commit no se pueden recuperar."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Esta carpeta está vacía."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "No se pudo eliminar la carpeta"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "No se pudo eliminar «%1$s», así que se conservó el resto de la carpeta. Ya eliminado: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -53697,6 +53823,10 @@
         "source": "Anna tiedostonimi ilman polkuerottimia."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Tässä kansiossa on toinen Git-repositorio, joten sitä ei voi poistaa täällä. Mitään ei poistettu."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Tiedosto ei ole UTF-8-tekstiä. Avaa se ulkoisessa editorissa."
       },
@@ -53807,6 +53937,26 @@
       {
         "name": "files_m3_delete",
         "source": "Poista"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Kohdetta ”%1$s” ei voitu poistaa. Mitään ei poistettu."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "”%1$s” ja kaikki sen sisältö poistetaan (%2$s, alikansiot ja piilotetut tiedostot mukaan lukien). Tiedostoja, joita ei ole commitoitu, ei voi palauttaa."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Tämä kansio on tyhjä."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Kansiota ei voitu poistaa"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Kohdetta ”%1$s” ei voitu poistaa, joten kansion loppuosa säilytettiin. Jo poistettu: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -63791,6 +63941,10 @@
         "source": "Saisissez un nom de fichier sans séparateurs de chemin."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Ce dossier contient un autre dépôt Git et ne peut donc pas être supprimé ici. Rien n’a été supprimé."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Ce fichier n’est pas du texte UTF-8. Ouvrez-le dans un éditeur externe."
       },
@@ -63901,6 +64055,26 @@
       {
         "name": "files_m3_delete",
         "source": "Supprimer"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Impossible de supprimer « %1$s ». Rien n’a été supprimé."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "« %1$s » et tout son contenu seront supprimés (%2$s, sous-dossiers et fichiers masqués compris). Les fichiers non commités ne pourront pas être récupérés."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Ce dossier est vide."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Impossible de supprimer le dossier"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Impossible de supprimer « %1$s » : le reste du dossier a été conservé. Déjà supprimé : %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -73885,6 +74059,10 @@
         "source": "יש להזין שם קובץ ללא מפרידי נתיב."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "בתוך התיקייה הזו יש מאגר Git נוסף, ולכן אי אפשר למחוק אותה כאן. שום דבר לא נמחק."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "הקובץ אינו טקסט UTF-8. יש לפתוח אותו בעורך חיצוני."
       },
@@ -73995,6 +74173,26 @@
       {
         "name": "files_m3_delete",
         "source": "מחיקה"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "לא ניתן למחוק את „%1$s”. שום דבר לא נמחק."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "התיקייה „%1$s” וכל מה שבתוכה יימחקו (%2$s, כולל תיקיות משנה וקבצים מוסתרים). אי אפשר לשחזר קבצים שלא נכללו ב-commit."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "התיקייה הזו ריקה."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "לא ניתן למחוק את התיקייה"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "לא ניתן למחוק את „%1$s”, ולכן שאר התיקייה נשמרה. כבר נמחקו: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -83979,6 +84177,10 @@
         "source": "पाथ सेपरेटर के बिना फ़ाइल नाम दर्ज करें।"
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "इस फ़ोल्डर के अंदर एक और Git रिपॉज़िटरी है, इसलिए इसे यहाँ से नहीं हटाया जा सकता। कुछ भी नहीं हटाया गया।"
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "यह फ़ाइल UTF-8 टेक्स्ट नहीं है। इसे किसी बाहरी एडिटर में खोलें।"
       },
@@ -84089,6 +84291,26 @@
       {
         "name": "files_m3_delete",
         "source": "हटाएँ"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "“%1$s” को हटाया नहीं जा सका। कुछ भी नहीं हटाया गया।"
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” और उसके अंदर की हर चीज़ हटा दी जाएगी (%2$s, सबफ़ोल्डर और छिपी हुई फ़ाइलों सहित)। जिन फ़ाइलों को आपने कमिट नहीं किया है, उन्हें वापस नहीं लाया जा सकता।"
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "यह फ़ोल्डर खाली है।"
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "फ़ोल्डर हटाया नहीं जा सका"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "“%1$s” को हटाया नहीं जा सका, इसलिए फ़ोल्डर का बाकी हिस्सा रखा गया। पहले ही हटाए गए: %2$s।"
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -94073,6 +94295,10 @@
         "source": "Adj meg egy fájlnevet útvonal-elválasztók nélkül."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Ebben a mappában egy másik Git-tároló van, ezért itt nem törölhető. Semmi sem lett törölve."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Ez a fájl nem UTF-8-szöveg. Nyisd meg egy külső szerkesztőben."
       },
@@ -94183,6 +94409,26 @@
       {
         "name": "files_m3_delete",
         "source": "törlés"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "A(z) „%1$s” nem törölhető. Semmi sem lett törölve."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "A(z) „%1$s” és teljes tartalma törlődik (%2$s, az almappákkal és a rejtett fájlokkal együtt). A nem commitolt fájlok nem állíthatók vissza."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Ez a mappa üres."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "A mappa nem törölhető"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "A(z) „%1$s” nem törölhető, ezért a mappa többi része megmaradt. Már törölve: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -104167,6 +104413,10 @@
         "source": "Masukkan nama file tanpa pemisah jalur."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Folder ini berisi repositori Git lain, jadi tidak dapat dihapus di sini. Tidak ada yang dihapus."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "File ini bukan teks UTF-8. Buka di editor eksternal."
       },
@@ -104277,6 +104527,26 @@
       {
         "name": "files_m3_delete",
         "source": "Hapus"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "“%1$s” tidak dapat dihapus. Tidak ada yang dihapus."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” dan semua isinya akan dihapus (%2$s, termasuk subfolder dan file tersembunyi). File yang belum di-commit tidak dapat dipulihkan."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Folder ini kosong."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Folder tidak dapat dihapus"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "“%1$s” tidak dapat dihapus, jadi sisa folder dipertahankan. Sudah dihapus: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -114261,6 +114531,10 @@
         "source": "Inserisci un nome file senza separatori di percorso."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Questa cartella contiene un altro repository Git, quindi non può essere eliminata qui. Non è stato eliminato nulla."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Questo file non è testo UTF-8. Aprilo in un editor esterno."
       },
@@ -114371,6 +114645,26 @@
       {
         "name": "files_m3_delete",
         "source": "Eliminare"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Impossibile eliminare “%1$s”. Non è stato eliminato nulla."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” e tutto il suo contenuto verranno eliminati (%2$s, incluse sottocartelle e file nascosti). I file senza commit non possono essere recuperati."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Questa cartella è vuota."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Impossibile eliminare la cartella"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Impossibile eliminare “%1$s”, quindi il resto della cartella è stato conservato. Già eliminati: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -124355,6 +124649,10 @@
         "source": "パスの区切り文字を含まないファイル名を入力してください。"
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "このフォルダの中に別の Git リポジトリがあるため、ここでは削除できません。何も削除されていません。"
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "このファイルはUTF-8のテキストではありません。外部エディタで開いてください。"
       },
@@ -124465,6 +124763,26 @@
       {
         "name": "files_m3_delete",
         "source": "削除"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "「%1$s」を削除できませんでした。何も削除されていません。"
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "「%1$s」とその中身がすべて削除されます（%2$s、サブフォルダと隠しファイルを含む）。コミットしていないファイルは復元できません。"
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "このフォルダは空です。"
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "フォルダを削除できませんでした"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "「%1$s」を削除できなかったため、フォルダの残りはそのまま残っています。削除済み：%2$s。"
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -134449,6 +134767,10 @@
         "source": "경로 구분자 없이 파일 이름을 입력하세요."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "이 폴더 안에 다른 Git 저장소가 있어 여기에서 삭제할 수 없습니다. 아무것도 삭제되지 않았습니다."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "이 파일은 UTF-8 텍스트가 아닙니다. 외부 편집기에서 여세요."
       },
@@ -134559,6 +134881,26 @@
       {
         "name": "files_m3_delete",
         "source": "삭제"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "“%1$s” 항목을 삭제할 수 없습니다. 아무것도 삭제되지 않았습니다."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” 및 그 안의 모든 내용이 삭제됩니다(%2$s, 하위 폴더와 숨김 파일 포함). 커밋하지 않은 파일은 복구할 수 없습니다."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "이 폴더는 비어 있습니다."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "폴더를 삭제할 수 없음"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "“%1$s” 항목을 삭제할 수 없어 폴더의 나머지는 그대로 두었습니다. 이미 삭제됨: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -144543,6 +144885,10 @@
         "source": "Skriv inn et filnavn uten stiskilletegn."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Denne mappen inneholder et annet Git-repository, så den kan ikke slettes her. Ingenting ble slettet."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Filen er ikke UTF-8-tekst. Åpne den i en ekstern redigerer."
       },
@@ -144653,6 +144999,26 @@
       {
         "name": "files_m3_delete",
         "source": "Slett"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "«%1$s» kunne ikke slettes. Ingenting ble slettet."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "«%1$s» og alt innholdet blir slettet (%2$s, inkludert undermapper og skjulte filer). Filer du ikke har committet, kan ikke gjenopprettes."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Denne mappen er tom."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Kunne ikke slette mappen"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "«%1$s» kunne ikke slettes, så resten av mappen ble beholdt. Allerede slettet: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -154637,6 +155003,10 @@
         "source": "Voer een bestandsnaam zonder padscheidingstekens in."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Deze map bevat een andere Git-repository en kan hier daarom niet worden verwijderd. Er is niets verwijderd."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Dit bestand is geen UTF-8-tekst. Open het in een externe editor."
       },
@@ -154747,6 +155117,26 @@
       {
         "name": "files_m3_delete",
         "source": "Verwijderen"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "‘%1$s’ kan niet worden verwijderd. Er is niets verwijderd."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "‘%1$s’ en alles erin wordt verwijderd (%2$s, inclusief submappen en verborgen bestanden). Bestanden die je niet hebt gecommit, kunnen niet worden hersteld."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Deze map is leeg."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Kan map niet verwijderen"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "‘%1$s’ kan niet worden verwijderd, dus de rest van de map is behouden. Al verwijderd: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -164731,6 +165121,10 @@
         "source": "Wpisz nazwę pliku bez separatorów ścieżki."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "W tym folderze jest inne repozytorium Git, więc nie można go tutaj usunąć. Niczego nie usunięto."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Ten plik nie jest tekstem UTF-8. Otwórz go w zewnętrznym edytorze."
       },
@@ -164841,6 +165235,26 @@
       {
         "name": "files_m3_delete",
         "source": "Usuń"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Nie udało się usunąć „%1$s”. Niczego nie usunięto."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "„%1$s” i cała zawartość zostaną usunięte (%2$s, łącznie z podfolderami i ukrytymi plikami). Plików, których nie zacommitowano, nie da się odzyskać."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Ten folder jest pusty."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Nie udało się usunąć folderu"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Nie udało się usunąć „%1$s”, więc reszta folderu została zachowana. Już usunięto: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -174825,6 +175239,10 @@
         "source": "Digite um nome de arquivo sem separadores de caminho."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Esta pasta contém outro repositório Git, então não pode ser excluída aqui. Nada foi excluído."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Este arquivo não é texto UTF-8. Abra-o em um editor externo."
       },
@@ -174935,6 +175353,26 @@
       {
         "name": "files_m3_delete",
         "source": "Excluir"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Não foi possível excluir “%1$s”. Nada foi excluído."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” e tudo o que há nela serão excluídos (%2$s, contando subpastas e arquivos ocultos). Arquivos sem commit não podem ser recuperados."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Esta pasta está vazia."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Não foi possível excluir a pasta"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Não foi possível excluir “%1$s”, então o restante da pasta foi mantido. Já excluído: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -184919,6 +185357,10 @@
         "source": "Введите имя файла без разделителей пути."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "В этой папке есть другой репозиторий Git, поэтому удалить её здесь нельзя. Ничего не удалено."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Этот файл не является текстом UTF-8. Откройте его во внешнем редакторе."
       },
@@ -185029,6 +185471,26 @@
       {
         "name": "files_m3_delete",
         "source": "Удалить"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Не удалось удалить «%1$s». Ничего не удалено."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "Папка «%1$s» и всё её содержимое будут удалены (%2$s, включая вложенные папки и скрытые файлы). Файлы без коммита восстановить нельзя."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Эта папка пуста."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Не удалось удалить папку"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Не удалось удалить «%1$s», поэтому остальная часть папки сохранена. Уже удалено: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -195013,6 +195475,10 @@
         "source": "Ange ett filnamn utan sökvägsavgränsare."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Den här mappen innehåller ett annat Git-repository och kan därför inte raderas här. Inget raderades."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Filen är inte UTF-8-text. Öppna den i en extern redigerare."
       },
@@ -195123,6 +195589,26 @@
       {
         "name": "files_m3_delete",
         "source": "Ta bort"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Det gick inte att radera ”%1$s”. Inget raderades."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "”%1$s” och allt innehåll raderas (%2$s, inklusive undermappar och dolda filer). Filer som du inte har committat kan inte återställas."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Den här mappen är tom."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Det gick inte att radera mappen"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Det gick inte att radera ”%1$s”, så resten av mappen behölls. Redan raderat: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -205107,6 +205593,10 @@
         "source": "ป้อนชื่อไฟล์โดยไม่มีตัวคั่นพาธ"
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "โฟลเดอร์นี้มีที่เก็บ Git อื่นอยู่ข้างใน จึงลบที่นี่ไม่ได้ ไม่มีอะไรถูกลบ"
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "ไฟล์นี้ไม่ใช่ข้อความ UTF-8 เปิดด้วยตัวแก้ไขภายนอก"
       },
@@ -205217,6 +205707,26 @@
       {
         "name": "files_m3_delete",
         "source": "ลบ"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "ลบ “%1$s” ไม่ได้ ไม่มีอะไรถูกลบ"
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” และทุกอย่างข้างในจะถูกลบ (%2$s รวมโฟลเดอร์ย่อยและไฟล์ที่ซ่อนอยู่) ไฟล์ที่ยังไม่ได้คอมมิตจะกู้คืนไม่ได้"
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "โฟลเดอร์นี้ว่างเปล่า"
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "ลบโฟลเดอร์ไม่ได้"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "ลบ “%1$s” ไม่ได้ จึงเก็บส่วนที่เหลือของโฟลเดอร์ไว้ ลบไปแล้ว: %2$s"
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -215201,6 +215711,10 @@
         "source": "Yol ayırıcıları içermeyen bir dosya adı girin."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Bu klasörün içinde başka bir Git deposu var, bu yüzden burada silinemez. Hiçbir şey silinmedi."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Bu dosya UTF-8 metni değil. Harici bir düzenleyicide açın."
       },
@@ -215311,6 +215825,26 @@
       {
         "name": "files_m3_delete",
         "source": "Sil"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "“%1$s” silinemedi. Hiçbir şey silinmedi."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” ve içindeki her şey silinecek (%2$s, alt klasörler ve gizli dosyalar dahil). Commit etmediğiniz dosyalar kurtarılamaz."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Bu klasör boş."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Klasör silinemedi"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "“%1$s” silinemediği için klasörün geri kalanı korundu. Zaten silinen: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -225295,6 +225829,10 @@
         "source": "Введіть ім’я файлу без роздільників шляху."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "У цій папці є інший репозиторій Git, тому видалити її тут не можна. Нічого не видалено."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Цей файл не є текстом UTF-8. Відкрийте його в зовнішньому редакторі."
       },
@@ -225405,6 +225943,26 @@
       {
         "name": "files_m3_delete",
         "source": "Видалити"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Не вдалося видалити «%1$s». Нічого не видалено."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "Папку «%1$s» і весь її вміст буде видалено (%2$s, включно з вкладеними папками та прихованими файлами). Файли без коміту неможливо відновити."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Ця папка порожня."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Не вдалося видалити папку"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Не вдалося видалити «%1$s», тому решту папки збережено. Уже видалено: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -235389,6 +235947,10 @@
         "source": "Nhập tên tệp không có dấu phân cách đường dẫn."
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "Thư mục này chứa một kho Git khác nên không thể xóa tại đây. Chưa có gì bị xóa."
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "Tệp này không phải văn bản UTF-8. Mở bằng trình soạn thảo bên ngoài."
       },
@@ -235499,6 +236061,26 @@
       {
         "name": "files_m3_delete",
         "source": "Xóa"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "Không thể xóa “%1$s”. Chưa có gì bị xóa."
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s” và mọi thứ bên trong sẽ bị xóa (%2$s, tính cả thư mục con và tệp ẩn). Không thể khôi phục các tệp bạn chưa commit."
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "Thư mục này trống."
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "Không thể xóa thư mục"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "Không thể xóa “%1$s” nên phần còn lại của thư mục được giữ lại. Đã xóa: %2$s."
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -245483,6 +246065,10 @@
         "source": "请输入不含路径分隔符的文件名。"
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "此文件夹中包含另一个 Git 仓库，因此无法在此处删除。未删除任何内容。"
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "此文件不是UTF-8文本。请在外部编辑器中打开。"
       },
@@ -245593,6 +246179,26 @@
       {
         "name": "files_m3_delete",
         "source": "删除"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "无法删除“%1$s”。未删除任何内容。"
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "“%1$s”及其中的所有内容都将被删除（%2$s，包括子文件夹和隐藏文件）。未提交的文件无法恢复。"
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "此文件夹为空。"
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "无法删除文件夹"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "无法删除“%1$s”，因此保留了文件夹的其余内容。已删除：%2$s。"
       },
       {
         "name": "files_m3_delete_folder_title",
@@ -255577,6 +256183,10 @@
         "source": "請輸入不含路徑分隔符的檔案名稱。"
       },
       {
+        "name": "file_issue_nested_repository",
+        "source": "此資料夾中包含另一個 Git 儲存庫，因此無法在此刪除。未刪除任何內容。"
+      },
+      {
         "name": "file_issue_not_utf8",
         "source": "此檔案不是UTF-8文字。請在外部編輯器中開啟。"
       },
@@ -255687,6 +256297,26 @@
       {
         "name": "files_m3_delete",
         "source": "刪除"
+      },
+      {
+        "name": "files_m3_delete_folder_blocked",
+        "source": "無法刪除「%1$s」。未刪除任何內容。"
+      },
+      {
+        "name": "files_m3_delete_folder_contents",
+        "source": "「%1$s」及其中的所有內容都會被刪除（%2$s，包括子資料夾和隱藏檔案）。尚未提交的檔案無法復原。"
+      },
+      {
+        "name": "files_m3_delete_folder_empty",
+        "source": "此資料夾是空的。"
+      },
+      {
+        "name": "files_m3_delete_folder_failed_title",
+        "source": "無法刪除資料夾"
+      },
+      {
+        "name": "files_m3_delete_folder_partial",
+        "source": "無法刪除「%1$s」，因此保留了資料夾的其餘內容。已刪除：%2$s。"
       },
       {
         "name": "files_m3_delete_folder_title",

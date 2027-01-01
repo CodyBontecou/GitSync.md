@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">Den här mappen är tom.</string>
-    <string name="files_m3_delete_folder_contents">”%1$s” och allt innehåll raderas (%2$s, inklusive undermappar och dolda filer). Filer som du inte har committat kan inte återställas.</string>
-    <string name="files_m3_delete_folder_failed_title">Det gick inte att radera mappen</string>
-    <string name="files_m3_delete_folder_blocked">Det gick inte att radera ”%1$s”. Inget raderades.</string>
-    <string name="files_m3_delete_folder_partial">Det gick inte att radera ”%1$s”, så resten av mappen behölls. Redan raderat: %2$s.</string>
-    <string name="file_issue_nested_repository">Den här mappen innehåller ett annat Git-repository och kan därför inte raderas här. Inget raderades.</string>
-</resources>

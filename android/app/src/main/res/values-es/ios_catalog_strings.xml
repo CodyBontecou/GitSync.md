@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"El archivo ya no está disponible. Comprueba el acceso al almacenamiento."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"La carpeta ya no está disponible. Comprueba el acceso al almacenamiento."</string>
     <string name="file_issue_invalid_name" formatted="false">"Introduce un nombre de archivo sin separadores de ruta."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Esta carpeta contiene otro repositorio Git, así que no se puede eliminar aquí. No se eliminó nada."</string>
     <string name="file_issue_not_utf8" formatted="false">"Este archivo no es texto UTF-8. Ábrelo en un editor externo."</string>
     <string name="file_issue_operation_failed" formatted="false">"La operación del archivo falló. Comprueba el acceso al almacenamiento e inténtalo de nuevo."</string>
     <string name="file_issue_protected_path" formatted="false">"Elige un archivo dentro de este repositorio, fuera de los metadatos de Git y los enlaces simbólicos."</string>
@@ -688,6 +689,11 @@
     <string name="files_m3_age_years">"Hace %1$d años"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Buscar cambios"</string>
     <string name="files_m3_delete" formatted="false">"Eliminar"</string>
+    <string name="files_m3_delete_folder_blocked">"No se pudo eliminar «%1$s». No se eliminó nada."</string>
+    <string name="files_m3_delete_folder_contents">"Se eliminará «%1$s» con todo su contenido (%2$s, contando subcarpetas y archivos ocultos). Los archivos sin commit no se pueden recuperar."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Esta carpeta está vacía."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"No se pudo eliminar la carpeta"</string>
+    <string name="files_m3_delete_folder_partial">"No se pudo eliminar «%1$s», así que se conservó el resto de la carpeta. Ya eliminado: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"¿Eliminar carpeta?"</string>
     <string name="files_m3_fetch" formatted="false">"Recuperar"</string>
     <string name="files_m3_fetch_cd">"Obtener %1$s del remoto"</string>

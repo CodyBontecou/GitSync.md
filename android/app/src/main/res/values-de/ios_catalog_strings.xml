@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Die Datei ist nicht mehr verfügbar. Prüfe den Speicherzugriff."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Der Ordner ist nicht mehr verfügbar. Prüfe den Speicherzugriff."</string>
     <string name="file_issue_invalid_name" formatted="false">"Gib einen Dateinamen ohne Pfadtrennzeichen ein."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Dieser Ordner enthält ein weiteres Git-Repository und kann hier deshalb nicht gelöscht werden. Es wurde nichts gelöscht."</string>
     <string name="file_issue_not_utf8" formatted="false">"Diese Datei ist kein UTF-8-Text. Öffne sie in einem externen Editor."</string>
     <string name="file_issue_operation_failed" formatted="false">"Die Dateiaktion ist fehlgeschlagen. Prüfe den Speicherzugriff und versuche es erneut."</string>
     <string name="file_issue_protected_path" formatted="false">"Wähle eine Datei in diesem Repository außerhalb von Git-Metadaten und symbolischen Links."</string>
@@ -688,6 +689,11 @@
     <string name="files_m3_age_years">"vor %1$d J."</string>
     <string name="files_m3_check_for_changes" formatted="false">"Auf Änderungen prüfen"</string>
     <string name="files_m3_delete" formatted="false">"Löschen"</string>
+    <string name="files_m3_delete_folder_blocked">"„%1$s“ konnte nicht gelöscht werden. Es wurde nichts gelöscht."</string>
+    <string name="files_m3_delete_folder_contents">"„%1$s“ und der gesamte Inhalt werden gelöscht (%2$s, einschließlich Unterordnern und versteckter Dateien). Nicht committete Dateien können nicht wiederhergestellt werden."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Dieser Ordner ist leer."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Ordner konnte nicht gelöscht werden"</string>
+    <string name="files_m3_delete_folder_partial">"„%1$s“ konnte nicht gelöscht werden, daher blieb der Rest des Ordners erhalten. Bereits gelöscht: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Ordner löschen?"</string>
     <string name="files_m3_fetch" formatted="false">"Abrufen"</string>
     <string name="files_m3_fetch_cd">"%1$s vom Remote abrufen"</string>

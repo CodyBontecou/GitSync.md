@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"文件已不可用。请检查存储访问权限。"</string>
     <string name="file_issue_folder_unavailable" formatted="false">"文件夹已不可用。请检查存储访问权限。"</string>
     <string name="file_issue_invalid_name" formatted="false">"请输入不含路径分隔符的文件名。"</string>
+    <string name="file_issue_nested_repository" formatted="false">"此文件夹中包含另一个 Git 仓库，因此无法在此处删除。未删除任何内容。"</string>
     <string name="file_issue_not_utf8" formatted="false">"此文件不是UTF-8文本。请在外部编辑器中打开。"</string>
     <string name="file_issue_operation_failed" formatted="false">"文件操作失败。请检查存储访问权限后重试。"</string>
     <string name="file_issue_protected_path" formatted="false">"请选择此仓库内的文件，不包括Git元数据和符号链接。"</string>
@@ -688,6 +689,11 @@
     <string name="files_m3_age_years">"%1$d 年前"</string>
     <string name="files_m3_check_for_changes" formatted="false">"检查更改"</string>
     <string name="files_m3_delete" formatted="false">"删除"</string>
+    <string name="files_m3_delete_folder_blocked">"无法删除“%1$s”。未删除任何内容。"</string>
+    <string name="files_m3_delete_folder_contents">"“%1$s”及其中的所有内容都将被删除（%2$s，包括子文件夹和隐藏文件）。未提交的文件无法恢复。"</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"此文件夹为空。"</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"无法删除文件夹"</string>
+    <string name="files_m3_delete_folder_partial">"无法删除“%1$s”，因此保留了文件夹的其余内容。已删除：%2$s。"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"删除文件夹吗？"</string>
     <string name="files_m3_fetch" formatted="false">"获取"</string>
     <string name="files_m3_fetch_cd">"从远程获取 %1$s"</string>

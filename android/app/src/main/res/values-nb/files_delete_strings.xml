@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">Denne mappen er tom.</string>
-    <string name="files_m3_delete_folder_contents">«%1$s» og alt innholdet blir slettet (%2$s, inkludert undermapper og skjulte filer). Filer du ikke har committet, kan ikke gjenopprettes.</string>
-    <string name="files_m3_delete_folder_failed_title">Kunne ikke slette mappen</string>
-    <string name="files_m3_delete_folder_blocked">«%1$s» kunne ikke slettes. Ingenting ble slettet.</string>
-    <string name="files_m3_delete_folder_partial">«%1$s» kunne ikke slettes, så resten av mappen ble beholdt. Allerede slettet: %2$s.</string>
-    <string name="file_issue_nested_repository">Denne mappen inneholder et annet Git-repository, så den kan ikke slettes her. Ingenting ble slettet.</string>
-</resources>

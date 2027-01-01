@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Filen är inte längre tillgänglig. Kontrollera lagringsåtkomsten."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Mappen är inte längre tillgänglig. Kontrollera lagringsåtkomsten."</string>
     <string name="file_issue_invalid_name" formatted="false">"Ange ett filnamn utan sökvägsavgränsare."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Den här mappen innehåller ett annat Git-repository och kan därför inte raderas här. Inget raderades."</string>
     <string name="file_issue_not_utf8" formatted="false">"Filen är inte UTF-8-text. Öppna den i en extern redigerare."</string>
     <string name="file_issue_operation_failed" formatted="false">"Filåtgärden misslyckades. Kontrollera lagringsåtkomsten och försök igen."</string>
     <string name="file_issue_protected_path" formatted="false">"Välj en fil i detta arkiv utanför Git-metadata och symboliska länkar."</string>
@@ -688,6 +689,11 @@
     <string name="files_m3_age_years">"%1$d år sedan"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Sök efter ändringar"</string>
     <string name="files_m3_delete" formatted="false">"Ta bort"</string>
+    <string name="files_m3_delete_folder_blocked">"Det gick inte att radera ”%1$s”. Inget raderades."</string>
+    <string name="files_m3_delete_folder_contents">"”%1$s” och allt innehåll raderas (%2$s, inklusive undermappar och dolda filer). Filer som du inte har committat kan inte återställas."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Den här mappen är tom."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Det gick inte att radera mappen"</string>
+    <string name="files_m3_delete_folder_partial">"Det gick inte att radera ”%1$s”, så resten av mappen behölls. Redan raderat: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Radera mapp?"</string>
     <string name="files_m3_fetch" formatted="false">"Hämta"</string>
     <string name="files_m3_fetch_cd">"Hämta %1$s från fjärranslutningen"</string>

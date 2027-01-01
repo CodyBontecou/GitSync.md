@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">Эта папка пуста.</string>
-    <string name="files_m3_delete_folder_contents">Папка «%1$s» и всё её содержимое будут удалены (%2$s, включая вложенные папки и скрытые файлы). Файлы без коммита восстановить нельзя.</string>
-    <string name="files_m3_delete_folder_failed_title">Не удалось удалить папку</string>
-    <string name="files_m3_delete_folder_blocked">Не удалось удалить «%1$s». Ничего не удалено.</string>
-    <string name="files_m3_delete_folder_partial">Не удалось удалить «%1$s», поэтому остальная часть папки сохранена. Уже удалено: %2$s.</string>
-    <string name="file_issue_nested_repository">В этой папке есть другой репозиторий Git, поэтому удалить её здесь нельзя. Ничего не удалено.</string>
-</resources>

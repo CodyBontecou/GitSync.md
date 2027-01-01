@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"הקובץ אינו זמין עוד. יש לבדוק את הגישה לאחסון."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"התיקייה אינה זמינה עוד. יש לבדוק את הגישה לאחסון."</string>
     <string name="file_issue_invalid_name" formatted="false">"יש להזין שם קובץ ללא מפרידי נתיב."</string>
+    <string name="file_issue_nested_repository" formatted="false">"בתוך התיקייה הזו יש מאגר Git נוסף, ולכן אי אפשר למחוק אותה כאן. שום דבר לא נמחק."</string>
     <string name="file_issue_not_utf8" formatted="false">"הקובץ אינו טקסט UTF-8. יש לפתוח אותו בעורך חיצוני."</string>
     <string name="file_issue_operation_failed" formatted="false">"פעולת הקובץ נכשלה. יש לבדוק את הגישה לאחסון ולנסות שוב."</string>
     <string name="file_issue_protected_path" formatted="false">"יש לבחור קובץ בתוך המאגר הזה, מחוץ למטא־נתונים של Git ולקישורים סמליים."</string>
@@ -688,6 +689,11 @@
     <string name="files_m3_age_years">"לפני %1$d שנים"</string>
     <string name="files_m3_check_for_changes" formatted="false">"בדיקת שינויים"</string>
     <string name="files_m3_delete" formatted="false">"מחיקה"</string>
+    <string name="files_m3_delete_folder_blocked">"לא ניתן למחוק את „%1$s”. שום דבר לא נמחק."</string>
+    <string name="files_m3_delete_folder_contents">"התיקייה „%1$s” וכל מה שבתוכה יימחקו (%2$s, כולל תיקיות משנה וקבצים מוסתרים). אי אפשר לשחזר קבצים שלא נכללו ב-commit."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"התיקייה הזו ריקה."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"לא ניתן למחוק את התיקייה"</string>
+    <string name="files_m3_delete_folder_partial">"לא ניתן למחוק את „%1$s”, ולכן שאר התיקייה נשמרה. כבר נמחקו: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"למחוק תיקייה?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"‏Fetch של %1$s מהמאגר המרוחק"</string>

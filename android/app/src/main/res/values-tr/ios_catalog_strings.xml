@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Dosya artık kullanılamıyor. Depolama erişimini kontrol edin."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Klasör artık kullanılamıyor. Depolama erişimini kontrol edin."</string>
     <string name="file_issue_invalid_name" formatted="false">"Yol ayırıcıları içermeyen bir dosya adı girin."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Bu klasörün içinde başka bir Git deposu var, bu yüzden burada silinemez. Hiçbir şey silinmedi."</string>
     <string name="file_issue_not_utf8" formatted="false">"Bu dosya UTF-8 metni değil. Harici bir düzenleyicide açın."</string>
     <string name="file_issue_operation_failed" formatted="false">"Dosya işlemi başarısız oldu. Depolama erişimini kontrol edip yeniden deneyin."</string>
     <string name="file_issue_protected_path" formatted="false">"Bu depo içinde, Git meta verileri ve sembolik bağlantılar dışında bir dosya seçin."</string>
@@ -688,6 +689,11 @@
     <string name="files_m3_age_years">"%1$d yıl önce"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Değişiklikleri denetle"</string>
     <string name="files_m3_delete" formatted="false">"Sil"</string>
+    <string name="files_m3_delete_folder_blocked">"“%1$s” silinemedi. Hiçbir şey silinmedi."</string>
+    <string name="files_m3_delete_folder_contents">"“%1$s” ve içindeki her şey silinecek (%2$s, alt klasörler ve gizli dosyalar dahil). Commit etmediğiniz dosyalar kurtarılamaz."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Bu klasör boş."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Klasör silinemedi"</string>
+    <string name="files_m3_delete_folder_partial">"“%1$s” silinemediği için klasörün geri kalanı korundu. Zaten silinen: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Klasör silinsin mi?"</string>
     <string name="files_m3_fetch" formatted="false">"Al"</string>
     <string name="files_m3_fetch_cd">"Uzaktaki %1$s al"</string>

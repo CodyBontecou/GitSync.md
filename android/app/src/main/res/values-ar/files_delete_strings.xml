@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">هذا المجلد فارغ.</string>
-    <string name="files_m3_delete_folder_contents">سيتم حذف «%1$s» وكل ما بداخله (%2$s، بما في ذلك المجلدات الفرعية والملفات المخفية). لا يمكن استعادة الملفات التي لم تُنشئ لها commit.</string>
-    <string name="files_m3_delete_folder_failed_title">تعذّر حذف المجلد</string>
-    <string name="files_m3_delete_folder_blocked">تعذّر حذف «%1$s». لم يُحذف أي شيء.</string>
-    <string name="files_m3_delete_folder_partial">تعذّر حذف «%1$s»، لذلك تم الاحتفاظ ببقية المجلد. ما حُذف بالفعل: %2$s.</string>
-    <string name="file_issue_nested_repository">يحتوي هذا المجلد على مستودع Git آخر، لذلك لا يمكن حذفه هنا. لم يُحذف أي شيء.</string>
-</resources>

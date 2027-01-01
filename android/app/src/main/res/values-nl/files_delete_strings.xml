@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="files_m3_delete_folder_empty">Deze map is leeg.</string>
-    <string name="files_m3_delete_folder_contents">‘%1$s’ en alles erin wordt verwijderd (%2$s, inclusief submappen en verborgen bestanden). Bestanden die je niet hebt gecommit, kunnen niet worden hersteld.</string>
-    <string name="files_m3_delete_folder_failed_title">Kan map niet verwijderen</string>
-    <string name="files_m3_delete_folder_blocked">‘%1$s’ kan niet worden verwijderd. Er is niets verwijderd.</string>
-    <string name="files_m3_delete_folder_partial">‘%1$s’ kan niet worden verwijderd, dus de rest van de map is behouden. Al verwijderd: %2$s.</string>
-    <string name="file_issue_nested_repository">Deze map bevat een andere Git-repository en kan hier daarom niet worden verwijderd. Er is niets verwijderd.</string>
-</resources>
