@@ -24,6 +24,11 @@ import java.io.File
  *   `zeta-new.md` 2024, the rest 2019); clears the saved file sort. Marks onboarding finished and
  *   opens the sample vault.
  *
+ * - `folder-delete` (issue #579, .argent/e2e/issue579-android-delete-folder.yaml): the sample vault with
+ *   `archive/` (4 items inside: a committed note, a subfolder with an uncommitted note, a hidden file)
+ *   and `projects/`, which has another Git repository inside. Marks onboarding finished and opens the
+ *   sample vault.
+ *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
  *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
@@ -166,6 +171,20 @@ object QaFixtures {
                 stamp(File(vault, "alpha-old.md"), 2020)
                 stamp(File(vault, "zeta-new.md"), 2024)
                 com.bontecou.syncmd.storage.FileBrowserPreferences.setSort(context, com.bontecou.syncmd.services.files.FileSort.DEFAULT)
+                openSample.value = true
+            }
+            "folder-delete" -> {
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
+                val vault = File(workspace, "sample-repository")
+                File(vault, "archive/old").mkdirs()
+                com.bontecou.syncmd.services.git.SampleQaFixtures.commitLocalFile(vault, "archive/committed.md", "# Committed\n")
+                File(vault, "archive/old/draft.md").writeText("# Never committed\n")
+                File(vault, "archive/.hidden").writeText("hidden\n")
+                File(vault, "projects/app/.git").mkdirs()
                 openSample.value = true
             }
             "demo-home" -> {

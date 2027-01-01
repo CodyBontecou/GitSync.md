@@ -236,13 +236,13 @@
     </div>
 
     <div class="step-card" data-step="Step 1">
-      <h3>Open Publish a Folder</h3>
+      <h3 id="open-publish-a-folder">Open Publish a Folder</h3>
       <p>In GitSync.md, open <strong>Add Repository</strong> and tap <strong>Publish a Folder</strong>. On the next screen, tap <strong>Choose a Folder</strong>.</p>
       <p>Navigate to your local folder in Files and select it. Choose the project folder itself, such as <code>MyNotes</code>, rather than the parent folder containing all your projects.</p>
     </div>
 
     <div class="step-card" data-step="Step 2">
-      <h3>Review the files you want to publish</h3>
+      <h3 id="review-the-files-you-want-to-publish">Review the files you want to publish</h3>
       <p>The <strong>Review Files</strong> section shows the files in your folder and the size of your selection. Check the files you want in the first commit and uncheck anything you want to keep only on your device.</p>
       <p>Files covered by existing ignore rules stay excluded. Recognizable sensitive filenames, such as <code>.env</code> and private key files, start unchecked. Read the list yourself before continuing: a filename alone can’t identify every private document or credential.</p>
       <p>Unchecked existing files stay in your folder and are also excluded from later staging on this device. New files you add afterward still need their own review or ignore rules.</p>
@@ -250,28 +250,28 @@
     </div>
 
     <div class="step-card" data-step="Step 3">
-      <h3>Set the commit author and GitHub destination</h3>
+      <h3 id="set-the-commit-author-and-github-destination">Set the commit author and GitHub destination</h3>
       <p>Under <strong>Local Commit</strong>, fill in <strong>Author Name</strong>, <strong>Author Email</strong>, and <strong>Commit Message</strong>. The default message is <code>Initial commit</code>; you can use something more specific, such as <code>Add my notes</code>.</p>
       <p>Your author email becomes part of Git history. To keep your personal email private, use your GitHub-provided noreply address. See <a href="https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address" target="_blank" rel="noopener">GitHub’s commit email guide</a>.</p>
       <p>Under <strong>GitHub Destination</strong>, choose your account and enter a <strong>Repository Name</strong>. For our example, use <code>my-notes</code>. Use letters, numbers, hyphens, underscores, or periods, and choose a name that isn’t already in use in that account.</p>
     </div>
 
     <div class="step-card" data-step="Step 4">
-      <h3>Choose Private or Public</h3>
+      <h3 id="choose-private-or-public">Choose Private or Public</h3>
       <p>The repository starts with <strong>Private</strong> selected. Keep that choice for personal notes, or choose <strong>Public</strong> for files you want anyone to be able to see.</p>
       <p>A private repository still uploads your selected files to GitHub. Public repositories make those files available to everyone. Check your selection and visibility together before publishing.</p>
       <p>You can adjust visibility during review and after preparing the local commit, until GitHub repository creation begins.</p>
     </div>
 
     <div class="step-card" data-step="Step 5">
-      <h3>Prepare the first commit locally</h3>
+      <h3 id="prepare-the-first-commit-locally">Prepare the first commit locally</h3>
       <p>Tap <strong>Prepare Local Commit</strong>. GitSync.md adds a <code>.git</code> directory to your folder and saves the selected files in an initial commit on <strong>main</strong>.</p>
       <p>This step uploads nothing. Your existing working files stay in place. When it finishes, the <strong>Saved Local Commit</strong> section shows the message, author, file count, and commit ID for the snapshot you’re about to publish.</p>
       <p>Edits made after preparation aren’t included in this first upload. You can commit and push them after publication finishes.</p>
     </div>
 
     <div class="step-card" data-step="Step 6">
-      <h3>Create the GitHub repository and publish</h3>
+      <h3 id="create-the-github-repository-and-publish">Create the GitHub repository and publish</h3>
       <p>Check the destination account, repository name, and visibility. Then tap <strong>Create Private Repository &amp; Publish</strong>, or <strong>Create Public Repository &amp; Publish</strong> if you chose Public.</p>
       <p>GitSync.md creates the new repository on GitHub, uploads your saved commit, and adds the local folder to your repository list. <strong>Keep the app open during this first upload.</strong></p>
       <p>When you see <strong>Folder published</strong>, use the <strong>Open … on GitHub</strong> link to view your repository. Check that the visibility is what you chose and that <strong>main</strong> contains your selected files and first commit. Tap <strong>Done</strong> to return to GitSync.md.</p>
@@ -289,23 +289,23 @@
 
     <h2 id="common-questions">Common questions</h2>
 
-    <h3>Can I publish an empty folder?</h3>
+    <h3 id="can-i-publish-an-empty-folder">Can I publish an empty folder?</h3>
     <p>Add at least one eligible file first, such as <code>README.md</code>. Git tracks files, so an empty folder has nothing to commit.</p>
 
-    <h3>Can I publish an iCloud Drive folder?</h3>
+    <h3 id="can-i-publish-an-icloud-drive-folder">Can I publish an iCloud Drive folder?</h3>
     <p>This first publication flow supports local app folders under <strong>On My iPhone</strong>. Put the files in a supported local folder and select that folder.</p>
 
-    <h3>What if the folder is already a Git repository?</h3>
+    <h3 id="what-if-the-folder-is-already-a-git-repository">What if the folder is already a Git repository?</h3>
     <p>Use <strong>Add Repository → Open Existing Repository</strong> to work with it. Publish a Folder is for starting new history from a folder of files; it also checks for enclosing and nested Git repositories.</p>
 
-    <h3>How big can the first upload be?</h3>
+    <h3 id="how-big-can-the-first-upload-be">How big can the first upload be?</h3>
     <p>You can select up to <strong>10,000 regular files</strong>, totaling <strong>256 MiB</strong>, with each selected file no larger than <strong>10 MiB</strong>. This flow doesn’t publish Git LFS files, symbolic links, packages, or files requiring content-conversion filters. Follow the review notes if the app identifies unsupported files.</p>
 
-    <h3>Can I create an organization repository or publish to another Git host?</h3>
+    <h3 id="can-i-create-an-organization-repository-or-publish-to-another">Can I create an organization repository or publish to another Git host?</h3>
     <p>Publish a Folder currently creates repositories in personal GitHub accounts. GitSync.md’s existing clone and sync workflows support other remotes; see the <a href="/blog/self-hosted-git-ssh-ios">self-hosted Git guide</a>.</p>
 
     <div class="related-card">
-      <h2>Your next project can start on your phone</h2>
+      <h2 id="your-next-project-can-start-on-your-phone">Your next project can start on your phone</h2>
       <p>Choose your folder, review what belongs in Git, prepare the first commit, and publish when you’re ready. From there, you have a repository you can keep working with on your iPhone or clone onto another device.</p>
       <p><a href="/v/web-homepage-105" target="_blank" rel="noopener">Get GitSync.md on the App Store →</a></p>
     </div>

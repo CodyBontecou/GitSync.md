@@ -202,7 +202,7 @@
         <p>You need Node.js 22 or later, Git and a GitHub account, per the <a href="https://quartz.jzhao.xyz/getting-started/installation">installation docs</a>. Node and npm run on the computer, not on your phone.</p>
 
         <div class="step-card" data-step="Step 1">
-          <h3>Create the repo and preview locally</h3>
+          <h3 id="create-the-repo-and-preview-locally">Create the repo and preview locally</h3>
           <p>On the <a href="https://github.com/jackyzha0/quartz">Quartz repository</a>, use the template (the docs' Option A) to create your own repository, for example <code>my-garden</code>. Then clone it and run the setup:</p>
           <pre tabindex="0" role="region" aria-label="Clone and create"><code>git clone https://github.com/&lt;your-username&gt;/my-garden.git
 cd my-garden
@@ -214,12 +214,12 @@ npx quartz create</code></pre>
         </div>
 
         <div class="step-card" data-step="Step 2">
-          <h3>Set <code>baseUrl</code> before the first deploy</h3>
+          <h3 id="set-baseurl-before-the-first-deploy">Set <code>baseUrl</code> before the first deploy</h3>
           <p>In <code>quartz.config.yaml</code>, <code>baseUrl</code> is the address where your site lives, without the protocol or leading and trailing slashes. For a GitHub Pages project site that is <code>&lt;user&gt;.github.io/&lt;repo&gt;</code>, for example <code>example-user.github.io/my-garden</code>. The <a href="https://quartz.jzhao.xyz/hosting">hosting docs</a> say the RSS feed and sitemap need it: "Make sure you set this before deploying!"</p>
         </div>
 
         <div class="step-card" data-step="Step 3">
-          <h3>Add the deploy workflow</h3>
+          <h3 id="add-the-deploy-workflow">Add the deploy workflow</h3>
           <p>Create <code>.github/workflows/deploy.yml</code> at the repository root with the workflow from the <a href="https://quartz.jzhao.xyz/hosting">GitHub Pages section of the hosting docs</a>. On November 22, 2026 it read:</p>
           <pre tabindex="0" role="region" aria-label="deploy.yml"><code>name: Deploy Quartz site to GitHub Pages
 
@@ -295,14 +295,14 @@ jobs:
         </div>
 
         <div class="step-card" data-step="Step 4">
-          <h3>Turn on GitHub Pages and push</h3>
+          <h3 id="turn-on-github-pages-and-push">Turn on GitHub Pages and push</h3>
           <p>In your repository, open <strong>Settings → Pages</strong> and set <strong>Source</strong> to <strong>GitHub Actions</strong> (GitHub: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Configuring a publishing source</a>). Then commit and push. The Quartz docs use <code>npx quartz sync</code>; for a first push with nothing to pull, they give:</p>
           <pre tabindex="0" role="region" aria-label="First push"><code>npx quartz sync --no-pull</code></pre>
           <p>A plain <code>git add</code>, <code>git commit</code> and <code>git push</code> works too. Watch the run in the repository's <strong>Actions</strong> tab. When it finishes, your site should be at <code>&lt;user&gt;.github.io/&lt;repo&gt;</code>.</p>
         </div>
 
         <div class="step-card" data-step="Step 5">
-          <h3>Check what got committed</h3>
+          <h3 id="check-what-got-committed">Check what got committed</h3>
           <p>Run <code>git status</code> and make sure the build output (<code>public/</code>), <code>node_modules/</code> and Quartz's caches aren't tracked. Quartz's own <a href="https://github.com/jackyzha0/quartz">.gitignore</a> lists <code>public</code>, <code>node_modules</code>, <code>.quartz-cache</code>, <code>.quartz/</code>, <code>.obsidian</code> and <code>private/</code>, so keep those lines. If you add rules, see <a href="/blog/obsidian-gitignore">the Obsidian .gitignore guide</a>.</p>
         </div>
 
@@ -344,15 +344,15 @@ This note was written on a phone. See also [[index]].</code></pre>
         <p>Optionally, build a <a href="/blog/shortcuts-automation-ios">Shortcut</a> that runs GitSync.md's sync action so publishing is one tap. It is still something you trigger. For what automatic sync can and can't do on iOS, read <a href="/blog/obsidian-git-background-sync-iphone">the background sync guide</a>.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>The site shows a 404 or old content</h3>
+        <h3 id="the-site-shows-a-404-or-old-content">The site shows a 404 or old content</h3>
         <p>Check <strong>Settings → Pages → Source</strong> is <strong>GitHub Actions</strong>. Confirm the workflow's <code>branches:</code> value matches the branch you pushed to, then look in the <strong>Actions</strong> tab for a failed run. Per the <a href="https://quartz.jzhao.xyz/hosting">hosting docs</a>, hosted builds fail on a broken plugin instead of publishing a site without it; run <code>npx quartz plugin doctor</code> on your computer to find the cause.</p>
-        <h3>Links or RSS point to the wrong place</h3>
+        <h3 id="links-or-rss-point-to-the-wrong-place">Links or RSS point to the wrong place</h3>
         <p><code>baseUrl</code> is probably wrong or missing in <code>quartz.config.yaml</code>. It must be the deployed address without <code>https://</code> or slashes (<a href="https://quartz.jzhao.xyz/hosting">hosting docs</a>).</p>
-        <h3>A draft got published</h3>
+        <h3 id="a-draft-got-published">A draft got published</h3>
         <p>Check the note has <code>draft: true</code> (or has no <code>publish: true</code> if you enabled <code>ExplicitPublish</code>) and that <code>drafts.publish</code> isn't <code>true</code>. Images and PDFs also publish by default; see <code>publishAssets</code> above (<a href="https://quartz.jzhao.xyz/features/private-pages">Private Pages</a>). A page that was already live stays readable in the repository's history, so remove sensitive content from Git as well.</p>
-        <h3>A push is rejected when you edit the workflow from your phone</h3>
+        <h3 id="a-push-is-rejected-when-you-edit-the-workflow-from-your-phone">A push is rejected when you edit the workflow from your phone</h3>
         <p>A token that changes files under <code>.github/workflows</code> needs the <code>workflow</code> scope; ordinary note edits don't. The scope note is in <a href="/blog/obsidian-git-ios-setup">the Personal Access Token guide</a>, and the <a href="/tools/github-token-generator">GitHub token link builder</a> has a fine-grained preset with the workflows permission. Simpler: change the workflow on your computer.</p>
-        <h3>A pull conflict after editing on two devices</h3>
+        <h3 id="a-pull-conflict-after-editing-on-two-devices">A pull conflict after editing on two devices</h3>
         <p>Follow <a href="/blog/obsidian-git-merge-conflicts-iphone">Fix Obsidian Git merge conflicts on iPhone</a>, then push again.</p>
 
         <h2 id="vs-publish">Quartz vs Obsidian Publish</h2>
@@ -365,16 +365,16 @@ This note was written on a phone. See also [[index]].</code></pre>
         <p>Comparing more than Quartz? <a href="/compare/obsidian-publish-alternatives">See all Obsidian Publish alternatives</a>.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Do I need a computer?</h3>
+        <h3 id="do-i-need-a-computer">Do I need a computer?</h3>
         <p>Yes, once. Quartz setup needs Node.js 22 or later and a terminal. After that, writing and publishing happen from your phone.</p>
-        <h3>Can the GitHub repository be private?</h3>
+        <h3 id="can-the-github-repository-be-private">Can the GitHub repository be private?</h3>
         <p>Yes, but the published site is still public, and GitHub limits which plans can use Pages with private repositories. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages">About GitHub Pages</a>. GitSync.md can clone private repositories.</p>
-        <h3>Can I use Cloudflare Pages or Netlify instead?</h3>
+        <h3 id="can-i-use-cloudflare-pages-or-netlify-instead">Can I use Cloudflare Pages or Netlify instead?</h3>
         <p>Yes. The <a href="https://quartz.jzhao.xyz/hosting">Quartz hosting docs</a> have sections for other hosts, and the phone workflow (commit and push) stays the same. Their build settings differ from the GitHub workflow above, so follow the docs for your host.</p>
-        <h3>Does this work on Android?</h3>
+        <h3 id="does-this-work-on-android">Does this work on Android?</h3>
         <p>The push-to-publish loop is the same with a Git client on Android. See <a href="/blog/obsidian-git-android">Obsidian Git on Android</a> for the options, including GitSync.md on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd">Google Play</a>.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <ul>
             <li><a href="/blog/obsidian-git-iphone-ipad">Sync Obsidian with Git on iPhone and iPad</a></li>

@@ -179,7 +179,7 @@ git check-ignore -v -- .obsidian/workspace.json</code></pre>
         <p>For a synthetic, untracked workspace file, this output means line 2 of the root ignore file excludes it:</p>
         <pre tabindex="0" role="region" aria-label="Illustrative matching ignore rule"><code>.gitignore:2:.obsidian/    .obsidian/workspace.json</code></pre>
         <p>To inspect rules for an already tracked path without changing tracking, use <code>git check-ignore -v --no-index -- .obsidian/workspace.json</code>. This is diagnostic only; it does not remove the file from Git.</p>
-        <h3>Why desktop and iPhone can disagree</h3>
+        <h3 id="why-desktop-and-iphone-can-disagree">Why desktop and iPhone can disagree</h3>
         <p>If the reported source is <code>.git/info/exclude</code> or a global ignore file, that rule is local to that working copy or Git configuration. Compare the committed <code>.gitignore</code> on both devices before expecting the same result.</p>
         <p>Paths containing a middle slash are relative to the ignore file. For a vault inside <code>Notes/</code>, a root rule for its workspace is <code>Notes/.obsidian/workspace.json</code>; inside <code>Notes/.gitignore</code>, use <code>.obsidian/workspace.json</code>. A <code>!</code> exception cannot rescue a file while its parent directory remains excluded. See <a href="https://git-scm.com/docs/gitignore">Git’s pattern rules</a> and <a href="https://git-scm.com/docs/git-check-ignore">diagnostic reference</a>.</p>
 
@@ -190,7 +190,7 @@ git check-ignore -v -- .obsidian/workspace.json</code></pre>
         <h2 id="secrets">If a token or private file was committed</h2>
         <p>Adding an ignore rule or making a later deletion commit does not erase earlier revisions. Revoke or rotate an exposed credential first. Then assess repository history, other clones, and remote copies using <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub’s sensitive-data removal guidance</a>.</p>
         <p>A private repository still has a provider and authorized readers. If notes need encryption where the service cannot read them, compare <a href="/compare/obsidian-sync-vs-git">Obsidian Sync and Git</a> before choosing your storage model.</p>
-        <div class="related-card"><h2>Put the policy into a workflow</h2><ul>
+        <div class="related-card"><h2 id="put-the-policy-into-a-workflow">Put the policy into a workflow</h2><ul>
           <li><a href="/tools/obsidian-gitignore-generator">Generate your file</a> with the Obsidian .gitignore generator</li>
           <li><a href="/tools/gitattributes-generator">.gitattributes generator</a>: line endings and Git LFS for the same vault</li>
           <li><a href="/blog/sync-obsidian-windows-iphone-github">Windows and iPhone Git setup</a></li>

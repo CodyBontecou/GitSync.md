@@ -274,11 +274,11 @@
         <p>This isn't live sync. Nothing arrives on the other phone until you push from one and pull on the other. iOS decides when apps run in the background, so don't count on a sync while the app is closed; see <a href="/blog/obsidian-git-background-sync-iphone">what automatic Git sync can do on iPhone</a>. The Android app has an optional Background Sync that Android schedules on a best-effort basis, never in real time.</p>
 
         <h2 id="pitfalls">Keep the phones from fighting</h2>
-        <h3>.obsidian settings and plugins</h3>
+        <h3 id="obsidian-settings-and-plugins">.obsidian settings and plugins</h3>
         <p>Obsidian rewrites workspace files such as <code>.obsidian/workspace.json</code> and <code>workspace-mobile.json</code> as you move around, so each phone would otherwise commit its own layout. Ignore them with the <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a>. Committed themes and plugin settings travel to both phones, which is useful, but a plugin that works on one phone may not on the other, so check each community plugin on each phone.</p>
-        <h3>File names</h3>
+        <h3 id="file-names">File names</h3>
         <p>A name that one OS accepts can be refused by another, for example characters that Windows and Android file systems don't allow. Stick to letters, numbers, spaces, hyphens and underscores in note names, and avoid names that differ only by letter case. If a pull fails on one phone with a path error, rename the file on the phone that created it, push, and pull again. We didn't test every character, so treat this list as cautious advice, not a rule set.</p>
-        <h3>Editing the same note on both phones</h3>
+        <h3 id="editing-the-same-note-on-both-phones">Editing the same note on both phones</h3>
         <p>If you edit a note on both phones before pulling, the second push is rejected. Pull first and let Git merge. If the same lines changed on both sides, GitSync.md shows the conflict and you choose a version or edit by hand. See <a href="/blog/obsidian-git-merge-conflicts-iphone">Obsidian Git merge conflicts</a>. Never force-push to clear the error.</p>
 
         <h2 id="leave-cloud">Moving off iCloud or Google Drive first</h2>
@@ -290,24 +290,24 @@
         <p>Keep an independent backup before you change how a vault syncs. After the move, turn the old service off for that vault.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Can I use iCloud on Android?</h3>
+        <h3 id="can-i-use-icloud-on-android">Can I use iCloud on Android?</h3>
         <p>Not for Obsidian. Obsidian's help page lists iCloud for macOS, iOS and iPadOS. Use another method for a mixed iPhone and Android setup.</p>
-        <h3>Does Obsidian Sync work on both?</h3>
+        <h3 id="does-obsidian-sync-work-on-both">Does Obsidian Sync work on both?</h3>
         <p>Yes. Obsidian lists Windows, macOS, Linux, iOS and Android for Obsidian Sync. It's a paid plan; see the <a href="https://obsidian.md/pricing" target="_blank" rel="noopener">pricing page</a> and <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>.</p>
-        <h3>Do I need a computer?</h3>
+        <h3 id="do-i-need-a-computer">Do I need a computer?</h3>
         <p>No. Create the repository from the phone that has the vault, or in your Git host's web interface, and clone it on the other phone.</p>
-        <h3>Is it automatic?</h3>
+        <h3 id="is-it-automatic">Is it automatic?</h3>
         <p>No. You pull before editing and push after. See <a href="/blog/obsidian-git-background-sync-iphone">background sync on iPhone</a> for what iOS allows.</p>
-        <h3>Should I sync the .obsidian folder between iPhone and Android?</h3>
+        <h3 id="should-i-sync-the-obsidian-folder-between-iphone-and-android">Should I sync the .obsidian folder between iPhone and Android?</h3>
         <p>With Git, commit themes and settings you want on both phones and ignore workspace files with the <a href="/tools/obsidian-gitignore-generator">gitignore generator</a>. With Remotely Save, config folder sync is off by default and its README calls it experimental. Check each community plugin on each phone.</p>
-        <h3>I'm getting duplicate or conflict files, what do I do?</h3>
+        <h3 id="im-getting-duplicate-or-conflict-files-what-do-i-do">I'm getting duplicate or conflict files, what do I do?</h3>
         <p>Make sure only one method syncs the vault; Obsidian's help page warns against syncing the same vault across multiple services. With Git, see <a href="/blog/obsidian-git-merge-conflicts-iphone">Obsidian Git merge conflicts</a>.</p>
-        <h3>Can I use Google Drive?</h3>
+        <h3 id="can-i-use-google-drive">Can I use Google Drive?</h3>
         <p>Obsidian says Google Drive isn't officially supported on iOS. Remotely Save lists Google Drive as a PRO feature. See <a href="/blog/obsidian-google-drive-sync">Obsidian and Google Drive</a>.</p>
-        <h3>What about an iPad and an Android tablet?</h3>
+        <h3 id="what-about-an-ipad-and-an-android-tablet">What about an iPad and an Android tablet?</h3>
         <p>The same steps apply. On the iPad clone into <strong>On My iPad &rarr; Obsidian</strong>; on the tablet use a shared-storage folder. See <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a>.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <ul>
             <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>

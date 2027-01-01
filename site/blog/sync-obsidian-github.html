@@ -293,7 +293,7 @@
         <p>GitHub documents this in <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">Creating a new repository</a> and <a href="https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github" target="_blank" rel="noopener">Adding locally hosted code to GitHub</a>.</p>
 
         <h2 id="desktop-git">Step 2: Put your vault under Git on your computer</h2>
-        <h3>Install Git</h3>
+        <h3 id="install-git">Install Git</h3>
         <ul>
           <li><strong>macOS:</strong> run <code>xcode-select --install</code> in Terminal to get Apple’s Command Line Tools, which include Git, or install Git with Homebrew. See <a href="https://git-scm.com/install/mac" target="_blank" rel="noopener">Git for macOS</a>.</li>
           <li><strong>Windows:</strong> install <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">Git for Windows</a> with its default options, which include Git Bash and Git Credential Manager. The plugin’s <a href="https://publish.obsidian.md/git-doc/Installation" target="_blank" rel="noopener">installation notes</a> say GitHub Desktop alone isn’t enough and ask for Git 2.29 or later.</li>
@@ -302,7 +302,7 @@
         <p>On a Mac, <a href="/blog/sync-obsidian-mac-iphone-github">the Mac and iPhone walkthrough</a> adds the iCloud Desktop &amp; Documents check, Command Line Tools and Keychain sign-in.</p>
         <p>Windows has a few extra details, such as OneDrive-redirected Documents folders. If that’s you, follow <a href="/blog/sync-obsidian-windows-iphone-github">the Windows and iPhone walkthrough</a>, which runs the same steps in Git Bash.</p>
 
-        <h3>Start the repository</h3>
+        <h3 id="start-the-repository">Start the repository</h3>
         <p>These examples use a vault at <code>~/Notes</code>. Replace the path, name and email with your own. Run <code>git status</code> first: if it says the folder is already a repository, skip <code>git init</code>.</p>
         <pre tabindex="0" role="region" aria-label="Start a Git repository in the vault folder"><code>cd ~/Notes
 git init -b main
@@ -310,7 +310,7 @@ git config user.name "Your Name"
 git config user.email "you@example.com"</code></pre>
         <p>The email is published in every commit. GitHub’s no-reply address works if you’d rather keep yours private. <code>git init -b</code> needs Git 2.28 or later.</p>
 
-        <h3>Add a .gitignore before the first commit</h3>
+        <h3 id="add-a-gitignore-before-the-first-commit">Add a .gitignore before the first commit</h3>
         <p>Create a file named <code>.gitignore</code> in the vault folder, next to <code>.obsidian</code>. This starter shares notes, attachments and most settings, and keeps per-device files local:</p>
         <pre tabindex="0" role="region" aria-label="Starter .gitignore for an Obsidian vault"><code># Window layouts change on every device
 .obsidian/workspace*.json
@@ -320,7 +320,7 @@ git config user.email "you@example.com"</code></pre>
 Thumbs.db</code></pre>
         <p>Obsidian rewrites <code>workspace.json</code> and <code>workspace-mobile.json</code> whenever you open a note, so tracking them creates a change on every session. Ignore rules only affect files Git isn’t tracking yet, which is why the file goes in before the first commit. If you’d rather keep all settings and plugins per device, ignore <code>.obsidian/</code> instead. <a href="/blog/obsidian-gitignore">The Obsidian .gitignore guide</a> compares both choices, and the <a href="/tools/obsidian-gitignore-generator">.gitignore generator</a> builds the file for you, and if your notes contain tables, the <a href="/tools/markdown-table-generator">Markdown table generator</a> writes them in a style that keeps Git diffs small, and Git’s <a href="https://git-scm.com/docs/gitignore" target="_blank" rel="noopener">gitignore documentation</a> explains the pattern rules.</p>
 
-        <h3>Commit and push</h3>
+        <h3 id="commit-and-push">Commit and push</h3>
         <pre tabindex="0" role="region" aria-label="Review, commit and push the vault"><code>git add .
 git status
 git diff --cached --stat
@@ -329,7 +329,7 @@ git remote add origin https://github.com/YOUR_ACCOUNT/notes.git
 git push -u origin main</code></pre>
         <p>Before you commit, read the <code>git status</code> list. Make sure no private documents, tokens or very large files are about to be uploaded. When the push finishes, open the repository on GitHub and check that your notes are there.</p>
 
-        <h3>Sign in on the desktop</h3>
+        <h3 id="sign-in-on-the-desktop">Sign in on the desktop</h3>
         <p>GitHub doesn’t accept your account password for Git over HTTPS. Use one of these:</p>
         <ul>
           <li><strong>HTTPS with a credential helper.</strong> On Windows, Git Credential Manager opens a browser sign-in on the first push. On macOS, the plugin’s <a href="https://publish.obsidian.md/git-doc/Authentication" target="_blank" rel="noopener">authentication page</a> suggests <code>git config --global credential.helper osxkeychain</code>, and on Linux, <code>libsecret</code>. After one successful push from the terminal, the plugin can pull and push without asking.</li>
@@ -414,39 +414,39 @@ git push -u origin main</code></pre>
         <p>Automatic sync on a phone is limited by the operating system. GitSync.md has optional Background Sync on iPhone, iPad and Android, but iOS and Android decide when it runs, so it is never real time. On iPhone, read <a href="/blog/obsidian-git-background-sync-iphone">what background Git sync can do</a>. Open the app before you switch devices if you need the latest notes.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>Authentication failed</h3>
+        <h3 id="authentication-failed">Authentication failed</h3>
         <p>On desktop, push once from the terminal so the credential helper or SSH key is set up, then retry in Obsidian. GitHub rejects account passwords for Git: use a credential manager, SSH or a token. On a phone, check that the token or account has access to the repository, and that it hasn’t expired.</p>
-        <h3>“not a git repository”</h3>
+        <h3 id="not-a-git-repository">“not a git repository”</h3>
         <p>The vault Obsidian opened isn’t the folder that contains <code>.git</code>. Often a parent folder or a nested copy was opened. Open the repository root as the vault, the folder that holds both <code>.git</code> and <code>.obsidian</code>.</p>
-        <h3>The plugin doesn’t work on the phone</h3>
+        <h3 id="the-plugin-doesnt-work-on-the-phone">The plugin doesn’t work on the phone</h3>
         <p>Check the README’s mobile limits first: SSH remotes don’t work, and large vaults can crash on clone or pull. Switch to an HTTPS remote with a token, or use a native Git client. For iPhone symptoms, see <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a>.</p>
-        <h3>A commit every time you open Obsidian</h3>
+        <h3 id="a-commit-every-time-you-open-obsidian">A commit every time you open Obsidian</h3>
         <p>A workspace file is still tracked. Add it to <code>.gitignore</code>, then stop tracking it once with <code>git rm --cached .obsidian/workspace.json</code> and commit. See <a href="/blog/obsidian-gitignore">the .gitignore guide</a>.</p>
-        <h3>Large images, audio or PDFs</h3>
+        <h3 id="large-images-audio-or-pdfs">Large images, audio or PDFs</h3>
         <p>Git keeps every version of every file, so big attachments make the repository slow to clone, especially on phones. Git LFS stores large files outside history, but every client you use has to support it. See <a href="/blog/git-lfs-ios">Git LFS on iPhone and iPad</a> for how GitSync.md handles it.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Can I sync Obsidian with GitHub?</h3>
+        <h3 id="can-i-sync-obsidian-with-github">Can I sync Obsidian with GitHub?</h3>
         <p>Yes. You can keep your vault in a private GitHub repository using the Obsidian Git plugin on a computer, a GitHub-API plugin, or a Git app on your phone. Obsidian has no built-in GitHub sync.</p>
-        <h3>Does Obsidian Sync work with GitHub?</h3>
+        <h3 id="does-obsidian-sync-work-with-github">Does Obsidian Sync work with GitHub?</h3>
         <p>No. Obsidian Sync is Obsidian’s own paid service and is separate from Git. You choose one method per vault. See <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a> for the differences.</p>
-        <h3>Do I need to know Git?</h3>
+        <h3 id="do-i-need-to-know-git">Do I need to know Git?</h3>
         <p>Desktop setup uses a few commands once. After that the plugin or app handles commit, pull and push, but conflicts still need a decision from you. See the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a>.</p>
-        <h3>What’s the best app to sync Obsidian with GitHub on iPhone?</h3>
+        <h3 id="whats-the-best-app-to-sync-obsidian-with-github-on-iphone">What’s the best app to sync Obsidian with GitHub on iPhone?</h3>
         <p>Two documented options are GitSync.md (free to download, $9.99 one-time unlock, made by this site’s publisher) and Working Copy (pushing needs Pro per its App Store listing). See the <a href="/compare/best-git-client-ios">iPhone Git client comparison</a> and the <a href="/blog/obsidian-git-iphone-ipad">iPhone and iPad guide</a>.</p>
-        <h3>Is it free?</h3>
+        <h3 id="is-it-free">Is it free?</h3>
         <p>Git, the Obsidian Git plugin and a private GitHub repository are free. On phones, the plugin is free too. GitSync.md is free to download on iPhone, iPad and Android, with a one-time $9.99 unlock to add vaults and no subscription. Local store prices may vary.</p>
-        <h3>Is my vault private?</h3>
+        <h3 id="is-my-vault-private">Is my vault private?</h3>
         <p>A private repository is visible only to you and the people you invite. It isn’t end-to-end encrypted: GitHub stores the files in a form it can read, and HTTPS or SSH only protects them in transit. See <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a> if you need encryption.</p>
-        <h3>Does the Obsidian Git plugin work on mobile?</h3>
+        <h3 id="does-the-obsidian-git-plugin-work-on-mobile">Does the Obsidian Git plugin work on mobile?</h3>
         <p>Yes, with limits. On iPhone, iPad and Android it uses a JavaScript Git implementation without SSH, and its README calls mobile support experimental and warns about crashes on larger vaults. For small HTTPS vaults it can be enough.</p>
-        <h3>Can I use GitLab or a self-hosted server?</h3>
+        <h3 id="can-i-use-gitlab-or-a-self-hosted-server">Can I use GitLab or a self-hosted server?</h3>
         <p>Yes. Git works with any remote: use its URL in <code>git remote add</code>. On iPhone and iPad, GitSync.md accepts manually entered remotes over HTTPS or SSH. See <a href="/blog/self-hosted-git-ssh-ios">self-hosted Git with SSH on iPhone</a>. On Android, use <strong>Any Git host</strong>.</p>
-        <h3>Will plugins and themes sync?</h3>
+        <h3 id="will-plugins-and-themes-sync">Will plugins and themes sync?</h3>
         <p>Only if <code>.obsidian/</code> is tracked. With the starter <code>.gitignore</code> above, themes, snippets, plugins and their settings sync, while window layouts stay on each device. If you ignore <code>.obsidian/</code>, configure each device separately. Review plugin settings before committing them, because some plugins store private data.</p>
 
         <div class="related-card">
-          <h2>Related guides</h2>
+          <h2 id="related-guides">Related guides</h2>
           <ul>
             <li><a href="/blog/obsidian-markdown-cheat-sheet">Obsidian Markdown cheat sheet: what renders on GitHub</a></li>
             <li><a href="/blog/obsidian-backup-git">Back up an Obsidian vault with Git and restore old notes</a></li>

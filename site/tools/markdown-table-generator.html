@@ -214,7 +214,7 @@
           </div>
           <p class="status" id="status-import" aria-live="polite"></p>
 
-          <h3>Grid</h3>
+          <h3 id="grid">Grid</h3>
           <p class="hint" style="margin-top:0">Scroll sideways for more columns. Press Enter inside a cell for a line break.</p>
           <div class="grid-scroll" id="grid-scroll" tabindex="0" role="region" aria-label="Table grid. Scroll sideways to see all columns."></div>
           <div class="actions">
@@ -255,7 +255,7 @@
           </div>
           <p class="status" id="status-out" aria-live="polite"></p>
 
-          <h3>Preview</h3>
+          <h3 id="preview-2">Preview</h3>
           <div class="mdprev" id="preview" tabindex="0" role="region" aria-label="Table preview"></div>
           <p class="hint">The preview is drawn by this page from the grid, so it shows what the cells contain. GitHub and Obsidian use their own styles.</p>
           <p class="hint">Runs in your browser. Nothing is uploaded, and your text is not saved anywhere.</p>
@@ -302,13 +302,13 @@
         <p>Edit and commit Markdown notes from your iPhone with GitSync.md: <a href="/v/web-homepage-135" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a>.</p>
 
         <h2 id="faq">Frequently asked questions</h2>
-        <h3>Can a Markdown table have merged cells?</h3>
+        <h3 id="can-a-markdown-table-have-merged-cells">Can a Markdown table have merged cells?</h3>
         <p>No. The GFM spec has no syntax for merged cells or for block content in a cell. Repeat the value, leave the cell empty, or split the table in two.</p>
-        <h3>How do I put several lines in one cell?</h3>
+        <h3 id="how-do-i-put-several-lines-in-one-cell">How do I put several lines in one cell?</h3>
         <p>A table row has to stay on one line, so write a <code>&lt;br&gt;</code> tag where the line break goes. GFM allows raw HTML and does not filter <code>&lt;br&gt;</code>, so GitHub renders it. This tool converts line breaks to <code>&lt;br&gt;</code> for you.</p>
-        <h3>How do I convert CSV to a Markdown table?</h3>
+        <h3 id="how-do-i-convert-csv-to-a-markdown-table">How do I convert CSV to a Markdown table?</h3>
         <p>Paste the CSV into the import box and press Import. The tool detects CSV, reads quoted fields the way <a href="https://www.rfc-editor.org/rfc/rfc4180" target="_blank" rel="noopener">RFC 4180</a> describes (commas and doubled quotes inside quotes), and fills the grid. Cells copied from Excel, Google Sheets or Numbers arrive as tab-separated text and are detected the same way. You can override the detected format.</p>
-        <h3>Does Obsidian need a plugin for tables?</h3>
+        <h3 id="does-obsidian-need-a-plugin-for-tables">Does Obsidian need a plugin for tables?</h3>
         <p>No. Obsidian’s Help describes the pipe and hyphen syntax as part of its Markdown, and Live Preview has a context menu for rows and columns. Plugins are optional.</p>
 
         <h2 id="sources">Checked against</h2>
@@ -330,7 +330,7 @@
         </ul></div>
 
         <div class="related-card">
-          <h2 style="margin-top:0">Edit and commit Markdown notes from your iPhone with GitSync.md.</h2>
+          <h2 id="edit-and-commit-markdown-notes-from-your-iphone-with-gitsync" style="margin-top:0">Edit and commit Markdown notes from your iPhone with GitSync.md.</h2>
           <p><a href="/v/web-homepage-135" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
         </div>
   </article>
