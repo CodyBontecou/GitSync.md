@@ -88,6 +88,14 @@ class HistoryViewModelTest {
         finish(held, old)
         assertEquals(b, main { (model.state.value.commitFiles["shared"] as CommitFilesState.Loaded).files.single().path })
     }
+    @Test fun aThrownChangedFilesReadFailsAndCanBeRetried() {
+        val repository = ControlledHistory(); val model = model(repository); ready(model)
+        // What the repository lease does when a shared folder's access is gone: it throws instead of returning a failure.
+        repository.readingFiles = { throw IllegalArgumentException("Owned access failure") }
+        main { model.loadCommitFiles(a) }; await { model.state.value.commitFiles[a] == CommitFilesState.Failed }
+        repository.readingFiles = { path -> Result.success(listOf(CommitFileChange(path, DiffStatus.ADDED))) }
+        main { model.loadCommitFiles(a) }; await { model.state.value.commitFiles[a] is CommitFilesState.Loaded }
+    }
     @Test fun duplicateStashSubmissionUsesTheCapturedMessageOnlyOnce() {
         val held = gate(); val messages = CopyOnWriteArrayList<String?>(); val repository = ControlledHistory()
         repository.saving = { _, message -> messages += message; held.hold(); Result.success(StashResult(true, message = "Saved")) }

@@ -94,10 +94,14 @@ class HistoryViewModel @Inject constructor(private val historyService: HistorySe
         fun set(files: CommitFilesState) = update { it.copy(commitFiles = it.commitFiles + (hash to files)) }
         set(CommitFilesState.Loading)
         viewModelScope.launch {
-            val files = withContext(Dispatchers.IO) {
-                if (current(expected)) historyService.getCommitFiles(expected.path, hash) else null
-            }
-            if (current(expected) && files != null) set(files.fold({ CommitFilesState.Loaded(it) }, { CommitFilesState.Failed }))
+            // The repository lease can also throw, e.g. when a shared folder is no longer accessible.
+            val files = try {
+                withContext(Dispatchers.IO) {
+                    if (current(expected)) CommitFilesState.Loaded(historyService.getCommitFiles(expected.path, hash).getOrThrow()) else null
+                }
+            } catch (cancelled: CancellationException) { throw cancelled
+            } catch (_: Exception) { CommitFilesState.Failed }
+            if (current(expected) && files != null) set(files)
         }
     }
     private suspend fun readSnapshot(path: String) = Snapshot(
