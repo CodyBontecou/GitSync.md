@@ -62,6 +62,45 @@ class IncomingUntrackPullTest {
 
     private fun read(root: File, path: String) = File(root, path).readText()
 
+    /** Sets the edit aside and then stops, as a killed app does. */
+    private fun setAsideAndDie(fixture: Fixture, target: String) = Git.open(fixture.vault).use { git ->
+        git.fetch().call()
+        assertThat(IncomingUntrack.setAside(git, org.eclipse.jgit.lib.ObjectId.fromString(target))).hasSize(1)
+    }
+    private fun status(fixture: Fixture) = runBlocking { LocalPullRepository().getStatus(fixture.vault.path).getOrThrow() }
+
+    @Test fun `an edit set aside by a killed pull comes back before the update`() {
+        val fixture = fixture(); val target = remoteStopsTracking(fixture)
+        write(fixture.vault, workspace, "mine\n")
+        setAsideAndDie(fixture, target)
+        assertThat(read(fixture.vault, workspace)).isNotEqualTo("mine\n")
+
+        assertThat(status(fixture).allChanges.map { it.filePath }).containsExactly(workspace)
+        assertThat(read(fixture.vault, workspace)).isEqualTo("mine\n")
+        assertThat(File(fixture.vault, ".git/${IncomingUntrack.SAVED_FOLDER}").exists()).isFalse()
+    }
+
+    @Test fun `an edit set aside by a killed pull comes back after the update`() {
+        val fixture = fixture(); val target = remoteStopsTracking(fixture)
+        write(fixture.vault, workspace, "mine\n")
+        setAsideAndDie(fixture, target)
+        Git.open(fixture.vault).use { it.merge().include(org.eclipse.jgit.lib.ObjectId.fromString(target)).call() }
+
+        assertThat(status(fixture).isClean).isTrue()
+        assertThat(read(fixture.vault, workspace)).isEqualTo("mine\n")
+    }
+
+    @Test fun `a newer edit wins over the one a killed pull set aside`() {
+        val fixture = fixture(); val target = remoteStopsTracking(fixture)
+        write(fixture.vault, workspace, "mine\n")
+        setAsideAndDie(fixture, target)
+        write(fixture.vault, workspace, "newer\n")
+
+        status(fixture)
+        assertThat(read(fixture.vault, workspace)).isEqualTo("newer\n")
+        assertThat(File(fixture.vault, ".git/${IncomingUntrack.SAVED_FOLDER}").exists()).isFalse()
+    }
+
     @Test fun `edit to a file the remote stopped tracking does not block and is kept as an ignored file`() = runBlocking {
         val fixture = fixture()
         val target = remoteStopsTracking(fixture)

@@ -11,6 +11,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,11 +20,11 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Text
@@ -163,9 +164,9 @@ fun SplitVaultContent(
             if (meta.isNotEmpty()) Text(meta, Modifier.padding(top = 2.dp), style = M3Type.meta.copy(textDirection = TextDirection.Ltr), color = c.onTc)
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
-        if (rows.isNotEmpty()) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.cLow)
-            .verticalScroll(rememberScrollState()).padding(vertical = 4.dp)) {
-            rows.forEachIndexed { index, row ->
+        if (rows.isNotEmpty()) LazyColumn(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.cLow),
+            contentPadding = PaddingValues(vertical = 4.dp)) {
+            itemsIndexed(rows) { index, row ->
                 if (index > 0) Box(Modifier.fillMaxWidth().heightIn(min = 1.dp).background(c.outlineVar))
                 val stop = onStopTracking?.takeIf { row.canStopTracking }
                 var menu by remember { mutableStateOf(false) }
