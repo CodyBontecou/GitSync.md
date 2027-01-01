@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Synka alla</string>
+    <string name="sync_all_scope">Gör pull på varje valv, committar alla ändringar i det och gör sedan push. Ett valv med konflikter hoppas över och de andra fortsätter.</string>
+    <string name="sync_all_request_scope">En annan app eller en länk har bett om att synka alla dina valv. Granska vad som kommer att hända innan du tillåter den här enda körningen.</string>
+    <string name="sync_all_request_invalid">Den här begäran kan inte köras. ”Synka alla” tar inget repo-värde.</string>
+    <string name="sync_all_vaults">Valv</string>
+    <string name="sync_all_none">Inga valv att synka än. Lägg till ett valv först.</string>
+    <string name="sync_all_run">Synka alla nu</string>
+    <string name="sync_all_running">Synkar</string>
+    <string name="sync_all_stop">Stoppa synkningen</string>
+    <string name="sync_all_starting">Startar</string>
+    <string name="sync_all_progress">%1$d av %2$d · %3$s</string>
+    <string name="sync_all_counts">Synkade: %1$d · Oförändrade: %2$d · Behöver åtgärdas: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Inget att synka</string>
+    <string name="sync_all_not_approved">Tillagt eller ändrat sedan du godkände ”Synka alla”. Granska det i ”Synka alla”.</string>
+    <string name="sync_all_unreadable">Kunde inte synkas. Öppna det för att kontrollera.</string>
+    <string name="sync_all_busy">En annan synkning körs redan. Inget startades.</string>
+    <string name="sync_all_failed">”Synka alla” kunde inte köras. Öppna GitSync.md och försök igen.</string>
+    <string name="sync_all_stopped">Stoppad. Valv som redan har synkats förblir synkade.</string>
+    <string name="sync_all_without_asking">Utan att fråga varje gång</string>
+    <string name="sync_all_launcher">Kör från genvägen på startskärmen</string>
+    <string name="sync_all_launcher_sub">Tryck länge på GitSync.md-ikonen och tryck sedan på ”Synka alla”</string>
+    <string name="sync_all_launcher_changed">Dina valv har ändrats sedan du godkände genvägen på startskärmen. Ändrade valv hoppas över tills du godkänner igen.</string>
+    <string name="sync_all_approve_again">Godkänn igen</string>
+    <string name="sync_all_approve">Godkänn</string>
+    <string name="sync_all_launcher_consent">Varje tryck på ”Synka alla” på startskärmen gör pull på valven som listas här, committar alla ändringar och gör push utan att fråga igen. Nya valv och valv vars gren, anslutning eller konto ändras hoppas över tills du godkänner igen. Du kan stänga av detta här när som helst.</string>
+    <string name="sync_all_link_create">Skapa länk för automatiseringsappar</string>
+    <string name="sync_all_link_consent">Alla med den här länken kan göra pull på valven som listas här, committa alla ändringar och göra push utan att fråga dig, alltid med det här commitmeddelandet. Nya valv och valv vars gren, anslutning eller konto ändras hoppas över. Håll länken privat. Du kan återkalla den här.</string>
+    <string name="sync_all_message_used">Committar med ”%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Synka alla, utan att öppna appen</string>
+    <string name="sync_all_shortcuts_sub">Genväg på startskärmen och applänkar</string>
+</resources>

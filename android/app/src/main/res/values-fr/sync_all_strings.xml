@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Tout synchroniser</string>
+    <string name="sync_all_scope">Fait un pull de chaque coffre, crée un commit de toutes ses modifications, puis un push. Un coffre en conflit est ignoré et les autres continuent.</string>
+    <string name="sync_all_request_scope">Une autre application ou un lien a demandé la synchronisation de tous vos coffres. Vérifiez ce qui sera fait avant d’autoriser cette unique exécution.</string>
+    <string name="sync_all_request_invalid">Cette demande ne peut pas être exécutée. « Tout synchroniser » n’accepte pas de valeur repo.</string>
+    <string name="sync_all_vaults">Coffres</string>
+    <string name="sync_all_none">Aucun coffre à synchroniser pour l’instant. Ajoutez d’abord un coffre.</string>
+    <string name="sync_all_run">Tout synchroniser maintenant</string>
+    <string name="sync_all_running">Synchronisation</string>
+    <string name="sync_all_stop">Arrêter la synchronisation</string>
+    <string name="sync_all_starting">Démarrage</string>
+    <string name="sync_all_progress">%1$d sur %2$d · %3$s</string>
+    <string name="sync_all_counts">Synchronisés : %1$d · Inchangés : %2$d · À vérifier : %3$d</string>
+    <string name="sync_all_vault_problem">%1$s : %2$s</string>
+    <string name="sync_all_unchanged">Rien à synchroniser</string>
+    <string name="sync_all_not_approved">Ajouté ou modifié depuis que vous avez approuvé « Tout synchroniser ». Vérifiez-le dans « Tout synchroniser ».</string>
+    <string name="sync_all_unreadable">Synchronisation impossible. Ouvrez-le pour vérifier.</string>
+    <string name="sync_all_busy">Une autre synchronisation est déjà en cours. Rien n’a été lancé.</string>
+    <string name="sync_all_failed">« Tout synchroniser » n’a pas pu s’exécuter. Ouvrez GitSync.md et réessayez.</string>
+    <string name="sync_all_stopped">Arrêté. Les coffres déjà synchronisés le restent.</string>
+    <string name="sync_all_without_asking">Sans demander à chaque fois</string>
+    <string name="sync_all_launcher">Exécuter depuis le raccourci de l’accueil</string>
+    <string name="sync_all_launcher_sub">Appuyez longuement sur l’icône GitSync.md, puis touchez « Tout synchroniser »</string>
+    <string name="sync_all_launcher_changed">Vos coffres ont changé depuis que vous avez approuvé le raccourci de l’accueil. Les coffres modifiés sont ignorés jusqu’à une nouvelle approbation.</string>
+    <string name="sync_all_approve_again">Approuver à nouveau</string>
+    <string name="sync_all_approve">Approuver</string>
+    <string name="sync_all_launcher_consent">Chaque appui sur « Tout synchroniser » depuis l’accueil fait un pull des coffres indiqués ici, crée un commit de toutes les modifications et fait un push, sans redemander. Les nouveaux coffres et ceux dont la branche, la connexion ou le compte change sont ignorés jusqu’à une nouvelle approbation. Vous pouvez désactiver cette option ici à tout moment.</string>
+    <string name="sync_all_link_create">Créer un lien pour les apps d’automatisation</string>
+    <string name="sync_all_link_consent">Toute personne disposant de ce lien peut faire un pull des coffres indiqués ici, créer un commit de toutes les modifications et faire un push sans vous demander, toujours avec ce message de commit. Les nouveaux coffres et ceux dont la branche, la connexion ou le compte change sont ignorés. Gardez le lien privé. Vous pouvez le révoquer ici.</string>
+    <string name="sync_all_message_used">Message de commit : « %1$s ».</string>
+    <string name="sync_all_shortcuts_title">Tout synchroniser, sans ouvrir l’application</string>
+    <string name="sync_all_shortcuts_sub">Raccourci de l’accueil et liens d’applications</string>
+</resources>

@@ -35,7 +35,8 @@ object VaultShortcutRequests {
 /**
  * Private trampoline (not exported) behind launcher shortcuts, widget rows and notification
  * actions. "Pull" runs a background pull of that one vault through the same fetch-and-fast-forward
- * path as Pull all; everything else only navigates, so nothing commits or pushes without the app.
+ * path as Pull all; "Sync all" runs in the background only
+ * when a person approved that on the Sync all screen; everything else only navigates.
  */
 class VaultShortcutActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,6 +58,7 @@ class VaultShortcutActivity : Activity() {
                 }
                 finish(); return
             }
+            if (action == SYNC_ALL && SyncAllRuns.fromLauncher(this)) { finish(); return }
             VaultShortcutRequests.request(VaultShortcutRequest(action!!, path))
         } else if (fresh && !known) {
             android.widget.Toast.makeText(this, R.string.widget_m3_vault_missing, android.widget.Toast.LENGTH_LONG).show()
@@ -69,7 +71,9 @@ class VaultShortcutActivity : Activity() {
     companion object {
         const val ACTION = "vault_action"; const val PATH = "vault_path"
         const val OPEN = "open"; const val CHANGES = "changes"; const val PULL = "pull"; const val COMMIT = "commit"; const val ADD = "add"; const val HOME = "home"
-        private val ACTIONS = setOf(OPEN, CHANGES, PULL, COMMIT, ADD, HOME)
+        /** The launcher shortcut (runs when approved), and the Sync all screen itself, which never runs on its own. */
+        const val SYNC_ALL = "sync-all"; const val SYNC_ALL_REVIEW = "sync-all-review"
+        private val ACTIONS = setOf(OPEN, CHANGES, PULL, COMMIT, ADD, HOME, SYNC_ALL, SYNC_ALL_REVIEW)
 
         fun intent(context: Context, action: String, path: String?) = Intent(context, VaultShortcutActivity::class.java).setAction(Intent.ACTION_VIEW)
             // A distinct data URI per vault and action keeps PendingIntents from replacing each other.
@@ -84,13 +88,14 @@ class VaultShortcutActivity : Activity() {
 
 /**
  * Launcher long-press shortcuts: "<Vault>: Pull" and "<Vault>: Commit & push" for the pinned (else
- * most recently synced) vaults, next to the static "Add a vault" from res/xml/shortcuts.xml.
+ * most recently synced) vaults, next to the static "Sync all" and "Add a vault" from res/xml/shortcuts.xml.
  */
 object VaultLauncherShortcuts {
     private const val VAULTS = 2
+    private const val STATIC = 2
 
     fun publish(context: Context, items: List<VaultSurfaceItem>) {
-        val limit = (ShortcutManagerCompat.getMaxShortcutCountPerActivity(context) - 1).coerceAtLeast(0)
+        val limit = (ShortcutManagerCompat.getMaxShortcutCountPerActivity(context) - STATIC).coerceAtLeast(0)
         val shortcuts = items.take(VAULTS).flatMapIndexed { rank, item ->
             listOf(
                 shortcut(context, item, VaultShortcutActivity.PULL, context.getString(R.string.shortcut_m3_pull, item.name),

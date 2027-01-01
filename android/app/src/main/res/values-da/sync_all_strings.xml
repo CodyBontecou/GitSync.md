@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Synkroniser alle</string>
+    <string name="sync_all_scope">Puller hver vault, committer alle ændringer i den og pusher derefter. En vault med konflikter springes over, og de andre fortsætter.</string>
+    <string name="sync_all_request_scope">En anden app eller et link har bedt om at synkronisere alle dine vaults. Se, hvad der vil ske, før du tillader denne ene kørsel.</string>
+    <string name="sync_all_request_invalid">Denne anmodning kan ikke køres. Synkroniser alle accepterer ingen repo-værdi.</string>
+    <string name="sync_all_vaults">Vaults</string>
+    <string name="sync_all_none">Ingen vaults at synkronisere endnu. Tilføj en vault først.</string>
+    <string name="sync_all_run">Synkroniser alle nu</string>
+    <string name="sync_all_running">Synkroniserer</string>
+    <string name="sync_all_stop">Stop synkronisering</string>
+    <string name="sync_all_starting">Starter</string>
+    <string name="sync_all_progress">%1$d af %2$d · %3$s</string>
+    <string name="sync_all_counts">Synkroniseret: %1$d · Uændret: %2$d · Kræver opmærksomhed: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Intet at synkronisere</string>
+    <string name="sync_all_not_approved">Tilføjet eller ændret, siden du godkendte Synkroniser alle. Gennemgå den i Synkroniser alle.</string>
+    <string name="sync_all_unreadable">Kunne ikke synkroniseres. Åbn den for at tjekke.</string>
+    <string name="sync_all_busy">En anden synkronisering kører allerede. Intet blev startet.</string>
+    <string name="sync_all_failed">Synkroniser alle kunne ikke køre. Åbn GitSync.md, og prøv igen.</string>
+    <string name="sync_all_stopped">Stoppet. Vaults, der allerede er synkroniseret, forbliver synkroniseret.</string>
+    <string name="sync_all_without_asking">Uden at spørge hver gang</string>
+    <string name="sync_all_launcher">Kør fra genvejen på startskærmen</string>
+    <string name="sync_all_launcher_sub">Tryk længe på GitSync.md-ikonet, og tryk derefter på Synkroniser alle</string>
+    <string name="sync_all_launcher_changed">Dine vaults er ændret, siden du godkendte genvejen på startskærmen. Ændrede vaults springes over, indtil du godkender igen.</string>
+    <string name="sync_all_approve_again">Godkend igen</string>
+    <string name="sync_all_approve">Godkend</string>
+    <string name="sync_all_launcher_consent">Hvert tryk på Synkroniser alle på startskærmen puller de vaults, der er angivet her, committer alle ændringer og pusher uden at spørge igen. Nye vaults og vaults, hvis gren, forbindelse eller konto ændres, springes over, indtil du godkender igen. Du kan slå det fra her når som helst.</string>
+    <string name="sync_all_link_create">Opret link til automatiseringsapps</string>
+    <string name="sync_all_link_consent">Alle med dette link kan pulle de vaults, der er angivet her, committe alle ændringer og pushe uden at spørge dig, altid med denne commit-besked. Nye vaults og vaults, hvis gren, forbindelse eller konto ændres, springes over. Hold linket privat. Du kan tilbagekalde det her.</string>
+    <string name="sync_all_message_used">Committer med “%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Synkroniser alle uden at åbne appen</string>
+    <string name="sync_all_shortcuts_sub">Genvej på startskærmen og applinks</string>
+</resources>

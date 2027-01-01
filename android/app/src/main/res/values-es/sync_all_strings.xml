@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Sincronizar todo</string>
+    <string name="sync_all_scope">Hace pull de cada bóveda, hace commit de todos sus cambios y luego push. Una bóveda con conflictos se omite y las demás continúan.</string>
+    <string name="sync_all_request_scope">Otra aplicación o un enlace pidió sincronizar todas tus bóvedas. Revisa lo que hará antes de permitir esta única ejecución.</string>
+    <string name="sync_all_request_invalid">No se puede ejecutar esta solicitud. «Sincronizar todo» no admite un valor repo.</string>
+    <string name="sync_all_vaults">Bóvedas</string>
+    <string name="sync_all_none">Aún no hay bóvedas que sincronizar. Añade una bóveda primero.</string>
+    <string name="sync_all_run">Sincronizar todo ahora</string>
+    <string name="sync_all_running">Sincronizando</string>
+    <string name="sync_all_stop">Detener sincronización</string>
+    <string name="sync_all_starting">Iniciando</string>
+    <string name="sync_all_progress">%1$d de %2$d · %3$s</string>
+    <string name="sync_all_counts">Sincronizadas: %1$d · Sin cambios: %2$d · Requieren atención: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Nada que sincronizar</string>
+    <string name="sync_all_not_approved">Añadida o modificada desde que aprobaste «Sincronizar todo». Revísala en «Sincronizar todo».</string>
+    <string name="sync_all_unreadable">No se pudo sincronizar. Ábrela para comprobarla.</string>
+    <string name="sync_all_busy">Ya hay otra sincronización en curso. No se inició nada.</string>
+    <string name="sync_all_failed">No se pudo ejecutar «Sincronizar todo». Abre GitSync.md e inténtalo de nuevo.</string>
+    <string name="sync_all_stopped">Detenido. Las bóvedas ya sincronizadas siguen sincronizadas.</string>
+    <string name="sync_all_without_asking">Sin preguntar cada vez</string>
+    <string name="sync_all_launcher">Ejecutar desde el acceso directo de inicio</string>
+    <string name="sync_all_launcher_sub">Mantén pulsado el icono de GitSync.md y toca «Sincronizar todo»</string>
+    <string name="sync_all_launcher_changed">Tus bóvedas cambiaron desde que aprobaste el acceso directo de inicio. Las bóvedas que cambiaron se omiten hasta que vuelvas a aprobarlo.</string>
+    <string name="sync_all_approve_again">Aprobar de nuevo</string>
+    <string name="sync_all_approve">Aprobar</string>
+    <string name="sync_all_launcher_consent">Cada toque en «Sincronizar todo» en la pantalla de inicio hace pull de las bóvedas indicadas aquí, hace commit de todos los cambios y los sube con push, sin volver a preguntar. Las bóvedas nuevas y aquellas cuya rama, conexión o cuenta cambie se omiten hasta que vuelvas a aprobarlo. Puedes desactivarlo aquí en cualquier momento.</string>
+    <string name="sync_all_link_create">Crear enlace para apps de automatización</string>
+    <string name="sync_all_link_consent">Cualquiera que tenga este enlace puede hacer pull de las bóvedas indicadas aquí, hacer commit de todos los cambios y hacer push sin preguntarte, siempre con este mensaje de commit. Las bóvedas nuevas y aquellas cuya rama, conexión o cuenta cambie se omiten. Mantén el enlace privado. Puedes revocarlo aquí.</string>
+    <string name="sync_all_message_used">Hace commit con «%1$s».</string>
+    <string name="sync_all_shortcuts_title">Sincronizar todo, sin abrir la aplicación</string>
+    <string name="sync_all_shortcuts_sub">Acceso directo de inicio y enlaces de apps</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">सभी सिंक करें</string>
+    <string name="sync_all_scope">हर वॉल्ट को पुल करता है, उसके सभी बदलाव कमिट करता है, फिर पुश करता है। कॉन्फ़्लिक्ट वाला वॉल्ट छोड़ दिया जाता है और बाकी जारी रहते हैं।</string>
+    <string name="sync_all_request_scope">किसी दूसरे ऐप या लिंक ने आपके सभी वॉल्ट सिंक करने को कहा है। इस एक बार की अनुमति देने से पहले देख लें कि यह क्या करेगा।</string>
+    <string name="sync_all_request_invalid">यह अनुरोध नहीं चलाया जा सकता। “सभी सिंक करें” में repo मान नहीं दिया जा सकता।</string>
+    <string name="sync_all_vaults">वॉल्ट</string>
+    <string name="sync_all_none">अभी सिंक करने के लिए कोई वॉल्ट नहीं है। पहले एक वॉल्ट जोड़ें।</string>
+    <string name="sync_all_run">अभी सभी सिंक करें</string>
+    <string name="sync_all_running">सिंक हो रहा है</string>
+    <string name="sync_all_stop">सिंक रोकें</string>
+    <string name="sync_all_starting">शुरू हो रहा है</string>
+    <string name="sync_all_progress">%2$d में से %1$d · %3$s</string>
+    <string name="sync_all_counts">सिंक हुए: %1$d · कोई बदलाव नहीं: %2$d · ध्यान देना ज़रूरी: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">सिंक करने के लिए कुछ नहीं</string>
+    <string name="sync_all_not_approved">“सभी सिंक करें” को मंज़ूरी देने के बाद जोड़ा या बदला गया। “सभी सिंक करें” में इसकी समीक्षा करें।</string>
+    <string name="sync_all_unreadable">सिंक नहीं हो सका। जाँचने के लिए इसे खोलें।</string>
+    <string name="sync_all_busy">एक और सिंक पहले से चल रहा है। कुछ भी शुरू नहीं किया गया।</string>
+    <string name="sync_all_failed">“सभी सिंक करें” नहीं चल सका। GitSync.md खोलें और फिर कोशिश करें।</string>
+    <string name="sync_all_stopped">रोक दिया गया। जो वॉल्ट सिंक हो चुके हैं, वे सिंक रहेंगे।</string>
+    <string name="sync_all_without_asking">हर बार पूछे बिना</string>
+    <string name="sync_all_launcher">होम स्क्रीन शॉर्टकट से चलाएँ</string>
+    <string name="sync_all_launcher_sub">GitSync.md आइकन को दबाकर रखें, फिर “सभी सिंक करें” पर टैप करें</string>
+    <string name="sync_all_launcher_changed">होम स्क्रीन शॉर्टकट को मंज़ूरी देने के बाद आपके वॉल्ट बदल गए हैं। बदले हुए वॉल्ट तब तक छोड़े जाएँगे जब तक आप दोबारा मंज़ूरी नहीं देते।</string>
+    <string name="sync_all_approve_again">दोबारा मंज़ूरी दें</string>
+    <string name="sync_all_approve">मंज़ूरी दें</string>
+    <string name="sync_all_launcher_consent">होम स्क्रीन पर “सभी सिंक करें” पर हर टैप यहाँ दिए गए वॉल्ट को पुल करता है, सभी बदलाव कमिट करता है और पुश करता है, दोबारा पूछे बिना। नए वॉल्ट और वे वॉल्ट जिनकी ब्रांच, कनेक्शन या खाता बदलता है, तब तक छोड़े जाते हैं जब तक आप दोबारा मंज़ूरी नहीं देते। इसे यहाँ कभी भी बंद करें।</string>
+    <string name="sync_all_link_create">ऑटोमेशन ऐप के लिए लिंक बनाएँ</string>
+    <string name="sync_all_link_consent">जिसके पास यह लिंक है, वह आपसे पूछे बिना यहाँ दिए गए वॉल्ट को पुल कर सकता है, सभी बदलाव कमिट कर सकता है और पुश कर सकता है, हमेशा इसी कमिट संदेश के साथ। नए वॉल्ट और वे वॉल्ट जिनकी ब्रांच, कनेक्शन या खाता बदलता है, छोड़ दिए जाते हैं। लिंक को निजी रखें। आप इसे यहाँ रद्द कर सकते हैं।</string>
+    <string name="sync_all_message_used">“%1$s” संदेश के साथ कमिट करता है।</string>
+    <string name="sync_all_shortcuts_title">“सभी सिंक करें”, ऐप खोले बिना</string>
+    <string name="sync_all_shortcuts_sub">होम स्क्रीन शॉर्टकट और ऐप लिंक</string>
+</resources>

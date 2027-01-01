@@ -1,0 +1,90 @@
+# Issue #574, Android: the approved launcher shortcut. After "Run from the launcher shortcut" is approved, Sync all in the
+# icon's long-press menu runs without opening the app, posts a summary notification with the counts, and tapping that
+# notification opens the vault that needs attention.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, freshly or not, English locale, and Pixel
+# Launcher as the home app (emulator images with Google APIs). The debug-only link syncmd://qa-fixture/sync-all
+# (debug/QaFixtures.kt) finishes onboarding, registers three app-owned vaults with on-device remotes, and clears saved
+# approvals and old notifications, so the summary seen here can only come from this run.
+# Side effects: replaces the debug app's vault list and its sample workspaces, grants it the notification permission,
+# and leaves the launcher shortcut approved for the sample vaults until the fixture link runs again.
+# Coordinate exceptions: the swipes that open the app drawer and the notification shade. They are system gestures
+# without a control to target. Each is repeated only while the drawer or shade is still closed. Dialogs, launcher
+# and notification rows have no app ids, so they are found by text.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/sync-all
+  - await: { visible: { id: vault-tab-files }, timeout: 30000 }
+  - await: { idle: true }
+  - echo: Approve the launcher shortcut on the Sync all screen
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: open-settings }, timeout: 15000 }
+  - tap: { id: open-settings }
+  - scroll-to: { target: { id: settings-shortcuts } }
+  - tap: { id: settings-shortcuts }
+  - scroll-to: { target: { id: shortcuts-open-sync-all } }
+  - tap: { id: shortcuts-open-sync-all }
+  - await: { visible: { id: sync-all-run }, timeout: 15000 }
+  - scroll-to: { target: { id: sync-all-launcher } }
+  - assert: { visible: { id: sync-all-launcher, checked: false } }
+  - tap: { id: sync-all-launcher }
+  - await: { visible: { text: { equals: Approve } }, timeout: 10000 }
+  - tap: { text: { equals: Approve } }
+  - when: { visible: { id: permission_allow_button } }
+    steps:
+      - tap: { id: permission_allow_button }
+  - await: { visible: { id: sync-all-launcher, checked: true }, timeout: 10000 }
+  - echo: Run it from the icon's long-press menu in the app drawer
+  - tool: button
+    args:
+      button: home
+  - await: { hidden: { id: sync-all-launcher }, timeout: 10000 }
+  - await: { visible: { id: search_container_hotseat }, timeout: 30000 }
+  - await: { idle: true, stableFor: 1000 }
+  - swipe: { from: { x: 0.5, y: 0.55 }, to: { x: 0.5, y: 0.1 }, duration: 300 }
+  - await: { idle: true }
+  - echo: A launcher that is still busy, as after a fresh boot, can ignore the swipe. Repeat it only while the drawer is closed
+  - when: { hidden: { id: apps_list_view } }
+    steps:
+      - await: { idle: true, stableFor: 1000 }
+      - swipe: { from: { x: 0.5, y: 0.55 }, to: { x: 0.5, y: 0.1 }, duration: 300 }
+  - await: { idle: true }
+  - when: { hidden: { id: apps_list_view } }
+    steps:
+      - await: { idle: true, stableFor: 1000 }
+      - swipe: { from: { x: 0.5, y: 0.55 }, to: { x: 0.5, y: 0.1 }, duration: 300 }
+  - await: { visible: { id: apps_list_view }, timeout: 10000 }
+  - scroll-to: { target: { text: GitSync.md, within: { id: apps_list_view } } }
+  - long-press: { on: { text: GitSync.md, within: { id: apps_list_view } }, duration: 1000 }
+  - await: { visible: { id: bubble_text, text: Sync all }, timeout: 10000 }
+  - tap: { id: bubble_text, text: Sync all }
+  - echo: The summary arrives while the launcher stays in front. Pixel Launcher closes its menu only when an app window opens
+  - swipe: { from: { x: 0.5, y: 0.0 }, to: { x: 0.5, y: 0.6 }, duration: 300 }
+  - await: { idle: true }
+  - when: { hidden: { id: notification_stack_scroller } }
+    steps:
+      - swipe: { from: { x: 0.5, y: 0.0 }, to: { x: 0.5, y: 0.6 }, duration: 300 }
+  - await: { visible: { text: "Synced: 1 · Unchanged: 1 · Needs attention: 1" }, timeout: 60000 }
+  - tool: button
+    args:
+      button: back
+  - await: { hidden: { text: "Synced: 1 · Unchanged: 1 · Needs attention: 1" }, timeout: 10000 }
+  - assert: { visible: { id: bubble_text, text: Sync all } }
+  - assert: { hidden: { id: sync-all-screen } }
+  - assert: { hidden: { id: vault-title } }
+  - echo: Tapping the summary opens the conflicted vault
+  - swipe: { from: { x: 0.5, y: 0.0 }, to: { x: 0.5, y: 0.6 }, duration: 300 }
+  - await: { idle: true }
+  - when: { hidden: { id: notification_stack_scroller } }
+    steps:
+      - swipe: { from: { x: 0.5, y: 0.0 }, to: { x: 0.5, y: 0.6 }, duration: 300 }
+  - await: { visible: { text: "Synced: 1 · Unchanged: 1 · Needs attention: 1" }, timeout: 10000 }
+  - tap: { text: "Synced: 1 · Unchanged: 1 · Needs attention: 1" }
+  - await: { visible: { id: vault-resolve }, timeout: 15000 }
+  - assert: { text: { in: { id: vault-title }, equals: Conflicted notes } }

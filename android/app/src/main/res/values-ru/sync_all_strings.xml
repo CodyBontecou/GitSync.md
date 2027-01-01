@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Синхронизировать все</string>
+    <string name="sync_all_scope">Выполняет pull каждого хранилища, создаёт коммит со всеми его изменениями, затем выполняет push. Хранилище с конфликтами пропускается, остальные продолжаются.</string>
+    <string name="sync_all_request_scope">Другое приложение или ссылка запрашивает синхронизацию всех ваших хранилищ. Проверьте, что будет сделано, прежде чем разрешить этот один запуск.</string>
+    <string name="sync_all_request_invalid">Этот запрос нельзя выполнить. «Синхронизировать все» не принимает значение repo.</string>
+    <string name="sync_all_vaults">Хранилища</string>
+    <string name="sync_all_none">Пока нет хранилищ для синхронизации. Сначала добавьте хранилище.</string>
+    <string name="sync_all_run">Синхронизировать все сейчас</string>
+    <string name="sync_all_running">Синхронизация</string>
+    <string name="sync_all_stop">Остановить синхронизацию</string>
+    <string name="sync_all_starting">Запуск</string>
+    <string name="sync_all_progress">%1$d из %2$d · %3$s</string>
+    <string name="sync_all_counts">Синхронизировано: %1$d · Без изменений: %2$d · Требуют внимания: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Нечего синхронизировать</string>
+    <string name="sync_all_not_approved">Добавлено или изменено после того, как вы одобрили «Синхронизировать все». Проверьте его на экране «Синхронизировать все».</string>
+    <string name="sync_all_unreadable">Не удалось синхронизировать. Откройте хранилище и проверьте.</string>
+    <string name="sync_all_busy">Уже выполняется другая синхронизация. Ничего не запущено.</string>
+    <string name="sync_all_failed">Не удалось выполнить «Синхронизировать все». Откройте GitSync.md и повторите попытку.</string>
+    <string name="sync_all_stopped">Остановлено. Уже синхронизированные хранилища остаются синхронизированными.</string>
+    <string name="sync_all_without_asking">Без запроса каждый раз</string>
+    <string name="sync_all_launcher">Запускать с ярлыка главного экрана</string>
+    <string name="sync_all_launcher_sub">Нажмите и удерживайте значок GitSync.md, затем нажмите «Синхронизировать все»</string>
+    <string name="sync_all_launcher_changed">Ваши хранилища изменились после того, как вы одобрили ярлык главного экрана. Изменившиеся хранилища пропускаются, пока вы не одобрите снова.</string>
+    <string name="sync_all_approve_again">Одобрить снова</string>
+    <string name="sync_all_approve">Одобрить</string>
+    <string name="sync_all_launcher_consent">Каждое нажатие «Синхронизировать все» на главном экране выполняет pull перечисленных здесь хранилищ, создаёт коммит со всеми изменениями и выполняет push без повторного запроса. Новые хранилища и хранилища, у которых изменились ветка, подключение или учётная запись, пропускаются, пока вы не одобрите снова. Это можно отключить здесь в любой момент.</string>
+    <string name="sync_all_link_create">Создать ссылку для приложений автоматизации</string>
+    <string name="sync_all_link_consent">Любой, у кого есть эта ссылка, может без вашего подтверждения выполнить pull перечисленных здесь хранилищ, создать коммит со всеми изменениями и выполнить push, всегда с этим сообщением коммита. Новые хранилища и хранилища, у которых изменились ветка, подключение или учётная запись, пропускаются. Держите ссылку в секрете. Её можно отозвать здесь.</string>
+    <string name="sync_all_message_used">Сообщение коммита: «%1$s».</string>
+    <string name="sync_all_shortcuts_title">Синхронизировать все без открытия приложения</string>
+    <string name="sync_all_shortcuts_sub">Ярлык главного экрана и ссылки для приложений</string>
+</resources>

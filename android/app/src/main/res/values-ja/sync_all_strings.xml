@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">すべて同期</string>
+    <string name="sync_all_scope">各保管庫をプルし、すべての変更をコミットしてからプッシュします。コンフリクトのある保管庫はスキップされ、ほかは続行します。</string>
+    <string name="sync_all_request_scope">別のアプリまたはリンクが、すべての保管庫の同期を要求しました。この 1 回の実行を許可する前に、内容を確認してください。</string>
+    <string name="sync_all_request_invalid">このリクエストは実行できません。「すべて同期」では repo の値を指定できません。</string>
+    <string name="sync_all_vaults">保管庫</string>
+    <string name="sync_all_none">同期する保管庫がまだありません。まず保管庫を追加してください。</string>
+    <string name="sync_all_run">今すぐすべて同期</string>
+    <string name="sync_all_running">同期中</string>
+    <string name="sync_all_stop">同期を停止</string>
+    <string name="sync_all_starting">開始中</string>
+    <string name="sync_all_progress">%1$d/%2$d · %3$s</string>
+    <string name="sync_all_counts">同期済み: %1$d · 変更なし: %2$d · 要確認: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">同期するものなし</string>
+    <string name="sync_all_not_approved">「すべて同期」を承認した後に追加または変更されました。「すべて同期」で確認してください。</string>
+    <string name="sync_all_unreadable">同期できませんでした。開いて確認してください。</string>
+    <string name="sync_all_busy">別の同期がすでに実行中です。何も開始していません。</string>
+    <string name="sync_all_failed">「すべて同期」を実行できませんでした。GitSync.md を開いてもう一度お試しください。</string>
+    <string name="sync_all_stopped">停止しました。同期済みの保管庫はそのままです。</string>
+    <string name="sync_all_without_asking">毎回確認せずに実行</string>
+    <string name="sync_all_launcher">ホーム画面のショートカットから実行</string>
+    <string name="sync_all_launcher_sub">GitSync.md のアイコンを長押しして「すべて同期」をタップ</string>
+    <string name="sync_all_launcher_changed">ホーム画面のショートカットを承認した後に、保管庫が変更されました。変更された保管庫は、もう一度承認するまでスキップされます。</string>
+    <string name="sync_all_approve_again">もう一度承認</string>
+    <string name="sync_all_approve">承認</string>
+    <string name="sync_all_launcher_consent">ホーム画面で「すべて同期」をタップするたびに、ここに表示された保管庫をプルし、すべての変更をコミットしてプッシュします。再確認はありません。新しい保管庫や、ブランチ、接続、アカウントが変わった保管庫は、もう一度承認するまでスキップされます。ここでいつでもオフにできます。</string>
+    <string name="sync_all_link_create">自動化アプリ用のリンクを作成</string>
+    <string name="sync_all_link_consent">このリンクを持つ人は誰でも、確認なしに、ここに表示された保管庫をプルし、すべての変更をコミットしてプッシュできます。コミットメッセージは常にこのメッセージになります。新しい保管庫や、ブランチ、接続、アカウントが変わった保管庫はスキップされます。リンクは非公開にしてください。ここで取り消せます。</string>
+    <string name="sync_all_message_used">「%1$s」でコミットします。</string>
+    <string name="sync_all_shortcuts_title">アプリを開かずに「すべて同期」</string>
+    <string name="sync_all_shortcuts_sub">ホーム画面のショートカットとアプリ用リンク</string>
+</resources>

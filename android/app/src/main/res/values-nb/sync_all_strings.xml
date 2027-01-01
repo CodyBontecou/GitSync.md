@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Synkroniser alle</string>
+    <string name="sync_all_scope">Gjør pull på hvert hvelv, committer alle endringer i det og pusher deretter. Et hvelv med konflikter hoppes over, og de andre fortsetter.</string>
+    <string name="sync_all_request_scope">En annen app eller en lenke har bedt om å synkronisere alle hvelvene dine. Se hva som vil skje før du tillater denne ene kjøringen.</string>
+    <string name="sync_all_request_invalid">Denne forespørselen kan ikke kjøres. Synkroniser alle godtar ingen repo-verdi.</string>
+    <string name="sync_all_vaults">Hvelv</string>
+    <string name="sync_all_none">Ingen hvelv å synkronisere ennå. Legg til et hvelv først.</string>
+    <string name="sync_all_run">Synkroniser alle nå</string>
+    <string name="sync_all_running">Synkroniserer</string>
+    <string name="sync_all_stop">Stopp synkronisering</string>
+    <string name="sync_all_starting">Starter</string>
+    <string name="sync_all_progress">%1$d av %2$d · %3$s</string>
+    <string name="sync_all_counts">Synkronisert: %1$d · Uendret: %2$d · Trenger tilsyn: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Ingenting å synkronisere</string>
+    <string name="sync_all_not_approved">Lagt til eller endret siden du godkjente Synkroniser alle. Se gjennom det i Synkroniser alle.</string>
+    <string name="sync_all_unreadable">Kunne ikke synkroniseres. Åpne det for å sjekke.</string>
+    <string name="sync_all_busy">En annen synkronisering kjører allerede. Ingenting ble startet.</string>
+    <string name="sync_all_failed">Synkroniser alle kunne ikke kjøre. Åpne GitSync.md og prøv igjen.</string>
+    <string name="sync_all_stopped">Stoppet. Hvelv som allerede er synkronisert, forblir synkronisert.</string>
+    <string name="sync_all_without_asking">Uten å spørre hver gang</string>
+    <string name="sync_all_launcher">Kjør fra snarveien på startskjermen</string>
+    <string name="sync_all_launcher_sub">Trykk lenge på GitSync.md-ikonet, og trykk deretter på Synkroniser alle</string>
+    <string name="sync_all_launcher_changed">Hvelvene dine er endret siden du godkjente snarveien på startskjermen. Endrede hvelv hoppes over til du godkjenner på nytt.</string>
+    <string name="sync_all_approve_again">Godkjenn på nytt</string>
+    <string name="sync_all_approve">Godkjenn</string>
+    <string name="sync_all_launcher_consent">Hvert trykk på Synkroniser alle på startskjermen gjør pull på hvelvene som er oppført her, committer alle endringer og pusher uten å spørre igjen. Nye hvelv og hvelv der grenen, tilkoblingen eller kontoen endres, hoppes over til du godkjenner på nytt. Du kan slå dette av her når som helst.</string>
+    <string name="sync_all_link_create">Opprett lenke for automatiseringsapper</string>
+    <string name="sync_all_link_consent">Alle med denne lenken kan gjøre pull på hvelvene som er oppført her, committe alle endringer og pushe uten å spørre deg, alltid med denne commit-meldingen. Nye hvelv og hvelv der grenen, tilkoblingen eller kontoen endres, hoppes over. Hold lenken privat. Du kan tilbakekalle den her.</string>
+    <string name="sync_all_message_used">Committer med «%1$s».</string>
+    <string name="sync_all_shortcuts_title">Synkroniser alle, uten å åpne appen</string>
+    <string name="sync_all_shortcuts_sub">Snarvei på startskjermen og applenker</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Синхронізувати все</string>
+    <string name="sync_all_scope">Виконує pull кожного сховища, створює коміт з усіма його змінами, а потім виконує push. Сховище з конфліктами пропускається, решта продовжується.</string>
+    <string name="sync_all_request_scope">Інший застосунок або посилання просить синхронізувати всі ваші сховища. Перегляньте, що буде зроблено, перш ніж дозволити цей один запуск.</string>
+    <string name="sync_all_request_invalid">Цей запит не можна виконати. «Синхронізувати все» не приймає значення repo.</string>
+    <string name="sync_all_vaults">Сховища</string>
+    <string name="sync_all_none">Ще немає сховищ для синхронізації. Спершу додайте сховище.</string>
+    <string name="sync_all_run">Синхронізувати все зараз</string>
+    <string name="sync_all_running">Синхронізація</string>
+    <string name="sync_all_stop">Зупинити синхронізацію</string>
+    <string name="sync_all_starting">Запуск</string>
+    <string name="sync_all_progress">%1$d з %2$d · %3$s</string>
+    <string name="sync_all_counts">Синхронізовано: %1$d · Без змін: %2$d · Потребують уваги: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Нічого синхронізувати</string>
+    <string name="sync_all_not_approved">Додано або змінено після того, як ви схвалили «Синхронізувати все». Перегляньте його на екрані «Синхронізувати все».</string>
+    <string name="sync_all_unreadable">Не вдалося синхронізувати. Відкрийте сховище, щоб перевірити.</string>
+    <string name="sync_all_busy">Уже виконується інша синхронізація. Нічого не запущено.</string>
+    <string name="sync_all_failed">Не вдалося виконати «Синхронізувати все». Відкрийте GitSync.md і спробуйте ще раз.</string>
+    <string name="sync_all_stopped">Зупинено. Уже синхронізовані сховища залишаються синхронізованими.</string>
+    <string name="sync_all_without_asking">Без запиту щоразу</string>
+    <string name="sync_all_launcher">Запускати з ярлика головного екрана</string>
+    <string name="sync_all_launcher_sub">Натисніть і утримуйте значок GitSync.md, потім торкніться «Синхронізувати все»</string>
+    <string name="sync_all_launcher_changed">Ваші сховища змінилися після того, як ви схвалили ярлик головного екрана. Змінені сховища пропускаються, доки ви не схвалите знову.</string>
+    <string name="sync_all_approve_again">Схвалити знову</string>
+    <string name="sync_all_approve">Схвалити</string>
+    <string name="sync_all_launcher_consent">Кожен дотик до «Синхронізувати все» на головному екрані виконує pull перелічених тут сховищ, створює коміт з усіма змінами та виконує push без повторного запиту. Нові сховища та сховища, у яких змінилися гілка, з’єднання або обліковий запис, пропускаються, доки ви не схвалите знову. Це можна вимкнути тут будь-коли.</string>
+    <string name="sync_all_link_create">Створити посилання для застосунків автоматизації</string>
+    <string name="sync_all_link_consent">Будь-хто з цим посиланням може без вашого підтвердження виконати pull перелічених тут сховищ, створити коміт з усіма змінами та виконати push, завжди з цим повідомленням коміту. Нові сховища та сховища, у яких змінилися гілка, з’єднання або обліковий запис, пропускаються. Тримайте посилання в таємниці. Його можна відкликати тут.</string>
+    <string name="sync_all_message_used">Повідомлення коміту: «%1$s».</string>
+    <string name="sync_all_shortcuts_title">Синхронізувати все без відкриття застосунку</string>
+    <string name="sync_all_shortcuts_sub">Ярлик головного екрана та посилання для застосунків</string>
+</resources>

@@ -120,6 +120,20 @@ object SampleQaFixtures {
         Git.open(working).use { git -> File(working, ".git/MERGE_HEAD").writeText(git.repository.resolve("HEAD").name + "\n") }
     }
 
+    /** Issue #574: leaves README.md with an unresolved merge between two local branches. */
+    fun markConflicted(working: File) {
+        Git.open(working).use { git ->
+            val author = org.eclipse.jgit.lib.PersonIdent("QA", "qa@example.invalid")
+            fun commit(text: String) {
+                File(working, "README.md").writeText(text); git.add().addFilepattern("README.md").call()
+                git.commit().setMessage(text.trim()).setAuthor(author).setCommitter(author).setSign(false).call()
+            }
+            git.checkout().setCreateBranch(true).setName("other").call(); commit("Theirs\n")
+            git.checkout().setName("main").call(); commit("Ours\n")
+            git.merge().include(git.repository.resolve("other")).call()
+        }
+    }
+
     /** Obsidian connection QA: a one-commit repository whose origin is a GitHub URL (never contacted). */
     fun createObsidianVault(root: File, remote: String) {
         Git.init().setDirectory(root).setInitialBranch("main").call().use { git ->
