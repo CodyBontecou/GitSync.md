@@ -36,6 +36,16 @@ object ServiceModule {
 
     @Provides
     @Singleton
+    fun provideSyncAll(runner: com.bontecou.syncmd.services.automation.RepositoryActionRunner,
+        auth: com.bontecou.syncmd.services.github.GitHubAuthManager,
+        credentials: com.bontecou.syncmd.security.RepositoryCredentialStore,
+        @dagger.hilt.android.qualifiers.ApplicationContext context: android.content.Context) =
+        com.bontecou.syncmd.services.automation.SyncAllRunner(runner,
+            com.bontecou.syncmd.automation.PullAllCatalog(context)::snapshot,
+            { path -> com.bontecou.syncmd.automation.RepositoryShortcutService.accountBinding(path, auth, credentials) })
+
+    @Provides
+    @Singleton
     fun provideRepositoryActions(diff: DiffRepository, pull: PullRepository, remote: RemoteRepository,
         authors: com.bontecou.syncmd.security.RepositoryAuthors,
         auth: com.bontecou.syncmd.services.github.GitHubAuthManager,

@@ -17,4 +17,5 @@ internal val RepositoryFileIssue.resourceId: Int
         RepositoryFileIssue.TOO_LARGE -> R.string.file_issue_too_large
         RepositoryFileIssue.BINARY -> R.string.file_issue_binary
         RepositoryFileIssue.NOT_UTF8 -> R.string.file_issue_not_utf8
+        RepositoryFileIssue.NESTED_REPOSITORY -> R.string.file_issue_nested_repository
     }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Nem kötelező. Egy GitHub-push felébresztheti az appot.</string>
+    <string name="push_setup_done">A Background Sync be van kapcsolva</string>
+    <string name="push_setup_title">Csatlakoztassa egyszer a GitHubot a Push Sync-hez</string>
+    <string name="push_setup_body">Kapjon jelzést, amint a GitHub változik, hogy a pull azonnal indulhasson.</string>
+    <string name="push_setup_privacy">Megnyílik a GitHub, ahol kiválaszthatja a tárolókat. A közvetítőnk a tárolók nevét, a GitHub-fiók adatait és egy értesítési tokent tárol, a fájljait és Git-hitelesítő adatait soha.</string>
+    <string name="push_setup_later">Később is csatlakoztathatja a Beállításokban.</string>
+</resources>

@@ -18,8 +18,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -93,6 +93,7 @@ import com.bontecou.syncmd.ui.theme.M3TextField
 import com.bontecou.syncmd.ui.theme.M3Tone
 import com.bontecou.syncmd.ui.theme.M3Type
 import com.bontecou.syncmd.ui.theme.SyncMdTheme
+import com.bontecou.syncmd.ui.theme.m3GroupedItem
 import com.bontecou.syncmd.ui.theme.m3Gutter
 import com.bontecou.syncmd.ui.util.FilesAppLauncher
 import com.bontecou.syncmd.ui.util.RepositorySelection
@@ -412,19 +413,15 @@ private fun VaultContent(
         VaultTopBar(ui, if (showBack) onNavigateBack else null, onPull, onOpenVaultSettings,
             onOpenInFiles, onCopyUrl, onOpenConnection, onEditAuthor, onMoveRepository)
 
-        // A plain scrolling column (not lazy): the vault page is a handful of cards, and every
-        // card (including the latest commit at the bottom) stays in the semantics tree.
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .weight(1f)
-                .testTag(if (!ui.isLoading && status != null) "vault-ready" else "vault-loading")
-                .verticalScroll(rememberScrollState())
-                .padding(bottom = 32.dp),
-        ) {
-            if (!ui.hasRepository) {
-                VaultNoRepository()
-            } else {
+        val steady = ui.hasRepository && run?.running != true && rejected == null
+        val changes = remember(status?.allChanges) { status?.allChanges.orEmpty().sortedBy { it.filePath } }
+        // An interrupted update or a first import can change thousands of files, and building every
+        // row at once ran the app out of memory. A short list is one item with the cards around it,
+        // so all of the page (including the latest commit) stays in the semantics tree.
+        val longList = steady && changes.size > LONG_CHANGE_LIST
+        val top: @Composable () -> Unit = {
+            if (!ui.hasRepository) VaultNoRepository()
+            else {
                 VaultIdentity(ui.displayName, ui.owner)
                 when {
                     run != null && run.running -> VaultSyncingSection(run, onCancelSync)
@@ -433,12 +430,33 @@ private fun VaultContent(
                     else -> {
                         VaultStateHero(ui, onOpenGit, onPull, onCommit ?: onOpenGit, onPush, onPullThenPush, onOpenConflicts)
                         VaultNotices(ui, onDismissError, onDismissAttention, onResolveLocalChanges, onDismissLocalChanges, onDismissSync, onFinishUpdate, onUndoCommit, onViewHistory = { onSelectTab(VaultTab.HISTORY) })
-                        if (status != null) {
-                            VaultChanges(status.allChanges, ui.overview?.lineCounts.orEmpty(), onOpenDiff, selectedFile, onOpenFileConflict, onStopTracking)
-                            VaultLatestCommit(status, ui.overview, onOpen = { onSelectTab(VaultTab.HISTORY) })
-                            if (ui.showDebugInfo) VaultDebugInfo(ui.repositoryPath, status)
-                        }
                     }
+                }
+            }
+        }
+        val bottom: @Composable () -> Unit = {
+            if (steady && status != null) {
+                VaultLatestCommit(status, ui.overview, onOpen = { onSelectTab(VaultTab.HISTORY) })
+                if (ui.showDebugInfo) VaultDebugInfo(ui.repositoryPath, status)
+            }
+        }
+        val counts = ui.overview?.lineCounts.orEmpty()
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .weight(1f)
+                .testTag(if (!ui.isLoading && status != null) "vault-ready" else "vault-loading"),
+            contentPadding = PaddingValues(bottom = 32.dp),
+        ) {
+            if (longList) {
+                item { Column { top() } }
+                longChangeList(changes, counts, onOpenDiff, selectedFile, onOpenFileConflict, onStopTracking)
+                item { Column { bottom() } }
+            } else item {
+                Column {
+                    top()
+                    if (steady && status != null) VaultChanges(changes, counts, onOpenDiff, selectedFile, onOpenFileConflict, onStopTracking)
+                    bottom()
                 }
             }
         }
@@ -701,23 +719,46 @@ private fun VaultNoRepository() {
 
 // ─── Changes ────────────────────────────────────────────────────────────────
 
+/** Above this many changed files, the Changes list builds only the rows near the screen. */
+internal const val LONG_CHANGE_LIST = 50
+
+@Composable
+private fun ChangesLabel(count: Int, modifier: Modifier = Modifier) = M3SectionLabel(stringResource(R.string.ui_changes_bbd4b6a8), modifier,
+    count = count.takeIf { it > 0 }?.toString(), trailing = if (count > 0) stringResource(R.string.vault_m3_tap_for_diff) else null)
+
+/** [VaultChanges] as separate lazy items that still read as one card. */
+private fun LazyListScope.longChangeList(changes: List<GitStatusEntry>, counts: Map<String, FileLineCount>, onOpenDiff: (String) -> Unit,
+    selectedFile: String?, onOpenConflict: (String) -> Unit, onStopTracking: ((String) -> Unit)?) {
+    item { ChangesLabel(changes.size, Modifier.testTag("vault-changes").padding(bottom = 8.dp)) }
+    items(changes.size) { index ->
+        Box(Modifier.m3Gutter().fillMaxWidth().m3GroupedItem(index, changes.size, M3.colors.cLow)) {
+            ChangeItem(changes[index], index, counts, onOpenDiff, selectedFile, onOpenConflict, onStopTracking)
+        }
+    }
+}
+
+@Composable
+private fun ChangeItem(entry: GitStatusEntry, index: Int, counts: Map<String, FileLineCount>, onOpenDiff: (String) -> Unit,
+    selectedFile: String?, onOpenConflict: (String) -> Unit, onStopTracking: ((String) -> Unit)?) =
+    ChangedFileRow(entry, counts[entry.filePath], divider = index > 0, selected = entry.filePath == selectedFile,
+        onClick = { if (entry.isConflicted) onOpenConflict(entry.filePath) else onOpenDiff(entry.filePath) },
+        onStopTracking = onStopTracking?.takeIf { com.bontecou.syncmd.ui.viewmodels.canStopTracking(entry) }?.let { { it(entry.filePath) } })
+
+/** [changes] in display order. */
 @Composable
 private fun VaultChanges(changes: List<GitStatusEntry>, counts: Map<String, FileLineCount>, onOpenDiff: (String) -> Unit, selectedFile: String? = null,
     onOpenConflict: (String) -> Unit = onOpenDiff, onStopTracking: ((String) -> Unit)? = null) {
     val c = M3.colors
     Column(Modifier.fillMaxWidth().testTag("vault-changes")) {
-        M3SectionLabel(stringResource(R.string.ui_changes_bbd4b6a8), count = changes.size.takeIf { it > 0 }?.toString(),
-            trailing = if (changes.isNotEmpty()) stringResource(R.string.vault_m3_tap_for_diff) else null)
+        ChangesLabel(changes.size)
         M3ListCard(Modifier.m3Gutter().padding(top = 8.dp)) {
             if (changes.isEmpty()) {
                 Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
                     Text(stringResource(R.string.tide_vault_no_changes_title), style = M3Type.body, color = c.on)
                     Text(stringResource(R.string.tide_vault_no_changes_body), style = M3Type.bodyMedium, color = c.onVar, modifier = Modifier.padding(top = 2.dp))
                 }
-            } else changes.sortedBy { it.filePath }.forEachIndexed { index, entry ->
-                ChangedFileRow(entry, counts[entry.filePath], divider = index > 0, selected = entry.filePath == selectedFile,
-                    onClick = { if (entry.isConflicted) onOpenConflict(entry.filePath) else onOpenDiff(entry.filePath) },
-                    onStopTracking = onStopTracking?.takeIf { com.bontecou.syncmd.ui.viewmodels.canStopTracking(entry) }?.let { { it(entry.filePath) } })
+            } else changes.forEachIndexed { index, entry ->
+                ChangeItem(entry, index, counts, onOpenDiff, selectedFile, onOpenConflict, onStopTracking)
             }
         }
     }

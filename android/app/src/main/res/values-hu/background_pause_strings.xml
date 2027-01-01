@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Az automatikus szinkronizálás szünetel</string>
+    <string name="background_paused_detail">A GitSync.md váratlanul leállt a legutóbbi automatikus szinkronizálás közben, ezért az automatikus szinkronizálás szünetel. Végezz kézzel pullt egy tárolón, hogy lásd, mi romlott el, majd folytasd az automatikus szinkronizálást, vagy kapcsold ki a Background Syncet.</string>
+    <string name="background_paused_resume">Automatikus szinkronizálás folytatása</string>
+    <string name="background_paused_turn_off">Background Sync kikapcsolása</string>
+</resources>

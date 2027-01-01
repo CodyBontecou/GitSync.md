@@ -186,14 +186,14 @@
         <p>More detail: <a href="/blog/clone-github-repository-iphone">clone a repository on iPhone</a>. Adding a vault needs the one-time unlock ($9.99 on the US App Store; local prices vary).</p>
 
         <h2 id="editor">Pick an editor on iOS</h2>
-        <h3>a) Obsidian mobile</h3>
+        <h3 id="a-obsidian-mobile">a) Obsidian mobile</h3>
         <p>Clone into <strong>On My iPhone/iPad → Obsidian</strong>, then in Obsidian's vault picker choose <strong>Open folder as vault</strong> and open the cloned folder. Foam and Obsidian both write links as <code>[[note-name]]</code>; Obsidian documents that format on its <a href="https://help.obsidian.md/links" target="_blank" rel="noopener">internal links page</a>. The folder steps are in <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a>.</p>
         <p><strong>What it costs:</strong> opening the workspace as a vault makes Obsidian write its own settings folder (<code>.obsidian/</code>) inside your Foam repository. Add <code>.obsidian/</code> to <code>.gitignore</code> if you don't want it in history, or commit it on purpose.</p>
-        <h3>b) Any Files-app editor, such as iA Writer</h3>
+        <h3 id="b-any-files-app-editor-such-as-ia-writer">b) Any Files-app editor, such as iA Writer</h3>
         <p>Clone into a local folder as above, then add that folder to the editor. For iA Writer, the steps are in <a href="/blog/ia-writer-git-sync-iphone">Sync iA Writer with Git on iPhone and iPad</a>. <strong>What it costs:</strong> iA Writer opens files, so it doesn't resolve Foam's links the way Obsidian does; we haven't checked how it handles <code>[[wikilinks]]</code>, so test one before you rely on it.</p>
 
         <h2 id="android">Android</h2>
-        <p>Install <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">GitSync.md for Android</a> and clone the repository into a shared-storage folder the editor can open. Then edit in Markor (<a href="/blog/markor-git-sync-android">Sync Markor notes with Git on Android</a>) or Obsidian (<a href="/blog/obsidian-git-android">Obsidian Git on Android</a>). Pull, edit, commit and push the same way as on iOS.</p>
+        <p>Install <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">GitSync.md for Android</a> and clone the repository into a shared-storage folder the editor can open. Then edit in Markor (<a href="/blog/markor-git-sync-android">Sync Markor notes with Git on Android</a>) or Obsidian (<a href="/blog/obsidian-git-android">Obsidian Git on Android</a>). Pull, edit, commit and push the same way as on iOS. To compare other Android apps, see <a href="/compare/best-git-client-android">Best Git clients for Android</a>.</p>
 
         <h2 id="routine">Daily routine on two devices</h2>
         <ol>
@@ -218,16 +218,16 @@
         <p><strong>GitHub Codespaces or github.dev in a mobile browser.</strong> The same recipe lists Codespaces. It runs VS Code in the browser, so it needs a connection, and Codespaces has <a href="https://docs.github.com/en/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces" target="_blank" rel="noopener">usage-based billing</a>. We haven't tested either route for this guide.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Does Foam have an iOS or Android app?</h3>
+        <h3 id="does-foam-have-an-ios-or-android-app">Does Foam have an iOS or Android app?</h3>
         <p>No. Foam's mobile recipe says no official app is planned, and the original request is still <a href="https://github.com/foambubble/foam/issues/63" target="_blank" rel="noopener">issue #63</a>. Use a Git client and a Markdown editor, as above.</p>
-        <h3>Can I use Obsidian and Foam on the same notes?</h3>
+        <h3 id="can-i-use-obsidian-and-foam-on-the-same-notes">Can I use Obsidian and Foam on the same notes?</h3>
         <p>On the phone, yes: Obsidian can open the cloned folder as a vault, and both tools use <code>[[note-name]]</code> links. Obsidian adds a <code>.obsidian/</code> folder, so decide whether to ignore it. Obsidian doesn't run Foam's commands or update Foam's link reference definitions.</p>
-        <h3>Do I need GitHub, or does GitLab or Codeberg work?</h3>
+        <h3 id="do-i-need-github-or-does-gitlab-or-codeberg-work">Do I need GitHub, or does GitLab or Codeberg work?</h3>
         <p>Any Git remote works with GitSync.md: GitHub, GitLab, Codeberg, Bitbucket or a self-hosted server. See the <a href="/blog/self-hosted-git-ssh-ios">SSH guide</a> for self-hosted servers.</p>
-        <h3>Will my phone edits break the Foam graph?</h3>
+        <h3 id="will-my-phone-edits-break-the-foam-graph">Will my phone edits break the Foam graph?</h3>
         <p>Editing note text won't. Broken links come from renames done outside VS Code, or from changes to <code>.vscode/</code> and <code>.foam/</code>; see the gotchas above. Keep link reference definitions off to avoid noisy diffs.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <ul>
             <li><a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a></li>

@@ -1,0 +1,42 @@
+# Issue #577, Android: when the app dies during an automatic sync, the next launch says "Automatic sync paused", the
+# Settings row says so too, and the Background Sync screen keeps automatic sync paused until Resume Automatic Sync.
+# The crash is real: the debug-only link syncmd://qa-fixture/demo-home?second=1&rules=1&crash=1 (debug/QaFixtures.kt)
+# finishes onboarding, includes two app-owned sample vaults in Background Sync (pull on), starts an automatic run's
+# marker and throws on the main thread. On API 30+ the next launch reads that crash from the system's exit records.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. Works on a fresh install and
+# after earlier runs. The open-url step is state setup, not navigation.
+# Side effects: replaces the debug app's saved vault list with sample vaults and resets its Background Sync settings;
+# the app crashes once. The seeded remote is a reserved address, so no pass reaches the network.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home?second=1&rules=1&crash=1
+  - echo: The app crashed. Start it again
+  - wait: 3000
+  - echo: On a repeated crash Android asks first and keeps the process until Close app; a force stop would hide the crash
+  - when: { visible: { text: Close app } }
+    steps:
+      - tap: { text: Close app }
+  - wait: 1000
+  - launch: com.bontecou.syncmd.debug
+  - await: { visible: { id: background-paused-notice }, timeout: 30000 }
+  - assert: { visible: { text: Automatic sync paused } }
+  - assert: { visible: { id: background-paused-turn-off } }
+  - echo: Not now keeps the pause
+  - tap: { id: background-paused-not-now }
+  - await: { hidden: { id: background-paused-notice }, timeout: 10000 }
+  - tap: { id: open-settings }
+  - await: { visible: { id: settings-background-sync }, timeout: 15000 }
+  - assert: { visible: { text: Automatic sync paused } }
+  - tap: { id: settings-background-sync }
+  - await: { visible: { id: background-paused }, timeout: 15000 }
+  - echo: The pull setting is kept
+  - assert: { visible: { id: background-pull, checked: true } }
+  - tap: { id: background-resume }
+  - await: { hidden: { id: background-paused }, timeout: 15000 }
+  - assert: { visible: { id: background-pull, checked: true } }

@@ -25,6 +25,7 @@ class BackgroundSyncTileService : TileService() {
 
     private fun render() {
         val configuration = runCatching { BackgroundSyncStore(this).read() }.getOrNull()
+        val paused = com.bontecou.syncmd.background.AutomaticSyncGuard(this).pause() != null
         qsTile?.apply {
             label = getString(R.string.tile_m3_background_sync)
             icon = Icon.createWithResource(this@BackgroundSyncTileService, R.drawable.ic_m3_sync)
@@ -33,7 +34,7 @@ class BackgroundSyncTileService : TileService() {
                 configuration.active -> Tile.STATE_ACTIVE
                 else -> Tile.STATE_INACTIVE
             }
-            if (Build.VERSION.SDK_INT >= 29) subtitle = configuration?.let { modes(this@BackgroundSyncTileService, it.pull && it.active, it.push && it.active) }
+            if (Build.VERSION.SDK_INT >= 29) subtitle = if (paused && configuration?.active == true) getString(R.string.background_paused) else configuration?.let { modes(this@BackgroundSyncTileService, it.pull && it.active, it.push && it.active) }
             updateTile()
         }
     }

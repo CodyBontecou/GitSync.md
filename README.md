@@ -28,7 +28,7 @@ GitSync.md clones GitHub repos directly to your iPhone or iPad using [libgit2](h
 - **Obsidian & automation** — `syncmd://x-callback-url` API (pull/push/sync/status with `message` param and optional result callbacks) plus Apple Shortcuts intents ("Pull All Repositories", "Pull Repository", "Push Repository", "Sync Repository", "Sync All Repositories", "Get Repository Status", "Open Repository" — all but Open Repository are configured not to request a foreground app launch).
 - **Obsidian Git connection preview** — The [GitSync.md Connect companion](obsidian-plugin/README.md) imports GitHub credentials after cloning through an encrypted vault handoff, with no second GitHub sign-in. Install and enable the companion and Obsidian Git in the vault once. Explicit reconnection renews credentials without recloning.
 - **One-tap pull buttons** — A Home Screen widget ("Pull All Repositories") and an iOS 18 Control Center control ("Pull All") trigger an explicit pull-only pass across cloned repositories. They work independently of automatic Background Sync and never publish local changes.
-- **Push Sync (optional)** — Opt in under Settings, connect the GitSync.md GitHub App once per personal account or organization, and choose all or selected repositories—no per-repository webhook setup or shared secret. A GitHub push produces a visible notification that also asks iOS to wake GitSync.md and reconcile the matching branch when Background Sync and automatic pull are enabled; separately consented publishing keeps the normal safety gates. If iOS suppresses that best-effort attempt, tapping performs an explicit pull-only fallback. The [Cloudflare relay](push-worker/) stores repository names, verified GitHub installation/account identifiers, and APNs registration data, but never file contents, credentials, or local paths.
+- **Push Sync (optional)** — Opt in under Settings, or right after turning on Background Sync on iPhone: connect the GitSync.md GitHub App once per personal account or organization, and choose all or selected repositories—no per-repository webhook setup or shared secret. A GitHub push produces a visible notification that also asks iOS to wake GitSync.md and reconcile the matching branch when Background Sync and automatic pull are enabled; separately consented publishing keeps the normal safety gates. If iOS suppresses that best-effort attempt, tapping performs an explicit pull-only fallback. The [Cloudflare relay](push-worker/) stores repository names, verified GitHub installation/account identifiers, and APNs registration data, but never file contents, credentials, or local paths.
 - **Private repo support** — Works with both public and private repositories.
 - **Localization** — Catalogs cover 26 languages. Newly added Background Sync publishing and safety text currently falls back to English until the outstanding human translations recorded in `localization/reports/catalog-audit.json` are reviewed.
 - **Diagnostics** — In-app debug log viewer (filter/share/copy), feedback email with diagnostics, and a privacy data-request flow.
@@ -148,6 +148,14 @@ Parameters: `repo` (required, vault folder name), `message` (optional, commit me
 | `status` | Read repository state | `branch`, `sha`, `changes` (count) |
 
 All success callbacks also receive `action=…&status=ok`; error callbacks receive `action=…&status=error&message=<localized error>`. Errors preserve completed-work metadata when applicable: an updated pull that later needs attention includes `sha` and `updated=true`, a saved-but-unpublished commit includes `sha` and `commit_saved=true`, and sync errors include `pull_updated`. Push staging tolerates external-editor rename/copy+delete timing by retrying staging passes before committing.
+
+On Android, `sync-all` pulls every vault, commits its local changes with `message`, then pushes:
+
+```
+syncmd://x-callback-url/sync-all[?message=<commit-message>&x-success=<url>&x-error=<url>]
+```
+
+It takes no `repo`. Both callbacks receive only the counts `synced`, `unchanged` and `attention`; a vault that needs attention (such as one with conflicts) is skipped while the others continue, and makes the reply an error. The link opens a review and runs nothing until you allow it. To run without asking each time, create an authorized link or approve the launcher shortcut in Settings → Widget & launcher shortcuts → Sync all.
 
 ### Shortcuts / App Intents
 

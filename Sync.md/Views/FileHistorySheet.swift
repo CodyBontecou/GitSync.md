@@ -1,12 +1,14 @@
 import SwiftUI
 
-/// Per-file git log: every commit that changed one path, newest first.
+/// Git log of one file or folder: every commit that changed the path, newest first.
 struct FileHistorySheet: View {
     @Environment(AppState.self) private var state
     @Environment(\.dismiss) private var dismiss
 
     let repoID: UUID
+    /// Repository-relative path, without a trailing slash (also for folders).
     let path: String
+    var isDirectory = false
 
     @State private var commits: [GitCommitSummary] = []
     @State private var isLoading = true
@@ -36,7 +38,9 @@ struct FileHistorySheet: View {
                 if isLoading {
                     ProgressView().tint(Tide.ink).frame(maxWidth: .infinity).padding(.top, 40)
                 } else if commits.isEmpty {
-                    Text(String(localized: "No commits touch this file yet."))
+                    Text(isDirectory
+                         ? String(localized: "No commits touch this folder yet.")
+                         : String(localized: "No commits touch this file yet."))
                         .font(TideFont.meta)
                         .foregroundStyle(Tide.inkFaint)
                         .frame(maxWidth: .infinity)

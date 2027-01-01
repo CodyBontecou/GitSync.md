@@ -60,7 +60,10 @@ struct SettingsView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack {
+            // Boxed on purpose. Unboxed, this view is a value of tens of KB that every
+            // modifier below copies onto the stack, which overflowed the iPhone's 1 MB
+            // main-thread stack in debug builds. SettingsViewSizeTests guards the size.
+            AnyView(ZStack {
                 Tide.paper.ignoresSafeArea()
 
                 ScrollView {
@@ -263,7 +266,7 @@ struct SettingsView: View {
                     .padding(.bottom, 30)
                 }
                 .scrollIndicators(.hidden)
-            }
+            })
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

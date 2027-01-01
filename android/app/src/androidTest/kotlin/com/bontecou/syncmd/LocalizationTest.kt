@@ -146,6 +146,23 @@ class LocalizationTest {
             }
         }
     }
+    /** The sentence and its item count are separate resources; this checks the text people see once they are combined. */
+    @Test fun folderDeletionConfirmationNamesTheFolderAndItemCountInEveryLanguage() {
+        val folder = "notes_日本語"
+        for (tag in expected.getJSONObject("locales").keys().asSequence().toList() + "en") {
+            val localized = context(tag)
+            for (count in listOf(1, 2, 5)) {
+                val items = localized.resources.getQuantityString(R.plurals.files_m3_items, count, count)
+                val number = String.format(Locale.forLanguageTag(tag), "%d", count)
+                for (message in listOf(R.string.files_m3_delete_folder_contents, R.string.files_m3_delete_folder_partial)) {
+                    val text = localized.getString(message, folder, items)
+                    assertTrue("Folder name: $tag / $count / $text", text.contains(folder))
+                    assertTrue("Item count: $tag / $count / $text", items.contains(number) && text.contains(items))
+                    if (tag != "en") assertNotEquals("English fallback: $tag", context("en").getString(message, folder, items), text)
+                }
+            }
+        }
+    }
     @Test fun correctedNavigationAndDestructiveCopyRetainsMeaningAndFilename() {
         for (tag in listOf("ar", "he")) {
             val back = context(tag).getString(R.string.ui_back_aceb696a)

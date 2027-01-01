@@ -71,6 +71,7 @@ object RepositoryOperationCoordinator {
                     lease.job = currentCoroutineContext()[Job]
                     canonical.forEach { accessCheck?.invoke(it) }
                     canonical.forEach { com.bontecou.syncmd.services.publication.FolderPublicationGate.check(it) }
+                    canonical.forEach(InterruptedPull::recover)
                     operation().also { currentCoroutineContext().ensureActive() }
                 }
             } finally {

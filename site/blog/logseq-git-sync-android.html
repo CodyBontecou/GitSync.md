@@ -162,7 +162,7 @@
         <p>Searches for this topic lead mostly to forum threads and community wikis. They describe three routes. Claims about other apps below come from the pages linked in the table; "not stated" means the page we checked doesn't say, not that the feature is missing.</p>
         <div class="comparison-scroll" role="region" aria-label="Compare Git options for Logseq on Android" tabindex="0"><table class="comparison-table"><thead><tr><th></th><th>Termux scripts</th><th>A general Git client (MGit and similar)</th><th>GitSync.md</th></tr></thead><tbody>
 <tr><td>Terminal needed</td><td>Yes: the <a href="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101" target="_blank" rel="noopener">Logseq-Git-Sync-101</a> wiki's Android route is shell scripts</td><td>No. MGit's <a href="https://f-droid.org/packages/com.manichord.mgit/" target="_blank" rel="noopener">F-Droid listing</a> describes cloning, pushing and pulling in an app</td><td>No</td></tr>
-<tr><td>SSH</td><td>Not stated in the pages we checked</td><td>MGit: not stated in its listing. See the <a href="/compare/best-git-client-android">full comparison</a> for other apps</td><td>Yes: a key made on the phone or imported, or an HTTPS token</td></tr>
+<tr><td>SSH</td><td>Not stated in the pages we checked</td><td>MGit: HTTP, HTTPS and SSH, including keys with a passphrase, per its <a href="https://f-droid.org/packages/com.manichord.mgit/" target="_blank" rel="noopener">F-Droid listing</a>. See the <a href="/compare/best-git-client-android">full comparison</a> for other apps</td><td>Yes: a key made on the phone or imported, or an HTTPS token</td></tr>
 <tr><td>Folder access</td><td>Scripts work on a path you set; the wiki's changelog mentions <code>~/storage/shared</code></td><td>Not stated in the pages we checked</td><td>Clones into a device folder you choose in shared storage</td></tr>
 <tr><td>Conflict handling</td><td>You resolve conflicts with Git commands in the shell</td><td>Not stated in the pages we checked</td><td>Stops and shows the conflict; keep either version or edit by hand</td></tr>
 <tr><td>Cost</td><td>The wiki is free</td><td>MGit is free on F-Droid</td><td>Free to download; $9.99 one-time unlock on Google Play, after a free vault check</td></tr>
@@ -241,29 +241,29 @@ git push -u origin main</code></pre>
         <p>The order matters because nothing here commits for you unless you opt in: Git only records changes when you commit in GitSync.md. If you edit before pulling, you may change a page that has already changed on the remote, and a later push is rejected.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>Logseq says it can't support the directory</h3>
+        <h3 id="logseq-says-it-cant-support-the-directory">Logseq says it can't support the directory</h3>
         <p>In <a href="https://discuss.logseq.com/t/selecting-nextcloud-folder-from-android-error-cannot-support-this-directory-type/16641" target="_blank" rel="noopener">a Logseq forum thread</a>, a user reports the error "cannot support this directory type" on Android when selecting a Nextcloud folder, and concludes that Logseq on Android doesn't support WebDAV storage. That is a user report, not official documentation. The practical fix is the one above: clone into a normal folder in shared storage such as <code>Documents/Logseq</code>, not a cloud or provider folder. The same thread's workaround uses a folder-sync app; don't combine one with Git on the same folder.</p>
-        <h3>"Please choose a valid directory"</h3>
+        <h3 id="please-choose-a-valid-directory">"Please choose a valid directory"</h3>
         <p>The forum thread we found for this message, <a href="https://discuss.logseq.com/t/please-choose-a-valid-directory/14661" target="_blank" rel="noopener">here</a>, was about iPhone and iPad, where another forum user replies that the graph must sit inside Logseq's own folder, calling it an iOS restriction. That is a user report, not official documentation. We didn't find an Android report to cite, so on Android check that you picked a normal device folder and the repository root. iPhone readers: see the <a href="/blog/logseq-git-sync-iphone">iPhone guide</a>.</p>
-        <h3>The graph is empty or shows no new pages after a pull</h3>
+        <h3 id="the-graph-is-empty-or-shows-no-new-pages-after-a-pull">The graph is empty or shows no new pages after a pull</h3>
         <p>First check that you opened the repository root, the folder with <code>pages</code>, <code>journals</code> and <code>logseq</code> directly inside it. We haven't verified in Logseq's docs how it picks up files changed outside the app, so we don't give a refresh step; if the pages are still missing, check that GitSync.md's Pull finished and the files are in the folder.</p>
-        <h3>Backup or cache files show up in commits</h3>
+        <h3 id="backup-or-cache-files-show-up-in-commits">Backup or cache files show up in commits</h3>
         <p>Run <code>git status</code> on the computer to see which folders change after a session, add them to <code>.gitignore</code>, and remove already tracked ones from the index once with <code>git rm -r --cached &lt;folder&gt;</code>; see <a href="https://git-scm.com/docs/git-rm" target="_blank" rel="noopener">git rm</a>.</p>
-        <h3>Push rejected</h3>
+        <h3 id="push-rejected">Push rejected</h3>
         <p>The remote has commits you don't. Pull first, then push. If both devices changed the same file, GitSync.md stops and shows the conflict; follow the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a>, whose concepts apply to any Markdown files. To compare the two versions by hand, the <a href="/tools/markdown-diff">Markdown diff tool</a> helps with conflict markers. Don't force-push to clear the error.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Does it sync in the background?</h3>
+        <h3 id="does-it-sync-in-the-background">Does it sync in the background?</h3>
         <p>Optionally. GitSync.md has a <strong>Background Sync</strong> setting that can pull, and if you turn it on, commit and push; automatic commit and push is off by default. Android decides when it runs, in the app's words about every 15 minutes or later, best effort and never real time. Details are in the <a href="/blog/obsidian-git-android#keep-in-sync">keep-it-in-sync section</a> of the Android guide. A background pull while Logseq is open can change files under it, so pull by hand until both directions work.</p>
-        <h3>Can I use GitLab, Codeberg or Bitbucket?</h3>
+        <h3 id="can-i-use-gitlab-codeberg-or-bitbucket">Can I use GitLab, Codeberg or Bitbucket?</h3>
         <p>Yes. Use <strong>Any Git host</strong> with the remote URL and a token or SSH key. Provider notes: <a href="/blog/obsidian-gitlab-sync">GitLab</a>, <a href="/blog/obsidian-codeberg-sync">Codeberg</a>, <a href="/blog/obsidian-bitbucket-sync">Bitbucket</a>. They're written for Obsidian, but the account and token steps are the same.</p>
-        <h3>Does it work with DB graphs?</h3>
+        <h3 id="does-it-work-with-db-graphs">Does it work with DB graphs?</h3>
         <p>No. See <a href="#scope">file graphs only</a>.</p>
-        <h3>Do I need Termux?</h3>
+        <h3 id="do-i-need-termux">Do I need Termux?</h3>
         <p>No. GitSync.md does the Git operations in the app. Termux is an alternative if you want to maintain shell scripts.</p>
 
         <div class="related-card">
-          <h2>Related guides</h2>
+          <h2 id="related-guides">Related guides</h2>
           <p><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get GitSync.md on Google Play →</a></p>
           <ul>
             <li><a href="/blog/logseq-git-sync-iphone">Sync a Logseq graph with Git on iPhone and iPad</a></li>

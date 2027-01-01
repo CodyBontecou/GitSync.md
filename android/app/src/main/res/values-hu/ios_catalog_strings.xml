@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"A fájl már nem érhető el. Ellenőrizd a tárhely-hozzáférést."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"A mappa már nem érhető el. Ellenőrizd a tárhely-hozzáférést."</string>
     <string name="file_issue_invalid_name" formatted="false">"Adj meg egy fájlnevet útvonal-elválasztók nélkül."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Ebben a mappában egy másik Git-tároló van, ezért itt nem törölhető. Semmi sem lett törölve."</string>
     <string name="file_issue_not_utf8" formatted="false">"Ez a fájl nem UTF-8-szöveg. Nyisd meg egy külső szerkesztőben."</string>
     <string name="file_issue_operation_failed" formatted="false">"A fájlművelet sikertelen. Ellenőrizd a tárhely-hozzáférést, majd próbáld újra."</string>
     <string name="file_issue_protected_path" formatted="false">"Válassz egy fájlt ezen a tárolón belül, a Git-metaadatokon és a szimbolikus hivatkozásokon kívül."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d éve"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Módosítások keresése"</string>
     <string name="files_m3_delete" formatted="false">"törlés"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Itt csak üres mappák törölhetők."</string>
+    <string name="files_m3_delete_folder_blocked">"A(z) „%1$s” nem törölhető. Semmi sem lett törölve."</string>
+    <string name="files_m3_delete_folder_contents">"A(z) „%1$s” és teljes tartalma törlődik (%2$s, az almappákkal és a rejtett fájlokkal együtt). A nem commitolt fájlok nem állíthatók vissza."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Ez a mappa üres."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"A mappa nem törölhető"</string>
+    <string name="files_m3_delete_folder_partial">"A(z) „%1$s” nem törölhető, ezért a mappa többi része megmaradt. Már törölve: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Törölje a mappát?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"%1$s lekérése a távoli helyről"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"csak Wi-Fi-n, töltés közben"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"csak töltés közben"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"csak Wi-Fi-n"</string>
-    <string name="settings_m3_bg_conditions_apply">"%1$s fut, mint minden bevont széf."</string>
+    <string name="settings_m3_bg_conditions_apply">"Futás: %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Csatlakozás"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Nem sikerült szinkronizálni"</string>
     <string name="settings_m3_bg_include_cd">"%1$s bevonása a Background Syncbe"</string>
@@ -1830,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Várakozás a Obsidian-ra"</string>
     <string name="settings_m3_off" formatted="false">"ki"</string>
     <string name="settings_m3_on" formatted="false">"be"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Egy GitHub push másodperceken belül jelez az alkalmazásnak."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Azonnali lehúzások Push Sync használatával"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Csak fast-forward. Minden szokatlan Önre vár."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull a háttérben"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Alapból kikapcsolva. Ön választja ki, mely széfek tesznek közzé."</string>

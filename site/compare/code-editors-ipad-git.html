@@ -201,19 +201,19 @@
         <p>GoCoEdit is not in the table: we could not reach an App Store listing for it on December 10, 2026, so we left it out rather than guess. Prices are shown as each listing states them. A shared feature name does not establish identical behavior.</p>
 
         <h2 id="editors">What does each editor do well?</h2>
-        <h3>Textastic</h3>
+        <h3 id="textastic">Textastic</h3>
         <p><strong>Good at:</strong> being a general code editor with remote file access. Its <a href="https://www.textasticapp.com/" target="_blank" rel="noopener">site</a> calls it a “powerful text editor for iPad and iPhone” with syntax highlighting, and its listing names SFTP (SSH), FTP, FTPS, WebDAV and Dropbox clients. <strong>Folder and Git route:</strong> the <a href="https://www.textasticapp.com/v10/manual/integration_other_apps/external_files_folders.html" target="_blank" rel="noopener">external folders manual page</a> describes adding an external folder through the iOS document picker and lists On my iPad and On my iPhone, iCloud Drive and Working Copy among supported sources; the <a href="https://www.textasticapp.com/v10/manual/integration_other_apps/git_client_working_copy.html" target="_blank" rel="noopener">Working Copy manual page</a> says any repository cloned in Working Copy can be opened as an external folder and edited in place. Neither page mentions a built-in Git client, so Git is a separate layer. <strong>Price:</strong> free download; the listing says it requires a subscription or one-time purchase (Pro $2.99 a month, $19.99 a year, $69.99 once).</p>
-        <h3>Runestone</h3>
+        <h3 id="runestone">Runestone</h3>
         <p><strong>Good at:</strong> a plain-text and code editor built for iPhone, iPad and Apple Vision, described on its <a href="https://runestone.app" target="_blank" rel="noopener">site</a> as “colorful and highly customizable”. Its <a href="https://apps.apple.com/us/app/runestone-editor/id1548193893" target="_blank" rel="noopener">App Store listing</a> says it uses the standard document browser, like the Files app, and can open files from the Share Sheet. <strong>Limits:</strong> neither source describes opening a whole folder, Git or remote files. <strong>Price:</strong> free to edit files; Premium for iPhone &amp; iPad is $9.99 on the listing, and the site says prices vary by country.</p>
-        <h3>Koder Code Editor</h3>
+        <h3 id="koder-code-editor">Koder Code Editor</h3>
         <p><strong>Good at:</strong> remote work. Its <a href="https://koderapp.com" target="_blank" rel="noopener">site</a> says Dropbox, (S)FTP and WebDAV are supported, and the <a href="https://apps.apple.com/us/app/koder-code-editor/id1447489375" target="_blank" rel="noopener">App Store listing</a> lists folder synchronization between a local and an FTP project and CHMOD on FTP/SFTP projects. <strong>Git route:</strong> the listing mentions editing files from Working Copy by drag and drop; no Git client is described. <strong>Price:</strong> listed as free with no in-app purchases shown.</p>
-        <h3>Kodex</h3>
+        <h3 id="kodex">Kodex</h3>
         <p><strong>Good at:</strong> a simple editor for opening files from other apps. The <a href="https://apps.apple.com/us/app/kodex-code-editor/id1038574481" target="_blank" rel="noopener">App Store listing</a> says it is integrated with the Files app and shows a free download with a $4.99 tip jar. <strong>Limits:</strong> Git, remote files and folder support are not mentioned, and the latest version listed (1.4.2) is dated 04/01/2024.</p>
-        <h3>Working Copy’s editor</h3>
+        <h3 id="working-copys-editor">Working Copy’s editor</h3>
         <p>Working Copy is a Git client first. We did not verify the details of its built-in editor on December 10, 2026, so we do not describe them here. Its Pro Unlock is shown at $29.99 on the <a href="https://apps.apple.com/us/app/git-client-working-copy/id896694807" target="_blank" rel="noopener">App Store listing</a> and is required to push; see <a href="/compare/working-copy-alternatives">Working Copy alternatives</a> and <a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a>.</p>
-        <h3>GitSync.md’s built-in editor</h3>
+        <h3 id="gitsync-mds-built-in-editor">GitSync.md’s built-in editor</h3>
         <p>GitSync.md, made by this site’s developer, is a Git client with a built-in syntax-highlighted editor (homepage), so Markdown, notes and small code fixes can be edited, committed and pushed in one app. It is not a terminal or a build environment. The app is a free download with a one-time $9.99 unlock and no subscription, on iPhone, iPad (iPadOS 17 or later) and <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>. For Markdown, see <a href="/blog/edit-markdown-github-iphone">edit Markdown files from a GitHub repo on iPhone</a>.</p>
-        <h3>github.dev and vscode.dev</h3>
+        <h3 id="github-dev-and-vscode-dev">github.dev and vscode.dev</h3>
         <p>The <a href="https://code.visualstudio.com/docs/editor/vscode-web" target="_blank" rel="noopener">VS Code docs</a> describe vscode.dev as “a free, zero-install” VS Code in your browser, without a terminal or debugger. github.dev edits a repository in the browser with no compute (<a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor" target="_blank" rel="noopener">GitHub docs</a>). For compute, GitHub Codespaces or <a href="https://code.visualstudio.com/docs/remote/tunnels" target="_blank" rel="noopener">Remote Tunnels</a> to your own machine. These need a network connection and do not keep a local clone.</p>
 
         <h2 id="setup">How do I set up an editor and a Git app on iPad?</h2>
@@ -234,17 +234,17 @@
         <p>Per their listings, Textastic, Runestone, Koder, Kodex, GitSync.md and Working Copy run on iPhone as well as iPad. On a phone, small fixes and Markdown edits work best; vscode.dev’s docs say smaller screens have limitations.</p>
 
         <h2 id="questions">Common questions</h2>
-        <h3>Can you code on an iPad?</h3>
+        <h3 id="can-you-code-on-an-ipad">Can you code on an iPad?</h3>
         <p>Yes. An iPad coding setup has three layers: an editor, Git, and somewhere to run the code. Editors such as Textastic, Runestone, Koder and Kodex edit files on the iPad. A Git app clones, commits and pushes. Running code needs a separate tool: a-Shell for local scripts, Swift Playground for Swift, or GitHub Codespaces or a remote machine for everything else.</p>
-        <h3>Can I run VS Code on an iPad?</h3>
+        <h3 id="can-i-run-vs-code-on-an-ipad">Can I run VS Code on an iPad?</h3>
         <p>In a browser, yes. Microsoft’s docs say VS Code for the Web (vscode.dev) can run on tablets like iPads, but its terminal and debugger are not available. For running and debugging code they point to GitHub Codespaces or Remote - Tunnels, which connect the browser to a remote machine. The desktop VS Code app is not an iPad app.</p>
-        <h3>Does Textastic have Git?</h3>
+        <h3 id="does-textastic-have-git">Does Textastic have Git?</h3>
         <p>Textastic’s App Store listing and website do not describe a built-in Git client. Its listing says Git repositories from the Git client app Working Copy can be opened as external folders in Textastic, and its manual documents that route. Textastic’s manual also lists On my iPad and On my iPhone folders as supported external folders, but we have not tested a GitSync.md folder in Textastic.</p>
-        <h3>What is the best free code editor for iPad?</h3>
+        <h3 id="what-is-the-best-free-code-editor-for-ipad">What is the best free code editor for iPad?</h3>
         <p>We do not rank editors. Per their US App Store listings checked December 10, 2026, Koder is listed as free with no in-app purchases, Kodex is free with a $4.99 tip jar, and Runestone and Textastic are free downloads with in-app purchases (Runestone Premium unlocks select settings for $9.99; Textastic Pro is $2.99 a month, $19.99 a year or $69.99 once). Prices change, so check the listing.</p>
-        <h3>Do I need a separate Git app?</h3>
+        <h3 id="do-i-need-a-separate-git-app">Do I need a separate Git app?</h3>
         <p>For the editors compared here, other than GitSync.md and Working Copy, which are Git clients with editors, yes: their sources do not describe a built-in Git client. The editor edits files in a folder, and a Git app such as GitSync.md, Working Copy or a-Shell’s lg2 clones, commits and pushes them. GitSync.md’s Git features need its one-time $9.99 unlock.</p>
-        <div class="related-card"><h2>Related guides</h2><ul>
+        <div class="related-card"><h2 id="related-guides">Related guides</h2><ul>
           <li><a href="/blog/git-on-ipad">Git on iPad: which app to use and how to set it up (2026)</a></li>
           <li><a href="/compare/best-git-client-ios">Best Git clients for iPhone and iPad</a></li>
           <li><a href="/compare/working-copy-alternatives">Working Copy alternatives for iPhone and iPad</a></li>

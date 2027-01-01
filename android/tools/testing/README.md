@@ -33,7 +33,7 @@ subprocess.run([
     '-e', 'sshFixtureHostKey', fixture['hostKey'],
     '-e', 'lfsFixtureUrl', fixture['httpsUrl'],
     '-e', 'lfsFixtureCertificate', fixture['cert'],
-    'md.gitsync.md.debug.test/androidx.test.runner.AndroidJUnitRunner',
+    'com.bontecou.syncmd.debug.test/androidx.test.runner.AndroidJUnitRunner',
 ], check=True)
 ```
 
@@ -151,7 +151,7 @@ interaction diagnostics, not release-device frame-rate certification.
 After installing matching debug and AndroidTest APKs, run the three methods of
 `RepositoryCallbackColdStartTest` separately. Use one fresh UUID as
 `callbackFixture` for all three phases, and force-stop **only**
-`md.gitsync.md.debug` between phases. Confirm the target is the dedicated GitSync
+`com.bontecou.syncmd.debug` between phases. Confirm the target is the dedicated GitSync
 emulator first; do not target a physical phone or another project's AVD.
 
 ```python
@@ -172,12 +172,12 @@ phases = [
 for index, phase in enumerate(phases):
     if index:
         subprocess.run([adb, '-s', device, 'shell', 'am', 'force-stop',
-                        'md.gitsync.md.debug'], check=True)
+                        'com.bontecou.syncmd.debug'], check=True)
     result = subprocess.run([
         adb, '-s', device, 'shell', 'am', 'instrument', '-w',
         '-e', 'callbackFixture', fixture,
         '-e', 'class', f'com.bontecou.syncmd.RepositoryCallbackColdStartTest#{phase}',
-        'md.gitsync.md.debug.test/androidx.test.runner.AndroidJUnitRunner',
+        'com.bontecou.syncmd.debug.test/androidx.test.runner.AndroidJUnitRunner',
     ], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
     log = pathlib.Path('/tmp') / f'syncmd-callback-{fixture}-{phase}.log'
     log.write_text(result.stdout)
@@ -207,7 +207,7 @@ For independent wire verification, pass `-e obsidianInterop true` when running
 After instrumentation finishes, retrieve only its synthetic fixture:
 
 ```sh
-adb -s emulator-5554 exec-out run-as md.gitsync.md.debug cat files/parity-evidence/obsidian-native-interop.json > /tmp/syncmd-obsidian-native-interop.json
+adb -s emulator-5554 exec-out run-as com.bontecou.syncmd.debug cat files/parity-evidence/obsidian-native-interop.json > /tmp/syncmd-obsidian-native-interop.json
 node tools/testing/obsidian_compat.mjs /tmp/syncmd-obsidian-native-interop.json ../gitsync.md/obsidian-plugin/src/connection.js
 ```
 
@@ -1554,7 +1554,7 @@ values are not written to host logs or repository files.
 The harness first captures an encrypted private baseline. When it reports
 `Waiting for notification pre-grant`, use `settings-permissions` on the exact
 owned serial with action `grant`, permission `notifications` and bundle ID
-`md.gitsync.md.debug`. Its finally block restores the original grant and mutable
+`com.bontecou.syncmd.debug`. Its finally block restores the original grant and mutable
 permission flags even if the live test fails. The permission wait is bounded;
 it must not be confused with permission approval or an automatic consent toggle.
 The native preparation requires Background/Push Sync off and no unfinished

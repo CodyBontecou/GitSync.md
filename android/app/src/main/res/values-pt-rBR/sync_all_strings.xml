@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Sincronizar tudo</string>
+    <string name="sync_all_scope">Faz pull de cada cofre, commit de todas as alterações nele e depois push. Um cofre com conflitos é ignorado e os outros continuam.</string>
+    <string name="sync_all_request_scope">Outro app ou link pediu para sincronizar todos os seus cofres. Revise o que será feito antes de permitir esta única execução.</string>
+    <string name="sync_all_request_invalid">Não é possível executar esta solicitação. “Sincronizar tudo” não aceita um valor repo.</string>
+    <string name="sync_all_vaults">Cofres</string>
+    <string name="sync_all_none">Nenhum cofre para sincronizar ainda. Adicione um cofre primeiro.</string>
+    <string name="sync_all_run">Sincronizar tudo agora</string>
+    <string name="sync_all_running">Sincronizando</string>
+    <string name="sync_all_stop">Parar sincronização</string>
+    <string name="sync_all_starting">Iniciando</string>
+    <string name="sync_all_progress">%1$d de %2$d · %3$s</string>
+    <string name="sync_all_counts">Sincronizados: %1$d · Sem alterações: %2$d · Precisam de atenção: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Nada para sincronizar</string>
+    <string name="sync_all_not_approved">Adicionado ou alterado desde que você aprovou “Sincronizar tudo”. Revise em “Sincronizar tudo”.</string>
+    <string name="sync_all_unreadable">Não foi possível sincronizar. Abra-o para verificar.</string>
+    <string name="sync_all_busy">Outra sincronização já está em execução. Nada foi iniciado.</string>
+    <string name="sync_all_failed">Não foi possível executar “Sincronizar tudo”. Abra o GitSync.md e tente novamente.</string>
+    <string name="sync_all_stopped">Interrompido. Os cofres já sincronizados continuam sincronizados.</string>
+    <string name="sync_all_without_asking">Sem perguntar toda vez</string>
+    <string name="sync_all_launcher">Executar pelo atalho da tela inicial</string>
+    <string name="sync_all_launcher_sub">Mantenha o ícone do GitSync.md pressionado e toque em “Sincronizar tudo”</string>
+    <string name="sync_all_launcher_changed">Seus cofres mudaram desde que você aprovou o atalho da tela inicial. Os cofres que mudaram são ignorados até você aprovar novamente.</string>
+    <string name="sync_all_approve_again">Aprovar novamente</string>
+    <string name="sync_all_approve">Aprovar</string>
+    <string name="sync_all_launcher_consent">Cada toque em “Sincronizar tudo” na tela inicial faz pull dos cofres listados aqui, commit de todas as alterações e push, sem perguntar de novo. Cofres novos e cofres cuja branch, conexão ou conta mude são ignorados até você aprovar novamente. Desative aqui quando quiser.</string>
+    <string name="sync_all_link_create">Criar link para apps de automação</string>
+    <string name="sync_all_link_consent">Qualquer pessoa com este link pode fazer pull dos cofres listados aqui, commit de todas as alterações e push sem perguntar a você, sempre com esta mensagem de commit. Cofres novos e cofres cuja branch, conexão ou conta mude são ignorados. Mantenha o link privado. Você pode revogá-lo aqui.</string>
+    <string name="sync_all_message_used">Faz commit com “%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Sincronizar tudo, sem abrir o aplicativo</string>
+    <string name="sync_all_shortcuts_sub">Atalho da tela inicial e links de apps</string>
+</resources>

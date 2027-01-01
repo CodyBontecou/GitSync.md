@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">ซิงค์ทั้งหมด</string>
+    <string name="sync_all_scope">พูลแต่ละ vault คอมมิตการเปลี่ยนแปลงทั้งหมด แล้วพุช vault ที่มีความขัดแย้งจะถูกข้าม ส่วนที่เหลือทำงานต่อ</string>
+    <string name="sync_all_request_scope">แอปอื่นหรือลิงก์ขอซิงค์ vault ทั้งหมดของคุณ ตรวจสอบสิ่งที่จะทำก่อนอนุญาตให้ทำงานครั้งนี้ครั้งเดียว</string>
+    <string name="sync_all_request_invalid">เรียกใช้คำขอนี้ไม่ได้ “ซิงค์ทั้งหมด” ไม่รับค่า repo</string>
+    <string name="sync_all_vaults">Vault</string>
+    <string name="sync_all_none">ยังไม่มี vault ให้ซิงค์ เพิ่ม vault ก่อน</string>
+    <string name="sync_all_run">ซิงค์ทั้งหมดตอนนี้</string>
+    <string name="sync_all_running">กำลังซิงค์</string>
+    <string name="sync_all_stop">หยุดซิงค์</string>
+    <string name="sync_all_starting">กำลังเริ่ม</string>
+    <string name="sync_all_progress">%1$d จาก %2$d · %3$s</string>
+    <string name="sync_all_counts">ซิงค์แล้ว: %1$d · ไม่เปลี่ยนแปลง: %2$d · ต้องตรวจสอบ: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">ไม่มีอะไรให้ซิงค์</string>
+    <string name="sync_all_not_approved">ถูกเพิ่มหรือเปลี่ยนแปลงหลังจากที่คุณอนุมัติ “ซิงค์ทั้งหมด” ตรวจสอบได้ใน “ซิงค์ทั้งหมด”</string>
+    <string name="sync_all_unreadable">ซิงค์ไม่ได้ เปิดเพื่อตรวจสอบ</string>
+    <string name="sync_all_busy">มีการซิงค์อื่นทำงานอยู่แล้ว ไม่ได้เริ่มอะไร</string>
+    <string name="sync_all_failed">เรียกใช้ “ซิงค์ทั้งหมด” ไม่ได้ เปิด GitSync.md แล้วลองอีกครั้ง</string>
+    <string name="sync_all_stopped">หยุดแล้ว vault ที่ซิงค์ไปแล้วยังคงซิงค์อยู่</string>
+    <string name="sync_all_without_asking">โดยไม่ต้องถามทุกครั้ง</string>
+    <string name="sync_all_launcher">เรียกใช้จากทางลัดในหน้าจอหลัก</string>
+    <string name="sync_all_launcher_sub">แตะไอคอน GitSync.md ค้างไว้ แล้วแตะ “ซิงค์ทั้งหมด”</string>
+    <string name="sync_all_launcher_changed">vault ของคุณเปลี่ยนไปหลังจากที่คุณอนุมัติทางลัดในหน้าจอหลัก vault ที่เปลี่ยนไปจะถูกข้ามจนกว่าคุณจะอนุมัติอีกครั้ง</string>
+    <string name="sync_all_approve_again">อนุมัติอีกครั้ง</string>
+    <string name="sync_all_approve">อนุมัติ</string>
+    <string name="sync_all_launcher_consent">ทุกครั้งที่แตะ “ซิงค์ทั้งหมด” ในหน้าจอหลัก จะพูล vault ที่แสดงที่นี่ คอมมิตการเปลี่ยนแปลงทั้งหมด และพุช โดยไม่ถามอีก vault ใหม่ และ vault ที่สาขา การเชื่อมต่อ หรือบัญชีเปลี่ยนไป จะถูกข้ามจนกว่าคุณจะอนุมัติอีกครั้ง ปิดได้ที่นี่ทุกเมื่อ</string>
+    <string name="sync_all_link_create">สร้างลิงก์สำหรับแอปอัตโนมัติ</string>
+    <string name="sync_all_link_consent">ใครก็ตามที่มีลิงก์นี้สามารถพูล vault ที่แสดงที่นี่ คอมมิตการเปลี่ยนแปลงทั้งหมด และพุชได้โดยไม่ต้องถามคุณ โดยใช้ข้อความคอมมิตนี้เสมอ vault ใหม่ และ vault ที่สาขา การเชื่อมต่อ หรือบัญชีเปลี่ยนไป จะถูกข้าม เก็บลิงก์ไว้เป็นส่วนตัว คุณเพิกถอนได้ที่นี่</string>
+    <string name="sync_all_message_used">คอมมิตด้วยข้อความ “%1$s”</string>
+    <string name="sync_all_shortcuts_title">ซิงค์ทั้งหมดโดยไม่ต้องเปิดแอป</string>
+    <string name="sync_all_shortcuts_sub">ทางลัดในหน้าจอหลักและลิงก์สำหรับแอป</string>
+</resources>

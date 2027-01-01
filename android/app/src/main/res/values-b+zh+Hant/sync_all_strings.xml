@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">全部同步</string>
+    <string name="sync_all_scope">拉取每個保險庫，提交其中的所有變更，然後推送。有衝突的保險庫會被略過，其他保險庫繼續。</string>
+    <string name="sync_all_request_scope">另一個應用程式或連結要求同步你的所有保險庫。請先查看它會做什麼，再允許這一次執行。</string>
+    <string name="sync_all_request_invalid">無法執行此要求。「全部同步」不接受 repo 值。</string>
+    <string name="sync_all_vaults">保險庫</string>
+    <string name="sync_all_none">還沒有要同步的保險庫。請先加入保險庫。</string>
+    <string name="sync_all_run">立即全部同步</string>
+    <string name="sync_all_running">同步中</string>
+    <string name="sync_all_stop">停止同步</string>
+    <string name="sync_all_starting">正在開始</string>
+    <string name="sync_all_progress">第 %1$d 個，共 %2$d 個 · %3$s</string>
+    <string name="sync_all_counts">已同步：%1$d · 無變更：%2$d · 需要處理：%3$d</string>
+    <string name="sync_all_vault_problem">%1$s：%2$s</string>
+    <string name="sync_all_unchanged">沒有要同步的內容</string>
+    <string name="sync_all_not_approved">在你核准「全部同步」後新增或變更過。請在「全部同步」中查看。</string>
+    <string name="sync_all_unreadable">無法同步。請開啟它檢查。</string>
+    <string name="sync_all_busy">另一個同步已在執行。沒有啟動任何操作。</string>
+    <string name="sync_all_failed">「全部同步」無法執行。請開啟 GitSync.md 再試一次。</string>
+    <string name="sync_all_stopped">已停止。已同步的保險庫會保持同步。</string>
+    <string name="sync_all_without_asking">無需每次詢問</string>
+    <string name="sync_all_launcher">從主畫面捷徑執行</string>
+    <string name="sync_all_launcher_sub">長按 GitSync.md 圖示，然後點一下「全部同步」</string>
+    <string name="sync_all_launcher_changed">自你核准主畫面捷徑後，你的保險庫有變動。有變動的保險庫會被略過，直到你再次核准。</string>
+    <string name="sync_all_approve_again">再次核准</string>
+    <string name="sync_all_approve">核准</string>
+    <string name="sync_all_launcher_consent">每次在主畫面捷徑中點一下「全部同步」，都會拉取此處列出的保險庫，提交所有變更並推送，不再詢問。新的保險庫，以及分支、連線或帳號有變動的保險庫會被略過，直到你再次核准。你可以隨時在此關閉。</string>
+    <string name="sync_all_link_create">為自動化應用程式建立連結</string>
+    <string name="sync_all_link_consent">任何持有此連結的人都可以在不詢問你的情況下拉取此處列出的保險庫，提交所有變更並推送，且一律使用此提交訊息。新的保險庫，以及分支、連線或帳號有變動的保險庫會被略過。請將連結保密。你可以在此撤銷它。</string>
+    <string name="sync_all_message_used">提交訊息為「%1$s」。</string>
+    <string name="sync_all_shortcuts_title">全部同步，而不打開應用程式</string>
+    <string name="sync_all_shortcuts_sub">主畫面捷徑和應用程式連結</string>
+</resources>

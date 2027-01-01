@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"파일을 더 이상 사용할 수 없습니다. 저장소 접근 권한을 확인하세요."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"폴더를 더 이상 사용할 수 없습니다. 저장소 접근 권한을 확인하세요."</string>
     <string name="file_issue_invalid_name" formatted="false">"경로 구분자 없이 파일 이름을 입력하세요."</string>
+    <string name="file_issue_nested_repository" formatted="false">"이 폴더 안에 다른 Git 저장소가 있어 여기에서 삭제할 수 없습니다. 아무것도 삭제되지 않았습니다."</string>
     <string name="file_issue_not_utf8" formatted="false">"이 파일은 UTF-8 텍스트가 아닙니다. 외부 편집기에서 여세요."</string>
     <string name="file_issue_operation_failed" formatted="false">"파일 작업에 실패했습니다. 저장소 접근 권한을 확인하고 다시 시도하세요."</string>
     <string name="file_issue_protected_path" formatted="false">"이 저장소 안에서 Git 메타데이터와 심볼릭 링크가 아닌 파일을 선택하세요."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d년 전"</string>
     <string name="files_m3_check_for_changes" formatted="false">"변경 사항 확인"</string>
     <string name="files_m3_delete" formatted="false">"삭제"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"여기서는 빈 폴더만 삭제할 수 있습니다."</string>
+    <string name="files_m3_delete_folder_blocked">"“%1$s” 항목을 삭제할 수 없습니다. 아무것도 삭제되지 않았습니다."</string>
+    <string name="files_m3_delete_folder_contents">"“%1$s” 및 그 안의 모든 내용이 삭제됩니다(%2$s, 하위 폴더와 숨김 파일 포함). 커밋하지 않은 파일은 복구할 수 없습니다."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"이 폴더는 비어 있습니다."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"폴더를 삭제할 수 없음"</string>
+    <string name="files_m3_delete_folder_partial">"“%1$s” 항목을 삭제할 수 없어 폴더의 나머지는 그대로 두었습니다. 이미 삭제됨: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"폴더를 삭제하시겠습니까?"</string>
     <string name="files_m3_fetch" formatted="false">"가져오기"</string>
     <string name="files_m3_fetch_cd">"원격에서 %1$s 가져오기"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"충전 중에만 Wi-Fi 사용 시"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"충전 중에만"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"Wi-Fi에서만"</string>
-    <string name="settings_m3_bg_conditions_apply">"모든 포함된 보관함처럼 %1$s을(를) 실행합니다."</string>
+    <string name="settings_m3_bg_conditions_apply">"실행 조건: %1$s"</string>
     <string name="settings_m3_bg_connect" formatted="false">"연결"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"동기화할 수 없음"</string>
     <string name="settings_m3_bg_include_cd">"Background Sync에 %1$s 포함"</string>
@@ -1830,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidian을 기다리는 중"</string>
     <string name="settings_m3_off" formatted="false">"끔"</string>
     <string name="settings_m3_on" formatted="false">"켬"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub에 푸시하면 몇 초 안에 앱에 알림이 갑니다."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync로 즉시 풀"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward만 수행합니다. 평소와 다른 일이 생기면 사용자를 기다립니다."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"백그라운드에서 풀"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"기본적으로 꺼져 있습니다. 게시할 보관함은 사용자가 선택합니다."</string>

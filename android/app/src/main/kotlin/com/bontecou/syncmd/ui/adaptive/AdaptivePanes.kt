@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -335,13 +337,15 @@ fun ChangesPaneContent(
             Text(remote, Modifier.padding(top = 2.dp), style = M3Type.caption, color = c.onVar, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         notices()
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
-            if (body != null) body()
-            else if (rows.isEmpty()) Text(stringResource(R.string.adaptive_no_changes), Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                style = M3Type.bodyMedium, color = c.onVar)
-            else rows.forEach { row ->
+        // Only the rows near the screen: thousands of changed files at once ran the app out of memory.
+        if (body == null && rows.isNotEmpty()) LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
+            items(rows) { row ->
                 ChangeRow(row, row.path == selected, onStopTracking = onStopTracking?.takeIf { row.canStopTracking }?.let { { it(row.path) } }) { onOpen(row) }
             }
+        } else Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+            if (body != null) body()
+            else Text(stringResource(R.string.adaptive_no_changes), Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                style = M3Type.bodyMedium, color = c.onVar)
         }
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (banner != null) Text(banner,

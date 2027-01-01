@@ -57,6 +57,14 @@ class BackgroundSyncRunnerTest {
         assertEquals(BackgroundHealthKind.UP_TO_DATE, health.kind); assertEquals(incoming, head(bare)); assertEquals("Private draft", File(root, "note.md").readText())
         assertEquals(100, health.transferredAt); assertEquals(200, health.succeededAt)
     }
+    @Test fun onlyTheGitWorkOfAnIncludedVaultIsReportedInFlight() = runBlocking<Unit> {
+        state = state.copy(pull = true); val incoming = commit(seed, "Incoming"); publish(); val before = head(); val steps = mutableListOf<String>()
+        val watched = BackgroundSyncRunner(actions, { listOf(target) }, { state }, { conditions }, { _, _, _ -> }, inFlight = { path, work ->
+            steps += "start $path"; assertEquals(before, head()); work(); assertEquals(incoming, head()); steps += "end"
+        })
+        val online = conditions; conditions = BackgroundConditions(false, false, false); watched.run(); assertTrue("A deferred vault does no Git work", steps.isEmpty())
+        conditions = online; watched.run(); assertEquals(listOf("start ${root.path}", "end"), steps)
+    }
     @Test fun pushOnlyCommitsAndPublishesOnceAndRetryDoesNotCreateAnotherCommit() = runBlocking<Unit> {
         state = state.copy(push = true); val before = head(); File(root, "note.md").writeText("Approved automatic draft")
         val first = runner.run().single().health
@@ -96,6 +104,42 @@ class BackgroundSyncRunnerTest {
         conditions = BackgroundConditions(true, true, false); val health = runner.run().single().health
         assertEquals(BackgroundHealthKind.WAIT_POWER, health.kind); assertEquals(40, health.succeededAt); assertEquals(30, health.transferredAt)
         assertEquals(before, head()); assertEquals(before, head(bare))
+    }
+    /** Two vaults, both cloned from the same remote: [root] runs anywhere, the returned one only on Wi-Fi. */
+    private suspend fun addWifiOnlyVault(): Pair<File, BackgroundSyncRunner> {
+        val media = temporary.newFolder().canonicalFile
+        Git.cloneRepository().setDirectory(media).setURI(bare.toURI().toString()).call().close()
+        val mediaTarget = PullAllTarget(media.path, "Media", "registration-2"); val targets = listOf(target, mediaTarget)
+        val both = RepositoryActionRunner(LocalDiffRepository(), LocalPullRepository(), LocalRemoteRepository(), { "Fixture" to "fixture@example.invalid" },
+            { require(it in targets) }, credentialRevision = { credentialRevision })
+        val wifi = BackgroundPolicy.reviewed(both.review(mediaTarget), true, false).copy(health = BackgroundHealth(BackgroundHealthKind.UP_TO_DATE, 50, 50, 40))
+        state = state.copy(generation = state.generation + 1, policies = state.policies + (media.path to wifi))
+        return media to BackgroundSyncRunner(both, { targets }, { state }, { conditions }, { _, policy, health ->
+            state = state.copy(policies = state.policies + (policy.target.path to state.policies.getValue(policy.target.path).copy(health = health)))
+        }, { clock })
+    }
+    @Test fun onMobileDataOnlyTheUnrestrictedVaultSyncsAndTheWifiOnlyOneWaitsWithoutAFailure() = runBlocking<Unit> {
+        state = state.copy(pull = true); val before = head(); val (media, both) = addWifiOnlyVault()
+        val incoming = commit(seed, "Incoming"); publish()
+        conditions = BackgroundConditions(connected = true, wifi = false, externalPower = false)
+        assertFalse(state.needsWifi)
+        val results = both.run().associateBy { it.policy.target.path }
+        assertEquals(BackgroundHealthKind.UPDATED, results.getValue(root.path).health.kind); assertEquals(incoming, head())
+        val waiting = results.getValue(media.path).health
+        assertEquals(BackgroundHealthKind.WAIT_WIFI, waiting.kind); assertNull(waiting.outcome); assertNull(waiting.problem)
+        assertEquals(50, waiting.succeededAt); assertEquals(40, waiting.transferredAt); assertEquals(before, head(media))
+        conditions = BackgroundConditions(connected = true, wifi = true, externalPower = false)
+        assertEquals(setOf(BackgroundHealthKind.UP_TO_DATE, BackgroundHealthKind.UPDATED), both.run().map { it.health.kind }.toSet())
+        assertEquals(incoming, head(media))
+    }
+    @Test fun theScheduleTakesARuleOnlyWhenEveryIncludedVaultHasIt() = runBlocking<Unit> {
+        val (media, _) = addWifiOnlyVault()
+        assertNull(state.shared { it.wifiOnly }); assertFalse(state.needsWifi); assertEquals(false, state.shared { it.externalPowerOnly })
+        policy { it.copy(wifiOnly = true) }; assertTrue(state.needsWifi); assertFalse(state.needsExternalPower)
+        policy { it.copy(externalPowerOnly = true) }; assertTrue(state.needsExternalPower)
+        // An excluded vault never runs, so its rules don't count.
+        policy { if (it.target.path == media.path) it.copy(wifiOnly = false, included = false) else it }; assertTrue(state.needsWifi)
+        policy { it.copy(included = false) }; assertFalse(state.needsWifi); assertNull(state.shared { it.wifiOnly })
     }
     @Test fun revokingConsentWhileWaitingForTheRepositoryLeasePreventsQueuedPublishing() = runBlocking<Unit> {
         state = state.copy(push = true); File(root, "note.md").writeText("Queued private draft"); val before = head()

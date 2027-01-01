@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Filen er ikke lenger tilgjengelig. Kontroller lagringstilgangen."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Mappen er ikke lenger tilgjengelig. Kontroller lagringstilgangen."</string>
     <string name="file_issue_invalid_name" formatted="false">"Skriv inn et filnavn uten stiskilletegn."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Denne mappen inneholder et annet Git-repository, så den kan ikke slettes her. Ingenting ble slettet."</string>
     <string name="file_issue_not_utf8" formatted="false">"Filen er ikke UTF-8-tekst. Åpne den i en ekstern redigerer."</string>
     <string name="file_issue_operation_failed" formatted="false">"Filhandlingen mislyktes. Kontroller lagringstilgangen og prøv igjen."</string>
     <string name="file_issue_protected_path" formatted="false">"Velg en fil i dette repositoriet utenfor Git-metadata og symbolske lenker."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d år siden"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Se etter endringer"</string>
     <string name="files_m3_delete" formatted="false">"Slett"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Bare tomme mapper kan slettes her."</string>
+    <string name="files_m3_delete_folder_blocked">"«%1$s» kunne ikke slettes. Ingenting ble slettet."</string>
+    <string name="files_m3_delete_folder_contents">"«%1$s» og alt innholdet blir slettet (%2$s, inkludert undermapper og skjulte filer). Filer du ikke har committet, kan ikke gjenopprettes."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Denne mappen er tom."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Kunne ikke slette mappen"</string>
+    <string name="files_m3_delete_folder_partial">"«%1$s» kunne ikke slettes, så resten av mappen ble beholdt. Allerede slettet: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Slette mappe?"</string>
     <string name="files_m3_fetch" formatted="false">"Hent"</string>
     <string name="files_m3_fetch_cd">"Hent %1$s fra remote"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"bare på Wi-Fi mens den lader"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"bare mens den lader"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"bare på Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Kjører %1$s, som alle inkluderte hvelv."</string>
+    <string name="settings_m3_bg_conditions_apply">"Kjører %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Koble til"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Kunne ikke synkronisere"</string>
     <string name="settings_m3_bg_include_cd">"Inkluder %1$s i Background Sync"</string>
@@ -1830,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Venter på Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"av"</string>
     <string name="settings_m3_on" formatted="false">"på"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"En GitHub-push gir appen et dytt i løpet av sekunder."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Umiddelbare pull med Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Kun fast-forward. Alt uvanlig venter på deg."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull i bakgrunnen"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Av som standard. Du velger hvilke hvelv som publiseres."</string>

@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"ファイルを利用できなくなりました。ストレージへのアクセスを確認してください。"</string>
     <string name="file_issue_folder_unavailable" formatted="false">"フォルダを利用できなくなりました。ストレージへのアクセスを確認してください。"</string>
     <string name="file_issue_invalid_name" formatted="false">"パスの区切り文字を含まないファイル名を入力してください。"</string>
+    <string name="file_issue_nested_repository" formatted="false">"このフォルダの中に別の Git リポジトリがあるため、ここでは削除できません。何も削除されていません。"</string>
     <string name="file_issue_not_utf8" formatted="false">"このファイルはUTF-8のテキストではありません。外部エディタで開いてください。"</string>
     <string name="file_issue_operation_failed" formatted="false">"ファイル操作に失敗しました。ストレージへのアクセスを確認して、もう一度お試しください。"</string>
     <string name="file_issue_protected_path" formatted="false">"このリポジトリ内の、Gitメタデータとシンボリックリンク以外のファイルを選択してください。"</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d年前"</string>
     <string name="files_m3_check_for_changes" formatted="false">"変更を確認"</string>
     <string name="files_m3_delete" formatted="false">"削除"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"ここでは空のフォルダーのみ削除できます。"</string>
+    <string name="files_m3_delete_folder_blocked">"「%1$s」を削除できませんでした。何も削除されていません。"</string>
+    <string name="files_m3_delete_folder_contents">"「%1$s」とその中身がすべて削除されます（%2$s、サブフォルダと隠しファイルを含む）。コミットしていないファイルは復元できません。"</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"このフォルダは空です。"</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"フォルダを削除できませんでした"</string>
+    <string name="files_m3_delete_folder_partial">"「%1$s」を削除できなかったため、フォルダの残りはそのまま残っています。削除済み：%2$s。"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"フォルダーを削除しますか？"</string>
     <string name="files_m3_fetch" formatted="false">"フェッチ"</string>
     <string name="files_m3_fetch_cd">"リモートから %1$s を取得"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"充電中のみWi-Fiで"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"充電中のみ"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"Wi-Fiのみ"</string>
-    <string name="settings_m3_bg_conditions_apply">"対象のすべての保管庫と同様に %1$s を実行します。"</string>
+    <string name="settings_m3_bg_conditions_apply">"実行条件: %1$s"</string>
     <string name="settings_m3_bg_connect" formatted="false">"接続"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"同期できませんでした"</string>
     <string name="settings_m3_bg_include_cd">"%1$s を Background Sync に含める"</string>
@@ -1830,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidianを待機中"</string>
     <string name="settings_m3_off" formatted="false">"オフ"</string>
     <string name="settings_m3_on" formatted="false">"オン"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub にプッシュがあると、数秒以内にアプリに通知が届きます。"</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync で即時プル"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward のみ。いつもと違うことがあれば、あなたを待ちます。"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"バックグラウンドでプル"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"デフォルトはオフ。公開する保管庫はあなたが選びます。"</string>

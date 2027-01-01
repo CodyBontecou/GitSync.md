@@ -169,7 +169,7 @@
     <string name="settings_m3_bg_run_skipped">%1$s skipped: %2$s</string>
     <string name="settings_m3_bg_attention_short">Needs review</string>
     <string name="settings_m3_bg_failed_short">Couldn’t sync</string>
-    <string name="settings_m3_bg_conditions_apply">Runs %1$s, like every included vault.</string>
+    <string name="settings_m3_bg_conditions_apply">Runs %1$s.</string>
     <string name="settings_m3_bg_cond_both">only on Wi-Fi while charging</string>
     <string name="settings_m3_bg_cond_wifi">only on Wi-Fi</string>
     <string name="settings_m3_bg_cond_charging">only while charging</string>
@@ -184,8 +184,6 @@ you sleep.</string>
     <string name="settings_m3_perk_pull_body">Fast-forward only. Anything unusual waits for you.</string>
     <string name="settings_m3_perk_push_title">Commit &amp; push edits</string>
     <string name="settings_m3_perk_push_body">Off by default. You choose which vaults publish.</string>
-    <string name="settings_m3_perk_nudge_title">Instant pulls with Push Sync</string>
-    <string name="settings_m3_perk_nudge_body">A GitHub push nudges the app within seconds.</string>
     <string name="settings_m3_upgrade_pull">Pull in the background</string>
     <string name="settings_m3_upgrade_push">Also commit &amp; push my edits</string>
     <string name="settings_m3_upgrade_note">Included with GitSync.md. Android decides when background work runs; it’s best effort. Battery saver can delay it.</string>

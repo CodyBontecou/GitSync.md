@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Tümünü eşzamanla</string>
+    <string name="sync_all_scope">Her kasa için pull yapar, içindeki tüm değişiklikleri commit eder, ardından push yapar. Çakışması olan kasa atlanır, diğerleri devam eder.</string>
+    <string name="sync_all_request_scope">Başka bir uygulama veya bağlantı tüm kasalarınızı eşzamanlamak istedi. Bu tek çalıştırmaya izin vermeden önce ne yapacağını inceleyin.</string>
+    <string name="sync_all_request_invalid">Bu istek çalıştırılamaz. “Tümünü eşzamanla” repo değeri kabul etmez.</string>
+    <string name="sync_all_vaults">Kasalar</string>
+    <string name="sync_all_none">Henüz eşzamanlanacak kasa yok. Önce bir kasa ekleyin.</string>
+    <string name="sync_all_run">Tümünü şimdi eşzamanla</string>
+    <string name="sync_all_running">Eşzamanlanıyor</string>
+    <string name="sync_all_stop">Eşzamanlamayı durdur</string>
+    <string name="sync_all_starting">Başlatılıyor</string>
+    <string name="sync_all_progress">%1$d/%2$d · %3$s</string>
+    <string name="sync_all_counts">Eşzamanlandı: %1$d · Değişmedi: %2$d · İlgilenilmeli: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Eşzamanlanacak bir şey yok</string>
+    <string name="sync_all_not_approved">“Tümünü eşzamanla” için onay vermenizden sonra eklendi veya değişti. “Tümünü eşzamanla” ekranında inceleyin.</string>
+    <string name="sync_all_unreadable">Eşzamanlanamadı. Kontrol etmek için açın.</string>
+    <string name="sync_all_busy">Başka bir eşzamanlama zaten çalışıyor. Hiçbir şey başlatılmadı.</string>
+    <string name="sync_all_failed">“Tümünü eşzamanla” çalıştırılamadı. GitSync.md’yi açıp yeniden deneyin.</string>
+    <string name="sync_all_stopped">Durduruldu. Eşzamanlanmış kasalar eşzamanlı kalır.</string>
+    <string name="sync_all_without_asking">Her seferinde sormadan</string>
+    <string name="sync_all_launcher">Ana ekran kısayolundan çalıştır</string>
+    <string name="sync_all_launcher_sub">GitSync.md simgesine uzun basın, ardından “Tümünü eşzamanla” öğesine dokunun</string>
+    <string name="sync_all_launcher_changed">Ana ekran kısayolunu onaylamanızdan sonra kasalarınız değişti. Değişen kasalar, yeniden onaylayana kadar atlanır.</string>
+    <string name="sync_all_approve_again">Yeniden onayla</string>
+    <string name="sync_all_approve">Onayla</string>
+    <string name="sync_all_launcher_consent">Ana ekranda “Tümünü eşzamanla” öğesine her dokunuş, yeniden sormadan burada listelenen kasalar için pull yapar, tüm değişiklikleri commit eder ve push yapar. Yeni kasalar ile dalı, bağlantısı veya hesabı değişen kasalar, yeniden onaylayana kadar atlanır. Bunu istediğiniz zaman buradan kapatabilirsiniz.</string>
+    <string name="sync_all_link_create">Otomasyon uygulamaları için bağlantı oluştur</string>
+    <string name="sync_all_link_consent">Bu bağlantıya sahip herkes, size sormadan burada listelenen kasalar için pull yapabilir, tüm değişiklikleri commit edebilir ve push yapabilir; her zaman bu commit mesajı kullanılır. Yeni kasalar ile dalı, bağlantısı veya hesabı değişen kasalar atlanır. Bağlantıyı gizli tutun. Buradan iptal edebilirsiniz.</string>
+    <string name="sync_all_message_used">“%1$s” mesajıyla commit eder.</string>
+    <string name="sync_all_shortcuts_title">Uygulamayı açmadan tümünü eşzamanla</string>
+    <string name="sync_all_shortcuts_sub">Ana ekran kısayolu ve uygulama bağlantıları</string>
+</resources>

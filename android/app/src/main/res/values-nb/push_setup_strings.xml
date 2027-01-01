@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Valgfritt. En GitHub-push kan vekke appen.</string>
+    <string name="push_setup_done">Background Sync er på</string>
+    <string name="push_setup_title">Koble til GitHub én gang for Push Sync</string>
+    <string name="push_setup_body">Få et varsel i det øyeblikket GitHub endres, så pull kan starte med en gang.</string>
+    <string name="push_setup_privacy">GitHub åpnes så du kan velge repositorier. Releet vårt lagrer repositorienavn, GitHub-kontodetaljer og et varslingstoken, aldri filene dine eller Git-legitimasjon.</string>
+    <string name="push_setup_later">Du kan koble det til senere i Innstillinger.</string>
+</resources>

@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Het bestand is niet meer beschikbaar. Controleer de opslagtoegang."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"De map is niet meer beschikbaar. Controleer de opslagtoegang."</string>
     <string name="file_issue_invalid_name" formatted="false">"Voer een bestandsnaam zonder padscheidingstekens in."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Deze map bevat een andere Git-repository en kan hier daarom niet worden verwijderd. Er is niets verwijderd."</string>
     <string name="file_issue_not_utf8" formatted="false">"Dit bestand is geen UTF-8-tekst. Open het in een externe editor."</string>
     <string name="file_issue_operation_failed" formatted="false">"De bestandsbewerking is mislukt. Controleer de opslagtoegang en probeer opnieuw."</string>
     <string name="file_issue_protected_path" formatted="false">"Kies een bestand in deze repository, buiten Git-metagegevens en symbolische koppelingen."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d j geleden"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Controleren op wijzigingen"</string>
     <string name="files_m3_delete" formatted="false">"Verwijderen"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Alleen lege mappen kunnen hier worden verwijderd."</string>
+    <string name="files_m3_delete_folder_blocked">"‘%1$s’ kan niet worden verwijderd. Er is niets verwijderd."</string>
+    <string name="files_m3_delete_folder_contents">"‘%1$s’ en alles erin wordt verwijderd (%2$s, inclusief submappen en verborgen bestanden). Bestanden die je niet hebt gecommit, kunnen niet worden hersteld."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Deze map is leeg."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Kan map niet verwijderen"</string>
+    <string name="files_m3_delete_folder_partial">"‘%1$s’ kan niet worden verwijderd, dus de rest van de map is behouden. Al verwijderd: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Map verwijderen?"</string>
     <string name="files_m3_fetch" formatted="false">"Fetch"</string>
     <string name="files_m3_fetch_cd">"Haal %1$s op van de externe server"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"alleen op Wi-Fi tijdens het opladen"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"alleen tijdens het opladen"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"alleen op Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Draait %1$s, zoals elke inbegrepen kluis."</string>
+    <string name="settings_m3_bg_conditions_apply">"Draait %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Verbinden"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Kon niet synchroniseren"</string>
     <string name="settings_m3_bg_include_cd">"Neem %1$s op in Background Sync"</string>
@@ -1830,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Wachten op Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"uit"</string>
     <string name="settings_m3_on" formatted="false">"aan"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Een GitHub-push geeft de app binnen enkele seconden een seintje."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Directe pulls met Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Alleen fast-forward. Alles wat ongewoon is, wacht op u."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pullen op de achtergrond"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Standaard uit. U kiest welke kluizen publiceren."</string>

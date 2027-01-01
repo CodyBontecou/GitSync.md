@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">स्वचालित सिंक रोका गया</string>
+    <string name="background_paused_detail">पिछले स्वचालित सिंक के दौरान GitSync.md अचानक बंद हो गया, इसलिए स्वचालित सिंक रोक दिया गया है। क्या गड़बड़ हुई यह देखने के लिए किसी वॉल्ट को खुद pull करें, फिर स्वचालित सिंक फिर से शुरू करें या Background Sync बंद करें।</string>
+    <string name="background_paused_resume">स्वचालित सिंक फिर से शुरू करें</string>
+    <string name="background_paused_turn_off">Background Sync बंद करें</string>
+</resources>

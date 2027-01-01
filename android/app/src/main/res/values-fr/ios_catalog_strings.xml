@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"Le fichier n’est plus disponible. Vérifiez l’accès au stockage."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"Le dossier n’est plus disponible. Vérifiez l’accès au stockage."</string>
     <string name="file_issue_invalid_name" formatted="false">"Saisissez un nom de fichier sans séparateurs de chemin."</string>
+    <string name="file_issue_nested_repository" formatted="false">"Ce dossier contient un autre dépôt Git et ne peut donc pas être supprimé ici. Rien n’a été supprimé."</string>
     <string name="file_issue_not_utf8" formatted="false">"Ce fichier n’est pas du texte UTF-8. Ouvrez-le dans un éditeur externe."</string>
     <string name="file_issue_operation_failed" formatted="false">"L’opération sur le fichier a échoué. Vérifiez l’accès au stockage et réessayez."</string>
     <string name="file_issue_protected_path" formatted="false">"Choisissez un fichier dans ce dépôt, hors des métadonnées Git et des liens symboliques."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"Il y a %1$d an(s)"</string>
     <string name="files_m3_check_for_changes" formatted="false">"Rechercher des modifications"</string>
     <string name="files_m3_delete" formatted="false">"Supprimer"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"Seules les dossiers vides peuvent être supprimés ici."</string>
+    <string name="files_m3_delete_folder_blocked">"Impossible de supprimer « %1$s ». Rien n’a été supprimé."</string>
+    <string name="files_m3_delete_folder_contents">"« %1$s » et tout son contenu seront supprimés (%2$s, sous-dossiers et fichiers masqués compris). Les fichiers non commités ne pourront pas être récupérés."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"Ce dossier est vide."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"Impossible de supprimer le dossier"</string>
+    <string name="files_m3_delete_folder_partial">"Impossible de supprimer « %1$s » : le reste du dossier a été conservé. Déjà supprimé : %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"Supprimer le dossier ?"</string>
     <string name="files_m3_fetch" formatted="false">"chercher"</string>
     <string name="files_m3_fetch_cd">"Récupérer %1$s depuis le système distant"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"uniquement sur Wi-Fi pendant la charge"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"uniquement pendant la charge"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"uniquement sur Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Exécute %1$s, comme chaque coffre inclus."</string>
+    <string name="settings_m3_bg_conditions_apply">"S’exécute %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Connecter"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Impossible de synchroniser"</string>
     <string name="settings_m3_bg_include_cd">"Inclure %1$s dans Background Sync"</string>
@@ -1830,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"En attente de Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"désactivé"</string>
     <string name="settings_m3_on" formatted="false">"activé"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Un push vers GitHub alerte l’application en quelques secondes."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Récupérations instantanées avec Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Fast-forward uniquement. Tout ce qui est inhabituel vous attend."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull en arrière-plan"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Désactivé par défaut. Vous choisissez quels coffres publient."</string>

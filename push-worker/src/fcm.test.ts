@@ -38,16 +38,36 @@ describe("FCM HTTP v1 transport", () => {
     expect(request?.headers).toMatchObject({ authorization: "Bearer synthetic-OAuth-access-token" });
     const sent = JSON.parse(String(request?.body)).message;
     expect(sent.notification).toBeUndefined();
-    expect(sent.android).toMatchObject({ priority: "HIGH", ttl: "3600s", restricted_package_name: "md.gitsync.md.debug" });
+    expect(sent.android).toMatchObject({ priority: "HIGH", ttl: "3600s" });
+    expect(sent.android.restricted_package_name).toBeUndefined();
     expect(sent.data).toMatchObject({ type: "gitsync.push.v1", repo: "acme/notes", branch: "notes/東京", hint: "hint-123" });
   });
   it("shares exactly one OAuth exchange within one delivery fan-out", async () => {
     const fetcher = vi.fn<typeof fetch>().mockImplementation(async url => String(url).endsWith("/token") ? authorized() : accepted());
     const sender = new FcmSender(config(), fetcher);
-    await Promise.all([sender.send(notification()), sender.send({ ...notification(), environment: "production" })]);
+    await Promise.all([sender.send({ ...notification(), androidPackage: "com.bontecou.syncmd.debug" }),
+      sender.send({ ...notification(), environment: "production", androidPackage: "com.bontecou.syncmd" })]);
     expect(fetcher.mock.calls.filter(([url]) => String(url).endsWith("/token"))).toHaveLength(1);
     const payloads = fetcher.mock.calls.filter(([url]) => String(url).endsWith("messages:send")).map(([, request]) => JSON.parse(String(request?.body)));
-    expect(payloads.map(x => x.message.android.restricted_package_name).sort()).toEqual(["md.gitsync.md", "md.gitsync.md.debug"]);
+    expect(payloads.map(x => x.message.android.restricted_package_name).sort()).toEqual(["com.bontecou.syncmd", "com.bontecou.syncmd.debug"]);
+  });
+  it("restricts delivery to the registered package in both environments, and leaves legacy registrations unrestricted", async () => {
+    const restricted = async (environment: "development" | "production", androidPackage?: string) => {
+      const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(authorized()).mockResolvedValueOnce(accepted());
+      await new FcmSender(config(), fetcher).send({ ...notification(), environment, ...(androidPackage ? { androidPackage } : {}) });
+      return JSON.parse(String(fetcher.mock.calls[1][1]?.body)).message.android.restricted_package_name;
+    };
+    expect(await restricted("production", "com.bontecou.syncmd")).toBe("com.bontecou.syncmd");
+    expect(await restricted("production", "md.gitsync.md")).toBe("md.gitsync.md");
+    expect(await restricted("development", "com.bontecou.syncmd.debug")).toBe("com.bontecou.syncmd.debug");
+    expect(await restricted("development", "md.gitsync.md.debug")).toBe("md.gitsync.md.debug");
+    expect(await restricted("production")).toBeUndefined();
+    expect(await restricted("development")).toBeUndefined();
+    for (const [environment, name] of [["production", "com.bontecou.syncmd.debug"], ["development", "com.bontecou.syncmd"], ["production", "com.evil.app"]] as const) {
+      const fetcher = vi.fn<typeof fetch>();
+      await expect(new FcmSender(config(), fetcher).send({ ...notification(), environment, androidPackage: name })).rejects.toThrow("FcmNotificationInvalid");
+      expect(fetcher).not.toHaveBeenCalled();
+    }
   });
   it("prunes only a typed UNREGISTERED device, preserving registrations on credentials/configuration failures", async () => {
     for (const [status, code, prune] of [[404, "UNREGISTERED", true], [403, "SENDER_ID_MISMATCH", false], [400, "INVALID_ARGUMENT", false], [503, "UNAVAILABLE", false]] as const) {

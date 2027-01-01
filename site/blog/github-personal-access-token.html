@@ -303,17 +303,17 @@ Password: YOUR-PERSONAL-ACCESS-TOKEN</code></pre>
         </ul>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Does GitHub still use personal access tokens?</h3>
+        <h3 id="does-github-still-use-personal-access-tokens">Does GitHub still use personal access tokens?</h3>
         <p>Yes. GitHub stopped accepting account passwords for Git operations on August 13, 2021, and a personal access token (or another token-based method such as SSH or OAuth sign-in) is what you use instead. Tokens work for HTTPS Git operations.</p>
-        <h3>Where do I get a GitHub personal access token?</h3>
+        <h3 id="where-do-i-get-a-github-personal-access-token">Where do I get a GitHub personal access token?</h3>
         <p>On github.com, click your profile picture, then Settings, then Developer settings. Under Personal access tokens choose Fine-grained tokens and click Generate new token. The same pages work in a phone browser.</p>
-        <h3>What is the point of a personal access token?</h3>
+        <h3 id="what-is-the-point-of-a-personal-access-token">What is the point of a personal access token?</h3>
         <p>It lets a Git client or app authenticate to GitHub without your account password, and it can be limited to specific repositories and permissions (fine-grained) and given an expiration, so a leaked token does less damage and can be revoked on its own.</p>
-        <h3>Where do I find my existing token?</h3>
+        <h3 id="where-do-i-find-my-existing-token">Where do I find my existing token?</h3>
         <p>You can't view it again: GitHub shows a token once, when it is created. If you lost it, generate a new token, update the app that used it, and delete the old one.</p>
-        <h3>How long should a token last?</h3>
+        <h3 id="how-long-should-a-token-last">How long should a token last?</h3>
         <p>GitHub highly recommends adding an expiration. Pick the shortest time you are willing to re-enter the token; your organization or enterprise owner may enforce a maximum lifetime. GitHub also removes tokens that haven't been used in a year.</p>
-        <h3>Can I use one token for several repositories?</h3>
+        <h3 id="can-i-use-one-token-for-several-repositories">Can I use one token for several repositories?</h3>
         <p>Yes. With a fine-grained token, choose Only select repositories and pick each one (a token can reach resources of one owner). A classic token with the repo scope reaches every repository your account can access, which is why fine-grained is the safer default.</p>
         
         <h2 id="sources">Sources</h2>
@@ -325,7 +325,7 @@ Password: YOUR-PERSONAL-ACCESS-TOKEN</code></pre>
           <li><a href="https://publish.obsidian.md/git-doc/Getting%20Started" target="_blank" rel="noopener">Obsidian Git docs: Getting Started</a></li>
         </ul>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <p>Ready to use the token?</p>
           <a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone →</a>

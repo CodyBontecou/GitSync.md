@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Sinkronkan semua</string>
+    <string name="sync_all_scope">Melakukan pull pada setiap vault, meng-commit semua perubahannya, lalu melakukan push. Vault yang memiliki konflik dilewati dan yang lain berlanjut.</string>
+    <string name="sync_all_request_scope">Aplikasi lain atau tautan meminta menyinkronkan semua vault Anda. Tinjau apa yang akan dilakukan sebelum mengizinkan satu kali proses ini.</string>
+    <string name="sync_all_request_invalid">Permintaan ini tidak dapat dijalankan. “Sinkronkan semua” tidak menerima nilai repo.</string>
+    <string name="sync_all_vaults">Vault</string>
+    <string name="sync_all_none">Belum ada vault untuk disinkronkan. Tambahkan vault terlebih dahulu.</string>
+    <string name="sync_all_run">Sinkronkan semua sekarang</string>
+    <string name="sync_all_running">Menyinkronkan</string>
+    <string name="sync_all_stop">Hentikan sinkronisasi</string>
+    <string name="sync_all_starting">Memulai</string>
+    <string name="sync_all_progress">%1$d dari %2$d · %3$s</string>
+    <string name="sync_all_counts">Tersinkron: %1$d · Tidak berubah: %2$d · Perlu perhatian: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Tidak ada yang perlu disinkronkan</string>
+    <string name="sync_all_not_approved">Ditambahkan atau berubah sejak Anda menyetujui “Sinkronkan semua”. Tinjau di “Sinkronkan semua”.</string>
+    <string name="sync_all_unreadable">Tidak dapat disinkronkan. Buka untuk memeriksanya.</string>
+    <string name="sync_all_busy">Sinkronisasi lain sudah berjalan. Tidak ada yang dimulai.</string>
+    <string name="sync_all_failed">“Sinkronkan semua” tidak dapat dijalankan. Buka GitSync.md dan coba lagi.</string>
+    <string name="sync_all_stopped">Dihentikan. Vault yang sudah tersinkron tetap tersinkron.</string>
+    <string name="sync_all_without_asking">Tanpa bertanya setiap kali</string>
+    <string name="sync_all_launcher">Jalankan dari pintasan layar utama</string>
+    <string name="sync_all_launcher_sub">Tekan lama ikon GitSync.md, lalu ketuk “Sinkronkan semua”</string>
+    <string name="sync_all_launcher_changed">Vault Anda berubah sejak Anda menyetujui pintasan layar utama. Vault yang berubah dilewati sampai Anda menyetujuinya lagi.</string>
+    <string name="sync_all_approve_again">Setujui lagi</string>
+    <string name="sync_all_approve">Setujui</string>
+    <string name="sync_all_launcher_consent">Setiap ketukan pada “Sinkronkan semua” di layar utama melakukan pull pada vault yang tercantum di sini, meng-commit semua perubahan, dan melakukan push, tanpa bertanya lagi. Vault baru, serta vault yang cabang, koneksi, atau akunnya berubah, dilewati sampai Anda menyetujuinya lagi. Matikan di sini kapan saja.</string>
+    <string name="sync_all_link_create">Buat tautan untuk aplikasi otomatisasi</string>
+    <string name="sync_all_link_consent">Siapa pun yang memiliki tautan ini dapat melakukan pull pada vault yang tercantum di sini, meng-commit semua perubahan, dan melakukan push tanpa bertanya kepada Anda, selalu dengan pesan commit ini. Vault baru, serta vault yang cabang, koneksi, atau akunnya berubah, dilewati. Jaga kerahasiaan tautan. Anda dapat mencabutnya di sini.</string>
+    <string name="sync_all_message_used">Commit dengan pesan “%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Sinkronkan semua, tanpa membuka aplikasi</string>
+    <string name="sync_all_shortcuts_sub">Pintasan layar utama dan tautan aplikasi</string>
+</resources>

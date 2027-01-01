@@ -43,6 +43,9 @@ class PushSyncBackend(val store: PushStateStore, private val api: PushRelayApi, 
     private suspend fun repositories(generation: Long): List<String> {
         return PushRepositoryInventory.names(catalog.snapshot(), catalog::requireCurrent) { authorize(generation) }
     }
+    /** Whether any vault has a GitHub remote: the only kind Push Sync can speed up. */
+    suspend fun hasGitHubVault(): Boolean =
+        catalog.snapshot().any { PushRepositoryInventory.names(listOf(it), catalog::requireCurrent) {}.isNotEmpty() }
     suspend fun maintain(): List<PushInstallation> = registration.withLock {
         var state = store.read()
         if (state.enabled && !allowed()) { disable(); state = store.read() }
@@ -59,7 +62,7 @@ class PushSyncBackend(val store: PushStateStore, private val api: PushRelayApi, 
             val token = state.token ?: (withTimeoutOrNull(30_000) { platform.token() }
                 ?: error("Notification registration unavailable"))
             authorize(generation); tokenChanged(token); state = store.read()
-            val body = PushSyncProtocol.registration(token, state.secret, repositories(generation), BuildConfig.DEBUG)
+            val body = PushSyncProtocol.registration(token, state.secret, repositories(generation), BuildConfig.DEBUG, BuildConfig.APPLICATION_ID)
             val fingerprint = PushStateStore.digest(body); val now = System.currentTimeMillis()
             if (fingerprint != state.fingerprint || now < state.registeredAt || now - state.registeredAt >= 7 * 86400_000L) {
                 authorize(generation); ok(api.post("register", body)); authorize(generation)
@@ -116,11 +119,13 @@ class PushSyncBackend(val store: PushStateStore, private val api: PushRelayApi, 
         ok(api.post("github-app/unlink", JSONObject().put("deviceSecret", state.secret).put("installationID", id).toString()))
         authorize(state.generation); return status(state.generation)
     }
-    suspend fun reconcile(id: String, explicit: Boolean = false): List<PushHintResult> {
+    /** [inFlight] wraps each vault's Git work; only automatic pulls need it. */
+    suspend fun reconcile(id: String, explicit: Boolean = false,
+        inFlight: suspend (String, suspend () -> Unit) -> Unit = { _, work -> work() }): List<PushHintResult> {
         val event = store.event(id) ?: error("Expired notification")
         if (event.finished && !explicit) return emptyList()
         authorize(event.generation)
-        val results = PushHintRunner(actions, catalog::snapshot).run(event.hint) { authorize(event.generation) }
+        val results = PushHintRunner(actions, catalog::snapshot, inFlight = inFlight).run(event.hint) { authorize(event.generation) }
         // Push-hint pulls (background or a notification tap) count toward the review prompt but never show it.
         if (results.any { it.result.outcome in com.bontecou.syncmd.review.syncedOutcomes }) com.bontecou.syncmd.review.ReviewPrompts.shared?.countSuccess()
         if (results.none { it.result.outcome == RepositoryActionOutcome.FAILED }) store.finish(id, event.generation)

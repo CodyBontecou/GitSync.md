@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">אופציונלי. push ב-GitHub יכול להעיר את היישום.</string>
+    <string name="push_setup_done">Background Sync פועל</string>
+    <string name="push_setup_title">חברו את GitHub פעם אחת עבור Push Sync</string>
+    <string name="push_setup_body">קבלו תזכורת ברגע ש-GitHub משתנה, כדי שה-pull יתחיל מיד.</string>
+    <string name="push_setup_privacy">GitHub ייפתח כדי שתוכלו לבחור מאגרים. שרת הממסר שלנו שומר שמות מאגרים, פרטי חשבון GitHub ואסימון התראות, ולעולם לא את הקבצים או פרטי הגישה ל-Git.</string>
+    <string name="push_setup_later">אפשר לחבר מאוחר יותר בהגדרות.</string>
+</resources>

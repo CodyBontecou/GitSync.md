@@ -1,0 +1,35 @@
+# Issue #578, Android: in Vault settings of a vault that isn't included in Background Sync, a rule that is off is drawn
+# as a normal off switch, track and outline included, both when the screen opens and after the other rule is turned on.
+# The switches start disabled while the settings load; the track used to go missing when they became enabled.
+# The snapshots cover only the "Only while charging" row. Baselines: __baselines__/issue578-android-rule-switch-drawn/,
+# for a 1080x2400 emulator in the light theme at the default font size.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale,
+# light theme, font scale 1.0. Works on a fresh install
+# and after earlier runs: the debug-only link syncmd://qa-fixture/demo-home?rules=0 (debug/QaFixtures.kt) finishes
+# onboarding, opens the app-owned sample vault and clears Background Sync, so the vault was never included.
+# The open-url step is state setup, not navigation.
+# Side effects: replaces the debug app's saved vault list with the sample vault and resets its Background Sync settings.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home?rules=0
+  - await: { visible: { id: vault-settings }, timeout: 30000 }
+  - await: { idle: true }
+  - tap: { id: vault-settings }
+  - echo: The vault isn't included and neither rule is on
+  - await: { visible: { id: vault-wifi-only, checked: false }, timeout: 15000 }
+  - assert: { visible: { id: vault-charging-only, checked: false } }
+  - assert: { visible: { id: vault-include, checked: false } }
+  - await: { idle: true }
+  - snapshot: { name: charging-off-on-open, cropOn: { id: vault-charging-only } }
+  - echo: Turn on Wi-Fi only. Only while charging stays off and keeps its track
+  - tap: { id: vault-wifi-only }
+  - await: { visible: { id: vault-wifi-only, checked: true }, timeout: 10000 }
+  - assert: { visible: { id: vault-charging-only, checked: false } }
+  - await: { idle: true }
+  - snapshot: { name: charging-off-after-wifi-on, cropOn: { id: vault-charging-only } }

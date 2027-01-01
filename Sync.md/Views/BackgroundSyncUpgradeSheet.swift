@@ -3,6 +3,7 @@ import SwiftUI
 /// "Turn on Background Sync" — the dark pitch sheet presented from the
 /// off-state of the Background Sync screen. Enabling here is the user's
 /// consent: pull and push are chosen independently before turning it on.
+/// With a GitHub vault and no Push Sync yet, a second step offers to connect it.
 struct BackgroundSyncUpgradeSheet: View {
     @Environment(PremiumRuntime.self) private var runtime
     @Environment(\.dismiss) private var dismiss
@@ -11,6 +12,7 @@ struct BackgroundSyncUpgradeSheet: View {
     @State private var alsoCommitAndPush = false
     @State private var isWorking = false
     @State private var showHowItWorks = false
+    @State private var showPushSyncStep = false
 
     private var runStore: BackgroundSyncRunStore { .shared }
 
@@ -18,110 +20,124 @@ struct BackgroundSyncUpgradeSheet: View {
         ZStack {
             Tide.heroBg.ignoresSafeArea()
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
-                    HStack {
-                        Spacer()
-                        Button { dismiss() } label: {
-                            Image(systemName: "xmark")
-                                .font(.system(size: 17, weight: .semibold))
-                                .foregroundStyle(Tide.heroMeta)
-                                .frame(width: 44, height: 44)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .padding(.trailing, -12)
-                        .accessibilityLabel(String(localized: "Close"))
-                    }
-
-                    BackgroundSyncRailIllustration(stamp: stamp)
-                        .padding(.top, 10)
-
-                    Text(String(localized: "Sync while\nyou sleep."))
-                        .font(TideFont.display(40))
-                        .tracking(-40 * 0.045)
-                        .foregroundStyle(Tide.heroText)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 18)
-                        .accessibilityAddTraits(.isHeader)
-
-                    Text(String(localized: "Open Obsidian in the morning and everything is already there."))
-                        .font(TideFont.sans(16, relativeTo: .body))
-                        .foregroundStyle(Tide.heroMeta)
-                        .lineSpacing(3)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 14)
-
-                    VStack(alignment: .leading, spacing: 14) {
-                        UpgradePoint(
-                            title: String(localized: "Pull in the background"),
-                            detail: String(localized: "Fast-forward only. Anything unusual waits for you.")
-                        )
-                        UpgradePoint(
-                            title: String(localized: "Commit & push edits"),
-                            detail: String(localized: "Off by default. You choose which vaults publish.")
-                        )
-                        UpgradePoint(
-                            title: String(localized: "Instant pulls on push"),
-                            detail: String(localized: "A GitHub push wakes the app within seconds.")
-                        )
-                    }
-                    .padding(.top, 22)
-
-                    choices
-                        .padding(.top, 28)
-
-                    if alsoCommitAndPush {
-                        Text(String(localized: "GitSync.md may stage all non-ignored changes, commit them with each vault's author and the default message, and push directly to its remote. It never force-pushes, rebases, merges, switches branches, or resolves conflicts. Exclude a vault in its settings to keep it from publishing."))
-                            .font(TideFont.sans(12.5, relativeTo: .footnote))
-                            .foregroundStyle(Tide.heroAhead)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.horizontal, 4)
-                            .padding(.top, 10)
-                    }
-
-                    Text(String(localized: "Included with GitSync.md. iOS decides when background work runs; it's best effort."))
-                        .font(TideFont.sans(12.5, relativeTo: .footnote))
-                        .foregroundStyle(Tide.heroMeta)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 4)
-                        .padding(.top, 10)
-
-                    Button(action: turnOn) {
-                        HStack(spacing: 10) {
-                            if isWorking { ProgressView().tint(Tide.heroBg) }
-                            Text(String(localized: "Turn on Background Sync"))
-                                .font(TideFont.sans(17, .semibold, relativeTo: .body))
-                        }
-                        .foregroundStyle(Tide.heroBg)
-                        .frame(maxWidth: .infinity, minHeight: 58)
-                        .background(Capsule().fill(Tide.heroText))
-                        .contentShape(Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(isWorking || !canTurnOn)
-                    .opacity(canTurnOn ? 1 : 0.45)
-                    .padding(.top, 12)
-                    .accessibilityIdentifier("backgroundSyncUpgrade.turnOn")
-
-                    HStack(spacing: 18) {
-                        Button(String(localized: "Not now")) { dismiss() }
-                        Button(String(localized: "How it works")) { showHowItWorks = true }
-                    }
-                    .font(TideFont.sans(13, .medium, relativeTo: .footnote))
-                    .foregroundStyle(Tide.heroMeta)
-                    .buttonStyle(.plain)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .padding(.top, 6)
-                }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 24)
+            if showPushSyncStep {
+                BackgroundSyncPushStep(onFinish: { dismiss() })
+            } else {
+                pitch
             }
-            .scrollIndicators(.hidden)
         }
         .environment(\.colorScheme, .dark)
         .interactiveDismissDisabled(isWorking)
         .sheet(isPresented: $showHowItWorks) { BackgroundSyncHowItWorksSheet() }
+        .task {
+            // The connection is only known after asking the relay. Ask now so an
+            // already connected person isn't offered the Push Sync step.
+            let pushSync = PushSyncManager.shared
+            if !pushSync.hasGitHubConnection { await pushSync.refreshGitHubAppStatus() }
+        }
+    }
+
+    private var pitch: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Spacer()
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundStyle(Tide.heroMeta)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.trailing, -12)
+                    .accessibilityLabel(String(localized: "Close"))
+                }
+
+                BackgroundSyncRailIllustration(stamp: stamp)
+                    .padding(.top, 10)
+
+                Text(String(localized: "Sync while\nyou sleep."))
+                    .font(TideFont.display(40))
+                    .tracking(-40 * 0.045)
+                    .foregroundStyle(Tide.heroText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 18)
+                    .accessibilityAddTraits(.isHeader)
+
+                Text(String(localized: "Open Obsidian in the morning and everything is already there."))
+                    .font(TideFont.sans(16, relativeTo: .body))
+                    .foregroundStyle(Tide.heroMeta)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 14)
+
+                VStack(alignment: .leading, spacing: 14) {
+                    UpgradePoint(
+                        title: String(localized: "Pull in the background"),
+                        detail: String(localized: "Fast-forward only. Anything unusual waits for you.")
+                    )
+                    UpgradePoint(
+                        title: String(localized: "Commit & push edits"),
+                        detail: String(localized: "Off by default. You choose which vaults publish.")
+                    )
+                    UpgradePoint(
+                        title: String(localized: "Push Sync"),
+                        detail: String(localized: "Optional. A GitHub push can wake the app.")
+                    )
+                }
+                .padding(.top, 22)
+
+                choices
+                    .padding(.top, 28)
+
+                if alsoCommitAndPush {
+                    Text(String(localized: "GitSync.md may stage all non-ignored changes, commit them with each vault's author and the default message, and push directly to its remote. It never force-pushes, rebases, merges, switches branches, or resolves conflicts. Exclude a vault in its settings to keep it from publishing."))
+                        .font(TideFont.sans(12.5, relativeTo: .footnote))
+                        .foregroundStyle(Tide.heroAhead)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.horizontal, 4)
+                        .padding(.top, 10)
+                }
+
+                Text(String(localized: "Included with GitSync.md. iOS decides when background work runs; it's best effort."))
+                    .font(TideFont.sans(12.5, relativeTo: .footnote))
+                    .foregroundStyle(Tide.heroMeta)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
+                    .padding(.top, 10)
+
+                Button(action: turnOn) {
+                    HStack(spacing: 10) {
+                        if isWorking { ProgressView().tint(Tide.heroBg) }
+                        Text(String(localized: "Turn on Background Sync"))
+                            .font(TideFont.sans(17, .semibold, relativeTo: .body))
+                    }
+                    .foregroundStyle(Tide.heroBg)
+                    .frame(maxWidth: .infinity, minHeight: 58)
+                    .background(Capsule().fill(Tide.heroText))
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .disabled(isWorking || !canTurnOn)
+                .opacity(canTurnOn ? 1 : 0.45)
+                .padding(.top, 12)
+                .accessibilityIdentifier("backgroundSyncUpgrade.turnOn")
+
+                HStack(spacing: 18) {
+                    Button(String(localized: "Not now")) { dismiss() }
+                    Button(String(localized: "How it works")) { showHowItWorks = true }
+                }
+                .font(TideFont.sans(13, .medium, relativeTo: .footnote))
+                .foregroundStyle(Tide.heroMeta)
+                .buttonStyle(.plain)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .padding(.top, 6)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 24)
+        }
+        .scrollIndicators(.hidden)
     }
 
     private var canTurnOn: Bool { pullInBackground || alsoCommitAndPush }
@@ -171,7 +187,121 @@ struct BackgroundSyncUpgradeSheet: View {
             runtime.setAutomaticallyPushLocalChanges(alsoCommitAndPush)
             await runtime.setAutomaticallySyncAllRepositories(true)
             isWorking = false
-            if runtime.automaticallySyncAllRepositories { dismiss() }
+            guard runtime.automaticallySyncAllRepositories else { return }
+            if PushSyncManager.shouldOfferSetup(
+                automaticPull: pullInBackground,
+                hasGitHubConnection: PushSyncManager.shared.hasGitHubConnection,
+                repos: SyncRuntimeLocator.currentRepos()
+            ) {
+                showPushSyncStep = true
+            } else {
+                dismiss()
+            }
+        }
+    }
+}
+
+/// Second step after Background Sync turns on: GitHub pushes can ask iOS to
+/// wake the app, which is the quickest route to a current vault.
+private struct BackgroundSyncPushStep: View {
+    let onFinish: () -> Void
+
+    @ObservedObject private var pushSync = PushSyncManager.shared
+    @State private var isConnecting = false
+    @State private var didTry = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Label(String(localized: "Background Sync is on"), systemImage: "checkmark.circle.fill")
+                    .font(TideFont.sans(15, .semibold, relativeTo: .subheadline))
+                    .foregroundStyle(Tide.heroSynced)
+                    .padding(.top, 44)
+
+                Text(String(localized: "Connect GitHub once for Push Sync"))
+                    .font(TideFont.display(34))
+                    .tracking(-34 * 0.045)
+                    .foregroundStyle(Tide.heroText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 18)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("backgroundSyncPushStep.title")
+
+                Text(String(localized: "Get a nudge the moment GitHub changes, so the pull can start right away."))
+                    .font(TideFont.sans(16, relativeTo: .body))
+                    .foregroundStyle(Tide.heroText)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 14)
+
+                Text(String(localized: "GitHub opens so you can choose repositories. Our relay stores repository names, GitHub account details, and a notification token, never your files or Git credentials."))
+                    .font(TideFont.sans(13.5, relativeTo: .footnote))
+                    .foregroundStyle(Tide.heroMeta)
+                    .lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 14)
+
+                if didTry, !isConnecting, let error = pushSync.lastError {
+                    Text(error)
+                        .font(TideFont.sans(13.5, relativeTo: .footnote))
+                        .foregroundStyle(Tide.heroDanger)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 14)
+                        .accessibilityIdentifier("backgroundSyncPushStep.error")
+                }
+
+                Button(action: connect) {
+                    HStack(spacing: 10) {
+                        if isConnecting { ProgressView().tint(Tide.heroBg) }
+                        Text(String(localized: "Connect GitHub"))
+                            .font(TideFont.sans(17, .semibold, relativeTo: .body))
+                    }
+                    .foregroundStyle(Tide.heroBg)
+                    .frame(maxWidth: .infinity, minHeight: 58)
+                    .background(Capsule().fill(Tide.heroText))
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .disabled(isConnecting)
+                .padding(.top, 28)
+                .accessibilityIdentifier("backgroundSyncPushStep.connect")
+
+                Button(action: onFinish) {
+                    Text(String(localized: "Not now"))
+                        .font(TideFont.sans(15, .medium, relativeTo: .subheadline))
+                        .foregroundStyle(Tide.heroMeta)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(isConnecting)
+                .padding(.top, 6)
+                .accessibilityIdentifier("backgroundSyncPushStep.skip")
+
+                Text(String(localized: "You can connect it later in Settings."))
+                    .font(TideFont.sans(12.5, relativeTo: .footnote))
+                    .foregroundStyle(Tide.heroMeta)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 24)
+        }
+        .scrollIndicators(.hidden)
+        .interactiveDismissDisabled(isConnecting)
+        .onChange(of: pushSync.hasGitHubConnection) { _, connected in
+            // Also covers a status reply that arrives after this step appeared.
+            if connected { onFinish() }
+        }
+    }
+
+    private func connect() {
+        guard !isConnecting else { return }
+        isConnecting = true
+        Task {
+            await pushSync.enableAndConnect()
+            didTry = true
+            isConnecting = false
         }
     }
 }

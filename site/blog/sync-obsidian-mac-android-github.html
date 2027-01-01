@@ -266,27 +266,27 @@ git push -u origin main</code></pre>
         <p>If Git stops on a conflict, see <a href="/blog/obsidian-git-merge-conflicts-iphone">the merge-conflicts guide</a> (written for iPhone; the Git side is the same) and compare versions with the <a href="/tools/markdown-diff">Markdown diff tool</a>.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>Is the vault still under iCloud?</h3>
+        <h3 id="is-the-vault-still-under-icloud">Is the vault still under iCloud?</h3>
         <p>Run <code>pwd</code> in the vault. If the path contains <code>Documents</code>, <code>Desktop</code> or <code>Mobile Documents</code>, redo Step 1.</p>
-        <h3>Push rejected</h3>
+        <h3 id="push-rejected">Push rejected</h3>
         <p>The other device pushed first. Pull, resolve any conflict, then push again. On the Mac, <code>git pull --ff-only</code> pulls cleanly when you have no local commits.</p>
-        <h3>Authentication failed on the Mac</h3>
+        <h3 id="authentication-failed-on-the-mac">Authentication failed on the Mac</h3>
         <p>The macOS Keychain may hold an old password for github.com. Create a personal access token (<a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">GitHub docs</a>) and use it in place of the stored password, or sign in again with <code>gh auth login</code>.</p>
-        <h3>Obsidian on Android can’t see the folder</h3>
+        <h3 id="obsidian-on-android-cant-see-the-folder">Obsidian on Android can’t see the folder</h3>
         <p>All-files access wasn’t granted. Turn on <strong>Allow access to manage all files</strong> for GitSync.md, and make sure you opened the folder that contains <code>.obsidian</code>.</p>
-        <h3><code>.DS_Store</code> or <code>workspace.json</code> conflicts</h3>
+        <h3 id="ds-store-or-workspace-json-conflicts"><code>.DS_Store</code> or <code>workspace.json</code> conflicts</h3>
         <p>Add them to <code>.gitignore</code>. If Git already tracks them, ignoring isn’t enough. Run <code>git rm --cached .DS_Store .obsidian/workspace.json .obsidian/workspace-mobile.json</code> once (skip files that aren’t tracked) and commit. See <a href="/blog/obsidian-gitignore">the .gitignore guide</a>.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Can I use iCloud for Obsidian on Android?</h3>
+        <h3 id="can-i-use-icloud-for-obsidian-on-android">Can I use iCloud for Obsidian on Android?</h3>
         <p>No. Android isn’t among the systems Obsidian lists for iCloud (see <a href="https://obsidian.md/help/Getting+started/Sync+your+notes+across+devices" target="_blank" rel="noopener">Sync your notes across devices</a>). Use Obsidian Sync, Syncthing-Fork, Remotely Save or Git instead.</p>
-        <h3>Is this free?</h3>
+        <h3 id="is-this-free">Is this free?</h3>
         <p>GitHub private repositories are free. GitSync.md is free to download, with a $9.99 one-time unlock on Google Play after the free vault check. Local prices may vary.</p>
-        <h3>Can I add an iPhone later?</h3>
+        <h3 id="can-i-add-an-iphone-later">Can I add an iPhone later?</h3>
         <p>Yes, with the same repository. See <a href="/blog/sync-obsidian-mac-iphone-github">Mac and iPhone</a> and <a href="/blog/sync-obsidian-iphone-android">iPhone and Android</a>.</p>
-        <h3>Do I need the Git plugin on the phone?</h3>
+        <h3 id="do-i-need-the-git-plugin-on-the-phone">Do I need the Git plugin on the phone?</h3>
         <p>No. GitSync.md does the Git work on Android.</p>
-        <h3>Is it live sync?</h3>
+        <h3 id="is-it-live-sync">Is it live sync?</h3>
         <p>No. You pull and push on the phone, and the Mac plugin runs on a timer. See also <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>.</p>
 
         <h2 id="sources">Sources</h2>
@@ -302,7 +302,7 @@ git push -u origin main</code></pre>
         </ul>
 
         <div class="related-card">
-          <h2>Related guides</h2>
+          <h2 id="related-guides">Related guides</h2>
           <p><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get GitSync.md on Google Play →</a></p>
           <ul><li><a href="/blog/sync-obsidian-mac-iphone-github">Sync Obsidian between Mac and iPhone without iCloud</a></li><li><a href="/blog/sync-obsidian-windows-android-github">Sync Obsidian between Windows and Android with GitHub</a></li><li><a href="/blog/sync-obsidian-iphone-android">Sync an Obsidian vault between iPhone and Android</a></li><li><a href="/blog/obsidian-git-android">Sync an Obsidian vault with Git on Android</a></li><li><a href="/blog/obsidian-git-plugin">The Obsidian Git plugin, explained</a></li><li><a href="/blog/obsidian-icloud-sync">Obsidian and iCloud sync</a></li><li><a href="/blog/obsidian-vault-location">Where to keep your Obsidian vault</a></li><li><a href="/blog/obsidian-gitignore">Keep Obsidian workspace files out of Git</a></li><li><a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives</a></li><li><a href="/compare/obsidian-sync-vs-git">Compare Obsidian Sync and Git</a></li><li><a href="/compare/best-git-client-android">Best Git clients for Android</a></li></ul>
         </div>

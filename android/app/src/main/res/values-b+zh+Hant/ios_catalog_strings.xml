@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"檔案已無法使用。請檢查儲存空間存取權限。"</string>
     <string name="file_issue_folder_unavailable" formatted="false">"資料夾已無法使用。請檢查儲存空間存取權限。"</string>
     <string name="file_issue_invalid_name" formatted="false">"請輸入不含路徑分隔符的檔案名稱。"</string>
+    <string name="file_issue_nested_repository" formatted="false">"此資料夾中包含另一個 Git 儲存庫，因此無法在此刪除。未刪除任何內容。"</string>
     <string name="file_issue_not_utf8" formatted="false">"此檔案不是UTF-8文字。請在外部編輯器中開啟。"</string>
     <string name="file_issue_operation_failed" formatted="false">"檔案操作失敗。請檢查儲存空間存取權限後重試。"</string>
     <string name="file_issue_protected_path" formatted="false">"請選擇此儲存庫內的檔案，不包括Git中繼資料和符號連結。"</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d 年前"</string>
     <string name="files_m3_check_for_changes" formatted="false">"檢查變更"</string>
     <string name="files_m3_delete" formatted="false">"刪除"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"此處只能刪除空資料夾。"</string>
+    <string name="files_m3_delete_folder_blocked">"無法刪除「%1$s」。未刪除任何內容。"</string>
+    <string name="files_m3_delete_folder_contents">"「%1$s」及其中的所有內容都會被刪除（%2$s，包括子資料夾和隱藏檔案）。尚未提交的檔案無法復原。"</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"此資料夾是空的。"</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"無法刪除資料夾"</string>
+    <string name="files_m3_delete_folder_partial">"無法刪除「%1$s」，因此保留了資料夾的其餘內容。已刪除：%2$s。"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"刪除資料夾？"</string>
     <string name="files_m3_fetch" formatted="false">"擷取"</string>
     <string name="files_m3_fetch_cd">"從遠端抓取 %1$s"</string>
@@ -1710,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"只在充電且使用 Wi-Fi 時"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"只在充電時"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"只在 Wi-Fi 下"</string>
-    <string name="settings_m3_bg_conditions_apply">"運行 %1$s，就像每個包含的保險庫一樣。"</string>
+    <string name="settings_m3_bg_conditions_apply">"執行條件：%1$s。"</string>
     <string name="settings_m3_bg_connect" formatted="false">"連接"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"無法同步"</string>
     <string name="settings_m3_bg_include_cd">"在 Background Sync 中包括 %1$s"</string>
@@ -1830,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"等待 Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"關閉"</string>
     <string name="settings_m3_on" formatted="false">"開啟"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub 推送在幾秒內提示應用。"</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"使用 Push Sync 即時拉取"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"僅快轉。遇到異常情況會等你處理。"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"在背景拉取"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"預設關閉。由你選擇哪些保險庫要發佈。"</string>

@@ -159,4 +159,133 @@ class RepositoryFilesTest {
         }
         assertThat(outside.readText()).isEqualTo("Do not modify")
     }
+
+    /** `Notes` with three levels, a hidden file and a folder that is empty: 7 items inside. */
+    private fun nestedFolder(root: File) = File(root, "Notes").apply {
+        File(this, "a/b").mkdirs()
+        File(this, "empty").mkdir()
+        File(this, "top.md").writeText("top")
+        File(this, "a/middle.md").writeText("middle")
+        File(this, "a/b/deep.md").writeText("deep")
+        File(this, ".hidden").writeText("hidden")
+    }
+
+    @Test fun `deleteFolder removes nested folders and hidden files and nothing else`() = runBlocking {
+        val root = repository()
+        nestedFolder(root)
+        File(root, "Notes 2").mkdir()
+        File(root, "Notes 2/keep.md").writeText("keep")
+        val before = root.list()!!.toSet()
+        assertThat(service.countFolderItems(root.path, "Notes")).isEqualTo(7)
+        assertThat(service.countFolderItems(root.path, "Notes/empty")).isEqualTo(0)
+        service.deleteFolder(root.path, "Notes/a")
+        assertThat(service.countFolderItems(root.path, "Notes")).isEqualTo(3)
+        service.deleteFolder(root.path, "Notes")
+        assertThat(root.list()!!.toSet()).isEqualTo(before - "Notes")
+        assertThat(File(root, "Notes 2/keep.md").readText()).isEqualTo("keep")
+    }
+
+    @Test fun `deleteFolder shows tracked files as deleted in Git`() = runBlocking {
+        val root = repository()
+        nestedFolder(root)
+        com.bontecou.syncmd.services.git.SampleQaFixtures.commitLocalFile(root, "Notes/top.md", "tracked")
+        service.deleteFolder(root.path, "Notes")
+        org.eclipse.jgit.api.Git.open(root).use { git ->
+            assertThat(git.status().call().missing).contains("Notes/top.md")
+        }
+    }
+
+    @Test fun `deleteFolder removes symlinks without following them`() = runBlocking {
+        val root = repository()
+        val outside = temporary.newFolder("outside")
+        File(outside, "precious.md").writeText("Do not delete")
+        nestedFolder(root)
+        Files.createSymbolicLink(File(root, "Notes/folder-link").toPath(), outside.toPath())
+        Files.createSymbolicLink(File(root, "Notes/file-link").toPath(), File(outside, "precious.md").toPath())
+        Files.createSymbolicLink(File(root, "Notes/broken-link").toPath(), File(outside, "missing").toPath())
+        assertThat(service.countFolderItems(root.path, "Notes")).isEqualTo(10)
+        service.deleteFolder(root.path, "Notes")
+        assertThat(File(root, "Notes").exists()).isFalse()
+        assertThat(File(outside, "precious.md").readText()).isEqualTo("Do not delete")
+    }
+
+    @Test fun `deleteFolder refuses the root, Git metadata, links and paths outside the vault`() = runBlocking {
+        val root = repository()
+        val outside = temporary.newFolder("outside")
+        File(outside, "precious.md").writeText("Do not delete")
+        Files.createSymbolicLink(File(root, "link").toPath(), outside.toPath())
+        for (path in listOf("", ".", "/", ".git", ".git/refs", ".GIT", "../outside", outside.path, "link")) {
+            val error = runCatching { service.deleteFolder(root.path, path) }.exceptionOrNull()
+            assertThat((error as RepositoryFileException).issue).isEqualTo(RepositoryFileIssue.PROTECTED_PATH)
+        }
+        assertThat(File(outside, "precious.md").exists()).isTrue()
+        assertThat(File(root, ".git/HEAD").exists()).isTrue()
+        assertThat(File(root, "notes.md").exists()).isTrue()
+    }
+
+    @Test fun `a nested Git folder or file keeps the whole folder`() = runBlocking {
+        val root = repository()
+        val folder = nestedFolder(root)
+        val marker = File(folder, "a/b/.git")
+        for (create in listOf<() -> Unit>({ marker.mkdir() }, { marker.writeText("gitdir: ../elsewhere") })) {
+            create()
+            for (operation in listOf<suspend () -> Unit>({ service.countFolderItems(root.path, "Notes") }, { service.deleteFolder(root.path, "Notes") })) {
+                val error = runCatching { operation() }.exceptionOrNull()
+                assertThat((error as RepositoryFileException).issue).isEqualTo(RepositoryFileIssue.NESTED_REPOSITORY)
+            }
+            assertThat(marker.delete()).isTrue()
+        }
+        assertThat(service.countFolderItems(root.path, "Notes")).isEqualTo(7)
+    }
+
+    @Test fun `deleteFolder stops at the first item it cannot delete and names it`() = runBlocking {
+        val root = repository()
+        val folder = File(root, "Notes").apply { mkdir() }
+        val locked = File(folder, "locked").apply { mkdir() }
+        File(locked, "stuck.md").writeText("stuck")
+        Files.setPosixFilePermissions(locked.toPath(), java.nio.file.attribute.PosixFilePermissions.fromString("r-x------"))
+        try {
+            val error = runCatching { service.deleteFolder(root.path, "Notes") }.exceptionOrNull() as FolderDeleteException
+            assertThat(error.path).isEqualTo("Notes/locked/stuck.md")
+            assertThat(error.deleted).isEqualTo(0)
+            assertThat(File(locked, "stuck.md").readText()).isEqualTo("stuck")
+        } finally {
+            Files.setPosixFilePermissions(locked.toPath(), java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"))
+        }
+    }
+
+    @Test fun `a partial failure reports how many items were already deleted`() = runBlocking {
+        val root = repository()
+        // The inner folder's contents go first; the folder itself can't leave its read-only parent.
+        val inner = File(root, "Notes/inner").apply { mkdirs() }
+        File(inner, "one.md").writeText("1")
+        File(inner, "two.md").writeText("2")
+        val folder = File(root, "Notes")
+        Files.setPosixFilePermissions(folder.toPath(), java.nio.file.attribute.PosixFilePermissions.fromString("r-x------"))
+        try {
+            val error = runCatching { service.deleteFolder(root.path, "Notes") }.exceptionOrNull() as FolderDeleteException
+            assertThat(error.path).isEqualTo("Notes/inner")
+            assertThat(error.deleted).isEqualTo(2)
+            assertThat(inner.isDirectory).isTrue()
+        } finally {
+            Files.setPosixFilePermissions(folder.toPath(), java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"))
+        }
+        service.deleteFolder(root.path, "Notes")
+        assertThat(folder.exists()).isFalse()
+    }
+
+    @Test fun `an unreadable subfolder stops the deletion before anything is removed`() = runBlocking {
+        val root = repository()
+        val folder = nestedFolder(root)
+        val locked = File(folder, "a/b")
+        Files.setPosixFilePermissions(locked.toPath(), emptySet())
+        try {
+            val error = runCatching { service.deleteFolder(root.path, "Notes") }.exceptionOrNull() as FolderDeleteException
+            assertThat(error.path).isEqualTo("Notes/a/b")
+            assertThat(error.deleted).isEqualTo(0)
+        } finally {
+            Files.setPosixFilePermissions(locked.toPath(), java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"))
+        }
+        assertThat(service.countFolderItems(root.path, "Notes")).isEqualTo(7)
+    }
 }

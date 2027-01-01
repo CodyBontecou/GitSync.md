@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Đồng bộ tất cả</string>
+    <string name="sync_all_scope">Pull từng vault, commit mọi thay đổi trong đó rồi push. Vault có xung đột sẽ bị bỏ qua và các vault khác tiếp tục.</string>
+    <string name="sync_all_request_scope">Một ứng dụng khác hoặc liên kết yêu cầu đồng bộ tất cả vault của bạn. Hãy xem lại những gì sẽ thực hiện trước khi cho phép lần chạy này.</string>
+    <string name="sync_all_request_invalid">Không thể chạy yêu cầu này. “Đồng bộ tất cả” không nhận giá trị repo.</string>
+    <string name="sync_all_vaults">Các Vault</string>
+    <string name="sync_all_none">Chưa có vault nào để đồng bộ. Trước tiên hãy thêm một vault.</string>
+    <string name="sync_all_run">Đồng bộ tất cả ngay</string>
+    <string name="sync_all_running">Đang đồng bộ</string>
+    <string name="sync_all_stop">Dừng đồng bộ</string>
+    <string name="sync_all_starting">Đang bắt đầu</string>
+    <string name="sync_all_progress">%1$d/%2$d · %3$s</string>
+    <string name="sync_all_counts">Đã đồng bộ: %1$d · Không thay đổi: %2$d · Cần chú ý: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Không có gì để đồng bộ</string>
+    <string name="sync_all_not_approved">Được thêm hoặc thay đổi sau khi bạn phê duyệt “Đồng bộ tất cả”. Hãy xem lại trong “Đồng bộ tất cả”.</string>
+    <string name="sync_all_unreadable">Không thể đồng bộ. Mở vault để kiểm tra.</string>
+    <string name="sync_all_busy">Một lượt đồng bộ khác đang chạy. Chưa có gì được bắt đầu.</string>
+    <string name="sync_all_failed">Không thể chạy “Đồng bộ tất cả”. Mở GitSync.md và thử lại.</string>
+    <string name="sync_all_stopped">Đã dừng. Các vault đã đồng bộ vẫn giữ nguyên.</string>
+    <string name="sync_all_without_asking">Không cần hỏi mỗi lần</string>
+    <string name="sync_all_launcher">Chạy từ lối tắt màn hình chính</string>
+    <string name="sync_all_launcher_sub">Nhấn giữ biểu tượng GitSync.md, rồi chạm vào “Đồng bộ tất cả”</string>
+    <string name="sync_all_launcher_changed">Các vault của bạn đã thay đổi sau khi bạn phê duyệt lối tắt màn hình chính. Vault đã thay đổi sẽ bị bỏ qua cho đến khi bạn phê duyệt lại.</string>
+    <string name="sync_all_approve_again">Phê duyệt lại</string>
+    <string name="sync_all_approve">Phê duyệt</string>
+    <string name="sync_all_launcher_consent">Mỗi lần chạm vào “Đồng bộ tất cả” trên màn hình chính sẽ pull các vault liệt kê tại đây, commit mọi thay đổi và push mà không hỏi lại. Vault mới và vault có nhánh, kết nối hoặc tài khoản thay đổi sẽ bị bỏ qua cho đến khi bạn phê duyệt lại. Bạn có thể tắt tại đây bất cứ lúc nào.</string>
+    <string name="sync_all_link_create">Tạo liên kết cho ứng dụng tự động hóa</string>
+    <string name="sync_all_link_consent">Bất kỳ ai có liên kết này đều có thể pull các vault liệt kê tại đây, commit mọi thay đổi và push mà không hỏi bạn, luôn dùng thông điệp commit này. Vault mới và vault có nhánh, kết nối hoặc tài khoản thay đổi sẽ bị bỏ qua. Giữ liên kết riêng tư. Bạn có thể thu hồi tại đây.</string>
+    <string name="sync_all_message_used">Commit với “%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Đồng bộ tất cả mà không mở ứng dụng</string>
+    <string name="sync_all_shortcuts_sub">Lối tắt màn hình chính và liên kết ứng dụng</string>
+</resources>

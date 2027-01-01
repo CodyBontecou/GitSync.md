@@ -73,6 +73,14 @@ class Page(HTMLParser):
         return not any('noindex' in value.lower() for value in self.meta.get('robots', []))
 
 
+def heading_errors(source):
+    """Article sections need an ID so build_site.py can link to them."""
+    return [f'article heading needs an id: {" ".join(re.sub(r"<[^>]+>", " ", text).split())}'
+            for article in re.findall(r'<article\b[^>]*\barticle-body\b[^>]*>(.*?)</article>', source, re.S)
+            for _, attrs, text in re.findall(r'<h([23])\b([^>]*)>(.*?)</h\1>', article, re.S)
+            if not re.search(r'\bid="[^"]+"', attrs)]
+
+
 def article_metadata_errors(page, canonical):
     articles = [obj for obj in page.schema if isinstance(obj, dict)
                 and obj.get('@type') in ('BlogPosting', 'Article')]
@@ -198,6 +206,7 @@ def main():
             errors.append(f'{file.name}: og:url must match canonical')
         if len(page.ids) != len(set(page.ids)):
             errors.append(f'{file.name}: duplicate element IDs')
+        errors.extend(f'{file.name}: {error}' for error in heading_errors(file.read_text()))
         errors.extend(f'{file.name}: {error}' for error in article_metadata_errors(page, expected))
         errors.extend(f'{file.name}: {error}' for error in social_image_errors(page, site))
         for obj in page.schema:

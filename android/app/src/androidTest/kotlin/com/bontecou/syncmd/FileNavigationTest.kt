@@ -2,6 +2,7 @@ package com.bontecou.syncmd
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.*
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -676,6 +677,29 @@ class FileNavigationTest {
         assertFalse(File(root, "notes.md").exists())
         assertStandaloneResolution(fixture)
         assertTrue(Git.open(root).use { it.status().call().isClean })
+    }
+
+    /** Building every row at once ran the app out of memory with thousands of changed files. */
+    @Test fun longChangeListBuildsOnlyTheRowsNearTheScreen() {
+        Git.open(root).use { it.reset().setMode(ResetCommand.ResetType.HARD).call() }
+        repeat(400) { File(root, "long-%03d.md".format(it)).writeText("New note $it\n") }
+        openVault()
+        val row = SemanticsMatcher("is a changed file row") {
+            it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.TestTag)?.startsWith("vault-change:") == true
+        }
+        awaitTag("vault-change:long-000.md")
+        compose.onNodeWithTag("vault-changes").assertExists()
+        // The tag switches to vault-loading while the open vault refreshes.
+        val list = compose.onNode(hasTestTag("vault-ready") or hasTestTag("vault-loading"))
+        val built = compose.onAllNodes(row, useUnmergedTree = true).fetchSemanticsNodes().size
+        assertTrue("$built rows were built", built in 1..60)
+        list.performScrollToNode(hasTestTag("vault-change:long-399.md"))
+        compose.onNodeWithTag("vault-change:long-399.md").assertIsDisplayed()
+        list.performScrollToNode(hasTestTag("vault-latest-commit"))
+        compose.onNodeWithTag("vault-latest-commit").assertExists()
+        list.performScrollToNode(hasTestTag("vault-change:long-200.md"))
+        compose.onNodeWithTag("vault-change:long-200.md").performClick()
+        awaitText("New note 200")
     }
 
     @Test fun conflictedRowKeepsItsRequestedPathAcrossRecreation() {

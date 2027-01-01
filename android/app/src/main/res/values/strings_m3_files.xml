@@ -35,7 +35,11 @@
     <string name="files_m3_fetch_failed">Couldn’t fetch this file from the remote. Check your connection and sign-in, then try again.</string>
     <string name="files_m3_fetched">Fetched %1$s.</string>
     <string name="files_m3_delete_folder_title">Delete folder?</string>
-    <string name="files_m3_delete_folder_body">Only empty folders can be deleted here.</string>
+    <string name="files_m3_delete_folder_empty">This folder is empty.</string>
+    <string name="files_m3_delete_folder_contents">“%1$s” and everything in it will be deleted (%2$s, counting subfolders and hidden files). Files you haven’t committed can’t be recovered.</string>
+    <string name="files_m3_delete_folder_failed_title">Couldn’t delete folder</string>
+    <string name="files_m3_delete_folder_blocked">“%1$s” couldn’t be deleted. Nothing was deleted.</string>
+    <string name="files_m3_delete_folder_partial">“%1$s” couldn’t be deleted, so the rest of the folder was kept. Already deleted: %2$s.</string>
     <string name="files_m3_rename_field">Name</string>
 
     <!-- New note (board 20) -->

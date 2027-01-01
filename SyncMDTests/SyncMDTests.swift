@@ -3997,6 +3997,7 @@ final class SyncMDTests: XCTestCase {
         defaults.set(true, forKey: "premium.automatic-pull.v1")
         // The previous process died while an automatic pass was running.
         defaults.set(true, forKey: PremiumRuntime.automaticPassInFlightKey)
+        defaults.set(PremiumRuntimeTestHarness.appVersion, forKey: PremiumRuntime.automaticPassVersionKey)
         var repo = RepoConfig(repoURL: "owner/repo", branch: "main", authorName: "One",
                               authorEmail: "one@example.com", vaultFolderName: "one")
         repo.gitState.commitSHA = String(repeating: "1", count: 40)
@@ -4039,6 +4040,7 @@ final class SyncMDTests: XCTestCase {
         defaults.set(true, forKey: "premium.automatic-sync.v1")
         defaults.set(true, forKey: "premium.automatic-pull.v1")
         defaults.set(true, forKey: PremiumRuntime.automaticPassInFlightKey)
+        defaults.set(PremiumRuntimeTestHarness.appVersion, forKey: PremiumRuntime.automaticPassVersionKey)
         var repo = RepoConfig(repoURL: "owner/repo", branch: "main", authorName: "One",
                               authorEmail: "one@example.com", vaultFolderName: "one")
         repo.gitState.commitSHA = String(repeating: "1", count: 40)
@@ -4158,6 +4160,7 @@ final class SyncMDTests: XCTestCase {
         defaults.set(true, forKey: "premium.automatic-sync.v1")
         defaults.set(true, forKey: "premium.automatic-pull.v1")
         defaults.set(true, forKey: PremiumRuntime.automaticPassInFlightKey)
+        defaults.set(PremiumRuntimeTestHarness.appVersion, forKey: PremiumRuntime.automaticPassVersionKey)
         let harness = await PremiumRuntimeTestHarness.make(
             defaultsSuite: defaultsSuite,
             backgroundScheduler: NoopPremiumBackgroundProcessingScheduler()
@@ -4172,12 +4175,73 @@ final class SyncMDTests: XCTestCase {
         XCTAssertFalse(defaults.bool(forKey: PremiumRuntime.automaticSyncPausedAfterCrashKey))
     }
 
+    /// A pause stored by an older version is lifted once, so an update with the
+    /// fix restarts sync; a crash in the new version pauses it again (issue #518).
+    @MainActor
+    func testCrashPauseIsLiftedOncePerAppVersion() async {
+        let defaultsSuite = "premium-runtime-crash-update-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: defaultsSuite)!
+        defer { UserDefaults.standard.removePersistentDomain(forName: defaultsSuite) }
+        defaults.set(true, forKey: "premium.automatic-sync.v1")
+        defaults.set(true, forKey: "premium.automatic-pull.v1")
+        // As 3.0.8 and older stored it: paused, with no version.
+        defaults.set(true, forKey: PremiumRuntime.automaticSyncPausedAfterCrashKey)
+        func launch(_ version: String) async -> PremiumRuntime {
+            await PremiumRuntimeTestHarness.make(
+                defaultsSuite: defaultsSuite,
+                backgroundScheduler: NoopPremiumBackgroundProcessingScheduler(),
+                appVersion: version
+            ).runtime
+        }
+
+        var repo = RepoConfig(repoURL: "owner/repo", branch: "main", authorName: "One",
+                              authorEmail: "one@example.com", vaultFolderName: "one")
+        repo.gitState.commitSHA = String(repeating: "1", count: 40)
+        let first = await PremiumRuntimeTestHarness.make(
+            defaultsSuite: defaultsSuite,
+            repo: repo,
+            backgroundScheduler: NoopPremiumBackgroundProcessingScheduler(),
+            appVersion: "3.1.0"
+        )
+        let updated = first.runtime
+        XCTAssertFalse(updated.automaticSyncPausedAfterCrash)
+        await updated.reconcileForeground()
+        XCTAssertEqual(first.repository.executePullOnlyCallCount, 1, "Sync runs again without a tap")
+        XCTAssertFalse(updated.showsAutomaticSyncPausedNotice)
+
+        defaults.set(true, forKey: PremiumRuntime.automaticPassInFlightKey)
+        defaults.set("3.1.0", forKey: PremiumRuntime.automaticPassVersionKey)
+        let crashedAgain = await launch("3.1.0")
+        XCTAssertTrue(crashedAgain.automaticSyncPausedAfterCrash)
+        let sameVersion = await launch("3.1.0")
+        XCTAssertTrue(sameVersion.automaticSyncPausedAfterCrash, "Not lifted again in the same version")
+        let nextVersion = await launch("3.1.1")
+        XCTAssertFalse(nextVersion.automaticSyncPausedAfterCrash)
+    }
+
+    /// Installing an update can end the app mid-pass, and the old version's
+    /// marker says nothing about the new one.
+    @MainActor
+    func testMarkerLeftByOlderVersionDoesNotPause() async {
+        let defaultsSuite = "premium-runtime-crash-old-marker-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: defaultsSuite)!
+        defaults.set(true, forKey: "premium.automatic-sync.v1")
+        defaults.set(true, forKey: PremiumRuntime.automaticPassInFlightKey)
+        let harness = await PremiumRuntimeTestHarness.make(
+            defaultsSuite: defaultsSuite, backgroundScheduler: NoopPremiumBackgroundProcessingScheduler()
+        )
+        defer { harness.cleanup() }
+        XCTAssertFalse(harness.runtime.automaticSyncPausedAfterCrash)
+        XCTAssertFalse(defaults.bool(forKey: PremiumRuntime.automaticPassInFlightKey))
+    }
+
     @MainActor
     func testInFlightMarkerDoesNotPauseWhenBackgroundSyncIsOff() async {
         let defaultsSuite = "premium-runtime-crash-disabled-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: defaultsSuite)!
         defaults.set(false, forKey: "premium.automatic-sync.v1")
         defaults.set(true, forKey: PremiumRuntime.automaticPassInFlightKey)
+        defaults.set(PremiumRuntimeTestHarness.appVersion, forKey: PremiumRuntime.automaticPassVersionKey)
         let harness = await PremiumRuntimeTestHarness.make(
             defaultsSuite: defaultsSuite,
             backgroundScheduler: NoopPremiumBackgroundProcessingScheduler()
@@ -4665,6 +4729,30 @@ final class SyncMDTests: XCTestCase {
             PushSyncManager.registrationFingerprint(for: first),
             PushSyncManager.registrationFingerprint(for: changedToken)
         )
+    }
+
+    func testPushSyncSetupIsOfferedOnlyWhenItWouldHelp() {
+        func repo(_ url: String, cloned: Bool = true, excluded: Bool = false) -> RepoConfig {
+            var repo = RepoConfig(repoURL: url, branch: "main", authorName: "", authorEmail: "", vaultFolderName: "v")
+            if cloned { repo.gitState.commitSHA = String(repeating: "a", count: 40) }
+            repo.assist.excludedFromAutomaticSync = excluded
+            return repo
+        }
+        func offer(_ repos: [RepoConfig], pull: Bool = true, connected: Bool = false) -> Bool {
+            PushSyncManager.shouldOfferSetup(automaticPull: pull, hasGitHubConnection: connected, repos: repos)
+        }
+        let github = repo("https://github.com/example/notes")
+        let gitlab = repo("https://gitlab.com/example/notes")
+
+        XCTAssertTrue(github.isCloned)
+        XCTAssertTrue(offer([gitlab, github]))
+        XCTAssertTrue(offer([repo("git@github.com:example/notes.git")]))
+        XCTAssertFalse(offer([]))
+        XCTAssertFalse(offer([gitlab]), "Push Sync is GitHub only")
+        XCTAssertFalse(offer([github], pull: false), "A push wake only runs automatic pulls")
+        XCTAssertFalse(offer([github], connected: true))
+        XCTAssertFalse(offer([repo("https://github.com/example/notes", cloned: false)]))
+        XCTAssertFalse(offer([repo("https://github.com/example/notes", excluded: true)]))
     }
 
     @MainActor
@@ -11872,6 +11960,7 @@ final class SyncMDTests: XCTestCase {
         guard case .completed(let result) = disposition else { return XCTFail("Expected blocked push-only result") }
         XCTAssertEqual(result.outcome, .blocked)
         XCTAssertNil(result.pull)
+        XCTAssertEqual(result.message, RepositoryReconciliationRunner.pullIsOffMessage)
         XCTAssertEqual(fixture.repository.executePullOnlyCallCount, 0)
         XCTAssertTrue(fixture.repository.commitAndPushMessages.isEmpty)
         XCTAssertEqual(fixture.repository.pushCurrentBranchCallCount, 0)
@@ -12037,7 +12126,7 @@ final class SyncMDTests: XCTestCase {
             localCommitSHA: fixture.repoInfo.commitSHA, remoteCommitSHA: String(repeating: "6", count: 40),
             hasLocalChanges: true, aheadBy: 0, behindBy: 1
         )
-        fixture.repository.pullPlanResults = [equal, advanced]
+        fixture.repository.pullPlanResults = [equal, advanced, advanced]
         let provider = FakeAssistRepositoryProvider(repo: repo, repository: fixture.repository)
         let coordinator = BackgroundSyncCoordinator(
             repositoryProvider: provider,
@@ -12050,7 +12139,180 @@ final class SyncMDTests: XCTestCase {
         XCTAssertEqual(reconciliation.outcome, .blocked)
         XCTAssertTrue(fixture.repository.commitAndPushMessages.isEmpty)
         XCTAssertEqual(fixture.repository.pushCurrentBranchCallCount, 0)
-        XCTAssertGreaterThanOrEqual(fixture.repository.pullPlanCallCount, 2)
+        XCTAssertEqual(fixture.repository.pullPlanCallCount, 3, "One retry pull, then it stops")
+        XCTAssertEqual(reconciliation.pull, .blockedByLocalChanges(branch: "main"))
+        XCTAssertEqual(provider.repo.assist.health.attention, .localChanges)
+    }
+
+    // MARK: Issue #518: Background Sync stuck on an old warning
+
+    private static func plan(_ action: PullPlanAction, local: String, remote: String, ahead: Int = 0, behind: Int = 0,
+                             localChanges: Bool = false) -> PullPlan {
+        PullPlan(action: action, branch: "main", localCommitSHA: local, remoteCommitSHA: remote,
+                 hasLocalChanges: localChanges, aheadBy: ahead, behindBy: behind)
+    }
+
+    @MainActor
+    private func reconcilePullAndPush(
+        plans: (String, String) -> [PullPlan]
+    ) async throws -> (RepositoryReconciliationResult, FakeAssistRepositoryProvider, FakeGitRepository, String) {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        var repo = fixture.repoConfig
+        repo.assist = RepoAssistSettings(enabled: true, selectedBranch: "main")
+        let old = fixture.repoInfo.commitSHA
+        let new = String(repeating: "6", count: 40)
+        fixture.repository.pullPlanResults = plans(old, new)
+        fixture.repository.pullResult = .success(LocalPullResult(updated: true, newCommitSHA: new))
+        let provider = FakeAssistRepositoryProvider(repo: repo, repository: fixture.repository)
+        let coordinator = BackgroundSyncCoordinator(
+            repositoryProvider: provider, conditionsProvider: PermissiveBackgroundSyncConditions()
+        )
+        coordinator.setAutomaticallyPushLocalChanges(true)
+        guard case .completed(let result) = await coordinator.reconcile(repoID: repo.id) else {
+            throw LocalGitError.notCloned
+        }
+        return (result, provider, fixture.repository, new)
+    }
+
+    @MainActor
+    func testRemoteAdvancingDuringCleanSyncPullsAgainWithoutAttention() async throws {
+        let (result, provider, repository, new) = try await reconcilePullAndPush { old, new in [
+            Self.plan(.upToDate, local: old, remote: old),
+            Self.plan(.fastForward, local: old, remote: new, behind: 1), // push check: remote moved
+            Self.plan(.fastForward, local: old, remote: new, behind: 1), // retry pull
+            Self.plan(.upToDate, local: new, remote: new),
+        ] }
+
+        XCTAssertEqual(result.outcome, .pulled)
+        XCTAssertEqual(result.finalLocalCommitSHA, new)
+        XCTAssertEqual(repository.executePullOnlyCallCount, 2)
+        XCTAssertEqual(provider.repo.assist.health.kind, .updated)
+        XCTAssertNil(provider.repo.assist.health.message)
+    }
+
+    @MainActor
+    func testRemoteAdvancingTwiceStopsAfterOneRetryAndKeepsPulledCommit() async throws {
+        let (result, _, repository, new) = try await reconcilePullAndPush { old, new in [
+            Self.plan(.upToDate, local: old, remote: old),
+            Self.plan(.fastForward, local: old, remote: new, behind: 1),
+            Self.plan(.fastForward, local: old, remote: new, behind: 1),
+            Self.plan(.fastForward, local: new, remote: String(repeating: "7", count: 40), behind: 1),
+        ] }
+
+        XCTAssertEqual(result.outcome, .blocked)
+        XCTAssertEqual(result.finalLocalCommitSHA, new)
+        XCTAssertTrue(result.didTransferData)
+        XCTAssertEqual(repository.executePullOnlyCallCount, 2, "Never loops")
+    }
+
+    @MainActor
+    func testDivergedHistoryDuringPushCheckStillStopsWithoutRetry() async throws {
+        let (result, provider, repository, _) = try await reconcilePullAndPush { old, new in [
+            Self.plan(.upToDate, local: old, remote: old, ahead: 1),
+            Self.plan(.diverged, local: old, remote: new, ahead: 1, behind: 1),
+        ] }
+
+        XCTAssertEqual(result.outcome, .blocked)
+        XCTAssertEqual(repository.executePullOnlyCallCount, 1)
+        XCTAssertEqual(repository.pushCurrentBranchCallCount, 0)
+        XCTAssertEqual(provider.repo.assist.health.kind, .attention)
+    }
+
+    @MainActor
+    func testPushTimeoutIsRecordedBeforeGitWorkUnwinds() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        var repo = fixture.repoConfig
+        repo.assist = RepoAssistSettings(enabled: true, selectedBranch: "main")
+        let gate = AsyncGate()
+        fixture.repository.executePullOnlyGate = gate
+        let provider = FakeAssistRepositoryProvider(repo: repo, repository: fixture.repository)
+        let attempt = Date(timeIntervalSince1970: 1_800_000_000)
+        let coordinator = BackgroundSyncCoordinator(
+            repositoryProvider: provider, conditionsProvider: PermissiveBackgroundSyncConditions(), now: { attempt }
+        )
+
+        let push = Task { @MainActor in await coordinator.reconcilePush(repoIDs: [repo.id], hintID: "slow") }
+        await waitUntil { fixture.repository.executePullOnlyCallCount == 1 }
+        coordinator.cancelPush(hintID: "slow")
+
+        XCTAssertEqual(provider.repo.assist.health.kind, .deferred, "Not \"Waiting for first wake\" any more")
+        XCTAssertEqual(provider.repo.assist.health.message, BackgroundSyncCoordinator.ranOutOfTimeMessage)
+        XCTAssertEqual(provider.repo.assist.health.lastAttemptDate, attempt)
+        await gate.open()
+        _ = await push.value
+        XCTAssertEqual(provider.repo.assist.health.message, BackgroundSyncCoordinator.ranOutOfTimeMessage)
+    }
+
+    @MainActor
+    func testTimeoutKeepsWarningThatStillNeedsThePerson() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        var repo = fixture.repoConfig
+        repo.assist = RepoAssistSettings(
+            enabled: true, selectedBranch: "main",
+            health: .init(kind: .attention, attention: .diverged, message: "diverged")
+        )
+        let gate = AsyncGate()
+        fixture.repository.executePullOnlyGate = gate
+        let provider = FakeAssistRepositoryProvider(repo: repo, repository: fixture.repository)
+        let coordinator = BackgroundSyncCoordinator(
+            repositoryProvider: provider, conditionsProvider: PermissiveBackgroundSyncConditions()
+        )
+        let run = Task { @MainActor in await coordinator.reconcileProcessing() }
+        await waitUntil { fixture.repository.executePullOnlyCallCount == 1 }
+        coordinator.cancelProcessingReconciliation()
+        await gate.open()
+        _ = await run.value
+
+        XCTAssertEqual(provider.repo.assist.health.attention, .diverged)
+        XCTAssertEqual(provider.repo.assist.health.message, "diverged")
+        XCTAssertNotNil(provider.repo.assist.health.lastAttemptDate)
+    }
+
+    @MainActor
+    func testManualPullClearsOldBackgroundWarningButNotUnpushedCommit() async throws {
+        for (attention, clears) in [(RepoAssistAttention.failed, true), (.localChanges, true), (.unpushedCommit, false)] {
+            let fixture = try GitFixtureFactory.make(state: .clean)
+            defer { fixture.cleanup() }
+            var repo = fixture.repoConfig
+            let oldAttempt = Date(timeIntervalSince1970: 1_700_000_000)
+            repo.assist = RepoAssistSettings(
+                enabled: true, selectedBranch: "main",
+                health: .init(kind: .attention, attention: attention, message: "old", lastAttemptDate: oldAttempt)
+            )
+            let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+            state.repos = [repo]
+
+            let result = await state.pullOnly(repoID: repo.id, showsProgressDelay: false)
+
+            XCTAssertTrue(result.completedWithoutAttention)
+            let health = try XCTUnwrap(state.repo(id: repo.id)).assist.health
+            XCTAssertEqual(health.kind, clears ? .upToDate : .attention, "\(attention)")
+            XCTAssertEqual(health.message, clears ? nil : "old")
+            XCTAssertEqual(health.lastAttemptDate, oldAttempt, "Still the last background attempt")
+        }
+    }
+
+    @MainActor
+    func testBlockedManualPullKeepsBackgroundWarning() async throws {
+        let fixture = try GitFixtureFactory.make(state: .clean)
+        defer { fixture.cleanup() }
+        var repo = fixture.repoConfig
+        repo.assist = RepoAssistSettings(
+            enabled: true, selectedBranch: "main",
+            health: .init(kind: .attention, attention: .diverged, message: "old")
+        )
+        fixture.repository.pullPlanResult = Self.plan(
+            .diverged, local: fixture.repoInfo.commitSHA, remote: String(repeating: "6", count: 40), ahead: 1, behind: 1
+        )
+        let state = AppState(gitRepositoryFactory: { _ in fixture.repository }, loadPersistedState: false)
+        state.repos = [repo]
+
+        _ = await state.pullOnly(repoID: repo.id, showsProgressDelay: false)
+
+        XCTAssertEqual(state.repo(id: repo.id)?.assist.health.attention, .diverged)
     }
 
     @MainActor
@@ -12209,6 +12471,7 @@ private final class RecordingBackgroundProcessingTask: PremiumBackgroundProcessi
 
 @MainActor
 private struct PremiumRuntimeTestHarness {
+    static let appVersion = "3.0.8"
     let runtime: PremiumRuntime
     let provider: FakeAssistRepositoryProvider
     let repository: FakeGitRepository
@@ -12218,7 +12481,8 @@ private struct PremiumRuntimeTestHarness {
         defaultsSuite: String = "premium-runtime-\(UUID().uuidString)",
         repo existingRepo: RepoConfig? = nil,
         assistFeatureIsEnabled: Bool = true,
-        backgroundScheduler: any PremiumBackgroundProcessingScheduling
+        backgroundScheduler: any PremiumBackgroundProcessingScheduling,
+        appVersion: String = PremiumRuntimeTestHarness.appVersion
     ) async -> PremiumRuntimeTestHarness {
         let defaults = UserDefaults(suiteName: defaultsSuite)!
         var repo = existingRepo ?? RepoConfig(repoURL: "owner/repo", branch: "main", authorName: "One", authorEmail: "one@example.com", vaultFolderName: "one")
@@ -12240,7 +12504,8 @@ private struct PremiumRuntimeTestHarness {
             repositoryProvider: provider,
             backgroundScheduler: backgroundScheduler,
             assistFeatureIsEnabled: { assistFeatureIsEnabled },
-            defaults: defaults
+            defaults: defaults,
+            appVersion: appVersion
         )
         return PremiumRuntimeTestHarness(
             runtime: runtime,
@@ -14143,6 +14408,119 @@ final class TideGitWorkTests: XCTestCase {
         XCTAssertEqual(head?.message, "Edit note")
         let missing = try await service.commitSummary(revision: "MERGE_HEAD")
         XCTAssertNil(missing)
+    }
+
+    func testFileHistoryWalksMergedBranchCommitsAndSkipsUnrelatedMerges() async throws {
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-MergeHistory")
+        defer { try? FileManager.default.removeItem(at: repoURL) }
+        let service = LocalGitService(localURL: repoURL)
+        func commit(_ content: String, to path: String, message: String) async throws {
+            try content.write(to: repoURL.appendingPathComponent(path), atomically: true, encoding: .utf8)
+            try await service.stage(path: path)
+            _ = try await service.commitLocal(message: message, authorName: "Tests", authorEmail: "tests@example.com")
+        }
+
+        try await commit("one\n", to: "note.md", message: "Add note")
+        try await commit("x\n", to: "other.md", message: "Add other")
+        let mainBranch = try await service.repoInfo().branch
+        try await service.createBranch(name: "feature")
+        try await service.switchBranch(name: "feature")
+        try await commit("two\n", to: "note.md", message: "Edit note on feature")
+        try await service.switchBranch(name: mainBranch)
+        try await commit("y\n", to: "other.md", message: "Edit other on main")
+
+        // Merge commit with parents [main, feature]: note.md matches the feature parent.
+        try "two\n".write(to: repoURL.appendingPathComponent("note.md"), atomically: true, encoding: .utf8)
+        try await service.stage(path: "note.md")
+        try await Task.detached {
+            var repo: OpaquePointer?
+            defer { if let repo { git_repository_free(repo) } }
+            XCTAssertEqual(git_repository_open(&repo, repoURL.path), 0)
+            var index: OpaquePointer?
+            defer { if let index { git_index_free(index) } }
+            XCTAssertEqual(git_repository_index(&index, repo), 0)
+            var treeOID = git_oid()
+            XCTAssertEqual(git_index_write_tree(&treeOID, index), 0)
+            var tree: OpaquePointer?
+            defer { if let tree { git_tree_free(tree) } }
+            XCTAssertEqual(git_tree_lookup(&tree, repo, &treeOID), 0)
+            var headRef: OpaquePointer?
+            defer { if let headRef { git_reference_free(headRef) } }
+            XCTAssertEqual(git_repository_head(&headRef, repo), 0)
+            var mainOID = git_reference_target(headRef).pointee
+            var featureRef: OpaquePointer?
+            defer { if let featureRef { git_reference_free(featureRef) } }
+            XCTAssertEqual(git_reference_lookup(&featureRef, repo, "refs/heads/feature"), 0)
+            var featureOID = git_reference_target(featureRef).pointee
+            var mainCommit: OpaquePointer?
+            var featureCommit: OpaquePointer?
+            defer {
+                if let mainCommit { git_commit_free(mainCommit) }
+                if let featureCommit { git_commit_free(featureCommit) }
+            }
+            XCTAssertEqual(git_commit_lookup(&mainCommit, repo, &mainOID), 0)
+            XCTAssertEqual(git_commit_lookup(&featureCommit, repo, &featureOID), 0)
+            var sig: UnsafeMutablePointer<git_signature>?
+            defer { if let sig { git_signature_free(sig) } }
+            XCTAssertEqual(git_signature_now(&sig, "Tests", "tests@example.com"), 0)
+            var parents: [OpaquePointer?] = [mainCommit, featureCommit]
+            var mergeOID = git_oid()
+            XCTAssertEqual(
+                git_commit_create(&mergeOID, repo, "HEAD", sig, sig, nil, "Merge feature", tree, 2, &parents),
+                0
+            )
+        }.value
+
+        let history = try await service.fileHistory(path: "note.md")
+        XCTAssertEqual(history.map(\.message), ["Edit note on feature", "Add note"])
+        let other = try await service.fileHistory(path: "other.md")
+        XCTAssertEqual(other.map(\.message), ["Edit other on main", "Add other"])
+    }
+
+    func testFileHistoryOfFolderListsOnlyCommitsInsideIt() async throws {
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-FolderHistory")
+        defer { try? FileManager.default.removeItem(at: repoURL) }
+        let service = LocalGitService(localURL: repoURL)
+        func commit(_ content: String?, to path: String, message: String) async throws {
+            let url = repoURL.appendingPathComponent(path)
+            if let content {
+                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try content.write(to: url, atomically: true, encoding: .utf8)
+            } else {
+                try FileManager.default.removeItem(at: url)
+            }
+            try await service.stageAll()
+            _ = try await service.commitLocal(message: message, authorName: "Tests", authorEmail: "tests@example.com")
+        }
+
+        try await commit("root\n", to: "readme.md", message: "Add readme")
+        try await commit("one\n", to: "notes/ideas/one.md", message: "Add one")
+        try await commit("sibling\n", to: "notes/log.md", message: "Add sibling")
+        try await commit("prefix\n", to: "notes/ideas-old/x.md", message: "Add similar name")
+        try await commit("deep\n", to: "notes/ideas/deep/two.md", message: "Add deep")
+        try await commit("one, edited\n", to: "notes/ideas/one.md", message: "Edit one")
+        try await commit("root, edited\n", to: "readme.md", message: "Edit readme")
+        try await commit(nil, to: "notes/ideas/one.md", message: "Delete one")
+
+        // The path exactly as the file browser hands it to the history sheet.
+        let items = try FileBrowserView.listContents(
+            of: repoURL.appendingPathComponent("notes", isDirectory: true), parentRelativePath: "notes")
+        let folder = try XCTUnwrap(items.first { $0.name == "ideas" })
+        XCTAssertTrue(folder.isDirectory)
+        XCTAssertEqual(folder.relativePath, "notes/ideas")
+
+        let nested = try await service.fileHistory(path: folder.relativePath)
+        XCTAssertEqual(nested.map(\.message), ["Delete one", "Edit one", "Add deep", "Add one"])
+        let parent = try await service.fileHistory(path: "notes")
+        XCTAssertEqual(parent.map(\.message),
+                       ["Delete one", "Edit one", "Add deep", "Add similar name", "Add sibling", "Add one"])
+
+        // Deleting the last file removes the folder's entry; that commit still counts.
+        try await commit(nil, to: "notes/ideas/deep/two.md", message: "Delete deep")
+        let removed = try await service.fileHistory(path: folder.relativePath)
+        XCTAssertEqual(removed.map(\.message), ["Delete deep", "Delete one", "Edit one", "Add deep", "Add one"])
+        let unknown = try await service.fileHistory(path: "notes/new")
+        XCTAssertTrue(unknown.isEmpty)
     }
 }
 

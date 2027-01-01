@@ -326,7 +326,7 @@ struct PremiumSettingsView: View {
     // MARK: - Push Sync
 
     private var pushSyncConnected: Bool {
-        pushSync.isEnabled && !pushSync.linkedGitHubInstallations.isEmpty
+        pushSync.hasGitHubConnection
     }
 
     private var pushSyncCard: some View {
@@ -373,10 +373,7 @@ struct PremiumSettingsView: View {
             } else {
                 HStack(spacing: 10) {
                     Button {
-                        Task {
-                            if !pushSync.isEnabled { await pushSync.setEnabled(true) }
-                            if pushSync.isEnabled { await pushSync.connectGitHubApp() }
-                        }
+                        Task { await pushSync.enableAndConnect() }
                     } label: {
                         HStack(spacing: 8) {
                             if pushSync.isConnectingGitHubApp || pushSync.isRegistering {

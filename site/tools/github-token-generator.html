@@ -194,7 +194,7 @@
           </fieldset>
 
           <div class="calc-results" aria-live="polite">
-            <h3>Your link</h3>
+            <h3 id="your-link">Your link</h3>
             <div class="field">
               <label class="field-label" for="t-url">Generated URL</label>
               <textarea id="t-url" readonly rows="5"></textarea>
@@ -204,7 +204,7 @@
               <a class="tool-btn secondary" id="open-btn" href="#" target="_blank" rel="noopener">Open on GitHub</a>
             </div>
             <p class="status" id="status" role="status"></p>
-            <h3>What this token allows</h3>
+            <h3 id="what-this-token-allows">What this token allows</h3>
             <ul id="perm-list"></ul>
             <p><strong>One step left on GitHub:</strong> under <strong>Repository access</strong> choose <strong>Only select repositories</strong> and pick your vault repository. The link can’t do that for you.</p>
           </div>
@@ -261,13 +261,13 @@
         <p>Collaborating on someone else’s personal repository? GitHub lists contributing as an outside or repository collaborator among fine-grained token limitations, so use a classic token or Sign in with GitHub. See <a href="/blog/share-obsidian-vault-github#token-trap">sharing a vault on GitHub</a>.</p>
 
         <h2 id="faq">Frequently asked questions</h2>
-        <h3>Does this tool see my token?</h3>
+        <h3 id="does-this-tool-see-my-token">Does this tool see my token?</h3>
         <p>No. It only assembles a URL in your browser. The token is created on github.com after you open the link. The page makes no network requests and stores nothing.</p>
-        <h3>Why can’t it pick my repository?</h3>
+        <h3 id="why-cant-it-pick-my-repository">Why can’t it pick my repository?</h3>
         <p>GitHub’s documented URL parameters cover the name, description, owner, expiration and permissions, not the repository selection. Choose <strong>Only select repositories</strong> on the form yourself.</p>
-        <h3>Which permissions does Obsidian Git need?</h3>
+        <h3 id="which-permissions-does-obsidian-git-need">Which permissions does Obsidian Git need?</h3>
         <p>Read access to metadata and read/write access to contents and commit statuses, per the <a href="https://publish.obsidian.md/git-doc/Getting%20Started" target="_blank" rel="noopener">plugin’s docs</a>. That is the first preset.</p>
-        <h3>Can I use SSH instead?</h3>
+        <h3 id="can-i-use-ssh-instead">Can I use SSH instead?</h3>
         <p>Yes, if your Git client supports SSH keys, which avoids tokens. No key yet? <a href="/tools/ssh-key-generator">Generate one in Safari</a>. See <a href="/blog/self-hosted-git-ssh-ios">SSH Git on iPhone</a>. Note the Obsidian Git plugin’s mobile limits in <a href="/blog/obsidian-git-ios-setup">its setup guide</a>.</p>
 
         <div class="related-card"><h2 id="next">Related guides</h2><ul>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 16 · Vault settings and 17 · Background Sync: Wi-Fi and charging rules per vault (#578) -->
+    <string name="settings_m3_vault_wifi_only">Wi-Fi only</string>
+    <string name="settings_m3_vault_charging_only">Only while charging</string>
+    <string name="settings_m3_bg_mixed">On for some vaults</string>
+</resources>

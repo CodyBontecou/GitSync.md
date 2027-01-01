@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">النشاط في الخلفية مقيّد</string>
+    <string name="background_blocked_restricted_detail">لن يشغّل Android عمليات المزامنة المجدولة لتطبيق GitSync.md في الخلفية. افتح إعدادات البطارية للتطبيق واسمح بالاستخدام في الخلفية. وحتى ذلك الحين، لا تُحدَّث المخازن إلا عندما يكون التطبيق مفتوحًا.</string>
+    <string name="background_blocked_battery_saver">ميزة توفير شحن البطارية مفعّلة</string>
+    <string name="background_blocked_battery_saver_detail">يؤخّر Android العمل في الخلفية أثناء تفعيل ميزة توفير شحن البطارية، لذا قد تتأخر عمليات المزامنة المجدولة أو تنتظر حتى تفتح التطبيق.</string>
+    <string name="background_blocked_data_saver">ميزة توفير البيانات مفعّلة</string>
+    <string name="background_blocked_data_saver_detail">يحظر Android بيانات الخلفية على بيانات الجوّال والاتصالات الأخرى محدودة الاستخدام، لذا تنتظر عمليات المزامنة المجدولة شبكة Wi-Fi غير محدودة أو حتى تفتح التطبيق. يمكنك السماح لتطبيق GitSync.md باستخدام البيانات بلا قيود.</string>
+    <string name="background_blocked_open_settings">فتح الإعدادات</string>
+</resources>

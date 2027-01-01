@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Необязательно. Push в GitHub может разбудить приложение.</string>
+    <string name="push_setup_done">Background Sync включён</string>
+    <string name="push_setup_title">Подключите GitHub один раз для Push Sync</string>
+    <string name="push_setup_body">Получайте сигнал, как только GitHub изменится, чтобы pull начался сразу.</string>
+    <string name="push_setup_privacy">Откроется GitHub, чтобы вы выбрали репозитории. Наш ретранслятор хранит имена репозиториев, данные аккаунта GitHub и токен уведомлений, но никогда не хранит ваши файлы и учётные данные Git.</string>
+    <string name="push_setup_later">Его можно подключить позже в Настройках.</string>
+</resources>
