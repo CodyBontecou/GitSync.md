@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Đang chờ Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"tắt"</string>
     <string name="settings_m3_on" formatted="false">"bật"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Một lần push lên GitHub sẽ báo cho ứng dụng trong vài giây."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Pull ngay với Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Chỉ fast-forward. Mọi điều bất thường sẽ chờ bạn."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull trong nền"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Tắt theo mặc định. Bạn chọn vault nào được xuất bản."</string>

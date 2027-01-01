@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Opcjonalne. Push na GitHubie może wybudzić aplikację.</string>
+    <string name="push_setup_done">Background Sync jest włączony</string>
+    <string name="push_setup_title">Połącz GitHub raz dla Push Sync</string>
+    <string name="push_setup_body">Otrzymaj sygnał, gdy tylko GitHub się zmieni, aby pull mógł ruszyć od razu.</string>
+    <string name="push_setup_privacy">Otworzy się GitHub, aby można było wybrać repozytoria. Nasz przekaźnik przechowuje nazwy repozytoriów, dane konta GitHub i token powiadomień, nigdy pliki ani dane logowania Git.</string>
+    <string name="push_setup_later">Możesz połączyć go później w Ustawieniach.</string>
+</resources>

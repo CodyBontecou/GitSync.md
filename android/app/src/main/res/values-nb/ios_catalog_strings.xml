@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Venter på Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"av"</string>
     <string name="settings_m3_on" formatted="false">"på"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"En GitHub-push gir appen et dytt i løpet av sekunder."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Umiddelbare pull med Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Kun fast-forward. Alt uvanlig venter på deg."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull i bakgrunnen"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Av som standard. Du velger hvilke hvelv som publiseres."</string>

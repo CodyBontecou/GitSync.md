@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"מחכה לObsidian"</string>
     <string name="settings_m3_off" formatted="false">"כבוי"</string>
     <string name="settings_m3_on" formatted="false">"פועל"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"push ב-GitHub מתריע לאפליקציה תוך שניות."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"משיכה מיידית עם Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward בלבד. כל דבר חריג ממתין לכם."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"pull ברקע"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"כבוי כברירת מחדל. אתם בוחרים אילו כספות מתפרסמות."</string>

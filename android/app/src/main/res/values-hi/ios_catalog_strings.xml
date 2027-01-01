@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidian की प्रतीक्षा की जा रही है"</string>
     <string name="settings_m3_off" formatted="false">"बंद"</string>
     <string name="settings_m3_on" formatted="false">"चालू"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub पर push कुछ ही सेकंड में ऐप को संकेत भेजता है।"</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync के साथ तुरंत पुल"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"केवल fast-forward। कुछ भी असामान्य आपकी प्रतीक्षा करता है।"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"बैकग्राउंड में pull करें"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"डिफ़ॉल्ट रूप से बंद। आप चुनते हैं कि कौन-से वॉल्ट प्रकाशित हों।"</string>

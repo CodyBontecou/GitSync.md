@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Esperando Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"desactivado"</string>
     <string name="settings_m3_on" formatted="false">"activado"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Un push a GitHub avisa a la app en segundos."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Extracciones instantáneas con Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Solo fast-forward. Lo inusual te espera."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull en segundo plano"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Desactivado por defecto. Tú eliges qué bóvedas publican."</string>

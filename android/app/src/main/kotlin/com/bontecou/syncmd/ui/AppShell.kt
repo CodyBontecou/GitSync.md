@@ -527,8 +527,15 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
                         storage = { navController.navigateSafe(Routes.STORAGE) }))
             }
             composable(Routes.UPGRADE) {
-                com.bontecou.syncmd.ui.screens.UpgradeScreen(backgroundSync, onClose = { navController.popBackStackSafe() },
+                com.bontecou.syncmd.ui.screens.UpgradeScreen(backgroundSync, pushSync, onClose = { navController.popBackStackSafe() },
                     onTurnedOn = { navController.navigateSafe(Routes.BACKGROUND_SYNC) { popUpTo(Routes.UPGRADE) { inclusive = true } } },
+                    // The connection continues on Push Sync; Back from there lands on Background Sync to pick vaults.
+                    onConnectPushSync = {
+                        navController.onResumedSource {
+                            navController.navigate(Routes.BACKGROUND_SYNC) { popUpTo(Routes.UPGRADE) { inclusive = true } }
+                            navController.navigate(Routes.PUSH_SYNC)
+                        }
+                    },
                     onHowItWorks = { navController.navigateSafe(Routes.HELP) })
             }
             composable("${Routes.VAULT_SETTINGS}/{repo}", arguments = listOf(navArgument("repo") { type = NavType.StringType })) { entry ->

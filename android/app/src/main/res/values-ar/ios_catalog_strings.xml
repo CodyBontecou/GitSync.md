@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"في انتظار Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"متوقف"</string>
     <string name="settings_m3_on" formatted="false">"مفعّل"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"ينبّه push على GitHub التطبيق خلال ثوانٍ."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"عمليات سحب فورية باستخدام Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward فقط. أي شيء غير عادي ينتظرك."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull في الخلفية"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"متوقف افتراضيًا. أنت تختار الخزائن التي تُنشر."</string>
