@@ -199,7 +199,7 @@
               <p class="status" id="fm-status" role="status"></p>
             </div>
             <div id="fm-table-wrap" hidden>
-              <h3>What the app will read</h3>
+              <h3 id="what-the-app-will-read">What the app will read</h3>
               <div class="table-wrap" tabindex="0" role="region" aria-label="Parsed keys and values">
               <table class="fm-table"><caption class="visually-hidden">Parsed properties</caption><thead><tr><th scope="col">Key</th><th scope="col">Type</th><th scope="col">Value</th><th scope="col">Line</th></tr></thead><tbody id="fm-table-body"></tbody></table>
               </div>
@@ -259,13 +259,13 @@ The note text starts here.</code></pre>
         <p>If two devices change the same property, Git can put conflict markers inside the <code>---</code> block, and the note's properties stop parsing until you resolve them. Compare both versions with <a href="/tools/markdown-diff">the Markdown diff tool</a> and follow <a href="/blog/obsidian-git-merge-conflicts-iphone">resolving Obsidian Git merge conflicts on iPhone</a>. After you resolve it, paste the block here to check that it still parses.</p>
 
         <h2 id="faq">Frequently asked questions</h2>
-        <h3>Is frontmatter the same as Obsidian properties?</h3>
+        <h3 id="is-frontmatter-the-same-as-obsidian-properties">Is frontmatter the same as Obsidian properties?</h3>
         <p>Almost. Obsidian stores Properties as YAML frontmatter at the top of the note. The <a href="https://obsidian.md/help/properties" target="_blank" rel="noopener">Properties help page</a> says properties can also be defined in JSON, and that the JSON block is read, interpreted and saved as YAML.</p>
-        <h3>Can I use TOML frontmatter in Obsidian?</h3>
+        <h3 id="can-i-use-toml-frontmatter-in-obsidian">Can I use TOML frontmatter in Obsidian?</h3>
         <p>No. Obsidian's Properties documentation describes YAML and JSON only. Hugo does accept TOML between <code>+++</code> lines (<a href="https://gohugo.io/content-management/front-matter/" target="_blank" rel="noopener">Hugo front matter</a>).</p>
-        <h3>Why is my Obsidian property ignored or shown as invalid?</h3>
+        <h3 id="why-is-my-obsidian-property-ignored-or-shown-as-invalid">Why is my Obsidian property ignored or shown as invalid?</h3>
         <p>The common causes are a deprecated key, a comma-separated string in a list property, an unquoted <code>[[link]]</code>, a duplicate property name, a tab for indentation or curly quotes. Load the example above to see each one reported with its line.</p>
-        <h3>Does GitSync.md check my frontmatter?</h3>
+        <h3 id="does-gitsync-md-check-my-frontmatter">Does GitSync.md check my frontmatter?</h3>
         <p>No. This page is a free browser tool. GitSync.md edits Markdown files and runs Git on iPhone, iPad and Android; it does not validate frontmatter.</p>
         <p>The validator makes no network requests and saves nothing: what you paste stays in this page.</p>
 

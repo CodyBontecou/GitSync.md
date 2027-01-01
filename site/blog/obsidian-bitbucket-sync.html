@@ -194,14 +194,14 @@
 </tbody></table></div>
         <p>A synced vault needs both. Because the token expires on the date you chose, set a calendar reminder a few days before it, so a sudden authentication failure later isn’t a mystery. Never paste the token into a note: it would be committed with the vault.</p>
 
-        <h3>Which username?</h3>
+        <h3 id="which-username">Which username?</h3>
         <p>This is where forum advice conflicts. Atlassian’s <a href="https://support.atlassian.com/bitbucket-cloud/docs/using-api-tokens/" target="_blank" rel="noopener">Using API tokens page</a> says the username in Git commands is your <strong>Bitbucket username</strong>, that it’s case sensitive, and that it must match what your account’s Settings page shows. It isn’t your email address. Alternatively you can use the static username <code>x-bitbucket-api-token-auth</code> or <code>x-token-auth</code>. In every case the password is the API token.</p>
 
         <h2 id="desktop">Desktop: clone, or fix an existing vault</h2>
         <p>To clone on a computer, put your Bitbucket username in the URL and nothing else:</p>
         <pre tabindex="0" role="region" aria-label="Code example"><code>git clone https://{bitbucket_username}@bitbucket.org/{workspace}/{repository}.git</code></pre>
         <p>Git asks for a password. Paste the API token there. Don’t put the token in the URL: it would be saved in plain text in the repository’s <code>.git/config</code> and printed by <code>git remote -v</code>, and it can leak into shell history.</p>
-        <h3>Fix a vault that worked with an app password</h3>
+        <h3 id="fix-a-vault-that-worked-with-an-app-password">Fix a vault that worked with an app password</h3>
         <ol>
           <li>Run <code>git remote -v</code> and check the URL. It should point at <code>bitbucket.org/{workspace}/{repository}.git</code>. If an old app password or your email is embedded in it, replace the remote with the username-only form using <code>git remote set-url origin</code>.</li>
           <li>Clear the stale stored credential. Git can ask its credential helper to forget it:
@@ -214,15 +214,15 @@
         <h2 id="iphone">iPhone and iPad with GitSync.md</h2>
         <p>GitSync.md runs real Git and treats Bitbucket as an ordinary remote over HTTPS or SSH, so the GitHub sign-in doesn’t apply: you add the repository by URL.</p>
         <div class="step-card" data-step="Step 1">
-          <h3>Add the repository by URL</h3>
+          <h3 id="add-the-repository-by-url">Add the repository by URL</h3>
           <p>Tap <strong>Add Repository</strong>, then <strong>Enter URL Manually</strong>, and paste the HTTPS URL, for example <code>https://bitbucket.org/{workspace}/{repository}.git</code>. Under Authentication, choose <strong>HTTPS Token/Password</strong>. Username: your Bitbucket username. Password: the API token. Set your author name and email, which go on every commit. Credentials are stored in the iOS Keychain.</p>
         </div>
         <div class="step-card" data-step="Step 2">
-          <h3>Choose the vault folder</h3>
+          <h3 id="choose-the-vault-folder">Choose the vault folder</h3>
           <p>Set the save location to <strong>On My iPhone → Obsidian</strong> (on iPad, <strong>On My iPad → Obsidian</strong>), so Obsidian can open the cloned folder as a vault.</p>
         </div>
         <div class="step-card" data-step="Step 3">
-          <h3>Clone, then pull, commit and push</h3>
+          <h3 id="clone-then-pull-commit-and-push">Clone, then pull, commit and push</h3>
           <p>Start the clone. After that, pull before editing, then commit and push your changes from GitSync.md. If the push fails with a scope error, <a href="#errors">see the table</a>.</p>
         </div>
         <p>For the general flow, see <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a> and <a href="/blog/clone-github-repository-iphone">cloning a repository on iPhone</a>. The clone steps are the same for any remote.</p>
@@ -253,13 +253,13 @@
         <p>All three host private repositories and work as ordinary Git remotes in GitSync.md. Pick the one you or your team already use. GitHub has the quickest setup in the app, because GitSync.md can sign in and browse your repositories: see <a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a>. GitLab uses a personal access token or SSH key: see <a href="/blog/obsidian-gitlab-sync">Sync Obsidian with GitLab</a>. Check each host’s current terms for storage and limits.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Do old app passwords still work?</h3>
+        <h3 id="do-old-app-passwords-still-work">Do old app passwords still work?</h3>
         <p>Atlassian’s <a href="https://www.atlassian.com/blog/bitbucket/bitbucket-cloud-enters-phase-2-of-app-password-deprecation" target="_blank" rel="noopener">announcement</a> says all remaining app passwords were to be permanently disabled on June 9, 2026. Use an API token with scopes.</p>
-        <h3>Does Bitbucket Data Center or Server work the same way?</h3>
+        <h3 id="does-bitbucket-data-center-or-server-work-the-same-way">Does Bitbucket Data Center or Server work the same way?</h3>
         <p>This guide covers Bitbucket Cloud. Data Center and Server use different token types, so don’t assume these steps apply. For SSH and HTTPS remotes on a self-hosted server, see <a href="/blog/self-hosted-git-ssh-ios">the self-hosted guide</a>.</p>
-        <h3>Can I use the token in the remote URL to avoid prompts?</h3>
+        <h3 id="can-i-use-the-token-in-the-remote-url-to-avoid-prompts">Can I use the token in the remote URL to avoid prompts?</h3>
         <p>It works mechanically, but it stores the token in plain text in the repository’s config. Let the credential helper or the app’s keychain store it instead.</p>
-        <h3>Can I share the vault with a teammate?</h3>
+        <h3 id="can-i-share-the-vault-with-a-teammate">Can I share the vault with a teammate?</h3>
         <p>Yes, by giving them access to the Bitbucket repository. The Git collaboration caveats, such as conflicts and shared settings in <code>.obsidian</code>, are the same on any host: see <a href="/blog/share-obsidian-vault-github">sharing an Obsidian vault with Git</a>.</p>
 
         <h2 id="recap">Recap</h2>
@@ -267,7 +267,7 @@
         <p><a href="/v/web-homepage-140">Clone your Bitbucket vault on iPhone, iPad or Android with GitSync.md →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Android on Google Play →</a> Free to download, $9.99 once to unlock.</p>
 
         <div class="related-card">
-          <h2>Related guides</h2>
+          <h2 id="related-guides">Related guides</h2>
           <ul>
             <li><a href="/blog/obsidian-gitlab-sync">Sync Obsidian with GitLab</a></li>
             <li><a href="/blog/self-hosted-git-ssh-ios">Self-hosted Git with SSH on iPhone and iPad</a></li>

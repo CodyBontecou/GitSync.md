@@ -246,15 +246,15 @@
         <p class="small-meta">Sources: Obsidian Git <a href="https://publish.obsidian.md/git-doc/Getting+Started" target="_blank" rel="noopener">mobile documentation</a> and <a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">README</a>; GitSync.md <a href="/">product page</a> and <a href="https://apps.apple.com/us/app/id6758960270" target="_blank" rel="noopener">US App Store listing</a>; Working Copy <a href="https://apps.apple.com/us/app/git-client-working-copy/id896694807" target="_blank" rel="noopener">App Store listing</a> and <a href="https://workingcopy.app/manual/" target="_blank" rel="noopener">manual</a>; <a href="https://holzschu.github.io/a-Shell_iOS/" target="_blank" rel="noopener">a-Shell</a> and <a href="https://ish.app/" target="_blank" rel="noopener">iSH</a>; <a href="https://github.com/69Jesse/obsidian-easy-git-sync" target="_blank" rel="noopener">obsidian-easy-git-sync README</a>; <a href="https://community.obsidian.md/plugins/github-repo-sync" target="_blank" rel="noopener">GitHub Repo Sync plugin page</a>.</p>
         <p><a href="/v/web-homepage-102" target="_blank" rel="noopener">Want real Git with SSH and a normal .git folder? Get GitSync.md for iPhone and iPad →</a></p>
 
-        <h3>Obsidian Git plugin alone</h3>
+        <h3 id="obsidian-git-plugin-alone">Obsidian Git plugin alone</h3>
         <p>The plugin’s documentation says the Git implementation on mobile is “very unstable”, that it uses isomorphic-git because native Git can’t be used on Android or iOS, that SSH authentication, the rebase merge strategy and submodules aren’t supported, and that repository size is limited by memory. It also says Obsidian may crash on clone or pull, or run indefinitely, depending on your device and free RAM. The full list is in <a href="/blog/obsidian-git-plugin#mobile">Obsidian Git on mobile</a>. It can still be enough for a small vault over HTTPS.</p>
-        <h3>GitSync.md + Obsidian</h3>
+        <h3 id="gitsync-md-obsidian">GitSync.md + Obsidian</h3>
         <p>This guide. GitSync.md is a native client built on libgit2 that keeps a real <code>.git</code> folder in a Files location Obsidian can open. It signs in with GitHub or takes an HTTPS token or SSH key, offers <code>syncmd://</code> automation, requires iOS 17 or iPadOS 17, and is free to download with a one-time $9.99 unlock on the US App Store. You can use it alone, or <a href="/blog/gitsync-connect-obsidian-git">hand its GitHub sign-in to the plugin with Connect</a>.</p>
-        <h3>Working Copy + Obsidian</h3>
+        <h3 id="working-copy-obsidian">Working Copy + Obsidian</h3>
         <p>Working Copy is another native iOS Git client. It can link an external folder such as an Obsidian vault and does its own Git operations. Its pricing, as the official <a href="https://apps.apple.com/us/app/git-client-working-copy/id896694807" target="_blank" rel="noopener">App Store listing</a> and <a href="https://workingcopy.app/" target="_blank" rel="noopener">site</a> show it, is a free download with a Pro unlock. For folder setup, authentication, automation and price side by side, read <a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a>.</p>
-        <h3>Terminal apps: a-Shell and iSH</h3>
+        <h3 id="terminal-apps-a-shell-and-ish">Terminal apps: a-Shell and iSH</h3>
         <p>Running Git yourself is possible and manual. a-Shell’s <a href="https://apps.apple.com/us/app/a-shell/id1473805438" target="_blank" rel="noopener">App Store listing</a> says you can work with repositories using <code>lg2</code>, and its <a href="https://holzschu.github.io/a-Shell_iOS/" target="_blank" rel="noopener">project page</a> says it is compatible with Apple Shortcuts and uses iOS file sharing. iSH’s <a href="https://ish.app/" target="_blank" rel="noopener">project page</a> describes a Linux shell on iOS. Installing Git, handling credentials and pointing at the vault folder are your job; see <a href="/compare/best-git-client-ios">the best Git client for iOS</a> for how these apps compare.</p>
-        <h3>In-Obsidian GitHub-API sync plugins</h3>
+        <h3 id="in-obsidian-github-api-sync-plugins">In-Obsidian GitHub-API sync plugins</h3>
         <p><a href="https://github.com/69Jesse/obsidian-easy-git-sync" target="_blank" rel="noopener">obsidian-easy-git-sync</a> describes itself as running entirely inside Obsidian, phones included, with no git or other app required. Per its README, you paste an access token, choose a repository on GitHub, GitLab, Bitbucket, Codeberg or your own HTTPS server, and each sync creates a commit; phones can’t use SSH. It syncs through your Git host rather than being described as a local Git working copy. See <a href="/compare/obsidian-sync-alternatives">Obsidian sync alternatives</a> for other approaches.</p>
         <h3 id="github-repo-sync">GitHub Repo Sync plugin</h3>
         <p>GitHub Repo Sync, by Giljae Joo, is listed for desktop and mobile, including iOS, and needs Obsidian 1.13.0 or later. Per its <a href="https://community.obsidian.md/plugins/github-repo-sync" target="_blank" rel="noopener">plugin page</a> it signs in with GitHub device login (or a personal access token), clones, fetches and pushes over HTTPS, works with GitHub only, and notes GitHub’s soft limit of about 1 GB per repository. Good for a typical Markdown vault where you want everything inside Obsidian; not for other Git hosts. See <a href="/compare/obsidian-github-sync-plugins">Obsidian GitHub sync plugins compared</a>.</p>
@@ -322,7 +322,7 @@
         <h2 id="clone-into-files">1. Clone the vault into an iOS Files location Obsidian can open</h2>
         <p>For a general code or document repository, follow <a href="/blog/clone-github-repository-iphone">cloning a GitHub repository on iPhone</a>. The steps below focus on an Obsidian vault.</p>
         <div class="step-card" data-step="Step 1">
-          <h3>Choose the save location</h3>
+          <h3 id="choose-the-save-location">Choose the save location</h3>
           <p>Open GitSync.md and set the default save location to a Files location that Obsidian can access. For an Obsidian-first setup, the most direct destination is:</p>
           <pre tabindex="0" role="region" aria-label="Code example"><code>On My iPhone → Obsidian
 On My iPad   → Obsidian</code></pre>
@@ -330,7 +330,7 @@ On My iPad   → Obsidian</code></pre>
         </div>
 
         <div class="step-card" data-step="Step 2">
-          <h3>Add the remote repository</h3>
+          <h3 id="add-the-remote-repository">Add the remote repository</h3>
           <p>For GitHub, sign in with GitHub or paste a Personal Access Token, then pick the vault repo from your account. For a self-hosted remote, use manual repository entry and paste the clone URL:</p>
           <pre tabindex="0" role="region" aria-label="Code example"><code>https://git.example.com/team/notes.git
 git@git.example.com:team/notes.git
@@ -339,7 +339,7 @@ ssh://git@git.example.com:2222/team/notes.git</code></pre>
         </div>
 
         <div class="step-card" data-step="Step 3">
-          <h3>Clone it locally</h3>
+          <h3 id="clone-it-locally">Clone it locally</h3>
           <p>Tap the repo in GitSync.md and clone it. GitSync.md writes the files and the full <code>.git</code> directory to your selected Files location. That local working copy is what Obsidian and GitSync.md will share.</p>
         </div>
 
@@ -388,37 +388,37 @@ syncmd://x-callback-url/status?repo=MyVault</code></pre>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
         <p>For a symptom checklist covering authentication, missing vaults, conflicts, and delayed automation, see <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a>.</p>
-        <h3>Obsidian does not show the vault</h3>
+        <h3 id="obsidian-does-not-show-the-vault">Obsidian does not show the vault</h3>
         <p>Check where the repo was cloned. For the easiest Obsidian workflow, clone into <code>On My iPhone/iPad → Obsidian</code>, then use <strong>Open folder as vault</strong> from Obsidian's vault picker.</p>
 
-        <h3>Obsidian Git says there is no Git repository</h3>
+        <h3 id="obsidian-git-says-there-is-no-git-repository">Obsidian Git says there is no Git repository</h3>
         <p>Make sure you opened the cloned repository folder, not its parent folder. The folder you open should contain the hidden <code>.git</code> directory that GitSync.md created.</p>
 
-        <h3>Push fails from mobile</h3>
+        <h3 id="push-fails-from-mobile">Push fails from mobile</h3>
         <p>Open GitSync.md and verify the repo can pull or push there. If GitSync.md cannot authenticate, update the repository's auth method or token. For self-hosted SSH remotes, confirm the private key, passphrase, host, and port.</p>
 
-        <h3>The sync URL does not find the repo</h3>
+        <h3 id="the-sync-url-does-not-find-the-repo">The sync URL does not find the repo</h3>
         <p>The <code>repo</code> query parameter must match the vault folder name in GitSync.md. If your folder is named <code>second-brain</code>, use <code>repo=second-brain</code>, not the remote repository title from your Git host.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>How do I sync Obsidian with GitHub on iPhone?</h3>
+        <h3 id="how-do-i-sync-obsidian-with-github-on-iphone">How do I sync Obsidian with GitHub on iPhone?</h3>
         <p>To sync Obsidian with GitHub on iPhone, put your vault in a private GitHub repository (<a href="/blog/sync-obsidian-github">desktop setup</a>), install a native Git client such as GitSync.md, and clone the repository into <strong>On My iPhone → Obsidian</strong>. Open that folder as a vault in Obsidian. Pull before you edit; commit and push when you finish. Alternatives: <a href="/compare/gitsync-vs-working-copy">Working Copy</a> (pushing needs Pro), the Obsidian Git plugin alone, or the <a href="#github-repo-sync">GitHub Repo Sync</a> plugin.</p>
-        <h3>Does Obsidian Git work on iOS?</h3>
+        <h3 id="does-obsidian-git-work-on-ios">Does Obsidian Git work on iOS?</h3>
         <p>Yes, with mobile limits. The plugin’s docs say the mobile Git implementation is very unstable, doesn’t support SSH, and limits repository size by memory. See the <a href="#ios-options">options table</a> for alternatives.</p>
-        <h3>Do I need Working Copy for Obsidian Git on iPhone?</h3>
+        <h3 id="do-i-need-working-copy-for-obsidian-git-on-iphone">Do I need Working Copy for Obsidian Git on iPhone?</h3>
         <p>No. You can use the plugin alone, GitSync.md, Working Copy, a terminal app such as a-Shell or iSH, or an in-Obsidian sync plugin. The <a href="#ios-options">options table</a> compares them.</p>
-        <h3>Can I use SSH for Obsidian Git on iOS?</h3>
+        <h3 id="can-i-use-ssh-for-obsidian-git-on-ios">Can I use SSH for Obsidian Git on iOS?</h3>
         <p>Not in the plugin: its mobile documentation says SSH authentication is not supported. GitSync.md supports SSH private keys for remotes it clones itself; see <a href="/blog/self-hosted-git-ssh-ios">self-hosted Git over SSH on iOS</a>.</p>
-        <h3>Does it sync automatically in the background?</h3>
+        <h3 id="does-it-sync-automatically-in-the-background">Does it sync automatically in the background?</h3>
         <p>Don’t count on it. iOS decides when background work runs, so treat sync as something you trigger. <a href="/blog/obsidian-git-background-sync-iphone">How background Git sync works on iPhone</a> explains what to expect.</p>
-        <h3>Is it free?</h3>
+        <h3 id="is-it-free">Is it free?</h3>
         <p>The Obsidian Git plugin is free. GitSync.md is free to download; cloning, linking or publishing a vault needs a one-time $9.99 unlock on the US App Store, with no subscription. Compare costs with the <a href="/tools/obsidian-sync-cost-calculator">Obsidian sync cost calculator</a>.</p>
 
         <h2 id="recap">Recap</h2>
         <p>Obsidian Git on iPhone and iPad works best when you separate responsibilities: Obsidian edits Markdown, GitSync.md owns the real local Git working copy, and iOS Files is the bridge between them. Clone once, open the folder as a vault, then use <code>syncmd://</code> automation or GitSync.md's own controls to pull, commit, and push.</p>
 
         <div class="related-card">
-          <h2>Choose your next step</h2>
+          <h2 id="choose-your-next-step">Choose your next step</h2>
           <p>Compare <a href="/compare/obsidian-sync-vs-git">Obsidian Sync and Git</a>, learn <a href="/blog/obsidian-git-background-sync-iphone">how background Git sync works on iPhone</a>, or follow <a href="/blog/obsidian-git-merge-conflicts-iphone">the conflict recovery guide</a>.</p>
           <p>Using Logseq instead? See <a href="/blog/logseq-git-sync-iphone">Sync a Logseq graph with Git on iPhone and iPad</a>.</p>
           <p>Choosing a sync method first? Compare <a href="/compare/icloud-vs-git-obsidian">iCloud and Git for your Obsidian vault</a>.</p>

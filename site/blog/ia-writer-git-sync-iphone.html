@@ -199,13 +199,13 @@
         <p>The <a href="/tools/obsidian-gitignore-generator">gitignore generator</a> is built for Obsidian vaults, so its presets don't fit here; the three lines above are enough for a plain notes folder. Ignoring a file doesn't remove one that is already tracked.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>The folder doesn't appear in Add Location</h3>
+        <h3 id="the-folder-doesnt-appear-in-add-location">The folder doesn't appear in Add Location</h3>
         <p>iA needs the full folder reachable through the iOS Files API. Check that the clone finished and that the folder is visible under <strong>On My iPhone</strong> in the Files app. If you cloned somewhere else, clone again into a local folder as above.</p>
-        <h3>Changes don't show up in iA Writer after a pull</h3>
+        <h3 id="changes-dont-show-up-in-ia-writer-after-a-pull">Changes don't show up in iA Writer after a pull</h3>
         <p>Close and reopen the file. If it's still stale, re-select the Location in the Organizer.</p>
-        <h3>Push rejected</h3>
+        <h3 id="push-rejected">Push rejected</h3>
         <p>The remote has commits you don't. Pull first, then push. For overlapping edits, see the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a> and the <a href="/tools/markdown-diff">Markdown diff tool</a>. Don't force-push to clear the error.</p>
-        <h3>Authentication errors</h3>
+        <h3 id="authentication-errors">Authentication errors</h3>
         <p>Check that the token has write access to the repository and hasn't expired, or that the SSH key is added on the host. See <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a>; the authentication steps are the same for any repository.</p>
 
         <h2 id="compared">Options compared</h2>
@@ -220,14 +220,14 @@
         <p>For features and prices, read <a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a> and the <a href="/compare/best-git-client-ios">comparison of Git clients for iPhone and iPad</a>.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Does iA Writer support Git natively?</h3>
+        <h3 id="does-ia-writer-support-git-natively">Does iA Writer support Git natively?</h3>
         <p>Not as far as iA's support documentation shows. Its library pages describe iCloud and other storage reachable through Files, not Git. That's why a separate Git client is needed.</p>
-        <h3>Can I use iA Writer on Android with this?</h3>
+        <h3 id="can-i-use-ia-writer-on-android-with-this">Can I use iA Writer on Android with this?</h3>
         <p>This guide covers iPhone and iPad. GitSync.md is also on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd">Google Play</a>. For Android, see <a href="/blog/markor-git-sync-android">Sync Markor notes with Git on Android</a> and <a href="/compare/best-git-client-android">the best Git clients for Android</a>.</p>
-        <h3>Can I use iCloud instead?</h3>
+        <h3 id="can-i-use-icloud-instead">Can I use iCloud instead?</h3>
         <p>iA Writer works with iCloud, but a Git working copy there is a poor fit; see <a href="#folder">the folder section</a>.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <ul>
             <li><a href="/blog/ulysses-git-sync-iphone">Use Ulysses with Git and GitHub on iPhone and iPad</a></li>

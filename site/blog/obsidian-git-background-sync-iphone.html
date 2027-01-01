@@ -111,7 +111,7 @@
       </header>
       <aside class="guide-aside" aria-label="Guide sidebar">
         <div class="guide-aside-sticky">
-        <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#checklist">Setup checklist</a></li><li><a href="#choose">Choose a Git client</a></li><li><a href="#enable">Turn on Background Sync</a></li><li><a href="#ios-settings">Check your iPhone settings</a></li><li><a href="#timing">Understand iOS timing</a></li><li><a href="#stops">States that stop work</a></li><li><a href="#stuck">Fix a stuck sync</a></li><li><a href="#push-sync">Push Sync notifications</a></li><li><a href="#shortcuts">Explicit Shortcuts</a></li><li><a href="#verify">Verify the result</a></li></ol></nav>
+        <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#checklist">Setup checklist</a></li><li><a href="#choose">Choose a Git client</a></li><li><a href="#enable">Turn on Background Sync</a></li><li><a href="#ios-settings">Check your iPhone settings</a></li><li><a href="#timing">Understand iOS timing</a></li><li><a href="#stops">States that stop work</a></li><li><a href="#stuck">Fix a stuck sync</a></li><li><a href="#push-sync">Add Push Sync</a></li><li><a href="#shortcuts">Explicit Shortcuts</a></li><li><a href="#verify">Verify the result</a></li></ol></nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
           <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
@@ -237,9 +237,70 @@
         </figure>
         <p>Resuming from Home or from the vault needs GitSync.md 3.0.9 or newer. In older versions, look in <strong>Settings → Background Sync</strong>.</p>
 
-        <h2 id="push-sync">Push Sync is an optional wake-up route</h2>
-        <p>GitSync.md’s separately enabled <strong>Push Sync</strong> connects a GitHub App and delivers a push alert with a best-effort request for targeted background reconciliation. iOS can delay or suppress that attempt. An alert does not prove the notes have arrived.</p>
-        <p>The name refers to a notification route; it does not itself enable automatic publication of your local notes. Automatic commit and push remains a separate setting. Push Sync’s relay handles the repository and registration metadata described in the <a href="/privacy">privacy policy</a>, not local file contents or Git credentials.</p>
+        <h2 id="push-sync">Add Push Sync for faster pulls</h2>
+        <p>Background Sync waits for iOS to offer it time. <strong>Push Sync</strong> adds a signal: when someone pushes to GitHub, your iPhone gets a notification, and GitSync.md asks iOS for a moment to pull that vault. If iOS says no, tap the notification to pull.</p>
+        <p>It is optional and off by default. Despite the name, it never publishes your notes. That is still <strong>Commit &amp; push mine</strong>.</p>
+
+        <h3 id="what-push-sync-needs">What Push Sync needs</h3>
+        <ul>
+          <li><strong>A vault hosted on GitHub.</strong> GitLab, Gitea and other Git hosts can use Background Sync, but not Push Sync.</li>
+          <li><strong>Owner access on GitHub.</strong> You connect your own account, or an organization you own.</li>
+          <li><strong>Notifications allowed</strong> for GitSync.md on the iPhone.</li>
+          <li><strong>Background Sync and Pull remote changes on,</strong> with the vault included. Without them you still get the notification, but nothing pulls until you tap it.</li>
+        </ul>
+
+        <h3 id="set-up-push-sync">Set up Push Sync</h3>
+        <ol>
+          <li>In GitSync.md, open <strong>Settings → Push notifications from GitHub</strong>.</li>
+          <li>Turn on <strong>Notify when GitHub changes</strong>, then tap <strong>Allow</strong> when iOS asks about notifications.</li>
+          <li>Tap <strong>Connect GitHub</strong>. GitHub opens so you can install the GitSync.md app on your account.</li>
+          <li>Choose <strong>All repositories</strong>, or <strong>Only select repositories</strong> and pick your vault. Approve the connection.</li>
+          <li>Back in GitSync.md, check that your account name is listed. Repeat with <strong>Add or update GitHub access</strong> for each organization you own.</li>
+        </ol>
+        <div class="screenshot-band" aria-label="GitSync.md Push Sync screenshots on iPhone">
+          <div class="screenshot-grid">
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/push-connect.png" alt="GitSync.md Push notifications screen on iPhone with Notify when GitHub changes turned on and a Connect GitHub button" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>Connect GitHub.</strong> The switch alone is not enough. No events arrive until an account is connected.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/push-connected.png" alt="GitSync.md Push notifications screen on iPhone listing a sample GitHub account with selected repositories, and Manage and Remove buttons" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>Connected.</strong> Your account is listed with the repositories it covers.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/push-alert.png" alt="iPhone lock screen with a GitSync.md notification saying 1 new commit, sync requested, tap to check" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>A change arrives.</strong> Tap the notification to pull if the vault is not up to date yet.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <h3 id="what-happens-after-a-push">What happens after a push</h3>
+        <ol>
+          <li>GitHub tells the Push Sync relay that a branch changed.</li>
+          <li>Your iPhone shows a quiet notification with the repository name and the number of new commits.</li>
+          <li>If iOS allows it, GitSync.md wakes and pulls. The usual rules apply: your branch, network and power choices, and clean fast-forwards only.</li>
+          <li>The run appears in <strong>Settings → Background Sync</strong> under <strong>Recent runs</strong>.</li>
+        </ol>
+        <p>“Sync requested” means just that. The notification can arrive before the notes do, so it does not prove they are on your iPhone.</p>
+
+        <h3 id="if-push-sync-does-not-work">If Push Sync does not work</h3>
+        <ul>
+          <li><strong>No notification at all:</strong> check that iOS allows notifications for GitSync.md, that your account is listed, and that it covers this repository. With selected repositories, tap <strong>Manage</strong> to add a new vault.</li>
+          <li><strong>“Access suspended on GitHub”:</strong> tap <strong>Manage</strong> and restore the app’s access on GitHub.</li>
+          <li><strong>A notification, but no new notes:</strong> tap it to pull. Then check that the push went to the branch your vault uses, that the vault is included, and that <strong>Pull remote changes</strong> is on.</li>
+          <li><strong>It only works after you open the app:</strong> do not swipe GitSync.md away in the app switcher. <a href="https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didreceiveremotenotification:fetchcompletionhandler:)" target="_blank" rel="noopener">Apple does not wake an app you force-quit</a> until you open it again or restart the iPhone.</li>
+          <li><strong>Several pushes, one notification:</strong> only the first push to a branch in about two minutes sends a signal. Later ones arrive with the next push signal, scheduled sync, or when you open the app. iOS can also <a href="https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app" target="_blank" rel="noopener">limit how often it wakes an app</a>.</li>
+        </ul>
+
+        <h3 id="what-push-sync-shares-and-how-to-stop-it">What Push Sync shares, and how to stop it</h3>
+        <p>The relay stores your repository names, GitHub account details and the iPhone’s notification token. It never receives your Git credentials or file contents. Commit messages and changed file names pass through it from GitHub, but are not stored. GitHub lists read-only <strong>Contents</strong> permission because push events require it; the relay does not use it to read files. The <a href="/privacy">privacy policy</a> has the full list.</p>
+        <p>To stop it, turn off <strong>Notify when GitHub changes</strong>. That does not uninstall the app from GitHub: use <strong>Manage installed GitHub apps</strong> on the same screen for that. Background Sync keeps running on its own schedule.</p>
 
         <h2 id="shortcuts">Use an explicit trigger when you need one</h2>
         <p>Apple Shortcuts can request Pull, Push, or Sync actions from GitSync.md. They provide an explicit workflow but still need the operation to succeed. A Home Screen or Control Center pull button only pulls; it does not publish local edits.</p>
@@ -252,7 +313,7 @@
           <li>Repeat with the power and network policy you actually use. A successful foreground run does not establish a guaranteed background interval.</li>
         </ol>
         <p>For errors, use the <a href="/blog/obsidian-git-not-working-iphone">troubleshooting checklist</a>. If managing Git and its execution timing is not the workflow you want, compare <a href="/compare/obsidian-sync-vs-git">Obsidian Sync with Git</a>.</p>
-        <div class="related-card"><h2>Next steps</h2><ul>
+        <div class="related-card"><h2 id="next-steps">Next steps</h2><ul>
           <li><a href="/blog/gitsync-connect-obsidian-git">Connect Obsidian Git credentials</a></li>
           <li><a href="/blog/shortcuts-automation-ios">Set up Apple Shortcuts</a></li>
           <li><a href="/v/web-homepage-114">View GitSync.md on the App Store</a></li>
