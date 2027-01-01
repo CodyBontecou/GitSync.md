@@ -205,7 +205,7 @@
           </form>
 
           <div class="calc-results" id="wl-results" aria-live="polite">
-            <h3>Result</h3>
+            <h3 id="result">Result</h3>
             <p class="wl-summary" id="wl-summary">Paste a note or open a .md file to convert its links.</p>
             <label class="field-label" for="wl-output">Converted Markdown</label>
             <textarea id="wl-output" class="wl-box" rows="10" readonly spellcheck="false" style="width:100%"></textarea>
@@ -264,13 +264,13 @@
         </div>
 
         <h2 id="faq">Frequently asked questions</h2>
-        <h3>Why do my wikilinks show as text on GitHub?</h3>
+        <h3 id="why-do-my-wikilinks-show-as-text-on-github">Why do my wikilinks show as text on GitHub?</h3>
         <p><code>[[Note]]</code> is Obsidian syntax. GitHub renders standard Markdown, so it shows the double brackets as typed. Obsidian Help describes the Markdown form, <code>[Note](Note.md)</code>, which GitHub does render. Convert with the tool above, or see <a href="/tools/markdown-preview">the Markdown preview tool</a> for how GitHub treats other Obsidian syntax.</p>
-        <h3>Do Markdown links work in Obsidian?</h3>
+        <h3 id="do-markdown-links-work-in-obsidian">Do Markdown links work in Obsidian?</h3>
         <p>Yes. <a href="https://obsidian.md/help/links" target="_blank" rel="noopener">Obsidian Help</a> describes the wikilink format and the Markdown format as two ways to write internal links, and the “Use [[Wikilinks]]” setting only picks which one Obsidian writes for new links.</p>
-        <h3>Will converting break my backlinks?</h3>
+        <h3 id="will-converting-break-my-backlinks">Will converting break my backlinks?</h3>
         <p>The converted links point at the same notes, and Obsidian reads both formats as internal links. Open a converted note and check its Backlinks pane. The Changes list shows every link that was rewritten, so you can check any that look wrong.</p>
-        <h3>Does anything leave my browser?</h3>
+        <h3 id="does-anything-leave-my-browser">Does anything leave my browser?</h3>
         <p>No. The page has no external scripts and makes no network requests. Pasted text and opened files are read and converted in your browser, and nothing is saved.</p>
 
         <h2 id="sources">Sources</h2>

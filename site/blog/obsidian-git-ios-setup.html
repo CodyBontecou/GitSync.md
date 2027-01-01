@@ -207,13 +207,13 @@
     <h2 id="step-by-step-setup">Clone and open your vault</h2>
 
     <div class="step-card" data-step="Step 1">
-      <h3>Sign in to GitSync.md</h3>
+      <h3 id="sign-in-to-gitsync-md">Sign in to GitSync.md</h3>
       <p>Open GitSync.md and tap <strong>Continue with GitHub</strong>. Complete the GitHub sign-in so the app can show your repositories.</p>
       <p><a href="https://www.youtube.com/watch?v=jx7DOUGNCEs&amp;t=62s" target="_blank" rel="noopener">Watch the sign-in and save-location setup →</a></p>
     </div>
 
     <div class="step-card" data-step="Step 2">
-      <h3>Choose Obsidian’s local folder as the save location</h3>
+      <h3 id="choose-obsidians-local-folder-as-the-save-location">Choose Obsidian’s local folder as the save location</h3>
       <p>After sign-in, GitSync.md shows a <strong>Default save location</strong> step. Tap <strong>Choose Location</strong> and select:</p>
       <pre tabindex="0" role="region" aria-label="Vault save location"><code>On My iPhone → Obsidian</code></pre>
       <p>Choose the <strong>Obsidian folder itself</strong>, not a vault inside it. GitSync.md will create your repository’s folder inside it. Tap <strong>Continue</strong>. You can change this later in GitSync.md’s settings under <strong>Save new clones in</strong>.</p>
@@ -222,7 +222,7 @@
     </div>
 
     <div class="step-card" data-step="Step 3">
-      <h3>Add and clone your vault repository</h3>
+      <h3 id="add-and-clone-your-vault-repository">Add and clone your vault repository</h3>
       <p>In GitSync.md, tap <strong>+</strong> (<strong>Add vault</strong>), then <strong>Clone from GitHub</strong>, and select your vault from your repositories. Keep <strong>GitHub Account</strong> under <strong>Sign in with</strong>, check your author name and email, and check that <strong>Clone To</strong> shows the Obsidian folder. Then tap <strong>Check &amp; clone</strong>.</p>
       <p>If the clone stops with <em>“…is outside this vault's location”</em> or <em>“couldn't confirm that the folder … is inside the location you chose”</em>, remove the vault in GitSync.md, add it again and pick the Obsidian folder again under <strong>Clone To</strong>. Older versions could report this by mistake for Obsidian’s folder, so update GitSync.md first.</p>
       <p>Wait for the clone to finish. In the Files app, check that your notes are inside a folder such as:</p>
@@ -231,7 +231,7 @@
     </div>
 
     <div class="step-card" data-step="Step 4">
-      <h3>Fully close and reopen Obsidian</h3>
+      <h3 id="fully-close-and-reopen-obsidian">Fully close and reopen Obsidian</h3>
       <p>Open the iOS app switcher and swipe Obsidian away to close it completely. Reopen Obsidian, choose the cloned vault from the vault list, and tap <strong>Open vault</strong>.</p>
       <p>This refresh matters: in both videos, the newly cloned folder appears after Obsidian restarts. You should now see the notes from your GitHub repository.</p>
       <p><a href="https://www.youtube.com/watch?v=AdCvAzmgGQE&amp;t=68s" target="_blank" rel="noopener">Watch the close-and-reopen step →</a></p>
@@ -240,13 +240,13 @@
     <h2 id="configure-obsidian-git">Configure Obsidian Git</h2>
 
     <div class="step-card" data-step="Step 5">
-      <h3>Install and enable the Git community plugin</h3>
+      <h3 id="install-and-enable-the-git-community-plugin">Install and enable the Git community plugin</h3>
       <p>In your cloned vault, open <strong>Settings → Community plugins</strong>. Enable community plugins if prompted, tap <strong>Browse</strong>, and search for <strong>Git</strong>. Install the <a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">Git plugin by Vinzent</a>, then tap <strong>Enable</strong>.</p>
       <p>If the plugin is already present in your cloned vault, check that it’s enabled on your phone.</p>
     </div>
 
     <div class="step-card" data-step="Step 6">
-      <h3>Set your username and commit author details</h3>
+      <h3 id="set-your-username-and-commit-author-details">Set your username and commit author details</h3>
       <p>Open the <strong>Git</strong> plugin’s settings and find <strong>Authentication/Commit Author</strong>. Fill in these fields:</p>
       <div class="settings-table">
         <div class="row">
@@ -268,7 +268,7 @@
     <h2 id="github-token">Add your GitHub Personal Access Token</h2>
 
     <div class="step-card" data-step="Step 7">
-      <h3>Create a token and paste it into Obsidian Git</h3>
+      <h3 id="create-a-token-and-paste-it-into-obsidian-git">Create a token and paste it into Obsidian Git</h3>
       <p>The follow-up video demonstrates a <strong>classic</strong> token. To follow that path:</p>
       <ol>
         <li>Open <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">GitHub’s Personal Access Tokens page</a> in your browser.</li>
@@ -295,7 +295,7 @@
     <h2 id="verify-your-first-sync">Verify your first commit and push</h2>
 
     <div class="step-card" data-step="Step 8">
-      <h3>Make a small edit and run Commit-and-sync</h3>
+      <h3 id="make-a-small-edit-and-run-commit-and-sync">Make a small edit and run Commit-and-sync</h3>
       <ol>
         <li>Create a note named <code>Hello GitSync.md</code>, or add a short test line to an existing note.</li>
         <li>Open Obsidian’s command palette and run <strong>Git: Commit-and-sync</strong> (search for <strong>commit</strong> if the wording differs in your plugin version).</li>
@@ -319,27 +319,27 @@
     <h2 id="troubleshooting">Troubleshooting</h2>
     <p>For errors outside token setup, follow the <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git troubleshooting checklist</a>.</p>
 
-    <h3>Obsidian doesn’t show the cloned vault</h3>
+    <h3 id="obsidian-doesnt-show-the-cloned-vault">Obsidian doesn’t show the cloned vault</h3>
     <p>In Files, check that the repository folder is under <code>On My iPhone → Obsidian</code>. Fully close Obsidian from the app switcher and reopen it. If you cloned elsewhere, save any unpushed edits before cloning a fresh copy into the correct location.</p>
 
-    <h3>“Git author name and email are not set”</h3>
+    <h3 id="git-author-name-and-email-are-not-set">“Git author name and email are not set”</h3>
     <p>Open the Git plugin’s settings and fill in <strong>Author name for commit</strong> and <strong>Author email for commit</strong>. Your GitHub username alone doesn’t fill in those fields.</p>
 
-    <h3>Pull or push fails even though GitSync.md is signed in</h3>
+    <h3 id="pull-or-push-fails-even-though-gitsync-md-is-signed-in">Pull or push fails even though GitSync.md is signed in</h3>
     <p>Enter a valid token in the plugin’s <strong>Password/Personal access token</strong> field. Check its expiration, repository permissions, and your account’s write access. For an organization repository, also check whether the token needs SSO authorization or organization approval. Use an HTTPS remote such as <code>https://github.com/USERNAME/REPO.git</code>.</p>
 
-    <h3>The token field looks empty after saving</h3>
+    <h3 id="the-token-field-looks-empty-after-saving">The token field looks empty after saving</h3>
     <p>The plugin hides the saved token. Try a pull or your test commit to check authentication. If it fails and you can’t recover the original token, replace it with a newly generated one.</p>
 
-    <h3>The plugin can’t find a Git repository</h3>
+    <h3 id="the-plugin-cant-find-a-git-repository">The plugin can’t find a Git repository</h3>
     <p>Confirm that GitSync.md completed the clone and that you opened the cloned folder as your vault. Creating a new empty vault beside the clone won’t give it the clone’s <code>.git</code> directory.</p>
 
-    <h3>The plugin crashes or hangs</h3>
+    <h3 id="the-plugin-crashes-or-hangs">The plugin crashes or hangs</h3>
     <p>Use GitSync.md to perform the Git operation on the same local vault. Keep the plugin’s automatic timers off while using GitSync.md for syncing.</p>
 
-    <h3>A pull reports conflicts</h3>
+    <h3 id="a-pull-reports-conflicts">A pull reports conflicts</h3>
     <p>Stop automatic sync attempts and keep a copy of local uncommitted work. Review the conflicting files in GitSync.md, choose the intended content, and commit the resolution before pushing. For a complex conflict, preserve the working copy and resolve it on desktop. Do not delete and re-clone a vault until local changes are backed up or safely pushed.</p>
-    <h3>Background syncing did not run</h3>
+    <h3 id="background-syncing-did-not-run">Background syncing did not run</h3>
     <p>Open GitSync.md and verify a manual pull or push first. Background work is scheduled by iOS and is best effort, so a configured schedule does not prove that an operation completed. Check the remote before switching devices. The <a href="/blog/shortcuts-automation-ios">automation guide</a> explains explicit Shortcuts actions.</p>
 
     <h2 id="recap">Recap</h2>

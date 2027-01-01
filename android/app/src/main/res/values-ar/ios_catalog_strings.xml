@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"لم يعد الملف متاحًا. تحقق من إذن الوصول إلى التخزين."</string>
     <string name="file_issue_folder_unavailable" formatted="false">"لم يعد المجلد متاحًا. تحقق من إذن الوصول إلى التخزين."</string>
     <string name="file_issue_invalid_name" formatted="false">"أدخل اسم ملف دون فواصل المسارات."</string>
+    <string name="file_issue_nested_repository" formatted="false">"يحتوي هذا المجلد على مستودع Git آخر، لذلك لا يمكن حذفه هنا. لم يُحذف أي شيء."</string>
     <string name="file_issue_not_utf8" formatted="false">"هذا الملف ليس نصًا بترميز UTF-8. افتحه في محرر خارجي."</string>
     <string name="file_issue_operation_failed" formatted="false">"فشلت عملية الملف. تحقق من إذن الوصول إلى التخزين وحاول مجددًا."</string>
     <string name="file_issue_protected_path" formatted="false">"اختر ملفًا داخل هذا المستودع، خارج بيانات Git الوصفية والروابط الرمزية."</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"قبل %1$d سنة"</string>
     <string name="files_m3_check_for_changes" formatted="false">"تحقق من التغييرات"</string>
     <string name="files_m3_delete" formatted="false">"حذف"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"يمكن حذف المجلدات الفارغة فقط هنا."</string>
+    <string name="files_m3_delete_folder_blocked">"تعذّر حذف «%1$s». لم يُحذف أي شيء."</string>
+    <string name="files_m3_delete_folder_contents">"سيتم حذف «%1$s» وكل ما بداخله (%2$s، بما في ذلك المجلدات الفرعية والملفات المخفية). لا يمكن استعادة الملفات التي لم تُنشئ لها commit."</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"هذا المجلد فارغ."</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"تعذّر حذف المجلد"</string>
+    <string name="files_m3_delete_folder_partial">"تعذّر حذف «%1$s»، لذلك تم الاحتفاظ ببقية المجلد. ما حُذف بالفعل: %2$s."</string>
     <string name="files_m3_delete_folder_title" formatted="false">"هل تريد حذف المجلد؟"</string>
     <string name="files_m3_fetch" formatted="false">"جلب"</string>
     <string name="files_m3_fetch_cd">"جلب %1$s من المستودع البعيد"</string>

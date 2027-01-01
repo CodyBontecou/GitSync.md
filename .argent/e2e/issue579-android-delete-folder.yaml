@@ -1,0 +1,49 @@
+# Issue #579, Android: Delete is offered on a folder that has files in it. The confirmation names the
+# folder, counts everything inside (subfolders and hidden files too) and warns about uncommitted
+# files. Cancel keeps the folder, Delete removes it, and a folder with another Git repository inside
+# is refused with a reason.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The
+# debug-only fixture link syncmd://qa-fixture/folder-delete (debug/QaFixtures.kt) rebuilds the app's
+# own sample repository with archive/ (4 items inside) and projects/ (nested .git), marks onboarding
+# finished and opens the sample vault. The open-url step is this state setup, not navigation.
+# Menu items and dialogs are in separate windows, which have no resource ids, so they are found by text.
+# Side effects: replaces the debug app's sample workspace and deletes archive/ in it.
+version: 1
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/folder-delete
+  - await: { visible: { id: vault-tab-files }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault-tab-files }
+  - await: { visible: { id: file-row-archive }, timeout: 10000 }
+  - echo: Ask to delete archive. Expect its name, 4 items and the uncommitted files warning
+  - long-press: { id: file-row-archive }
+  - await: { visible: { text: Delete }, timeout: 5000 }
+  - tap: { text: Delete }
+  - await: { visible: { text: "Delete folder?" }, timeout: 10000 }
+  - assert: { visible: { text: "“archive” and everything in it will be deleted (4 items, counting subfolders and hidden files). Files you haven’t committed can’t be recovered." } }
+  - echo: Cancel keeps the folder
+  - tap: { text: Cancel }
+  - await: { hidden: { text: "Delete folder?" }, timeout: 5000 }
+  - assert: { visible: { id: file-row-archive } }
+  - echo: Confirm. Expect the folder gone and the other files still listed
+  - long-press: { id: file-row-archive }
+  - await: { visible: { text: Delete }, timeout: 5000 }
+  - tap: { text: Delete }
+  - await: { visible: { text: "Delete folder?" }, timeout: 10000 }
+  - tap: { text: Delete }
+  - await: { hidden: { id: file-row-archive }, timeout: 10000 }
+  - assert: { visible: { id: file-row-README.md } }
+  - echo: projects has another Git repository inside. Expect a reason and no confirmation
+  - long-press: { id: file-row-projects }
+  - await: { visible: { text: Delete }, timeout: 5000 }
+  - tap: { text: Delete }
+  - await: { visible: { text: "Couldn’t delete folder" }, timeout: 10000 }
+  - assert: { visible: { text: "This folder has another Git repository inside it, so it can’t be deleted here. Nothing was deleted." } }
+  - tap: { text: OK }
+  - await: { hidden: { text: "Couldn’t delete folder" }, timeout: 5000 }
+  - assert: { visible: { id: file-row-projects } }

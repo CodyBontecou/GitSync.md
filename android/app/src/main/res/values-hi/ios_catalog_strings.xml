@@ -660,6 +660,7 @@
     <string name="file_issue_file_unavailable" formatted="false">"फ़ाइल अब उपलब्ध नहीं है। स्टोरेज ऐक्सेस जाँचें।"</string>
     <string name="file_issue_folder_unavailable" formatted="false">"फ़ोल्डर अब उपलब्ध नहीं है। स्टोरेज ऐक्सेस जाँचें।"</string>
     <string name="file_issue_invalid_name" formatted="false">"पाथ सेपरेटर के बिना फ़ाइल नाम दर्ज करें।"</string>
+    <string name="file_issue_nested_repository" formatted="false">"इस फ़ोल्डर के अंदर एक और Git रिपॉज़िटरी है, इसलिए इसे यहाँ से नहीं हटाया जा सकता। कुछ भी नहीं हटाया गया।"</string>
     <string name="file_issue_not_utf8" formatted="false">"यह फ़ाइल UTF-8 टेक्स्ट नहीं है। इसे किसी बाहरी एडिटर में खोलें।"</string>
     <string name="file_issue_operation_failed" formatted="false">"फ़ाइल की कार्रवाई विफल रही। स्टोरेज ऐक्सेस जाँचें और फिर कोशिश करें।"</string>
     <string name="file_issue_protected_path" formatted="false">"इस रिपॉज़िटरी के अंदर, Git मेटाडेटा और सिम्बॉलिक लिंक से बाहर की फ़ाइल चुनें।"</string>
@@ -688,7 +689,11 @@
     <string name="files_m3_age_years">"%1$d साल पहले"</string>
     <string name="files_m3_check_for_changes" formatted="false">"बदलाव जाँचें"</string>
     <string name="files_m3_delete" formatted="false">"हटाएँ"</string>
-    <string name="files_m3_delete_folder_body" formatted="false">"यहां केवल खाली फ़ोल्डर्स को हटाया जा सकता है।"</string>
+    <string name="files_m3_delete_folder_blocked">"“%1$s” को हटाया नहीं जा सका। कुछ भी नहीं हटाया गया।"</string>
+    <string name="files_m3_delete_folder_contents">"“%1$s” और उसके अंदर की हर चीज़ हटा दी जाएगी (%2$s, सबफ़ोल्डर और छिपी हुई फ़ाइलों सहित)। जिन फ़ाइलों को आपने कमिट नहीं किया है, उन्हें वापस नहीं लाया जा सकता।"</string>
+    <string name="files_m3_delete_folder_empty" formatted="false">"यह फ़ोल्डर खाली है।"</string>
+    <string name="files_m3_delete_folder_failed_title" formatted="false">"फ़ोल्डर हटाया नहीं जा सका"</string>
+    <string name="files_m3_delete_folder_partial">"“%1$s” को हटाया नहीं जा सका, इसलिए फ़ोल्डर का बाकी हिस्सा रखा गया। पहले ही हटाए गए: %2$s।"</string>
     <string name="files_m3_delete_folder_title" formatted="false">"फ़ोल्डर हटाएं?"</string>
     <string name="files_m3_fetch" formatted="false">"फ़ेच"</string>
     <string name="files_m3_fetch_cd">"रिमोट से %1$s प्राप्त करें"</string>

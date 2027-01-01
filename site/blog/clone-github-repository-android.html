@@ -243,16 +243,16 @@ git clone https://github.com/OWNER/REPO.git
 cd REPO
 git status</code></pre>
         <p>Replace <code>OWNER/REPO</code> with your repository. See Termux’s <a href="https://github.com/termux/termux-packages/wiki/Package-Management" target="_blank" rel="noopener">package management</a> notes for <code>pkg</code>. By default this clones into Termux’s own home folder, which is fine for terminal work. Prefer an app to a shell? See <a href="/compare/best-git-client-android">Git clients for Android compared</a>.</p>
-        <h3>Clone where other apps can open the files</h3>
+        <h3 id="clone-where-other-apps-can-open-the-files">Clone where other apps can open the files</h3>
         <p>Run <code>termux-setup-storage</code> and allow the permission. The <a href="https://github.com/termux/termux-tools/blob/master/scripts/termux-setup-storage.in" target="_blank" rel="noopener">script</a> grants storage permission and creates links in <code>~/storage</code>. It rebuilds the <code>~/storage</code> folder, so don’t keep your own files directly in it. Then clone under shared storage:</p>
         <pre tabindex="0" role="region" aria-label="Clone into shared storage in Termux"><code>termux-setup-storage
 cd ~/storage/shared/Documents
 git clone https://github.com/OWNER/REPO.git</code></pre>
-        <h3>“Dubious ownership” in shared storage</h3>
+        <h3 id="dubious-ownership-in-shared-storage">“Dubious ownership” in shared storage</h3>
         <p>Git refuses to use a repository owned by another user unless its path is listed in <a href="https://git-scm.com/docs/git-config#Documentation/git-config.txt-safedirectory" target="_blank" rel="noopener"><code>safe.directory</code></a>. Add only that repository’s path:</p>
         <pre tabindex="0" role="region" aria-label="Mark one repository as safe"><code>git config --global --add safe.directory /path/to/REPO</code></pre>
         <p>Don’t use <code>*</code>, which turns the check off for every repository.</p>
-        <h3>Passwords and Android killing Termux</h3>
+        <h3 id="passwords-and-android-killing-termux">Passwords and Android killing Termux</h3>
         <p>At a password prompt for a private repository, paste a personal access token, not your account password. Never put the token in the clone URL, where it is saved in <code>.git/config</code>. The Termux README also warns that Android 12 and later may kill Termux processes (“signal 9”), which can interrupt a long clone.</p>
 
         <h2 id="zip">How do you download a repository as a ZIP?</h2>
@@ -299,27 +299,27 @@ git pull</code></pre>
         </div>
 
         <h2 id="problems">Common cloning problems on Android</h2>
-        <h3>The repository is missing from the list, or read-only</h3>
+        <h3 id="the-repository-is-missing-from-the-list-or-read-only">The repository is missing from the list, or read-only</h3>
         <p>Check which account is signed in and that it has access to the repository. The vault check shows <strong>read · write</strong> or <strong>read only</strong>.</p>
-        <h3>“The host refused this sign-in”</h3>
+        <h3 id="the-host-refused-this-sign-in">“The host refused this sign-in”</h3>
         <p>Check the key or token and its access to the repository.</p>
-        <h3>The folder picker rejects Google Drive</h3>
+        <h3 id="the-folder-picker-rejects-google-drive">The folder picker rejects Google Drive</h3>
         <p>Cloud folders can’t hold a Git repository. Choose a folder on the phone or an SD card.</p>
-        <h3>Another app can’t see the files</h3>
+        <h3 id="another-app-cant-see-the-files">Another app can’t see the files</h3>
         <p>The clone is probably in app storage or in Termux’s home folder. In GitSync.md, set <strong>Settings → Save new clones in</strong> to a device folder; for Termux, clone under <code>~/storage/shared</code>.</p>
-        <h3>Git LFS files need review</h3>
+        <h3 id="git-lfs-files-need-review">Git LFS files need review</h3>
         <p>After the clone, tap <strong>Review Git LFS</strong> to download the large files that still need it.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Can the GitHub app clone a repository?</h3>
+        <h3 id="can-the-github-app-clone-a-repository">Can the GitHub app clone a repository?</h3>
         <p>GitHub’s docs do not describe cloning in GitHub Mobile; they describe it for notifications, issues, pull requests and reviews. Use a Git client app, Termux or the ZIP download. See <a href="/compare/github-mobile-vs-git-client">GitHub Mobile vs a Git client app</a>.</p>
-        <h3>Do I need Termux?</h3>
+        <h3 id="do-i-need-termux">Do I need Termux?</h3>
         <p>No. A Git client app such as GitSync.md clones without a terminal. Termux suits you if you want a shell; see <a href="/compare/best-git-client-android">Git clients for Android compared</a>.</p>
-        <h3>Is it free?</h3>
+        <h3 id="is-it-free">Is it free?</h3>
         <p>Termux and the ZIP download are free. GitSync.md is free to download and its vault check is free, but cloning needs a one-time $9.99 unlock on Google Play (US price, local prices may vary), with no subscription.</p>
-        <h3>Can I clone a private repository?</h3>
+        <h3 id="can-i-clone-a-private-repository">Can I clone a private repository?</h3>
         <p>Yes, with a GitHub sign-in, a personal access token or an SSH key that has access. GitHub does not accept your account password for Git over HTTPS.</p>
-        <h3>Can I run the project after cloning?</h3>
+        <h3 id="can-i-run-the-project-after-cloning">Can I run the project after cloning?</h3>
         <p>GitSync.md manages files and Git; it does not build or run code. Termux gives you a shell to do that.</p>
 
         <h2 id="sources">Sources</h2>
@@ -336,7 +336,7 @@ git pull</code></pre>
           <li><a href="https://developer.android.com/training/data-storage/manage-all-files" target="_blank" rel="noopener">Android: manage all files</a></li>
           <li><a href="https://gitsync.md/pricing.md" target="_blank" rel="noopener">GitSync.md pricing</a></li>
         </ul>
-        <div class="related-card"><h2>Related guides</h2><ul>
+        <div class="related-card"><h2 id="related-guides">Related guides</h2><ul>
           <li><a href="/blog/obsidian-git-android">Obsidian Git on Android</a></li>
           <li><a href="/blog/markor-git-sync-android">Sync Markor notes with Git on Android (no Termux)</a></li>
           <li><a href="/blog/github-personal-access-token">How to create a GitHub personal access token</a></li>

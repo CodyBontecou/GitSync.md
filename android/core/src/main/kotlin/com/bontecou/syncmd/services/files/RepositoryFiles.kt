@@ -3,11 +3,16 @@ package com.bontecou.syncmd.services.files
 import com.bontecou.syncmd.services.git.RepositoryOperationCoordinator
 import org.eclipse.jgit.api.Git
 import java.io.File
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.charset.CodingErrorAction
 import java.nio.file.AtomicMoveNotSupportedException
+import java.nio.file.FileVisitResult
 import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.SimpleFileVisitor
 import java.nio.file.StandardCopyOption
+import java.nio.file.attribute.BasicFileAttributes
 import java.security.MessageDigest
 
 enum class RepositoryFileIssue(val diagnostic: String) {
@@ -23,9 +28,14 @@ enum class RepositoryFileIssue(val diagnostic: String) {
     TOO_LARGE("This file is larger than 2 MB. Open it in an external editor."),
     BINARY("This binary file cannot be edited as text."),
     NOT_UTF8("This file is not UTF-8 text. Open it in an external editor."),
+    NESTED_REPOSITORY("This folder has another Git repository inside it, so it can't be deleted here. Nothing was deleted."),
 }
 
 class RepositoryFileException(val issue: RepositoryFileIssue) : IllegalArgumentException(issue.diagnostic)
+
+/** Deleting a folder stopped at [path]: [deleted] items were already gone, and everything else is still there. */
+class FolderDeleteException(val path: String, val deleted: Int, cause: Exception) :
+    IOException("Folder deletion stopped after $deleted items", cause)
 
 class FileChangedExternallyException : IllegalStateException(RepositoryFileIssue.EXTERNAL_CHANGE.diagnostic)
 
@@ -205,6 +215,64 @@ class RepositoryFiles {
             // Files.delete refuses a non-empty directory, so nothing inside can be lost.
             Files.delete(folder.toPath())
         }
+
+    /** Everything inside a folder, at any depth: files, folders, hidden items and symbolic links. */
+    suspend fun countFolderItems(rootPath: String, path: String): Int =
+        RepositoryOperationCoordinator.withRepository(rootPath) {
+            val root = File(rootPath).canonicalFile
+            folderContents(root, resolve(root, path)).size - 1
+        }
+
+    /**
+     * Deletes a folder and everything in it. Symbolic links are removed, never followed. Nothing is touched when
+     * the folder can't be read completely or has Git metadata inside; after that, the first item that can't be
+     * deleted stops the operation with [FolderDeleteException].
+     */
+    suspend fun deleteFolder(rootPath: String, path: String) =
+        RepositoryOperationCoordinator.withRepository(rootPath) {
+            val root = File(rootPath).canonicalFile
+            var deleted = 0
+            // Only items seen by the scan are deleted. One that another app adds meanwhile keeps its folder in place.
+            for (item in folderContents(root, resolve(root, path))) {
+                try {
+                    if (Files.deleteIfExists(item)) deleted++
+                } catch (e: Exception) {
+                    throw FolderDeleteException(relativePath(root, item), deleted, e)
+                }
+            }
+        }
+
+    /** The folder's contents, children before their parent and the folder itself last. */
+    private fun folderContents(root: File, folder: File): List<Path> {
+        requireFile(folder.isDirectory, RepositoryFileIssue.FOLDER_UNAVAILABLE)
+        val items = mutableListOf<Path>()
+        // Without FOLLOW_LINKS, a link to a folder is visited as a single item.
+        Files.walkFileTree(folder.toPath(), object : SimpleFileVisitor<Path>() {
+            override fun preVisitDirectory(dir: Path, attrs: BasicFileAttributes): FileVisitResult {
+                requireNotGitMetadata(dir)
+                return FileVisitResult.CONTINUE
+            }
+            override fun visitFile(file: Path, attrs: BasicFileAttributes): FileVisitResult {
+                requireNotGitMetadata(file)
+                items.add(file)
+                return FileVisitResult.CONTINUE
+            }
+            override fun visitFileFailed(file: Path, error: IOException): FileVisitResult =
+                throw FolderDeleteException(relativePath(root, file), 0, error)
+            override fun postVisitDirectory(dir: Path, error: IOException?): FileVisitResult {
+                if (error != null) throw FolderDeleteException(relativePath(root, dir), 0, error)
+                items.add(dir)
+                return FileVisitResult.CONTINUE
+            }
+        })
+        return items
+    }
+
+    /** Submodules and worktrees have a `.git` file instead of a folder; both are protected. */
+    private fun requireNotGitMetadata(item: Path) =
+        requireFile(!item.fileName.toString().equals(".git", ignoreCase = true), RepositoryFileIssue.NESTED_REPOSITORY)
+
+    private fun relativePath(root: File, item: Path): String = item.toFile().relativeTo(root).invariantSeparatorsPath
 
     private fun readDocument(file: File, path: String): FileDocument {
         requireFile(file.isFile, RepositoryFileIssue.FILE_UNAVAILABLE)

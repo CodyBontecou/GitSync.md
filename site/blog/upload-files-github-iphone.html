@@ -202,18 +202,18 @@
         <p>The browser method works in a mobile browser on Android too, with the same GitHub limits. GitSync.md is also <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">on Google Play</a> (free to download, $9.99 once to unlock).</p>
 
         <h2 id="faq">Troubleshooting FAQ</h2>
-        <h3>The Upload files option is missing</h3>
+        <h3 id="the-upload-files-option-is-missing">The Upload files option is missing</h3>
         <p>Request the desktop website from Safari's aA menu and reload. You also need write access to the repository; without it, fork the repository and open a pull request, or ask the owner for access.</p>
-        <h3>GitHub says my file is too big</h3>
+        <h3 id="github-says-my-file-is-too-big">GitHub says my file is too big</h3>
         <p>The browser limit is 25&nbsp;MiB per file. GitHub Docs say you can add larger files, up to 100&nbsp;MiB each, via the command line, which a Git client covers. Above 100&nbsp;MiB, use Git LFS.</p>
-        <h3>I uploaded to the wrong branch</h3>
+        <h3 id="i-uploaded-to-the-wrong-branch">I uploaded to the wrong branch</h3>
         <p>The upload page lets you choose the branch when you commit. If it landed on the wrong branch, upload again to the right one, then remove the file from the wrong branch (see below). In a Git client, check the current branch before you push.</p>
-        <h3>Permission denied or no write access</h3>
+        <h3 id="permission-denied-or-no-write-access">Permission denied or no write access</h3>
         <p>You can't push to a repository you can't write to. Ask the owner for access, or fork the repository, add your files to the fork and open a pull request.</p>
-        <h3>How do I delete a file I uploaded?</h3>
+        <h3 id="how-do-i-delete-a-file-i-uploaded">How do I delete a file I uploaded?</h3>
         <p>On github.com open the file, use the dropdown menu at its top right, choose <strong>Delete file</strong>, then commit (<a href="https://docs.github.com/en/repositories/working-with-files/managing-files/deleting-files-in-a-repository">GitHub Docs</a>). In a Git client, delete the file in the working copy, then stage, commit and push. Deleted data stays in the repository's Git history; GitHub Docs describe how to remove sensitive data completely.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <p>Next step after adding files:</p>
           <a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone →</a>
