@@ -3549,6 +3549,7 @@
         }
       }
     },
+    "%@ is over 100 MiB and needs Git LFS.": {},
     "%@ moved on while you were writing.": {
       "localizations": {
         "ar": {
@@ -31234,6 +31235,8 @@
         }
       }
     },
+    "Adds an exact LFS rule for each file below. Storage and bandwidth limits depend on your Git host.": {},
+    "Adds an exact regular Git rule for each file below. Their contents go into your commits. Files over 100 MiB still need LFS.": {},
     "Advanced": {
       "localizations": {
         "ar": {
@@ -35968,6 +35971,7 @@
         }
       }
     },
+    "Covers current and future matching files in every folder. Matching is case-sensitive.": {},
     "No thanks": {
       "comment": "Anonymous setup counts (docs/analytics/app-milestones.md). Translations are machine drafts (2026-12-12).",
       "localizations": {
@@ -108514,6 +108518,8 @@
         }
       }
     },
+    "Download missing contents": {},
+    "Download progress": {},
     "Downloaded LFS object %@ failed SHA-256/size verification.": {
       "localizations": {
         "ar": {
@@ -108686,6 +108692,8 @@
         }
       }
     },
+    "Downloading %lld files": {},
+    "Downloading 1 file": {},
     "Drop": {
       "localizations": {
         "ar": {
@@ -122025,6 +122033,7 @@
         }
       }
     },
+    "Files that already have their own tracking choice keep it.": {},
     "Files › On My iPhone › GitSync.md": {
       "localizations": {
         "ar": {
@@ -122376,6 +122385,7 @@
         }
       }
     },
+    "Files, branch or tracking rules changed. Nothing was written. Review the files and try again.": {},
     "Filter": {
       "localizations": {
         "ar": {
@@ -126089,6 +126099,8 @@
         }
       }
     },
+    "Force release another owner’s lock?": {},
+    "Force unlock": {},
     "Force-push": {
       "localizations": {
         "ar": {
@@ -153039,6 +153051,7 @@
         }
       }
     },
+    "Keep in Regular Git": {},
     "Keep mine": {
       "localizations": {
         "ar": {
@@ -154071,6 +154084,7 @@
         }
       }
     },
+    "Keep these in regular Git?": {},
     "Keep this iPhone's version": {
       "localizations": {
         "ar": {
@@ -173786,6 +173800,7 @@
         }
       }
     },
+    "new": {},
     "New File": {
       "localizations": {
         "ar": {
@@ -185275,6 +185290,7 @@
         }
       }
     },
+    "None of these files has a known large-file extension. Track them as exact files instead.": {},
     "None required; Push Sync optional": {
       "localizations": {
         "ar": {
@@ -195131,6 +195147,7 @@
         }
       }
     },
+    "Only .gitattributes changes. Your files stay as they are until you commit them.": {},
     "Only a single-parent commit can be undone.": {
       "localizations": {
         "ar": {
@@ -248769,6 +248786,7 @@
         }
       }
     },
+    "Resolve conflicts before changing extension tracking.": {},
     "Resolve conflicts first": {
       "localizations": {
         "ar": {
@@ -286982,6 +287000,7 @@
         }
       }
     },
+    "The .gitattributes file can't be edited safely as text.": {},
     "The App Store request failed: %@": {
       "localizations": {
         "ar": {
@@ -298515,6 +298534,7 @@
         }
       }
     },
+    "This removes a lock held by another connection. Check with its owner first.": {},
     "This removes Push Sync routing for @%@ on this device. It does not uninstall the GitHub App. Use Manage on GitHub if you want GitHub to stop sending events.": {
       "localizations": {
         "ar": {
@@ -301095,6 +301115,7 @@
         }
       }
     },
+    "Tracking rules updated. Commit .gitattributes together with the files.": {},
     "Trust Host": {
       "localizations": {
         "ar": {
@@ -310754,6 +310775,7 @@
         }
       }
     },
+    "Use LFS for these files?": {},
     "Use personal and work accounts": {
       "localizations": {
         "ar": {
@@ -341699,6 +341721,7 @@
         }
       }
     },
+    "Needs a choice": {},
     "needs access": {
       "comment": "AI-authored localization draft (2026-11-08); human linguistic review pending. Existing catalog terminology reused where equivalent.",
       "localizations": {
@@ -359146,6 +359169,10 @@
         }
       }
     },
+    "Track %lld files with LFS": {},
+    "Track 1 file with LFS": {},
+    "Track by extension…": {},
+    "Track matching extensions?": {},
     "tracked files": {
       "localizations": {
         "ar": {
@@ -379314,6 +379341,7 @@
         }
       }
     },
+    "These extension rules would change an existing tracking choice. Track the files as exact files instead.": {},
     "Version %@": {
       "comment": "VoiceOver label of a changelog version header. %@ is a version number such as 3.0.4.",
       "localizations": {

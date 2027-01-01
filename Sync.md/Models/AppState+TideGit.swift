@@ -121,15 +121,28 @@ extension AppState {
         return (try? await repository.lfsAutoTrackingCandidates(paths: paths)) ?? []
     }
 
+    /// The same paths with what is needed to apply a choice for them later,
+    /// nil when there is nothing to choose.
+    func lfsTrackingPlan(repoID: UUID, paths: [String]) async throws -> GitLFSTrackingPlan? {
+        let candidates = await lfsCandidates(repoID: repoID, paths: paths)
+        guard !candidates.isEmpty, let url = vaultURL(for: repoID) else { return nil }
+        return try await Task.detached {
+            try GitLFSTracking.plan(repositoryURL: url, candidates: candidates)
+        }.value
+    }
+
     /// Makes the index hold exactly the `included` changes, then commits —
     /// and pushes when `push` is true. Excluded files stay as local edits.
+    /// `keepInRegularGit` first records that choice for its files in
+    /// `.gitattributes`, which then goes into the commit.
     @discardableResult
     func commitSelected(
         repoID: UUID,
         included: Set<String>,
         message: String,
         push: Bool,
-        lfsAutoTrack: Bool = false
+        lfsAutoTrack: Bool = false,
+        keepInRegularGit: GitLFSTrackingPlan? = nil
     ) async -> Bool {
         guard let repo = repo(id: repoID), repo.isCloned else { return false }
 
@@ -147,6 +160,13 @@ extension AppState {
             guard repository.hasGitDirectory else { throw LocalGitError.notCloned }
             let entries = statusEntriesByRepo[repoID] ?? []
             markRepositoryMutated(repoID: repoID)
+            if let keepInRegularGit {
+                try await applyLFSChoice(repoID: repoID) {
+                    try GitLFSTracking.decide(
+                        keepInRegularGit, selected: Set(keepInRegularGit.candidates.map(\.path)), useLFS: false
+                    )
+                }
+            }
             for entry in entries {
                 let wanted = included.contains(entry.path)
                 if wanted, entry.workTreeStatus != nil {
@@ -154,6 +174,9 @@ extension AppState {
                 } else if !wanted, entry.indexStatus != nil {
                     try await repository.unstage(path: entry.path, oldPath: entry.oldPath)
                 }
+            }
+            if keepInRegularGit != nil {
+                try await repository.stage(path: ".gitattributes", oldPath: nil, lfsAutoTrack: false)
             }
             markRepositoryMutated(repoID: repoID)
         } catch {
@@ -386,5 +409,101 @@ extension AppState {
             showError(error, category: "lfs")
             return false
         }
+    }
+
+    /// Undecided large files among everything that changed, for the Large
+    /// files screen.
+    func lfsTrackingPlan(repoID: UUID) async throws -> GitLFSTrackingPlan? {
+        guard let repo = repo(id: repoID), repo.isCloned, !isDemoMode else { return nil }
+        let url = try requireVaultURL(for: repoID)
+        return try await serializedRepository(repoID: repoID).withLease { git in
+            let changed = try await git.repoInfo().statusEntries.filter { !$0.isConflicted }
+            let candidates = try await git.lfsAutoTrackingCandidates(paths: changed.map(\.path))
+            return try await Task.detached {
+                try GitLFSTracking.plan(
+                    repositoryURL: url, candidates: candidates,
+                    untracked: Set(changed.filter { $0.workTreeStatus == .untracked }.map(\.path))
+                )
+            }.value
+        }
+    }
+
+    /// Runs one step of a reviewed LFS choice off the main actor while no other
+    /// Git operation uses the vault.
+    @discardableResult
+    func applyLFSChoice<T: Sendable>(repoID: UUID, _ step: @escaping @Sendable () throws -> T) async throws -> T {
+        let result = try await serializedRepository(repoID: repoID).withLease { _ in
+            try await Task.detached { try step() }.value
+        }
+        markRepositoryMutated(repoID: repoID)
+        return result
+    }
+
+    /// Downloads the contents of `files`, tracked files that are still
+    /// pointers. Objects that finished are kept when it fails or is cancelled,
+    /// so the next run fetches only the rest.
+    func downloadMissingLFSFiles(repoID: UUID, files: [GitLFSTrackedFile]) {
+        guard let repo = repo(id: repoID), repo.isCloned, !isDemoMode, !files.isEmpty,
+              lfsDownloads[repoID]?.isRunning != true else { return }
+        let credentials = remoteCredentials(for: repo)
+        let paths = files.map(\.path)
+        var download = LFSMissingDownload(fileCount: files.count)
+        let id = download.id
+        download.task = Task {
+            var failure: String?
+            do {
+                let localURL = try requireVaultURL(for: repoID)
+                _ = try await serializedRepository(repoID: repoID).withLease { _ in
+                    try await GitLFSService(localURL: localURL, credentials: credentials)
+                        .hydrateWorktree(candidatePaths: paths) { event in
+                            Task { @MainActor in
+                                guard self.lfsDownloads[repoID]?.id == id else { return }
+                                self.lfsDownloads[repoID]?.apply(event)
+                            }
+                        }
+                }
+            } catch where error.isCancellation {
+                DebugLogger.shared.info("lfs", "Download of missing LFS contents cancelled")
+            } catch {
+                failure = error.localizedDescription
+                DebugLogger.shared.error("lfs", "Download of missing LFS contents failed", detail: error.localizedDescription)
+            }
+            markRepositoryMutated(repoID: repoID)
+            detectChanges(repoID: repoID)
+            lfsDownloads[repoID]?.finish(errorMessage: failure)
+        }
+        lfsDownloads[repoID] = download
+    }
+}
+
+/// One "Download missing contents" run.
+struct LFSMissingDownload {
+    let id = UUID()
+    let fileCount: Int
+    private(set) var completedBytes: Int64 = 0
+    /// 0 until the server was asked, or when everything was already cached.
+    private(set) var totalBytes: Int64 = 0
+    private(set) var isRunning = true
+    private(set) var errorMessage: String?
+    var task: Task<Void, Never>?
+
+    init(fileCount: Int) {
+        self.fileCount = fileCount
+    }
+
+    var fraction: Double? {
+        totalBytes > 0 ? Double(completedBytes) / Double(totalBytes) : nil
+    }
+
+    mutating func apply(_ event: GitTransferEvent) {
+        guard isRunning, case .lfsDownloadProgress(_, _, let bytes, let total) = event else { return }
+        completedBytes = max(completedBytes, bytes)
+        totalBytes = total
+    }
+
+    mutating func finish(errorMessage: String?) {
+        isRunning = false
+        self.errorMessage = errorMessage
+        task = nil
     }
 }

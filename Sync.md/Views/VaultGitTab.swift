@@ -63,6 +63,7 @@ struct VaultGitTab: View {
                 NavigationLink { VaultLFSScreen(repoID: repoID) } label: {
                     TideValueRow(title: String(localized: "Large files (LFS)"), value: lfsSummary)
                 }
+                .e2eIdentifier("gitTab.lfs")
             }
 
             TideGroupedCard {
@@ -949,8 +950,16 @@ struct VaultLFSScreen: View {
     @State private var isLoading = true
     @State private var errorMessage: String?
     @State private var busyPath: String?
+    @State private var plan: GitLFSTrackingPlan?
+    @State private var selected: Set<String> = []
+    @State private var review: LFSChoiceReview?
+    @State private var isReviewing = false
+    @State private var notice: String?
+    @State private var lockToForce: GitLFSLock?
 
     private var lfsBytes: Int64 { state.vaultMetaByRepo[repoID]?.lfsBytes ?? 0 }
+    private var download: LFSMissingDownload? { state.lfsDownloads[repoID] }
+    private var missing: [GitLFSTrackedFile] { files.filter { !$0.isHydrated } }
 
     var body: some View {
         TideToolScreen(title: String(localized: "Large files"), subtitle: state.repo(id: repoID)?.displayName) {
@@ -973,6 +982,18 @@ struct VaultLFSScreen: View {
                     .padding(.horizontal, 4)
                     .padding(.top, 12)
             }
+
+            if let notice {
+                Text(notice)
+                    .font(TideFont.meta)
+                    .foregroundStyle(Tide.inkMid)
+                    .padding(.horizontal, 4)
+                    .padding(.top, 12)
+                    .accessibilityIdentifier("lfs.notice")
+            }
+
+            downloadSection
+            if let plan, !plan.candidates.isEmpty { choiceSection(plan) }
 
             TideSectionLabel(title: String(localized: "Tracked files"))
                 .padding(.horizontal, 4)
@@ -1018,6 +1039,176 @@ struct VaultLFSScreen: View {
         }
         .task { await load() }
         .refreshable { await load() }
+        .onChange(of: download?.isRunning) { _, running in
+            if running == false { Task { await load() } }
+        }
+        .sheet(item: $review) { review in
+            LFSChoiceSheet(repoID: repoID, review: review) { message in
+                notice = message
+                Task { await load() }
+            }
+        }
+        .alert(
+            String(localized: "Force release another owner’s lock?"),
+            isPresented: Binding(get: { lockToForce != nil }, set: { if !$0 { lockToForce = nil } }),
+            presenting: lockToForce
+        ) { lock in
+            Button(String(localized: "Force unlock"), role: .destructive) {
+                Task { await forceUnlock(lock) }
+            }
+            Button(String(localized: "Cancel"), role: .cancel) {}
+        } message: { lock in
+            Text(lock.path + "\n" + lockOwner(lock) + "\n\n"
+                 + String(localized: "This removes a lock held by another connection. Check with its owner first."))
+        }
+    }
+
+    // MARK: Needs a choice
+
+    private func choiceSection(_ plan: GitLFSTrackingPlan) -> some View {
+        let canChoose = !selected.isEmpty && !isReviewing && !state.isSyncing
+        return VStack(alignment: .leading, spacing: 0) {
+            TideSectionLabel(title: String(localized: "Needs a choice"))
+                .padding(.horizontal, 4)
+                .padding(.top, 18)
+                .padding(.bottom, 8)
+            TideGroupedCard {
+                ForEach(Array(plan.candidates.enumerated()), id: \.element.id) { index, candidate in
+                    if index > 0 { TideRowDivider() }
+                    candidateRow(candidate, isNew: plan.untracked.contains(candidate.path))
+                }
+            }
+            VStack(spacing: 8) {
+                BPrimaryButton(
+                    title: selected.count == 1
+                        ? String(localized: "Track 1 file with LFS")
+                        : String(localized: "Track \(selected.count) files with LFS"),
+                    isDisabled: !canChoose
+                ) { review = .exact(plan, selected, useLFS: true) }
+                    .e2eIdentifier("lfs.track")
+                BSecondaryButton(
+                    title: String(localized: "Track by extension…"),
+                    isLoading: isReviewing,
+                    isDisabled: !canChoose || !selected.contains {
+                        !GitLFSAutoTrackingPolicy.default.extensionPatterns(forPath: $0).isEmpty
+                    }
+                ) { Task { await reviewExtensions(plan) } }
+                    .e2eIdentifier("lfs.trackExtensions")
+                BSecondaryButton(
+                    title: String(localized: "Keep in Regular Git"),
+                    isDisabled: !canChoose
+                ) { review = .exact(plan, selected, useLFS: false) }
+                    .e2eIdentifier("lfs.keepInGit")
+            }
+            .padding(.top, 12)
+            Text(String(localized: "Only .gitattributes changes. Your files stay as they are until you commit them."))
+                .font(TideFont.meta)
+                .foregroundStyle(Tide.inkFaint)
+                .padding(.horizontal, 4)
+                .padding(.top, 8)
+        }
+    }
+
+    private func candidateRow(_ candidate: GitLFSAutoTrackingCandidate, isNew: Bool) -> some View {
+        let isOn = selected.contains(candidate.path)
+        let size = ByteCountFormatter.string(fromByteCount: candidate.sizeBytes, countStyle: .file)
+        return Button {
+            if isOn { selected.remove(candidate.path) } else { selected.insert(candidate.path) }
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: isOn ? "checkmark.square.fill" : "square")
+                    .font(.system(size: 20))
+                    .foregroundStyle(isOn ? Tide.ink : Tide.inkFaint)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(candidate.path)
+                        .font(TideFont.body)
+                        .foregroundStyle(Tide.ink)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Text(size + " · " + (isNew ? String(localized: "new") : String(localized: "changed")))
+                        .font(TideFont.mono(11))
+                        .foregroundStyle(Tide.inkFaint)
+                }
+                Spacer(minLength: 0)
+            }
+            .frame(minHeight: 56)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+        .e2eIdentifier("lfs.candidate.\(candidate.path)")
+    }
+
+    private func reviewExtensions(_ plan: GitLFSTrackingPlan) async {
+        isReviewing = true
+        defer { isReviewing = false }
+        let choice = selected
+        do {
+            review = .extensions(try await state.applyLFSChoice(repoID: repoID) {
+                try GitLFSTracking.reviewExtensions(plan, selected: choice)
+            })
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    // MARK: Missing contents
+
+    @ViewBuilder private var downloadSection: some View {
+        if let download, download.isRunning {
+            TideCard {
+                VStack(alignment: .leading, spacing: 10) {
+                    HStack {
+                        Text(download.fileCount == 1
+                             ? String(localized: "Downloading 1 file")
+                             : String(localized: "Downloading \(download.fileCount) files"))
+                            .font(TideFont.sans(15, .semibold))
+                            .foregroundStyle(Tide.ink)
+                        Spacer(minLength: 8)
+                        if download.totalBytes > 0 {
+                            Text(ByteCountFormatter.string(fromByteCount: download.completedBytes, countStyle: .file)
+                                 + " / " + ByteCountFormatter.string(fromByteCount: download.totalBytes, countStyle: .file))
+                                .font(TideFont.mono(11))
+                                .foregroundStyle(Tide.inkMid)
+                        }
+                    }
+                    Group {
+                        if let fraction = download.fraction {
+                            ProgressView(value: fraction)
+                        } else {
+                            ProgressView().frame(maxWidth: .infinity)
+                        }
+                    }
+                    .tint(Tide.ink)
+                    .accessibilityLabel(String(localized: "Download progress"))
+                    BGhostButton(title: String(localized: "Cancel"), role: .cancel) { download.task?.cancel() }
+                        .frame(maxWidth: .infinity)
+                        .e2eIdentifier("lfs.cancelDownload")
+                }
+            }
+            .padding(.top, 14)
+        } else {
+            if let message = download?.errorMessage {
+                Text(message)
+                    .font(TideFont.meta)
+                    .foregroundStyle(Tide.danger)
+                    .padding(.horizontal, 4)
+                    .padding(.top, 12)
+                    .accessibilityIdentifier("lfs.downloadError")
+            }
+            if !missing.isEmpty {
+                let size = ByteCountFormatter.string(fromByteCount: missing.reduce(0) { $0 + $1.size }, countStyle: .file)
+                BPrimaryButton(
+                    title: String(localized: "Download missing contents") + " · " + size,
+                    isDisabled: state.isDemoMode || state.isSyncing,
+                    icon: "arrow.down"
+                ) { state.downloadMissingLFSFiles(repoID: repoID, files: missing) }
+                    .e2eIdentifier("lfs.downloadMissing")
+                    .padding(.top, 14)
+            }
+        }
     }
 
     private func statTile(_ value: String, _ label: String) -> some View {
@@ -1052,7 +1243,7 @@ struct VaultLFSScreen: View {
                 Text(fileDetail(file, lock: lock))
                     .font(TideFont.mono(11))
                     .foregroundStyle(lock == nil ? Tide.inkFaint : Tide.ahead)
-                    .lineLimit(1)
+                    .lineLimit(2)
                     .truncationMode(.middle)
             }
             Spacer(minLength: 8)
@@ -1103,6 +1294,7 @@ struct VaultLFSScreen: View {
         .accessibilityLabel(lock == nil
                             ? String(localized: "Lock \(path)")
                             : String(localized: "Unlock \(path)"))
+        .e2eIdentifier("lfs.\(lock == nil ? "lock" : "unlock").\(path)")
     }
 
     private func load() async {
@@ -1115,6 +1307,15 @@ struct VaultLFSScreen: View {
             return
         }
         files = (try? await Task.detached { try VaultInsightsService.lfsTrackedFiles(repositoryURL: url) }.value) ?? []
+        do {
+            // A reload keeps what the user already unticked.
+            let unticked = Set(plan?.candidates.map(\.path) ?? []).subtracting(selected)
+            plan = try await state.lfsTrackingPlan(repoID: repoID)
+            selected = Set(plan?.candidates.map(\.path) ?? []).subtracting(unticked)
+        } catch {
+            plan = nil
+            DebugLogger.shared.warning("lfs", "Could not list files that need an LFS choice", detail: error.localizedDescription)
+        }
         await state.refreshVaultMeta(repoID: repoID, forceLFS: true)
         await loadLocks()
     }
@@ -1143,7 +1344,11 @@ struct VaultLFSScreen: View {
         defer { busyPath = nil }
         do {
             if let lock {
-                _ = try await service.unlockLock(id: lock.id)
+                if try await service.releaseLock(id: lock.id) == .heldBySomeoneElse {
+                    errorMessage = nil
+                    lockToForce = lock
+                    return
+                }
             } else {
                 _ = try await service.createLock(path: path)
             }
@@ -1151,6 +1356,182 @@ struct VaultLFSScreen: View {
             await loadLocks()
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    private func forceUnlock(_ lock: GitLFSLock) async {
+        guard let service = state.lfsService(repoID: repoID) else { return }
+        busyPath = lock.path
+        defer { busyPath = nil }
+        do {
+            _ = try await service.unlockLock(id: lock.id, force: true)
+            await loadLocks()
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+}
+
+/// A tracking choice waiting for the user's confirmation.
+enum LFSChoiceReview: Identifiable {
+    case exact(GitLFSTrackingPlan, Set<String>, useLFS: Bool)
+    case extensions(GitLFSExtensionReview)
+
+    var id: String {
+        switch self {
+        case .exact(_, _, let useLFS): return useLFS ? "track" : "keep"
+        case .extensions: return "extensions"
+        }
+    }
+}
+
+/// Shows exactly which files and rules a choice covers before
+/// `.gitattributes` is written.
+private struct LFSChoiceSheet: View {
+    @Environment(AppState.self) private var state
+    @Environment(\.dismiss) private var dismiss
+    let repoID: UUID
+    let review: LFSChoiceReview
+    /// Called with what to tell the user after the rules were written.
+    let onApplied: (String) -> Void
+
+    @State private var isApplying = false
+    @State private var errorMessage: String?
+    private let listLimit = 20
+
+    private var title: String {
+        switch review {
+        case .exact(_, _, useLFS: true): return String(localized: "Use LFS for these files?")
+        case .exact: return String(localized: "Keep these in regular Git?")
+        case .extensions: return String(localized: "Track matching extensions?")
+        }
+    }
+
+    private var explanation: String {
+        switch review {
+        case .exact(_, _, useLFS: true):
+            return String(localized: "Adds an exact LFS rule for each file below. Storage and bandwidth limits depend on your Git host.")
+        case .exact:
+            return String(localized: "Adds an exact regular Git rule for each file below. Their contents go into your commits. Files over 100 MiB still need LFS.")
+        case .extensions:
+            return String(localized: "Covers current and future matching files in every folder. Matching is case-sensitive.")
+        }
+    }
+
+    private var files: [(path: String, size: Int64)] {
+        switch review {
+        case .exact(let plan, let selected, _):
+            return plan.candidates.filter { selected.contains($0.path) }.map { ($0.path, $0.sizeBytes) }
+        case .extensions(let review):
+            return review.affected.map { ($0.path, $0.size) }
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title)
+                    .tideDisplay(26)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                if case .extensions(let review) = review {
+                    Text(verbatim: review.patterns.joined(separator: "\n"))
+                        .font(TideFont.mono(14, .semibold))
+                        .foregroundStyle(Tide.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(14)
+                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Tide.card))
+                        .padding(.top, 14)
+                }
+                note(explanation).padding(.top, 10)
+
+                TideSectionLabel(title: files.count == 1
+                                 ? String(localized: "1 file")
+                                 : String(localized: "\(files.count) files"))
+                    .padding(.horizontal, 4)
+                    .padding(.top, 18)
+                    .padding(.bottom, 8)
+                TideGroupedCard {
+                    ForEach(Array(files.prefix(listLimit).enumerated()), id: \.element.path) { index, file in
+                        if index > 0 { TideRowDivider() }
+                        HStack(spacing: 12) {
+                            Text(file.path)
+                                .font(TideFont.mono(13))
+                                .foregroundStyle(Tide.ink)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                            Spacer(minLength: 8)
+                            Text(ByteCountFormatter.string(fromByteCount: file.size, countStyle: .file))
+                                .font(TideFont.mono(11))
+                                .foregroundStyle(Tide.inkFaint)
+                        }
+                        .frame(minHeight: 44)
+                    }
+                }
+                if files.count > listLimit {
+                    note(String(localized: "and \(files.count - listLimit) more")).padding(.top, 8)
+                }
+                if case .extensions(let review) = review, !review.retained.isEmpty {
+                    note(String(localized: "Files that already have their own tracking choice keep it.")).padding(.top, 10)
+                }
+                if let errorMessage {
+                    Text(errorMessage)
+                        .font(TideFont.sans(14, .semibold, relativeTo: .footnote))
+                        .foregroundStyle(Tide.danger)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, 12)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 30)
+            .padding(.bottom, 16)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 4) {
+                BPrimaryButton(title: String(localized: "Apply"), isLoading: isApplying, action: apply)
+                    .e2eIdentifier("lfs.applyChoice")
+                BGhostButton(title: String(localized: "Cancel"), role: .cancel) { dismiss() }
+                    .disabled(isApplying)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .background(Tide.paper)
+        }
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
+        .presentationCornerRadius(30)
+        .presentationBackground(Tide.paper)
+        .interactiveDismissDisabled(isApplying)
+    }
+
+    private func note(_ text: String) -> some View {
+        Text(text)
+            .font(TideFont.sans(14, relativeTo: .footnote))
+            .foregroundStyle(Tide.inkMid)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func apply() {
+        isApplying = true
+        errorMessage = nil
+        let review = review
+        Task {
+            defer { isApplying = false }
+            do {
+                try await state.applyLFSChoice(repoID: repoID) {
+                    switch review {
+                    case .exact(let plan, let selected, let useLFS):
+                        try GitLFSTracking.decide(plan, selected: selected, useLFS: useLFS)
+                    case .extensions(let review):
+                        try GitLFSTracking.applyExtensions(review)
+                    }
+                }
+                state.detectChanges(repoID: repoID)
+                onApplied(String(localized: "Tracking rules updated. Commit .gitattributes together with the files."))
+                dismiss()
+            } catch {
+                errorMessage = error.localizedDescription
+            }
         }
     }
 }
