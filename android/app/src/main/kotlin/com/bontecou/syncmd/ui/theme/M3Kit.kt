@@ -88,6 +88,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -790,7 +791,8 @@ fun M3Switch(
                 else Modifier
             )
             .then(if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier)
-            .alpha(if (enabled) 1f else 0.38f),
+            // Always a layer: alpha(1f) adds none, and dropping it when a switch becomes enabled left the track undrawn.
+            .graphicsLayer(alpha = if (enabled) 1f else 0.38f),
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(Modifier.offset(x = start).size(thumb).background(if (checked) c.onPrimary else c.outline, CircleShape))

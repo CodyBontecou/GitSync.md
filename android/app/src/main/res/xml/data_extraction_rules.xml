@@ -21,6 +21,7 @@
         <exclude domain="sharedpref" path="obsidian_connections.xml" />
         <exclude domain="sharedpref" path="push_sync_state.xml" />
         <exclude domain="sharedpref" path="background_sync.xml" />
+        <exclude domain="sharedpref" path="background_sync_globals.xml" />
         <exclude domain="database" path="androidx.work.workdb" />
         <exclude domain="sharedpref" path="ssh_known_hosts.xml" />
         <exclude domain="sharedpref" path="lfs_endpoint_approvals.xml" />
@@ -40,6 +41,7 @@
         <exclude domain="sharedpref" path="obsidian_connections.xml" />
         <exclude domain="sharedpref" path="push_sync_state.xml" />
         <exclude domain="sharedpref" path="background_sync.xml" />
+        <exclude domain="sharedpref" path="background_sync_globals.xml" />
         <exclude domain="database" path="androidx.work.workdb" />
         <exclude domain="sharedpref" path="ssh_known_hosts.xml" />
         <exclude domain="sharedpref" path="lfs_endpoint_approvals.xml" />

@@ -56,7 +56,11 @@ object QaFixtures {
     /**
      * Issue #578: `demo-home?second=1&rules=1` also includes both vaults in Background Sync (pull on), the second
      * one Wi-Fi only. The reviewed remote is a reserved address that doesn't match, so no pass reaches the network.
+     * `demo-home?rules=0` clears Background Sync instead: no vault has been included and no rule picked.
      */
+    private fun resetBackgroundSync(context: Context) = listOf("background_sync", "background_sync_globals").forEach {
+        check(context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit())
+    }
     private fun seedBackgroundRules(context: Context) {
         fun policy(workspace: String, name: String, wifiOnly: Boolean): com.bontecou.syncmd.services.background.BackgroundPolicy {
             val path = com.bontecou.syncmd.services.git.SampleRepository.openOrCreate(File(context.filesDir, workspace)).canonicalPath
@@ -203,7 +207,10 @@ object QaFixtures {
                 } else {
                     check(prefs.edit().putInt("repository_count", 0).commit())
                 }
-                if (second && data?.getQueryParameter("rules") == "1") seedBackgroundRules(context)
+                when (data?.getQueryParameter("rules")) {
+                    "0" -> resetBackgroundSync(context)
+                    "1" -> if (second) seedBackgroundRules(context)
+                }
                 openSample.value = true
             }
             "stale-worktree" -> {
