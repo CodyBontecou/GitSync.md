@@ -17,6 +17,14 @@ shows a version only once it runs that versionName or newer, so notes can land b
 date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
 (scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
+## [1.1.12] - 2027-01-01
+
+### Fixed
+- If Android closes the app in the middle of a pull, your vault now recovers on the next sync instead of getting stuck on changes you never made.
+- Edits that a pull sets aside are now saved first, so they aren't lost if the app is closed at that moment.
+- Push Sync messages can now reach the current version of the Android app.
+- Opening a vault with thousands of changed files uses far less memory, so the Changes list should no longer crash the app.
+
 ## [1.1.11] - 2026-12-31
 
 ### Changed
