@@ -175,7 +175,7 @@
 
         <h2 id="profiles">The plugins, one by one</h2>
         <p>Each profile comes from the linked listing. Where the listing doesn’t say, we say so.</p>
-        <h3><a href="https://community.obsidian.md/plugins/obsidian-git" target="_blank" rel="noopener">Obsidian Git</a> (Vinzent)</h3>
+        <h3 id="obsidian-git-vinzent"><a href="https://community.obsidian.md/plugins/obsidian-git" target="_blank" rel="noopener">Obsidian Git</a> (Vinzent)</h3>
         <p>Adds commit, pull and push to Obsidian, with scheduled commit-and-sync and auto-pull on startup. The listing marks mobile “Experimental”, and the <a href="https://github.com/Vinzent03/obsidian-git#mobile-support-experimental" target="_blank" rel="noopener">README</a> lists the mobile limits: no SSH authentication, limited repository size, no rebase merge strategy and no submodules. The listing doesn’t describe token storage. Setup and settings: <a href="/blog/obsidian-git-plugin">Obsidian Git plugin guide</a>; <a href="https://publish.obsidian.md/git-doc/" target="_blank" rel="noopener">official docs</a>.</p>
         <h3 id="git-sync"><a href="https://community.obsidian.md/plugins/git-obsi-sync" target="_blank" rel="noopener">Git Sync (livan116)</a></h3>
         <p>Described on its listing as “Sync your vault across all devices using your own GitHub account.” Checked December 11, 2026: version 1.0.5, about 19k downloads. Per its <a href="https://github.com/livan116/github-valut-sync" target="_blank" rel="noopener">repo README</a> it uses isomorphic-git and signs in with GitHub’s OAuth Device Flow: you enter a code in your browser and approve the <code>repo</code> scope, with no token to paste. The listing says the token is stored in Obsidian’s local plugin data and not synced. Auto-sync is on by default: it commits and pushes after a 3-second pause, pulls when Obsidian opens and flushes pending changes on close. Its listed limits:</p>
@@ -187,23 +187,23 @@
           <li>Default excludes are <code>.obsidian/workspace</code>, <code>.obsidian/workspace.json</code> and <code>.obsidian/plugins/*/data.json</code>; you can add patterns (the <a href="/tools/obsidian-gitignore-generator">.gitignore generator</a> can help you decide which). The listing notes GitHub’s soft 1 GB repo limit; see GitHub’s <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github" target="_blank" rel="noopener">large files doc</a>.</li>
         </ul>
         <p>We have not tested it; these are the listing’s and README’s statements, not our results. The listing says iOS or Android “Failed to load plugin” errors need version 1.0.3 or later.</p>
-        <h3><a href="https://community.obsidian.md/plugins/github-sync" target="_blank" rel="noopener">GitHub Sync</a> (kevinmkchin)</h3>
+        <h3 id="github-sync-kevinmkchin"><a href="https://community.obsidian.md/plugins/github-sync" target="_blank" rel="noopener">GitHub Sync</a> (kevinmkchin)</h3>
         <p>A small, manual desktop plugin: a ribbon icon or command pulls, then pushes. The listing says desktop only, with mobile support “could come in the future”. It relies on your own Git installation, which must be on your PATH, and doesn’t support branching (“Everything gets pushed to main”). Conflicts open unmerged files for manual resolution. The listing doesn’t say where a token is stored; it discourages putting a token in the remote URL and says if you do, add the plugin’s <code>data.json</code> to <code>.gitignore</code>.</p>
-        <h3><a href="https://community.obsidian.md/plugins/git-sync" target="_blank" rel="noopener">Auto Git Sync</a> (jeff-stapleton)</h3>
+        <h3 id="auto-git-sync-jeff-stapleton"><a href="https://community.obsidian.md/plugins/git-sync" target="_blank" rel="noopener">Auto Git Sync</a> (jeff-stapleton)</h3>
         <p>Described as “Automatically commit, push and pull your vault over git, like Obsidian Sync.” It uses system Git on desktop and a built-in JavaScript Git on mobile, with an HTTPS access token for any HTTPS Git host. The listing says the token goes into Obsidian’s per-device secret storage on Obsidian 1.11.4 and later, and into plain text in the plugin’s <code>data.json</code> on older versions. It recommends a fine-grained GitHub token limited to the vault repository.</p>
-        <h3><a href="https://community.obsidian.md/plugins/direct-git-sync" target="_blank" rel="noopener">Direct Git Sync</a> (swekizer)</h3>
+        <h3 id="direct-git-sync-swekizer"><a href="https://community.obsidian.md/plugins/direct-git-sync" target="_blank" rel="noopener">Direct Git Sync</a> (swekizer)</h3>
         <p>Syncs a vault with a GitHub repository on desktop and mobile using isomorphic-git, so no Git program is needed. Token authentication over HTTP is the only method it supports. The token is stored in the plugin data file inside the vault, which the plugin ignores so it isn’t committed. On a conflict the local file stays and the remote version is saved as a separate copy.</p>
-        <h3><a href="https://community.obsidian.md/plugins/hybrid-git-sync" target="_blank" rel="noopener">Hybrid Git Sync</a> (walkskyer)</h3>
+        <h3 id="hybrid-git-sync-walkskyer"><a href="https://community.obsidian.md/plugins/hybrid-git-sync" target="_blank" rel="noopener">Hybrid Git Sync</a> (walkskyer)</h3>
         <p>Runs your local Git client on desktop and the GitHub, Gitea or GitLab API on mobile, so a phone needs no Git binary. It needs a personal access token with full repo read/write scopes, stored “within Obsidian’s secure configuration storage” per the listing. The listing lists no explicit limitations and says its sync logic reduces the risk of overwriting files, not that it prevents it.</p>
-        <h3><a href="https://community.obsidian.md/plugins/come-gither" target="_blank" rel="noopener">Come Gither</a> (kaleho)</h3>
+        <h3 id="come-gither-kaleho"><a href="https://community.obsidian.md/plugins/come-gither" target="_blank" rel="noopener">Come Gither</a> (kaleho)</h3>
         <p>Syncs through the GitHub API, with no local Git. It asks for a fine-grained token with Contents read and write on one repository. The listing says the token is stored in plain text in the plugin’s <code>data.json</code> on each device, and that the plugin never syncs its own folder. Its limits include a default 30 MB upload limit (larger files go through Git LFS, up to 2 GB), and large uploads can run out of memory on a phone.</p>
-        <h3><a href="https://community.obsidian.md/plugins/git-file-sync" target="_blank" rel="noopener">Git File Sync</a> (ClaudiaFang)</h3>
+        <h3 id="git-file-sync-claudiafang"><a href="https://community.obsidian.md/plugins/git-file-sync" target="_blank" rel="noopener">Git File Sync</a> (ClaudiaFang)</h3>
         <p>For choosing which notes to sync instead of the whole vault, with GitHub, GitLab or Gitea. You queue changes, review the plan and apply it. A local deletion added to the queue deletes the tracked file remotely by default, and conflicts are resolved by choosing Keep Local or Keep Remote. Tokens are stored locally in the plugin data inside the vault, per the listing.</p>
-        <h3><a href="https://community.obsidian.md/plugins/obsyncer" target="_blank" rel="noopener">Oppsyncer</a> (lownamlee)</h3>
+        <h3 id="oppsyncer-lownamlee"><a href="https://community.obsidian.md/plugins/obsyncer" target="_blank" rel="noopener">Oppsyncer</a> (lownamlee)</h3>
         <p>Its listing (slug <code>obsyncer</code>) describes deterministic sync through GitHub with automatic recovery snapshots. The first device to advance <code>main</code> wins; rejected local changes go to a recovery branch, and it never force-pushes <code>main</code>. The listing calls it a public beta, says first setup needs one side to be empty and says not to run it with Obsidian Git or other sync tools on the same vault. The token is stored through Obsidian’s plugin data API and is not encrypted at rest by the plugin.</p>
-        <h3><a href="https://community.obsidian.md/plugins/git-vault-sync" target="_blank" rel="noopener">Git Vault Sync</a> (alexandervasin)</h3>
+        <h3 id="git-vault-sync-alexandervasin"><a href="https://community.obsidian.md/plugins/git-vault-sync" target="_blank" rel="noopener">Git Vault Sync</a> (alexandervasin)</h3>
         <p>Syncs a whole vault in one click. A Sync engine setting offers Auto, Git or GitHub API; desktop gets local history and true merges, mobile transfers one blob at a time. The API engine always skips the <code>.obsidian/</code> config folder, so mobile syncs notes but not settings. The token is stored in plaintext in <code>data.json</code>, per the listing.</p>
-        <h3><a href="https://community.obsidian.md/plugins/fit" target="_blank" rel="noopener">Fit</a> (joshuakto)</h3>
+        <h3 id="fit-joshuakto"><a href="https://community.obsidian.md/plugins/fit" target="_blank" rel="noopener">Fit</a> (joshuakto)</h3>
         <p>A minimalist plugin to sync across mobile and desktop using GitHub. The listing calls it beta and says to back up your vault first. Files over about 10 MB can cause “input too large” errors, and <code>.obsidian/</code> isn’t synced by default. The token is kept in the plugin settings file, and the listing advises not sharing that file.</p>
 
         <h2 id="names">Similar names, different things</h2>
@@ -232,7 +232,7 @@
         <p>Some phone users prefer a native Git app because Git Sync needs an empty vault on each new device and leaves conflict markers in a file until you resolve it. See <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a> and <a href="/blog/obsidian-git-merge-conflicts-iphone">fixing merge conflicts on iPhone</a>.</p>
         <p><strong>One Git client per phone.</strong> If GitSync.md handles Git on the phone, turn on <strong>Disable on this device</strong> for Obsidian Git there (Advanced settings), so two clients don’t work on the same folder. GitSync.md is a different app from the open-source “GitSync”; see <a href="/compare/gitsync-vs-gitsync-md">GitSync vs GitSync.md</a>.</p>
         <p>GitSync.md is free to download, with a one-time $9.99 unlock on the US App Store and on Google Play to clone, link or publish a vault, and no subscription. Local store prices may vary.</p>
-        <div class="related-card"><h2>Need real Git on your phone? Get GitSync.md</h2><ul>
+        <div class="related-card"><h2 id="need-real-git-on-your-phone-get-gitsync-md">Need real Git on your phone? Get GitSync.md</h2><ul>
           <li><a href="/v/web-homepage-152" target="_blank" rel="noopener">Get GitSync.md for iPhone and iPad →</a></li>
           <li><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get GitSync.md on Google Play →</a></li>
         </ul></div>
@@ -246,17 +246,17 @@
         </ol>
 
         <h2 id="questions">Common questions</h2>
-        <h3>What is the Obsidian Git Sync plugin?</h3>
+        <h3 id="what-is-the-obsidian-git-sync-plugin">What is the Obsidian Git Sync plugin?</h3>
         <p>Git Sync (<code>git-obsi-sync</code>) is a community plugin by livan116 that, per its <a href="https://community.obsidian.md/plugins/git-obsi-sync" target="_blank" rel="noopener">listing</a>, syncs a vault across devices using your own GitHub account. It lists desktop, iOS and Android support, and signs in with GitHub’s device flow.</p>
-        <h3>Is Git Sync the same as Obsidian Git?</h3>
+        <h3 id="is-git-sync-the-same-as-obsidian-git">Is Git Sync the same as Obsidian Git?</h3>
         <p>No. They are separate plugins by different authors: Git Sync is <code>git-obsi-sync</code> and Obsidian Git is <code>obsidian-git</code>. Per the <a href="https://community.obsidian.md/plugins/git-obsi-sync" target="_blank" rel="noopener">Git Sync listing</a>, Git Sync is GitHub only and maps each vault to a repo named <code>obsidian-&lt;vault-name&gt;</code>; see the table above for how they differ.</p>
-        <h3>Is there an official Obsidian GitHub plugin?</h3>
+        <h3 id="is-there-an-official-obsidian-github-plugin">Is there an official Obsidian GitHub plugin?</h3>
         <p>No. Obsidian’s official sync is Obsidian Sync, which its <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">help page</a> calls “the most straightforward and officially supported sync method”. The same page says Git “provides strong version control, but syncing isn’t automatic”. Every GitHub plugin here is a community plugin. If you are weighing what paying for Sync costs, see the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync pricing and cost calculator</a>.</p>
-        <h3>Does Obsidian Git work on iPhone?</h3>
+        <h3 id="does-obsidian-git-work-on-iphone">Does Obsidian Git work on iPhone?</h3>
         <p>Yes, with limits. Its listing and README mark mobile support experimental, using isomorphic-git, with no SSH, memory-limited repository size and possible crashes on clone or pull. Details: <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a>.</p>
-        <h3>Can I use two of these plugins at once?</h3>
+        <h3 id="can-i-use-two-of-these-plugins-at-once">Can I use two of these plugins at once?</h3>
         <p>Don’t run two sync tools on one vault. Oppsyncer’s listing says not to run it alongside Obsidian Git or other sync tools writing to the same vault. The same goes for a plugin plus a native Git app: pick one Git client per device.</p>
-        <h3>Is a GitHub-API plugin real Git?</h3>
+        <h3 id="is-a-github-api-plugin-real-git">Is a GitHub-API plugin real Git?</h3>
         <p>Not in the sense of a local repository. A plugin that uses the GitHub API (such as Come Gither) uploads files through the web API and creates commits on GitHub, but the device has no <code>.git</code> folder. You can’t run Git commands on that copy.</p>
 
         <p>Checked on December 4, 2026; Git Sync checked on December 11, 2026.</p>
@@ -270,7 +270,7 @@
           <li><a href="https://isomorphic-git.org/" target="_blank" rel="noopener">isomorphic-git</a>; <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">GitHub personal access tokens</a></li>
           <li>GitSync.md: <a href="/pricing.md">pricing</a>, <a href="/blog/sync-obsidian-github">sync Obsidian with GitHub</a>, <a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect</a></li>
         </ul>
-        <div class="related-card"><h2>Related guides</h2><ul>
+        <div class="related-card"><h2 id="related-guides">Related guides</h2><ul>
           <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub</a> · <a href="/blog/obsidian-git-plugin">Obsidian Git plugin</a></li>
           <li><a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a> · <a href="/blog/obsidian-git-android">on Android</a></li>
           <li><a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect for Obsidian Git</a></li>

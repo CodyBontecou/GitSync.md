@@ -145,11 +145,11 @@
         <p>Sources: <a href="/">GitSync.md capabilities</a>, <a href="https://workingcopy.app/">Working Copy features</a>, <a href="https://workingcopy.app/manual.html">Working Copy manual</a>, and <a href="https://apps.apple.com/us/app/git-client-working-copy/id896694807">its App Store listing</a>. A shared feature name does not establish identical behavior or limits.</p>
 
         <h2 id="obsidian">How the Obsidian workflows differ</h2>
-        <h3>GitSync.md: a shared local vault, with an optional credential companion</h3>
+        <h3 id="gitsync-md-a-shared-local-vault-with-an-optional-credential">GitSync.md: a shared local vault, with an optional credential companion</h3>
         <p>Clone a GitHub vault under <strong>On My iPhone → Obsidian</strong>, open it in Obsidian, and use GitSync.md to review and publish changes. You can also start with a local vault using <a href="/blog/create-git-repository-iphone">Publish a Folder</a>. Notes remain ordinary files with a local Git working copy.</p>
         <p>If you want Git commands inside Obsidian, <a href="/blog/gitsync-connect-obsidian-git">GitSync.md Connect</a> can configure the Git plugin using your existing GitHub sign-in. This handoff requires a supported GitHub HTTPS repository, not SSH or a separate per-repository HTTPS token. Connect does not change the plugin’s mobile Git implementation or enable automatic sync. Native GitSync.md operations have their own capabilities.</p>
         <p>Start with the <a href="/blog/obsidian-git-iphone-ipad">full iPhone and iPad setup guide</a> or the <a href="/blog/sync-obsidian-windows-iphone-github">Windows and iPhone guide</a>.</p>
-        <h3>Working Copy: link the folder and use its Git workflow</h3>
+        <h3 id="working-copy-link-the-folder-and-use-its-git-workflow">Working Copy: link the folder and use its Git workflow</h3>
         <p>Working Copy’s manual documents external repositories and an Obsidian workflow using a linked folder. It also documents Auto-Sync for that route. Read the <a href="https://workingcopy.app/manual/external-repos/">external repositories section</a> before choosing a folder layout or automation settings.</p>
         <p>If your existing Working Copy setup already handles your vault reliably, changing tools may add little value. Check the specific setup step you want to improve before migrating.</p>
 
@@ -172,15 +172,15 @@
         <p>For GitSync.md failures, use the <a href="/blog/obsidian-git-not-working-iphone">troubleshooting checklist</a>. A successful import or clone does not by itself prove a daily sync workflow.</p>
 
         <h2 id="questions">Common questions</h2>
-        <h3>Is GitSync.md a Working Copy alternative?</h3>
+        <h3 id="is-gitsync-md-a-working-copy-alternative">Is GitSync.md a Working Copy alternative?</h3>
         <p>Yes, for workflows such as local Git repositories, editing Obsidian notes, reviewing diffs, and publishing commits from iPhone or iPad. Choose based on the operations and folder integration you need; the apps are not interchangeable in every detail.</p>
-        <h3>Do I need Obsidian Git with either app?</h3>
+        <h3 id="do-i-need-obsidian-git-with-either-app">Do I need Obsidian Git with either app?</h3>
         <p>Not when the native Git app performs all Git operations and Obsidian only edits the shared notes. GitSync.md Connect is relevant when you choose to run Git commands inside Obsidian’s Git plugin.</p>
-        <h3>Does GitSync.md guarantee background sync?</h3>
+        <h3 id="does-gitsync-md-guarantee-background-sync">Does GitSync.md guarantee background sync?</h3>
         <p>See <a href="/blog/obsidian-git-background-sync-iphone">the detailed background-sync explanation</a> for native attempts, plugin automation, and Shortcuts.</p>
         <p>No. iOS controls when it grants background time. GitSync.md attempts permitted work and stops for unsafe Git states. Connect only configures credentials. Test manual transfers before enabling automation.</p>
         <p>Comparing more than two apps? See the <a href="/compare/best-git-client-ios">best Git clients for iPhone and iPad</a>.</p>
-        <div class="related-card"><h2>Choose a setup guide</h2><ul>
+        <div class="related-card"><h2 id="choose-a-setup-guide">Choose a setup guide</h2><ul>
           <li><a href="/blog/obsidian-git-iphone-ipad">Set up Obsidian Git on iPhone and iPad</a></li>
           <li><a href="/blog/gitsync-connect-obsidian-git">Reuse a GitHub sign-in with Connect</a></li>
           <li><a href="/blog/self-hosted-git-ssh-ios">Connect a self-hosted Git server</a></li>

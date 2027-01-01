@@ -199,21 +199,21 @@
         <p>Need to repoint a repo later? Repository Settings lets you edit the remote URL and swap credentials — the <code>origin</code> remote is updated in place, no re-clone needed.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>"Trust SSH Host?" appears on every new server</h3>
+        <h3 id="trust-ssh-host-appears-on-every-new-server">"Trust SSH Host?" appears on every new server</h3>
         <p>Expected — each host (and port) is trusted independently, once. After you tap Trust Host, the fingerprint is remembered on this device.</p>
-        <h3>"SSH Host Key Changed"</h3>
+        <h3 id="ssh-host-key-changed">"SSH Host Key Changed"</h3>
         <p>Your server's key no longer matches the pinned fingerprint. If you intentionally rotated the host key, verify the new fingerprint out-of-band before trusting it. If you did not, treat it as a security event.</p>
-        <h3>"The remote rejected the saved SSH key"</h3>
+        <h3 id="the-remote-rejected-the-saved-ssh-key">"The remote rejected the saved SSH key"</h3>
         <p>The key is valid but lacks access: check that its public half is added to your account's SSH keys on the server, and that the passphrase (if any) is correct.</p>
-        <h3>HTTPS authentication fails</h3>
+        <h3 id="https-authentication-fails">HTTPS authentication fails</h3>
         <p>Confirm the token has repository read/write scope for your server (GitLab: <code>read_repository</code> + <code>write_repository</code>) and the username is not empty.</p>
-        <h3>Custom port not honored</h3>
+        <h3 id="custom-port-not-honored">Custom port not honored</h3>
         <p>SCP-style URLs cannot carry a port — use the full form: <code>ssh://git@git.example.com:2222/team/notes.git</code>.</p>
 
         <h2 id="recap">Recap</h2>
         <p>Self-hosted Git on iOS is the same workflow as GitHub: add by URL, pick SSH key or HTTPS token auth, trust the host key once, then use real pull, commit, and push. Your server, your keys, your working copy — no middleman.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <p>Keeping an Obsidian vault on your own server? The full vault walkthrough lives here:</p>
           <a href="/blog/obsidian-git-iphone-ipad">How to Use Obsidian Git on iPhone and iPad →</a>

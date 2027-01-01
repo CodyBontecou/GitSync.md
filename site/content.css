@@ -259,8 +259,16 @@
 .guide-layout .article-body p, .guide-layout .article-body li { color: var(--body); }
 .guide-layout .article-body h2 { margin-top: 44px; margin-bottom: 12px; font-size: 30px; letter-spacing: -.03em; }
 .guide-layout .article-body h3 { letter-spacing: -.02em; }
-.guide-layout .article-body a:not(.tutorial-launch) { color: var(--blue); }
-.guide-layout .article-body a:not(.tutorial-launch):hover { color: var(--blue-deep); }
+/* Section links: scripts/build_site.py adds these to article headings. */
+.article-body .heading-link { padding: 6px 8px 6px 0; color: var(--faint); font-weight: 500; text-decoration: none; }
+.article-body .heading-link::before { content: "\00a0#"; }
+.article-body .heading-link:hover, .article-body .heading-link:focus-visible { color: var(--blue); }
+@media (hover: hover) {
+  .article-body .heading-link { opacity: 0; transition: opacity .15s; }
+  .article-body :is(h2, h3):hover .heading-link, .article-body .heading-link:focus-visible { opacity: 1; }
+}
+.guide-layout .article-body a:not(.tutorial-launch, .heading-link) { color: var(--blue); }
+.guide-layout .article-body a:not(.tutorial-launch, .heading-link):hover { color: var(--blue-deep); }
 .guide-layout .article-body pre { padding: 18px 20px; font-size: 14px; line-height: 1.6; }
 .guide-aside { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .guide-aside-sticky { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 12px; }
