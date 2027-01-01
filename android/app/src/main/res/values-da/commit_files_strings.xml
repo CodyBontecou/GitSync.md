@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="one">%1$d fil ændret</item>
+        <item quantity="other">%1$d filer ændret</item>
+    </plurals>
+    <string name="commit_files_from">fra %1$s</string>
+    <string name="commit_files_loading">Indlæser ændrede filer…</string>
+    <string name="commit_files_failed">Kunne ikke indlæse de ændrede filer.</string>
+</resources>

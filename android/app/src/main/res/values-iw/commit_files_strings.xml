@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="one">קובץ אחד שונה (%1$d)</item>
+        <item quantity="two">%1$d קבצים שונו</item>
+        <item quantity="other">%1$d קבצים שונו</item>
+    </plurals>
+    <string name="commit_files_from">מ-%1$s</string>
+    <string name="commit_files_loading">טוען קבצים שהשתנו…</string>
+    <string name="commit_files_failed">לא ניתן היה לטעון את הקבצים שהשתנו.</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.bontecou.syncmd.domain.repository
 
 import com.bontecou.syncmd.data.models.Commit
+import com.bontecou.syncmd.data.models.CommitFileChange
 import com.bontecou.syncmd.data.models.RevertResult
 import com.bontecou.syncmd.data.models.RevertStrategy
 import com.bontecou.syncmd.data.models.Stash
@@ -22,6 +23,12 @@ interface HistoryRepository {
      * Get a specific commit by hash
      */
     suspend fun getCommit(repoPath: String, commitHash: String): Result<Commit>
+
+    /**
+     * The files a commit changed compared with its first parent (an empty tree for the root commit),
+     * in path order, with renames detected
+     */
+    suspend fun getCommitFiles(repoPath: String, commitHash: String): Result<List<CommitFileChange>>
 
     /**
      * Revert a commit (create new commit or reset)

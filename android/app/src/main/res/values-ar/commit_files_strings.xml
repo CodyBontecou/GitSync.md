@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="zero">لم يتغيّر أي ملف (%1$d)</item>
+        <item quantity="one">تغيّر ملف واحد (%1$d)</item>
+        <item quantity="two">تغيّر ملفان (%1$d)</item>
+        <item quantity="few">تغيّرت %1$d ملفات</item>
+        <item quantity="many">تغيّر %1$d ملفًا</item>
+        <item quantity="other">تغيّر %1$d ملف</item>
+    </plurals>
+    <string name="commit_files_from">من %1$s</string>
+    <string name="commit_files_loading">جارٍ تحميل الملفات التي تغيّرت…</string>
+    <string name="commit_files_failed">تعذّر تحميل الملفات التي تغيّرت.</string>
+</resources>

@@ -1,6 +1,7 @@
 package com.bontecou.syncmd.domain.repository
 
 import com.bontecou.syncmd.data.models.Commit
+import com.bontecou.syncmd.data.models.CommitFileChange
 import com.bontecou.syncmd.data.models.RevertResult
 import com.bontecou.syncmd.data.models.RevertStrategy
 import com.bontecou.syncmd.data.models.Stash
@@ -97,6 +98,9 @@ class FakeHistoryRepository : HistoryRepository {
         }
     }
     
+    override suspend fun getCommitFiles(repoPath: String, commitHash: String): Result<List<CommitFileChange>> =
+        getCommit(repoPath, commitHash).map { emptyList() }
+
     override suspend fun revertCommit(
         repoPath: String,
         commitHash: String,
