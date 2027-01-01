@@ -1,0 +1,90 @@
+# Turning on Background Sync offers Push Sync as a second step when there is a GitHub
+# vault, and skips that step when there is none (Push Sync is GitHub only).
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English locale).
+# `-FileBrowserUITest` seeds fictional GitHub vaults; `-UITestFullAccess locked` removes
+# saved vaults. `-UITestSkipNotificationPrompt` keeps the system prompt off screen.
+# The relay address is a closed local port and Connect GitHub is never tapped, so
+# nothing reaches the real relay or GitHub.
+# Side effects: replaces the app's vaults and sign-in on the simulator and turns
+# Background Sync on in the app's saved settings. Never run it on a personal phone.
+version: 3
+requires:
+  platform: ios
+steps:
+  - echo: GitHub vaults; turning on Background Sync offers Push Sync, and Not now keeps Background Sync on
+  - launch:
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -FileBrowserUITest
+          - -UITestSkipNotificationPrompt
+          - -UITestOpen
+          - settings
+          - -premium.automatic-sync.v1
+          - "NO"
+          - -pushSyncEnabled
+          - "NO"
+          - -pushSyncWorkerURL
+          - http://127.0.0.1:9
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await:
+      visible:
+        id: appSettings.backgroundSync
+      timeout: 20000
+  - tap:
+      id: appSettings.backgroundSync
+  - tap:
+      id: backgroundSync.turnOn
+  - await:
+      visible:
+        id: backgroundSyncUpgrade.turnOn
+  - tap:
+      id: backgroundSyncUpgrade.turnOn
+  - await:
+      visible:
+        id: backgroundSyncPushStep.connect
+  - tap:
+      id: backgroundSyncPushStep.skip
+  - await:
+      hidden:
+        id: backgroundSyncPushStep.connect
+  - await:
+      visible:
+        id: backgroundSync.lastRun
+  - echo: No GitHub vault; turning on Background Sync finishes without the Push Sync step
+  - launch:
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestFullAccess
+          - locked
+          - -UITestSkipNotificationPrompt
+          - -UITestOpen
+          - settings
+          - -premium.automatic-sync.v1
+          - "NO"
+          - -pushSyncWorkerURL
+          - http://127.0.0.1:9
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  - await:
+      visible:
+        text: Not signed in
+      timeout: 20000
+  - tap:
+      id: appSettings.backgroundSync
+  - tap:
+      id: backgroundSync.turnOn
+  - tap:
+      id: backgroundSyncUpgrade.turnOn
+  - await:
+      visible:
+        id: backgroundSync.lastRun
+  - assert:
+      hidden:
+        id: backgroundSyncPushStep.connect

@@ -22135,178 +22135,6 @@
         }
       }
     },
-    "A GitHub push wakes the app within seconds.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عملية push على GitHub توقظ التطبيق خلال ثوانٍ."
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GitHub-এ পুশ হলে কয়েক সেকেন্ডের মধ্যে অ্যাপ সক্রিয় হয়।"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Et push på GitHub vækker appen inden for sekunder."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein GitHub-Push weckt die App innerhalb von Sekunden."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un push en GitHub despierta la app en segundos."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GitHub-push herättää sovelluksen sekunneissa."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un push GitHub réveille l’app en quelques secondes."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "push ב-GitHub מעיר את היישום תוך שניות."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GitHub पर push कुछ ही सेकंड में ऐप को जगा देता है।"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Egy GitHub-push másodperceken belül felébreszti az appot."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Push di GitHub membangunkan app dalam hitungan detik."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un push su GitHub riattiva l'app in pochi secondi."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GitHub へのプッシュで数秒以内にアプリが起動します。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GitHub에 푸시하면 몇 초 안에 앱이 깨어납니다."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En GitHub-push vekker appen i løpet av sekunder."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Een GitHub-push wekt de app binnen enkele seconden."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Push na GitHubie wybudza aplikację w kilka sekund."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Um push no GitHub ativa o app em segundos."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Push в GitHub будит приложение за секунды."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En push till GitHub väcker appen inom några sekunder."
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GitHub புஷ் சில வினாடிகளில் செயலியை எழுப்பும்."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "การ push บน GitHub จะปลุกแอปภายในไม่กี่วินาที"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir GitHub push'u uygulamayı saniyeler içinde uyandırır."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Push у GitHub будить застосунок за лічені секунди."
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GitHub پر پُش ہوتے ہی چند سیکنڈ میں ایپ فعال ہو جاتی ہے۔"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Một lần push lên GitHub sẽ đánh thức ứng dụng trong vài giây."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "推送到 GitHub 后，App 会在几秒内被唤醒。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "推送到 GitHub 後，App 會在幾秒內被喚醒。"
-          }
-        }
-      }
-    },
     "A commit couldn't be pushed. Open it to finish.": {
       "localizations": {
         "ar": {
@@ -35798,6 +35626,178 @@
       },
       "extractionState": "stale"
     },
+    "Background Sync is on": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync قيد التشغيل"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ব্যাকগ্রাউন্ড সিঙ্ক চালু আছে"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync er slået til"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrund-Sync ist eingeschaltet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync está activado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync on päällä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync est activé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync פועל"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync चालू है"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Background Sync be van kapcsolva"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync aktif"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync è attivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync はオンです"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync가 켜져 있습니다"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync er på"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync staat aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync jest włączony"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Background Sync está ativado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync включён"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync är på"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பின்னணி ஒத்திசைவு இயக்கத்தில் உள்ளது"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync เปิดอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync açık"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync увімкнено"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پس منظر سنک آن ہے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync đang bật"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync 已开启"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Background Sync 已開啟"
+          }
+        }
+      }
+    },
     "Counts which setup steps are reached. No personal data or identifiers.": {
       "comment": "Anonymous setup counts (docs/analytics/app-milestones.md). Translations are machine drafts (2026-12-12).",
       "localizations": {
@@ -35972,6 +35972,178 @@
       }
     },
     "Covers current and future matching files in every folder. Matching is case-sensitive.": {},
+    "GitHub opens so you can choose repositories. Our relay stores repository names, GitHub account details, and a notification token, never your files or Git credentials.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيُفتح GitHub لتختار المستودعات. يخزّن خادم الترحيل لدينا أسماء المستودعات وتفاصيل حساب GitHub ورمز الإشعارات، ولا يخزّن أبدًا ملفاتك أو بيانات اعتماد Git."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রিপোজিটরি বেছে নিতে GitHub খুলবে। আমাদের রিলে রিপোজিটরির নাম, GitHub অ্যাকাউন্টের তথ্য ও নোটিফিকেশন টোকেন রাখে, কখনোই আপনার ফাইল বা Git ক্রেডেনশিয়াল নয়।"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub åbner, så du kan vælge repositories. Vores relay gemmer repositorynavne, GitHub-kontooplysninger og et notifikationstoken, aldrig dine filer eller Git-loginoplysninger."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub wird geöffnet, damit du Repositorys auswählen kannst. Unser Relay speichert Repository-Namen, GitHub-Kontodaten und ein Mitteilungs-Token, niemals deine Dateien oder Git-Anmeldedaten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se abre GitHub para que elijas los repositorios. Nuestro relay guarda nombres de repositorios, datos de la cuenta de GitHub y un token de notificaciones, nunca tus archivos ni credenciales de Git."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub avautuu, jotta voit valita repositoriot. Välityspalvelimemme tallentaa repositorioiden nimet, GitHub-tilin tiedot ja ilmoitustunnisteen, ei koskaan tiedostojasi tai Git-tunnuksiasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub s’ouvre pour que vous choisissiez les dépôts. Notre relais conserve les noms des dépôts, les détails du compte GitHub et un jeton de notification, jamais vos fichiers ni vos identifiants Git."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub ייפתח כדי שתוכלו לבחור מאגרים. שרת הממסר שלנו שומר שמות מאגרים, פרטי חשבון GitHub ואסימון התראות, ולעולם לא את הקבצים או פרטי הגישה ל-Git."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिपॉज़िटरी चुनने के लिए GitHub खुलेगा। हमारा रिले रिपॉज़िटरी के नाम, GitHub खाते की जानकारी और सूचना टोकन रखता है, आपकी फ़ाइलें या Git क्रेडेंशियल कभी नहीं।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megnyílik a GitHub, ahol kiválaszthatja a tárolókat. A közvetítőnk a tárolók nevét, a GitHub-fiók adatait és egy értesítési tokent tárol, a fájljait és Git-hitelesítő adatait soha."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub terbuka agar Anda dapat memilih repositori. Relay kami menyimpan nama repositori, detail akun GitHub, dan token notifikasi, tidak pernah file atau kredensial Git Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si apre GitHub per farti scegliere i repository. Il nostro relay conserva nomi dei repository, dettagli dell'account GitHub e un token di notifica, mai i tuoi file o le credenziali Git."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub が開き、リポジトリを選べます。リレーが保存するのはリポジトリ名、GitHub アカウント情報、通知トークンだけで、ファイルや Git の認証情報は保存しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub가 열리면 저장소를 선택할 수 있습니다. 릴레이는 저장소 이름, GitHub 계정 정보, 알림 토큰을 저장하며 파일이나 Git 자격 증명은 절대 저장하지 않습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub åpnes så du kan velge repositorier. Releet vårt lagrer repositorienavn, GitHub-kontodetaljer og et varslingstoken, aldri filene dine eller Git-legitimasjon."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub wordt geopend zodat je repository's kunt kiezen. Onze relay bewaart repositorynamen, GitHub-accountgegevens en een meldingstoken, nooit je bestanden of Git-inloggegevens."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otworzy się GitHub, aby można było wybrać repozytoria. Nasz przekaźnik przechowuje nazwy repozytoriów, dane konta GitHub i token powiadomień, nigdy pliki ani dane logowania Git."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O GitHub abre para você escolher os repositórios. Nosso relay guarda nomes de repositórios, dados da conta do GitHub e um token de notificação, nunca seus arquivos ou credenciais do Git."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откроется GitHub, чтобы вы выбрали репозитории. Наш ретранслятор хранит имена репозиториев, данные аккаунта GitHub и токен уведомлений, но никогда не хранит ваши файлы и учётные данные Git."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub öppnas så att du kan välja repositorier. Vårt relä lagrar repositorienamn, GitHub-kontouppgifter och en notistoken, aldrig dina filer eller Git-inloggningsuppgifter."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "களஞ்சியங்களைத் தேர்வுசெய்ய GitHub திறக்கும். எங்கள் ரிலே களஞ்சியப் பெயர்கள், GitHub கணக்கு விவரங்கள், அறிவிப்பு டோக்கன் ஆகியவற்றைச் சேமிக்கும்; உங்கள் கோப்புகளையோ Git நற்சான்றுகளையோ ஒருபோதும் சேமிக்காது."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub จะเปิดขึ้นเพื่อให้คุณเลือกที่เก็บ รีเลย์ของเราเก็บชื่อที่เก็บ รายละเอียดบัญชี GitHub และโทเค็นการแจ้งเตือน แต่ไม่เก็บไฟล์หรือข้อมูลรับรอง Git ของคุณเด็ดขาด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depoları seçebilmeniz için GitHub açılır. Aktarıcımız depo adlarını, GitHub hesap bilgilerini ve bir bildirim belirtecini saklar; dosyalarınızı veya Git kimlik bilgilerinizi asla saklamaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкриється GitHub, щоб ви вибрали репозиторії. Наш ретранслятор зберігає назви репозиторіїв, дані облікового запису GitHub і токен сповіщень, але ніколи не зберігає ваші файли чи облікові дані Git."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ریپازٹریز منتخب کرنے کے لیے GitHub کھلے گا۔ ہمارا ریلے ریپازٹری کے نام، GitHub اکاؤنٹ کی تفصیلات اور نوٹیفکیشن ٹوکن محفوظ کرتا ہے، آپ کی فائلیں یا Git اسناد کبھی نہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub sẽ mở để bạn chọn kho lưu trữ. Máy chủ chuyển tiếp của chúng tôi lưu tên kho, thông tin tài khoản GitHub và mã thông báo, không bao giờ lưu tệp hay thông tin xác thực Git của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub 会打开，供你选择仓库。我们的中继会存储仓库名称、GitHub 账户信息和通知令牌，绝不存储你的文件或 Git 凭据。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub 會開啟，供你選擇儲存庫。我們的中繼會儲存儲存庫名稱、GitHub 帳號資訊和通知權杖，絕不儲存你的檔案或 Git 憑證。"
+          }
+        }
+      }
+    },
     "No thanks": {
       "comment": "Anonymous setup counts (docs/analytics/app-milestones.md). Translations are machine drafts (2026-12-12).",
       "localizations": {
@@ -36141,6 +36313,178 @@
           "stringUnit": {
             "state": "translated",
             "value": "不用了"
+          }
+        }
+      }
+    },
+    "Optional. A GitHub push can wake the app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختياري. يمكن لعملية push على GitHub إيقاظ التطبيق."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ঐচ্ছিক। GitHub-এ পুশ হলে অ্যাপ সক্রিয় হতে পারে।"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valgfrit. Et push på GitHub kan vække appen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. Ein GitHub-Push kann die App wecken."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Un push en GitHub puede despertar la app."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valinnainen. GitHub-push voi herättää sovelluksen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultatif. Un push GitHub peut réveiller l’app."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אופציונלי. push ב-GitHub יכול להעיר את היישום."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "वैकल्पिक। GitHub पर push ऐप को जगा सकता है।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem kötelező. Egy GitHub-push felébresztheti az appot."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opsional. Push di GitHub dapat membangunkan app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativo. Un push su GitHub può riattivare l'app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "任意。GitHub へのプッシュでアプリが起動できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선택 사항입니다. GitHub 푸시가 앱을 깨울 수 있습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valgfritt. En GitHub-push kan vekke appen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optioneel. Een GitHub-push kan de app wekken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcjonalne. Push na GitHubie może wybudzić aplikację."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcional. Um push no GitHub pode ativar o app."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Необязательно. Push в GitHub может разбудить приложение."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valfritt. En push till GitHub kan väcka appen."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "விருப்பத்திற்குரியது. GitHub புஷ் செயலியை எழுப்பலாம்."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่บังคับ การ push บน GitHub ปลุกแอปได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteğe bağlı. Bir GitHub push'u uygulamayı uyandırabilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Необов’язково. Push у GitHub може розбудити застосунок."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختیاری۔ GitHub پر پُش ایپ کو فعال کر سکتا ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tùy chọn. Một lần push lên GitHub có thể đánh thức ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选。推送到 GitHub 可以唤醒 App。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選用。推送到 GitHub 可以喚醒 App。"
           }
         }
       }
@@ -148784,178 +149128,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在檢查 Git 追蹤…"
-          }
-        }
-      }
-    },
-    "Instant pulls on push": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "pull فوري عند push"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "পুশ হলেই সঙ্গে সঙ্গে পুল"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Øjeblikkelige pulls ved push"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sofortige Pulls bei Push"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulls instantáneos con cada push"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Välittömät haut pushin jälkeen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulls instantanés à chaque push"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "pull מיידי בעת push"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "push पर तुरंत pull"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Azonnali pull pushkor"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pull instan saat push"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pull istantanei a ogni push"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プッシュ時に即プル"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "푸시 시 즉시 풀"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Umiddelbar pull ved push"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Directe pulls bij push"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Natychmiastowy pull po push"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pulls instantâneos a cada push"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Мгновенный pull при push"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Direkt pull vid push"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "புஷ் ஆனதும் உடனடி புல்"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "pull ทันทีเมื่อมีการ push"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Push'ta anında pull"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Миттєвий pull під час push"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "پُش ہوتے ہی فوری پُل"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pull ngay khi có push"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "推送后即时拉取"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "推送後即時拉取"
           }
         }
       }
@@ -320340,6 +320512,178 @@
           "stringUnit": {
             "state": "translated",
             "value": "寫入權限"
+          }
+        }
+      }
+    },
+    "You can connect it later in Settings.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنك ربطه لاحقًا من الإعدادات."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "পরে সেটিংস থেকেও সংযোগ করতে পারবেন।"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kan forbinde det senere i Indstillinger."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst es später in den Einstellungen verbinden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes conectarlo más tarde en Ajustes."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voit yhdistää sen myöhemmin Asetuksissa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous pourrez le connecter plus tard dans Réglages."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר לחבר מאוחר יותר בהגדרות."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप इसे बाद में सेटिंग्स में कनेक्ट कर सकते हैं।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Később is csatlakoztathatja a Beállításokban."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anda dapat menghubungkannya nanti di Pengaturan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puoi collegarlo più tardi in Impostazioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あとで「設定」から接続できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나중에 설정에서 연결할 수 있습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kan koble det til senere i Innstillinger."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je kunt het later koppelen in Instellingen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz połączyć go później w Ustawieniach."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você pode conectar depois em Ajustes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Его можно подключить позже в Настройках."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kan ansluta det senare i Inställningar."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "பின்னர் அமைப்புகளில் இணைக்கலாம்."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "คุณเชื่อมต่อภายหลังได้ในการตั้งค่า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha sonra Ayarlar'dan bağlayabilirsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Його можна підключити пізніше в Параметрах."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ اسے بعد میں ترتیبات میں منسلک کر سکتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn có thể kết nối sau trong Cài đặt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以稍后在“设置”中连接。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你可以稍後在「設定」中連接。"
           }
         }
       }
