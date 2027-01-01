@@ -68,7 +68,8 @@ class PullAllRunner(private val pull: PullRepository, private val validate: (Pul
         } finally { active.unlock() }
     }
     companion object {
-        private val active = Mutex()
+        /** One whole-catalog run at a time: Pull All, Home's Sync all and [SyncAllRunner] share this slot. */
+        internal val active = Mutex()
         /** Commits reachable from [after] but not from [before]: what this pull brought in. */
         fun incoming(repo: org.eclipse.jgit.lib.Repository, before: org.eclipse.jgit.lib.ObjectId?, after: org.eclipse.jgit.lib.ObjectId?): Int {
             if (after == null || after == before) return 0

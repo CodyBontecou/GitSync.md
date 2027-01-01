@@ -91,7 +91,7 @@ import com.bontecou.syncmd.ui.viewmodels.RepositoryActionsViewModel
  * launcher shortcut; manage launcher shortcuts and authorized callback links; open Pull All.
  */
 @Composable
-fun RepositoryActionsScreen(model: RepositoryActionsViewModel, onPullAll: () -> Unit = {}, onBack: () -> Unit) {
+fun RepositoryActionsScreen(model: RepositoryActionsViewModel, onPullAll: () -> Unit = {}, onSyncAll: () -> Unit = {}, onBack: () -> Unit) {
     val state by model.state.collectAsState()
     var actionName by rememberSaveable { mutableStateOf(RepositoryAction.PULL.name) }
     var message by rememberSaveable { mutableStateOf("Update from GitSync.md") }
@@ -146,6 +146,12 @@ fun RepositoryActionsScreen(model: RepositoryActionsViewModel, onPullAll: () -> 
             }
             M3SectionLabel(stringResource(R.string.settings_m3_sc_pull_all_title))
             PullAllCard(onPullAll)
+            M3SectionLabel(stringResource(R.string.sync_all_shortcuts_title))
+            SettingsCard {
+                M3ListRow(stringResource(R.string.sync_all_title), Modifier.testTag("shortcuts-open-sync-all"), meta = stringResource(R.string.sync_all_shortcuts_sub),
+                    metaMono = false, leading = { M3Icon(R.drawable.ic_m3_sync) }, trailing = { M3Chevron() }, onClick = onSyncAll,
+                    contentPadding = PaddingValues(start = 20.dp, end = 16.dp, top = 8.dp, bottom = 8.dp))
+            }
             M3SectionLabel(stringResource(R.string.settings_m3_sc_new_title))
             if (!state.busy && state.targets.isEmpty() && !state.failed) M3Note(stringResource(R.string.pull_all_empty), Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
                 tone = M3NoteTone.Muted)
@@ -511,7 +517,7 @@ private fun actionLabel(action: RepositoryAction) = when (action) {
     RepositoryAction.PUSH -> R.string.repository_actions_push
     RepositoryAction.SYNC -> R.string.repository_actions_sync
 }
-private fun resultLabel(outcome: RepositoryActionOutcome) = when (outcome) {
+internal fun resultLabel(outcome: RepositoryActionOutcome) = when (outcome) {
     RepositoryActionOutcome.STATUS -> R.string.repository_actions_status_ready
     RepositoryActionOutcome.PULLED -> R.string.repository_actions_pulled
     RepositoryActionOutcome.PUSHED -> R.string.repository_actions_pushed
@@ -523,7 +529,7 @@ private fun resultLabel(outcome: RepositoryActionOutcome) = when (outcome) {
     RepositoryActionOutcome.ATTENTION -> R.string.pull_all_attention
     RepositoryActionOutcome.FAILED -> R.string.repository_actions_failed
 }
-private fun problemLabel(problem: RepositoryActionProblem) = when (problem) {
+internal fun problemLabel(problem: RepositoryActionProblem) = when (problem) {
     RepositoryActionProblem.STALE -> R.string.repository_actions_stale
     RepositoryActionProblem.UNSAFE -> R.string.repository_actions_unsafe
     RepositoryActionProblem.UNCONFIGURED -> R.string.repository_actions_unconfigured

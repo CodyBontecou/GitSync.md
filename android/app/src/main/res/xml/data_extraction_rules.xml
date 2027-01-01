@@ -18,6 +18,7 @@
         <exclude domain="sharedpref" path="repository_shortcut_runs.xml" />
         <exclude domain="sharedpref" path="pull_all_background_runs.xml" />
         <exclude domain="sharedpref" path="repository_callback_grants.xml" />
+        <exclude domain="sharedpref" path="sync_all_approvals.xml" />
         <exclude domain="sharedpref" path="obsidian_connections.xml" />
         <exclude domain="sharedpref" path="push_sync_state.xml" />
         <exclude domain="sharedpref" path="background_sync.xml" />
@@ -44,6 +45,7 @@
         <exclude domain="sharedpref" path="repository_shortcut_runs.xml" />
         <exclude domain="sharedpref" path="pull_all_background_runs.xml" />
         <exclude domain="sharedpref" path="repository_callback_grants.xml" />
+        <exclude domain="sharedpref" path="sync_all_approvals.xml" />
         <exclude domain="sharedpref" path="obsidian_connections.xml" />
         <exclude domain="sharedpref" path="push_sync_state.xml" />
         <exclude domain="sharedpref" path="background_sync.xml" />
