@@ -237,15 +237,15 @@
         <p>For the Git equivalent, use the <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a>.</p>
 
         <h2 id="problems">What goes wrong on iOS and how to fix it</h2>
-        <h3>Notes don’t appear</h3>
+        <h3 id="notes-dont-appear">Notes don’t appear</h3>
         <p>Syncthing exchanges changes “as soon as they are online at the same time” (the <a href="https://docs.syncthing.net/users/faq.html" target="_blank" rel="noopener">Syncthing FAQ</a>), and there is no server copy. On iOS the sync app also has to get run time: open it and keep it in the foreground until the folder shows as up to date. Möbius Sync’s FAQ says iOS may not run it in the background for hours.</p>
-        <h3><code>.sync-conflict</code> files</h3>
+        <h3 id="sync-conflict-files"><code>.sync-conflict</code> files</h3>
         <p>When both devices change a file while apart, Syncthing keeps both and renames the older one to <code>name.sync-conflict-&lt;date&gt;-&lt;time&gt;-&lt;modifiedBy&gt;.md</code>, per <a href="https://docs.syncthing.net/users/syncing.html#conflict-handling" target="_blank" rel="noopener">conflict handling</a>. Syncthing doesn’t pick a winner for you: open both notes, copy what you want into one, and delete the other. To <a href="/tools/markdown-diff">compare the conflict copy with the original</a>, paste both into the free Markdown diff tool; it runs in your browser. Git’s version is in <a href="/blog/obsidian-git-merge-conflicts-iphone">the Git conflict guide</a>.</p>
-        <h3>No safety net by default</h3>
+        <h3 id="no-safety-net-by-default">No safety net by default</h3>
         <p><a href="https://docs.syncthing.net/users/versioning.html" target="_blank" rel="noopener">File versioning</a> is off by default, so a deleted or overwritten note is gone on every device unless you enable Trash Can, Simple or Staggered versioning on a folder.</p>
-        <h3>Duplicated or empty vault</h3>
+        <h3 id="duplicated-or-empty-vault">Duplicated or empty vault</h3>
         <p>If Obsidian shows an empty vault, you probably opened the wrong level or a folder that hasn’t finished syncing. If you see a second copy, you may have created a new vault next to the synced one. Check the folder in the Files app before you write anything.</p>
-        <h3>Plugins differ between devices</h3>
+        <h3 id="plugins-differ-between-devices">Plugins differ between devices</h3>
         <p>Obsidian keeps plugin and settings data in each vault’s <code>.obsidian</code> folder. Syncing it moves plugin settings too, and mobile and desktop can have different plugins. Ignore what you don’t want shared, and install plugins on each device.</p>
 
         <h2 id="decision">Syncthing or Git for the phone?</h2>
@@ -272,20 +272,20 @@
         <p>Want history and a remote you control without keeping two devices online? Sync the phone with Git. <a href="/v/web-homepage-131" target="_blank" rel="noopener">Get GitSync.md for iPhone and iPad →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Android on Google Play →</a> Free to download, $9.99 once to unlock on each.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Is there an official Syncthing app for iPhone?</h3>
+        <h3 id="is-there-an-official-syncthing-app-for-iphone">Is there an official Syncthing app for iPhone?</h3>
         <p>No. The Syncthing FAQ says the team has no plans to officially support iOS in the foreseeable future. It points to two third-party apps: the open-source Synctrain and the commercial Möbius Sync.</p>
-        <h3>Does Syncthing sync Obsidian in the background on iOS?</h3>
+        <h3 id="does-syncthing-sync-obsidian-in-the-background-on-ios">Does Syncthing sync Obsidian in the background on iOS?</h3>
         <p>Not reliably. The Syncthing FAQ says iOS restrictions on background processing make it very hard to run Syncthing reliably. Möbius Sync’s FAQ says iOS lets apps run in the background only for short, sporadic periods, and Synctrain’s README says it supports background sync “to the extent possible”. Open the sync app before you switch devices.</p>
-        <h3>Is Syncthing better than iCloud for Obsidian?</h3>
+        <h3 id="is-syncthing-better-than-icloud-for-obsidian">Is Syncthing better than iCloud for Obsidian?</h3>
         <p>It depends on your devices. Obsidian’s help recommends iCloud and Obsidian Sync on iOS and lists Syncthing as not officially supported there. Syncthing needs no cloud account and works with Windows, Linux and Android, but on iPhone it relies on a third-party app and iOS background limits. iCloud covers Apple devices only.</p>
-        <h3>Can I use Syncthing and Git on the same vault?</h3>
+        <h3 id="can-i-use-syncthing-and-git-on-the-same-vault">Can I use Syncthing and Git on the same vault?</h3>
         <p>It is possible, but it needs care. Two systems that rewrite the same folder can create conflicts. If you try it, add .git/ to .stignore, and commit or pull only while Syncthing is idle. Check Git’s and Syncthing’s documentation before you rely on it.</p>
 
         <h2 id="recap">Recap</h2>
         <p>Syncthing can sync a vault to an iPhone only through third-party apps, and with iOS background limits. Pair the devices, test with a throwaway vault, ignore workspace files, turn on versioning, and expect to open the sync app to sync. If that is too fiddly, keep Syncthing on the desktop and put the phone on Git.</p>
 
         <div class="related-card">
-          <h2>Related guides</h2>
+          <h2 id="related-guides">Related guides</h2>
           <ul>
             <li><a href="/compare/obsidian-sync-alternatives#syncthing">Obsidian Sync alternatives: Syncthing</a></li>
             <li><a href="/blog/sync-obsidian-mac-iphone-github">Mac + Git alternative: sync Obsidian between Mac and iPhone without iCloud</a></li>

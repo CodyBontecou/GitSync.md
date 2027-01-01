@@ -145,7 +145,7 @@ git init -b main
 git config user.name "YOUR_NAME"
 git config user.email "YOUR_COMMIT_EMAIL"</code></pre>
         <p>The two <code>git config</code> commands set your identity for this repository. Use the commit email you intend to publish with your history, including a GitHub no-reply address if that is your preference.</p>
-        <h3>Keep device settings out of the first commit</h3>
+        <h3 id="keep-device-settings-out-of-the-first-commit">Keep device settings out of the first commit</h3>
         <p>For the tradeoff between notes-only and shared configuration, read <a href="/blog/obsidian-gitignore">the Obsidian .gitignore guide</a>.</p>
         <p>Create a file named <code>.gitignore</code> at the vault root. For a notes-first setup, start with:</p>
         <pre tabindex="0" role="region" aria-label="Starter ignore rules for an Obsidian vault"><code>.obsidian/
@@ -203,15 +203,15 @@ git push</code></pre>
         <p>Writing offline is fine, but editing the same note independently on two devices can produce conflicts. <code>git pull --ff-only</code> stops when histories diverge. Preserve your local work and resolve the histories deliberately instead of force-pushing or deleting the vault. See the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict checklist</a>.</p>
 
         <h2 id="questions">Common questions</h2>
-        <h3>Can I use iCloud instead?</h3>
+        <h3 id="can-i-use-icloud-instead">Can I use iCloud instead?</h3>
         <p>Obsidian lists iCloud as an option for Apple devices but warns that iCloud Drive on Windows can cause duplication or corruption. This guide uses a Git remote between two local working copies. Compare the tradeoffs in <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git for Obsidian</a>. See <a href="https://obsidian.md/help/sync-notes">Obsidian’s sync documentation</a> for alternatives, including its official Sync service.</p>
-        <h3>Will plugins and settings follow my notes?</h3>
+        <h3 id="will-plugins-and-settings-follow-my-notes">Will plugins and settings follow my notes?</h3>
         <p>Not with the starter ignore rules above. Install and configure plugins on each device. This avoids treating desktop and mobile plugin settings as interchangeable.</p>
-        <h3>What about large images, audio, or PDFs?</h3>
+        <h3 id="what-about-large-images-audio-or-pdfs">What about large images, audio, or PDFs?</h3>
         <p>Start with a small vault and check attachment sizes before importing a large library. Git LFS needs a compatible workflow on every Git client you use; review <a href="/blog/git-lfs-ios">GitSync.md’s LFS guide</a> before assuming the Obsidian Git plugin has the same capabilities.</p>
-        <h3>Does this sync automatically in the background?</h3>
+        <h3 id="does-this-sync-automatically-in-the-background">Does this sync automatically in the background?</h3>
         <p>The instructions here are manual. GitSync.md offers optional Background Sync, but iOS controls execution and timing. Connect configures credentials, not sync intervals. Establish reliable manual transfers first, then consider <a href="/blog/shortcuts-automation-ios">Apple Shortcuts</a>.</p>
-        <div class="related-card"><h2>Continue your setup</h2><ul>
+        <div class="related-card"><h2 id="continue-your-setup">Continue your setup</h2><ul>
           <li><a href="/blog/obsidian-git-iphone-ipad">The full Obsidian Git setup on iPhone and iPad</a></li>
           <li>On Android instead? <a href="/blog/sync-obsidian-windows-android-github">Sync Obsidian between Windows and Android with GitHub</a></li>
           <li>On Linux? <a href="/blog/sync-obsidian-linux-iphone-github">Sync Obsidian between Linux and iPhone with GitHub</a></li>

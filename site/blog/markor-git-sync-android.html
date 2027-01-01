@@ -216,37 +216,37 @@ git push -u origin main</code></pre>
         <p>Nothing commits for you unless you opt in to Background Sync's commit and push, which is off by default. Don't run Syncthing or a cloud client on the same folder, since two tools rewriting the same files cause duplicates and conflicts.</p>
 
         <h2 id="markor-specific">Things specific to Markor</h2>
-        <h3>Encryption</h3>
+        <h3 id="encryption">Encryption</h3>
         <p>Markor's README lists that it "can encrypt your textfiles with AES256." An encrypted file is binary to Git: it can't show a readable diff or merge two edits, so any conflict means picking one whole file. For a synced repository, leave encryption off, or accept whole-file conflicts. If you need private notes, a private repository is the simpler protection.</p>
-        <h3>todo.txt conflicts</h3>
+        <h3 id="todo-txt-conflicts">todo.txt conflicts</h3>
         <p>A todo.txt is one file that changes often, so it's the file most likely to conflict. Pull before you edit, push when you finish, and edit on one device at a time. A task list is one line per task, so conflicts are usually easy to fix by hand.</p>
-        <h3>Ignoring files</h3>
+        <h3 id="ignoring-files">Ignoring files</h3>
         <p>We couldn't confirm from Markor's README which folders or backup files Markor creates inside a Notebook, so we don't name any. After a session, check GitSync.md's changed-files list, or run <code>git status</code> on a computer. Anything you don't want tracked goes in a <code>.gitignore</code> at the repo root; the <a href="/tools/obsidian-gitignore-generator">gitignore generator</a> is built for Obsidian, so its presets don't apply here.</p>
-        <h3>File formats</h3>
+        <h3 id="file-formats">File formats</h3>
         <p>Markor's README lists "Markdown, todo.txt, Zim/WikiText, Plaintext, csv, ics, ini, json, toml, vcf, yaml." These are text formats, which Git can diff and merge line by line.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>Markor doesn't show the files</h3>
+        <h3 id="markor-doesnt-show-the-files">Markor doesn't show the files</h3>
         <p>Check the folder level: the Notebook must be the cloned folder that holds your notes, not its parent or a subfolder. Then check that Markor has storage permission in Android's app settings, and that the pull finished in GitSync.md. If you keep notes in subfolders, look inside them.</p>
-        <h3>Push rejected</h3>
+        <h3 id="push-rejected">Push rejected</h3>
         <p>The remote has commits you don't. Pull first, then push. Don't force-push to clear the error.</p>
-        <h3>Authentication fails (401 or 403)</h3>
+        <h3 id="authentication-fails-401-or-403">Authentication fails (401 or 403)</h3>
         <p>The token is wrong, expired or missing the access to the repository. For GitHub, generate one with the <a href="/tools/github-token-generator">token generator</a> and give it access to that repository with permission to write contents. For other hosts, check the token's scope in their settings, or use an SSH key.</p>
-        <h3>Merge conflicts</h3>
+        <h3 id="merge-conflicts">Merge conflicts</h3>
         <p>If two devices changed the same file, GitSync.md stops and shows the conflict. Keep either version or edit by hand. To compare two versions, use the <a href="/tools/markdown-diff">Markdown diff tool</a>; the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a> applies to any text files.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Does Markor have built-in Git?</h3>
+        <h3 id="does-markor-have-built-in-git">Does Markor have built-in Git?</h3>
         <p>Not that we found in its <a href="https://github.com/gsantner/markor" target="_blank" rel="noopener">README</a>, which describes it as offline-focused and recommends Syncthing. This guide uses GitSync.md alongside it.</p>
-        <h3>Can I use Google Drive instead?</h3>
+        <h3 id="can-i-use-google-drive-instead">Can I use Google Drive instead?</h3>
         <p>No. A cloud folder can't hold a Git repository; GitSync.md says so on its folder screen. Use a normal folder in shared storage.</p>
-        <h3>Does it work with Obsidian too?</h3>
+        <h3 id="does-it-work-with-obsidian-too">Does it work with Obsidian too?</h3>
         <p>Yes, GitSync.md is built around Obsidian vaults. See <a href="/blog/obsidian-git-android">Obsidian Git on Android</a>. You can even open the same cloned folder in both apps, as long as only Git syncs it.</p>
-        <h3>Is Markor free and open source?</h3>
+        <h3 id="is-markor-free-and-open-source">Is Markor free and open source?</h3>
         <p>Its README says "The code of the app is licensed Apache 2.0" and it is listed on <a href="https://f-droid.org/packages/net.gsantner.markor/" target="_blank" rel="noopener">F-Droid</a>. GitSync.md is free to download on Android, with a one-time $9.99 unlock after a free vault check, and also has an iPhone and iPad app; this guide focuses on Android.</p>
 
         <div class="related-card">
-          <h2>Related guides</h2>
+          <h2 id="related-guides">Related guides</h2>
           <p><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get GitSync.md on Google Play →</a></p>
           <ul>
             <li><a href="/blog/logseq-git-sync-android">Sync a Logseq graph with Git on Android</a></li>

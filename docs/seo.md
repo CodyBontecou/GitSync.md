@@ -24,7 +24,8 @@ Cloudflare serves `blog/topic.html` at `/blog/topic`, while `blog/index.html` us
 4. Add incoming contextual links from relevant pages and a guide card in `site/blog/index.html`. Update its `Blog` structured data.
 5. Add the canonical URL to `site/sitemap.xml`. Use a truthful publication/modification date.
 6. Reserve a unique page campaign token in `site-router/ATTRIBUTION.md`, using the existing website redirect route. Do not treat store clicks as installs.
-7. Run the checks and inspect the page at desktop and phone widths. Tables and code blocks may scroll within their container; the page should not overflow.
+7. Give every `h2` and `h3` in the article a unique `id`. The build adds a link next to each one. Don't change a published `id`, because people may have shared that link.
+8. Run the checks and inspect the page at desktop and phone widths. Tables and code blocks may scroll within their container; the page should not overflow.
 
 Each article includes a visible Home → Guides → current page breadcrumb and exactly one matching `BreadcrumbList` with canonical URLs and positions 1–3. Keep its author byline linked to `/about` with `rel="author"`, and use `https://gitsync.md/about` as the article schema author's URL. These follow Google's [breadcrumb guidance](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb) and [article author guidance](https://developers.google.com/search/docs/appearance/structured-data/article). Structured data does not guarantee a search presentation or ranking change.
 

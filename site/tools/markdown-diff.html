@@ -313,26 +313,26 @@ the other side (theirs)
         <p>After you paste the result into the file and save it, stage and commit the file so Git records the resolution. To do this on a phone, follow <a href="/blog/obsidian-git-merge-conflicts-iphone">resolving Obsidian Git merge conflicts on iPhone</a>. Plain <code>=======</code> lines outside a conflict, such as a Markdown heading underline, are left alone.</p>
 
         <h2 id="sources">Where duplicate or conflicting notes come from</h2>
-        <h3>Git</h3>
+        <h3 id="git">Git</h3>
         <p>Git writes the markers above into the note when a merge, rebase or pull cannot combine two edits of the same lines. Paste the file in conflict mode.</p>
-        <h3>Syncthing</h3>
+        <h3 id="syncthing">Syncthing</h3>
         <p>When both devices change a file while apart, Syncthing keeps both and renames the older one to <code>name.sync-conflict-&lt;date&gt;-&lt;time&gt;-&lt;modifiedBy&gt;.md</code>, per the Syncthing docs on <a href="https://docs.syncthing.net/users/syncing.html#conflict-handling" target="_blank" rel="noopener">conflict handling</a>. Paste the original as “Original” and the conflict copy as “Changed” to see which edits are in which. The <a href="/blog/obsidian-syncthing-iphone">Syncthing on iPhone guide</a> covers the rest.</p>
-        <h3>Cloud drives</h3>
+        <h3 id="cloud-drives">Cloud drives</h3>
         <p>A cloud drive that cannot merge two edits may leave a second copy of the note next to the first. The names differ by service, so look in the folder for a near-duplicate of the note, then compare the two files here. See <a href="/blog/obsidian-google-drive-sync">Obsidian with Google Drive</a> and <a href="/compare/icloud-vs-git-obsidian">Obsidian Sync vs iCloud vs Git</a>.</p>
-        <h3>Obsidian Sync</h3>
+        <h3 id="obsidian-sync">Obsidian Sync</h3>
         <p>Obsidian’s page on <a href="https://obsidian.md/help/sync/troubleshoot" target="_blank" rel="noopener">how Sync handles conflicts</a> says Markdown notes are merged automatically by default, and that Sync can be set to create conflict files instead. If you end up with a conflict file, compare it with the note here.</p>
 
         <h2 id="older">Get the older version from Git</h2>
         <p>If the vault is in Git, <code>git show &lt;commit&gt;:path/to/note.md</code> prints the note as it was in that commit (<a href="https://git-scm.com/docs/git-show" target="_blank" rel="noopener">git show</a>). Paste that into “Original” and the current file into “Changed”. Your Git client’s file history gives you the same text. <a href="/blog/obsidian-backup-git">Back up an Obsidian vault with Git and restore notes</a> shows how to find the commit.</p>
 
         <h2 id="faq">Frequently asked questions</h2>
-        <h3>Is my text uploaded?</h3>
+        <h3 id="is-my-text-uploaded">Is my text uploaded?</h3>
         <p>No. The comparison, the conflict parsing and the copy buttons all run as JavaScript in your browser. The page makes no network requests for your text and does not store it.</p>
-        <h3>Does it render Markdown?</h3>
+        <h3 id="does-it-render-markdown">Does it render Markdown?</h3>
         <p>No. It compares the source text of your notes, so you see the <code>#</code> marks, asterisks and brackets exactly as they are in the file. It does not draw headings, lists or links. To see a note rendered the way GitHub and Obsidian show it, use the <a href="/tools/markdown-preview">Markdown preview</a>.</p>
-        <h3>Can I compare more than two files?</h3>
+        <h3 id="can-i-compare-more-than-two-files">Can I compare more than two files?</h3>
         <p>No. The tool compares one older version with one newer version. To compare three copies, compare them in pairs. Each side is limited to 5,000 lines.</p>
-        <h3>What does ||||||| mean in a conflict?</h3>
+        <h3 id="what-does-mean-in-a-conflict">What does ||||||| mean in a conflict?</h3>
         <p>It starts the base section that Git writes when <code>merge.conflictStyle</code> is <code>diff3</code> or <code>zdiff3</code>. The base is the text as it was before either side edited it, shown between the ours section and the <code>=======</code> line. The default <code>merge</code> style leaves it out.</p>
 
         <div class="related-card"><h2 id="next">Related guides</h2><ul>
@@ -348,7 +348,7 @@ the other side (theirs)
         </ul></div>
 
         <div class="related-card">
-          <h2 style="margin-top:0">See diffs and resolve conflicts on your phone.</h2>
+          <h2 id="see-diffs-and-resolve-conflicts-on-your-phone" style="margin-top:0">See diffs and resolve conflicts on your phone.</h2>
           <p>GitSync.md shows changed files, diffs and conflicts for a Git-synced Obsidian vault on iPhone, iPad and Android. It needs iOS 17 or iPadOS 17 or later on iPhone and iPad, and Android 9 or later on Android.</p>
           <p><a href="/v/web-homepage-132" target="_blank" rel="noopener">Download on the App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get it on Google Play</a></p>
         </div>

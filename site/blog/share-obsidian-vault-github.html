@@ -187,11 +187,11 @@
         <p>GitHub documents the steps in <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-access-to-your-personal-repositories/inviting-collaborators-to-a-personal-repository" target="_blank" rel="noopener">Inviting collaborators to a personal repository</a>. Collaborators on a personal repository get read and write access; see <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-user-account-settings/permission-levels-for-a-personal-account-repository" target="_blank" rel="noopener">Permission levels for a personal account repository</a>. Finer roles, such as read-only, need the repository to live in a GitHub organization.</p>
 
         <h2 id="clone">Step 3 (each collaborator): clone the vault</h2>
-        <h3>Desktop</h3>
+        <h3 id="desktop">Desktop</h3>
         <p>Clone the repository into a folder, open that folder as a vault in Obsidian, and install the Obsidian Git plugin. <a href="/blog/obsidian-git-plugin">The plugin guide</a> covers the settings.</p>
-        <h3>iPhone and iPad</h3>
+        <h3 id="iphone-and-ipad">iPhone and iPad</h3>
         <p>In GitSync.md, clone the repository into a folder that Obsidian can open. <a href="/blog/clone-github-repository-iphone">Clone a GitHub repository on iPhone</a> shows the steps, and <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad</a> explains how to open the folder as a vault.</p>
-        <h3>Android</h3>
+        <h3 id="android">Android</h3>
         <p>Follow <a href="/blog/obsidian-git-android">Sync an Obsidian vault with Git on Android</a>. GitSync.md is on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>.</p>
         <p>Teams on GitLab can do the same with <a href="/blog/obsidian-gitlab-sync">Obsidian and GitLab</a>. GitSync.md also supports Bitbucket, Gitea and Forgejo remotes.</p>
 
@@ -230,15 +230,15 @@
         <p>If others only need to read the notes, you don’t need collaborators. <a href="/blog/publish-obsidian-quartz-iphone">Publish the vault as a website</a> instead.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Can two people edit the same note at the same time?</h3>
+        <h3 id="can-two-people-edit-the-same-note-at-the-same-time">Can two people edit the same note at the same time?</h3>
         <p>Not live. Git has no co-editing or presence. Each person edits a local copy and syncs through commits. Edits to different parts of a note usually merge; edits to the same lines need a manual resolution.</p>
-        <h3>Does everyone need Obsidian Sync?</h3>
+        <h3 id="does-everyone-need-obsidian-sync">Does everyone need Obsidian Sync?</h3>
         <p>For Obsidian’s shared vaults, yes: Obsidian’s help says all collaborators must have an active Sync subscription. With a GitHub repository, they don’t; each person needs a GitHub account and a Git client.</p>
-        <h3>Can I share only one folder?</h3>
+        <h3 id="can-i-share-only-one-folder">Can I share only one folder?</h3>
         <p>Not with one repo. Git shares the whole repository, and collaborators on a personal repo can read and write all of it. Keep the shared part in a separate vault or repo.</p>
-        <h3>Is the repo private?</h3>
+        <h3 id="is-the-repo-private">Is the repo private?</h3>
         <p>Only if you make it so. Choose <strong>Private</strong> when creating it, and only invited people can see it.</p>
-        <h3>What if a collaborator can’t push?</h3>
+        <h3 id="what-if-a-collaborator-cant-push">What if a collaborator can’t push?</h3>
         <p>Check that they accepted the invitation and aren’t using a fine-grained token; see <a href="#token-trap">the token trap</a>.</p>
 
         <div class="related-card">

@@ -203,17 +203,17 @@
         <p>GitJournal for reference: Android Basic is free and Pro is pay-what-you-want per its <a href="https://gitjournal.io/pricing/" target="_blank" rel="noopener">pricing page</a>; the iOS listing shows $3.99 with in-app purchases.</p>
 
         <h2 id="apps">App by app</h2>
-        <h3>GitSync.md</h3>
+        <h3 id="gitsync-md">GitSync.md</h3>
         <p><strong>Good at:</strong> cloning a repository into a normal folder, then letting you review, commit and push. HTTPS and SSH remotes work, including self-hosted providers. Open the folder in Obsidian, Logseq or another editor; see <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iOS</a>, <a href="/blog/logseq-git-sync-iphone">Logseq on iPhone</a>, <a href="/blog/logseq-git-sync-android">Logseq on Android</a> and <a href="/blog/markor-git-sync-android">Markor on Android</a>. <strong>Limits:</strong> adding a repository needs a paid unlock, and it is a Git client, so you pair it with the editor you prefer. <strong>Price:</strong> iPhone and iPad are a free download with a $9.99 one-time unlock to clone; Android is the same; no subscription (<a href="https://apps.apple.com/app/id6758960270" target="_blank" rel="noopener">App Store</a>, <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>). <strong>Pick it if</strong> you want the same repository on iPhone, iPad and Android with your own editor. <a href="/v/web-homepage-146" target="_blank" rel="noopener">Get GitSync.md for iPhone and iPad →</a> · <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play →</a></p>
-        <h3>GitNote</h3>
+        <h3 id="gitnote">GitNote</h3>
         <p><strong>Good at:</strong> being the closest all-in-one Android match. Its <a href="https://f-droid.org/packages/io.github.wiiznokes.gitnote" target="_blank" rel="noopener">F-Droid listing</a> describes an “Android note app with real file” that can sync with Git providers such as GitHub, lists private repositories over SSH and HTTPS, and an edit view. <strong>Limits:</strong> Android only; we did not find where it stores the repository, so check the <a href="https://github.com/wiiznokes/gitnote" target="_blank" rel="noopener">repository</a> before relying on other apps opening it. <strong>Price:</strong> free, GPL-3.0 only per F-Droid. Its <a href="https://github.com/wiiznokes/gitnote/releases" target="_blank" rel="noopener">newest release</a> we found is 26.11.1; F-Droid lists 26.11 on November 30, 2026. <strong>Pick it if</strong> you are on Android and want one app.</p>
-        <h3>Obsidian + Obsidian Git plugin</h3>
+        <h3 id="obsidian-obsidian-git-plugin">Obsidian + Obsidian Git plugin</h3>
         <p><strong>Good at:</strong> a full editor on a vault that is a folder of Markdown, with Git through the <a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">Obsidian Git plugin</a>. <strong>Limits:</strong> the README marks mobile support experimental and lists limits, including no SSH authentication on mobile. <strong>Price:</strong> the plugin is open source; see <a href="https://obsidian.md" target="_blank" rel="noopener">obsidian.md</a> for Obsidian. <strong>Pick it if</strong> you already live in Obsidian and HTTPS tokens suit you. Read <a href="/blog/obsidian-git-plugin">the Obsidian Git plugin guide</a> and <a href="/blog/sync-obsidian-github">sync Obsidian with GitHub</a>; a native client avoids the mobile limits.</p>
-        <h3>Working Copy</h3>
+        <h3 id="working-copy">Working Copy</h3>
         <p><strong>Good at:</strong> the longest feature list of the iOS Git clients. Its <a href="https://apps.apple.com/us/app/git-client-working-copy/id896694807" target="_blank" rel="noopener">App Store listing</a> shows SSH keys, Files integration and Markdown previews, and its <a href="https://workingcopy.app" target="_blank" rel="noopener">site</a> is the vendor page. <strong>Limits:</strong> the listing says pushing needs the Pro unlock. <strong>Price:</strong> free download; the US listing shows a $29.99 Pro unlock. <strong>Pick it if</strong> you want its extra Git features. Compare in <a href="/compare/best-git-client-ios">Best Git clients for iPhone and iPad</a> and <a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a>.</p>
-        <h3>Markor + a Git client</h3>
+        <h3 id="markor-a-git-client">Markor + a Git client</h3>
         <p><strong>Good at:</strong> a lightweight Markdown editor. The <a href="https://github.com/gsantner/markor" target="_blank" rel="noopener">Markor repository</a> says the code is Apache 2.0; its newest <a href="https://github.com/gsantner/markor/releases" target="_blank" rel="noopener">release</a> we found is v2026.10.0 from October 25. <strong>Limits:</strong> Markor does not sync with Git by itself, so you need a Git client such as GitSync.md to clone into a shared folder. <strong>Price:</strong> free. <strong>Pick it if</strong> you want a small editor. Setup: <a href="/blog/markor-git-sync-android">Sync Markor notes with Git on Android</a>.</p>
-        <h3>Termux + git</h3>
+        <h3 id="termux-git">Termux + git</h3>
         <p><strong>Good at:</strong> full command-line Git. The <a href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noopener">F-Droid page</a> describes a terminal emulator with packages including Git. <strong>Limits:</strong> you write your own scripts; the newest stable listed is 0.118.3 from May 29, 2025, with a beta the same day. <strong>Price:</strong> free, GPL-3.0. <strong>Pick it if</strong> you are at home in a shell. Pair it with a token from the <a href="/tools/github-token-generator">GitHub token generator</a> if you use HTTPS.</p>
 
         <h2 id="switch">How to switch from GitJournal without losing notes</h2>
@@ -227,13 +227,13 @@
         <p>Any GitJournal-specific frontmatter fields stay in your files as plain YAML at the top of each note. Other apps leave them alone unless you edit them.</p>
 
         <h2 id="questions">Common questions</h2>
-        <h3>Does GitJournal work on iPhone?</h3>
+        <h3 id="does-gitjournal-work-on-iphone">Does GitJournal work on iPhone?</h3>
         <p>GitJournal has an App Store listing, and its version history ends at 1.85.2 on June 29, 2022. The listing says iOS 11.0 or later. We did not test it on a current iPhone, so check the listing and its reviews before paying.</p>
-        <h3>Is there a free alternative to GitJournal?</h3>
+        <h3 id="is-there-a-free-alternative-to-gitjournal">Is there a free alternative to GitJournal?</h3>
         <p>Yes on Android. GitNote is listed on F-Droid under GPL-3.0, and Markor is free and listed on F-Droid. Pair Markor with a Git client to sync. On iPhone and iPad, Working Copy is a free download but its listing says pushing needs a Pro unlock. GitSync.md is a free download on iPhone and iPad with a $9.99 one-time unlock to clone, and the same on Android.</p>
-        <h3>Can I keep using the same repository?</h3>
+        <h3 id="can-i-keep-using-the-same-repository">Can I keep using the same repository?</h3>
         <p>Yes. GitJournal keeps notes as Markdown files in a Git repository, so you clone the same repository with another app. If GitJournal has unpushed commits, push them first or copy the folder out.</p>
-        <h3>Do I need SSH?</h3>
+        <h3 id="do-i-need-ssh">Do I need SSH?</h3>
         <p>No. HTTPS with a personal access token works for GitHub, GitLab and most hosts. SSH is useful for self-hosted servers. GitSync.md supports both; the Obsidian Git plugin’s README lists no SSH authentication on mobile.</p>
 
         <p>Checked: December 2026 (December 2, 2026).</p>
@@ -247,7 +247,7 @@
           <li>Termux: <a href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noopener">F-Droid page</a></li>
           <li>GitSync.md: <a href="https://apps.apple.com/app/id6758960270" target="_blank" rel="noopener">App Store</a>, <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Google Play</a>, <a href="/pricing.md">pricing</a></li>
         </ul>
-        <div class="related-card"><h2>Related guides</h2><ul>
+        <div class="related-card"><h2 id="related-guides">Related guides</h2><ul>
           <li><a href="/blog/foam-notes-iphone-android">Foam (VS Code) notes on iPhone, iPad and Android</a>: for Foam users, whose own mobile docs mention GitJournal</li>
           <li><a href="/compare/best-git-client-android">Best Git clients for Android</a></li>
           <li><a href="/compare/best-git-client-ios">Best Git clients for iPhone and iPad</a></li>

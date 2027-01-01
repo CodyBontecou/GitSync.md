@@ -271,20 +271,20 @@
         <p>Obsidian Sync is not Obsidian Publish: Sync keeps your vault up to date across devices, while Publish puts notes on the web. For publishing options, see <a href="/compare/obsidian-publish-alternatives">Obsidian Publish alternatives</a>.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Is Obsidian Sync free?</h3>
+        <h3 id="is-obsidian-sync-free">Is Obsidian Sync free?</h3>
         <p>No. Obsidian Sync is a paid add-on, from $4 per user per month billed annually or $5 billed monthly, according to Obsidian’s pricing page checked on December 7, 2026. Obsidian itself is free for personal use. The free ways to sync a vault are iCloud Drive for Apple devices, Git, Syncthing, and the Remotely Save and Self-hosted LiveSync plugins.</p>
-        <h3>What is the easiest free way to sync Obsidian?</h3>
+        <h3 id="what-is-the-easiest-free-way-to-sync-obsidian">What is the easiest free way to sync Obsidian?</h3>
         <p>If all your devices are Apple devices, iCloud Drive is the easiest: it is free within your iCloud storage and Obsidian recommends it for iPhone and iPad. Otherwise use Git, which is free and keeps a full history but takes setup and needs a native Git client on iPhone, or Syncthing, which is free but has no official iPhone app and keeps conflicts as separate files.</p>
-        <h3>Is there a free Obsidian Sync alternative for iPhone?</h3>
+        <h3 id="is-there-a-free-obsidian-sync-alternative-for-iphone">Is there a free Obsidian Sync alternative for iPhone?</h3>
         <p>Yes. If all your devices are Apple devices, iCloud is free up to your iCloud storage and is one of the two options Obsidian recommends for iPhone and iPad. For other device mixes, Self-hosted LiveSync and the free tier of Remotely Save are free plugins, but you pay for or run the storage they use. Git is free on the desktop and the Obsidian Git plugin is free on mobile, though its README calls mobile support very unstable. A native Git client such as GitSync.md is free to download, with a one-time $9.99 unlock.</p>
-        <h3>Can I use Obsidian Sync and Git together?</h3>
+        <h3 id="can-i-use-obsidian-sync-and-git-together">Can I use Obsidian Sync and Git together?</h3>
         <p>It is possible, but Obsidian advises against syncing the same vault with more than one service. Two systems rewriting the same files can turn one edit into a merge conflict or a duplicate note. If you want Git as a backup of an Obsidian Sync vault, let one computer commit and push it to a repository, and don’t also open that repository as a synced vault on your other devices.</p>
-        <h3>Which alternative keeps version history?</h3>
+        <h3 id="which-alternative-keeps-version-history">Which alternative keeps version history?</h3>
         <p>Git keeps every commit you push, with diffs, for as long as the repository exists. Obsidian Sync keeps note history for 1 month on Standard or 12 months on Plus. Syncthing can keep old versions, but file versioning is off by default. iCloud, LiveSync and Remotely Save do not document a version history for your notes. Obsidian’s File recovery core plugin keeps local snapshots on each device whichever method you choose.</p>
-        <h3>Does any alternative sync in the background on iPhone?</h3>
+        <h3 id="does-any-alternative-sync-in-the-background-on-iphone">Does any alternative sync in the background on iPhone?</h3>
         <p>Not reliably. iOS decides when apps get background time. Remotely Save’s README says auto sync only works while Obsidian is open, Syncthing’s FAQ explains that iOS background limits make it hard to run reliably, and GitSync.md’s Background Sync is best-effort. Open the app and sync before you switch devices.</p>
 
-        <div class="related-card"><h2>Using Git? Set it up on your phone</h2>
+        <div class="related-card"><h2 id="using-git-set-it-up-on-your-phone">Using Git? Set it up on your phone</h2>
           <ul>
             <li><a href="/blog/sync-obsidian-mac-iphone-github">Mac and iPhone without iCloud: four ways compared</a></li>
             <li><a href="/blog/sync-obsidian-iphone-android">Sync an Obsidian vault between iPhone and Android</a></li>
