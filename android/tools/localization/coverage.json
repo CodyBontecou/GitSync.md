@@ -27,8 +27,8 @@
     "zh-Hans",
     "zh-Hant"
   ],
-  "base_strings": 2622,
-  "translated_per_language": 2622,
+  "base_strings": 2620,
+  "translated_per_language": 2620,
   "mapped": {
     "account_alternative_exists": "android_overrides",
     "account_api_error": "android_overrides",
@@ -1905,8 +1905,6 @@
     "settings_m3_obsidian_waiting": "android_overrides",
     "settings_m3_off": "off",
     "settings_m3_on": "on",
-    "settings_m3_perk_nudge_body": "android_overrides",
-    "settings_m3_perk_nudge_title": "android_overrides",
     "settings_m3_perk_pull_body": "Fast-forward only. Anything unusual waits for you.",
     "settings_m3_perk_pull_title": "Pull in the background",
     "settings_m3_perk_push_body": "Off by default. You choose which vaults publish.",

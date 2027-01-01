@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Valfritt. En push till GitHub kan väcka appen.</string>
+    <string name="push_setup_done">Background Sync är på</string>
+    <string name="push_setup_title">Anslut GitHub en gång för Push Sync</string>
+    <string name="push_setup_body">Få en knuff så fort GitHub ändras, så att pull kan börja direkt.</string>
+    <string name="push_setup_privacy">GitHub öppnas så att du kan välja repositorier. Vårt relä lagrar repositorienamn, GitHub-kontouppgifter och en notistoken, aldrig dina filer eller Git-inloggningsuppgifter.</string>
+    <string name="push_setup_later">Du kan ansluta det senare i Inställningar.</string>
+</resources>

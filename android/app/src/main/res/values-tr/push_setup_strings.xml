@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">İsteğe bağlı. Bir GitHub push\'u uygulamayı uyandırabilir.</string>
+    <string name="push_setup_done">Background Sync açık</string>
+    <string name="push_setup_title">Push Sync için GitHub\'ı bir kez bağlayın</string>
+    <string name="push_setup_body">GitHub değiştiği anda haber alın; pull hemen başlayabilsin.</string>
+    <string name="push_setup_privacy">Depoları seçebilmeniz için GitHub açılır. Aktarıcımız depo adlarını, GitHub hesap bilgilerini ve bir bildirim belirtecini saklar; dosyalarınızı veya Git kimlik bilgilerinizi asla saklamaz.</string>
+    <string name="push_setup_later">Daha sonra Ayarlar\'dan bağlayabilirsiniz.</string>
+</resources>

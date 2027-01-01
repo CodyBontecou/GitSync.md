@@ -1,11 +1,13 @@
 ---
-status: active
+status: merged
 covers: [pr#640]
 tested: bb36a7a754e725d2f1eb75a251ab60bb9700a365
 updated: 2027-01-01
 ---
 
 # Push Sync step after turning on Background Sync
+
+Merged in `454a55691525a10ea5047ff5ced2a60a4cede97f`.
 
 iPhone 18 Pro simulator, debug build, English. Fictional GitHub vaults (`-FileBrowserUITest`). Nothing was sent to the production relay or GitHub: the e2e test uses a closed local port, and the connection cases used a local stand-in relay.
 

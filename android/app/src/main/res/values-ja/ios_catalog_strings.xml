@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidianを待機中"</string>
     <string name="settings_m3_off" formatted="false">"オフ"</string>
     <string name="settings_m3_on" formatted="false">"オン"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub にプッシュがあると、数秒以内にアプリに通知が届きます。"</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync で即時プル"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward のみ。いつもと違うことがあれば、あなたを待ちます。"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"バックグラウンドでプル"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"デフォルトはオフ。公開する保管庫はあなたが選びます。"</string>
