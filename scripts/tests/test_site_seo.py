@@ -74,6 +74,19 @@ class SiteChecks(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('missing anchor', result.stderr)
 
+    def test_article_headings_need_ids(self):
+        source = '<article class="article-body"><h2 id="a">A</h2><h3>No <b>link</b></h3></article><h2>Footer</h2>'
+        self.assertEqual(checker.heading_errors(source), ['article heading needs an id: No link'])
+
+    def test_build_links_article_headings_only(self):
+        sys.path.insert(0, str(CHECKER.parent))
+        self.addCleanup(sys.path.remove, str(CHECKER.parent))
+        from build_site import link_headings
+        source = '<h2 id="x">X</h2><article class="article-body"><h3 id="a" class="c">Say "hi" <code>x</code></h3></article>'
+        self.assertEqual(link_headings(source), '<h2 id="x">X</h2><article class="article-body">'
+                         '<h3 id="a" class="c">Say "hi" <code>x</code><a class="heading-link" href="#a"'
+                         ' aria-label="Link to section: Say &quot;hi&quot; x"></a></h3></article>')
+
     def test_old_html_canonical_fails(self):
         self.replace('blog/guide.html', f'href="{ORIGIN}/blog/guide"', f'href="{ORIGIN}/blog/guide.html"')
         self.assertNotEqual(self.check().returncode, 0)

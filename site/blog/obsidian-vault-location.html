@@ -217,18 +217,18 @@
         <p>A better way, if you want the vault on more than one machine, is to make it a Git repository and clone it on the new computer. You get history, and the same repository can be cloned on a phone. See <a href="/blog/sync-obsidian-github">how to sync Obsidian with GitHub</a>, and <a href="/blog/obsidian-backup-git">back up an Obsidian vault with Git</a> for the backup side.</p>
 
         <h2 id="iphone">iPhone and iPad: local vs iCloud vaults</h2>
-        <h3>Which one do you have?</h3>
+        <h3 id="which-one-do-you-have">Which one do you have?</h3>
         <p>Open the Files app and tap <strong>Browse</strong>. A local vault is a folder inside <strong>On My iPhone</strong> (or <strong>On My iPad</strong>) &rarr; <strong>Obsidian</strong>. An iCloud vault is inside <strong>iCloud Drive &rarr; Obsidian</strong>. Obsidian's sync guide says an iCloud vault should be at <code>iCloud Drive/Obsidian/[Your Vault Name]</code>, inside the Obsidian folder that has the app icon, not in a plain folder with the same name. When you create a vault in the app, the <strong>Store in iCloud</strong> toggle decides which one you get.</p>
-        <h3>Why a vault you copied in doesn't show up</h3>
+        <h3 id="why-a-vault-you-copied-in-doesnt-show-up">Why a vault you copied in doesn't show up</h3>
         <p>Obsidian only offers vaults that sit in a folder it can open. A folder copied somewhere else in Files won't appear in the vault picker. Put it in the Obsidian folder, or in the vault picker choose <strong>Open folder as vault</strong> and browse to it.</p>
-        <h3>Move a vault from iCloud Drive to On My iPhone</h3>
+        <h3 id="move-a-vault-from-icloud-drive-to-on-my-iphone">Move a vault from iCloud Drive to On My iPhone</h3>
         <ol>
           <li>In the Files app, open <strong>iCloud Drive &rarr; Obsidian</strong>. Files that show a cloud icon are not on the phone yet; download them first by tapping them, and wait until nothing is waiting to download. A copy of placeholder files is not a copy of your notes.</li>
           <li>Touch and hold the <code>second-brain</code> folder, choose <strong>Move</strong> (or <strong>Copy</strong> to be safe), and pick <strong>On My iPhone &rarr; Obsidian</strong>.</li>
           <li>Open Obsidian, choose <strong>Open folder as vault</strong> in the vault picker, and select the moved folder.</li>
           <li>Check a few notes, then delete the iCloud copy only once you're sure nothing is missing.</li>
         </ol>
-        <h3>Then sync the local vault with Git</h3>
+        <h3 id="then-sync-the-local-vault-with-git">Then sync the local vault with Git</h3>
         <p>A local vault does not sync by itself. With GitSync.md you can put it in a Git repository. The steps match the <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad guide</a>:</p>
         <ol>
           <li>Commit and push the vault to a remote repository first, from a computer or from GitSync.md's publish flow.</li>
@@ -267,7 +267,7 @@
         <p><strong>Can I move a vault into a Dropbox or iCloud folder on desktop?</strong><br>Obsidian advises against folders synced by other services when you move a vault. Git is a cleaner way to sync.</p>
         <p><strong>Do I need the .obsidian folder?</strong><br>It holds that vault's hotkeys, themes and plugins. Without it your notes are fine, but your settings are gone.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <p>Put the vault in Git and keep it in sync:</p>
           <a href="/blog/obsidian-git-iphone-ipad">Obsidian Git on iPhone and iPad →</a>

@@ -11,6 +11,23 @@ else:
     from site_markdown import to_markdown
 
 
+ARTICLE = re.compile(r'<article\b[^>]*\barticle-body\b[^>]*>.*?</article>', re.S)
+HEADING = re.compile(r'<h([23])\b([^>]*)>(.*?)</h\1>', re.S)
+
+
+def link_headings(source_html):
+    """Give each article section a visible link to itself. IDs live in the source."""
+    def heading(match):
+        level, attrs, content = match.groups()
+        anchor = re.search(r'\bid="([^"]+)"', attrs)
+        if not anchor:
+            return match[0]
+        name = ' '.join(re.sub(r'<[^>]+>', ' ', content).split()).replace('"', '&quot;')
+        return (f'<h{level}{attrs}>{content}<a class="heading-link" href="#{anchor[1]}"'
+                f' aria-label="Link to section: {name}"></a></h{level}>')
+    return ARTICLE.sub(lambda article: HEADING.sub(heading, article[0]), source_html)
+
+
 def build(source, destination):
     source, destination = source.resolve(), destination.resolve()
     if destination == source or source in destination.parents:
@@ -44,7 +61,7 @@ def build(source, destination):
             if re.search(r'url\s*\(|@import|</style', content, re.I):
                 raise ValueError(f'Stylesheet requires URL rebasing: {css}')
             return '<style>\n' + content + '\n</style>'
-        page.write_text(re.sub(r'<link\b[^>]*>', inline, source_html))
+        page.write_text(re.sub(r'<link\b[^>]*>', inline, link_headings(source_html)))
 
 
 if __name__ == '__main__':

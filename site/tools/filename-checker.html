@@ -184,7 +184,7 @@
           </form>
 
           <div class="calc-results" id="fc-results" aria-live="polite">
-            <h3>Result</h3>
+            <h3 id="result">Result</h3>
             <p class="fc-summary" id="fc-summary">Paste a list of paths or pick a folder to check it.</p>
             <div class="table-wrap" tabindex="0" role="region" aria-label="Problem files">
               <table class="facts-table fc-table" id="fc-table" hidden>
@@ -257,15 +257,15 @@
         </div>
 
         <h2 id="faq">Frequently asked questions</h2>
-        <h3>How do I fix the invalid file name error?</h3>
+        <h3 id="how-do-i-fix-the-invalid-file-name-error">How do I fix the invalid file name error?</h3>
         <p>Rename the file at its source, on a Mac, Linux machine or in GitHub's web editor, to a name without <code>&lt; &gt; : " / \ | ? *</code>, without a trailing space or period and without a reserved name such as <code>CON</code> or <code>AUX</code>. Commit, push and pull again on Windows. The checker above writes the <code>git mv</code> lines for you.</p>
-        <h3>What characters are not allowed in file names?</h3>
+        <h3 id="what-characters-are-not-allowed-in-file-names">What characters are not allowed in file names?</h3>
         <p>Microsoft's Windows documentation reserves <code>&lt; &gt; : " / \ | ? *</code> and the control characters 0 to 31, and says a name must not end with a space or a period. For Obsidian links, Obsidian Help lists <code># | ^ : %% [[ ]]</code> as characters that may not work.</p>
-        <h3>Why didn't renaming a note's capitalization sync?</h3>
+        <h3 id="why-didnt-renaming-a-notes-capitalization-sync">Why didn't renaming a note's capitalization sync?</h3>
         <p>On case-insensitive file systems the old and new names are the same file, so the change can go unnoticed. Rename in two steps through a temporary name, then commit and push. See <a href="#case">the section above</a>, or <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a> for a missing-note diagnostic.</p>
-        <h3>What does "filename too long" mean in Git?</h3>
+        <h3 id="what-does-filename-too-long-mean-in-git">What does "filename too long" mean in Git?</h3>
         <p>On Windows a full path is limited to 260 characters (<code>MAX_PATH</code>) unless long paths are enabled. Shorten the names, or on Git for Windows run <code>git config --global core.longpaths true</code>.</p>
-        <h3>Does anything leave my browser?</h3>
+        <h3 id="does-anything-leave-my-browser">Does anything leave my browser?</h3>
         <p>No. The page has no external scripts and makes no network requests. Only the path text is read; file contents never are, and nothing is saved.</p>
 
         <h2 id="sources">Sources</h2>

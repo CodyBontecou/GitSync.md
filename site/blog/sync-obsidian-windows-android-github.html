@@ -244,34 +244,34 @@ git push -u origin main</code></pre>
         </ul>
 
         <h2 id="pitfalls">Windows + Android pitfalls</h2>
-        <h3>Line endings (CRLF and LF)</h3>
+        <h3 id="line-endings-crlf-and-lf">Line endings (CRLF and LF)</h3>
         <p>Windows editors often write CRLF line endings, and Android tools write LF. Without a rule, Git can show whole files as changed. The <code>.gitattributes</code> file from Step 1 tells Git to store notes with LF. If you add it to a vault that already has history, run <code>git add --renormalize .</code> and commit once, as described in the <a href="https://git-scm.com/docs/gitattributes" target="_blank" rel="noopener">gitattributes documentation</a>.</p>
-        <h3>File names Windows can’t hold</h3>
+        <h3 id="file-names-windows-cant-hold">File names Windows can’t hold</h3>
         <p>Microsoft’s <a href="https://learn.microsoft.com/windows/win32/fileio/naming-a-file" target="_blank" rel="noopener">Naming Files, Paths, and Namespaces</a> reserves the characters <code>&lt; &gt; : " / \ | ? *</code> in Windows file names, and also disallows names that end in a space or period and device names such as <code>CON</code>. A note created on the phone with a name like <code>Plan: v2.md</code> can reach GitHub, but the Windows plugin can’t check it out. Rename it in the GitHub web interface or on the phone, then pull again. Avoid these characters in note titles from the start.</p>
-        <h3>Case-only renames</h3>
+        <h3 id="case-only-renames">Case-only renames</h3>
         <p>The same Microsoft page says to treat names that differ only by case as the same name. If you rename <code>todo.md</code> to <code>Todo.md</code>, or two notes differ only by case, Windows can’t keep both. Rename through a temporary name (<code>git mv todo.md todo-tmp.md</code>, then <code>git mv todo-tmp.md Todo.md</code>) and commit, and don’t keep two files whose names differ only by case.</p>
-        <h3>Two sync tools on one vault</h3>
+        <h3 id="two-sync-tools-on-one-vault">Two sync tools on one vault</h3>
         <p>Obsidian says to avoid syncing the same vault across multiple services. Turn off OneDrive, Google Drive, Syncthing and Obsidian Sync for this vault on both devices.</p>
-        <h3>Workspace files in every commit</h3>
+        <h3 id="workspace-files-in-every-commit">Workspace files in every commit</h3>
         <p>If <code>.obsidian/workspace.json</code> or <code>workspace-mobile.json</code> was already committed, ignoring it isn’t enough. Run <code>git rm --cached .obsidian/workspace.json .obsidian/workspace-mobile.json</code> once and commit. See <a href="/blog/obsidian-gitignore">the .gitignore guide</a>.</p>
-        <h3>Large attachments</h3>
+        <h3 id="large-attachments">Large attachments</h3>
         <p>GitHub limits file and repository sizes. Check your vault with the <a href="/tools/github-size-limit-checker">GitHub size limit checker</a>, and for big media read <a href="/blog/git-lfs-ios">Git LFS on iPhone</a> for the concepts.</p>
-        <h3>Merge conflicts</h3>
+        <h3 id="merge-conflicts">Merge conflicts</h3>
         <p>Edit the same lines on both devices before syncing and Git stops. In GitSync.md you can keep either version or edit the file by hand. On the PC, the plugin shows the conflict in the file. To compare two versions of a note, use the <a href="/tools/markdown-diff">Markdown diff tool</a>. Pulling before you write avoids most conflicts.</p>
 
         <h2 id="linux">Can I use Linux instead of Windows?</h2>
         <p>Yes. The desktop steps are the same: install Git from your distribution’s package manager, run the same commands in a terminal, and install the same plugin. Check the plugin’s <a href="https://publish.obsidian.md/git-doc/Installation" target="_blank" rel="noopener">installation docs</a> for platform requirements. The Android steps don’t change.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Do I need Termux?</h3>
+        <h3 id="do-i-need-termux">Do I need Termux?</h3>
         <p>No. A native Git app such as GitSync.md does the Git work on Android without a terminal.</p>
-        <h3>Does the Obsidian Git plugin work on Android?</h3>
+        <h3 id="does-the-obsidian-git-plugin-work-on-android">Does the Obsidian Git plugin work on Android?</h3>
         <p>It does, experimentally. Its <a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">README</a> lists no SSH authentication and memory limits on large repositories on mobile. See <a href="/blog/obsidian-git-android">the Android guide</a> for the comparison.</p>
-        <h3>Will plugins and themes follow?</h3>
+        <h3 id="will-plugins-and-themes-follow">Will plugins and themes follow?</h3>
         <p>Yes, if <code>.obsidian</code> is committed, apart from the workspace files you ignore.</p>
-        <h3>Is it free?</h3>
+        <h3 id="is-it-free">Is it free?</h3>
         <p>GitHub private repositories are free. GitSync.md is free to download, with a $9.99 one-time unlock on Google Play after the free vault check. Local prices may vary.</p>
-        <h3>Is GitSync the same as GitSync.md?</h3>
+        <h3 id="is-gitsync-the-same-as-gitsync-md">Is GitSync the same as GitSync.md?</h3>
         <p>No. See <a href="/compare/gitsync-vs-gitsync-md">GitSync vs GitSync.md</a>.</p>
 
         <h2 id="sources">Sources</h2>
@@ -287,7 +287,7 @@ git push -u origin main</code></pre>
         </ul>
 
         <div class="related-card">
-          <h2>Related guides</h2>
+          <h2 id="related-guides">Related guides</h2>
           <p><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get GitSync.md on Google Play →</a></p>
           <ul><li>A note won't check out on Windows? <a href="/tools/filename-checker">Check your file names</a></li><li><a href="/blog/obsidian-git-android">Sync an Obsidian vault with Git on Android</a></li><li><a href="/blog/sync-obsidian-mac-android-github">Using a Mac instead? Sync Obsidian between Mac and Android with GitHub</a></li><li><a href="/blog/sync-obsidian-windows-iphone-github">Sync Obsidian between Windows and iPhone with GitHub</a></li><li><a href="/blog/sync-obsidian-iphone-android">Sync an Obsidian vault between iPhone and Android</a></li><li><a href="/blog/obsidian-git-plugin">The Obsidian Git plugin, explained</a></li><li><a href="/blog/obsidian-gitignore">Keep Obsidian workspace files out of Git</a></li><li><a href="/compare/obsidian-sync-alternatives">Obsidian Sync alternatives</a></li><li><a href="/compare/obsidian-sync-vs-git">Compare Obsidian Sync and Git</a></li><li><a href="/compare/best-git-client-android">Best Git clients for Android</a></li></ul>
         </div>

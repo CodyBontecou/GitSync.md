@@ -14386,6 +14386,73 @@ final class TideGitWorkTests: XCTestCase {
         XCTAssertNil(missing)
     }
 
+    func testFileHistoryWalksMergedBranchCommitsAndSkipsUnrelatedMerges() async throws {
+        let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-MergeHistory")
+        defer { try? FileManager.default.removeItem(at: repoURL) }
+        let service = LocalGitService(localURL: repoURL)
+        func commit(_ content: String, to path: String, message: String) async throws {
+            try content.write(to: repoURL.appendingPathComponent(path), atomically: true, encoding: .utf8)
+            try await service.stage(path: path)
+            _ = try await service.commitLocal(message: message, authorName: "Tests", authorEmail: "tests@example.com")
+        }
+
+        try await commit("one\n", to: "note.md", message: "Add note")
+        try await commit("x\n", to: "other.md", message: "Add other")
+        let mainBranch = try await service.repoInfo().branch
+        try await service.createBranch(name: "feature")
+        try await service.switchBranch(name: "feature")
+        try await commit("two\n", to: "note.md", message: "Edit note on feature")
+        try await service.switchBranch(name: mainBranch)
+        try await commit("y\n", to: "other.md", message: "Edit other on main")
+
+        // Merge commit with parents [main, feature]: note.md matches the feature parent.
+        try "two\n".write(to: repoURL.appendingPathComponent("note.md"), atomically: true, encoding: .utf8)
+        try await service.stage(path: "note.md")
+        try await Task.detached {
+            var repo: OpaquePointer?
+            defer { if let repo { git_repository_free(repo) } }
+            XCTAssertEqual(git_repository_open(&repo, repoURL.path), 0)
+            var index: OpaquePointer?
+            defer { if let index { git_index_free(index) } }
+            XCTAssertEqual(git_repository_index(&index, repo), 0)
+            var treeOID = git_oid()
+            XCTAssertEqual(git_index_write_tree(&treeOID, index), 0)
+            var tree: OpaquePointer?
+            defer { if let tree { git_tree_free(tree) } }
+            XCTAssertEqual(git_tree_lookup(&tree, repo, &treeOID), 0)
+            var headRef: OpaquePointer?
+            defer { if let headRef { git_reference_free(headRef) } }
+            XCTAssertEqual(git_repository_head(&headRef, repo), 0)
+            var mainOID = git_reference_target(headRef).pointee
+            var featureRef: OpaquePointer?
+            defer { if let featureRef { git_reference_free(featureRef) } }
+            XCTAssertEqual(git_reference_lookup(&featureRef, repo, "refs/heads/feature"), 0)
+            var featureOID = git_reference_target(featureRef).pointee
+            var mainCommit: OpaquePointer?
+            var featureCommit: OpaquePointer?
+            defer {
+                if let mainCommit { git_commit_free(mainCommit) }
+                if let featureCommit { git_commit_free(featureCommit) }
+            }
+            XCTAssertEqual(git_commit_lookup(&mainCommit, repo, &mainOID), 0)
+            XCTAssertEqual(git_commit_lookup(&featureCommit, repo, &featureOID), 0)
+            var sig: UnsafeMutablePointer<git_signature>?
+            defer { if let sig { git_signature_free(sig) } }
+            XCTAssertEqual(git_signature_now(&sig, "Tests", "tests@example.com"), 0)
+            var parents: [OpaquePointer?] = [mainCommit, featureCommit]
+            var mergeOID = git_oid()
+            XCTAssertEqual(
+                git_commit_create(&mergeOID, repo, "HEAD", sig, sig, nil, "Merge feature", tree, 2, &parents),
+                0
+            )
+        }.value
+
+        let history = try await service.fileHistory(path: "note.md")
+        XCTAssertEqual(history.map(\.message), ["Edit note on feature", "Add note"])
+        let other = try await service.fileHistory(path: "other.md")
+        XCTAssertEqual(other.map(\.message), ["Edit other on main", "Add other"])
+    }
+
     func testFileHistoryOfFolderListsOnlyCommitsInsideIt() async throws {
         let repoURL = try makeTemporaryGitRepository(prefix: "SyncMD-FolderHistory")
         defer { try? FileManager.default.removeItem(at: repoURL) }

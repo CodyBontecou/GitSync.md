@@ -205,29 +205,29 @@ git push -u origin main</code></pre>
         <p>To make the pull and push one tap, use <a href="/blog/shortcuts-automation-ios">Shortcuts automation</a>. iOS limits what can run in the background, so don't expect a sync while the app is closed: see <a href="/blog/obsidian-git-background-sync-iphone">background sync on iPhone</a>.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>"Please choose a valid directory"</h3>
+        <h3 id="please-choose-a-valid-directory">"Please choose a valid directory"</h3>
         <p>The folder you picked is outside <strong>On My iPhone → Logseq</strong> or <strong>iCloud Drive → Logseq</strong>. Re-clone into the Logseq folder as above, or move the cloned folder there in the Files app.</p>
-        <h3>The Logseq folder is missing in Files</h3>
+        <h3 id="the-logseq-folder-is-missing-in-files">The Logseq folder is missing in Files</h3>
         <p>Open Logseq and create a local graph, then check again in the Files app. If it still doesn't appear, the forum thread above is an unresolved report; the iCloud Drive → Logseq folder is the only other place Logseq accepts, with the Git drawbacks above.</p>
-        <h3>The graph opens empty</h3>
+        <h3 id="the-graph-opens-empty">The graph opens empty</h3>
         <p>You probably selected a folder above or below the repository root. Select the folder that has <code>pages</code>, <code>journals</code> and <code>logseq</code> directly inside it.</p>
-        <h3>Push rejected</h3>
+        <h3 id="push-rejected">Push rejected</h3>
         <p>The remote has commits you don't. Pull first, then push. If both devices changed the same file, follow the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a>; the steps are the same for Markdown files in any app. Don't force-push to clear the error.</p>
-        <h3>Conflicting journal pages</h3>
+        <h3 id="conflicting-journal-pages">Conflicting journal pages</h3>
         <p>Each day's journal is one file, so writing in today's journal on two devices without a pull in between edits the same file twice. Git can often merge different lines, but not always. Pull before you start, push when you finish, and resolve any conflict in the file before reopening it in Logseq.</p>
 
         <h2 id="working-copy">Working Copy or GitSync.md</h2>
         <p>The community <a href="https://github.com/CharlesChiuGit/Logseq-Git-Sync-101">Logseq-Git-Sync-101</a> wiki has a page for iOS and iPadOS users on Working Copy, and a forum reply in the thread above says Working Copy reportedly works well with Logseq. Both are native Git clients that keep a local repository and give access through Files. The difference that matters here is where the working copy lives: with GitSync.md you clone directly into the Logseq folder as above. For features, price and push rules, read the <a href="/compare/best-git-client-ios">comparison of Git clients for iPhone and iPad</a>, which has sources.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Does this work on Android?</h3>
+        <h3 id="does-this-work-on-android">Does this work on Android?</h3>
         <p>On Android? Follow <a href="/blog/logseq-git-sync-android">Sync a Logseq graph with Git on Android</a>. GitSync.md is also on <a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd">Google Play</a>, but Android's folder access differs from the iOS steps here. See <a href="/blog/obsidian-git-android">Git on Android</a> for folder access.</p>
-        <h3>Does it work with DB graphs?</h3>
+        <h3 id="does-it-work-with-db-graphs">Does it work with DB graphs?</h3>
         <p>No. See <a href="#scope">file graphs only</a>.</p>
-        <h3>Can I use iCloud instead?</h3>
+        <h3 id="can-i-use-icloud-instead">Can I use iCloud instead?</h3>
         <p>Logseq opens graphs in iCloud Drive → Logseq, but a Git working copy there is a poor fit; see the <a href="#folder">folder section</a> and <a href="/compare/icloud-vs-git-obsidian">iCloud vs Git</a>.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <ul>
             <li><a href="/blog/logseq-git-sync-android">Sync a Logseq graph with Git on Android</a></li>

@@ -312,13 +312,13 @@
         </ul>
 
         <h2 id="faq">Troubleshooting</h2>
-        <h3>“Permission denied (publickey)”</h3>
+        <h3 id="permission-denied-publickey">“Permission denied (publickey)”</h3>
         <p>The public key was added to a different account than the one that owns the repository, or the remote is an HTTPS URL, which uses a token and not your key. Check that the remote starts with <code>git@</code> or <code>ssh://</code>, and that the key is on the right account.</p>
-        <h3>“Key is already in use” on GitHub</h3>
+        <h3 id="key-is-already-in-use-on-github">“Key is already in use” on GitHub</h3>
         <p>That public key is already attached to another account, or to a repository as a deploy key. GitHub doesn’t let one key serve two places. Generate a fresh key here and add that instead.</p>
-        <h3>“Invalid format” when pasting the private key</h3>
+        <h3 id="invalid-format-when-pasting-the-private-key">“Invalid format” when pasting the private key</h3>
         <p>Paste the whole block, from <code>-----BEGIN OPENSSH PRIVATE KEY-----</code> to <code>-----END OPENSSH PRIVATE KEY-----</code>, with its line breaks. Use <strong>Copy private key</strong> instead of selecting by hand, and paste the public line only where a host asks for a public key.</p>
-        <h3>Should I use an HTTPS token instead?</h3>
+        <h3 id="should-i-use-an-https-token-instead">Should I use an HTTPS token instead?</h3>
         <p>A token is simpler if you don’t need SSH. For GitHub, the <a href="/tools/github-token-generator">GitHub token link builder</a> pre-fills a least-privilege one. SSH avoids token expiry.</p>
 
         <div class="related-card"><h2 id="next">Related guides</h2><ul>

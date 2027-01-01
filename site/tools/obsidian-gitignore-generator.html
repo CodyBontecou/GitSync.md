@@ -261,7 +261,7 @@
             <p class="status" id="status" role="status"></p>
             <p class="hint" style="font-size:14px;color:var(--muted)">If your browser renames the download, rename it to <code>.gitignore</code> (a leading dot, no extension) and put it in the vault’s repository root.</p>
 
-            <h3>What this keeps out</h3>
+            <h3 id="what-this-keeps-out">What this keeps out</h3>
             <div class="keeps">
               <ul id="keeps-out"></ul>
               <div><p style="margin:0 0 4px;font-weight:650">What still syncs</p><ul id="keeps-in"></ul></div>
@@ -302,13 +302,13 @@
         </div>
 
         <h2 id="faq">Frequently asked questions</h2>
-        <h3>Should I commit .obsidian at all?</h3>
+        <h3 id="should-i-commit-obsidian-at-all">Should I commit .obsidian at all?</h3>
         <p>Only if you want the same themes, snippets, hotkeys or plugins on every device. Ignoring the whole folder is the simplest policy, and you configure each device yourself. Sharing selected files keeps your setup consistent, but never share <code>workspace.json</code>, and review plugin <code>data.json</code> files for tokens before you commit them.</p>
-        <h3>Will plugins work on a fresh clone if I ignore plugins/?</h3>
+        <h3 id="will-plugins-work-on-a-fresh-clone-if-i-ignore-plugins">Will plugins work on a fresh clone if I ignore plugins/?</h3>
         <p>No. A fresh clone only has the files Git tracks, so ignored plugin code is not there and each plugin has to be installed again on that device. To bring plugins along, sync plugin code and keep the plugin settings (<code>data.json</code>) ignored unless you have checked them for secrets.</p>
-        <h3>Does Obsidian Sync use .gitignore?</h3>
+        <h3 id="does-obsidian-sync-use-gitignore">Does Obsidian Sync use .gitignore?</h3>
         <p>No. Obsidian Sync is separate from Git and has its own selective sync settings that choose which vault settings and file types to sync; see <a href="https://help.obsidian.md/sync/settings">Obsidian’s Sync settings and selective sync</a>. A <code>.gitignore</code> only affects Git. If you use both on one vault, keep them from fighting over the same files, or use one sync method per vault.</p>
-        <h3>My config folder isn’t called .obsidian. Does this work?</h3>
+        <h3 id="my-config-folder-isnt-called-obsidian-does-this-work">My config folder isn’t called .obsidian. Does this work?</h3>
         <p>Yes. Obsidian lets you rename the configuration folder (<a href="https://help.obsidian.md/configuration-folder">Obsidian Help: configuration folder</a>), so the generator has a field for its name and writes every rule with that name. Type the exact folder name and check the result with <code>git check-ignore</code>.</p>
         <p>The generator makes no network requests and saves nothing: what you type stays in this page.</p>
 
