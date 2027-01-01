@@ -129,8 +129,14 @@ class LfsTracking {
                 digest.digest().joinToString("") { "%02x".format(it) }
             }
         }
-        internal fun exactPattern(path: String): String = QuotedString.GIT_PATH.quote("/" + path.flatMap { char ->
-            if (char in "*?[]\\") listOf('\\', char) else listOf(char)
-        }.joinToString(""))
+        internal fun exactPattern(path: String): String {
+            val escaped = "/" + path.flatMap { char ->
+                if (char in "*?[]\\") listOf('\\', char) else listOf(char)
+            }.joinToString("")
+            val quoted = QuotedString.GIT_PATH.quote(escaped)
+            // JGit leaves spaces unquoted, but Git ends an unquoted attribute pattern at whitespace.
+            // If JGit did not quote, the text has no quote or backslash, so wrapping it is safe.
+            return if (!quoted.startsWith('"') && escaped.any { it == ' ' || it == '\t' }) "\"$quoted\"" else quoted
+        }
     }
 }
