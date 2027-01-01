@@ -1,11 +1,13 @@
 ---
-status: active
+status: merged
 covers: [pr#621]
 tested: ca14e3bebace3e27c6c717b598f4e10e61d64f4f
 updated: 2026-12-31
 ---
 
 # Android: long changed-file lists
+
+PR #621 merged as 0084b1af659a6d22c3c54d3828985706f9e33dac.
 
 A vault with thousands of changes built every row at once and could run out of memory.
 
