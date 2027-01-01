@@ -175,11 +175,11 @@ git config --global user.email "YOUR_COMMIT_EMAIL"</code></pre>
 
         <h2 id="credentials">3. How do I sign in to GitHub from Linux?</h2>
         <p>Pick one of two options. Do not use your GitHub account password as a Git HTTPS password.</p>
-        <h3>Option A: HTTPS with a personal access token and libsecret</h3>
+        <h3 id="option-a-https-with-a-personal-access-token-and-libsecret">Option A: HTTPS with a personal access token and libsecret</h3>
         <p>Create a token by following <a href="/blog/github-personal-access-token">the personal access token guide</a> and GitHub’s documentation, limited to the one repository you will create below. Then store it with a credential helper so Git doesn’t ask every time. The Obsidian Git plugin’s <a href="https://publish.obsidian.md/git-doc/Authentication" target="_blank" rel="noopener">Authentication page</a> points to <code>libsecret</code> on Linux, and Git’s <a href="https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage" target="_blank" rel="noopener">credential storage chapter</a> explains how helpers work. Once the helper is installed, enable it with:</p>
         <pre tabindex="0" role="region" aria-label="Enable the libsecret credential helper"><code>git config --global credential.helper libsecret</code></pre>
         <p>How to get the libsecret helper installed differs between distributions. Check the Authentication page and Git’s documentation for your distribution rather than guessing a package name. When Git asks for a password during the first push below, paste the token.</p>
-        <h3>Option B: an SSH key</h3>
+        <h3 id="option-b-an-ssh-key">Option B: an SSH key</h3>
         <p>Generate an Ed25519 key, then add the public key to GitHub as described in <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-your-ssh-agent" target="_blank" rel="noopener">GitHub’s SSH key instructions</a>. The <a href="/tools/ssh-key-generator">SSH key generator</a> shows the same steps.</p>
         <pre tabindex="0" role="region" aria-label="Generate an SSH key"><code>ssh-keygen -t ed25519 -C "YOUR_COMMIT_EMAIL"
 cat ~/.ssh/id_ed25519.pub</code></pre>
@@ -189,7 +189,7 @@ cat ~/.ssh/id_ed25519.pub</code></pre>
         <p>Open a terminal in the vault folder. These commands are for a folder that is not already a Git repository, so run <code>git status</code> first.</p>
         <pre tabindex="0" role="region" aria-label="Initialize the vault as a Git repository"><code>cd ~/path/to/MyVault
 git init -b main</code></pre>
-        <h3>Keep device state out of the first commit</h3>
+        <h3 id="keep-device-state-out-of-the-first-commit">Keep device state out of the first commit</h3>
         <p>Create a <code>.gitignore</code> at the vault root. At a minimum, ignore the workspace files that change every time you open a note. For the trade-offs, see <a href="/blog/obsidian-gitignore">the Obsidian .gitignore guide</a>, which also covers plugin data, or build the file with the <a href="/tools/obsidian-gitignore-generator">Obsidian .gitignore generator</a>.</p>
         <pre tabindex="0" role="region" aria-label="Starter ignore rules for an Obsidian vault"><code>.obsidian/workspace.json
 .obsidian/workspace-mobile.json
@@ -203,7 +203,7 @@ git commit -m "Add vault notes"</code></pre>
         <pre tabindex="0" role="region" aria-label="Push the vault to GitHub"><code>git remote add origin https://github.com/YOUR_ACCOUNT/YOUR_REPOSITORY.git
 git push -u origin main</code></pre>
         <p>Use the <code>git@github.com:…</code> address instead if you chose SSH. Open the repository on GitHub and confirm your notes arrived. Private visibility limits who can see the repository; it is not end-to-end encryption.</p>
-        <h3>Optional: the Obsidian Git plugin</h3>
+        <h3 id="optional-the-obsidian-git-plugin">Optional: the Obsidian Git plugin</h3>
         <p>To commit, pull and push from inside Obsidian, install the Git plugin and set an auto commit-and-sync interval. Automatic sync is off until you set one. <a href="/blog/obsidian-git-plugin">The plugin guide</a> lists the settings. This only affects the Linux side.</p>
 
         <h2 id="iphone">5. Clone the vault onto your iPhone</h2>
@@ -235,23 +235,23 @@ git push</code></pre>
         <p>The plugin’s timer can do the same on Linux while Obsidian is open. On iPhone, pull in GitSync.md, write in Obsidian, then commit and push before switching devices. GitSync.md’s optional Background Sync is best effort because iOS decides when it runs; see <a href="/blog/obsidian-git-background-sync-iphone">background sync on iPhone</a>. If two devices edit the same note, you may hit a conflict. <code>git pull --ff-only</code> stops instead of merging; the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict checklist</a> covers recovery.</p>
 
         <h2 id="troubleshooting">Troubleshooting on Linux</h2>
-        <h3>“spawn git ENOENT” or Git not found in the plugin</h3>
+        <h3 id="spawn-git-enoent-or-git-not-found-in-the-plugin">“spawn git ENOENT” or Git not found in the plugin</h3>
         <p>The plugin can’t find Git. This is the symptom of a Snap install, which can’t reach Git, or of a Flatpak install, which the plugin’s <a href="https://publish.obsidian.md/git-doc/Installation" target="_blank" rel="noopener">installation notes</a> don’t recommend. Switch to the AppImage, .deb or .rpm (step 1). If Git is installed and the plugin still can’t find it, <a href="/blog/obsidian-git-plugin">set the custom Git binary path</a> in the plugin’s Advanced settings; <code>which git</code> prints the path.</p>
-        <h3>Git keeps asking for a password</h3>
+        <h3 id="git-keeps-asking-for-a-password">Git keeps asking for a password</h3>
         <p>No credential helper is storing the token. Revisit Option A, or switch to an SSH key.</p>
-        <h3>A file name works on Linux but not on iPhone</h3>
+        <h3 id="a-file-name-works-on-linux-but-not-on-iphone">A file name works on Linux but not on iPhone</h3>
         <p>Linux file names are case sensitive and allow characters such as <code>:</code> that other systems may reject. Run names through the <a href="/tools/filename-checker">file name checker</a> before relying on them across devices. Line endings are rarely a problem between Linux and iOS.</p>
 
         <h2 id="questions">Common questions</h2>
-        <h3>Can I use iCloud to sync Obsidian between Linux and iPhone?</h3>
+        <h3 id="can-i-use-icloud-to-sync-obsidian-between-linux-and-iphone">Can I use iCloud to sync Obsidian between Linux and iPhone?</h3>
         <p>Not in a way this guide can recommend. <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">Obsidian’s sync documentation</a> lists iCloud as an option for Apple devices, and Linux isn’t one, so this guide uses Git instead. Obsidian Sync and Syncthing are other options.</p>
-        <h3>Does Obsidian Sync work on Linux?</h3>
+        <h3 id="does-obsidian-sync-work-on-linux">Does Obsidian Sync work on Linux?</h3>
         <p>Yes. Obsidian Sync is Obsidian’s paid first-party service, described in the same documentation. This guide uses a private GitHub repository and GitSync.md instead, which needs no Obsidian Sync subscription. For the trade-offs, see <a href="/compare/obsidian-sync-vs-git">Obsidian Sync vs Git</a>, and estimate the price difference with the <a href="/tools/obsidian-sync-cost-calculator">Obsidian Sync cost calculator</a>.</p>
-        <h3>Can I use Syncthing instead of Git?</h3>
+        <h3 id="can-i-use-syncthing-instead-of-git">Can I use Syncthing instead of Git?</h3>
         <p>Yes. Syncthing syncs files between devices without commits or history, which is a different trade-off. See <a href="/blog/obsidian-syncthing-iphone">Obsidian with Syncthing on iPhone</a>.</p>
-        <h3>What about Android?</h3>
+        <h3 id="what-about-android">What about Android?</h3>
         <p>The Linux steps are the same. GitSync.md is also available for Android, and you can clone the same repository there; see <a href="/blog/sync-obsidian-iphone-android">syncing Obsidian between iPhone and Android</a> and <a href="/compare/best-git-client-android">the best Git client for Android</a>.</p>
-        <div class="related-card"><h2>Related guides</h2><ul>
+        <div class="related-card"><h2 id="related-guides">Related guides</h2><ul>
           <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>
           <li>On a Mac? <a href="/blog/sync-obsidian-mac-iphone-github">Sync Obsidian between Mac and iPhone</a></li>
           <li>On Windows? <a href="/blog/sync-obsidian-windows-iphone-github">Sync Obsidian between Windows and iPhone with GitHub</a></li>

@@ -241,7 +241,7 @@
         <p>Background Sync waits for iOS to offer it time. <strong>Push Sync</strong> adds a signal: when someone pushes to GitHub, your iPhone gets a notification, and GitSync.md asks iOS for a moment to pull that vault. If iOS says no, tap the notification to pull.</p>
         <p>It is optional and off by default. Despite the name, it never publishes your notes. That is still <strong>Commit &amp; push mine</strong>.</p>
 
-        <h3>What Push Sync needs</h3>
+        <h3 id="what-push-sync-needs">What Push Sync needs</h3>
         <ul>
           <li><strong>A vault hosted on GitHub.</strong> GitLab, Gitea and other Git hosts can use Background Sync, but not Push Sync.</li>
           <li><strong>Owner access on GitHub.</strong> You connect your own account, or an organization you own.</li>
@@ -249,7 +249,7 @@
           <li><strong>Background Sync and Pull remote changes on,</strong> with the vault included. Without them you still get the notification, but nothing pulls until you tap it.</li>
         </ul>
 
-        <h3>Set up Push Sync</h3>
+        <h3 id="set-up-push-sync">Set up Push Sync</h3>
         <ol>
           <li>In GitSync.md, open <strong>Settings → Push notifications from GitHub</strong>.</li>
           <li>Turn on <strong>Notify when GitHub changes</strong>, then tap <strong>Allow</strong> when iOS asks about notifications.</li>
@@ -280,7 +280,7 @@
           </div>
         </div>
 
-        <h3>What happens after a push</h3>
+        <h3 id="what-happens-after-a-push">What happens after a push</h3>
         <ol>
           <li>GitHub tells the Push Sync relay that a branch changed.</li>
           <li>Your iPhone shows a quiet notification with the repository name and the number of new commits.</li>
@@ -289,7 +289,7 @@
         </ol>
         <p>“Sync requested” means just that. The notification can arrive before the notes do, so it does not prove they are on your iPhone.</p>
 
-        <h3>If Push Sync does not work</h3>
+        <h3 id="if-push-sync-does-not-work">If Push Sync does not work</h3>
         <ul>
           <li><strong>No notification at all:</strong> check that iOS allows notifications for GitSync.md, that your account is listed, and that it covers this repository. With selected repositories, tap <strong>Manage</strong> to add a new vault.</li>
           <li><strong>“Access suspended on GitHub”:</strong> tap <strong>Manage</strong> and restore the app’s access on GitHub.</li>
@@ -298,7 +298,7 @@
           <li><strong>Several pushes, one notification:</strong> only the first push to a branch in about two minutes sends a signal. Later ones arrive with the next push signal, scheduled sync, or when you open the app. iOS can also <a href="https://developer.apple.com/documentation/usernotifications/pushing-background-updates-to-your-app" target="_blank" rel="noopener">limit how often it wakes an app</a>.</li>
         </ul>
 
-        <h3>What Push Sync shares, and how to stop it</h3>
+        <h3 id="what-push-sync-shares-and-how-to-stop-it">What Push Sync shares, and how to stop it</h3>
         <p>The relay stores your repository names, GitHub account details and the iPhone’s notification token. It never receives your Git credentials or file contents. Commit messages and changed file names pass through it from GitHub, but are not stored. GitHub lists read-only <strong>Contents</strong> permission because push events require it; the relay does not use it to read files. The <a href="/privacy">privacy policy</a> has the full list.</p>
         <p>To stop it, turn off <strong>Notify when GitHub changes</strong>. That does not uninstall the app from GitHub: use <strong>Manage installed GitHub apps</strong> on the same screen for that. Background Sync keeps running on its own schedule.</p>
 
@@ -313,7 +313,7 @@
           <li>Repeat with the power and network policy you actually use. A successful foreground run does not establish a guaranteed background interval.</li>
         </ol>
         <p>For errors, use the <a href="/blog/obsidian-git-not-working-iphone">troubleshooting checklist</a>. If managing Git and its execution timing is not the workflow you want, compare <a href="/compare/obsidian-sync-vs-git">Obsidian Sync with Git</a>.</p>
-        <div class="related-card"><h2>Next steps</h2><ul>
+        <div class="related-card"><h2 id="next-steps">Next steps</h2><ul>
           <li><a href="/blog/gitsync-connect-obsidian-git">Connect Obsidian Git credentials</a></li>
           <li><a href="/blog/shortcuts-automation-ios">Set up Apple Shortcuts</a></li>
           <li><a href="/v/web-homepage-114">View GitSync.md on the App Store</a></li>

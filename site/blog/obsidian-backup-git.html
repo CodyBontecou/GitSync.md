@@ -228,18 +228,18 @@ git commit -m "Roll back Projects to &lt;commit&gt;"</code></pre>
         </ul>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Is Obsidian Sync a backup?</h3>
+        <h3 id="is-obsidian-sync-a-backup">Is Obsidian Sync a backup?</h3>
         <p>Not by Obsidian’s own definition. Its backup page says sync services such as Obsidian Sync are “not designed for backups.” Sync does keep version history, for 1 month on Standard and 12 months on Plus, which helps you restore a note, but it is not a separate copy.</p>
-        <h3>Does iCloud keep old versions of my notes?</h3>
+        <h3 id="does-icloud-keep-old-versions-of-my-notes">Does iCloud keep old versions of my notes?</h3>
         <p>Obsidian’s backup page lists iCloud among the services that sync notes across devices, which is not the same as a backup, and this guide does not rely on iCloud for old versions. Use Git history, File recovery or a separate backup for old versions.</p>
-        <h3>Can I back up Obsidian from my iPhone?</h3>
+        <h3 id="can-i-back-up-obsidian-from-my-iphone">Can I back up Obsidian from my iPhone?</h3>
         <p>Yes, if the phone commits and pushes. In GitSync.md, review the changes, commit and push, then check the commit on the remote. See <a href="/blog/obsidian-git-iphone-ipad">the iPhone and iPad setup</a>.</p>
-        <h3>How do I recover a note I deleted?</h3>
+        <h3 id="how-do-i-recover-a-note-i-deleted">How do I recover a note I deleted?</h3>
         <p>If it was committed, find the deleting commit with <code>git log --diff-filter=D -- &lt;path&gt;</code> and restore from its parent with <code>git restore --source=&lt;commit&gt;^ -- &lt;path&gt;</code>. If it was never committed, try the File recovery plugin on that device.</p>
-        <h3>Is a GitHub backup private?</h3>
+        <h3 id="is-a-github-backup-private">Is a GitHub backup private?</h3>
         <p>GitHub says private repositories are only accessible to you and people you explicitly share access with, but the files are still hosted on GitHub’s servers. Do not store secrets in the vault.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <ul>
             <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>

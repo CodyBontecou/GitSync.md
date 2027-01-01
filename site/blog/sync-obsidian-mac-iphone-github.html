@@ -125,7 +125,7 @@
         <p>Already have your vault on GitHub? Skip to <a href="#iphone">the iPhone steps</a>. For the same Git setup on other desktops, see <a href="/blog/sync-obsidian-github">syncing Obsidian with GitHub on every device</a> or <a href="/blog/sync-obsidian-windows-iphone-github">the Windows and iPhone guide</a>.</p>
 
         <section class="side-note" aria-label="Article notes">
-          <h2>Details checked</h2>
+          <h2 id="details-checked">Details checked</h2>
           <p>Checked on December 13, 2026 against these sources:</p>
           <ul>
             <li>Obsidian: <a href="https://obsidian.md/pricing" target="_blank" rel="noopener">pricing</a> and <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">Sync your notes across devices</a></li>
@@ -150,7 +150,7 @@
           </tbody></table></div>
         <p>Prefer the Git route? <a href="/v/web-homepage-150" target="_blank" rel="noopener">Get GitSync.md for iPhone and iPad →</a></p>
         <p>Working Copy is another iPhone Git app that works for this route; see <a href="/compare/working-copy-alternatives">Working Copy alternatives</a> or the <a href="/compare/best-git-client-ios">best Git clients for iPhone and iPad</a>. All four methods are covered in <a href="/compare/obsidian-sync-alternatives">free alternatives to Obsidian Sync</a>.</p>
-        <h3>Which should you pick?</h3>
+        <h3 id="which-should-you-pick">Which should you pick?</h3>
         <ul>
           <li><strong>Simplest:</strong> Obsidian Sync.</li>
           <li><strong>No cloud at all:</strong> Syncthing, accepting that the iPhone side uses a third-party app and iOS background limits.</li>
@@ -176,13 +176,13 @@
 
         <h2 id="icloud">1. Get the vault out of iCloud on your Mac</h2>
         <p>Obsidian’s help says <a href="https://obsidian.md/help/sync-notes" target="_blank" rel="noopener">not to sync one vault with more than one service</a>. On a Mac there is an easy way to break that rule by accident: if iCloud Drive syncs your Desktop and Documents folders, a vault in <code>~/Documents</code> is already in iCloud, even if you think of it as “Git only”.</p>
-        <h3>Check the setting</h3>
+        <h3 id="check-the-setting">Check the setting</h3>
         <ol>
           <li>Open <strong>System Settings</strong>, click your name at the top of the sidebar, then choose <strong>iCloud</strong> and <strong>Drive</strong>.</li>
           <li>Look for the <strong>Desktop &amp; Documents Folders</strong> switch. If it is on, everything in Desktop and Documents is in iCloud Drive.</li>
         </ol>
         <p>Apple explains <a href="https://support.apple.com/en-us/102651" target="_blank" rel="noopener">what this setting moves and where the folders go when you turn it off</a>. Read that before you switch it off, because it affects all your files in those folders, not just the vault.</p>
-        <h3>Keep the vault somewhere else</h3>
+        <h3 id="keep-the-vault-somewhere-else">Keep the vault somewhere else</h3>
         <p>The simplest fix is to leave the setting alone and keep the vault outside Desktop and Documents, for example <code>~/Obsidian/MyVault</code>. Quit Obsidian, then move the folder:</p>
         <pre tabindex="0" role="region" aria-label="Move the vault out of Documents"><code>mkdir -p ~/Obsidian
 mv ~/Documents/MyVault ~/Obsidian/MyVault</code></pre>
@@ -268,39 +268,39 @@ git push</code></pre>
         <p>GitSync.md also offers optional Background Sync and Apple Shortcuts. Background work is best effort and scheduled by iOS, so keep the manual routine as your baseline. See <a href="/blog/obsidian-git-background-sync-iphone">Background Sync on iPhone</a> and <a href="/blog/shortcuts-automation-ios">Shortcuts automation</a>.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>The vault is still syncing through iCloud</h3>
+        <h3 id="the-vault-is-still-syncing-through-icloud">The vault is still syncing through iCloud</h3>
         <p>Run <code>pwd</code> in the vault folder. If the path contains <code>Documents</code>, <code>Desktop</code> or <code>Mobile Documents</code>, iCloud may still be syncing it. Move it as in step 1. On the iPhone, check that Obsidian’s <strong>Store in iCloud</strong> is off. <a href="/blog/obsidian-icloud-sync">Obsidian iCloud sync problems</a> covers the iCloud side.</p>
-        <h3>Authentication failed</h3>
+        <h3 id="authentication-failed">Authentication failed</h3>
         <p>Git over HTTPS needs a token or a credential helper, not your account password. Run <code>gh auth status</code> to check CLI sign-in. If you use a personal access token on the iPhone, make sure it can read and write that repository; the <a href="/tools/github-token-generator">GitHub token generator</a> explains scopes.</p>
-        <h3>.DS_Store shows up in commits</h3>
+        <h3 id="ds-store-shows-up-in-commits">.DS_Store shows up in commits</h3>
         <p>An ignore rule does not affect files Git already tracks. Remove it from the index once, then commit:</p>
         <pre tabindex="0" role="region" aria-label="Stop tracking .DS_Store"><code>git rm -r --cached --ignore-unmatch .DS_Store
 git commit -m "Stop tracking .DS_Store"</code></pre>
         <p>This only fixes <code>.DS_Store</code> files at the vault root. If they were committed in subfolders, run the same command with the path to each file.</p>
-        <h3>Large attachments</h3>
+        <h3 id="large-attachments">Large attachments</h3>
         <p>Check attachment sizes before the first push. For big images, audio or PDFs, read <a href="/blog/git-lfs-ios">Git LFS on iPhone</a> first.</p>
-        <h3>The vault does not show up in Obsidian on the iPhone</h3>
+        <h3 id="the-vault-does-not-show-up-in-obsidian-on-the-iphone">The vault does not show up in Obsidian on the iPhone</h3>
         <p>Make sure you cloned into On My iPhone → Obsidian, then open the folder as a vault and restart Obsidian. See <a href="/blog/obsidian-vault-location">where Obsidian stores vaults on iPhone</a>.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Can I sync Obsidian between Mac and iPhone for free?</h3>
+        <h3 id="can-i-sync-obsidian-between-mac-and-iphone-for-free">Can I sync Obsidian between Mac and iPhone for free?</h3>
         <p>Mostly. Git and a GitHub account with private repositories are free, but the iPhone app is a one-time $9.99 unlock for GitSync.md (US App Store). Syncthing is free on the Mac, but Möbius Sync is a paid iOS app, so check the current price. Obsidian Sync is a paid subscription, and Self-hosted LiveSync needs a server you run.</p>
-        <h3>Does any method sync automatically in the background on iPhone?</h3>
+        <h3 id="does-any-method-sync-automatically-in-the-background-on">Does any method sync automatically in the background on iPhone?</h3>
         <p>iOS limits background work for every third-party method. Obsidian Sync runs inside the Obsidian app, while Syncthing clients, LiveSync and Git apps depend on when iOS lets them run. GitSync.md Background Sync is best effort; see <a href="/blog/obsidian-git-background-sync-iphone">what automatic Git sync can do on iPhone</a>.</p>
-        <h3>Is it free?</h3>
+        <h3 id="is-it-free">Is it free?</h3>
         <p>Git and a GitHub account with private repositories are free. GitSync.md is free to download, with a one-time $9.99 unlock on iPhone and iPad and no subscription.</p>
-        <h3>Is my vault private?</h3>
+        <h3 id="is-my-vault-private">Is my vault private?</h3>
         <p>A private repository is visible only to people you give access. It is not end-to-end encrypted, and Git history keeps earlier versions of deleted notes.</p>
-        <h3>Can I add an iPad?</h3>
+        <h3 id="can-i-add-an-ipad">Can I add an iPad?</h3>
         <p>Yes. Clone the same repository on the iPad under On My iPad and use the same routine. See <a href="/blog/git-on-ipad">Git on iPad</a>.</p>
-        <h3>Will plugins and themes sync?</h3>
+        <h3 id="will-plugins-and-themes-sync">Will plugins and themes sync?</h3>
         <p>With the .gitignore above, only the two workspace files are excluded, so the rest of <code>.obsidian/</code> is tracked and plugin settings travel with the vault. Some plugins store private data, so review before you push. Mobile-only or desktop-only plugins may not work on both devices. To keep settings per device, add <code>.obsidian/</code> to the .gitignore.</p>
-        <h3>Have an Android phone instead?</h3>
+        <h3 id="have-an-android-phone-instead">Have an Android phone instead?</h3>
         <p>Use the same Git route with GitSync.md from Google Play. See <a href="/blog/sync-obsidian-mac-android-github">Sync Obsidian between a Mac and Android with GitHub</a>.</p>
-        <h3>Can I use GitLab or Codeberg instead?</h3>
+        <h3 id="can-i-use-gitlab-or-codeberg-instead">Can I use GitLab or Codeberg instead?</h3>
         <p>Yes. Git works with any remote. See <a href="/blog/obsidian-gitlab-sync">Obsidian with GitLab</a> and <a href="/blog/obsidian-codeberg-sync">Obsidian with Codeberg</a>.</p>
 
-        <div class="related-card"><h2>Related guides</h2><ul>
+        <div class="related-card"><h2 id="related-guides">Related guides</h2><ul>
           <li><a href="/blog/sync-obsidian-github">Sync Obsidian with GitHub on every device</a></li>
           <li><a href="/blog/sync-obsidian-windows-iphone-github">Sync Obsidian between Windows and iPhone with GitHub</a></li>
           <li>On Linux? <a href="/blog/sync-obsidian-linux-iphone-github">Sync Obsidian between Linux and iPhone with GitHub</a></li>

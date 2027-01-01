@@ -221,7 +221,7 @@
 
         <h2 id="setup">Set up GitSync.md step by step</h2>
         <div class="step-card" data-step="Step 1">
-          <h3>Install and sign in</h3>
+          <h3 id="install-and-sign-in">Install and sign in</h3>
           <p><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Install GitSync.md from Google Play</a>. On the first screen, choose one of these:</p>
           <ul>
             <li><strong>Continue with GitHub</strong> signs in through GitHub in your browser. You can also paste a <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener">personal access token</a>. The app asks for the <code>repo</code> and <code>user:email</code> scopes.</li>
@@ -231,18 +231,18 @@
         </div>
 
         <div class="step-card" data-step="Step 2">
-          <h3>Choose the vault’s device folder</h3>
+          <h3 id="choose-the-vaults-device-folder">Choose the vault’s device folder</h3>
           <p>Before cloning, choose the device folder that new clones go into: <strong>Settings → Save new clones in → Choose a device folder</strong>. For a clone by URL, you can also choose a folder for that clone only, under <strong>Name, branch and folder → Clone location → Choose another folder</strong>. The first time, GitSync.md shows <strong>Allow local folder access</strong>. Tap <strong>Enable access</strong>, turn on <strong>Allow access to manage all files</strong>, and go back.</p>
           <p>Android’s folder picker then opens. Pick or create the folder where your Obsidian vaults live, for example <code>Documents/Obsidian</code>. Tap <strong>Use this folder</strong>, then <strong>Allow</strong>, then <strong>Use for new clones</strong>.</p>
         </div>
 
         <div class="step-card" data-step="Step 3">
-          <h3>Pick the repository and run the free vault check</h3>
+          <h3 id="pick-the-repository-and-run-the-free-vault-check">Pick the repository and run the free vault check</h3>
           <p>Go to <strong>Add a vault → Clone from GitHub</strong> and tap <strong>Clone</strong> next to your vault repository. For another host, use <strong>Test &amp; clone</strong> on the <strong>Any Git host</strong> screen. Before you pay, GitSync.md runs a <strong>Vault check</strong>. It confirms that it can reach the repository and branch. For supported GitHub connections, it can also check write access, size and file count, Git LFS use, and whether there is an <code>.obsidian</code> folder. Only metadata is read and no notes are downloaded. If the repository passes, Full Access is a one-time purchase through Google Play with no subscription. It costs $9.99 in the US, and Google Play shows the price in your currency before you confirm.</p>
         </div>
 
         <div class="step-card" data-step="Step 4">
-          <h3>Clone</h3>
+          <h3 id="clone">Clone</h3>
           <p>Confirm the clone. GitSync.md downloads the files and the full <code>.git</code> history into a new folder inside the folder you chose. Nothing downloads until you confirm.</p>
           <ul>
             <li>A GitHub clone goes into <code>&lt;owner&gt;/&lt;repository&gt;</code>, for example <code>Documents/Obsidian/me/MyVault</code>.</li>
@@ -252,12 +252,12 @@
         </div>
 
         <div class="step-card" data-step="Step 5">
-          <h3>Open the same folder in Obsidian</h3>
+          <h3 id="open-the-same-folder-in-obsidian">Open the same folder in Obsidian</h3>
           <p>In Obsidian’s vault picker, choose <strong>Open folder as vault</strong> and select the cloned folder, for example <code>Documents/Obsidian/me/MyVault</code>. Select the repository root itself, the folder that contains <code>.obsidian</code>, not a parent folder. Obsidian names the vault after that folder. If your <code>.obsidian</code> settings are committed, your themes and plugin settings come with the vault.</p>
         </div>
 
         <div class="step-card" data-step="Already on the phone?">
-          <h3>Link a working copy you already have</h3>
+          <h3 id="link-a-working-copy-you-already-have">Link a working copy you already have</h3>
           <p>If a Git working copy is already in a device folder, for example one you cloned with Termux, don’t clone it again. Use <strong>Add a vault → Find clones on this phone → Scan a device folder</strong>, pick the folder, and tap <strong>Add selected repositories</strong>. Removing an entry from GitSync.md later keeps its files.</p>
         </div>
 
@@ -316,33 +316,33 @@
         <p>Only turn on Background Sync after both directions work by hand.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
-        <h3>Obsidian doesn’t show the notes</h3>
+        <h3 id="obsidian-doesnt-show-the-notes">Obsidian doesn’t show the notes</h3>
         <p>Obsidian is probably open on a different folder. In GitSync.md, check the vault’s folder in <strong>Settings → Save new clones in</strong> (for example <code>Documents / Obsidian / me / MyVault</code>), then open exactly that folder in Obsidian. If the repository has the vault inside a subfolder, open that subfolder instead. If the vault was cloned into app storage, Obsidian can’t open it. Move it under <strong>Settings → Save new clones in → Move a vault you already have</strong>.</p>
-        <h3>The folder picker rejects a cloud folder</h3>
+        <h3 id="the-folder-picker-rejects-a-cloud-folder">The folder picker rejects a cloud folder</h3>
         <p>That is expected. Choose a folder on the phone or an SD card. Google Drive and other cloud document providers can’t hold a Git working copy.</p>
-        <h3>Sign-in or push fails</h3>
+        <h3 id="sign-in-or-push-fails">Sign-in or push fails</h3>
         <p>For GitHub, check that the account or token has access to the repository and that the vault check showed write access. For other hosts, check the token or that the phone’s public key was added to the host, and confirm the SSH host key when asked.</p>
-        <h3>A conflict after editing on two devices</h3>
+        <h3 id="a-conflict-after-editing-on-two-devices">A conflict after editing on two devices</h3>
         <p>Pull before editing on each device. If a conflict happens, keep either version or edit the file by hand in GitSync.md. Don’t force-push to clear it. See <a href="/blog/obsidian-git-merge-conflicts-iphone">the conflict recovery guide</a> for the concepts.</p>
-        <h3>A commit every time you open Obsidian</h3>
+        <h3 id="a-commit-every-time-you-open-obsidian">A commit every time you open Obsidian</h3>
         <p>That is usually <code>.obsidian/workspace.json</code> or <code>workspace-mobile.json</code>. Add them to <code>.gitignore</code> and remove them from tracking once. See <a href="/blog/obsidian-gitignore">the .gitignore guide</a>.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Does the Obsidian Git plugin work on Android?</h3>
+        <h3 id="does-the-obsidian-git-plugin-work-on-android">Does the Obsidian Git plugin work on Android?</h3>
         <p>Yes, with limits. On mobile it uses a JavaScript Git implementation without SSH. Its <a href="https://github.com/Vinzent03/obsidian-git" target="_blank" rel="noopener">README</a> calls mobile support experimental and warns about crashes on larger repositories. For small HTTPS vaults it can be enough.</p>
-        <h3>Do I need Termux?</h3>
+        <h3 id="do-i-need-termux">Do I need Termux?</h3>
         <p>No. Termux works if you want to maintain a shell setup. A native Git client like GitSync.md does the same Git operations without a terminal.</p>
-        <h3>Does it sync in the background?</h3>
+        <h3 id="does-it-sync-in-the-background">Does it sync in the background?</h3>
         <p>Optionally. Background Sync can pull, and if you allow it, commit and push. Android controls when it runs, often every 15 minutes or later, so it is best effort, not real time.</p>
-        <h3>Can I use GitLab, Gitea or self-hosted Git?</h3>
+        <h3 id="can-i-use-gitlab-gitea-or-self-hosted-git">Can I use GitLab, Gitea or self-hosted Git?</h3>
         <p>Yes. Use <strong>Any Git host</strong> with the remote URL and an HTTPS token or an SSH key. For GitLab token scopes, SSH host-key checks and protected-branch errors, see <a href="/blog/obsidian-gitlab-sync">Sync Obsidian with GitLab</a>.</p>
-        <h3>Is GitSync.md the same app as “GitSync”?</h3>
+        <h3 id="is-gitsync-md-the-same-app-as-gitsync">Is GitSync.md the same app as “GitSync”?</h3>
         <p>No. GitSync.md is an independent app by Cody Bontecou. The open-source Android app called “GitSync” is a separate project.</p>
-        <h3>Is the Android app the same as the iPhone app?</h3>
+        <h3 id="is-the-android-app-the-same-as-the-iphone-app">Is the Android app the same as the iPhone app?</h3>
         <p>Not feature for feature. This guide only describes what the Android app does. iPhone-only features, such as Apple Shortcuts, are not part of it. For iPhone and iPad, follow <a href="/blog/obsidian-git-iphone-ipad">the iPhone and iPad guide</a>.</p>
 
         <div class="related-card">
-          <h2>Choose your next step</h2>
+          <h2 id="choose-your-next-step">Choose your next step</h2>
           <p><a href="https://play.google.com/store/apps/details?id=com.bontecou.syncmd" target="_blank" rel="noopener">Get GitSync.md on Google Play →</a></p>
           <ul><li><a href="/blog/sync-obsidian-mac-android-github">Sync Obsidian between a Mac and Android with GitHub</a></li><li><a href="/blog/sync-obsidian-iphone-android">Sync an Obsidian vault between iPhone and Android</a></li><li><a href="/blog/sync-obsidian-github">Set up GitHub sync on your computer and every other device</a></li><li><a href="/blog/clone-github-repository-android">Clone any GitHub repository on Android</a></li><li><a href="/blog/markor-git-sync-android">Use Markor instead? Sync Markor notes with Git on Android</a></li><li><a href="/blog/logseq-git-sync-android">Use Logseq instead? Sync a Logseq graph with Git on Android</a></li><li><a href="/blog/obsidian-gitignore">Keep Obsidian workspace files out of Git</a></li><li><a href="/tools/obsidian-gitignore-generator">Generate a commented .gitignore for your vault</a></li><li><a href="/blog/obsidian-git-merge-conflicts-iphone">Understand and recover from Git conflicts</a></li><li><a href="/compare/obsidian-sync-vs-git">Compare Obsidian Sync and Git</a></li><li><a href="/blog/sync-obsidian-windows-iphone-github">Set up the desktop side with GitHub</a></li></ul>
         </div>

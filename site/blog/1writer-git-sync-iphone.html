@@ -250,13 +250,13 @@
         <p>Ignoring a file doesn't remove one that is already tracked.</p>
 
         <h2 id="troubleshooting">What if something goes wrong?</h2>
-        <h3>1Writer doesn't offer the folder</h3>
+        <h3 id="1writer-doesnt-offer-the-folder">1Writer doesn't offer the folder</h3>
         <p>Check that the clone finished and that the folder is visible under <strong>On My iPhone</strong> in the Files app. Update 1Writer to 2.9.4 or later, the version whose release note adds folders from other apps. If you cloned somewhere else, clone again into a local folder as above.</p>
-        <h3>A file looks stale after a pull</h3>
+        <h3 id="a-file-looks-stale-after-a-pull">A file looks stale after a pull</h3>
         <p>Close and reopen the file in 1Writer.</p>
-        <h3>Push rejected</h3>
+        <h3 id="push-rejected">Push rejected</h3>
         <p>The remote has commits you don't. Pull first, then push. For overlapping edits, see the <a href="/blog/obsidian-git-merge-conflicts-iphone">conflict recovery guide</a> and the <a href="/tools/markdown-diff">Markdown diff tool</a>. Don't force-push to clear the error.</p>
-        <h3>Authentication errors</h3>
+        <h3 id="authentication-errors">Authentication errors</h3>
         <p>Check that the token has write access to the repository and hasn't expired, or that the SSH key is added on the host. See <a href="/blog/obsidian-git-not-working-iphone">Obsidian Git not working on iPhone</a>.</p>
 
         <h2 id="compared">Which options work with 1Writer?</h2>
@@ -272,18 +272,18 @@
         <p>GitSync.md is made by this site. For features and prices, read <a href="/compare/gitsync-vs-working-copy">GitSync.md vs Working Copy</a>, <a href="/compare/working-copy-alternatives">Working Copy alternatives</a> and the <a href="/compare/best-git-client-ios">comparison of Git clients for iPhone and iPad</a>. Other editors are in <a href="/compare/code-editors-ipad-git">code editors for iPad that work with Git</a>, and the same flow for another app is in the <a href="/blog/ia-writer-git-sync-iphone">iA Writer guide</a>.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Does 1Writer support Git?</h3>
+        <h3 id="does-1writer-support-git">Does 1Writer support Git?</h3>
         <p>Not as far as 1Writer's App Store listing or website show. They describe sync with iCloud, Dropbox and WebDAV, not Git. To get Git, use a separate Git client such as GitSync.md and open its folder in 1Writer.</p>
-        <h3>Can 1Writer sync with GitHub?</h3>
+        <h3 id="can-1writer-sync-with-github">Can 1Writer sync with GitHub?</h3>
         <p>Not by itself. Clone the GitHub repository with GitSync.md into a local folder, add that folder in 1Writer, then commit and push from GitSync.md.</p>
-        <h3>Do I still need JavaScript actions?</h3>
+        <h3 id="do-i-still-need-javascript-actions">Do I still need JavaScript actions?</h3>
         <p>Not for basic sync. Older tutorials used 1Writer JavaScript actions. Since 1Writer added support for adding folders from other apps, a Git client's working copy can be opened as a folder directly.</p>
-        <h3>Does this work on iPad?</h3>
+        <h3 id="does-this-work-on-ipad">Does this work on iPad?</h3>
         <p>Yes. 1Writer's listing says it is designed for iPad, and GitSync.md runs on iPadOS 17 or later. Clone into a folder under On My iPad.</p>
-        <h3>Can I use Dropbox and Git together?</h3>
+        <h3 id="can-i-use-dropbox-and-git-together">Can I use Dropbox and Git together?</h3>
         <p>Pick one per folder. 1Writer's Dropbox and WebDAV sync is a separate system, and running it on a Git working copy means two systems move the same files. Keep the Git folder local and use Dropbox for other folders.</p>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <ul>
             <li><a href="/blog/ulysses-git-sync-iphone">Use Ulysses with Git and GitHub on iPhone and iPad</a></li>

@@ -258,23 +258,23 @@
         <p>For prices and features in more depth, see <a href="/compare/working-copy-alternatives">Working Copy alternatives</a> and the <a href="/compare/best-git-client-ios">comparison of Git clients for iPhone and iPad</a>. The same flow for other editors: <a href="/blog/1writer-git-sync-iphone">1Writer</a> and <a href="/blog/ia-writer-git-sync-iphone">iA Writer</a>.</p>
 
         <h2 id="troubleshooting">What if something goes wrong?</h2>
-        <h3>The folder isn't listed in Files</h3>
+        <h3 id="the-folder-isnt-listed-in-files">The folder isn't listed in Files</h3>
         <p>Check that the clone finished and that the folder is under <strong>On My iPhone</strong> or <strong>On My iPad</strong> in the Files app. Ulysses says that if you can't access folders with a certain provider, <a href="https://help.ulysses.app/external-folders">that provider doesn't support these features on iOS</a>. A local folder avoids that question.</p>
-        <h3>Sheets don't appear</h3>
+        <h3 id="sheets-dont-appear">Sheets don't appear</h3>
         <p>Check that <strong>Read and Write Markdown Files</strong> is on for the folder, and that the files really end in <code>.md</code>. Also check that you picked the folder that contains them.</p>
-        <h3>Edits don't show in GitSync.md</h3>
+        <h3 id="edits-dont-show-in-gitsync-md">Edits don't show in GitSync.md</h3>
         <p>You may have added a different folder, or an iCloud copy instead of the clone. Confirm the folder Ulysses uses is the one GitSync.md cloned, then reopen GitSync.md and check the diff.</p>
-        <h3>Push rejected or authentication errors</h3>
+        <h3 id="push-rejected-or-authentication-errors">Push rejected or authentication errors</h3>
         <p>Pull first, then push, and don't force-push. For tokens, see the <a href="/blog/github-personal-access-token">token guide</a>.</p>
 
         <h2 id="faq">FAQ</h2>
-        <h3>Can Ulysses sync with GitHub directly?</h3>
+        <h3 id="can-ulysses-sync-with-github-directly">Can Ulysses sync with GitHub directly?</h3>
         <p>No. Ulysses' help pages describe Git only through a separate Git client (Working Copy), and external folders through Files or Dropbox. Use a Git client such as GitSync.md to clone, commit and push, and open its folder in Ulysses.</p>
-        <h3>Does this work on iPad?</h3>
+        <h3 id="does-this-work-on-ipad">Does this work on iPad?</h3>
         <p>Ulysses' external-folder instructions are written for the iOS library, and the Ulysses help doesn't separate iPhone from iPad. GitSync.md runs on iPadOS 17 or later. We did not test Ulysses on an iPad here.</p>
-        <h3>Does Markdown XL survive in a Git repository?</h3>
+        <h3 id="does-markdown-xl-survive-in-a-git-repository">Does Markdown XL survive in a Git repository?</h3>
         <p>Not in Markdown files. Per Ulysses, Markdown XL tags (Comments, Annotations, Highlight) are not available in Markdown files; Ulysses files support them, but those are not plain .md files that Git and GitHub can use.</p>
-        <h3>Is this free?</h3>
+        <h3 id="is-this-free">Is this free?</h3>
         <p>GitSync.md is free to download, with a one-time $9.99 unlock on the US App Store and no subscription. Ulysses is a separate app; see its own page for pricing, which we don't quote here.</p>
 
         <h2 id="sources">Sources</h2>
@@ -286,7 +286,7 @@
           <li><a href="https://workingcopy.app/">Working Copy</a></li>
         </ul>
 
-        <h2>Related guides</h2>
+        <h2 id="related-guides">Related guides</h2>
         <div class="related-card">
           <ul>
             <li><a href="/blog/1writer-git-sync-iphone">Use 1Writer with Git and GitHub on iPhone and iPad</a></li>
