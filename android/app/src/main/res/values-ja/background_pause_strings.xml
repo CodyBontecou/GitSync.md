@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">自動同期を一時停止しました</string>
+    <string name="background_paused_detail">前回の自動同期中にGitSync.mdが予期せず終了したため、自動同期を一時停止しました。保管庫を手動でプルして原因を確認し、自動同期を再開するかBackground Syncをオフにしてください。</string>
+    <string name="background_paused_resume">自動同期を再開</string>
+    <string name="background_paused_turn_off">Background Syncをオフにする</string>
+</resources>

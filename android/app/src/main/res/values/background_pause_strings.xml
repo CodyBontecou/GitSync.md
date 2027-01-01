@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Automatic sync paused after the app died during an automatic run (#577). Same wording as iOS. -->
+    <string name="background_paused">Automatic sync paused</string>
+    <string name="background_paused_detail">GitSync.md stopped unexpectedly during the last automatic sync, so automatic sync is paused. Pull a vault yourself to see what went wrong, then resume automatic sync or turn off Background Sync.</string>
+    <string name="background_paused_resume">Resume Automatic Sync</string>
+    <string name="background_paused_turn_off">Turn Off Background Sync</string>
+</resources>

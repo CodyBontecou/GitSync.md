@@ -57,6 +57,14 @@ class BackgroundSyncRunnerTest {
         assertEquals(BackgroundHealthKind.UP_TO_DATE, health.kind); assertEquals(incoming, head(bare)); assertEquals("Private draft", File(root, "note.md").readText())
         assertEquals(100, health.transferredAt); assertEquals(200, health.succeededAt)
     }
+    @Test fun onlyTheGitWorkOfAnIncludedVaultIsReportedInFlight() = runBlocking<Unit> {
+        state = state.copy(pull = true); val incoming = commit(seed, "Incoming"); publish(); val before = head(); val steps = mutableListOf<String>()
+        val watched = BackgroundSyncRunner(actions, { listOf(target) }, { state }, { conditions }, { _, _, _ -> }, inFlight = { path, work ->
+            steps += "start $path"; assertEquals(before, head()); work(); assertEquals(incoming, head()); steps += "end"
+        })
+        val online = conditions; conditions = BackgroundConditions(false, false, false); watched.run(); assertTrue("A deferred vault does no Git work", steps.isEmpty())
+        conditions = online; watched.run(); assertEquals(listOf("start ${root.path}", "end"), steps)
+    }
     @Test fun pushOnlyCommitsAndPublishesOnceAndRetryDoesNotCreateAnotherCommit() = runBlocking<Unit> {
         state = state.copy(push = true); val before = head(); File(root, "note.md").writeText("Approved automatic draft")
         val first = runner.run().single().health

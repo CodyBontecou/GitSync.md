@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Automatyczna synchronizacja wstrzymana</string>
+    <string name="background_paused_detail">GitSync.md nieoczekiwanie przestał działać podczas ostatniej automatycznej synchronizacji, więc automatyczna synchronizacja jest wstrzymana. Wykonaj samodzielnie pull sejfu, aby zobaczyć, co poszło nie tak, a potem wznów automatyczną synchronizację lub wyłącz Background Sync.</string>
+    <string name="background_paused_resume">Wznów automatyczną synchronizację</string>
+    <string name="background_paused_turn_off">Wyłącz Background Sync</string>
+</resources>

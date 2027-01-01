@@ -55,9 +55,11 @@ class BackgroundSyncBackend(val store: BackgroundSyncStore, private val catalog:
     }
     private fun BackgroundPolicy.with(wifiOnly: Boolean?, externalPowerOnly: Boolean?) =
         copy(wifiOnly = wifiOnly ?: this.wifiOnly, externalPowerOnly = externalPowerOnly ?: this.externalPowerOnly)
-    suspend fun run() = flight.withLock {
+    /** One automatic pass. Does nothing while automatic sync is paused after a crash. */
+    suspend fun run(): List<BackgroundRunResult> = flight.withLock {
+        if (store.guard.pause() != null) return@withLock emptyList()
         BackgroundSyncRunner(actions, catalog::snapshot, store::read, conditions, store::record,
-            connectionRevision = { connectionRevision(it, accountBinding(it.target.path)) }).run()
+            connectionRevision = { connectionRevision(it, accountBinding(it.target.path)) }, inFlight = store.guard::during).run()
     }
     companion object {
         fun connectionRevision(plan: RepositoryActionPlan, account: String): String = java.security.MessageDigest.getInstance("SHA-256")

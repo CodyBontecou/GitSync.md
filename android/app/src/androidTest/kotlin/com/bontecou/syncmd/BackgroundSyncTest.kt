@@ -63,7 +63,7 @@ class BackgroundSyncTest {
     }
     @After fun cleanup() {
         compose.runOnIdle { shown.value = null; models.forEach { ViewModelStore().apply { put("fixture", it); clear() } } }
-        workspace.deleteRecursively(); listOf("sync_md_prefs", "background_sync", "background_runs", "background_sync_globals").forEach { app.deleteSharedPreferences(prefix + it) }
+        workspace.deleteRecursively(); listOf("sync_md_prefs", "background_sync", "background_runs", "background_sync_globals", "background_sync_guard").forEach { app.deleteSharedPreferences(prefix + it) }
     }
     private fun commit(folder: File, text: String) = Git.open(folder).use { git ->
         File(folder, "note.md").writeText(text); git.add().addFilepattern(".").call()
@@ -224,6 +224,46 @@ class BackgroundSyncTest {
         }
         backend.exclude(media, store.read().generation)
         assertNotNull(BackgroundSyncJobs.periodicConstraints(store.read()).requiredNetworkRequest)
+    }
+    /** What a process that died during an automatic run leaves for the next start. */
+    private fun crashDuringRun() {
+        store.guard.begin(root.path)
+        assertNotNull(store.guard.processStarted({ PreviousExit.Reason(android.app.ApplicationExitInfo.REASON_CRASH) }) { store.read().active })
+    }
+    private fun worker() = TestListenableWorkerBuilder.from(host, BackgroundSyncWorker::class.java).setWorkerFactory(object : WorkerFactory() {
+        override fun createWorker(context: Context, name: String, parameters: WorkerParameters): ListenableWorker? =
+            if (name == BackgroundSyncWorker::class.java.name) BackgroundSyncWorker(context, parameters, backend) else null
+    }).build()
+    @Test fun aCrashPausesAutomaticRunsUntilResumedAndKeepsSettingsAndManualSync() = runBlocking<Unit> {
+        include(wifi = true); backend.modes(true, false, store.read().generation)
+        val incoming = commit(seed, "Waits for resume"); publish(); val before = head(); val settings = store.read()
+        crashDuringRun()
+        assertEquals(ListenableWorker.Result.success(), worker().doWork())
+        assertEquals("A paused pass must not touch the vault", before, head()); assertEquals(settings, store.read())
+        assertTrue(BackgroundRunHistory(host).runs().isEmpty())
+        val model = model()
+        compose.onNodeWithTag("background-paused").assertIsDisplayed(); compose.onNodeWithTag("background-run").assertIsNotEnabled()
+        // Manual sync still works.
+        val catalog = PullAllCatalog(host); val target = catalog.snapshot().single()
+        val actions = RepositoryActionRunner(LocalDiffRepository(), LocalPullRepository(), LocalRemoteRepository(), { "Fixture" to "fixture@example.invalid" }, catalog::requireCurrent, credentialRevision = { revision })
+        assertEquals(RepositoryActionOutcome.PULLED, actions.run(actions.review(target), RepositoryAction.PULL) {}.outcome); assertEquals(incoming, head())
+        assertNotNull(store.guard.pause())
+        compose.onNodeWithTag("background-resume").performClick(); ready(model)
+        compose.onAllNodesWithTag("background-paused").assertCountEquals(0); compose.onNodeWithTag("background-run").assertIsEnabled()
+        assertNull(store.guard.pause()); assertEquals(1, schedules); assertEquals("Resuming runs a pass now", 1, requests); assertEquals(settings, store.read())
+        val next = commit(seed, "After resume"); publish()
+        assertEquals(ListenableWorker.Result.success(), worker().doWork()); assertEquals(next, head())
+        assertTrue("A finished run leaves no marker", host.getSharedPreferences("background_sync_guard", 0).all.isEmpty())
+    }
+    @Test fun turningBackgroundSyncOffLiftsThePause() = runBlocking<Unit> {
+        include(); backend.modes(true, false, store.read().generation); crashDuringRun()
+        backend.conditions(true, null, store.read().generation); assertNotNull("Other settings keep the pause", store.guard.pause())
+        backend.modes(false, false, store.read().generation); assertNull(store.guard.pause())
+    }
+    @Test fun theSystemsOwnExitRecordDecidesForThisProcess() {
+        val marker = AutomaticRunMarker(root.path, System.currentTimeMillis(), android.os.Process.myPid(), BuildConfig.VERSION_CODE, 0)
+        // This process is alive, so it has no exit record after the marker.
+        assertEquals(if (android.os.Build.VERSION.SDK_INT >= 30) PreviousExit.Unrecorded else PreviousExit.Unsupported, AutomaticSyncGuard.previousExit(app, marker))
     }
     @Test fun corruptSettingsFailClosedAndOnlyTheirExactConfirmedVersionCanBeReset() = runBlocking<Unit> {
         include(); val before = head(); val prefs = host.getSharedPreferences("background_sync", 0)
