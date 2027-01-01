@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="one">%1$d फ़ाइल बदली</item>
+        <item quantity="other">%1$d फ़ाइलें बदलीं</item>
+    </plurals>
+    <string name="commit_files_from">%1$s से</string>
+    <string name="commit_files_loading">बदली गई फ़ाइलें लोड हो रही हैं…</string>
+    <string name="commit_files_failed">बदली गई फ़ाइलें लोड नहीं हो सकीं।</string>
+</resources>

@@ -1,0 +1,26 @@
+# Issue #573, Android: tapping a commit in History lists the files it changed under its details, with the count,
+# an A/M/D/R badge (spoken as Added, Modified, Deleted, Renamed) and "from <old path>" for a rename.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only fixture
+# link syncmd://qa-fixture/commit-files (debug/QaFixtures.kt) is state setup, not navigation.
+# Side effects: replaces the debug app's sample workspace.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/commit-files
+  - await: { visible: { id: vault-tab-history }, timeout: 30000 }
+  - tap: { id: vault-tab-history }
+  - await: { visible: { text: Reorganise notes }, timeout: 15000 }
+  - assert: { hidden: { id: commit-files-count } }
+  - tap: { text: Reorganise notes }
+  - await: { visible: { text: 4 files changed }, timeout: 15000 }
+  - assert: { visible: { text: café-日記.md } }
+  - assert: { visible: { text: old-inbox.md } }
+  - assert: { visible: { text: from ideas/draft.md } }
+  - echo: Closing the commit takes its files away again
+  - tap: { text: Reorganise notes }
+  - await: { hidden: { text: 4 files changed }, timeout: 10000 }

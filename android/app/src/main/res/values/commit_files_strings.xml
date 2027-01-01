@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The files listed under an expanded commit in History (#573). -->
+    <plurals name="commit_files_changed">
+        <item quantity="one">%1$d file changed</item>
+        <item quantity="other">%1$d files changed</item>
+    </plurals>
+    <string name="commit_files_from">from %1$s</string>
+    <string name="commit_files_loading">Loading changed files…</string>
+    <string name="commit_files_failed">Couldn’t load the changed files.</string>
+</resources>

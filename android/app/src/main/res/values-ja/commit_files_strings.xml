@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="other">%1$d 個のファイルを変更</item>
+    </plurals>
+    <string name="commit_files_from">%1$s から</string>
+    <string name="commit_files_loading">変更されたファイルを読み込み中…</string>
+    <string name="commit_files_failed">変更されたファイルを読み込めませんでした。</string>
+</resources>

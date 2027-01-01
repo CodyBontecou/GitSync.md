@@ -29,6 +29,10 @@ import java.io.File
  *   and `projects/`, which has another Git repository inside. Marks onboarding finished and opens the
  *   sample vault.
  *
+ * - `commit-files` (issue #573, .argent/e2e/issue573-android-commit-files.yaml): the sample vault with a
+ *   commit that adds, edits, deletes and renames files, then one that adds 400 notes. Marks onboarding
+ *   finished and opens the sample vault.
+ *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
  *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
@@ -207,6 +211,15 @@ object QaFixtures {
                 File(vault, "archive/old/draft.md").writeText("# Never committed\n")
                 File(vault, "archive/.hidden").writeText("hidden\n")
                 File(vault, "projects/app/.git").mkdirs()
+                openSample.value = true
+            }
+            "commit-files" -> {
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
+                com.bontecou.syncmd.services.git.SampleQaFixtures.commitFileChanges(File(workspace, "sample-repository"))
                 openSample.value = true
             }
             "demo-home" -> {

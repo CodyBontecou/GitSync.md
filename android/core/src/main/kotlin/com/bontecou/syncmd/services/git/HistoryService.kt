@@ -1,6 +1,7 @@
 package com.bontecou.syncmd.services.git
 
 import com.bontecou.syncmd.data.models.Commit
+import com.bontecou.syncmd.data.models.CommitFileChange
 import com.bontecou.syncmd.data.models.RevertResult
 import com.bontecou.syncmd.data.models.RevertStrategy
 import com.bontecou.syncmd.data.models.Stash
@@ -26,6 +27,13 @@ class HistoryService(private val historyRepository: HistoryRepository) {
      */
     suspend fun getCommit(repoPath: String, commitHash: String): Result<Commit> {
         return historyRepository.getCommit(repoPath, commitHash)
+    }
+
+    /**
+     * Get the files a commit changed compared with its first parent
+     */
+    suspend fun getCommitFiles(repoPath: String, commitHash: String): Result<List<CommitFileChange>> {
+        return historyRepository.getCommitFiles(repoPath, commitHash)
     }
 
     /**
