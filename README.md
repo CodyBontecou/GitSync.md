@@ -149,6 +149,14 @@ Parameters: `repo` (required, vault folder name), `message` (optional, commit me
 
 All success callbacks also receive `action=…&status=ok`; error callbacks receive `action=…&status=error&message=<localized error>`. Errors preserve completed-work metadata when applicable: an updated pull that later needs attention includes `sha` and `updated=true`, a saved-but-unpublished commit includes `sha` and `commit_saved=true`, and sync errors include `pull_updated`. Push staging tolerates external-editor rename/copy+delete timing by retrying staging passes before committing.
 
+On Android, `sync-all` pulls every vault, commits its local changes with `message`, then pushes:
+
+```
+syncmd://x-callback-url/sync-all[?message=<commit-message>&x-success=<url>&x-error=<url>]
+```
+
+It takes no `repo`. Both callbacks receive only the counts `synced`, `unchanged` and `attention`; a vault that needs attention (such as one with conflicts) is skipped while the others continue, and makes the reply an error. The link opens a review and runs nothing until you allow it. To run without asking each time, create an authorized link or approve the launcher shortcut in Settings → Widget & launcher shortcuts → Sync all.
+
 ### Shortcuts / App Intents
 
 For automations that should not request an app switch (e.g. "When Obsidian closes → push"), use the native intents instead of the URL scheme. When iOS runs them, they return results to Shortcuts:
