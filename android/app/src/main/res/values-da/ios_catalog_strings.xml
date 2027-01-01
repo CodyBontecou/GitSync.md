@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"kun på Wi-Fi under opladning"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"kun under opladning"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"kun på Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Kører %1$s, som alle inkluderede vaults."</string>
+    <string name="settings_m3_bg_conditions_apply">"Kører %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Forbind"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Kunne ikke synkronisere"</string>
     <string name="settings_m3_bg_include_cd">"Inkluder %1$s i Background Sync"</string>

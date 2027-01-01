@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"endast på Wi-Fi medan den laddas"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"endast medan den laddas"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"endast på Wi-Fi"</string>
-    <string name="settings_m3_bg_conditions_apply">"Körs %1$s, precis som alla inkluderade valv."</string>
+    <string name="settings_m3_bg_conditions_apply">"Körs %1$s."</string>
     <string name="settings_m3_bg_connect" formatted="false">"Anslut"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"Kunde inte synkronisera"</string>
     <string name="settings_m3_bg_include_cd">"Inkludera %1$s i Background Sync"</string>

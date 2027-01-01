@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">La actividad en segundo plano está restringida</string>
+    <string name="background_blocked_restricted_detail">Android no ejecutará las sincronizaciones programadas de GitSync.md en segundo plano. Abre los ajustes de batería de la app y permite el uso en segundo plano. Hasta entonces, las bóvedas solo se actualizan mientras la app está abierta.</string>
+    <string name="background_blocked_battery_saver">Ahorro de batería está activado</string>
+    <string name="background_blocked_battery_saver_detail">Android retrasa el trabajo en segundo plano mientras Ahorro de batería está activado, así que las sincronizaciones programadas pueden ejecutarse más tarde o esperar a que abras la app.</string>
+    <string name="background_blocked_data_saver">Ahorro de datos está activado</string>
+    <string name="background_blocked_data_saver_detail">Android bloquea los datos en segundo plano con datos móviles y otras conexiones de uso medido, así que las sincronizaciones programadas esperan a una red Wi-Fi sin límite de datos o a que abras la app. Puedes permitir datos sin restricciones para GitSync.md.</string>
+    <string name="background_blocked_open_settings">Abrir ajustes</string>
+</resources>

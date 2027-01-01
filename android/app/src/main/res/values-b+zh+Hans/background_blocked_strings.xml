@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">后台活动受限</string>
+    <string name="background_blocked_restricted_detail">Android 不会在后台为 GitSync.md 运行计划的同步。请打开该应用的电池设置并允许后台使用。在此之前，仓库仅在应用打开时更新。</string>
+    <string name="background_blocked_battery_saver">省电模式已开启</string>
+    <string name="background_blocked_battery_saver_detail">省电模式开启时，Android 会推迟后台工作，因此计划的同步可能会延迟，或等到你打开应用时才运行。</string>
+    <string name="background_blocked_data_saver">流量节省程序已开启</string>
+    <string name="background_blocked_data_saver_detail">Android 会在移动数据和其他按流量计费的网络上阻止后台数据，因此计划的同步会等待不按流量计费的 Wi-Fi，或等到你打开应用。你可以允许 GitSync.md 不受限制地使用数据。</string>
+    <string name="background_blocked_open_settings">打开设置</string>
+</resources>

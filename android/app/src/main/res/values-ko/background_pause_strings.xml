@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">자동 동기화 일시 정지됨</string>
+    <string name="background_paused_detail">마지막 자동 동기화 중에 GitSync.md가 예기치 않게 종료되어 자동 동기화를 일시 정지했습니다. 보관함을 직접 Pull해서 무엇이 잘못되었는지 확인한 다음 자동 동기화를 재개하거나 Background Sync를 끄세요.</string>
+    <string name="background_paused_resume">자동 동기화 재개</string>
+    <string name="background_paused_turn_off">Background Sync 끄기</string>
+</resources>

@@ -48,6 +48,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.triStateToggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -87,6 +88,7 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -103,6 +105,7 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.state.ToggleableState
 import com.bontecou.syncmd.debug.qaResourceIds
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -661,10 +664,13 @@ fun M3SettingsRow(
     destructive: Boolean = false,
     divider: Boolean = false,
     enabled: Boolean = true,
+    mixed: Boolean = false,
     trailing: (@Composable RowScope.() -> Unit)? = null,
 ) {
     val c = M3.colors
     val interaction = when {
+        mixed && onCheckedChange != null ->
+            Modifier.triStateToggleable(ToggleableState.Indeterminate, enabled = enabled, role = Role.Switch, onClick = { onCheckedChange(true) })
         checked != null && onCheckedChange != null ->
             Modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onCheckedChange)
         onClick != null -> Modifier.clickable(enabled = enabled, role = Role.Button, onClick = onClick)
@@ -691,7 +697,7 @@ fun M3SettingsRow(
             maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 150.dp),
         )
         if (trailing != null) CompositionLocalProvider(LocalContentColor provides c.onVar) { trailing() }
-        if (checked != null) M3Switch(checked, onCheckedChange = null, enabled = enabled)
+        if (checked != null) M3Switch(checked, onCheckedChange = null, enabled = enabled, mixed = mixed)
         if (chevron) M3Chevron()
     }
 }
@@ -768,10 +774,11 @@ fun M3Switch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     contentDescription: String? = null,
+    mixed: Boolean = false,
 ) {
     val c = M3.colors
     val thumb by animateDpAsState(if (checked) 24.dp else 16.dp, label = "thumb")
-    val start by animateDpAsState(if (checked) 24.dp else 6.dp, label = "thumb_offset")
+    val start by animateDpAsState(if (mixed) 18.dp else if (checked) 24.dp else 6.dp, label = "thumb_offset")
     val shape = RoundedCornerShape(16.dp)
     Box(
         modifier
@@ -784,7 +791,8 @@ fun M3Switch(
                 else Modifier
             )
             .then(if (contentDescription != null) Modifier.semantics { this.contentDescription = contentDescription } else Modifier)
-            .alpha(if (enabled) 1f else 0.38f),
+            // Always a layer: alpha(1f) adds none, and dropping it when a switch becomes enabled left the track undrawn.
+            .graphicsLayer(alpha = if (enabled) 1f else 0.38f),
         contentAlignment = Alignment.CenterStart,
     ) {
         Box(Modifier.offset(x = start).size(thumb).background(if (checked) c.onPrimary else c.outline, CircleShape))

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Sinkronisasi otomatis dijeda</string>
+    <string name="background_paused_detail">GitSync.md berhenti secara tak terduga saat sinkronisasi otomatis terakhir, jadi sinkronisasi otomatis dijeda. Lakukan pull pada vault sendiri untuk melihat apa yang salah, lalu lanjutkan sinkronisasi otomatis atau matikan Background Sync.</string>
+    <string name="background_paused_resume">Lanjutkan sinkronisasi otomatis</string>
+    <string name="background_paused_turn_off">Matikan Background Sync</string>
+</resources>

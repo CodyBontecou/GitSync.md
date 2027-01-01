@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"充電中のみWi-Fiで"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"充電中のみ"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"Wi-Fiのみ"</string>
-    <string name="settings_m3_bg_conditions_apply">"対象のすべての保管庫と同様に %1$s を実行します。"</string>
+    <string name="settings_m3_bg_conditions_apply">"実行条件: %1$s"</string>
     <string name="settings_m3_bg_connect" formatted="false">"接続"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"同期できませんでした"</string>
     <string name="settings_m3_bg_include_cd">"%1$s を Background Sync に含める"</string>

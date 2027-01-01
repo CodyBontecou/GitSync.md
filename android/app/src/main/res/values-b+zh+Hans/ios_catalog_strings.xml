@@ -1715,7 +1715,7 @@
     <string name="settings_m3_bg_cond_both" formatted="false">"仅在充电时通过 Wi-Fi"</string>
     <string name="settings_m3_bg_cond_charging" formatted="false">"仅在充电时"</string>
     <string name="settings_m3_bg_cond_wifi" formatted="false">"仅在 Wi-Fi 上"</string>
-    <string name="settings_m3_bg_conditions_apply">"运行 %1$s，像每个包含的保险库一样。"</string>
+    <string name="settings_m3_bg_conditions_apply">"运行条件：%1$s。"</string>
     <string name="settings_m3_bg_connect" formatted="false">"连接"</string>
     <string name="settings_m3_bg_failed_short" formatted="false">"无法同步"</string>
     <string name="settings_m3_bg_include_cd">"将 %1$s 包含在 Background Sync 中"</string>

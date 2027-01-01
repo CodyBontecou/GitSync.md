@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">自動同步已暫停</string>
+    <string name="background_paused_detail">GitSync.md 在上一次自動同步時意外停止，因此自動同步已暫停。請手動拉取一個儲存庫查看出了什麼問題，然後恢復自動同步或關閉 Background Sync。</string>
+    <string name="background_paused_resume">恢復自動同步</string>
+    <string name="background_paused_turn_off">關閉 Background Sync</string>
+</resources>

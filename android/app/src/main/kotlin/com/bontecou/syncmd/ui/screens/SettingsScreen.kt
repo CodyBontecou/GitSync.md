@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bontecou.syncmd.BuildConfig
 import com.bontecou.syncmd.R
+import com.bontecou.syncmd.background.BackgroundSyncBlocker
 import com.bontecou.syncmd.localization.AppLanguages
 import com.bontecou.syncmd.localization.AppLocales
 import com.bontecou.syncmd.storage.RepositoryLocations
@@ -76,6 +77,10 @@ import com.bontecou.syncmd.ui.viewmodels.SettingsViewModel
 /** Live values shown at the end of the settings rows. */
 private data class SettingsSummary(
     val backgroundVaults: Int? = null,
+    /** Automatic sync is paused after a crash; the row opens the screen that resumes it. */
+    val backgroundPaused: Boolean = false,
+    /** The system setting that holds Background Sync back while it's on. */
+    val backgroundBlocker: BackgroundSyncBlocker? = null,
     val pushOn: Boolean = false,
     val shortcuts: Int = 0,
     val cloneFolder: String = "",
@@ -175,6 +180,7 @@ fun SettingsScreen(
     val loginHandle = githubUser?.login ?: cachedLogin
     val cloneFolder = remember(context) { runCatching { RepositoryLocations(context).summary().path }.getOrNull() }
     val accountAuthor = cachedName ?: githubUser?.name ?: cachedLogin
+    val blocker = rememberBackgroundSyncBlocker()
     val backgroundVaults = backgroundState?.let { if (it.configuration.active) it.includedCount else null }
 
     fun open(intent: android.content.Intent) {
@@ -187,6 +193,8 @@ fun SettingsScreen(
         account = if (isLoggedIn) SettingsAccount(displayName, loginHandle) else null,
         summary = SettingsSummary(
             backgroundVaults = backgroundVaults,
+            backgroundPaused = backgroundState?.pause != null,
+            backgroundBlocker = blocker.takeIf { backgroundState?.configuration?.active == true },
             pushOn = pushState?.enabled == true,
             shortcuts = shortcutState?.shortcutItems?.count { it.record.enabled } ?: 0,
             cloneFolder = folderCrumbs(cloneFolder),
@@ -206,7 +214,7 @@ fun SettingsScreen(
             account = onManageAccounts,
             login = onNavigateToLogin,
             signOut = { githubViewModel.prepareSignOut(sessionRevision) },
-            backgroundSync = { if (backgroundState != null && !backgroundState.configuration.active) onUpgrade() else onBackgroundSync() },
+            backgroundSync = { if (backgroundState != null && !backgroundState.configuration.active && backgroundState.pause == null) onUpgrade() else onBackgroundSync() },
             pushSync = onPushSync,
             shortcuts = onShortcuts,
             storage = onManageStorage,
@@ -273,7 +281,8 @@ private fun SettingsContent(account: SettingsAccount?, summary: SettingsSummary,
             M3Group(stringResource(R.string.settings_m3_group_sync)) {
                 M3SettingsRow(stringResource(R.string.settings_m3_background_sync), Modifier.testTag("settings-background-sync"),
                     icon = R.drawable.ic_m3_sync, onClick = actions.backgroundSync,
-                    value = summary.backgroundVaults?.let { stringResource(R.string.settings_m3_background_on, it) } ?: stringResource(R.string.settings_m3_off))
+                    subtitle = if (summary.backgroundPaused) stringResource(R.string.background_paused) else summary.backgroundBlocker?.let { stringResource(it.title) },
+                    value = if (summary.backgroundPaused) null else summary.backgroundVaults?.let { stringResource(R.string.settings_m3_background_on, it) } ?: stringResource(R.string.settings_m3_off))
                 M3SettingsRow(stringResource(R.string.settings_m3_push_sync), Modifier.testTag("settings-push-sync"), icon = R.drawable.ic_m3_notifications,
                     value = stringResource(if (summary.pushOn) R.string.settings_m3_on else R.string.settings_m3_off), onClick = actions.pushSync, divider = true)
                 M3SettingsRow(stringResource(R.string.settings_m3_shortcuts), Modifier.testTag("settings-shortcuts"), icon = R.drawable.ic_m3_shortcut,

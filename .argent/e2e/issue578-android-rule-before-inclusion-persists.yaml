@@ -1,0 +1,39 @@
+# Issue #578, Android: "Wi-Fi only" turned on in Vault settings before the vault is included in Background Sync is still
+# on after the app is stopped and started again, and the vault is still not included.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. Works on a fresh install
+# and after earlier runs: the debug-only link syncmd://qa-fixture/demo-home?rules=0 (debug/QaFixtures.kt) finishes
+# onboarding, opens the app-owned sample vault and clears Background Sync, so the vault was never included.
+# The open-url step is state setup, not navigation.
+# Side effects: replaces the debug app's saved vault list with the sample vault and resets its Background Sync settings.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home?rules=0
+  - await: { visible: { id: vault-settings }, timeout: 30000 }
+  - await: { idle: true }
+  - tap: { id: vault-settings }
+  - echo: The vault isn't included and neither rule is on
+  - await: { visible: { id: vault-wifi-only, checked: false }, timeout: 15000 }
+  - assert: { visible: { id: vault-charging-only, checked: false } }
+  - assert: { visible: { id: vault-include, checked: false } }
+  - echo: Turn on Wi-Fi only
+  - tap: { id: vault-wifi-only }
+  - await: { visible: { id: vault-wifi-only, checked: true }, timeout: 10000 }
+  - await: { idle: true }
+  - echo: Stop and start the app again, keeping its data
+  - launch: com.bontecou.syncmd.debug
+  - await: { visible: { text: Sample repository }, timeout: 30000 }
+  - await: { idle: true }
+  - tap: { text: Sample repository }
+  - await: { visible: { id: vault-settings }, timeout: 20000 }
+  - await: { idle: true }
+  - tap: { id: vault-settings }
+  - echo: The rule is still on, and the vault is still not included
+  - await: { visible: { id: vault-wifi-only, checked: true }, timeout: 15000 }
+  - assert: { visible: { id: vault-charging-only, checked: false } }
+  - assert: { visible: { id: vault-include, checked: false } }

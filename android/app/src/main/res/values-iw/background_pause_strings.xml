@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">הסנכרון האוטומטי מושהה</string>
+    <string name="background_paused_detail">GitSync.md נעצר באופן בלתי צפוי במהלך הסנכרון האוטומטי האחרון, ולכן הסנכרון האוטומטי מושהה. בצעו pull לכספת בעצמכם כדי לראות מה השתבש, ולאחר מכן חדשו את הסנכרון האוטומטי או כבו את Background Sync.</string>
+    <string name="background_paused_resume">חידוש סנכרון אוטומטי</string>
+    <string name="background_paused_turn_off">כיבוי Background Sync</string>
+</resources>

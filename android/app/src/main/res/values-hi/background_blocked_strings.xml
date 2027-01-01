@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">बैकग्राउंड गतिविधि प्रतिबंधित है</string>
+    <string name="background_blocked_restricted_detail">Android बैकग्राउंड में GitSync.md के शेड्यूल किए गए सिंक नहीं चलाएगा। ऐप की बैटरी सेटिंग खोलें और बैकग्राउंड में इस्तेमाल की अनुमति दें। तब तक वॉल्ट केवल ऐप खुला रहने पर अपडेट होंगे।</string>
+    <string name="background_blocked_battery_saver">बैटरी सेवर चालू है</string>
+    <string name="background_blocked_battery_saver_detail">बैटरी सेवर चालू रहने पर Android बैकग्राउंड के काम में देरी करता है, इसलिए शेड्यूल किए गए सिंक देर से चल सकते हैं या आपके ऐप खोलने तक रुक सकते हैं।</string>
+    <string name="background_blocked_data_saver">डेटा सेवर चालू है</string>
+    <string name="background_blocked_data_saver_detail">Android मोबाइल डेटा और अन्य मीटर वाले कनेक्शन पर बैकग्राउंड डेटा रोकता है, इसलिए शेड्यूल किए गए सिंक बिना मीटर वाले Wi-Fi का या आपके ऐप खोलने का इंतज़ार करते हैं। आप GitSync.md के लिए बिना पाबंदी डेटा की अनुमति दे सकते हैं।</string>
+    <string name="background_blocked_open_settings">सेटिंग खोलें</string>
+</resources>

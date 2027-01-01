@@ -308,6 +308,8 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
         }
     }
 
+    com.bontecou.syncmd.ui.screens.AutomaticSyncPausedNotice(backgroundSync)
+
     LaunchedEffect(registeredRepositories, pushSyncState.enabled) {
         if (pushSyncState.enabled) com.bontecou.syncmd.push.PushSyncJobs.maintain(context)
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.bontecou.syncmd.background.BackgroundSyncJobs.schedule(context) }

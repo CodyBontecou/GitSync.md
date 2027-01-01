@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_m3_vault_wifi_only">Vain Wi-Fi</string>
+    <string name="settings_m3_vault_charging_only">Vain ladattaessa</string>
+    <string name="settings_m3_bg_mixed">Käytössä joissakin holveissa</string>
+</resources>

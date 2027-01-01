@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Hoạt động trong nền bị hạn chế</string>
+    <string name="background_blocked_restricted_detail">Android sẽ không chạy các lần đồng bộ theo lịch của GitSync.md trong nền. Hãy mở cài đặt pin của ứng dụng và cho phép sử dụng trong nền. Cho đến lúc đó, các kho chỉ cập nhật khi ứng dụng đang mở.</string>
+    <string name="background_blocked_battery_saver">Trình tiết kiệm pin đang bật</string>
+    <string name="background_blocked_battery_saver_detail">Android trì hoãn công việc trong nền khi Trình tiết kiệm pin đang bật, nên các lần đồng bộ theo lịch có thể chạy muộn hoặc chờ đến khi bạn mở ứng dụng.</string>
+    <string name="background_blocked_data_saver">Trình tiết kiệm dữ liệu đang bật</string>
+    <string name="background_blocked_data_saver_detail">Android chặn dữ liệu nền khi dùng dữ liệu di động và các kết nối có đo lượng dữ liệu khác, nên các lần đồng bộ theo lịch sẽ chờ Wi-Fi không đo lượng dữ liệu hoặc đến khi bạn mở ứng dụng. Bạn có thể cho phép GitSync.md dùng dữ liệu không hạn chế.</string>
+    <string name="background_blocked_open_settings">Mở cài đặt</string>
+</resources>

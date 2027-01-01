@@ -116,11 +116,13 @@ class PushSyncBackend(val store: PushStateStore, private val api: PushRelayApi, 
         ok(api.post("github-app/unlink", JSONObject().put("deviceSecret", state.secret).put("installationID", id).toString()))
         authorize(state.generation); return status(state.generation)
     }
-    suspend fun reconcile(id: String, explicit: Boolean = false): List<PushHintResult> {
+    /** [inFlight] wraps each vault's Git work; only automatic pulls need it. */
+    suspend fun reconcile(id: String, explicit: Boolean = false,
+        inFlight: suspend (String, suspend () -> Unit) -> Unit = { _, work -> work() }): List<PushHintResult> {
         val event = store.event(id) ?: error("Expired notification")
         if (event.finished && !explicit) return emptyList()
         authorize(event.generation)
-        val results = PushHintRunner(actions, catalog::snapshot).run(event.hint) { authorize(event.generation) }
+        val results = PushHintRunner(actions, catalog::snapshot, inFlight = inFlight).run(event.hint) { authorize(event.generation) }
         // Push-hint pulls (background or a notification tap) count toward the review prompt but never show it.
         if (results.any { it.result.outcome in com.bontecou.syncmd.review.syncedOutcomes }) com.bontecou.syncmd.review.ReviewPrompts.shared?.countSuccess()
         if (results.none { it.result.outcome == RepositoryActionOutcome.FAILED }) store.finish(id, event.generation)
