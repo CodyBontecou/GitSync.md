@@ -51,6 +51,16 @@ class LfsTrackingTest {
         LocalDiffRepository().stageFile(root.path, name).getOrThrow()
         GitLfs.open(root).use { git -> assertThat(LfsPointer.parse(git.repository.open(git.repository.readDirCache().getEntry(name).objectId).bytes)).isNotNull() }
     }
+    @Test fun `exact path choice works for a name whose only special character is a space`() = runBlocking {
+        val root = root()
+        File(root, "My File.pdf").writeText("Chosen PDF"); File(root, "My.pdf").writeText("Sibling")
+        val review = LfsTracking(); review.decide(review.plan(root.path), setOf("My File.pdf"), true)
+        val gitCheck = ProcessBuilder("git", "-C", root.path, "check-attr", "filter", "--", "My File.pdf", "My.pdf").redirectErrorStream(true).start()
+        val attributes = gitCheck.inputStream.bufferedReader().readText(); check(gitCheck.waitFor() == 0)
+        assertThat(attributes).contains("My File.pdf: filter: lfs")
+        assertThat(attributes).contains("My.pdf: filter: unspecified")
+        assertThat(review.plan(root.path).candidates.map { it.path }).containsExactly("My.pdf"); Unit
+    }
     @Test fun `changed reviewed file leaves attributes and index untouched`() = runBlocking {
         val root = root(); val pdf = File(root, "guide.pdf"); pdf.writeText("First draft")
         val review = LfsTracking(); val plan = review.plan(root.path)
