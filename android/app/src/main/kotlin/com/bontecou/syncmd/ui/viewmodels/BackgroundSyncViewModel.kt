@@ -66,7 +66,7 @@ class BackgroundSyncViewModel(val backend: BackgroundSyncBackend, private val re
     /** "Only when": sets one condition for every vault. The other, null, stays as each vault has it. */
     fun conditions(wifiOnly: Boolean? = null, chargingOnly: Boolean? = null) = launch {
         withContext(Dispatchers.IO) {
-            defaults?.run { val last = read(backend.store); save(last.copy(wifiOnly ?: last.wifiOnly, chargingOnly ?: last.chargingOnly)) }
+            defaults?.setGlobal(wifiOnly, chargingOnly, backend.store)
             val configuration = backend.store.read()
             if (configuration.policies.isNotEmpty()) backend.conditions(wifiOnly, chargingOnly, configuration.generation)
         }
@@ -86,7 +86,7 @@ class BackgroundSyncViewModel(val backend: BackgroundSyncBackend, private val re
     fun dismissReview() { mutable.value = mutable.value.copy(review = null) }
     fun include(wifiOnly: Boolean, powerOnly: Boolean) = launch {
         val plan = requireNotNull(mutable.value.review); val generation = mutable.value.reviewGeneration
-        withContext(Dispatchers.IO) { backend.include(plan, generation, wifiOnly, powerOnly) }
+        withContext(Dispatchers.IO) { backend.include(plan, generation, wifiOnly, powerOnly); defaults?.clearChoice(plan.target.path) }
         mutable.value = mutable.value.copy(review = null); reschedule(); load()
     }
     fun exclude(row: Row) = launch {

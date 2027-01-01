@@ -3,5 +3,4 @@
     <string name="settings_m3_vault_wifi_only">僅 Wi-Fi</string>
     <string name="settings_m3_vault_charging_only">僅在充電時</string>
     <string name="settings_m3_bg_mixed">部分保險庫已開啟</string>
-    <string name="settings_m3_vault_rules_locked">請先包含此保險庫</string>
 </resources>

@@ -3,5 +3,4 @@
     <string name="settings_m3_vault_wifi_only">Wi-Fi만</string>
     <string name="settings_m3_vault_charging_only">충전 중에만</string>
     <string name="settings_m3_bg_mixed">일부 보관함에서 켜짐</string>
-    <string name="settings_m3_vault_rules_locked">먼저 이 보관함을 포함하세요</string>
 </resources>

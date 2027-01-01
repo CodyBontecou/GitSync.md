@@ -34,6 +34,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bontecou.syncmd.R
+import com.bontecou.syncmd.background.BackgroundConditionDefaults
 import com.bontecou.syncmd.services.background.BackgroundHealth
 import com.bontecou.syncmd.services.background.BackgroundHealthKind
 import com.bontecou.syncmd.storage.collectPreference
@@ -111,7 +112,7 @@ fun VaultSettingsScreen(path: String, settings: SettingsViewModel, actions: Vaul
                     Text(it, Modifier.padding(top = 6.dp), style = M3Type.meta.copy(textDirection = TextDirection.Ltr), color = M3.colors.onVar)
                 }
             }
-            Text(stringResource(R.string.settings_m3_bg_conditions_apply, conditionsLabel(state.rules)), Modifier.padding(top = 10.dp).testTag("vault-include-rules"))
+            state.rules?.let { Text(stringResource(R.string.settings_m3_bg_conditions_apply, conditionsLabel(it)), Modifier.padding(top = 10.dp).testTag("vault-include-rules")) }
         }) {
             M3DialogAction(stringResource(android.R.string.cancel), model::dismissReview, enabled = !state.busy)
             M3DialogAction(stringResource(R.string.background_include), model::include, Modifier.testTag("vault-include-confirm"), filled = true, enabled = !state.busy)
@@ -166,12 +167,11 @@ private fun VaultSettingsContent(repository: SavedRepository?, path: String, sub
                     subtitle = binding?.let { stringResource(R.string.settings_m3_vault_include_sub, it.first, it.second, it.third) }
                         ?: stringResource(R.string.settings_m3_vault_include_review),
                     checked = included, onCheckedChange = onIncluded, enabled = !state.busy)
-                val rulesEnabled = state.rulesEditable == true && !state.busy
-                val rulesHint = if (state.rulesEditable == false) stringResource(R.string.settings_m3_vault_rules_locked) else null
+                val rulesEnabled = state.rules != null && !state.busy
                 M3SettingsRow(stringResource(R.string.settings_m3_vault_wifi_only), Modifier.testTag("vault-wifi-only"), icon = R.drawable.ic_m3_wifi,
-                    subtitle = rulesHint, checked = state.rules.wifiOnly, onCheckedChange = onWifiOnly, enabled = rulesEnabled, divider = true)
+                    checked = state.rules?.wifiOnly == true, onCheckedChange = onWifiOnly, enabled = rulesEnabled, divider = true)
                 M3SettingsRow(stringResource(R.string.settings_m3_vault_charging_only), Modifier.testTag("vault-charging-only"), icon = R.drawable.ic_m3_battery,
-                    subtitle = rulesHint, checked = state.rules.chargingOnly, onCheckedChange = onChargingOnly, enabled = rulesEnabled, divider = true)
+                    checked = state.rules?.chargingOnly == true, onCheckedChange = onChargingOnly, enabled = rulesEnabled, divider = true)
             }
             M3Group(stringResource(R.string.settings_m3_vault_group)) {
                 M3SettingsRow(stringResource(R.string.settings_m3_vault_pin), Modifier.testTag("vault-pin"), checked = pinned, onCheckedChange = onPinned,
@@ -237,12 +237,12 @@ private fun Stat(value: String, label: String, ink: androidx.compose.ui.graphics
     VaultSettingsContent(SavedRepository("VoxVault", "/storage/emulated/0/Documents/Obsidian/VoxVault", managedStorage = true),
         "/storage/emulated/0/Documents/Obsidian/VoxVault", androidx.compose.ui.res.stringResource(com.bontecou.syncmd.R.string.ui_codybontecou_voxvault_b16a3db8),
         VaultSettingsViewModel.State(health = VaultSettingsViewModel.Health(412, 48_000_000, 0,
-            BackgroundHealth(BackgroundHealthKind.UP_TO_DATE, attemptedAt = System.currentTimeMillis() - 14 * 60_000)), binding = Triple("main", "origin", "main"), rulesEditable = true),
+            BackgroundHealth(BackgroundHealthKind.UP_TO_DATE, attemptedAt = System.currentTimeMillis() - 14 * 60_000)), binding = Triple("main", "origin", "main"), rules = BackgroundConditionDefaults.Values(true, false)),
         true, true, "VoxVault", {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 }
 
 @Preview(name = "16 · Vault settings · dark", heightDp = 915)
 @Composable private fun VaultSettingsDarkPreview() = SyncMdTheme(darkTheme = true) {
     VaultSettingsContent(null, "/storage/emulated/0/Documents/Obsidian/VoxVault", androidx.compose.ui.res.stringResource(com.bontecou.syncmd.R.string.ui_codybontecou_voxvault_b16a3db8),
-        VaultSettingsViewModel.State(health = VaultSettingsViewModel.Health(412, 0, 2, null), rulesEditable = false), false, false, "VoxVault", {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+        VaultSettingsViewModel.State(health = VaultSettingsViewModel.Health(412, 0, 2, null), rules = BackgroundConditionDefaults.Values(false, false)), false, false, "VoxVault", {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 }

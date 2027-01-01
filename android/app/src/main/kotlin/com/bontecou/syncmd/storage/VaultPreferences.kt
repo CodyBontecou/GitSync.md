@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
+import com.bontecou.syncmd.background.BackgroundConditionDefaults
 import com.bontecou.syncmd.background.BackgroundSyncBackend
 import com.bontecou.syncmd.background.BackgroundSyncJobs
 import com.bontecou.syncmd.services.automation.RepositoryActionPlan
@@ -56,7 +57,7 @@ interface VaultBackgroundInclusion {
     suspend fun review(repositoryId: String): RepositoryActionPlan
     suspend fun include(plan: RepositoryActionPlan, wifiOnly: Boolean?, externalPowerOnly: Boolean?)
     suspend fun exclude(repositoryId: String)
-    /** Changes a vault's own Wi-Fi/charging rules; null leaves that rule as it is. */
+    /** Changes a vault's own Wi-Fi/charging rules, included or not; null leaves that rule as it is. */
     suspend fun setConditions(repositoryId: String, wifiOnly: Boolean?, externalPowerOnly: Boolean?)
 }
 
@@ -111,7 +112,7 @@ class VaultPreferences(
 
     suspend fun excludeFromBackgroundSync(repositoryId: String) = background.exclude(repositoryId)
 
-    /** One vault's own Wi-Fi/charging rules; null leaves that rule as it is. The vault must have been included before. */
+    /** One vault's own Wi-Fi/charging rules; null leaves that rule as it is. Before the first inclusion the choice is kept for it. */
     suspend fun setBackgroundConditions(repositoryId: String, wifiOnly: Boolean? = null, externalPowerOnly: Boolean? = null) =
         background.setConditions(repositoryId, wifiOnly, externalPowerOnly)
 
@@ -186,6 +187,7 @@ class VaultPreferences(
             val previous = configuration.policies[plan.target.path]
             backend.include(plan, configuration.generation, wifiOnly ?: previous?.wifiOnly ?: false,
                 externalPowerOnly ?: previous?.externalPowerOnly ?: false)
+            BackgroundConditionDefaults(context).clearChoice(plan.target.path)
             BackgroundSyncJobs.preferencesChanged(context)
         }
         override suspend fun exclude(repositoryId: String) = withContext(Dispatchers.IO) {
@@ -197,8 +199,10 @@ class VaultPreferences(
         }
         override suspend fun setConditions(repositoryId: String, wifiOnly: Boolean?, externalPowerOnly: Boolean?) = withContext(Dispatchers.IO) {
             val configuration = backend.store.read()
-            backend.vaultConditions(repositoryId, wifiOnly, externalPowerOnly, configuration.generation)
-            if (configuration.policies[repositoryId]?.included == true) BackgroundSyncJobs.preferencesChanged(context)
+            val policy = configuration.policies[repositoryId]
+            if (policy == null) BackgroundConditionDefaults(context).choose(repositoryId, wifiOnly, externalPowerOnly)
+            else backend.vaultConditions(repositoryId, wifiOnly, externalPowerOnly, configuration.generation)
+            if (policy?.included == true) BackgroundSyncJobs.preferencesChanged(context)
         }
     }
 }

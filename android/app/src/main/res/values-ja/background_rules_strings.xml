@@ -3,5 +3,4 @@
     <string name="settings_m3_vault_wifi_only">Wi-Fi のみ</string>
     <string name="settings_m3_vault_charging_only">充電中のみ</string>
     <string name="settings_m3_bg_mixed">一部の保管庫でオン</string>
-    <string name="settings_m3_vault_rules_locked">先にこの保管庫を対象に含めてください</string>
 </resources>

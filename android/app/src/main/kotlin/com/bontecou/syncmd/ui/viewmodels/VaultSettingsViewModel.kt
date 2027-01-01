@@ -43,10 +43,8 @@ class VaultSettingsViewModel @Inject constructor(@ApplicationContext private val
     }
     /** [binding] is "branch main, tracking origin/main" for the Background Sync subtitle. */
     data class State(val path: String = "", val health: Health = Health(), val binding: Triple<String, String, String>? = null,
-        /** This vault's Wi-Fi and charging rules, or the ones it would start with. */
-        val rules: BackgroundConditionDefaults.Values = BackgroundConditionDefaults.Values(false, false),
-        /** The rules live in the vault's Background Sync policy, which its first inclusion creates. Null until loaded. */
-        val rulesEditable: Boolean? = null,
+        /** This vault's Wi-Fi and charging rules, or the ones it will start with. Null until loaded, or while the settings can't be read. */
+        val rules: BackgroundConditionDefaults.Values? = null,
         val review: RepositoryActionPlan? = null, val busy: Boolean = false, val error: UiText? = null)
     private val mutable = MutableStateFlow(State())
     val state = mutable.asStateFlow()
@@ -70,7 +68,7 @@ class VaultSettingsViewModel @Inject constructor(@ApplicationContext private val
                     runCatching { background.read().policies[path] to BackgroundConditionDefaults(context).forVault(path, background) }.getOrDefault(null to null)
                 }
                 mutable.value = mutable.value.copy(health = mutable.value.health.copy(errors7d = errors, lastCheck = policy?.health?.takeIf { it.attemptedAt > 0 }),
-                    rules = rules ?: mutable.value.rules, rulesEditable = policy != null,
+                    rules = rules,
                     binding = policy?.let { Triple(it.branch, it.remote, it.upstream) } ?: mutable.value.binding)
             }
         }
@@ -81,19 +79,23 @@ class VaultSettingsViewModel @Inject constructor(@ApplicationContext private val
         val path = mutable.value.path
         if (on) {
             val plan = preferences.reviewBackgroundSync(path)
-            val rules = withContext(Dispatchers.IO) { BackgroundConditionDefaults(context).forVault(path, background) }
-            mutable.value = mutable.value.copy(review = plan, rules = rules, binding = Triple(plan.branch.orEmpty(), plan.remote.orEmpty(), plan.remoteBranch.orEmpty()))
+            reloadRules()
+            mutable.value = mutable.value.copy(review = plan, binding = Triple(plan.branch.orEmpty(), plan.remote.orEmpty(), plan.remoteBranch.orEmpty()))
         } else preferences.excludeFromBackgroundSync(path)
     }
     fun include() = run {
         val plan = mutable.value.review ?: return@run
-        val rules = mutable.value.rules
+        val rules = requireNotNull(mutable.value.rules)
         preferences.includeInBackgroundSync(plan, rules.wifiOnly, rules.chargingOnly)
         mutable.value = mutable.value.copy(review = null)
     }
     fun dismissReview() { mutable.value = mutable.value.copy(review = null) }
-    fun setWifiOnly(on: Boolean) = run { preferences.setBackgroundConditions(mutable.value.path, wifiOnly = on) }
-    fun setChargingOnly(on: Boolean) = run { preferences.setBackgroundConditions(mutable.value.path, externalPowerOnly = on) }
+    fun setWifiOnly(on: Boolean) = run { preferences.setBackgroundConditions(mutable.value.path, wifiOnly = on); reloadRules() }
+    fun setChargingOnly(on: Boolean) = run { preferences.setBackgroundConditions(mutable.value.path, externalPowerOnly = on); reloadRules() }
+    private suspend fun reloadRules() {
+        val rules = withContext(Dispatchers.IO) { BackgroundConditionDefaults(context).forVault(mutable.value.path, background) }
+        mutable.value = mutable.value.copy(rules = rules)
+    }
     fun setPinned(on: Boolean) = run { withContext(Dispatchers.IO) { preferences.setPinned(mutable.value.path, on) } }
     fun setDisplayName(name: String) = run { withContext(Dispatchers.IO) { preferences.setDisplayName(mutable.value.path, name) } }
     fun clearError() { mutable.value = mutable.value.copy(error = null) }

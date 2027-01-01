@@ -3,5 +3,4 @@
     <string name="settings_m3_vault_wifi_only">Wi-Fi בלבד</string>
     <string name="settings_m3_vault_charging_only">רק בזמן טעינה</string>
     <string name="settings_m3_bg_mixed">פועל בחלק מהכספות</string>
-    <string name="settings_m3_vault_rules_locked">יש לכלול קודם את הכספת הזו</string>
 </resources>

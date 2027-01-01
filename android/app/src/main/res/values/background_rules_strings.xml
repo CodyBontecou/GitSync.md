@@ -4,5 +4,4 @@
     <string name="settings_m3_vault_wifi_only">Wi-Fi only</string>
     <string name="settings_m3_vault_charging_only">Only while charging</string>
     <string name="settings_m3_bg_mixed">On for some vaults</string>
-    <string name="settings_m3_vault_rules_locked">Include this vault first</string>
 </resources>

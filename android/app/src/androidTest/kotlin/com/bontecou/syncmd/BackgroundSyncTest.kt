@@ -180,20 +180,35 @@ class BackgroundSyncTest {
                     com.bontecou.syncmd.diagnostics.AppDiagnostics(File(workspace, "diagnostics")), store)
                 owner.put("vault", model); model.open(root.path)
             }
-            fun rules(editable: Boolean, wifi: Boolean, power: Boolean) = compose.waitUntil(10_000) {
-                model.state.value.run { !busy && rulesEditable == editable && rules == BackgroundConditionDefaults.Values(wifi, power) }
+            fun rules(wifi: Boolean, power: Boolean) = compose.waitUntil(10_000) {
+                model.state.value.run { !busy && rules == BackgroundConditionDefaults.Values(wifi, power) }
             }
-            rules(editable = false, wifi = false, power = false)
-            include(); val media = addSecondVault(wifi = false); rules(editable = true, wifi = false, power = false)
-            compose.runOnIdle { model.setWifiOnly(true) }; rules(editable = true, wifi = true, power = false)
-            compose.runOnIdle { model.setChargingOnly(true) }; rules(editable = true, wifi = true, power = true)
+            rules(wifi = false, power = false)
+            // Picked before the first inclusion, as on iOS: nothing is included yet, and the inclusion starts with it.
+            compose.runOnIdle { model.setWifiOnly(true) }; rules(wifi = true, power = false)
+            assertNull(model.state.value.error); assertTrue(store.read().policies.isEmpty())
+            assertEquals(BackgroundConditionDefaults.Values(true, false), BackgroundConditionDefaults(host).forVault(root.path, store))
+            compose.runOnIdle { model.setIncluded(true) }; compose.waitUntil(10_000) { model.state.value.review != null && !model.state.value.busy }
+            compose.runOnIdle { model.include() }; compose.waitUntil(10_000) { !model.state.value.busy && store.read().policies[root.path]?.included == true }
+            store.read().policies.getValue(root.path).let { assertTrue(it.wifiOnly); assertFalse(it.externalPowerOnly) }
+            compose.runOnIdle { model.setWifiOnly(false) }; rules(wifi = false, power = false)
+            val media = addSecondVault(wifi = false)
+            compose.runOnIdle { model.setWifiOnly(true) }; rules(wifi = true, power = false)
+            compose.runOnIdle { model.setChargingOnly(true) }; rules(wifi = true, power = true)
             assertNull(model.state.value.error)
             store.read().policies.getValue(media).let { assertFalse(it.wifiOnly); assertFalse(it.externalPowerOnly) }
             // Excluding and changing a rule keeps the vault excluded.
             compose.runOnIdle { model.setIncluded(false) }; compose.waitUntil(10_000) { !model.state.value.busy && store.read().policies.getValue(root.path).included.not() }
-            compose.runOnIdle { model.setWifiOnly(false) }; rules(editable = true, wifi = false, power = true)
+            compose.runOnIdle { model.setWifiOnly(false) }; rules(wifi = false, power = true)
             assertFalse(store.read().policies.getValue(root.path).included)
         } finally { compose.runOnIdle { owner.clear() } }
+    }
+    @Test fun theGlobalSwitchReplacesARulePickedBeforeTheFirstInclusion() {
+        val defaults = BackgroundConditionDefaults(host)
+        defaults.choose(root.path, true, true)
+        assertEquals(BackgroundConditionDefaults.Values(true, true), defaults.forVault(root.path, store))
+        val model = model(); compose.runOnIdle { model.conditions(wifiOnly = false) }; ready(model)
+        assertEquals(BackgroundConditionDefaults.Values(false, true), defaults.forVault(root.path, store))
     }
     @Test fun periodicWorkWaitsForWifiOrChargingOnlyWhenEveryIncludedVaultDoes() = runBlocking<Unit> {
         include(wifi = true, power = true); backend.modes(true, false, store.read().generation)

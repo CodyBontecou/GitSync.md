@@ -113,12 +113,38 @@ class BackgroundConditionDefaults(context: Context) {
         Values(included.any { it.wifiOnly }, included.any { it.externalPowerOnly }).also(::save)
     }
 
-    /** What the vault at [path] runs with: its own rules, else what every included vault shares, else the last global choice. */
+    /** A global switch: null leaves that rule alone. It sets every vault, so it also replaces choices saved by [choose]. */
+    fun setGlobal(wifiOnly: Boolean?, chargingOnly: Boolean?, store: BackgroundSyncStore) {
+        val last = read(store)
+        val replaced = prefs.all.keys.filter { (wifiOnly != null && it.startsWith(WIFI)) || (chargingOnly != null && it.startsWith(POWER)) }
+        val edit = prefs.edit(); replaced.forEach(edit::remove)
+        check(edit.commit()) { app.getString(R.string.l10n_save_conditions) }
+        save(Values(wifiOnly ?: last.wifiOnly, chargingOnly ?: last.chargingOnly))
+    }
+
+    /** A rule picked in Vault settings before the vault's first inclusion, when it has no policy to keep it in yet. */
+    fun choose(path: String, wifiOnly: Boolean?, chargingOnly: Boolean?) {
+        val edit = prefs.edit()
+        wifiOnly?.let { edit.putBoolean(WIFI + path, it) }; chargingOnly?.let { edit.putBoolean(POWER + path, it) }
+        check(edit.commit()) { app.getString(R.string.l10n_save_conditions) }
+    }
+
+    /** The vault's policy holds its rules from now on. */
+    fun clearChoice(path: String) { prefs.edit().remove(WIFI + path).remove(POWER + path).apply() }
+
+    private fun chosen(key: String): Boolean? = if (prefs.contains(key)) prefs.getBoolean(key, false) else null
+
+    /**
+     * What the vault at [path] runs with: its own rules (or the ones picked before its first inclusion), else what
+     * every included vault shares, else the last global choice.
+     */
     fun forVault(path: String, store: BackgroundSyncStore): Values {
         val configuration = store.read(); val own = configuration.policies[path]; val last = read(store)
-        return Values(own?.wifiOnly ?: configuration.shared { it.wifiOnly } ?: last.wifiOnly,
-            own?.externalPowerOnly ?: configuration.shared { it.externalPowerOnly } ?: last.chargingOnly)
+        return Values(own?.wifiOnly ?: chosen(WIFI + path) ?: configuration.shared { it.wifiOnly } ?: last.wifiOnly,
+            own?.externalPowerOnly ?: chosen(POWER + path) ?: configuration.shared { it.externalPowerOnly } ?: last.chargingOnly)
     }
+
+    private companion object { const val WIFI = "wifi:"; const val POWER = "power:" }
 }
 
 /** Runs [BackgroundSyncBackend.run] and records the pass in [BackgroundRunHistory]. */
