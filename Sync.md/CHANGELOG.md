@@ -9,6 +9,19 @@ release straight under `## [X.Y.Z]`. The app shows a version only once it runs t
 so notes can land before the release. The date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when
 convenient. CI (scripts/check_changelog_versions.py) requires an entry for the current version.
 
+## [3.0.10] - 2027-01-01
+
+### Added
+- On Android, you can now set Wi-Fi only and Only while charging for each vault's Background Sync.
+- On Android, you can now delete a folder and everything in it, after a confirmation that shows how many items it holds.
+- On Android, Background Sync now tells you when Battery Saver, Data Saver or a background restriction is holding it back, with a button to the right settings.
+- If the Android app crashes during an automatic sync, it now pauses automatic sync, tells you the next time you open it, and lets you resume with a tap.
+
+### Fixed
+- File history on iPhone and iPad now lists the individual commits that came in through a merge.
+- On Android, choosing Git LFS or regular Git for a file now works when its name contains spaces.
+- Garbled characters in some Turkish and Tamil text on iPhone and iPad are gone.
+
 ## [3.0.9] - 2026-12-30
 
 ### Added
