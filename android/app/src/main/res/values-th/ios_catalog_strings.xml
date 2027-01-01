@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"กำลังรอ Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"ปิด"</string>
     <string name="settings_m3_on" formatted="false">"เปิด"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"การพุชบน GitHub จะกระตุ้นแอปภายในไม่กี่วินาที"</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"พูลทันทีด้วย Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"fast-forward เท่านั้น สิ่งผิดปกติจะรอคุณ"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull ในเบื้องหลัง"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"ปิดโดยค่าเริ่มต้น คุณเลือกได้ว่า vault ใดจะเผยแพร่"</string>

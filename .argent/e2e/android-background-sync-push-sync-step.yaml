@@ -1,0 +1,93 @@
+# Turning on Background Sync with a GitHub vault and no Push Sync connection offers the Push Sync
+# step. "Not now" continues to Background Sync, which stays on, and Push Sync stays off.
+#
+# Prerequisites: the DEBUG build (com.bontecou.syncmd.debug) on an Android EMULATOR, English locale,
+# network access to github.com, Background Sync and Push Sync off. Do not run it on a phone whose
+# debug app has real vaults: the fixture link `syncmd://qa-fixture/demo-home` resets the vault list.
+#
+# Side effects: clones the public repository octocat/Hello-World into the app's storage and leaves it
+# there. Background Sync is turned off again at the end. Nothing is sent to the Push Sync relay.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home
+  - await:
+      visible:
+        id: vault-title
+      timeout: 20000
+  - await:
+      idle: true
+  - tap:
+      text: Back
+  - tap:
+      id: home-add-vault
+  - await:
+      idle: true
+  - type:
+      into:
+        id: add-url
+      text: https://github.com/octocat/Hello-World.git
+  - tap:
+      id: remote-clone
+  - await:
+      visible:
+        id: open-settings
+      timeout: 60000
+  - tap:
+      id: open-settings
+  - await:
+      visible:
+        id: settings-title
+      timeout: 10000
+  - scroll-to:
+      target:
+        id: settings-background-sync
+      direction: down
+  - tap:
+      id: settings-background-sync
+  - await:
+      visible:
+        id: upgrade-screen
+      timeout: 15000
+  - await:
+      idle: true
+  - tap:
+      id: upgrade-turn-on
+  - await:
+      visible:
+        id: push-setup-connect
+      timeout: 15000
+  - tap:
+      id: push-setup-skip
+  - await:
+      visible:
+        id: background-pull
+        checked: true
+      timeout: 15000
+  - scroll-to:
+      target:
+        id: background-push-sync
+      direction: down
+  - assert:
+      visible:
+        text: Connect
+        id: background-push-sync
+shutdown:
+  - when:
+      visible:
+        id: background-pull
+        checked: true
+    steps:
+      - tap:
+          id: background-pull
+          checked: true
+      - await:
+          visible:
+            id: background-pull
+            checked: false
+          timeout: 10000

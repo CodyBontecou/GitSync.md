@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Várakozás a Obsidian-ra"</string>
     <string name="settings_m3_off" formatted="false">"ki"</string>
     <string name="settings_m3_on" formatted="false">"be"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Egy GitHub push másodperceken belül jelez az alkalmazásnak."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Azonnali lehúzások Push Sync használatával"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Csak fast-forward. Minden szokatlan Önre vár."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull a háttérben"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Alapból kikapcsolva. Ön választja ki, mely széfek tesznek közzé."</string>

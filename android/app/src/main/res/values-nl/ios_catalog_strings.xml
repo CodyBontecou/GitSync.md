@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Wachten op Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"uit"</string>
     <string name="settings_m3_on" formatted="false">"aan"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Een GitHub-push geeft de app binnen enkele seconden een seintje."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Directe pulls met Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Alleen fast-forward. Alles wat ongewoon is, wacht op u."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pullen op de achtergrond"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Standaard uit. U kiest welke kluizen publiceren."</string>

@@ -24,7 +24,9 @@ class PushSyncViewModel(val backend: PushSyncBackend, private val browser: (Stri
         { PushSyncJobs.maintain(context) }, { PushSyncJobs.cancelEvents(context) })
     data class State(val ready: Boolean = false, val busy: Boolean = false, val enabled: Boolean = false, val configured: Boolean = false,
         val allowed: Boolean = true, val registeredAt: Long = 0, val installations: List<PushInstallation> = emptyList(), val connectionsChecked: Boolean = false, val error: String? = null,
-        val pulling: Boolean = false, val checked: Int? = null, val updated: Int = 0, val attention: Int = 0, val results: List<PushHintResult> = emptyList())
+        val pulling: Boolean = false, val checked: Int? = null, val updated: Int = 0, val attention: Int = 0, val results: List<PushHintResult> = emptyList()) {
+        val connected get() = enabled && installations.isNotEmpty()
+    }
     private val mutable = MutableStateFlow(State()); val state = mutable.asStateFlow()
     private var job: Job? = null; private var callbackID: String? = null; private var tapID: String? = null
     init { run { refresh(false) } }
@@ -64,6 +66,26 @@ class PushSyncViewModel(val backend: PushSyncBackend, private val browser: (Stri
         if (!value) { cancelEvents(); mutable.value = mutable.value.copy(installations = emptyList(), connectionsChecked = false) }
         refresh(false); schedule()
         refreshRemote()
+    }
+    /** One tap for both halves of setup, once notifications are allowed: consent, then GitHub in the browser. */
+    fun enableAndLink() = run {
+        if (!withContext(Dispatchers.IO) { backend.store.read() }.enabled) {
+            withContext(Dispatchers.IO) { backend.enable() }
+            refresh(false); schedule()
+        }
+        val url = withContext(Dispatchers.IO) { backend.beginLink() }; browser(url)
+    }
+    /**
+     * Whether turning on Background Sync should be followed by the Push Sync step: this build has push,
+     * GitHub isn't connected yet and there is a GitHub vault. A vault busy for too long skips the step.
+     */
+    suspend fun shouldOfferSetup(): Boolean {
+        if (!backend.configured() || mutable.value.connected) return false
+        return withTimeoutOrNull(2_000) {
+            withContext(Dispatchers.IO) {
+                try { backend.hasGitHubVault() } catch (cancelled: CancellationException) { throw cancelled } catch (_: Exception) { false }
+            }
+        } ?: false
     }
     fun link() = run { val url = withContext(Dispatchers.IO) { backend.beginLink() }; browser(url) }
     fun linkExisting(account: String) = run { val url = withContext(Dispatchers.IO) { backend.beginLink(account) }; browser(url) }
