@@ -98,6 +98,8 @@ object QaFixtures {
             }
             "remote-only-branch", "remote-only-branch-dirty" -> {
                 // Issue #443: sample vault with a remote-only branch (dirty: plus an uncommitted edit).
+                // Clears the saved "Push right after": the issue #460 flows commit and push from the sheet.
+                com.bontecou.syncmd.storage.CommitSheetPreferences.reset(context)
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
                     .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
                 guideChanged.value += 1
@@ -125,9 +127,16 @@ object QaFixtures {
                 // Issue #459: sample vault with two changes, a new daily/2026-11-01.md and an edited README.md.
                 // `merge=1` leaves .git/MERGE_HEAD, `layout=split` forces the split-screen board and
                 // `pause=<ms>` shortens the auto-commit pause. Nothing persists the layout or the pause.
+                // `second=1` also rebuilds "Second vault" with one uncommitted change and lists it on Home.
+                // Clears the commit sheet's saved "Push right after", as on a fresh install (issue #581).
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
                     .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
                 guideChanged.value += 1
+                com.bontecou.syncmd.storage.CommitSheetPreferences.reset(context)
+                if (data?.getQueryParameter("second") == "1") {
+                    File(context.filesDir, SECOND_WORKSPACE).deleteRecursively()
+                    addSecondVault(context)
+                }
                 val workspace = File(context.filesDir, "sample-workspace")
                 com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), false)
                 val vault = File(workspace, "sample-repository")
@@ -176,17 +185,8 @@ object QaFixtures {
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
                     .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
                 guideChanged.value += 1
-                val prefs = context.getSharedPreferences("sync_md_prefs", Context.MODE_PRIVATE)
-                if (second) {
-                    val other = com.bontecou.syncmd.services.git.SampleRepository.openOrCreate(File(context.filesDir, "qa-second-workspace")).canonicalPath
-                    val count = prefs.getInt("repository_count", 0)
-                    val known = (0 until count).any { prefs.getString("repo_${it}_path", null) == other }
-                    if (!known) check(prefs.edit().putInt("repository_count", count + 1)
-                        .putString("repo_${count}_name", "Second vault").putString("repo_${count}_path", other)
-                        .putString("repo_${count}_alias", "").putLong("repo_${count}_date", System.currentTimeMillis()).commit())
-                } else {
-                    check(prefs.edit().putInt("repository_count", 0).commit())
-                }
+                if (second) addSecondVault(context)
+                else check(context.getSharedPreferences("sync_md_prefs", Context.MODE_PRIVATE).edit().putInt("repository_count", 0).commit())
                 openSample.value = true
             }
             "stale-worktree" -> {
@@ -195,5 +195,18 @@ object QaFixtures {
                 openSample.value = true
             }
         }
+    }
+
+    private const val SECOND_WORKSPACE = "qa-second-workspace"
+
+    /** Lists "Second vault", an app-owned local repository created with one uncommitted change, in the catalog. */
+    private fun addSecondVault(context: Context) {
+        val prefs = context.getSharedPreferences("sync_md_prefs", Context.MODE_PRIVATE)
+        val other = com.bontecou.syncmd.services.git.SampleRepository.openOrCreate(File(context.filesDir, SECOND_WORKSPACE)).canonicalPath
+        val count = prefs.getInt("repository_count", 0)
+        val known = (0 until count).any { prefs.getString("repo_${it}_path", null) == other }
+        if (!known) check(prefs.edit().putInt("repository_count", count + 1)
+            .putString("repo_${count}_name", "Second vault").putString("repo_${count}_path", other)
+            .putString("repo_${count}_alias", "").putLong("repo_${count}_date", System.currentTimeMillis()).commit())
     }
 }

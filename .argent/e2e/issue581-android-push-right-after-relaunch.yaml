@@ -1,0 +1,58 @@
+# Issue #581, Android: "Push right after" turned off in one vault is still off in another vault after the app
+# process is killed and relaunched, with no "Commit & push" button. Turning it on brings the button back.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale; a fresh install is fine.
+# The debug-only link syncmd://qa-fixture/commit-message?second=1 (debug/QaFixtures.kt) is the state setup: it
+# finishes onboarding, clears the saved switch, rebuilds the sample vault (two changes) and "Second vault" (one
+# change) and opens the sample. syncmd://qa-fixture/kill-process kills the app's process. No fixture runs after
+# the relaunch, so what the second vault shows comes from the saved choice.
+# The sheet is a dialog window, which exposes no resource ids to the runner, so it is found by text. Steps wait
+# for an enabled "Commit locally" (the sheet has loaded and staged) rather than for idle, which errors when a
+# just-booted emulator is slow to return the UI tree.
+# Home (home-hero) stays in the tree until the slide to the vault ends, so waiting for it to go keeps the tap from
+# landing on a screen that is still moving.
+# Side effects: replaces the debug app's sample and second workspaces and leaves the switch on. Commits and pushes
+# nothing. Cleanup opens syncmd://qa-fixture/demo-home, which lists only the sample vault again, because other
+# flows expect one vault on Home.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/commit-message?second=1
+  - await: { visible: { id: vault-commit, disabled: false }, timeout: 60000 }
+  - await: { hidden: { id: home-hero }, timeout: 30000 }
+  - tap: { id: vault-commit }
+  - echo: Turn the switch off in the sample vault
+  - await: { visible: { text: "Commit locally", disabled: false }, timeout: 30000 }
+  - await: { visible: { text: "Push right after", checked: true }, timeout: 15000 }
+  - tap: { text: "Push right after" }
+  - await: { visible: { text: "Push right after", checked: false }, timeout: 15000 }
+  - await: { hidden: { text: "Commit & push" }, timeout: 15000 }
+  - echo: Kill the process and relaunch. The app starts on Home, without the sheet
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/kill-process
+  - await: { hidden: { text: "Push right after" }, timeout: 15000 }
+  - launch: com.bontecou.syncmd.debug
+  - await: { visible: { id: home-hero }, timeout: 60000 }
+  - await: { visible: { text: "Second vault" }, timeout: 30000 }
+  - tap: { text: "Second vault" }
+  - await: { visible: { id: vault-commit, disabled: false }, timeout: 60000 }
+  - await: { hidden: { id: home-hero }, timeout: 30000 }
+  - tap: { id: vault-commit }
+  - echo: Another vault after the relaunch. Expect the switch off and no Commit & push
+  - await: { visible: { text: "Commit locally", disabled: false }, timeout: 30000 }
+  - assert: { visible: { text: "Second vault → main" } }
+  - await: { visible: { text: "Push right after", checked: false }, timeout: 15000 }
+  - assert: { hidden: { text: "Commit & push" } }
+  - echo: Turn it back on. Expect Commit & push again
+  - tap: { text: "Push right after" }
+  - await: { visible: { text: "Push right after", checked: true }, timeout: 15000 }
+  - await: { visible: { text: "Commit & push" }, timeout: 15000 }
+shutdown:
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/demo-home
+  - await: { visible: { id: vault-tab-files }, timeout: 30000 }

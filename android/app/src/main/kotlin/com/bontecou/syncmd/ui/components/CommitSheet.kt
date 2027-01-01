@@ -38,6 +38,7 @@ import com.bontecou.syncmd.data.models.DiffLineType
 import com.bontecou.syncmd.data.models.DiffStatus
 import com.bontecou.syncmd.services.git.CommitMessageSuggester
 import com.bontecou.syncmd.services.git.FileLineCount
+import com.bontecou.syncmd.storage.CommitSheetPreferences
 import com.bontecou.syncmd.sync.hostLabel
 import com.bontecou.syncmd.ui.theme.M3
 import com.bontecou.syncmd.ui.theme.M3Button
@@ -121,7 +122,6 @@ fun CommitSheet(
         }
     }
     val staged = files.count { it.staged }
-    var pushAfter by rememberSaveable(repositoryPath) { mutableStateOf(true) }
     var committing by remember { mutableStateOf(false) }
     // Close once a commit started here finishes cleanly; failures stay on the sheet.
     LaunchedEffect(isLoading, error) {
@@ -132,6 +132,7 @@ fun CommitSheet(
     }
     val canCommit = staged > 0 && message.isNotBlank() && !isLoading && !running
     val context = LocalContext.current
+    val pushAfter = CommitSheetPreferences.pushRightAfter(context).collectAsState().value ?: true
     val locale = LocalConfiguration.current.locales[0] ?: java.util.Locale.getDefault()
     val suggestion = remember(files, counts, locale) { commitSuggestion(context, locale, files.filter { it.staged }.ifEmpty { files }, counts) }
     val mergeMessage = stringResource(R.string.commit_msg_merge_remote)
@@ -221,7 +222,7 @@ fun CommitSheet(
         }
         Row(
             Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 56.dp)
-                .toggleable(pushAfter, role = Role.Switch, onValueChange = { pushAfter = it })
+                .toggleable(pushAfter, role = Role.Switch, onValueChange = { CommitSheetPreferences.setPushRightAfter(context, it) })
                 .padding(horizontal = 4.dp, vertical = 8.dp).testTag("commit-sheet-push-after"),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
