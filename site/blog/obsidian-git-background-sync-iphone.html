@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <title>Obsidian Git Background Sync on iPhone: What Works</title>
-<meta name="description" content="Understand automatic Obsidian Git sync on iPhone: native Background Sync, plugin automation, Connect, Shortcuts, Push Sync, and iOS scheduling limits.">
+<meta name="description" content="Set up automatic Obsidian Git sync on iPhone: turn on Background Sync, check Background App Refresh and Low Power Mode, and fix a sync that looks stuck.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Cody Bontecou">
 <meta name="theme-color" content="#ffffff">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="GitSync.md">
 <meta property="og:title" content="Obsidian Git Background Sync on iPhone: What Works">
-<meta property="og:description" content="Understand automatic Obsidian Git sync on iPhone: native Background Sync, plugin automation, Connect, Shortcuts, Push Sync, and iOS scheduling limits.">
+<meta property="og:description" content="Set up automatic Obsidian Git sync on iPhone: turn on Background Sync, check Background App Refresh and Low Power Mode, and fix a sync that looks stuck.">
 <meta property="og:url" content="https://gitsync.md/blog/obsidian-git-background-sync-iphone">
 <meta property="og:image" content="https://gitsync.md/social/blog/obsidian-git-background-sync-iphone.png">
 <meta property="og:image:width" content="1200">
@@ -25,10 +25,10 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="GitSync.md guide card: Obsidian Git Background Sync on iPhone: What Works">
 <meta property="article:published_time" content="2026-10-26">
-<meta property="article:modified_time" content="2026-10-26">
+<meta property="article:modified_time" content="2026-12-31">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Obsidian Git Background Sync on iPhone: What Works">
-<meta name="twitter:description" content="Understand automatic Obsidian Git sync on iPhone: native Background Sync, plugin automation, Connect, Shortcuts, Push Sync, and iOS scheduling limits.">
+<meta name="twitter:description" content="Set up automatic Obsidian Git sync on iPhone: turn on Background Sync, check Background App Refresh and Low Power Mode, and fix a sync that looks stuck.">
 <meta name="twitter:image" content="https://gitsync.md/social/blog/obsidian-git-background-sync-iphone.png">
 <meta name="twitter:image:alt" content="GitSync.md guide card: Obsidian Git Background Sync on iPhone: What Works">
 <script type="application/ld+json">
@@ -36,9 +36,9 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "Obsidian Git background sync on iPhone",
-  "description": "Understand automatic Obsidian Git sync on iPhone: native Background Sync, plugin automation, Connect, Shortcuts, Push Sync, and iOS scheduling limits.",
+  "description": "Set up automatic Obsidian Git sync on iPhone: turn on Background Sync, check Background App Refresh and Low Power Mode, and fix a sync that looks stuck.",
   "datePublished": "2026-10-26",
-  "dateModified": "2026-10-26",
+  "dateModified": "2026-12-31",
   "author": {
     "@type": "Person",
     "name": "Cody Bontecou",
@@ -105,13 +105,13 @@
       <header class="article-hero">
         <div class="article-title"><nav class="eyebrow article-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog/">Guides</a></li><li aria-current="page">Background sync</li></ol></nav>
       <h1>Obsidian Git background sync on iPhone<span class="accent">.</span></h1>
-      <p class="subtitle">GitSync.md can attempt automatic pulls and separately enabled publication, but iOS controls when background work runs. Set up the right Git client, choose its controls, and verify the result instead of relying on an interval.</p>
-      <div class="meta-line"><time datetime="2026-10-26">October 26, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>iPhone + iPad</span></div>
+      <p class="subtitle">GitSync.md can pull your notes, and push them if you allow it, without you opening the app. You need Background Sync turned on in GitSync.md and Background App Refresh turned on in iOS. iOS still decides when it runs, so it is never real time.</p>
+      <div class="meta-line"><time datetime="2026-12-31">Updated December 31, 2026</time><span>By <a href="/about" rel="author">Cody Bontecou</a></span><span>iPhone + iPad</span></div>
     </div>
       </header>
       <aside class="guide-aside" aria-label="Guide sidebar">
         <div class="guide-aside-sticky">
-        <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#choose">Choose a Git client</a></li><li><a href="#enable">Enable native automation</a></li><li><a href="#timing">Understand iOS timing</a></li><li><a href="#stops">States that stop work</a></li><li><a href="#push-sync">Push Sync notifications</a></li><li><a href="#shortcuts">Explicit Shortcuts</a></li><li><a href="#verify">Verify the result</a></li></ol></nav>
+        <nav class="toc-card" aria-label="Article outline"><div class="toc-title">In this guide</div><ol><li><a href="#checklist">Setup checklist</a></li><li><a href="#choose">Choose a Git client</a></li><li><a href="#enable">Turn on Background Sync</a></li><li><a href="#ios-settings">Check your iPhone settings</a></li><li><a href="#timing">Understand iOS timing</a></li><li><a href="#stops">States that stop work</a></li><li><a href="#stuck">Fix a stuck sync</a></li><li><a href="#push-sync">Push Sync notifications</a></li><li><a href="#shortcuts">Explicit Shortcuts</a></li><li><a href="#verify">Verify the result</a></li></ol></nav>
         <div class="aside-cta aside-cta-wide">
           <p class="aside-cta-title">Real Git on your iPhone.</p>
           <p class="aside-cta-price">iPhone + iPad: free to download, $9.99 once to unlock · No subscription</p>
@@ -120,6 +120,17 @@
         </div>
       </aside>
       <article class="article-body">
+        <h2 id="checklist">What you need for Background Sync</h2>
+        <ol>
+          <li><strong>A vault that already works by hand.</strong> Pull and push it once in GitSync.md first. Adding a vault needs the one-time unlock, and Background Sync is included in it.</li>
+          <li><strong>Background Sync on:</strong> <strong>Settings → Background Sync</strong> in GitSync.md, with <strong>Pull remote changes</strong>, <strong>Commit &amp; push mine</strong>, or both.</li>
+          <li><strong>The vault included:</strong> <strong>Include in Background Sync</strong> is on in that vault’s settings.</li>
+          <li><strong>Background App Refresh on</strong> for GitSync.md in the iOS Settings app.</li>
+          <li><strong>Low Power Mode off.</strong> iOS pauses background refresh while it is on.</li>
+          <li><strong>The app not force-quit.</strong> Swiping GitSync.md away in the app switcher can stop background runs until you open it again.</li>
+        </ol>
+        <p>If one of these is missing, sync can look stuck even though nothing is broken. <a href="#stuck">Fix a stuck sync</a> covers the rest.</p>
+
         <div class="tldr"><div class="tldr-title">Three separate controls</div><ul>
           <li><strong>GitSync.md Background Sync</strong> attempts native Git work when the app opens and when iOS grants background processing time.</li>
           <li><strong>Obsidian Git automation</strong> runs through the plugin’s own mobile Git implementation. Its settings are separate from GitSync.md.</li>
@@ -131,17 +142,69 @@
         <p>You can write in Obsidian and use GitSync.md for Git, or configure the Obsidian Git plugin to perform Git inside Obsidian. The apps can use the same local notes, but they have different credentials, implementations, and automation settings.</p>
         <p>Start with one automation path on that working copy. Overlapping timers make it harder to tell which client changed the repository or reported an error. The <a href="/blog/obsidian-git-iphone-ipad">main setup guide</a> explains both routes. The plugin’s <a href="https://publish.obsidian.md/git-doc/Getting%20Started">mobile documentation</a> describes its own limits; Connect does not remove them.</p>
 
-        <h2 id="enable">Enable native Background Sync deliberately</h2>
-        <p>Before enabling publication, review <a href="/blog/obsidian-gitignore">which Obsidian files Git should track</a>.</p>
+        <h2 id="enable">Turn on Background Sync</h2>
+        <p>Before you let the app push for you, review <a href="/blog/obsidian-gitignore">which Obsidian files Git should track</a>.</p>
         <ol>
-          <li>In GitSync.md, verify a manual pull and a reviewed commit and push for the repository.</li>
-          <li>Open the app’s Background Sync settings and enable <strong>Enable Background Sync</strong>. Review the opt-in explanation.</li>
-          <li>Choose <strong>Pull remote changes</strong> if you want incoming updates. Automatic pulls accept clean fast-forwards only.</li>
-          <li>Enable <strong>Commit and push local changes</strong> only if you want automatic publication. This control has separate consent and starts off.</li>
-          <li>Check repository inclusion and any network or power requirements. A newly published folder starts excluded; change its inclusion in Repository Settings if you want it included.</li>
+          <li>In GitSync.md, pull the vault by hand, then commit and push a small change. Fix any sign-in problem now.</li>
+          <li>Open <strong>Settings → Background Sync</strong>, tap <strong>Turn on Background Sync</strong> and read the explanation.</li>
+          <li>Turn on <strong>Pull remote changes</strong> if you want incoming updates. Automatic pulls accept clean fast-forwards only.</li>
+          <li>Turn on <strong>Commit &amp; push mine</strong> only if you want your edits published without reviewing them. It starts off.</li>
+          <li>Open the vault’s settings and check <strong>Include in Background Sync</strong>, <strong>Network</strong> and <strong>Power</strong>. A newly published folder starts excluded. <strong>Wi-Fi only</strong> and <strong>External power only</strong> make that vault wait for those conditions.</li>
         </ol>
+        <div class="screenshot-band" aria-label="GitSync.md Background Sync screenshots on iPhone">
+          <div class="screenshot-grid">
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/turn-on.png" alt="GitSync.md Background Sync screen on iPhone before setup, with a Turn on Background Sync button" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>Turn it on.</strong> Background Sync is off until you choose it.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/background-sync-on.png" alt="GitSync.md Background Sync screen on iPhone with Enable Background Sync and Pull remote changes turned on and Commit and push mine turned off" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>Choose what runs.</strong> Pull and push are separate. Push stays off unless you turn it on.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/include-vault.png" alt="GitSync.md vault settings on iPhone showing Include in Background Sync turned on, with Network and Power choices" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>Include the vault.</strong> Each vault has its own switch, network and power choices.</figcaption>
+            </figure>
+          </div>
+        </div>
         <p>The global opt-in applies to current and future managed repositories unless excluded. Inspect the inclusion settings instead of assuming a newly added vault is covered. When both automatic actions are off, enabling the global setting alone does not run a Git action.</p>
         <p>Automatic publication can stage all non-ignored edits, create a commit using the configured author and default message, and push it to the remote. Review ignore rules and the files you intend to share before enabling it. Keep publication manual if you want to inspect every diff first.</p>
+
+        <h2 id="ios-settings">Check your iPhone settings</h2>
+        <p>Two iOS settings stop scheduled syncs completely, and GitSync.md cannot change them for you:</p>
+        <ul>
+          <li><strong>Background App Refresh.</strong> In the iOS Settings app, open <strong>General → Background App Refresh</strong>. Turn it on for the iPhone, then for GitSync.md. A work or school profile, or Screen Time restrictions, can block it.</li>
+          <li><strong>Low Power Mode.</strong> In the iOS Settings app, open <strong>Battery</strong> and turn off Low Power Mode. iOS can also turn it on when the battery is low.</li>
+        </ul>
+        <p>When one of these is in the way, <strong>Settings → Background Sync</strong> in GitSync.md says so. For Background App Refresh it also shows an <strong>Open Settings</strong> button. The same screen shows when the last background run happened and what it did.</p>
+        <div class="screenshot-band" aria-label="GitSync.md Background Sync status screenshots on iPhone">
+          <div class="screenshot-grid">
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/settings-row.png" alt="GitSync.md Settings on iPhone with the Background Sync row reading on, App Refresh off" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>Settings shows it first.</strong> The Background Sync row says when something blocks it.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/refresh-off.png" alt="GitSync.md Background Sync screen on iPhone with a warning that Background App Refresh is off and an Open Settings button" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>Background App Refresh is off.</strong> Tap Open Settings to turn it on.</figcaption>
+            </figure>
+            <figure class="shot-card">
+              <div class="phone-frame">
+                <img src="obsidian-git-background-sync-iphone/last-run.png" alt="GitSync.md Background Sync screen on iPhone with a Recent runs list showing one scheduled run that pulled a sample vault" width="603" height="1311" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="shot-caption"><strong>Check Recent runs.</strong> Scroll down to see whether iOS is running it, and what each run did.</figcaption>
+            </figure>
+          </div>
+        </div>
 
         <h2 id="timing">Why “every few minutes” is not a guarantee</h2>
         <p>A configured schedule is a request for execution, not proof that Git ran. iOS decides when to grant background time. Force-quitting, power conditions, networking, repository access, and the operating system’s scheduling can delay or prevent work.</p>
@@ -157,6 +220,22 @@
           <li><strong>Unavailable files or failed push:</strong> review the reported state. A failed publication can leave a local commit that still needs pushing.</li>
         </ul>
         <p>Automatic work does not force-push, resolve conflicts, merge, or rebase. If you turn automatic pull off but leave publication on, the app still checks remote state and stops when incoming changes require attention. Use <a href="/blog/obsidian-git-merge-conflicts-iphone">the conflict recovery guide</a> for a manual resolution.</p>
+
+        <h2 id="stuck">Fix a sync that looks stuck</h2>
+        <ol>
+          <li><strong>Open GitSync.md.</strong> With Background Sync on, opening the app also checks your included vaults.</li>
+          <li><strong>Look for “Automatic sync paused”.</strong> If the app stopped unexpectedly during an automatic sync, it pauses automatic work to be safe. Pull the vault by hand. If that works, tap <strong>Resume Automatic Sync</strong>.</li>
+          <li><strong>Read Settings → Background Sync.</strong> Fix any Background App Refresh or Low Power Mode warning, then check the last run.</li>
+          <li><strong>Check the vault itself.</strong> Local edits, a different branch or an expired sign-in stop that vault until you deal with them.</li>
+          <li><strong>Give iOS time.</strong> It usually allows a few short runs a day, and more often for apps you use a lot.</li>
+        </ol>
+        <figure class="shot-card" style="max-width:300px;margin-inline:auto">
+          <div class="phone-frame">
+            <img src="obsidian-git-background-sync-iphone/resume-sync.png" alt="GitSync.md vault screen on iPhone with an Automatic sync paused card and a Resume Automatic Sync button" width="603" height="1311" loading="lazy" decoding="async">
+          </div>
+          <figcaption class="shot-caption"><strong>Resume after a crash.</strong> The vault says sync is paused and lets you resume it.</figcaption>
+        </figure>
+        <p>Resuming from Home or from the vault needs GitSync.md 3.0.9 or newer. In older versions, look in <strong>Settings → Background Sync</strong>.</p>
 
         <h2 id="push-sync">Push Sync is an optional wake-up route</h2>
         <p>GitSync.md’s separately enabled <strong>Push Sync</strong> connects a GitHub App and delivers a push alert with a best-effort request for targeted background reconciliation. iOS can delay or suppress that attempt. An alert does not prove the notes have arrived.</p>
