@@ -1,5 +1,5 @@
 ---
-status: active
+status: merged
 covers: [pr#643]
 tested: d28daefdf72d67da637092e905aff39cccad6d54
 updated: 2027-01-01
@@ -7,11 +7,13 @@ updated: 2027-01-01
 
 # Push Sync step after turning on Background Sync (Android)
 
+Merged in `de39234d04bdf974b807403bca331b9dc1663930`.
+
 Android 16 (API 36) emulator, debug build, English, fresh install. Vaults: the built-in sample and the public repository `octocat/Hello-World`. Nothing was sent to the production relay: the Connect cases ran with the emulator offline, and the app was uninstalled before it went back online.
 
 | Case | How | Result |
 |---|---|---|
-| GitHub vault, not connected, Not now | e2e, 4 replays | Step appears. Not now opens Background Sync, which is on; Push Sync stays off |
+| GitHub vault, not connected, Not now | e2e, recorded and replayed 3 times | Step appears. Not now opens Background Sync, which is on; Push Sync stays off |
 | No GitHub vault | By hand | Step skipped |
 | Connect GitHub, notifications declined | By hand, offline | Push Sync screen explains it and links to notification settings. Back opens Background Sync |
 | Connect GitHub, notifications allowed, no network | By hand, offline | Push Sync screen shows the error and Refresh connection |
