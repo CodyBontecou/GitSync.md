@@ -81,7 +81,7 @@ fun CommitFilesHeader(files: CommitFilesState?, onRetry: () -> Unit, lastInList:
     }
 }
 
-/** One changed file: an A/M/D/R badge, the name and its folder, or "from <old path>" for a rename. */
+/** One changed file: an A/M/D/R badge, the name, its folder and, for a rename, "from <old path>". */
 @Composable
 fun CommitFileRow(file: CommitFileChange, index: Int, count: Int, lastInList: Boolean) {
     val c = M3.colors
@@ -110,11 +110,10 @@ fun CommitFileRow(file: CommitFileChange, index: Int, count: Int, lastInList: Bo
                 Text(file.path.substringAfterLast('/'), style = M3Type.bodyMedium, color = if (deleted) c.onVar else c.on,
                     textDecoration = if (deleted) TextDecoration.LineThrough else null, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                 val oldPath = file.oldPath?.takeIf { file.status == DiffStatus.RENAMED }
-                Text(
-                    if (oldPath != null) stringResource(R.string.commit_files_from, oldPath)
-                    else file.path.substringBeforeLast('/', "").let { "$it/" },
-                    style = M3Type.meta, color = c.onVar, maxLines = 1, overflow = TextOverflow.StartEllipsis,
-                )
+                Text(file.path.substringBeforeLast('/', "") + "/", style = M3Type.meta, color = c.onVar,
+                    maxLines = 1, overflow = TextOverflow.StartEllipsis)
+                if (oldPath != null) Text(stringResource(R.string.commit_files_from, oldPath), style = M3Type.meta, color = c.onVar,
+                    maxLines = 1, overflow = TextOverflow.StartEllipsis)
             }
         }
     }

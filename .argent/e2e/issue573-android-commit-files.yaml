@@ -20,6 +20,7 @@ steps:
   - await: { visible: { text: 4 files changed }, timeout: 15000 }
   - assert: { visible: { text: café-日記.md } }
   - assert: { visible: { text: old-inbox.md } }
+  - assert: { visible: { text: projects/ } }
   - assert: { visible: { text: from ideas/draft.md } }
   - echo: Closing the commit takes its files away again
   - tap: { text: Reorganise notes }

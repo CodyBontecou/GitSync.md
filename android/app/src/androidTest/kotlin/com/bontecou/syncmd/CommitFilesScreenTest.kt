@@ -61,7 +61,7 @@ class CommitFilesScreenTest {
         row("README.md").assert(hasContentDescription("Modified")).assert(hasText("/"))
         row("café-日記.md").assert(hasContentDescription("Added")).assert(hasText("ideas/"))
         row("old-inbox.md").assert(hasContentDescription("Deleted"))
-        row("plan.md").assert(hasContentDescription("Renamed")).assert(hasText("from ideas/draft.md"))
+        row("plan.md").assert(hasContentDescription("Renamed")).assert(hasText("projects/")).assert(hasText("from ideas/draft.md"))
         // Closing and opening again uses the list already read.
         compose.onNodeWithText("Reorganise notes").performClick()
         compose.onAllNodesWithTag("commit-file").assertCountEquals(0)
