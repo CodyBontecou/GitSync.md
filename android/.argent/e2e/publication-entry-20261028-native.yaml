@@ -3,7 +3,7 @@
 steps:
   - echo: Restart GitSync debug. Expect repository home with the publication entry;
       no account or folder will be changed.
-  - launch: md.gitsync.md.debug
+  - launch: com.bontecou.syncmd.debug
   - await: { visible: { text: Clone from URL } }
   - await: { idle: true }
   - echo: On repository home, open Publish a folder. Expect the publication scope
