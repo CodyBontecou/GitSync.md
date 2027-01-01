@@ -88,13 +88,17 @@
 | 5.1 | Automatic LFS hydration after clone/pull/rebase (batch API, SHA-256+size verified) | Core | `hydrateWorktree`, tests |
 | 5.2 | LFS clean/stage: pointers in index, real files in worktree | Core | `cleanAndStageLFSFiles` |
 | 5.3 | LFS auto-tracking policy (binary extensions, >10MiB binary sniff) with user confirmation prompt | Core | `GitLFSAutoTrackingPolicy`, pendingLFSAutoTrackingConfirmation |
-| 5.4 | `.gitattributes` auto-append for tracked patterns | Core | `appendLFSAttributeRules` |
+| 5.4 | Automatic `.gitattributes` rules for tracked patterns, placed so they never undo a regular Git choice | Core | `addLFSAttributeRules` |
 | 5.5 | LFS object upload before push | Core | `uploadObjects` |
 | 5.6 | LFS locking: create/list/unlock/verify + push guard vs other users' locks | Core | lock APIs, `verifyPushAllowed` |
 | 5.7 | LFS endpoint resolution: `.lfsconfig`/`lfs.url`, GitHub HTTPS derivation, self-hosted | Core | `resolveLFSAccess` |
 | 5.8 | LFS over SSH remotes via `git-lfs-authenticate` (Citadel SSH client) | Core | `GitLFSCitadelSSHAuthenticator` |
-| 5.9 | Large non-LFS blob push guard (hard block with file list) | Core | `validateNoLargeNonLFSBlobs` |
+| 5.9 | Large non-LFS blob push guard (block over 10 MiB with file list; files the user keeps in regular Git with `-filter` are allowed up to 100 MiB) | Core | `validateNoLargeNonLFSBlobs` |
 | 5.10 | Hydrated-LFS clean-status cache (fast status on media-heavy repos) | Core | `GitLFSCleanStatusCacheStore` |
+| 5.11 | "Needs a choice" in Large files: track changed files with LFS by exact path or reviewed extension, or keep them in regular Git (also in the commit prompt) | Core | `GitLFSTracking`, `VaultLFSScreen`, `CommitSheetView` |
+| 5.12 | Download missing LFS contents, with progress and cancel | Core | `downloadMissingLFSFiles` |
+| 5.13 | Confirmed force unlock of another owner's lock | Core | `releaseLock`, `unlockLock(id:force:)` |
+| 5.14 | `.gitattributes` matched as Git does: root and subfolder files, `.git/info/attributes`, macros, quoted patterns | Core | `GitLFSAttributes` |
 
 ## 6. Editor & files
 

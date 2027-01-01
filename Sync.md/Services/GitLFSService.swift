@@ -248,233 +248,6 @@ enum GitLFSCleanStatusCacheStore {
     }
 }
 
-// MARK: - .gitattributes LFS Matching
-
-struct GitLFSAttributes: Sendable {
-    /// The attributes an LFS rule sets, in the order Android writes them.
-    static let trackingKeys = ["filter", "diff", "merge", "text"]
-
-    private struct Rule: Sendable {
-        let pattern: String
-        let attributes: [String]
-        let isLockable: Bool?
-
-        /// The last setting of `key` in this rule as it is written in the
-        /// file ("-text", "diff=lfs"), nil when the rule doesn't name it.
-        func setting(_ key: String) -> String? {
-            attributes.last { $0 == key || $0 == "-\(key)" || $0 == "!\(key)" || $0.hasPrefix("\(key)=") }
-        }
-    }
-
-    private let rules: [Rule]
-
-    init(text: String) {
-        // Split on bytes: Swift sees CRLF as one character that isn't "\n".
-        self.rules = text.utf8
-            .split(separator: 0x0A)
-            .compactMap { rawLine in
-                let trimmed = String(decoding: rawLine, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !trimmed.isEmpty, !trimmed.hasPrefix("#") else { return nil }
-
-                let pattern: String
-                var attributes: [String]
-                if let quoted = Self.quotedPattern(in: trimmed) {
-                    pattern = quoted.pattern
-                    attributes = Self.tokens(in: quoted.rest)
-                } else {
-                    let tokens = Self.tokens(in: trimmed)
-                    guard let first = tokens.first else { return nil }
-                    pattern = first
-                    attributes = Array(tokens.dropFirst())
-                }
-                // Git's built-in macro.
-                attributes = attributes.flatMap { $0 == "binary" ? ["binary", "-diff", "-merge", "-text"] : [$0] }
-                let isLockable: Bool? = attributes.contains("lockable") ? true : (attributes.contains("-lockable") ? false : nil)
-                return Rule(pattern: pattern, attributes: attributes, isLockable: isLockable)
-            }
-    }
-
-    static func load(from repositoryURL: URL) -> GitLFSAttributes {
-        let attributesURL = repositoryURL.appendingPathComponent(".gitattributes")
-        let text = (try? String(contentsOf: attributesURL, encoding: .utf8)) ?? ""
-        return GitLFSAttributes(text: text)
-    }
-
-    func isLFSTracked(path: String) -> Bool {
-        lfsTrackingDecision(path: path) ?? false
-    }
-
-    /// True for LFS, false for any other explicit `filter` setting, nil when
-    /// no rule decides it.
-    func lfsTrackingDecision(path: String) -> Bool? {
-        switch attribute("filter", path: path) {
-        case "!filter": return nil
-        case let value: return value == "filter=lfs"
-        }
-    }
-
-    func isLockable(path: String) -> Bool {
-        lastValue(path: path) { $0.isLockable } ?? false
-    }
-
-    func hasExplicitLFSTrackingPattern(_ pattern: String) -> Bool {
-        rules.contains { $0.pattern == pattern && $0.setting("filter") == "filter=lfs" }
-    }
-
-    var hasRegularGitChoice: Bool {
-        rules.contains { $0.setting("filter") == "-filter" }
-    }
-
-    /// The setting in effect for `path` as written in `.gitattributes`:
-    /// "text", "-text", "diff=lfs", or "!key" when unspecified.
-    func attribute(_ key: String, path: String) -> String {
-        lastValue(path: path) { $0.setting(key) } ?? "!\(key)"
-    }
-
-    private func lastValue<Value>(path: String, _ value: (Rule) -> Value?) -> Value? {
-        let normalizedPath = path.replacingOccurrences(of: "\\", with: "/")
-        for rule in rules.reversed() {
-            if let found = value(rule), Self.matches(pattern: rule.pattern, path: normalizedPath) { return found }
-        }
-        return nil
-    }
-
-    /// The C-unquoted pattern of a line that starts with a quote, and the rest
-    /// of the line. Nil when the line isn't quoted or the quote never ends.
-    private static func quotedPattern(in line: String) -> (pattern: String, rest: String)? {
-        let bytes = Array(line.utf8)
-        guard bytes.first == UInt8(ascii: "\"") else { return nil }
-        let named: [UInt8: UInt8] = [
-            UInt8(ascii: "a"): 0x07, UInt8(ascii: "b"): 0x08, UInt8(ascii: "t"): 0x09, UInt8(ascii: "n"): 0x0A,
-            UInt8(ascii: "v"): 0x0B, UInt8(ascii: "f"): 0x0C, UInt8(ascii: "r"): 0x0D,
-            UInt8(ascii: "\""): 0x22, UInt8(ascii: "\\"): 0x5C,
-        ]
-        var pattern: [UInt8] = []
-        var position = 1
-        while position < bytes.count {
-            let byte = bytes[position]
-            position += 1
-            if byte == UInt8(ascii: "\"") {
-                return (String(decoding: pattern, as: UTF8.self), String(decoding: bytes[position...], as: UTF8.self))
-            }
-            guard byte == UInt8(ascii: "\\") else {
-                pattern.append(byte)
-                continue
-            }
-            guard position < bytes.count else { return nil }
-            if let value = named[bytes[position]] {
-                pattern.append(value)
-                position += 1
-            } else if position + 3 <= bytes.count,
-                      let value = UInt8(String(decoding: bytes[position..<(position + 3)], as: UTF8.self), radix: 8) {
-                pattern.append(value)
-                position += 3
-            } else {
-                return nil
-            }
-        }
-        return nil
-    }
-
-    private static func tokens(in line: String) -> [String] {
-        var result: [String] = []
-        var current = ""
-        var isQuoted = false
-        var isEscaped = false
-
-        for character in line {
-            if isEscaped {
-                current.append("\\")
-                current.append(character)
-                isEscaped = false
-                continue
-            }
-
-            if character == "\\" {
-                isEscaped = true
-                continue
-            }
-
-            if character == "\"" {
-                isQuoted.toggle()
-                continue
-            }
-
-            if !isQuoted, character == " " || character == "\t" {
-                if !current.isEmpty {
-                    result.append(current)
-                    current = ""
-                }
-                continue
-            }
-
-            current.append(character)
-        }
-
-        if isEscaped {
-            current.append("\\")
-        }
-        if !current.isEmpty {
-            result.append(current)
-        }
-        return result
-    }
-
-    private static func matches(pattern rawPattern: String, path: String) -> Bool {
-        var pattern = rawPattern
-        if pattern.hasPrefix("/") {
-            pattern.removeFirst()
-        }
-
-        if !pattern.contains("/") {
-            return wildcardMatch(pattern: pattern, text: URL(fileURLWithPath: path).lastPathComponent)
-        }
-
-        return wildcardMatch(pattern: pattern, text: path)
-    }
-
-    private static func wildcardMatch(pattern: String, text: String) -> Bool {
-        let patternChars = Array(pattern)
-        let textChars = Array(text)
-        var memo: [String: Bool] = [:]
-
-        func match(_ p: Int, _ t: Int) -> Bool {
-            let key = "\(p):\(t)"
-            if let cached = memo[key] { return cached }
-
-            let result: Bool
-            if p == patternChars.count {
-                result = t == textChars.count
-            } else if patternChars[p] == "\\" {
-                if p + 1 < patternChars.count {
-                    result = t < textChars.count && patternChars[p + 1] == textChars[t] && match(p + 2, t + 1)
-                } else {
-                    result = t < textChars.count && textChars[t] == "\\" && match(p + 1, t + 1)
-                }
-            } else if patternChars[p] == "*" {
-                if p + 1 < patternChars.count, patternChars[p + 1] == "*" {
-                    var next = p + 2
-                    if next < patternChars.count, patternChars[next] == "/" {
-                        next += 1
-                    }
-                    result = match(next, t) || (t < textChars.count && match(p, t + 1))
-                } else {
-                    result = match(p + 1, t) || (t < textChars.count && textChars[t] != "/" && match(p, t + 1))
-                }
-            } else if patternChars[p] == "?" {
-                result = t < textChars.count && textChars[t] != "/" && match(p + 1, t + 1)
-            } else {
-                result = t < textChars.count && patternChars[p] == textChars[t] && match(p + 1, t + 1)
-            }
-
-            memo[key] = result
-            return result
-        }
-
-        return match(0, 0)
-    }
-}
-
 // MARK: - Git LFS Auto Tracking Policy
 
 struct GitLFSAutoTrackingCandidate: Equatable, Sendable, Identifiable {
@@ -2208,8 +1981,8 @@ extension GitLFSService {
             return
         }
 
-        var attributesText = (try? String(contentsOf: attributesURL, encoding: .utf8)) ?? ""
-        var attributes = GitLFSAttributes(text: attributesText)
+        var attributesData = (try? Data(contentsOf: attributesURL)) ?? Data()
+        var attributes = GitLFSAttributes.load(from: repositoryURL)
         let paths = try candidatePaths ?? enumerateWorktreeFiles(in: repositoryURL)
         var didModifyAttributes = false
 
@@ -2219,6 +1992,8 @@ extension GitLFSService {
             var isDirectory: ObjCBool = false
             guard FileManager.default.fileExists(atPath: fileURL.path, isDirectory: &isDirectory),
                   !isDirectory.boolValue else { continue }
+            // Git never runs a link through the LFS filter.
+            guard (try? FileManager.default.destinationOfSymbolicLink(atPath: fileURL.path)) == nil else { continue }
 
             let autoRule: GitLFSAutoTrackingPolicy.Rule?
             let shouldTrack: Bool
@@ -2235,13 +2010,20 @@ extension GitLFSService {
             guard shouldTrack else { continue }
 
             if let autoRule {
-                let appended = try appendLFSAttributeRules(
-                    autoRule.patterns,
-                    attributesURL: attributesURL,
-                    attributesText: &attributesText,
-                    attributes: &attributes
-                )
-                didModifyAttributes = didModifyAttributes || appended
+                // The exact rule is only for a file the extension rules can't
+                // reach, such as one below a later `!filter` rule.
+                for patterns in [autoRule.patterns, [GitLFSTracking.exactPattern(path)]]
+                where !attributes.isLFSTracked(path: path) {
+                    let added = try addLFSAttributeRules(
+                        patterns,
+                        repositoryURL: repositoryURL,
+                        attributesData: &attributesData,
+                        attributes: &attributes
+                    )
+                    didModifyAttributes = didModifyAttributes || added
+                }
+                // Git decides: without LFS in effect the file stays a normal blob.
+                guard attributes.isLFSTracked(path: path) else { continue }
             }
 
             let pointer: GitLFSPointer
@@ -2339,7 +2121,8 @@ extension GitLFSService {
         for i in 0..<count {
             guard let entry = git_index_get_byindex(index, i),
                   let entryPath = entry.pointee.path else { continue }
-            let path = String(cString: entryPath)
+            let gitPath = String(cString: entryPath)
+            let path = gitPath
                 .replacingOccurrences(of: "\\", with: "/")
                 .precomposedStringWithCanonicalMapping
             if let candidateSet, !candidateSet.contains(path) { continue }
@@ -2354,7 +2137,7 @@ extension GitLFSService {
             guard size > autoTrackingPolicy.largeFileThresholdBytes else { continue }
             guard pointer(in: blob) == nil else { continue }
             // The user chose regular Git for this file (`-filter`).
-            if size <= GitLFSTracking.regularGitLimitBytes, attributes?.lfsTrackingDecision(path: path) == false { continue }
+            if size <= GitLFSTracking.regularGitLimitBytes, attributes?.lfsTrackingDecision(path: gitPath) == false { continue }
             offenders.append((path: path, size: size))
         }
 
@@ -2466,10 +2249,10 @@ extension GitLFSService {
         return isClean
     }
 
-    private static func appendLFSAttributeRules(
+    private static func addLFSAttributeRules(
         _ patterns: [String],
-        attributesURL: URL,
-        attributesText: inout String,
+        repositoryURL: URL,
+        attributesData: inout Data,
         attributes: inout GitLFSAttributes
     ) throws -> Bool {
         let newLines = patterns
@@ -2477,20 +2260,18 @@ extension GitLFSService {
             .map { "\($0) \(GitLFSAutoTrackingPolicy.lfsAttributes)" }
         guard !newLines.isEmpty else { return false }
 
-        let added = newLines.joined(separator: "\n") + "\n"
-        if attributes.hasRegularGitChoice {
+        let added = Data((newLines.joined(separator: "\n") + "\n").utf8)
+        if patterns.allSatisfy({ $0.hasPrefix("*.") }), let choice = attributes.firstNonLFSChoiceOffset {
             // Git uses the last matching rule, so an extension rule after a
-            // file's `-filter` would undo "Keep in regular Git". No existing
-            // rule decides the new files, so going first works for them.
-            attributesText = added + attributesText
+            // file's `-filter` would undo "Keep in regular Git". Rules above
+            // the first such choice, like `* text=auto`, still come first.
+            attributesData.insert(contentsOf: added, at: attributesData.startIndex + choice)
         } else {
-            if !attributesText.isEmpty, attributesText.utf8.last != 0x0A {
-                attributesText.append("\n")
-            }
-            attributesText.append(added)
+            if let last = attributesData.last, last != 0x0A { attributesData.append(0x0A) }
+            attributesData.append(added)
         }
-        try attributesText.write(to: attributesURL, atomically: true, encoding: .utf8)
-        attributes = GitLFSAttributes(text: attributesText)
+        try attributesData.write(to: repositoryURL.appendingPathComponent(".gitattributes"), options: .atomic)
+        attributes = GitLFSAttributes(data: attributesData, repositoryURL: repositoryURL)
         return true
     }
 

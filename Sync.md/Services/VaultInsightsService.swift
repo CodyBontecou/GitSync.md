@@ -274,7 +274,8 @@ enum VaultInsightsService {
         let count = git_index_entrycount(index)
         for position in 0..<count {
             guard let entry = git_index_get_byindex(index, position),
-                  let rawPath = entry.pointee.path else { continue }
+                  let rawPath = entry.pointee.path,
+                  entry.pointee.mode & UInt32(S_IFMT) == UInt32(S_IFREG) else { continue }
             let path = String(cString: rawPath)
             guard attributes.isLFSTracked(path: path) else { continue }
             let fileURL = repositoryURL.appendingPathComponent(path)

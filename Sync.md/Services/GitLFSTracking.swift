@@ -113,7 +113,7 @@ enum GitLFSTracking {
         guard patterns.contains(where: { $0.hasPrefix("*.") }) else { throw GitLFSTrackingError.noKnownExtension }
 
         let original = try text(of: plan)
-        let before = GitLFSAttributes(text: original)
+        let before = GitLFSAttributes(text: original, repositoryURL: plan.repositoryURL)
         let extensionSet = Set(patterns)
         let matching = try repositoryFiles(plan.repositoryURL) { path in
             selected.contains(path) || extensionSet.contains("*." + URL(fileURLWithPath: path).pathExtension)
@@ -129,7 +129,7 @@ enum GitLFSTracking {
         let updated = lines.joined(separator: "\n") + "\n" + terminated(original)
             + chosen.map { "\(exactPattern($0)) \(GitLFSAutoTrackingPolicy.lfsAttributes)\n" }.joined()
 
-        let after = GitLFSAttributes(text: updated)
+        let after = GitLFSAttributes(text: updated, repositoryURL: plan.repositoryURL)
         guard retained.allSatisfy({ path in
             GitLFSAttributes.trackingKeys.allSatisfy { before.attribute($0, path: path) == after.attribute($0, path: path) }
         }), selected.allSatisfy({ after.isLFSTracked(path: $0) }) else {
@@ -176,9 +176,8 @@ enum GitLFSTracking {
     // MARK: Patterns
 
     /// A root-anchored rule for exactly this path. Glob characters are escaped,
-    /// and the pattern is C-quoted when Git needs it. Byte for byte what
-    /// Android writes, except that a path with a space is always quoted: Git
-    /// ends an unquoted pattern at the first space.
+    /// and the pattern is C-quoted when Git needs it, which includes a path
+    /// with a space. Byte for byte what Android writes.
     static func exactPattern(_ path: String) -> String {
         var escaped = "/"
         for scalar in path.unicodeScalars {
@@ -324,13 +323,13 @@ enum GitLFSTracking {
                 var ignored: Int32 = 0
                 return git_ignore_path_is_ignored(&ignored, repo, path) == 0 && ignored == 1
             }
-            let root = repositoryURL.resolvingSymlinksInPath()
-            let depth = root.pathComponents.count
-            let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: [.isDirectoryKey])
-            while let url = files?.nextObject() as? URL {
-                let path = url.pathComponents.dropFirst(depth).joined(separator: "/")
-                if (try? url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true {
-                    let isOtherRepository = FileManager.default.fileExists(atPath: url.appendingPathComponent(".git").path)
+            // Relative paths straight from the enumerator: on a device its URLs
+            // can start with /private/var for a folder opened as /var.
+            let files = FileManager.default.enumerator(atPath: repositoryURL.path)
+            while let path = files?.nextObject() as? String {
+                if files?.fileAttributes?[.type] as? FileAttributeType == .typeDirectory {
+                    let git = repositoryURL.appendingPathComponent(path).appendingPathComponent(".git")
+                    let isOtherRepository = FileManager.default.fileExists(atPath: git.path)
                     if path == ".git" || isOtherRepository || isIgnored(path + "/") { files?.skipDescendants() }
                 } else if matches(path), !paths.contains(path), !isIgnored(path) {
                     paths.insert(path)

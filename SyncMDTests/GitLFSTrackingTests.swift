@@ -80,7 +80,6 @@ final class GitLFSTrackingTests: XCTestCase {
             "a'b&c(1),~=+@^|$%{}<>;`.pdf": #""/a\047b&c\0501\051,~=+@^|$%\173\175\074\076;\140.pdf""#,
             "nl\nx.pdf": #""/nl\nx.pdf""#,
             "del\u{7f}\u{1}.pdf": #""/del\177\001.pdf""#,
-            // Android leaves this one unquoted, and then Git ignores the rule.
             "Docs/My File.pdf": #""/Docs/My File.pdf""#,
         ]
         for (path, pattern) in expected {
@@ -101,7 +100,128 @@ final class GitLFSTrackingTests: XCTestCase {
         XCTAssertNil(rules.lfsTrackingDecision(path: "a.md"))
     }
 
+    /// The expected values are what `git check-attr filter` (Git 2.54) printed
+    /// for these files: true is `lfs`, false `unset`, nil `unspecified`.
+    func testRulesMatchGitCheckAttr() throws {
+        try write(#"""
+        *.mov \#(lfs)
+        /paper.pdf \#(lfs)
+        /keep.zip -filter
+        Docs/deep.pdf \#(lfs)
+        *.psd -filter
+        *.psd \#(lfs)
+        *.wav \#(lfs)
+        /loud.wav -filter
+        "/My File.pdf" \#(lfs)
+        "/a\\[1\\]\\*.pdf" \#(lfs)
+        Docs/**/all.bin \#(lfs)
+        folder/ \#(lfs)
+        [attr]media \#(lfs)
+        *.flac media
+        """#, to: ".gitattributes")
+        try write("/paper.pdf -filter\n*.mov !filter\n/only.key \(lfs)\n", to: "Docs/.gitattributes")
+        let expected: [(String, Bool?)] = [
+            // A leading slash, or one in the middle, anchors the pattern.
+            ("paper.pdf", true), ("Docs/paper.pdf", false), ("Docs/sub/paper.pdf", nil),
+            ("keep.zip", false), ("Docs/keep.zip", nil),
+            ("deep.pdf", nil), ("Docs/deep.pdf", true), ("x/Docs/deep.pdf", nil),
+            // No slash: the name at any depth, unless a closer file says otherwise.
+            ("clip.mov", true), ("x/y/clip.mov", true), ("Docs/clip.mov", nil), ("Docs/sub/clip.mov", nil),
+            // The last matching line wins.
+            ("a.psd", true), ("a.wav", true), ("loud.wav", false), ("x/loud.wav", true),
+            // Spaces and escaped glob characters.
+            ("My File.pdf", true), ("My", nil), ("x/My File.pdf", nil), ("a[1]*.pdf", true), ("a1x.pdf", nil),
+            ("Docs/all.bin", true), ("Docs/x/y/all.bin", true), ("x/Docs/all.bin", nil),
+            ("folder/a.bin", nil), ("b.flac", true),
+            // In a subfolder's file, a leading slash means that subfolder.
+            ("Docs/only.key", true), ("Docs/sub/only.key", nil), ("only.key", nil),
+        ]
+        let rules = GitLFSAttributes.load(from: root)
+        for (path, decision) in expected {
+            XCTAssertEqual(rules.lfsTrackingDecision(path: path), decision, path)
+        }
+    }
+
     // MARK: Exact rules
+
+    func testRootExactLFSChoiceLeavesSameNameInSubfoldersAlone() async throws {
+        for path in ["paper.pdf", "Docs/paper.pdf", "Docs/sub/paper.pdf"] { try write("bytes of \(path)", to: path) }
+        try GitLFSTracking.decide(try await plan(), selected: ["paper.pdf"], useLFS: true)
+
+        let undecided = try await candidates()
+        XCTAssertEqual(Set(undecided.map(\.path)), ["Docs/paper.pdf", "Docs/sub/paper.pdf"])
+
+        try await commit()
+        XCTAssertNotNil(GitLFSPointer(data: try stagedBlob("paper.pdf")))
+        XCTAssertEqual(try stagedBlob("Docs/paper.pdf"), Data("bytes of Docs/paper.pdf".utf8))
+        XCTAssertEqual(try stagedBlob("Docs/sub/paper.pdf"), Data("bytes of Docs/sub/paper.pdf".utf8))
+        XCTAssertEqual(try VaultInsightsService.lfsTrackedFiles(repositoryURL: root).map(\.path), ["paper.pdf"])
+    }
+
+    func testRootRegularGitChoiceLeavesSameNameInSubfoldersUndecided() async throws {
+        for path in ["paper.pdf", "Docs/paper.pdf"] { try write(path, to: path) }
+        try GitLFSTracking.decide(try await plan(), selected: ["paper.pdf"], useLFS: false)
+
+        let undecided = try await candidates()
+        XCTAssertEqual(undecided.map(\.path), ["Docs/paper.pdf"])
+        // An extension review neither keeps nor rewrites the nested file's choice.
+        let review = try GitLFSTracking.reviewExtensions(try await plan(), selected: ["Docs/paper.pdf"])
+        XCTAssertEqual(review.affected.map(\.path), ["Docs/paper.pdf"])
+        XCTAssertEqual(review.retained, ["paper.pdf"])
+        try GitLFSTracking.applyExtensions(review)
+        try await commit()
+        XCTAssertEqual(try stagedBlob("paper.pdf"), Data("paper.pdf".utf8))
+        XCTAssertNotNil(GitLFSPointer(data: try stagedBlob("Docs/paper.pdf")))
+    }
+
+    func testNestedExactChoiceLeavesRootFileAlone() async throws {
+        for path in ["paper.pdf", "Docs/paper.pdf"] { try write(path, to: path) }
+        try GitLFSTracking.decide(try await plan(), selected: ["Docs/paper.pdf"], useLFS: true)
+        XCTAssertEqual(attributes(), "/Docs/paper.pdf \(lfs)\n")
+        try await commit()
+        XCTAssertNotNil(GitLFSPointer(data: try stagedBlob("Docs/paper.pdf")))
+        XCTAssertEqual(try stagedBlob("paper.pdf"), Data("paper.pdf".utf8))
+    }
+
+    func testLargeBlobGuardStillStopsSameNameInSubfolder() async throws {
+        for path in ["large.pdf", "Docs/large.pdf"] {
+            try write("", to: path)
+            let handle = try FileHandle(forWritingTo: root.appendingPathComponent(path))
+            try handle.truncate(atOffset: 11 * 1024 * 1024)
+            try handle.close()
+        }
+        try await git.stageAll()
+        try GitLFSTracking.decide(try await plan(), selected: ["large.pdf"], useLFS: false)
+        XCTAssertThrowsError(try validateStagedBlobs()) {
+            XCTAssertTrue($0.localizedDescription.contains(": Docs/large.pdf ("), $0.localizedDescription)
+        }
+    }
+
+    func testNoPointerIsStagedWhereGitDoesNotUseLFS() async throws {
+        try write("*.pdf \(lfs)\n", to: ".gitattributes")
+        try write("*.pdf -filter\n*.mov !filter\n", to: "Docs/.gitattributes")
+        try write("nested rule", to: "Docs/a.pdf")
+        try write("no rule can reach it from the root", to: "Docs/clip.mov")
+        try write("lfs", to: "b.pdf")
+        try FileManager.default.createSymbolicLink(atPath: root.appendingPathComponent("link.pdf").path, withDestinationPath: "b.pdf")
+        try await git.stageAll(lfsAutoTrack: true)
+        XCTAssertEqual(try stagedBlob("Docs/a.pdf"), Data("nested rule".utf8))
+        XCTAssertEqual(try stagedBlob("Docs/clip.mov"), Data("no rule can reach it from the root".utf8))
+        XCTAssertEqual(try stagedBlob("link.pdf"), Data("b.pdf".utf8))
+        XCTAssertNotNil(GitLFSPointer(data: try stagedBlob("b.pdf")))
+        XCTAssertEqual(try VaultInsightsService.lfsTrackedFiles(repositoryURL: root).map(\.path), ["b.pdf"])
+    }
+
+    func testAutomaticRulesGoBetweenCatchAllRulesAndRegularGitChoices() async throws {
+        try write("* text=auto\n/keep.pdf -filter\n", to: ".gitattributes")
+        try write("keep", to: "keep.pdf")
+        try write("track", to: "track.pdf")
+        try await git.stageAll(lfsAutoTrack: true)
+        XCTAssertEqual(attributes(), "* text=auto\n*.pdf \(lfs)\n*.PDF \(lfs)\n/keep.pdf -filter\n")
+        XCTAssertEqual(GitLFSAttributes.load(from: root).attribute("text", path: "track.pdf"), "-text")
+        XCTAssertEqual(try stagedBlob("keep.pdf"), Data("keep".utf8))
+        XCTAssertNotNil(GitLFSPointer(data: try stagedBlob("track.pdf")))
+    }
 
     func testKeepInRegularGitWritesExactOptOutAndStagesContents() async throws {
         try write("*.md text", to: ".gitattributes")
@@ -252,6 +372,26 @@ final class GitLFSTrackingTests: XCTestCase {
         XCTAssertNil(attributes())
     }
 
+    /// On an iPhone the vault is under /var, and enumerating it returns
+    /// /private/var URLs. /private/tmp shows the same mismatch on a simulator.
+    func testExtensionReviewFindsFilesWhenTheRootIsBelowPrivate() async throws {
+        let moved = URL(fileURLWithPath: "/private/tmp/\(root.lastPathComponent)", isDirectory: true)
+        try FileManager.default.moveItem(at: root, to: moved)
+        root = moved
+        git = LocalGitService(localURL: moved)
+        try write("build/\n", to: ".gitignore")
+        for path in ["new.pdf", "Docs/sibling.pdf", "build/out.pdf"] { try write("x", to: path) }
+
+        for path in [moved.path, moved.path.replacingOccurrences(of: "/private/tmp", with: "/tmp")] {
+            let plan = try GitLFSTracking.plan(repositoryURL: URL(fileURLWithPath: path, isDirectory: true), candidates: try await candidates())
+            let review = try GitLFSTracking.reviewExtensions(plan, selected: ["new.pdf"])
+            XCTAssertEqual(review.affected.map(\.path), ["Docs/sibling.pdf", "new.pdf"], path)
+            try write("x", to: "later.pdf")
+            XCTAssertThrowsError(try GitLFSTracking.applyExtensions(review), path)
+            try FileManager.default.removeItem(at: moved.appendingPathComponent("later.pdf"))
+        }
+    }
+
     // MARK: Commit prompt
 
     @MainActor
@@ -274,7 +414,7 @@ final class GitLFSTrackingTests: XCTestCase {
         try write("x", to: "README.md")
         try await commit()
         try write("pdf bytes", to: "paper.pdf")
-        try write("left out", to: "note.md")
+        try write("same name", to: "Docs/paper.pdf")
         state.statusEntriesByRepo[repo.id] = try await git.repoInfo().statusEntries
         let reviewed = try await state.lfsTrackingPlan(repoID: repo.id, paths: ["paper.pdf"])
 
@@ -287,7 +427,10 @@ final class GitLFSTrackingTests: XCTestCase {
         XCTAssertEqual(try stagedBlob("paper.pdf"), Data("pdf bytes".utf8))
         XCTAssertEqual(try stagedBlob(".gitattributes"), Data("/paper.pdf -filter\n".utf8))
         let left = try await git.repoInfo().statusEntries.map(\.path)
-        XCTAssertEqual(left, ["note.md"])
+        XCTAssertEqual(left, ["Docs/paper.pdf"])
+        // The same name in a folder still gets the prompt.
+        let nested = try await state.lfsTrackingPlan(repoID: repo.id, paths: ["Docs/paper.pdf"])
+        XCTAssertEqual(nested?.candidates.map(\.path), ["Docs/paper.pdf"])
     }
 
     // MARK: Missing contents
