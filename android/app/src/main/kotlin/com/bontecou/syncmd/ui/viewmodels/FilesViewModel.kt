@@ -6,6 +6,7 @@ import com.bontecou.syncmd.services.files.FileDocument
 import com.bontecou.syncmd.services.files.FileEntryInsight
 import com.bontecou.syncmd.services.files.FileInsights
 import com.bontecou.syncmd.services.files.FileSort
+import com.bontecou.syncmd.services.files.FolderDeleteException
 import com.bontecou.syncmd.services.files.HeadText
 import com.bontecou.syncmd.services.files.sortedBy
 import com.bontecou.syncmd.services.files.RepositoryFile
@@ -30,6 +31,12 @@ import javax.inject.Inject
 /** A note template from the vault's `templates/` folder, or a built-in one when there is none. */
 data class NoteTemplate(val name: String, val content: String, val builtIn: Boolean = false)
 
+/** A folder waiting for the user to confirm deletion, with the number of items inside it at any depth. */
+data class FolderDeletion(val folder: RepositoryFile, val items: Int)
+
+/** Why a folder wasn't (completely) deleted. [blockedPath] names the item that stopped it, after [deleted] others. */
+data class FolderDeletionFailure(val issue: RepositoryFileIssue, val blockedPath: String? = null, val deleted: Int = 0)
+
 data class FileBrowserState(
     val entries: List<RepositoryFile> = emptyList(),
     val isLoading: Boolean = true,
@@ -49,6 +56,9 @@ data class FileBrowserState(
     val fetched: String? = null,
     /** Uncommitted files in the vault, for the Changes tab badge. */
     val changes: Int? = null,
+    val folderDeletion: FolderDeletion? = null,
+    /** Kept apart from [error], which the refresh after a partial deletion clears. */
+    val folderDeletionFailure: FolderDeletionFailure? = null,
 )
 
 @HiltViewModel
@@ -146,9 +156,38 @@ class FilesViewModel @Inject constructor(private val lfs: LfsRepository) : ViewM
 
     fun rename(path: String, name: String) = mutate { files.rename(root, path, name); Unit }
 
-    fun delete(entry: RepositoryFile) = mutate {
-        if (entry.isDirectory) files.deleteEmptyFolder(root, entry.path)
-        else files.delete(root, files.read(root, entry.path))
+    fun delete(entry: RepositoryFile) = mutate { files.delete(root, files.read(root, entry.path)) }
+
+    /** Counts what's inside [folder], then asks for confirmation through [FileBrowserState.folderDeletion]. */
+    fun requestFolderDeletion(folder: RepositoryFile) = mutateFolder {
+        val items = files.countFolderItems(root, folder.path)
+        _state.update { it.copy(folderDeletion = FolderDeletion(folder, items)) }
+    }
+
+    fun cancelFolderDeletion() { _state.update { it.copy(folderDeletion = null) } }
+
+    fun confirmFolderDeletion() {
+        val deletion = _state.value.folderDeletion ?: return
+        cancelFolderDeletion()
+        mutateFolder {
+            // Confirmed as empty: anything added since keeps the folder in place.
+            if (deletion.items == 0) files.deleteEmptyFolder(root, deletion.folder.path)
+            else files.deleteFolder(root, deletion.folder.path)
+        }
+    }
+
+    fun clearFolderDeletionFailure() { _state.update { it.copy(folderDeletionFailure = null) } }
+
+    /** Failures are kept in the state and the list still reloads, because some items may already be gone. */
+    private fun mutateFolder(operation: suspend () -> Unit) = mutate {
+        try {
+            operation()
+        } catch (e: CancellationException) { throw e
+        } catch (e: Exception) {
+            val stopped = e as? FolderDeleteException
+            val failure = FolderDeletionFailure(repositoryFileIssue(e, RepositoryFileIssue.OPERATION_FAILED), stopped?.path, stopped?.deleted ?: 0)
+            _state.update { it.copy(folderDeletionFailure = failure) }
+        }
     }
 
     /** Downloads one LFS object and checks it out in place of its pointer. */
