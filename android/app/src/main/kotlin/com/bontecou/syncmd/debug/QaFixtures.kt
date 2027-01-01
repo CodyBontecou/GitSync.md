@@ -61,9 +61,11 @@ object QaFixtures {
     /**
      * Issue #578: `demo-home?second=1&rules=1` also includes both vaults in Background Sync (pull on), the second
      * one Wi-Fi only. The reviewed remote is a reserved address that doesn't match, so no pass reaches the network.
+     * With `crash=1` (issue #577) the app then really crashes during an automatic run of the sample vault, so the next
+     * launch finds automatic sync paused.
      * `demo-home?rules=0` clears Background Sync instead: no vault has been included and no rule picked.
      */
-    private fun resetBackgroundSync(context: Context) = listOf("background_sync", "background_sync_globals").forEach {
+    private fun resetBackgroundSync(context: Context) = listOf("background_sync", "background_sync_globals", "background_sync_guard").forEach {
         check(context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit())
     }
     private fun seedBackgroundRules(context: Context) {
@@ -229,6 +231,11 @@ object QaFixtures {
                 when (data?.getQueryParameter("rules")) {
                     "0" -> resetBackgroundSync(context)
                     "1" -> if (second) seedBackgroundRules(context)
+                }
+                if (data?.getQueryParameter("crash") == "1") {
+                    com.bontecou.syncmd.background.BackgroundSyncStore(context).guard.begin(File(context.filesDir, "sample-workspace/sample-repository").canonicalPath)
+                    android.os.Handler(android.os.Looper.getMainLooper()).post { throw IllegalStateException(scenario) }
+                    return
                 }
                 openSample.value = true
             }

@@ -101,7 +101,7 @@ class PushSyncTest {
     }
     @After fun cleanup() {
         compose.runOnIdle { shown.value = null; models.forEach { ViewModelStore().apply { put("fixture", it); clear() } } }
-        workspace.deleteRecursively(); listOf("sync_md_prefs", "push_sync_state").forEach { app.deleteSharedPreferences(prefix + it) }
+        workspace.deleteRecursively(); listOf("sync_md_prefs", "push_sync_state", "background_sync_guard").forEach { app.deleteSharedPreferences(prefix + it) }
     }
     private fun hint() = PushSyncHint("unrelated/notes", "main", "native-hint", "a".repeat(40))
     private fun head() = Git.open(root).use { it.repository.resolve("HEAD").name }
@@ -174,6 +174,16 @@ class PushSyncTest {
         val event = requireNotNull(store.receive(hint()))
         val worker = TestListenableWorkerBuilder.from(host, PushEventWorker::class.java).setWorkerFactory(factory).setInputData(workDataOf("event" to event.id)).build()
         assertEquals(ListenableWorker.Result.success(), worker.doWork()); assertTrue(requireNotNull(store.event(event.id)).finished)
+        // Paused after a crash: the worker leaves the event for a tap on the notification, which still pulls.
+        val guard = com.bontecou.syncmd.background.AutomaticSyncGuard(host); assertNull(guard.pause())
+        try {
+            guard.begin(root.path)
+            guard.processStarted({ com.bontecou.syncmd.background.PreviousExit.Reason(android.app.ApplicationExitInfo.REASON_CRASH) }) { true }
+            val paused = requireNotNull(store.receive(hint().copy(hint = "paused-hint", head = "c".repeat(40))))
+            val skipped = TestListenableWorkerBuilder.from(host, PushEventWorker::class.java).setWorkerFactory(factory).setInputData(workDataOf("event" to paused.id)).build()
+            assertEquals(ListenableWorker.Result.success(), skipped.doWork()); assertFalse(requireNotNull(store.event(paused.id)).finished)
+            service.reconcile(paused.id, explicit = true); assertTrue(requireNotNull(store.event(paused.id)).finished)
+        } finally { guard.resume() }
         service.disable()
         val old = TestListenableWorkerBuilder.from(host, PushEventWorker::class.java).setWorkerFactory(factory).setInputData(workDataOf("event" to event.id)).build()
         assertEquals(ListenableWorker.Result.success(), old.doWork()); assertEquals("Keep native draft", File(root, "note.md").readText())

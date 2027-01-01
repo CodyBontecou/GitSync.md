@@ -34,14 +34,16 @@ object BackgroundSyncJobs {
     }.build()
     fun schedule(context: Context) {
         val work = WorkManager.getInstance(context)
-        val configuration = runCatching { BackgroundSyncStore(context).read() }.getOrNull()
-        if (configuration?.active != true) { work.cancelUniqueWork(PERIODIC); work.cancelUniqueWork(NOW); return }
+        val store = BackgroundSyncStore(context)
+        val configuration = runCatching { store.read() }.getOrNull()
+        if (configuration?.active != true || store.guard.pause() != null) { work.cancelUniqueWork(PERIODIC); work.cancelUniqueWork(NOW); return }
         work.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP,
             PeriodicWorkRequestBuilder<BackgroundSyncWorker>(15, TimeUnit.MINUTES).setInitialDelay(15, TimeUnit.MINUTES).setConstraints(periodicConstraints(configuration)).build())
     }
     /** Needs only a connection, so a vault that has to wait says "Waiting for Wi-Fi" right away instead of staying queued. */
     fun now(context: Context) {
-        require(BackgroundSyncStore(context).read().active)
+        val store = BackgroundSyncStore(context)
+        require(store.read().active && store.guard.pause() == null)
         WorkManager.getInstance(context).enqueueUniqueWork(NOW, ExistingWorkPolicy.KEEP,
             OneTimeWorkRequestBuilder<BackgroundSyncWorker>().setConstraints(constraints()).build())
     }

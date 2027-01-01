@@ -31,7 +31,9 @@ class BackgroundSyncViewModel(val backend: BackgroundSyncBackend, private val re
         /** The global "Only when" switches; null when included vaults differ. */
         val wifiOnly: Boolean? = false, val chargingOnly: Boolean? = false,
         /** The rules the vault in [review] will run with. */
-        val reviewRules: BackgroundConditionDefaults.Values = BackgroundConditionDefaults.Values(false, false)) {
+        val reviewRules: BackgroundConditionDefaults.Values = BackgroundConditionDefaults.Values(false, false),
+        /** Set while automatic sync is paused because the app died during an automatic run. */
+        val pause: AutomaticSyncPause? = null) {
         val includedCount get() = configuration.policies.values.count { it.included }
     }
     private val mutable = MutableStateFlow(State()); val state = mutable.asStateFlow()
@@ -39,13 +41,16 @@ class BackgroundSyncViewModel(val backend: BackgroundSyncBackend, private val re
     private var reviewing = false
     init {
         reload()
-        viewModelScope.launch { backend.store.changes.drop(1).collectLatest { mutable.filter { !it.busy }.first(); reload() } }
+        viewModelScope.launch { merge(backend.store.changes.drop(1), AutomaticSyncGuard.changes.drop(1)).collectLatest { mutable.filter { !it.busy }.first(); reload() } }
         viewModelScope.launch { BackgroundRunHistory.changes.drop(1).collectLatest { loadRuns() } }
         viewModelScope.launch { work.collect { jobs -> mutable.value = mutable.value.copy(running = jobs.any { it.state == WorkInfo.State.RUNNING },
             queued = jobs.any { it.periodicityInfo == null && it.state in setOf(WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED) }) } }
     }
     fun reload() = launch { load() }
     private suspend fun load() {
+        // First: unreadable settings must not hide the pause.
+        val pause = withContext(Dispatchers.IO) { backend.store.guard.pause() }
+        mutable.value = mutable.value.copy(pause = pause)
         val (configuration, rows) = withContext(Dispatchers.IO) {
             val configuration = backend.store.read(); val targets = backend.targets()
             configuration to (targets.map { Row(it, configuration.policies[it.path], true) } +
@@ -96,6 +101,13 @@ class BackgroundSyncViewModel(val backend: BackgroundSyncBackend, private val re
         withContext(Dispatchers.IO) { backend.forget(row.target.path, mutable.value.configuration.generation) }; reschedule(); load()
     }
     fun runNow() = launch { enqueueNow(); load() }
+    /** Lifts the pause after a crash and runs a pass now. */
+    fun resumeAfterCrash() = launch {
+        withContext(Dispatchers.IO) { backend.store.guard.resume() }; reschedule()
+        if (backend.store.read().active) enqueueNow()
+        load()
+    }
+    fun pauseNoticeSeen() = launch { withContext(Dispatchers.IO) { backend.store.guard.noticeSeen() }; load() }
     fun stopWork() = launch { cancelRunning(); load() }
     fun reset(version: String) = launch {
         withContext(Dispatchers.IO) { backend.store.resetCorrupt(version) }; reschedule(); load()

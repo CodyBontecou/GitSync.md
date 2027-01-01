@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_paused">Automatische synchronisatie gepauzeerd</string>
+    <string name="background_paused_detail">GitSync.md stopte onverwacht tijdens de laatste automatische synchronisatie, daarom is automatische synchronisatie gepauzeerd. Pull zelf een kluis om te zien wat er misging en hervat daarna de automatische synchronisatie of schakel Background Sync uit.</string>
+    <string name="background_paused_resume">Automatische synchronisatie hervatten</string>
+    <string name="background_paused_turn_off">Background Sync uitschakelen</string>
+</resources>

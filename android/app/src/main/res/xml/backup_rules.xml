@@ -22,6 +22,7 @@
     <exclude domain="sharedpref" path="push_sync_state.xml" />
     <exclude domain="sharedpref" path="background_sync.xml" />
     <exclude domain="sharedpref" path="background_sync_globals.xml" />
+    <exclude domain="sharedpref" path="background_sync_guard.xml" />
     <exclude domain="sharedpref" path="background_runs.xml" />
     <exclude domain="sharedpref" path="vault_preferences.xml" />
     <exclude domain="sharedpref" path="auto_commit.xml" />
