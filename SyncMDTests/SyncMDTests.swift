@@ -4731,6 +4731,30 @@ final class SyncMDTests: XCTestCase {
         )
     }
 
+    func testPushSyncSetupIsOfferedOnlyWhenItWouldHelp() {
+        func repo(_ url: String, cloned: Bool = true, excluded: Bool = false) -> RepoConfig {
+            var repo = RepoConfig(repoURL: url, branch: "main", authorName: "", authorEmail: "", vaultFolderName: "v")
+            if cloned { repo.gitState.commitSHA = String(repeating: "a", count: 40) }
+            repo.assist.excludedFromAutomaticSync = excluded
+            return repo
+        }
+        func offer(_ repos: [RepoConfig], pull: Bool = true, connected: Bool = false) -> Bool {
+            PushSyncManager.shouldOfferSetup(automaticPull: pull, hasGitHubConnection: connected, repos: repos)
+        }
+        let github = repo("https://github.com/example/notes")
+        let gitlab = repo("https://gitlab.com/example/notes")
+
+        XCTAssertTrue(github.isCloned)
+        XCTAssertTrue(offer([gitlab, github]))
+        XCTAssertTrue(offer([repo("git@github.com:example/notes.git")]))
+        XCTAssertFalse(offer([]))
+        XCTAssertFalse(offer([gitlab]), "Push Sync is GitHub only")
+        XCTAssertFalse(offer([github], pull: false), "A push wake only runs automatic pulls")
+        XCTAssertFalse(offer([github], connected: true))
+        XCTAssertFalse(offer([repo("https://github.com/example/notes", cloned: false)]))
+        XCTAssertFalse(offer([repo("https://github.com/example/notes", excluded: true)]))
+    }
+
     @MainActor
     func testPushSyncHexStringFormatting() {
         let data = Data([0x00, 0x0f, 0xff, 0xa5])

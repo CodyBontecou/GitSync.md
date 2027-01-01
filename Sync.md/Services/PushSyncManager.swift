@@ -215,6 +215,29 @@ final class PushSyncManager: ObservableObject {
 
     // MARK: - GitHub App connection
 
+    var hasGitHubConnection: Bool { isEnabled && !linkedGitHubInstallations.isEmpty }
+
+    /// Whether turning on Background Sync should be followed by the Push Sync
+    /// step. Push Sync only speeds up automatic pulls of GitHub repositories.
+    nonisolated static func shouldOfferSetup(
+        automaticPull: Bool,
+        hasGitHubConnection: Bool,
+        repos: [RepoConfig]
+    ) -> Bool {
+        guard automaticPull, !hasGitHubConnection else { return false }
+        return repos.contains { repo in
+            repo.isCloned
+                && !repo.assist.excludedFromAutomaticSync
+                && GitRemoteURL.parse(repo.repoURL)?.canonicalGitHubFullName != nil
+        }
+    }
+
+    /// One tap for both halves of setup: notification consent, then GitHub.
+    func enableAndConnect() async {
+        if !isEnabled { await setEnabled(true) }
+        if isEnabled { await connectGitHubApp() }
+    }
+
     func connectGitHubApp() async {
         guard isEnabled, !isConnectingGitHubApp else { return }
         isConnectingGitHubApp = true
