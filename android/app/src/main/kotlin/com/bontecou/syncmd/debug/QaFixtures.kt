@@ -29,6 +29,10 @@ import java.io.File
  *   and `projects/`, which has another Git repository inside. Marks onboarding finished and opens the
  *   sample vault.
  *
+ * - `sync-all` (issue #574, .argent/e2e/issue574-android-sync-all.yaml): replaces the vault list with three app-owned
+ *   vaults on on-device remotes: the sample ("Changed notes") with an uncommitted edit, "Clean notes" and
+ *   "Conflicted notes" with an unresolved merge. Clears Sync all approvals and the app's notifications. Marks onboarding finished and opens the sample.
+ *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
  *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
@@ -208,6 +212,29 @@ object QaFixtures {
                 File(vault, "archive/.hidden").writeText("hidden\n")
                 File(vault, "projects/app/.git").mkdirs()
                 openSample.value = true
+            }
+            "sync-all" -> {
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                check(context.getSharedPreferences(com.bontecou.syncmd.automation.SyncAllApprovalStore.PREFERENCES, Context.MODE_PRIVATE).edit().clear().commit())
+                // An earlier run's summary reads the same as the next one's.
+                context.getSystemService(android.app.NotificationManager::class.java).cancelAll()
+                // Three repositories take seconds on a cold emulator: on the main thread that is an ANR.
+                kotlin.concurrent.thread(name = "qa-sync-all-fixture") {
+                    val vaults = listOf("sample-workspace" to "Changed notes", "qa-clean-workspace" to "Clean notes", "qa-conflicted-workspace" to "Conflicted notes")
+                    val edit = context.getSharedPreferences("sync_md_prefs", Context.MODE_PRIVATE).edit().putInt("repository_count", vaults.size)
+                    vaults.forEachIndexed { index, (folder, name) ->
+                        val workspace = File(context.filesDir, folder)
+                        com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), dirty = index == 0)
+                        val vault = File(workspace, "sample-repository").canonicalFile
+                        if (index == 2) com.bontecou.syncmd.services.git.SampleQaFixtures.markConflicted(vault)
+                        edit.putString("repo_${index}_name", name).putString("repo_${index}_path", vault.path).putString("repo_${index}_alias", "")
+                            .putLong("repo_${index}_date", 17).remove("repo_${index}_remote").remove("repo_${index}_branch")
+                    }
+                    check(edit.commit())
+                    openSample.value = true
+                }
             }
             "demo-home" -> {
                 // Issue #461: Home with the on-device sample as the only vault (second=1 adds a real

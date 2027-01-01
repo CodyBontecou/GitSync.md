@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Sincronizza tutto</string>
+    <string name="sync_all_scope">Esegue il pull di ogni vault, il commit di tutte le sue modifiche e poi il push. Un vault con conflitti viene saltato e gli altri continuano.</string>
+    <string name="sync_all_request_scope">Un’altra app o un link ha chiesto di sincronizzare tutti i tuoi vault. Controlla cosa farà prima di consentire questa singola esecuzione.</string>
+    <string name="sync_all_request_invalid">Impossibile eseguire questa richiesta. “Sincronizza tutto” non accetta un valore repo.</string>
+    <string name="sync_all_vaults">Vault</string>
+    <string name="sync_all_none">Ancora nessun vault da sincronizzare. Aggiungi prima un vault.</string>
+    <string name="sync_all_run">Sincronizza tutto ora</string>
+    <string name="sync_all_running">Sincronizzazione</string>
+    <string name="sync_all_stop">Interrompi sincronizzazione</string>
+    <string name="sync_all_starting">Avvio</string>
+    <string name="sync_all_progress">%1$d di %2$d · %3$s</string>
+    <string name="sync_all_counts">Sincronizzati: %1$d · Invariati: %2$d · Da controllare: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Niente da sincronizzare</string>
+    <string name="sync_all_not_approved">Aggiunto o modificato da quando hai approvato “Sincronizza tutto”. Controllalo in “Sincronizza tutto”.</string>
+    <string name="sync_all_unreadable">Impossibile sincronizzarlo. Aprilo per controllare.</string>
+    <string name="sync_all_busy">Un’altra sincronizzazione è già in corso. Non è stato avviato nulla.</string>
+    <string name="sync_all_failed">Impossibile eseguire “Sincronizza tutto”. Apri GitSync.md e riprova.</string>
+    <string name="sync_all_stopped">Interrotto. I vault già sincronizzati restano sincronizzati.</string>
+    <string name="sync_all_without_asking">Senza chiedere ogni volta</string>
+    <string name="sync_all_launcher">Esegui dalla scorciatoia della schermata Home</string>
+    <string name="sync_all_launcher_sub">Tieni premuta l’icona di GitSync.md, poi tocca “Sincronizza tutto”</string>
+    <string name="sync_all_launcher_changed">I tuoi vault sono cambiati da quando hai approvato la scorciatoia della schermata Home. I vault cambiati vengono saltati finché non approvi di nuovo.</string>
+    <string name="sync_all_approve_again">Approva di nuovo</string>
+    <string name="sync_all_approve">Approva</string>
+    <string name="sync_all_launcher_consent">Ogni tocco su “Sincronizza tutto” nella schermata Home esegue il pull dei vault elencati qui, il commit di tutte le modifiche e il push, senza chiedere di nuovo. I nuovi vault e quelli il cui ramo, connessione o account cambia vengono saltati finché non approvi di nuovo. Puoi disattivarlo qui in qualsiasi momento.</string>
+    <string name="sync_all_link_create">Crea link per app di automazione</string>
+    <string name="sync_all_link_consent">Chiunque abbia questo link può eseguire il pull dei vault elencati qui, il commit di tutte le modifiche e il push senza chiedertelo, sempre con questo messaggio di commit. I nuovi vault e quelli il cui ramo, connessione o account cambia vengono saltati. Mantieni privato il link. Puoi revocarlo qui.</string>
+    <string name="sync_all_message_used">Commit con “%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Sincronizza tutto, senza aprire l’app</string>
+    <string name="sync_all_shortcuts_sub">Scorciatoia della schermata Home e link per app</string>
+</resources>

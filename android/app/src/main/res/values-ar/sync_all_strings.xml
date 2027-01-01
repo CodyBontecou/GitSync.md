@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">مزامنة الكل</string>
+    <string name="sync_all_scope">تسحب كل خزنة، وتنشئ commit لكل تغيير فيها، ثم تدفعها. تُتخطى الخزنة التي بها تعارضات وتتابع البقية.</string>
+    <string name="sync_all_request_scope">طلب تطبيق آخر أو رابط مزامنة كل خزائنك. راجع ما سيفعله قبل السماح بهذا التشغيل الواحد.</string>
+    <string name="sync_all_request_invalid">لا يمكن تشغيل هذا الطلب. لا تقبل «مزامنة الكل» قيمة repo.</string>
+    <string name="sync_all_vaults">الخزائن</string>
+    <string name="sync_all_none">لا خزائن للمزامنة بعد. أضف خزنة أولًا.</string>
+    <string name="sync_all_run">مزامنة الكل الآن</string>
+    <string name="sync_all_running">جارٍ المزامنة</string>
+    <string name="sync_all_stop">إيقاف المزامنة</string>
+    <string name="sync_all_starting">جارٍ البدء</string>
+    <string name="sync_all_progress">%1$d من %2$d · %3$s</string>
+    <string name="sync_all_counts">تمت مزامنتها: %1$d · دون تغيير: %2$d · تحتاج إلى انتباه: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">لا شيء للمزامنة</string>
+    <string name="sync_all_not_approved">أُضيفت أو تغيّرت منذ موافقتك على «مزامنة الكل». راجعها في «مزامنة الكل».</string>
+    <string name="sync_all_unreadable">تعذّرت مزامنتها. افتحها للتحقق.</string>
+    <string name="sync_all_busy">هناك مزامنة أخرى قيد التشغيل بالفعل. لم يبدأ شيء.</string>
+    <string name="sync_all_failed">تعذّر تشغيل «مزامنة الكل». افتح GitSync.md وحاول مرة أخرى.</string>
+    <string name="sync_all_stopped">تم الإيقاف. الخزائن التي تمت مزامنتها تبقى كذلك.</string>
+    <string name="sync_all_without_asking">دون السؤال في كل مرة</string>
+    <string name="sync_all_launcher">التشغيل من اختصار الشاشة الرئيسية</string>
+    <string name="sync_all_launcher_sub">اضغط مطولًا على أيقونة GitSync.md، ثم اضغط على «مزامنة الكل»</string>
+    <string name="sync_all_launcher_changed">تغيّرت خزائنك منذ موافقتك على الاختصار. تُتخطى الخزائن التي تغيّرت حتى توافق مرة أخرى.</string>
+    <string name="sync_all_approve_again">الموافقة مرة أخرى</string>
+    <string name="sync_all_approve">موافقة</string>
+    <string name="sync_all_launcher_consent">كل ضغطة على «مزامنة الكل» في الشاشة الرئيسية تسحب الخزائن المدرجة هنا وتنشئ commit لكل تغيير وتدفعها، دون السؤال مرة أخرى. تُتخطى الخزائن الجديدة والخزائن التي يتغير فرعها أو اتصالها أو حسابها حتى توافق مرة أخرى. يمكنك إيقاف هذا هنا في أي وقت.</string>
+    <string name="sync_all_link_create">إنشاء رابط لتطبيقات الأتمتة</string>
+    <string name="sync_all_link_consent">يمكن لأي شخص لديه هذا الرابط سحب الخزائن المدرجة هنا وإنشاء commit لكل تغيير ودفعها دون سؤالك، وبرسالة commit هذه دائمًا. تُتخطى الخزائن الجديدة والخزائن التي يتغير فرعها أو اتصالها أو حسابها. احتفظ بالرابط سريًا. يمكنك إلغاؤه هنا.</string>
+    <string name="sync_all_message_used">ينشئ commit بالرسالة «%1$s».</string>
+    <string name="sync_all_shortcuts_title">مزامنة الكل، دون فتح التطبيق</string>
+    <string name="sync_all_shortcuts_sub">اختصار الشاشة الرئيسية وروابط التطبيقات</string>
+</resources>

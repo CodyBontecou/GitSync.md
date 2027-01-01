@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sync all outside Home: launcher shortcut, sync-all automation links, their review screen and notifications. -->
+<resources>
+    <string name="sync_all_title">Sync all</string>
+    <string name="sync_all_scope">Pulls each vault, commits every change in it, then pushes. A vault with conflicts is skipped and the others continue.</string>
+    <string name="sync_all_request_scope">Another app or link asked to sync all your vaults. Review what it will do before you allow this one run.</string>
+    <string name="sync_all_request_invalid">This request can’t be run. Sync all takes no repo value.</string>
+    <string name="sync_all_vaults">Vaults</string>
+    <string name="sync_all_none">No vaults to sync yet. Add a vault first.</string>
+    <string name="sync_all_run">Sync all now</string>
+    <string name="sync_all_running">Syncing</string>
+    <string name="sync_all_stop">Stop syncing</string>
+    <string name="sync_all_starting">Starting</string>
+    <string name="sync_all_progress">%1$d of %2$d · %3$s</string>
+    <string name="sync_all_counts">Synced: %1$d · Unchanged: %2$d · Needs attention: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Nothing to sync</string>
+    <string name="sync_all_not_approved">Added or changed since you approved Sync all. Review it in Sync all.</string>
+    <string name="sync_all_unreadable">Couldn’t be synced. Open it to check.</string>
+    <string name="sync_all_busy">Another sync is already running. Nothing was started.</string>
+    <string name="sync_all_failed">Sync all couldn’t run. Open GitSync.md and try again.</string>
+    <string name="sync_all_stopped">Stopped. Vaults already synced stay synced.</string>
+    <string name="sync_all_without_asking">Without asking each time</string>
+    <string name="sync_all_launcher">Run from the launcher shortcut</string>
+    <string name="sync_all_launcher_sub">Long-press the GitSync.md icon, then tap Sync all</string>
+    <string name="sync_all_launcher_changed">Your vaults changed since you approved the launcher shortcut. Vaults that changed are skipped until you approve again.</string>
+    <string name="sync_all_approve_again">Approve again</string>
+    <string name="sync_all_approve">Approve</string>
+    <string name="sync_all_launcher_consent">Each tap on Sync all in the launcher pulls, commits every change and pushes the vaults listed here, without asking again. New vaults, and vaults whose branch, connection or account changes, are skipped until you approve again. Turn this off here any time.</string>
+    <string name="sync_all_link_create">Create link for automation apps</string>
+    <string name="sync_all_link_consent">Anyone with this link can pull, commit every change and push the vaults listed here without asking you, always with this commit message. New vaults, and vaults whose branch, connection or account changes, are skipped. Keep the link private. You can revoke it here.</string>
+    <string name="sync_all_message_used">Commits with “%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Sync All, without opening the app</string>
+    <string name="sync_all_shortcuts_sub">Launcher shortcut and app links</string>
+</resources>

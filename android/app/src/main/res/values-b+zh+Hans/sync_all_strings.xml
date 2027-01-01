@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">全部同步</string>
+    <string name="sync_all_scope">拉取每个库，提交其中的所有更改，然后推送。有冲突的库会被跳过，其他库继续。</string>
+    <string name="sync_all_request_scope">另一个应用或链接请求同步你的所有库。请先查看它会做什么，再允许这一次运行。</string>
+    <string name="sync_all_request_invalid">无法运行此请求。“全部同步”不接受 repo 值。</string>
+    <string name="sync_all_vaults">库</string>
+    <string name="sync_all_none">还没有要同步的库。请先添加一个库。</string>
+    <string name="sync_all_run">立即全部同步</string>
+    <string name="sync_all_running">同步中</string>
+    <string name="sync_all_stop">停止同步</string>
+    <string name="sync_all_starting">正在开始</string>
+    <string name="sync_all_progress">第 %1$d 个，共 %2$d 个 · %3$s</string>
+    <string name="sync_all_counts">已同步：%1$d · 无更改：%2$d · 需要处理：%3$d</string>
+    <string name="sync_all_vault_problem">%1$s：%2$s</string>
+    <string name="sync_all_unchanged">无需同步</string>
+    <string name="sync_all_not_approved">在你批准“全部同步”后添加或更改过。请在“全部同步”中查看。</string>
+    <string name="sync_all_unreadable">无法同步。请打开它检查。</string>
+    <string name="sync_all_busy">另一个同步已在运行。没有启动任何操作。</string>
+    <string name="sync_all_failed">“全部同步”无法运行。请打开 GitSync.md 重试。</string>
+    <string name="sync_all_stopped">已停止。已同步的库保持同步。</string>
+    <string name="sync_all_without_asking">无需每次询问</string>
+    <string name="sync_all_launcher">从主屏幕快捷方式运行</string>
+    <string name="sync_all_launcher_sub">长按 GitSync.md 图标，然后点按“全部同步”</string>
+    <string name="sync_all_launcher_changed">自你批准主屏幕快捷方式后，你的库有变化。有变化的库会被跳过，直到你再次批准。</string>
+    <string name="sync_all_approve_again">再次批准</string>
+    <string name="sync_all_approve">批准</string>
+    <string name="sync_all_launcher_consent">每次在主屏幕快捷方式中点按“全部同步”，都会拉取此处列出的库，提交所有更改并推送，不再询问。新库以及分支、连接或账户发生变化的库会被跳过，直到你再次批准。你可以随时在此关闭。</string>
+    <string name="sync_all_link_create">为自动化应用创建链接</string>
+    <string name="sync_all_link_consent">任何持有此链接的人都可以在不询问你的情况下拉取此处列出的库，提交所有更改并推送，且始终使用此提交消息。新库以及分支、连接或账户发生变化的库会被跳过。请将链接保密。你可以在此撤销它。</string>
+    <string name="sync_all_message_used">提交消息为“%1$s”。</string>
+    <string name="sync_all_shortcuts_title">在不开启应用的情况下全部同步</string>
+    <string name="sync_all_shortcuts_sub">主屏幕快捷方式和应用链接</string>
+</resources>

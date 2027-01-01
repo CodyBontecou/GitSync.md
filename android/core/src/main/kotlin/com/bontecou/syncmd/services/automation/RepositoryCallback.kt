@@ -11,7 +11,10 @@ import java.util.Locale
 
 enum class CallbackProblem { INVALID_REQUEST, UNKNOWN_ACTION, MISSING_REPOSITORY, NOT_FOUND, AMBIGUOUS, CHANGED, BUSY, CANCELLED, INTERRUPTED, NO_CHANGES, FAILED }
 data class RepositoryCallbackRequest(val actionName: String, val action: RepositoryAction?, val repository: String?,
-    val message: String, val success: String?, val error: String?, val problem: CallbackProblem? = null)
+    val message: String, val success: String?, val error: String?, val problem: CallbackProblem? = null) {
+    /** `sync-all` runs [RepositoryAction.SYNC] on every vault, so it names no repository. */
+    val allVaults get() = actionName == RepositoryCallbackProtocol.SYNC_ALL
+}
 data class RepositoryCallbackReview(val plan: RepositoryActionPlan, val account: String, val request: RepositoryCallbackRequest)
 data class RepositoryCallbackResponse(val values: Map<String, String>) {
     val success get() = values["status"] == "ok"
@@ -19,7 +22,9 @@ data class RepositoryCallbackResponse(val values: Map<String, String>) {
 
 /** x-callback-url's wire format. No Android intents, credentials, paths or exception text in responses. */
 object RepositoryCallbackProtocol {
-    private val responseKeys = setOf("action", "status", "message", "errorCode", "branch", "sha", "changes", "updated", "pull_updated", "push_skipped", "commit_saved")
+    const val SYNC_ALL = "sync-all"
+    const val DEFAULT_MESSAGE = "Update from GitSync.md"
+    private val responseKeys = setOf("action", "status", "message", "errorCode", "branch", "sha", "changes", "updated", "pull_updated", "push_skipped", "commit_saved", "synced", "unchanged", "attention")
     private val deniedSchemes = setOf("syncmd", "intent", "android-app", "javascript", "data", "file", "content", "tel", "sms", "smsto", "mms", "mmsto", "mailto", "market", "geo", "blob", "about", "chrome", "chrome-native", "android.resource")
     fun parse(raw: String): RepositoryCallbackRequest {
         require(raw.length <= 131072 && raw.none { it.code < 32 || it.code == 127 })
@@ -34,15 +39,17 @@ object RepositoryCallbackProtocol {
             values[key] = value
         }
         val name = decode(uri.rawPath.orEmpty()).trim('/')
-        val action = when (name) { "status" -> RepositoryAction.STATUS; "pull" -> RepositoryAction.PULL; "push" -> RepositoryAction.PUSH; "sync" -> RepositoryAction.SYNC; else -> null }
+        val action = when (name) { "status" -> RepositoryAction.STATUS; "pull" -> RepositoryAction.PULL; "push" -> RepositoryAction.PUSH; "sync", SYNC_ALL -> RepositoryAction.SYNC; else -> null }
         val repository = values["repo"]?.takeIf { it.isNotBlank() }
         require(repository == null || (repository.length <= 4096 && repository.none { it == '/' || it == '\\' || it.code < 32 }))
-        val message = values["message"].orEmpty().ifBlank { "Update from GitSync.md" }
+        val message = values["message"].orEmpty().ifBlank { DEFAULT_MESSAGE }
         require(message.length <= 65536)
         val success = values["x-success"]?.also(::requireReturnUrl)
         val error = values["x-error"]?.also(::requireReturnUrl)
         return RepositoryCallbackRequest(name.take(64), action, repository, message, success, error,
-            if (action == null) CallbackProblem.UNKNOWN_ACTION else if (repository == null) CallbackProblem.MISSING_REPOSITORY else null)
+            if (action == null) CallbackProblem.UNKNOWN_ACTION
+            else if (name == SYNC_ALL) CallbackProblem.INVALID_REQUEST.takeIf { "repo" in values }
+            else if (repository == null) CallbackProblem.MISSING_REPOSITORY else null)
     }
     fun requireReturnUrl(raw: String) {
         require(raw.length in 1..32768 && raw.none { it.code < 32 || it.code == 127 })
@@ -53,8 +60,10 @@ object RepositoryCallbackProtocol {
         uri.rawQuery?.split('&')?.filter { it.isNotEmpty() }?.forEach { part -> decode(part.substringBefore('=')); decode(part.substringAfter('=', "")) }
     }
     fun requestUrl(request: RepositoryCallbackRequest): String {
-        require(request.problem == null && request.action != null && request.repository != null)
-        val query = linkedMapOf("repo" to request.repository, "message" to request.message)
+        require(request.problem == null && request.action != null && (request.repository != null) != request.allVaults)
+        val query = linkedMapOf<String, String>()
+        request.repository?.let { query["repo"] = it }
+        query["message"] = request.message
         request.success?.let { query["x-success"] = it }; request.error?.let { query["x-error"] = it }
         return "syncmd://x-callback-url/${request.actionName}?" + query.entries.joinToString("&") { "${encode(it.key)}=${encode(it.value)}" }
     }
@@ -96,6 +105,16 @@ object RepositoryCallbackProtocol {
             }
             if (result.outcome == RepositoryActionOutcome.LOCAL_COMMIT_SAVED) put("commit_saved", "true")
         })
+    }
+    /** Counts only, never vault names or paths. Any vault that needs attention makes the whole request an error. */
+    fun response(request: RepositoryCallbackRequest, results: List<SyncAllResult>): RepositoryCallbackResponse {
+        require(request.allVaults)
+        val counts = results.groupingBy { it.outcome }.eachCount()
+        val attention = counts[SyncAllOutcome.ATTENTION] ?: 0
+        val base = if (attention == 0) mapOf("status" to "ok", "action" to request.actionName)
+            else failure(request, CallbackProblem.FAILED).values + ("message" to "Some repositories need attention. Open GitSync.md to review them.")
+        return RepositoryCallbackResponse(base + mapOf("synced" to "${counts[SyncAllOutcome.SYNCED] ?: 0}",
+            "unchanged" to "${counts[SyncAllOutcome.UNCHANGED] ?: 0}", "attention" to "$attention"))
     }
     fun destination(request: RepositoryCallbackRequest, response: RepositoryCallbackResponse): String? {
         val base = (if (response.success) request.success else request.error ?: request.success) ?: return null

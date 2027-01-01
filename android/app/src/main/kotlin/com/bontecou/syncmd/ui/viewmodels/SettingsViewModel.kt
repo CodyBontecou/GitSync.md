@@ -647,6 +647,14 @@ class SettingsViewModel @Inject constructor(@ApplicationContext private val cont
         }
         val original = metadata.original
         val sourceRegistration = listOf(original.dateAdded, original.remoteUrl, original.branch).joinToString("\u0000") { it?.toString().orEmpty() }
+        val syncAllStore = com.bontecou.syncmd.automation.SyncAllApprovalStore(context)
+        if (syncAllStore.records().any { approval -> approval.vaults.any { it.plan.target.path == journal.plan.source } }) {
+            val destination = com.bontecou.syncmd.automation.PullAllCatalog(context).snapshot().single { it.path == journal.plan.destination }
+            syncAllStore.relocate(journal.plan.source, journal.plan.destination, journal.plan.sourceKey, sourceRegistration,
+                destination.registration, metadata.sourceCredentialVersion, credentials.recordVersion(journal.plan.destination),
+                com.bontecou.syncmd.automation.RepositoryShortcutService.accountBinding(journal.plan.destination,
+                    com.bontecou.syncmd.services.github.GitHubAuthManager(context), credentials))
+        }
         com.bontecou.syncmd.obsidian.ObsidianConnections(context,
             com.bontecou.syncmd.services.github.GitHubAuthManager(context), credentials)
             .relocateAfterMove(journal, sourceRegistration, metadata.sourceCredentialVersion)

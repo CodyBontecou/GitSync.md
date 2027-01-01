@@ -1,0 +1,64 @@
+# Issue #574, Android: Sync all outside Home. Another app's sync-all link opens a review and runs nothing until it is
+# allowed. The run syncs the changed vault, leaves the clean one and reports the conflicted one. Widget & shortcuts
+# opens the same screen, where the launcher shortcut needs an approval before it can run without asking.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only link
+# syncmd://qa-fixture/sync-all (debug/QaFixtures.kt) registers three app-owned vaults with on-device remotes. The
+# x-callback-url step is the flow under test: it stands in for the automation app.
+# Dialogs are separate windows without resource ids, so they are found by text.
+# Side effects: replaces the debug app's vault list, its sample workspaces and its Sync all approvals; may grant
+# the debug app the notification permission.
+# Coordinate exceptions: none.
+version: 2
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/sync-all
+  - await: { visible: { id: vault-tab-files }, timeout: 30000 }
+  - await: { idle: true }
+  - echo: An automation app asks for Sync all. Expect a review with its message and no run
+  - tool: open-url
+    args:
+      url: syncmd://x-callback-url/sync-all?message=Evening%20sync
+  - await: { visible: { id: sync-all-request-message }, timeout: 15000 }
+  - assert: { visible: { text: "Commits with “Evening sync”." } }
+  - assert: { hidden: { id: sync-all-summary } }
+  - echo: Allow it once. One vault syncs, one is unchanged, the conflicted one needs attention
+  - await: { visible: { id: sync-all-run }, timeout: 10000 }
+  - tap: { id: sync-all-run }
+  - await: { visible: { text: "Synced: 1 · Unchanged: 1 · Needs attention: 1" }, timeout: 60000 }
+  - scroll-to: { target: { id: sync-all-result-Conflicted notes } }
+  - assert: { visible: { text: "Switch to a local branch and finish the active Git operation or conflict first." } }
+  - tap: { id: sync-all-close }
+  - await: { visible: { id: vault-tab-files }, timeout: 10000 }
+  - echo: A second request starts from a fresh review, without the first run's results. Cancelling runs nothing
+  - tool: open-url
+    args:
+      url: syncmd://x-callback-url/sync-all?message=Second%20request
+  - await: { visible: { text: "Commits with “Second request”." }, timeout: 15000 }
+  - await: { visible: { id: sync-all-run }, timeout: 10000 }
+  - assert: { hidden: { id: sync-all-summary } }
+  - tap: { id: sync-all-cancel }
+  - await: { visible: { id: sync-all-close }, timeout: 5000 }
+  - assert: { hidden: { id: sync-all-summary } }
+  - tap: { id: sync-all-close }
+  - await: { visible: { id: vault-tab-files }, timeout: 10000 }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: open-settings }, timeout: 15000 }
+  - tap: { id: open-settings }
+  - scroll-to: { target: { id: settings-shortcuts } }
+  - tap: { id: settings-shortcuts }
+  - scroll-to: { target: { id: shortcuts-open-sync-all } }
+  - tap: { id: shortcuts-open-sync-all }
+  - await: { visible: { id: sync-all-run }, timeout: 15000 }
+  - echo: The launcher shortcut is off until it is approved
+  - scroll-to: { target: { id: sync-all-launcher } }
+  - tap: { id: sync-all-launcher }
+  - await: { visible: { text: Approve }, timeout: 10000 }
+  - tap: { text: Cancel }
+  - await: { hidden: { text: Approve }, timeout: 5000 }
+  - assert: { visible: { id: sync-all-launcher } }

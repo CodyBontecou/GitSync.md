@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Alles synchroniseren</string>
+    <string name="sync_all_scope">Pullt elke kluis, commit alle wijzigingen erin en pusht daarna. Een kluis met conflicten wordt overgeslagen en de andere gaan door.</string>
+    <string name="sync_all_request_scope">Een andere app of een link vraagt om al je kluizen te synchroniseren. Bekijk wat er gebeurt voordat je deze ene uitvoering toestaat.</string>
+    <string name="sync_all_request_invalid">Dit verzoek kan niet worden uitgevoerd. ‘Alles synchroniseren’ accepteert geen repo-waarde.</string>
+    <string name="sync_all_vaults">Kluizen</string>
+    <string name="sync_all_none">Nog geen kluizen om te synchroniseren. Voeg eerst een kluis toe.</string>
+    <string name="sync_all_run">Nu alles synchroniseren</string>
+    <string name="sync_all_running">Synchroniseren</string>
+    <string name="sync_all_stop">Synchronisatie stoppen</string>
+    <string name="sync_all_starting">Starten</string>
+    <string name="sync_all_progress">%1$d van %2$d · %3$s</string>
+    <string name="sync_all_counts">Gesynchroniseerd: %1$d · Ongewijzigd: %2$d · Aandacht nodig: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Niets te synchroniseren</string>
+    <string name="sync_all_not_approved">Toegevoegd of gewijzigd sinds je ‘Alles synchroniseren’ hebt goedgekeurd. Bekijk de kluis in ‘Alles synchroniseren’.</string>
+    <string name="sync_all_unreadable">Kon niet worden gesynchroniseerd. Open de kluis om te controleren.</string>
+    <string name="sync_all_busy">Er is al een andere synchronisatie bezig. Er is niets gestart.</string>
+    <string name="sync_all_failed">‘Alles synchroniseren’ kon niet worden uitgevoerd. Open GitSync.md en probeer het opnieuw.</string>
+    <string name="sync_all_stopped">Gestopt. Kluizen die al zijn gesynchroniseerd, blijven gesynchroniseerd.</string>
+    <string name="sync_all_without_asking">Zonder elke keer te vragen</string>
+    <string name="sync_all_launcher">Uitvoeren via de snelkoppeling op het startscherm</string>
+    <string name="sync_all_launcher_sub">Houd het GitSync.md-pictogram ingedrukt en tik op ‘Alles synchroniseren’</string>
+    <string name="sync_all_launcher_changed">Je kluizen zijn gewijzigd sinds je de snelkoppeling op het startscherm hebt goedgekeurd. Gewijzigde kluizen worden overgeslagen totdat je opnieuw goedkeurt.</string>
+    <string name="sync_all_approve_again">Opnieuw goedkeuren</string>
+    <string name="sync_all_approve">Goedkeuren</string>
+    <string name="sync_all_launcher_consent">Elke tik op ‘Alles synchroniseren’ op het startscherm pullt de kluizen die hier staan, commit alle wijzigingen en pusht ze, zonder opnieuw te vragen. Nieuwe kluizen en kluizen waarvan de branch, verbinding of account verandert, worden overgeslagen totdat je opnieuw goedkeurt. Je kunt dit hier altijd uitzetten.</string>
+    <string name="sync_all_link_create">Link voor automatiseringsapps maken</string>
+    <string name="sync_all_link_consent">Iedereen met deze link kan de kluizen die hier staan pullen, alle wijzigingen committen en pushen zonder het je te vragen, altijd met dit commitbericht. Nieuwe kluizen en kluizen waarvan de branch, verbinding of account verandert, worden overgeslagen. Houd de link privé. Je kunt hem hier intrekken.</string>
+    <string name="sync_all_message_used">Commit met ‘%1$s’.</string>
+    <string name="sync_all_shortcuts_title">Alles synchroniseren, zonder de app te openen</string>
+    <string name="sync_all_shortcuts_sub">Snelkoppeling op startscherm en app-links</string>
+</resources>
