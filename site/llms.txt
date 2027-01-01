@@ -35,7 +35,7 @@ For automation on a user's device, consult the Shortcuts guide and agent instruc
 - [Use Ulysses with Git and GitHub on iPhone and iPad](https://gitsync.md/blog/ulysses-git-sync-iphone): Ulysses has no built-in Git: clone the repository with GitSync.md into a local folder, add it in Ulysses as an external folder with From Files…, and write, commit and push.
 - [Use 1Writer with Git and GitHub on iPhone and iPad](https://gitsync.md/blog/1writer-git-sync-iphone): 1Writer has no built-in Git: clone the repository into a local folder under On My iPhone with GitSync.md, add that folder in 1Writer, and pull, write, commit and push.
 - [Shortcuts automation](https://gitsync.md/blog/shortcuts-automation-ios): Native pull, push, and sync actions and their safety stops.
-- [Background sync](https://gitsync.md/blog/obsidian-git-background-sync-iphone): iOS scheduling limits and supported alternatives.
+- [Background sync](https://gitsync.md/blog/obsidian-git-background-sync-iphone): setup checklist, the iOS settings it needs, fixing a stuck sync, and iOS scheduling limits.
 - [Troubleshooting](https://gitsync.md/blog/obsidian-git-not-working-iphone): Authentication, folder selection, and sync problems.
 - [Conflict recovery](https://gitsync.md/blog/obsidian-git-merge-conflicts-iphone): Preserve work and resolve divergent edits.
 
