@@ -31,7 +31,7 @@ import java.io.File
  *
  * - `sync-all` (issue #574, .argent/e2e/issue574-android-sync-all.yaml): replaces the vault list with three app-owned
  *   vaults on on-device remotes: the sample ("Changed notes") with an uncommitted edit, "Clean notes" and
- *   "Conflicted notes" with an unresolved merge. Clears Sync all approvals. Marks onboarding finished and opens the sample.
+ *   "Conflicted notes" with an unresolved merge. Clears Sync all approvals and the app's notifications. Marks onboarding finished and opens the sample.
  *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
@@ -218,6 +218,8 @@ object QaFixtures {
                     .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
                 guideChanged.value += 1
                 check(context.getSharedPreferences(com.bontecou.syncmd.automation.SyncAllApprovalStore.PREFERENCES, Context.MODE_PRIVATE).edit().clear().commit())
+                // An earlier run's summary reads the same as the next one's.
+                context.getSystemService(android.app.NotificationManager::class.java).cancelAll()
                 val vaults = listOf("sample-workspace" to "Changed notes", "qa-clean-workspace" to "Clean notes", "qa-conflicted-workspace" to "Conflicted notes")
                 val edit = context.getSharedPreferences("sync_md_prefs", Context.MODE_PRIVATE).edit().putInt("repository_count", vaults.size)
                 vaults.forEachIndexed { index, (folder, name) ->
