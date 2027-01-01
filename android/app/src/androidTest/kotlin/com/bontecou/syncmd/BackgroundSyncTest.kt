@@ -33,6 +33,7 @@ class BackgroundSyncTest {
     private val app get() = InstrumentationRegistry.getInstrumentation().targetContext
     private lateinit var prefix: String; private lateinit var workspace: File; private lateinit var root: File; private lateinit var bare: File; private lateinit var seed: File
     private lateinit var host: Context; private lateinit var store: BackgroundSyncStore; private lateinit var backend: BackgroundSyncBackend
+    private var blocker: BackgroundSyncBlocker? = null
     private var conditions = BackgroundConditions(true, true, true); private var revision = "fixture-connection-1"
     private var account = "fixture-account-1"
     private val shown = mutableStateOf<BackgroundSyncViewModel?>(null); private val dark = mutableStateOf(false)
@@ -57,7 +58,7 @@ class BackgroundSyncTest {
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, if (dark.value) 1.6f else 1f)) {
-                SyncMdTheme(darkTheme = dark.value) { shown.value?.let { BackgroundSyncScreen(it, onBack = {}) } }
+                SyncMdTheme(darkTheme = dark.value) { shown.value?.let { BackgroundSyncScreen(it, onBack = {}, readBlocker = { blocker }) } }
             }
         }
     }
@@ -264,6 +265,48 @@ class BackgroundSyncTest {
         val marker = AutomaticRunMarker(root.path, System.currentTimeMillis(), android.os.Process.myPid(), BuildConfig.VERSION_CODE, 0)
         // This process is alive, so it has no exit record after the marker.
         assertEquals(if (android.os.Build.VERSION.SDK_INT >= 30) PreviousExit.Unrecorded else PreviousExit.Unsupported, AutomaticSyncGuard.previousExit(app, marker))
+    }
+    @Test fun aSystemBlockerIsNamedOnlyWhileBackgroundSyncIsOnAndReadAgainOnResume() = runBlocking<Unit> {
+        include(); blocker = BackgroundSyncBlocker.BATTERY_SAVER
+        val model = model()
+        compose.onAllNodesWithTag("background-blocked").assertCountEquals(0)
+        compose.onNodeWithTag("background-pull").performScrollTo().performClick(); ready(model)
+        val settings = store.read()
+        fun resume(next: BackgroundSyncBlocker?) {
+            compose.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.STARTED); blocker = next
+            compose.activityRule.scenario.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED); compose.waitForIdle(); ready(model)
+        }
+        BackgroundSyncBlocker.entries.forEach {
+            resume(it); scroll("background-blocked")
+            compose.onNodeWithText(app.getString(it.title)).assertIsDisplayed()
+            compose.onNodeWithText(app.getString(it.detail)).assertExists()
+            compose.onNodeWithTag("background-open-system-settings").performScrollTo().assertIsDisplayed().assertHasClickAction()
+            compose.onNodeWithTag("background-run").assertIsEnabled()
+        }
+        resume(null); compose.onAllNodesWithTag("background-blocked").assertCountEquals(0)
+        assertEquals("The note changes no setting", settings, store.read()); assertEquals("Only the switch rescheduled", 1, schedules)
+    }
+    @Test fun openSettingsGoesToTheBlockersOwnScreenAndFallsBackToAppDetails() {
+        fun opened(blocker: BackgroundSyncBlocker, vararg missing: String): List<android.content.Intent> {
+            val started = mutableListOf<android.content.Intent>()
+            blocker.openSettings(object : ContextWrapper(app) {
+                override fun startActivity(intent: android.content.Intent) {
+                    started += intent; if (intent.action in missing) throw android.content.ActivityNotFoundException()
+                }
+            })
+            return started
+        }
+        val details = android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS
+        val saver = android.provider.Settings.ACTION_BATTERY_SAVER_SETTINGS
+        val data = android.provider.Settings.ACTION_IGNORE_BACKGROUND_DATA_RESTRICTIONS_SETTINGS
+        val own = "package:${app.packageName}"
+        opened(BackgroundSyncBlocker.BACKGROUND_RESTRICTED).single().let { assertEquals(details, it.action); assertEquals(own, it.dataString) }
+        assertEquals(saver, opened(BackgroundSyncBlocker.BATTERY_SAVER).single().action)
+        opened(BackgroundSyncBlocker.DATA_SAVER).single().let { assertEquals(data, it.action); assertEquals(own, it.dataString) }
+        opened(BackgroundSyncBlocker.BATTERY_SAVER, saver).let { assertEquals(listOf(saver, details), it.map { i -> i.action }); assertEquals(own, it.last().dataString) }
+        assertEquals(listOf(data, details), opened(BackgroundSyncBlocker.DATA_SAVER, data).map { it.action })
+        // A device without either screen: nothing opens and nothing crashes.
+        assertEquals(2, opened(BackgroundSyncBlocker.DATA_SAVER, data, details).size)
     }
     @Test fun corruptSettingsFailClosedAndOnlyTheirExactConfirmedVersionCanBeReset() = runBlocking<Unit> {
         include(); val before = head(); val prefs = host.getSharedPreferences("background_sync", 0)

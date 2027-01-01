@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Taustatoimintaa on rajoitettu</string>
+    <string name="background_blocked_restricted_detail">Android ei suorita GitSync.md:n ajoitettuja synkronointeja taustalla. Avaa sovelluksen akkuasetukset ja salli käyttö taustalla. Siihen asti holvit päivittyvät vain sovelluksen ollessa auki.</string>
+    <string name="background_blocked_battery_saver">Virransäästö on päällä</string>
+    <string name="background_blocked_battery_saver_detail">Android viivästyttää taustatyötä, kun virransäästö on päällä, joten ajoitetut synkronoinnit voivat myöhästyä tai odottaa, kunnes avaat sovelluksen.</string>
+    <string name="background_blocked_data_saver">Data Saver on päällä</string>
+    <string name="background_blocked_data_saver_detail">Android estää taustadatan mobiilidatalla ja muissa käytön mukaan laskutettavissa yhteyksissä, joten ajoitetut synkronoinnit odottavat rajoittamatonta Wi-Fi-yhteyttä tai sitä, että avaat sovelluksen. Voit sallia GitSync.md:lle rajoittamattoman datan.</string>
+    <string name="background_blocked_open_settings">Avaa asetukset</string>
+</resources>

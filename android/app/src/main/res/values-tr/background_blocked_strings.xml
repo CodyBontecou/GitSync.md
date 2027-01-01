@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Arka plan etkinliği kısıtlı</string>
+    <string name="background_blocked_restricted_detail">Android, GitSync.md için planlanan eşitlemeleri arka planda çalıştırmaz. Uygulamanın pil ayarlarını açın ve arka planda kullanıma izin verin. O zamana kadar kasalar yalnızca uygulama açıkken güncellenir.</string>
+    <string name="background_blocked_battery_saver">Pil Tasarrufu açık</string>
+    <string name="background_blocked_battery_saver_detail">Pil Tasarrufu açıkken Android arka plan işlerini geciktirir; bu yüzden planlanan eşitlemeler geç çalışabilir veya uygulamayı açmanızı bekleyebilir.</string>
+    <string name="background_blocked_data_saver">Veri Tasarrufu açık</string>
+    <string name="background_blocked_data_saver_detail">Android, mobil veride ve diğer sayaçlı bağlantılarda arka plan verilerini engeller; bu yüzden planlanan eşitlemeler sayaçsız Wi-Fi’yi veya uygulamayı açmanızı bekler. GitSync.md için sınırsız veri kullanımına izin verebilirsiniz.</string>
+    <string name="background_blocked_open_settings">Ayarları aç</string>
+</resources>

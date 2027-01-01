@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Bakgrundsaktivitet är begränsad</string>
+    <string name="background_blocked_restricted_detail">Android kör inte schemalagda synkroniseringar för GitSync.md i bakgrunden. Öppna appens batteriinställningar och tillåt användning i bakgrunden. Tills dess uppdateras valv bara medan appen är öppen.</string>
+    <string name="background_blocked_battery_saver">Batterisparläget är på</string>
+    <string name="background_blocked_battery_saver_detail">Android skjuter upp bakgrundsarbete när batterisparläget är på, så schemalagda synkroniseringar kan köras sent eller vänta tills du öppnar appen.</string>
+    <string name="background_blocked_data_saver">Databesparing är på</string>
+    <string name="background_blocked_data_saver_detail">Android blockerar bakgrundsdata via mobildata och andra anslutningar med datapriser, så schemalagda synkroniseringar väntar på Wi-Fi utan datamätning eller tills du öppnar appen. Du kan tillåta obegränsad data för GitSync.md.</string>
+    <string name="background_blocked_open_settings">Öppna inställningar</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Hintergrundaktivität ist eingeschränkt</string>
+    <string name="background_blocked_restricted_detail">Android führt geplante Synchronisierungen für GitSync.md nicht im Hintergrund aus. Öffne die Akkueinstellungen der App und erlaube die Hintergrundnutzung. Bis dahin werden Vaults nur aktualisiert, während die App geöffnet ist.</string>
+    <string name="background_blocked_battery_saver">Energiesparmodus ist an</string>
+    <string name="background_blocked_battery_saver_detail">Android verzögert Hintergrundarbeit, solange der Energiesparmodus an ist. Geplante Synchronisierungen können daher später laufen oder warten, bis du die App öffnest.</string>
+    <string name="background_blocked_data_saver">Datensparmodus ist an</string>
+    <string name="background_blocked_data_saver_detail">Android blockiert Hintergrunddaten über mobile Daten und andere kostenpflichtige Verbindungen. Geplante Synchronisierungen warten daher auf ein WLAN ohne Volumenbegrenzung oder darauf, dass du die App öffnest. Du kannst GitSync.md die uneingeschränkte Datennutzung erlauben.</string>
+    <string name="background_blocked_open_settings">Einstellungen öffnen</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">L’activité en arrière-plan est restreinte</string>
+    <string name="background_blocked_restricted_detail">Android n’exécutera pas les synchronisations planifiées de GitSync.md en arrière-plan. Ouvrez les paramètres de batterie de l’application et autorisez l’utilisation en arrière-plan. D’ici là, les coffres ne se mettent à jour que lorsque l’application est ouverte.</string>
+    <string name="background_blocked_battery_saver">L’économiseur de batterie est activé</string>
+    <string name="background_blocked_battery_saver_detail">Android retarde le travail en arrière-plan lorsque l’économiseur de batterie est activé. Les synchronisations planifiées peuvent donc prendre du retard ou attendre que vous ouvriez l’application.</string>
+    <string name="background_blocked_data_saver">L’économiseur de données est activé</string>
+    <string name="background_blocked_data_saver_detail">Android bloque les données en arrière-plan sur les données mobiles et les autres connexions facturées à l’usage. Les synchronisations planifiées attendent donc un réseau Wi-Fi illimité ou que vous ouvriez l’application. Vous pouvez autoriser les données sans restriction pour GitSync.md.</string>
+    <string name="background_blocked_open_settings">Ouvrir les paramètres</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="background_blocked_restricted">Achtergrondactiviteit is beperkt</string>
+    <string name="background_blocked_restricted_detail">Android voert geplande synchronisaties voor GitSync.md niet op de achtergrond uit. Open de batterij-instellingen van de app en sta achtergrondgebruik toe. Tot die tijd worden kluizen alleen bijgewerkt terwijl de app open is.</string>
+    <string name="background_blocked_battery_saver">Batterijbesparing staat aan</string>
+    <string name="background_blocked_battery_saver_detail">Android stelt achtergrondwerk uit terwijl Batterijbesparing aanstaat, dus geplande synchronisaties kunnen later worden uitgevoerd of wachten tot je de app opent.</string>
+    <string name="background_blocked_data_saver">Databesparing staat aan</string>
+    <string name="background_blocked_data_saver_detail">Android blokkeert achtergronddata via mobiele data en andere verbindingen met datalimiet, dus geplande synchronisaties wachten op wifi zonder datalimiet of tot je de app opent. Je kunt onbeperkt datagebruik toestaan voor GitSync.md.</string>
+    <string name="background_blocked_open_settings">Instellingen openen</string>
+</resources>
