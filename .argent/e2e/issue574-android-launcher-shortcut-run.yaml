@@ -7,8 +7,9 @@
 # approvals and old notifications, so the summary seen here can only come from this run.
 # Side effects: replaces the debug app's vault list and its sample workspaces, grants it the notification permission,
 # and leaves the launcher shortcut approved for the sample vaults until the fixture link runs again.
-# Coordinate exceptions: the two swipes that open the app drawer and the notification shade. They are system gestures
-# without a control to target. Dialogs, launcher and notification rows have no app ids, so they are found by text.
+# Coordinate exceptions: the swipes that open the app drawer and the notification shade. They are system gestures
+# without a control to target. Each is repeated only while the drawer or shade is still closed. Dialogs, launcher
+# and notification rows have no app ids, so they are found by text.
 version: 3
 requires:
   platform: android
@@ -44,8 +45,20 @@ steps:
     args:
       button: home
   - await: { hidden: { id: sync-all-launcher }, timeout: 10000 }
+  - await: { visible: { id: search_container_hotseat }, timeout: 30000 }
+  - await: { idle: true, stableFor: 1000 }
+  - swipe: { from: { x: 0.5, y: 0.55 }, to: { x: 0.5, y: 0.1 }, duration: 300 }
   - await: { idle: true }
-  - swipe: { from: { x: 0.5, y: 0.8 }, to: { x: 0.5, y: 0.2 }, duration: 300 }
+  - echo: A launcher that is still busy, as after a fresh boot, can ignore the swipe. Repeat it only while the drawer is closed
+  - when: { hidden: { id: apps_list_view } }
+    steps:
+      - await: { idle: true, stableFor: 1000 }
+      - swipe: { from: { x: 0.5, y: 0.55 }, to: { x: 0.5, y: 0.1 }, duration: 300 }
+  - await: { idle: true }
+  - when: { hidden: { id: apps_list_view } }
+    steps:
+      - await: { idle: true, stableFor: 1000 }
+      - swipe: { from: { x: 0.5, y: 0.55 }, to: { x: 0.5, y: 0.1 }, duration: 300 }
   - await: { visible: { id: apps_list_view }, timeout: 10000 }
   - scroll-to: { target: { text: GitSync.md, within: { id: apps_list_view } } }
   - long-press: { on: { text: GitSync.md, within: { id: apps_list_view } }, duration: 1000 }
@@ -53,6 +66,10 @@ steps:
   - tap: { id: bubble_text, text: Sync all }
   - echo: The summary arrives while the launcher stays in front. Pixel Launcher closes its menu only when an app window opens
   - swipe: { from: { x: 0.5, y: 0.0 }, to: { x: 0.5, y: 0.6 }, duration: 300 }
+  - await: { idle: true }
+  - when: { hidden: { id: notification_stack_scroller } }
+    steps:
+      - swipe: { from: { x: 0.5, y: 0.0 }, to: { x: 0.5, y: 0.6 }, duration: 300 }
   - await: { visible: { text: "Synced: 1 · Unchanged: 1 · Needs attention: 1" }, timeout: 60000 }
   - tool: button
     args:
@@ -63,6 +80,10 @@ steps:
   - assert: { hidden: { id: vault-title } }
   - echo: Tapping the summary opens the conflicted vault
   - swipe: { from: { x: 0.5, y: 0.0 }, to: { x: 0.5, y: 0.6 }, duration: 300 }
+  - await: { idle: true }
+  - when: { hidden: { id: notification_stack_scroller } }
+    steps:
+      - swipe: { from: { x: 0.5, y: 0.0 }, to: { x: 0.5, y: 0.6 }, duration: 300 }
   - await: { visible: { text: "Synced: 1 · Unchanged: 1 · Needs attention: 1" }, timeout: 10000 }
   - tap: { text: "Synced: 1 · Unchanged: 1 · Needs attention: 1" }
   - await: { visible: { id: vault-resolve }, timeout: 15000 }

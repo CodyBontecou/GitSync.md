@@ -112,6 +112,20 @@ class SyncAllTransportTest {
         assertNothingPushed(latest)
     }
 
+    /** The intent the launcher holds for the static shortcut, without driving any launcher's own screens. */
+    @Test fun installedShortcutOpensTheReviewThroughThePrivateTrampoline() {
+        val shortcut = context.getSystemService(android.content.pm.ShortcutManager::class.java).manifestShortcuts.single { it.id == "sync-all" }
+        assertTrue(shortcut.isEnabled); assertEquals(context.getString(R.string.sync_all_title), shortcut.shortLabel.toString())
+        val intent = shortcut.intent!!
+        assertEquals(VaultShortcutActivity.SYNC_ALL, intent.getStringExtra(VaultShortcutActivity.ACTION))
+        val target = context.packageManager.resolveActivity(intent, 0)!!.activityInfo
+        assertEquals(context.packageName, target.packageName); assertEquals(VaultShortcutActivity::class.java.name, target.name)
+        assertFalse("Other apps could start it", target.exported)
+        val latest = SyncAllRuns.latest.value?.id
+        context.startActivity(Intent(intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); awaitTag("sync-all-vault-Changed")
+        assertNothingPushed(latest)
+    }
+
     @Test fun approvedLauncherShortcutRunsInTheBackgroundAndItsSummaryNamesTheConflict() {
         store.approveLauncher(reviewed(), request())
         val latest = SyncAllRuns.latest.value?.id

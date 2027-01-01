@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Synkronoi kaikki</string>
+    <string name="sync_all_scope">Tekee pullin jokaiselle holville, commitoi kaikki sen muutokset ja tekee sitten pushin. Ristiriitainen holvi ohitetaan ja muut jatkuvat.</string>
+    <string name="sync_all_request_scope">Toinen sovellus tai linkki pyysi synkronoimaan kaikki holvisi. Tarkista, mitä tapahtuu, ennen kuin sallit tämän yhden suorituksen.</string>
+    <string name="sync_all_request_invalid">Tätä pyyntöä ei voi suorittaa. Synkronoi kaikki ei hyväksy repo-arvoa.</string>
+    <string name="sync_all_vaults">Holvit</string>
+    <string name="sync_all_none">Ei vielä synkronoitavia holveja. Lisää ensin holvi.</string>
+    <string name="sync_all_run">Synkronoi kaikki nyt</string>
+    <string name="sync_all_running">Synkronoidaan</string>
+    <string name="sync_all_stop">Lopeta synkronointi</string>
+    <string name="sync_all_starting">Aloitetaan</string>
+    <string name="sync_all_progress">%1$d/%2$d · %3$s</string>
+    <string name="sync_all_counts">Synkronoitu: %1$d · Ei muutoksia: %2$d · Vaatii huomiota: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Ei synkronoitavaa</string>
+    <string name="sync_all_not_approved">Lisätty tai muuttunut sen jälkeen, kun hyväksyit toiminnon Synkronoi kaikki. Tarkista se näytössä Synkronoi kaikki.</string>
+    <string name="sync_all_unreadable">Synkronointi ei onnistunut. Avaa holvi ja tarkista se.</string>
+    <string name="sync_all_busy">Toinen synkronointi on jo käynnissä. Mitään ei aloitettu.</string>
+    <string name="sync_all_failed">Toimintoa Synkronoi kaikki ei voitu suorittaa. Avaa GitSync.md ja yritä uudelleen.</string>
+    <string name="sync_all_stopped">Pysäytetty. Jo synkronoidut holvit pysyvät synkronoituina.</string>
+    <string name="sync_all_without_asking">Kysymättä joka kerta</string>
+    <string name="sync_all_launcher">Suorita aloitusnäytön pikakuvakkeesta</string>
+    <string name="sync_all_launcher_sub">Paina GitSync.md-kuvaketta pitkään ja napauta sitten Synkronoi kaikki</string>
+    <string name="sync_all_launcher_changed">Holvisi ovat muuttuneet sen jälkeen, kun hyväksyit aloitusnäytön pikakuvakkeen. Muuttuneet holvit ohitetaan, kunnes hyväksyt uudelleen.</string>
+    <string name="sync_all_approve_again">Hyväksy uudelleen</string>
+    <string name="sync_all_approve">Hyväksy</string>
+    <string name="sync_all_launcher_consent">Jokainen napautus kohtaan Synkronoi kaikki aloitusnäytössä tekee pullin tässä luetelluille holveille, commitoi kaikki muutokset ja tekee pushin kysymättä uudelleen. Uudet holvit ja holvit, joiden haara, yhteys tai tili muuttuu, ohitetaan, kunnes hyväksyt uudelleen. Voit poistaa tämän käytöstä täällä milloin tahansa.</string>
+    <string name="sync_all_link_create">Luo linkki automaatiosovelluksille</string>
+    <string name="sync_all_link_consent">Kuka tahansa tämän linkin saanut voi tehdä pullin tässä luetelluille holveille, commitoida kaikki muutokset ja tehdä pushin kysymättä sinulta, aina tällä commit-viestillä. Uudet holvit ja holvit, joiden haara, yhteys tai tili muuttuu, ohitetaan. Pidä linkki yksityisenä. Voit perua sen täällä.</string>
+    <string name="sync_all_message_used">Commit-viesti: ”%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Synkronoi kaikki avaamatta sovellusta</string>
+    <string name="sync_all_shortcuts_sub">Aloitusnäytön pikakuvake ja sovelluslinkit</string>
+</resources>

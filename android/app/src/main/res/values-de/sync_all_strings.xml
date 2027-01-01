@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Alle synchronisieren</string>
+    <string name="sync_all_scope">Pullt jeden Vault, committet alle Änderungen darin und pusht dann. Ein Vault mit Konflikten wird übersprungen, die anderen laufen weiter.</string>
+    <string name="sync_all_request_scope">Eine andere App oder ein Link möchte alle deine Vaults synchronisieren. Prüfe, was passiert, bevor du diesen einen Durchlauf erlaubst.</string>
+    <string name="sync_all_request_invalid">Diese Anfrage kann nicht ausgeführt werden. „Alle synchronisieren“ akzeptiert keinen repo-Wert.</string>
+    <string name="sync_all_vaults">Vaults</string>
+    <string name="sync_all_none">Noch keine Vaults zum Synchronisieren. Füge zuerst einen Vault hinzu.</string>
+    <string name="sync_all_run">Jetzt alle synchronisieren</string>
+    <string name="sync_all_running">Wird synchronisiert</string>
+    <string name="sync_all_stop">Synchronisierung stoppen</string>
+    <string name="sync_all_starting">Wird gestartet</string>
+    <string name="sync_all_progress">%1$d von %2$d · %3$s</string>
+    <string name="sync_all_counts">Synchronisiert: %1$d · Unverändert: %2$d · Zu prüfen: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Nichts zu synchronisieren</string>
+    <string name="sync_all_not_approved">Hinzugefügt oder geändert, seit du „Alle synchronisieren“ genehmigt hast. Prüfe ihn unter „Alle synchronisieren“.</string>
+    <string name="sync_all_unreadable">Konnte nicht synchronisiert werden. Öffne ihn zum Prüfen.</string>
+    <string name="sync_all_busy">Eine andere Synchronisierung läuft bereits. Es wurde nichts gestartet.</string>
+    <string name="sync_all_failed">„Alle synchronisieren“ konnte nicht ausgeführt werden. Öffne GitSync.md und versuche es erneut.</string>
+    <string name="sync_all_stopped">Gestoppt. Bereits synchronisierte Vaults bleiben synchronisiert.</string>
+    <string name="sync_all_without_asking">Ohne jedes Mal zu fragen</string>
+    <string name="sync_all_launcher">Über die Startbildschirm-Verknüpfung ausführen</string>
+    <string name="sync_all_launcher_sub">Halte das GitSync.md-Symbol gedrückt und tippe dann auf „Alle synchronisieren“</string>
+    <string name="sync_all_launcher_changed">Deine Vaults haben sich geändert, seit du die Startbildschirm-Verknüpfung genehmigt hast. Geänderte Vaults werden übersprungen, bis du erneut zustimmst.</string>
+    <string name="sync_all_approve_again">Erneut genehmigen</string>
+    <string name="sync_all_approve">Genehmigen</string>
+    <string name="sync_all_launcher_consent">Jedes Tippen auf „Alle synchronisieren“ auf dem Startbildschirm pullt die hier aufgeführten Vaults, committet alle Änderungen und pusht sie, ohne erneut zu fragen. Neue Vaults und Vaults, deren Branch, Verbindung oder Konto sich ändert, werden übersprungen, bis du erneut zustimmst. Du kannst das hier jederzeit ausschalten.</string>
+    <string name="sync_all_link_create">Link für Automatisierungs-Apps erstellen</string>
+    <string name="sync_all_link_consent">Jeder mit diesem Link kann die hier aufgeführten Vaults pullen, alle Änderungen committen und pushen, ohne dich zu fragen, immer mit dieser Commit-Nachricht. Neue Vaults und Vaults, deren Branch, Verbindung oder Konto sich ändert, werden übersprungen. Halte den Link privat. Du kannst ihn hier widerrufen.</string>
+    <string name="sync_all_message_used">Committet mit „%1$s“.</string>
+    <string name="sync_all_shortcuts_title">Alle synchronisieren, ohne die App zu öffnen</string>
+    <string name="sync_all_shortcuts_sub">Startbildschirm-Verknüpfung und App-Links</string>
+</resources>

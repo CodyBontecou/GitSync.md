@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Összes szinkronizálása</string>
+    <string name="sync_all_scope">Pullolja az egyes széfeket, commitolja az összes változtatásukat, majd pushol. Az ütközést tartalmazó széf kimarad, a többi folytatódik.</string>
+    <string name="sync_all_request_scope">Egy másik alkalmazás vagy hivatkozás az összes széfed szinkronizálását kérte. Nézd át, mit fog tenni, mielőtt engedélyezed ezt az egy futtatást.</string>
+    <string name="sync_all_request_invalid">Ez a kérés nem futtatható. Az „Összes szinkronizálása” nem fogad el repo értéket.</string>
+    <string name="sync_all_vaults">Széfek</string>
+    <string name="sync_all_none">Még nincs szinkronizálható széf. Előbb adj hozzá egyet.</string>
+    <string name="sync_all_run">Összes szinkronizálása most</string>
+    <string name="sync_all_running">Szinkronizálás</string>
+    <string name="sync_all_stop">Szinkronizálás leállítása</string>
+    <string name="sync_all_starting">Indítás</string>
+    <string name="sync_all_progress">%1$d / %2$d · %3$s</string>
+    <string name="sync_all_counts">Szinkronizálva: %1$d · Változatlan: %2$d · Figyelmet igényel: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Nincs mit szinkronizálni</string>
+    <string name="sync_all_not_approved">Azóta került be vagy változott meg, hogy jóváhagytad az „Összes szinkronizálása” műveletet. Nézd át az „Összes szinkronizálása” képernyőn.</string>
+    <string name="sync_all_unreadable">Nem sikerült szinkronizálni. Nyisd meg az ellenőrzéshez.</string>
+    <string name="sync_all_busy">Már fut egy másik szinkronizálás. Semmi sem indult el.</string>
+    <string name="sync_all_failed">Az „Összes szinkronizálása” nem futott le. Nyisd meg a GitSync.md alkalmazást, és próbáld újra.</string>
+    <string name="sync_all_stopped">Leállítva. A már szinkronizált széfek szinkronizálva maradnak.</string>
+    <string name="sync_all_without_asking">Kérdezés nélkül</string>
+    <string name="sync_all_launcher">Futtatás a kezdőképernyős parancsikonról</string>
+    <string name="sync_all_launcher_sub">Tartsd lenyomva a GitSync.md ikont, majd koppints az „Összes szinkronizálása” elemre</string>
+    <string name="sync_all_launcher_changed">A széfjeid megváltoztak, mióta jóváhagytad a kezdőképernyős parancsikont. A megváltozott széfek kimaradnak, amíg újra jóvá nem hagyod.</string>
+    <string name="sync_all_approve_again">Jóváhagyás újra</string>
+    <string name="sync_all_approve">Jóváhagyás</string>
+    <string name="sync_all_launcher_consent">A kezdőképernyőn az „Összes szinkronizálása” minden megérintése pullolja az itt felsorolt széfeket, commitolja az összes változtatást, és pushol, újabb kérdés nélkül. Az új széfek, valamint azok, amelyeknek az ága, kapcsolata vagy fiókja megváltozik, kimaradnak, amíg újra jóvá nem hagyod. Itt bármikor kikapcsolhatod.</string>
+    <string name="sync_all_link_create">Hivatkozás létrehozása automatizálási alkalmazásokhoz</string>
+    <string name="sync_all_link_consent">A link birtokában bárki a megkérdezésed nélkül pullolhatja az itt felsorolt széfeket, commitolhatja az összes változtatást, és pusholhat, mindig ezzel a commitüzenettel. Az új széfek, valamint azok, amelyeknek az ága, kapcsolata vagy fiókja megváltozik, kimaradnak. Tartsd titokban a linket. Itt visszavonhatod.</string>
+    <string name="sync_all_message_used">Commitüzenet: „%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Összes szinkronizálása az alkalmazás megnyitása nélkül</string>
+    <string name="sync_all_shortcuts_sub">Kezdőképernyős parancsikon és alkalmazáslinkek</string>
+</resources>
