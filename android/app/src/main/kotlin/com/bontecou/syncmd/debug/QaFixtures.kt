@@ -39,7 +39,7 @@ import java.io.File
  *
  * - `lfs-prompt` (issue #570, .argent/e2e/issue570-android-lfs-prompt.yaml): the sample vault with an
  *   uncommitted README.md edit and two new PDFs, `papers/field-guide.pdf` and `papers/Scan.Pdf`. Marks
- *   onboarding finished and opens the sample vault.
+ *   onboarding finished and opens the sample vault. `layout=tabletop` forces the half-open foldable board.
  *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
@@ -254,6 +254,8 @@ object QaFixtures {
                 File(vault, "papers").mkdirs()
                 File(vault, "papers/field-guide.pdf").writeBytes("%PDF-1.4\n% QA fixture\n%%EOF\n".toByteArray())
                 File(vault, "papers/Scan.Pdf").writeBytes("%PDF-1.4\n% QA scan\n%%EOF\n".toByteArray())
+                // The job emulators have no fold, so the tabletop board is forced for this process.
+                layoutOverride.value = if (data?.getQueryParameter("layout") == "tabletop") com.bontecou.syncmd.ui.util.AdaptiveLayout.Tabletop else null
                 openSample.value = true
             }
             "commit-files" -> {

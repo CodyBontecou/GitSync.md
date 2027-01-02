@@ -5,7 +5,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.ViewModelStore
 import androidx.test.platform.app.InstrumentationRegistry
 import com.bontecou.syncmd.services.git.*
@@ -13,6 +18,7 @@ import com.bontecou.syncmd.services.git.lfs.GitLfs
 import com.bontecou.syncmd.services.git.lfs.LfsPointer
 import com.bontecou.syncmd.services.git.lfs.LfsTracking
 import com.bontecou.syncmd.services.github.GitHubAuthManager
+import com.bontecou.syncmd.ui.adaptive.InlineCommitForm
 import com.bontecou.syncmd.ui.components.CommitSheet
 import com.bontecou.syncmd.ui.components.LocalOpenLargeFiles
 import com.bontecou.syncmd.ui.theme.SyncMdTheme
@@ -139,6 +145,40 @@ class LfsPromptTest {
         open = true
         compose.waitUntil(10_000) { staged() == setOf("notes.md", "guide.pdf", ".gitattributes") }; idle()
         assertNull(LfsPointer.parse(index().getValue("guide.pdf")))
+    }
+
+    /** The tabletop form stays in the back stack, so navigation restores its saved state on return. */
+    @Test fun theTabletopFormStagesTheChoiceWhenItsStateIsRestored() {
+        pdf()
+        val screen = object : LifecycleOwner { override val lifecycle = LifecycleRegistry(this) }
+        fun moveTo(state: Lifecycle.State) = instrumentation.runOnMainSync { screen.lifecycle.currentState = state }
+        moveTo(Lifecycle.State.RESUMED)
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent {
+            SyncMdTheme {
+                CompositionLocalProvider(LocalLifecycleOwner provides screen,
+                    LocalOpenLargeFiles provides { largeFiles += it; screen.lifecycle.currentState = Lifecycle.State.CREATED }) {
+                    InlineCommitForm(root.path, null, diffVM = model, branchVM = branches)
+                }
+            }
+        }
+        await("lfs-prompt")
+        compose.onNodeWithTag("lfs-prompt-choose").performClick()
+        compose.waitUntil(10_000) { largeFiles.size == 1 }
+        // A refresh while the form is behind Large files must not use up the choice.
+        instrumentation.runOnMainSync { model.loadDiff() }; idle(); compose.waitForIdle()
+        assertEquals(setOf("notes.md"), staged())
+        runBlocking { LfsTracking().let { it.decide(it.plan(root.path), setOf("guide.pdf"), true) } }
+        restoration.emulateSavedInstanceStateRestore()
+        moveTo(Lifecycle.State.RESUMED)
+        compose.waitUntil(10_000) { staged() == setOf("notes.md", "guide.pdf", ".gitattributes") }; idle()
+        compose.onNodeWithTag("tabletop-include-guide.pdf").assertIsOn()
+        compose.onNodeWithTag("tabletop-include-.gitattributes").assertIsOn()
+        assertNotNull(LfsPointer.parse(index().getValue("guide.pdf")))
+        // Used once: a file unticked afterwards stays out.
+        compose.onNodeWithTag("tabletop-include-guide.pdf").performClick()
+        compose.waitUntil(10_000) { "guide.pdf" !in staged() }; idle(); compose.waitForIdle()
+        assertFalse("guide.pdf" in staged())
     }
 
     @Test fun commitThisFileAndTheVaultSyncWaitForTheChoice() {

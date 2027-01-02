@@ -99,7 +99,7 @@ class DiffViewModel @Inject constructor(
     private val tracking = LfsTracking()
     private val _lfsPrompt = MutableStateFlow<LfsPrompt?>(null)
     val lfsPrompt = _lfsPrompt.asStateFlow()
-    /** Files the user went to Large files to decide about; the next commit sheet stages them. */
+    /** Files the user went to Large files to decide about; the commit form stages them on return. */
     private var choosingLfs: Set<String>? = null
     private var discardRequest = 0L
     private var discardJob: Job? = null
@@ -278,13 +278,12 @@ class DiffViewModel @Inject constructor(
         _lfsPrompt.value = null
     }
 
-    /** Stages the files decided in Large files with their rules. False when there are none. */
-    fun stageLfsChoice(): Boolean {
-        val files = choosingLfs ?: return false
-        if (mutationRunning) return true
+    /** Stages the files decided in Large files with their rules, if there are any. */
+    fun stageLfsChoice() {
+        val files = choosingLfs ?: return
+        if (mutationRunning) return
         choosingLfs = null
         mutate { stageDecided(it, files + ".gitattributes") }
-        return true
     }
 
     /**

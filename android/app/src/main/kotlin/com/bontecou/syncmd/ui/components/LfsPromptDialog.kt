@@ -4,16 +4,19 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import com.bontecou.syncmd.R
 import com.bontecou.syncmd.ui.theme.M3
 import com.bontecou.syncmd.ui.theme.M3Dialog
@@ -36,6 +39,22 @@ internal fun LfsPromptHost(diffVM: DiffViewModel, singleFile: Boolean = false, o
         onUseLfs = { diffVM.useLfs(prompt) },
         onChooseFiles = open?.let { { diffVM.chooseLfsFiles(prompt); onLeave(); it(prompt.plan.path) } },
         onNotNow = diffVM::dismissLfsPrompt)
+}
+
+/**
+ * Back from Large files: stages what was decided there, with its rules. Waits until the screen is in
+ * front again, so nothing is staged while it is still leaving. Not tied to saved state, which
+ * navigation restores. Call it before a form's own "include everything" step.
+ */
+@Composable
+internal fun LfsChoiceResume(diffVM: DiffViewModel) {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val state by lifecycle.currentStateFlow.collectAsState()
+    val diff by diffVM.diff.collectAsState()
+    val isLoading by diffVM.isLoading.collectAsState()
+    LaunchedEffect(state, diff, isLoading) {
+        if (diff != null && !isLoading && lifecycle.currentState == Lifecycle.State.RESUMED) diffVM.stageLfsChoice()
+    }
 }
 
 /** "Use Git LFS?" with the file count and names. */
