@@ -88,7 +88,7 @@
 | 5.1 | Automatic LFS hydration after clone/pull/rebase (batch API, SHA-256+size verified) | Core | `hydrateWorktree`, tests |
 | 5.2 | LFS clean/stage: pointers in index, real files in worktree | Core | `cleanAndStageLFSFiles` |
 | 5.3 | LFS auto-tracking policy (binary extensions, >10MiB binary sniff) with user confirmation prompt | Core | `GitLFSAutoTrackingPolicy`, pendingLFSAutoTrackingConfirmation |
-| 5.4 | Automatic `.gitattributes` rules for tracked patterns, placed so they never undo a regular Git choice | Core | `addLFSAttributeRules` |
+| 5.4 | Automatic `.gitattributes` rules for tracked patterns, placed so they never undo a regular Git choice; exact rules for paths with spaces from older app versions are repaired when such a file is next committed or the app next writes the file | Core | `addLFSAttributeRules`, `repairingLegacyRules` |
 | 5.5 | LFS object upload before push | Core | `uploadObjects` |
 | 5.6 | LFS locking: create/list/unlock/verify + push guard vs other users' locks | Core | lock APIs, `verifyPushAllowed` |
 | 5.7 | LFS endpoint resolution: `.lfsconfig`/`lfs.url`, GitHub HTTPS derivation, self-hosted | Core | `resolveLFSAccess` |

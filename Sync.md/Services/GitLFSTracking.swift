@@ -112,7 +112,10 @@ enum GitLFSTracking {
         }
         guard patterns.contains(where: { $0.hasPrefix("*.") }) else { throw GitLFSTrackingError.noKnownExtension }
 
-        let original = try text(of: plan)
+        var original = try text(of: plan)
+        // A byte order mark only counts at the very start of the file.
+        let mark = original.unicodeScalars.first == "\u{FEFF}" ? "\u{FEFF}" : ""
+        original.unicodeScalars.removeFirst(mark.isEmpty ? 0 : 1)
         let before = GitLFSAttributes(text: original, repositoryURL: plan.repositoryURL)
         let extensionSet = Set(patterns)
         let matching = try repositoryFiles(plan.repositoryURL) { path in
@@ -126,7 +129,7 @@ enum GitLFSTracking {
         lines += retained.map { path in
             exactPattern(path) + " " + GitLFSAttributes.trackingKeys.map { before.attribute($0, path: path) }.joined(separator: " ")
         }
-        let updated = lines.joined(separator: "\n") + "\n" + terminated(original)
+        let updated = mark + lines.joined(separator: "\n") + "\n" + terminated(original)
             + chosen.map { "\(exactPattern($0)) \(GitLFSAutoTrackingPolicy.lfsAttributes)\n" }.joined()
 
         let after = GitLFSAttributes(text: updated, repositoryURL: plan.repositoryURL)
@@ -163,14 +166,14 @@ enum GitLFSTracking {
         let rule = useLFS ? GitLFSAutoTrackingPolicy.lfsAttributes : "-filter"
         let updated = terminated(try text(of: plan))
             + sorted(selected).map { "\(exactPattern($0)) \(rule)\n" }.joined()
-        try write(updated, replacing: plan)
+        try write(Data(updated.utf8), replacing: plan.attributes, in: plan.repositoryURL)
     }
 
     static func applyExtensions(_ review: GitLFSExtensionReview) throws {
         guard try reviewExtensions(review.plan, selected: review.selected) == review else {
             throw GitLFSTrackingError.reviewChanged
         }
-        try write(review.attributes, replacing: review.plan)
+        try write(Data(review.attributes.utf8), replacing: review.plan.attributes, in: review.plan.repositoryURL)
     }
 
     // MARK: Patterns
@@ -235,13 +238,15 @@ enum GitLFSTracking {
         }
     }
 
-    private static func write(_ text: String, replacing plan: GitLFSTrackingPlan) throws {
-        let url = attributesURL(plan.repositoryURL)
+    /// Replaces the root `.gitattributes` atomically, but only while it still
+    /// holds the bytes the new contents were worked out from.
+    static func write(_ data: Data, replacing reviewed: Data?, in repositoryURL: URL) throws {
+        let url = attributesURL(repositoryURL)
         do {
-            if let reviewed = plan.attributes {
-                try CoordinatedFileMutation.replace(itemAt: url, expected: .bytes(reviewed), with: Data(text.utf8))
+            if let reviewed {
+                try CoordinatedFileMutation.replace(itemAt: url, expected: .bytes(reviewed), with: data)
             } else {
-                try CoordinatedFileMutation.create(itemAt: url, with: Data(text.utf8))
+                try CoordinatedFileMutation.create(itemAt: url, with: data)
             }
         } catch is CoordinatedFileMutationError {
             throw GitLFSTrackingError.reviewChanged
@@ -259,13 +264,15 @@ enum GitLFSTracking {
         return try Data(contentsOf: url)
     }
 
+    /// The reviewed text to add rules to, with rules from older app versions
+    /// repaired.
     private static func text(of plan: GitLFSTrackingPlan) throws -> String {
         guard let data = plan.attributes else { return "" }
         guard identity(of: attributesURL(plan.repositoryURL)) != nil,
-              let text = String(bytes: data, encoding: .utf8), Data(text.utf8) == data else {
+              data.elementsEqual(String(decoding: data, as: UTF8.self).utf8) else {
             throw GitLFSTrackingError.attributesNotEditable
         }
-        return text
+        return String(decoding: GitLFSAttributes.repairingLegacyRules(in: data).data, as: UTF8.self)
     }
 
     /// Nil for anything but a regular file.

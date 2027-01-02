@@ -62,6 +62,9 @@ struct GitLFSAttributes: Sendable {
     private let info: [Rule]
     private let nested: NestedFiles?
     private let macros: [String: [Setting]]
+    /// Files the root file tracks only through a rule from an older app version
+    /// that Git can't read. See `repairingLegacyRules(in:)`.
+    let legacyPaths: Set<String>
 
     /// `text` stands in for the root `.gitattributes`. With a repository, its
     /// other attribute files count too.
@@ -70,7 +73,9 @@ struct GitLFSAttributes: Sendable {
     }
 
     init(data: Data, repositoryURL: URL? = nil) {
-        root = Self.parse(data, allowsMacros: true)
+        let repaired = Self.repairingLegacyRules(in: data)
+        legacyPaths = repaired.paths
+        root = Self.parse(repaired.data, allowsMacros: true)
         let infoFile = repositoryURL
             .flatMap { Self.read($0.appendingPathComponent(".git/info/attributes")) }
             .map { Self.parse($0, allowsMacros: true) } ?? File()
@@ -125,7 +130,7 @@ struct GitLFSAttributes: Sendable {
     }
 
     /// Where the first root rule that keeps files out of LFS starts, as a byte
-    /// offset. A broad LFS rule has to come before it to leave it in effect.
+    /// offset into the repaired text. A broad LFS rule has to come before it to leave it in effect.
     var firstNonLFSChoiceOffset: Int? {
         root.rules.first {
             switch $0.value("filter") {
@@ -284,6 +289,54 @@ struct GitLFSAttributes: Sendable {
             }
         }
         return nil
+    }
+
+    // MARK: Rules from older app versions
+
+    /// App versions before issue #575 escaped spaces and tabs with a backslash
+    /// (`/My\ File.epub filter=lfs …`). Git ends the pattern at the space, so it
+    /// never applied those rules. Each such line becomes the quoted rule that
+    /// was meant, in place. Only lines exactly as the app wrote them qualify;
+    /// everything else stays byte for byte, so a second run changes nothing.
+    static func repairingLegacyRules(in data: Data) -> (data: Data, paths: Set<String>) {
+        var paths = Set<String>()
+        guard data.range(of: Data("\\ ".utf8)) != nil || data.range(of: Data("\\\t".utf8)) != nil else { return (data, paths) }
+        let lines = data.split(separator: 0x0A, omittingEmptySubsequences: false).map { line -> Data in
+            let hasCarriageReturn = line.last == 0x0D
+            guard let path = legacyPath(in: [UInt8](hasCarriageReturn ? line.dropLast() : line)) else { return line }
+            paths.insert(path)
+            return Data("\(GitLFSTracking.exactPattern(path)) \(GitLFSAutoTrackingPolicy.lfsAttributes)\(hasCarriageReturn ? "\r" : "")".utf8)
+        }
+        return paths.isEmpty ? (data, paths) : (Data(lines.joined(separator: [0x0A])), paths)
+    }
+
+    /// The path in a rule written by an older app version, nil for any other
+    /// line and for rules without an escaped space or tab, which Git can read.
+    private static func legacyPath(in line: [UInt8]) -> String? {
+        let attributes = Array(" \(GitLFSAutoTrackingPolicy.lfsAttributes)".utf8)
+        guard line.first == UInt8(ascii: "/"), line.count > attributes.count + 1,
+              line.suffix(attributes.count).elementsEqual(attributes) else { return nil }
+        // What the old version escaped, always and nothing else.
+        let escaped = Set(" \t\"*?[]#".utf8)
+        let end = line.count - attributes.count
+        var path: [UInt8] = []
+        var hasBlank = false
+        var position = 1
+        while position < end {
+            var byte = line[position]
+            if byte == UInt8(ascii: "\\") {
+                position += 1
+                guard position < end, escaped.contains(line[position]) else { return nil }
+                byte = line[position]
+                hasBlank = hasBlank || isBlank(byte)
+            } else if escaped.contains(byte) {
+                return nil
+            }
+            path.append(byte)
+            position += 1
+        }
+        guard hasBlank, let text = String(bytes: path, encoding: .utf8) else { return nil }
+        return text
     }
 
     // MARK: Matching

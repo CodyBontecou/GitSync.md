@@ -205,6 +205,7 @@ final class GitLFSTrackingTests: XCTestCase {
         try write("lfs", to: "b.pdf")
         try FileManager.default.createSymbolicLink(atPath: root.appendingPathComponent("link.pdf").path, withDestinationPath: "b.pdf")
         try await git.stageAll(lfsAutoTrack: true)
+        XCTAssertEqual(attributes(), "*.pdf \(lfs)\n", "no rule is left behind for a file it can't reach")
         XCTAssertEqual(try stagedBlob("Docs/a.pdf"), Data("nested rule".utf8))
         XCTAssertEqual(try stagedBlob("Docs/clip.mov"), Data("no rule can reach it from the root".utf8))
         XCTAssertEqual(try stagedBlob("link.pdf"), Data("b.pdf".utf8))
@@ -390,6 +391,163 @@ final class GitLFSTrackingTests: XCTestCase {
             XCTAssertThrowsError(try GitLFSTracking.applyExtensions(review), path)
             try FileManager.default.removeItem(at: moved.appendingPathComponent("later.pdf"))
         }
+    }
+
+    // MARK: Rules from older app versions
+
+    /// Exactly what the app wrote before issue #575 for a large file.
+    private func legacyRule(_ path: String) -> String {
+        "/" + path.map { #" "*?[]#"#.contains($0) || $0 == "\t" ? "\\\($0)" : String($0) }.joined() + " " + lfs
+    }
+
+    /// The upgrade: an existing user's vault with a rule Git can't read.
+    func testLegacyRuleKeepsFileInLFSAndIsRepairedWithItsNextCommit() async throws {
+        let path = "My File.epub"
+        XCTAssertEqual(legacyRule(path), #"/My\ File.epub \#(lfs)"#)
+        let original = "# Books\n\(legacyRule(path))\n"
+        try write(original, to: ".gitattributes")
+        let pointer = GitLFSPointer(oid: GitLFSPointer.sha256Hex(for: Data("v1".utf8)), size: 2)
+        try write(pointer.serializedString, to: path)
+        try await commitWithoutLFS([".gitattributes", path])
+        try write("v1", to: path)
+
+        // Reading never rewrites the file, and staging an unchanged file
+        // doesn't either, so no commit appears on its own.
+        XCTAssertEqual(try VaultInsightsService.lfsTrackedFiles(repositoryURL: root).map(\.path), [path])
+        XCTAssertEqual(GitLFSAttributes.load(from: root).lfsTrackingDecision(path: path), true)
+        let undecided = try GitLFSService.autoTrackingCandidates(repositoryURL: root, candidatePaths: [path])
+        XCTAssertEqual(undecided, [])
+        try await git.stageAll()
+        XCTAssertEqual(attributes(), original)
+        let unchanged = try await git.repoInfo().statusEntries
+        XCTAssertEqual(unchanged.map(\.path), [])
+
+        // Over the 10 MiB limit, so the push guard would stop a normal blob.
+        let edited = Data(repeating: 0, count: 11 * 1024 * 1024)
+        try edited.write(to: root.appendingPathComponent(path))
+        try await git.stage(path: path)
+        XCTAssertEqual(GitLFSPointer(data: try stagedBlob(path))?.size, Int64(edited.count))
+        try validateStagedBlobs()
+        let repaired = "# Books\n\"/My File.epub\" \(lfs)\n"
+        XCTAssertEqual(attributes(), repaired)
+        XCTAssertEqual(try stagedBlob(".gitattributes"), Data(repaired.utf8), "the repair goes into the same commit")
+
+        _ = try await git.commitLocal(message: "c", authorName: "T", authorEmail: "t@example.com")
+        let left = try await git.repoInfo().statusEntries
+        XCTAssertEqual(left.map(\.path), [])
+        XCTAssertEqual(GitLFSAttributes.load(from: root).lfsTrackingDecision(path: path), true)
+    }
+
+    /// Commits files as they are, like an older version's finished commit.
+    private func commitWithoutLFS(_ paths: [String]) async throws {
+        var repo: OpaquePointer?
+        defer { git_repository_free(repo) }
+        XCTAssertEqual(git_repository_open(&repo, root.path), 0)
+        var index: OpaquePointer?
+        defer { git_index_free(index) }
+        XCTAssertEqual(git_repository_index(&index, repo), 0)
+        for path in paths { XCTAssertEqual(git_index_add_bypath(index, path), 0) }
+        XCTAssertEqual(git_index_write(index), 0)
+        _ = try await git.commitLocal(message: "c", authorName: "T", authorEmail: "t@example.com")
+    }
+
+    func testLegacyRepairChangesOnlyLegacyLinesAndIsIdempotent() {
+        let untouched: [String] = [
+            "# a comment about /My\\ File.epub \(lfs)",
+            "*.zip  \(lfs)\tlockable",
+            "",
+            #"/plain.bin \#(lfs)"#,
+            "/a\\#b\\[1\\].bin \(lfs)", // No space, so Git reads it.
+            // Hand-written lines that only look like the old form.
+            #"/My\ File.epub filter=lfs"#,
+            #"/My\ File.epub filter=lfs diff=lfs merge=lfs -text lockable"#,
+            #"/My\ File.epub diff=lfs filter=lfs merge=lfs -text"#,
+            #"/My\ File.epub  filter=lfs diff=lfs merge=lfs -text"#,
+            #" /My\ File.epub \#(lfs)"#,
+            #"My\ File.epub \#(lfs)"#,
+            #"/My\ *.epub \#(lfs)"#,
+            #"/My\ \File.epub \#(lfs)"#,
+            #"/My File.epub \#(lfs)"#,
+            #""/My\\ File.epub" \#(lfs)"#,
+            "/My\\ File.epub -filter",
+        ]
+        for line in untouched {
+            let data = Data(line.utf8)
+            XCTAssertEqual(GitLFSAttributes.repairingLegacyRules(in: data).data, data, line)
+        }
+
+        let before = untouched[0] + "\r\n" + legacyRule("My File.epub") + "\r\n"
+            + untouched.dropFirst().joined(separator: "\n") + "\n"
+            + legacyRule("Docs/A B/Long  name [1]#.epub") + "\n*.epub -filter\n" + legacyRule("tab\tx é.bin")
+        let after = untouched[0] + "\r\n\"/My File.epub\" \(lfs)\r\n"
+            + untouched.dropFirst().joined(separator: "\n") + "\n"
+            + #""/Docs/A B/Long  name \\\1331\\\135\043.epub" \#(lfs)"# + "\n*.epub -filter\n" + #""/tab\tx \303\251.bin" \#(lfs)"#
+        let repaired = GitLFSAttributes.repairingLegacyRules(in: Data(before.utf8))
+        XCTAssertEqual(String(decoding: repaired.data, as: UTF8.self), after)
+        XCTAssertEqual(repaired.paths, ["My File.epub", "Docs/A B/Long  name [1]#.epub", "tab\tx é.bin"])
+        let again = GitLFSAttributes.repairingLegacyRules(in: repaired.data)
+        XCTAssertEqual(again.data, repaired.data)
+        XCTAssertEqual(again.paths, [])
+
+        // The same answers before and after the repair, and order still counts.
+        for text in [before, after] {
+            let rules = GitLFSAttributes(text: text)
+            XCTAssertEqual(rules.lfsTrackingDecision(path: "tab\tx é.bin"), true)
+            XCTAssertEqual(rules.lfsTrackingDecision(path: "My File.epub"), false, "a later rule wins")
+            XCTAssertNil(rules.lfsTrackingDecision(path: "Docs/My File.bin"))
+        }
+    }
+
+    func testLegacyRulesForNestedPathsStageAPointerAndOnlyTheirFile() async throws {
+        let path = "Docs/A B/Long  name here.epub"
+        try write(legacyRule(path) + "\n", to: ".gitattributes")
+        try write("book", to: path)
+        try write("other", to: "Long  name here.epub")
+        try await git.stageAll()
+        XCTAssertNotNil(GitLFSPointer(data: try stagedBlob(path)))
+        XCTAssertEqual(try stagedBlob("Long  name here.epub"), Data("other".utf8))
+        XCTAssertEqual(try stagedBlob(".gitattributes"), Data("\"/\(path)\" \(lfs)\n".utf8))
+    }
+
+    func testKeepInRegularGitWinsOverLegacyRule() async throws {
+        let path = "My File.epub"
+        try write("book", to: path)
+        for rule in [legacyRule(path), "\"/My File.epub\" \(lfs)"] {
+            try write(rule + "\n", to: ".gitattributes")
+            let candidate = GitLFSAutoTrackingCandidate(path: path, sizeBytes: 4, patterns: [], reason: .largeBinary)
+            let plan = try GitLFSTracking.plan(repositoryURL: root, candidates: [candidate])
+            try GitLFSTracking.decide(plan, selected: [path], useLFS: false)
+            XCTAssertEqual(attributes(), "\"/My File.epub\" \(lfs)\n\"/My File.epub\" -filter\n")
+            try await git.stageAll()
+            XCTAssertEqual(try stagedBlob(path), Data("book".utf8))
+        }
+        // Also when the older rule is still unrepaired.
+        try write(legacyRule(path) + "\n\"/My File.epub\" -filter\n", to: ".gitattributes")
+        XCTAssertEqual(GitLFSAttributes.load(from: root).lfsTrackingDecision(path: path), false)
+    }
+
+    func testOtherRuleWritesRepairLegacyRulesToo() async throws {
+        try write(legacyRule("My Scan.pdf") + "\n/keep.pdf -filter\n", to: ".gitattributes")
+        for path in ["My Scan.pdf", "keep.pdf", "new.pdf"] { try write(path, to: path) }
+        let review = try GitLFSTracking.reviewExtensions(try await plan(), selected: ["new.pdf"])
+        XCTAssertEqual(review.retained, ["My Scan.pdf", "keep.pdf"])
+        XCTAssertEqual(review.affected.map(\.path), ["new.pdf"])
+        XCTAssertTrue(review.attributes.contains("\n\"/My Scan.pdf\" \(lfs)\n/keep.pdf -filter\n"), review.attributes)
+        XCTAssertFalse(review.attributes.contains("\\ "), review.attributes)
+
+        try await git.stage(path: "new.pdf", oldPath: nil, lfsAutoTrack: true)
+        XCTAssertEqual(attributes(), "\"/My Scan.pdf\" \(lfs)\n*.pdf \(lfs)\n*.PDF \(lfs)\n/keep.pdf -filter\n")
+    }
+
+    func testExtensionRulesGoAfterAByteOrderMark() async throws {
+        try write("\u{FEFF}/keep.pdf -filter\n", to: ".gitattributes")
+        for path in ["keep.pdf", "new.pdf"] { try write(path, to: path) }
+        let review = try GitLFSTracking.reviewExtensions(try await plan(), selected: ["new.pdf"])
+        try GitLFSTracking.applyExtensions(review)
+        let written = try Data(contentsOf: root.appendingPathComponent(".gitattributes"))
+        XCTAssertTrue(written.starts(with: Data("\u{FEFF}*.pdf \(lfs)\n".utf8)))
+        XCTAssertNil(written.dropFirst(3).range(of: Data("\u{FEFF}".utf8)))
+        XCTAssertEqual(GitLFSAttributes.load(from: root).lfsTrackingDecision(path: "keep.pdf"), false)
     }
 
     // MARK: Commit prompt

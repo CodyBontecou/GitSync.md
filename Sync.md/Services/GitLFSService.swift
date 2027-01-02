@@ -1981,10 +1981,18 @@ extension GitLFSService {
             return
         }
 
-        var attributesData = (try? Data(contentsOf: attributesURL)) ?? Data()
+        var attributesData = try? Data(contentsOf: attributesURL)
         var attributes = GitLFSAttributes.load(from: repositoryURL)
         let paths = try candidatePaths ?? enumerateWorktreeFiles(in: repositoryURL)
         var didModifyAttributes = false
+        var stagesLegacyPath = false
+
+        func writeAttributes(_ data: Data) throws {
+            try GitLFSTracking.write(data, replacing: attributesData, in: repositoryURL)
+            attributesData = data
+            attributes = GitLFSAttributes(data: data, repositoryURL: repositoryURL)
+            didModifyAttributes = true
+        }
 
         for rawPath in paths {
             let path = rawPath.replacingOccurrences(of: "\\", with: "/")
@@ -2011,19 +2019,14 @@ extension GitLFSService {
 
             if let autoRule {
                 // The exact rule is only for a file the extension rules can't
-                // reach, such as one below a later `!filter` rule.
-                for patterns in [autoRule.patterns, [GitLFSTracking.exactPattern(path)]]
-                where !attributes.isLFSTracked(path: path) {
-                    let added = try addLFSAttributeRules(
-                        patterns,
-                        repositoryURL: repositoryURL,
-                        attributesData: &attributesData,
-                        attributes: &attributes
-                    )
-                    didModifyAttributes = didModifyAttributes || added
-                }
-                // Git decides: without LFS in effect the file stays a normal blob.
-                guard attributes.isLFSTracked(path: path) else { continue }
+                // reach, such as one below a later `!filter` rule. Git decides:
+                // when neither puts LFS in effect, nothing is written and the
+                // file stays a normal blob.
+                let updated = [autoRule.patterns, [GitLFSTracking.exactPattern(path)]].lazy
+                    .map { addLFSAttributeRules($0, to: attributesData ?? Data(), attributes: attributes) }
+                    .first { GitLFSAttributes(data: $0, repositoryURL: repositoryURL).isLFSTracked(path: path) }
+                guard let updated else { continue }
+                try writeAttributes(updated)
             }
 
             let pointer: GitLFSPointer
@@ -2036,8 +2039,16 @@ extension GitLFSService {
             }
 
             try addPointer(pointer, path: path, to: index)
+            if attributes.legacyPaths.contains(path), differsFromHead(repo: repo, index: index, path: path) {
+                stagesLegacyPath = true
+            }
         }
 
+        // Goes into the same commit as the file, so Git agrees about it. Not
+        // for an unchanged file: that would make a commit nobody asked for.
+        if stagesLegacyPath, !attributes.legacyPaths.isEmpty, let data = attributesData {
+            try writeAttributes(GitLFSAttributes.repairingLegacyRules(in: data).data)
+        }
         if didModifyAttributes {
             try stageGitattributes(in: index)
         }
@@ -2249,30 +2260,49 @@ extension GitLFSService {
         return isClean
     }
 
+    /// Whether the staged `path` is new or other than in the last commit.
+    private static func differsFromHead(repo: OpaquePointer?, index: OpaquePointer?, path: String) -> Bool {
+        var commitID = git_oid()
+        var commit: OpaquePointer?
+        var tree: OpaquePointer?
+        var committed: OpaquePointer?
+        defer {
+            if let committed { git_tree_entry_free(committed) }
+            if let tree { git_tree_free(tree) }
+            if let commit { git_commit_free(commit) }
+        }
+        guard var staged = git_index_get_bypath(index, path, 0)?.pointee.id,
+              git_reference_name_to_id(&commitID, repo, "HEAD") == 0,
+              git_commit_lookup(&commit, repo, &commitID) == 0,
+              git_commit_tree(&tree, commit) == 0,
+              git_tree_entry_bypath(&committed, tree, path) == 0 else { return true }
+        return git_oid_equal(git_tree_entry_id(committed), &staged) == 0
+    }
+
+    /// `data` with LFS rules for `patterns`, and rules from older app versions
+    /// repaired.
     private static func addLFSAttributeRules(
         _ patterns: [String],
-        repositoryURL: URL,
-        attributesData: inout Data,
-        attributes: inout GitLFSAttributes
-    ) throws -> Bool {
+        to data: Data,
+        attributes: GitLFSAttributes
+    ) -> Data {
+        var data = GitLFSAttributes.repairingLegacyRules(in: data).data
         let newLines = patterns
             .filter { !attributes.hasExplicitLFSTrackingPattern($0) }
             .map { "\($0) \(GitLFSAutoTrackingPolicy.lfsAttributes)" }
-        guard !newLines.isEmpty else { return false }
+        guard !newLines.isEmpty else { return data }
 
         let added = Data((newLines.joined(separator: "\n") + "\n").utf8)
         if patterns.allSatisfy({ $0.hasPrefix("*.") }), let choice = attributes.firstNonLFSChoiceOffset {
             // Git uses the last matching rule, so an extension rule after a
             // file's `-filter` would undo "Keep in regular Git". Rules above
             // the first such choice, like `* text=auto`, still come first.
-            attributesData.insert(contentsOf: added, at: attributesData.startIndex + choice)
+            data.insert(contentsOf: added, at: data.startIndex + choice)
         } else {
-            if let last = attributesData.last, last != 0x0A { attributesData.append(0x0A) }
-            attributesData.append(added)
+            if let last = data.last, last != 0x0A { data.append(0x0A) }
+            data.append(added)
         }
-        try attributesData.write(to: repositoryURL.appendingPathComponent(".gitattributes"), options: .atomic)
-        attributes = GitLFSAttributes(data: attributesData, repositoryURL: repositoryURL)
-        return true
+        return data
     }
 
     private static func stageGitattributes(in index: OpaquePointer?) throws {
