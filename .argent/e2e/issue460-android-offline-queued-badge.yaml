@@ -25,7 +25,8 @@ steps:
   - echo: Commit locally (no network) so the vault is ahead and offers Push
   - tap: { id: vault-commit }
   - await: { visible: { text: "Suggested from the diff" }, timeout: 10000 }
-  - tap: { text: "Update README" }
+  - assert: { visible: { text: "Update README" } }
+  - assert: { hidden: { text: "Write with your stylus" } }
   - tap: { text: "Commit locally" }
   - await: { visible: { text: "Push" }, timeout: 15000 }
   - echo: Offline Push is queued, not attempted
