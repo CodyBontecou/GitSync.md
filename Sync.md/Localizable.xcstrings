@@ -33468,6 +33468,7 @@
         }
       }
     },
+    "Allow pushing to %@": {},
     "Already added. Clone again.": {
       "localizations": {
         "ar": {
@@ -218171,6 +218172,7 @@
         }
       }
     },
+    "Stopped to protect your credentials and commits: this repository's Git configuration points to %@, which isn't the server saved in GitSync.md. If you trust it, review the address in this vault's settings.": {},
     "Stopped tracking": {
       "localizations": {
         "ar": {
@@ -224136,6 +224138,7 @@
       },
       "shouldTranslate": false
     },
+    "Push address": {},
     "Push committed local changes": {
       "localizations": {
         "ar": {
@@ -275314,6 +275317,7 @@
         }
       }
     },
+    "Stop allowing": {},
     "Stop preserves your files and saved progress. You can resume from Publish a Folder.": {
       "localizations": {
         "ar": {
@@ -299395,6 +299399,8 @@
         }
       }
     },
+    "This repository's Git configuration pushes to %@, which is not the server of the address saved here. If you allow it, your commits and this vault's saved credentials are sent there.": {},
+    "This repository's Git configuration pushes to %@, which is not the server of the address saved here. Your GitHub token is never sent there.": {},
     "This uploads the saved commit to a new private GitHub repository. Later edits to your files are not included in this upload.": {
       "localizations": {
         "ar": {
@@ -322358,6 +322364,7 @@
         }
       }
     },
+    "Your GitHub token is only used with https://github.com, not %@. Choose another authentication method in this vault's settings.": {},
     "Your Name": {
       "comment": "Placeholder text for author name field",
       "localizations": {
@@ -326484,6 +326491,7 @@
         }
       }
     },
+    "an address that can't be read": {},
     "and %lld more": {
       "localizations": {
         "ar": {
@@ -364131,6 +364139,7 @@
         }
       }
     },
+    "“%@” is set up to push to another server: %@. GitSync.md won't push there unless you allow it in this vault's settings.": {},
     "“%@” isn't tracked by Git and is already ignored.": {
       "localizations": {
         "ar": {
@@ -364303,6 +364312,7 @@
         }
       }
     },
+    "“%@” pushes to a separate address: %@. If you didn't set this up, check the repository's Git configuration before you push.": {},
     "“Check notes in GitSync.md”": {
       "localizations": {
         "ar": {
