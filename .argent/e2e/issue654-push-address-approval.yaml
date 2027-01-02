@@ -1,11 +1,12 @@
 # Push address approval (issue #654). A repository whose Git configuration
 # pushes to a server other than the saved address's shows a "Push address"
 # section in Repository Settings. Allow and Stop allowing change its state; a
-# push stops with the server-not-saved error until it is allowed.
+# push stops with the server-not-saved error until it is allowed, then goes out.
 # Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
 # locale). The `-UITestGitToolsFixture push-server` launch argument rebuilds a
 # local file:// fixture repository (sample data, no accounts or personal data)
-# whose origin pushes to https://push.example.invalid/sample.git.
+# whose origin pushes to https://push.example.invalid/sample.git. That host never
+# exists, so the allowed push fails with "host not found" and sends nothing.
 # Side effects: resets the fixture area and the app's repo list on the
 # simulator; the approval is removed again at the end.
 version: 2
@@ -43,6 +44,28 @@ steps:
   - echo: Allow; expect Stop allowing
   - tap: { id: pushServer.allow }
   - await: { visible: { id: pushServer.revoke } }
+  - echo: Push after approval; expect it to try the other server
+  - tap: { id: vaultSettings.cancel }
+  - await: { visible: { id: vault.hero.primary } }
+  - await: { idle: true }
+  - tap: { id: vault.hero.primary }
+  # The sample host does not exist, so the push now fails on the network
+  # instead of stopping with the server-not-saved error.
+  - tool: await-ui-element
+    args:
+      condition: exists
+      selector: { text: host not found }
+      timeoutMs: 20000
+  - echo: Open Repository Settings again; expect it still allowed
+  - await: { idle: true }
+  - tap: { id: vault.moreOptions }
+  - await: { idle: true }
+  - await: { visible: { id: gearshape } }
+  - await: { idle: true }
+  - tap: { id: gearshape }
+  - await: { visible: { id: vaultSettings.cancel } }
+  - await: { idle: true }
+  - scroll-to: { target: { id: pushServer.revoke } }
   - echo: Stop allowing; expect the section back to not allowed
   - tap: { id: pushServer.revoke }
   - await: { visible: { id: pushServer.allow } }

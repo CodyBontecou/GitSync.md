@@ -198,6 +198,17 @@ final class GitCredentialScopeTests: XCTestCase {
         XCTAssertFalse(key.scoped(to: "git@host.example:o/r").mayAuthenticate(to: "ssh://git@host.example:2222/o/r"))
     }
 
+    func testApprovedSSHPushServerIsForPushesOnly() {
+        var key = GitRemoteCredentials.sshKey(username: "git", privateKey: "dummy").scoped(to: "git@host.example:o/r")
+        XCTAssertFalse(key.mayPush(to: "git@push.example:o/r"))
+
+        key.approvedPushEndpoint = GitRemoteEndpoint("git@push.example:o/r")?.description
+        XCTAssertTrue(key.mayPush(to: "ssh://git@push.example/o/r"))
+        XCTAssertTrue(key.mayAuthenticate(to: "ssh://git@push.example/o/r", forPush: true))
+        XCTAssertFalse(key.mayAuthenticate(to: "ssh://git@push.example/o/r"))
+        XCTAssertFalse(key.mayPush(to: "ssh://git@push.example:2222/o/r"))
+    }
+
     // MARK: App state
 
     @MainActor
