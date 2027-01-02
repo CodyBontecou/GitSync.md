@@ -1,19 +1,23 @@
 # Issue #659, Android: "Commit this file" in the list-detail layout opens the commit sheet with its message filled in,
 # so the file can be committed without typing. Before the fix the sheet could open empty, with both buttons disabled.
-# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale, and a window at least 600 dp
-# wide: a tablet or unfolded foldable, or a 1080 px wide phone emulator after adb shell wm density 280 (undo with
-# adb shell wm density reset). Rotating a phone is wide enough too, but Argent's taps missed there.
-# The debug-only fixture link syncmd://qa-fixture/commit-message (android/.../debug/QaFixtures.kt) rebuilds the app's
-# own sample repository (files/sample-workspace) with two changes, README.md and daily/2026-11-01.md, and opens it.
-# Side effects: replaces the debug app's sample workspace and makes one local commit in it. Nothing is pushed.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed and English locale. Nothing else: a fresh install
+# works. The debug-only fixture link syncmd://qa-fixture/commit-message (android/.../debug/QaFixtures.kt) skips
+# onboarding, rebuilds the app's own sample repository (files/sample-workspace) with two changes, README.md and
+# daily/2026-11-01.md, and opens it; width=640 lays the app out as on a 640 dp wide screen (debug/QaEnvironment.kt), so
+# a phone gets the list-detail layout too. The width lives in memory only.
+# Side effects: turns the device to portrait, replaces the debug app's sample workspace and makes one local commit in
+# it. Nothing is pushed.
 version: 3
 requires:
   platform: android
 steps:
   - launch: com.bontecou.syncmd.debug
+  - tool: rotate
+    args:
+      orientation: Portrait
   - tool: open-url
     args:
-      url: syncmd://qa-fixture/commit-message
+      url: syncmd://qa-fixture/commit-message?width=640
   - await: { visible: { id: diff-open-editor }, timeout: 20000 }
   - await: { visible: { id: pane-title, text: README.md }, timeout: 15000 }
   - tap: { id: diff-open-editor }
@@ -27,3 +31,6 @@ steps:
   - await: { hidden: { text: "✦ Refine README" }, timeout: 10000 }
   - tap: { text: Commit locally }
   - await: { hidden: { text: Commit 1 file }, timeout: 20000 }
+  - echo: README.md is committed and the other change is still there
+  - await: { hidden: { id: "vault-change:README.md" }, timeout: 20000 }
+  - assert: { visible: { id: "vault-change:daily/2026-11-01.md" } }

@@ -1,26 +1,66 @@
-# Issue #659, Android: in the tabletop layout the commit form's buttons stay reachable while the keyboard is open.
-# Types a message and taps Commit only without closing the keyboard first; before the fix the keyboard covered it.
-# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale, and an on-screen keyboard
-# docked at the bottom. On an emulator: adb shell settings put secure show_ime_with_hard_keyboard 1, and
-# adb shell settings put secure stylus_handwriting_enabled 0 (else Gboard may show only its floating stylus toolbar).
-# The debug-only fixture link syncmd://qa-fixture/commit-message (android/.../debug/QaFixtures.kt) rebuilds the app's
-# own sample repository (files/sample-workspace) with two changes and opens it; layout=tabletop forces the tabletop
-# board, which otherwise needs a half-open foldable, and lives in memory only.
-# Side effects: replaces the debug app's sample workspace and makes one local commit in it. Nothing is pushed.
+# Issue #659, Android: in the tabletop layout the commit form moves above the docked keyboard, so its message field and
+# buttons stay usable while typing. Types a message and taps Commit only without closing the keyboard first; before
+# the fix the keyboard covered the buttons.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale, and Gboard as the keyboard (the
+# default on Google's emulator images). Nothing else: a fresh install works. The debug-only fixture link
+# syncmd://qa-fixture/commit-message (android/.../debug/QaFixtures.kt) skips onboarding, rebuilds the app's own sample
+# repository (files/sample-workspace) with two changes and opens it; layout=tabletop forces the tabletop board, which
+# otherwise needs a half-open foldable, and lives in memory only.
+# Side effects: turns the device to portrait; turns Gboard's stylus handwriting off and, in shutdown, back on (its
+# default); replaces the debug app's sample workspace and makes one local commit in it. Nothing is pushed.
 version: 3
 requires:
   platform: android
 steps:
   - launch: com.bontecou.syncmd.debug
+  - tool: rotate
+    args:
+      orientation: Portrait
+  # The emulator's touchscreen counts as a stylus, for which Gboard shows a small floating toolbar or a handwriting
+  # tutorial instead of docking the keyboard. Turn that off on Gboard's own settings page; shutdown turns it back on.
+  - tool: launch-app
+    args:
+      bundleId: com.google.android.inputmethod.latin
+      activity: com.google.android.apps.inputmethod.latin.stylus.StylusSettingsActivity
+  - await: { visible: { text: Use stylus to write in text fields }, timeout: 15000 }
+  - when: { visible: { role: Switch, checked: true } }
+    steps:
+      - tap: { role: Switch, checked: true }
+  - await: { visible: { role: Switch, checked: false }, timeout: 5000 }
+  - launch: com.bontecou.syncmd.debug
   - tool: open-url
     args:
       url: syncmd://qa-fixture/commit-message?layout=tabletop
   - await: { visible: { id: "tabletop-include-README.md", checked: true }, timeout: 20000 }
+  - await: { visible: { id: "tabletop-include-daily/2026-11-01.md", checked: true }, timeout: 10000 }
   - await: { visible: { id: pane-title }, timeout: 15000 }
+  - await: { idle: true }
   - tap: { id: tabletop-message }
-  - echo: The keyboard is open, so the form has taken the diff's place above the fold
+  - echo: The docked keyboard is open, so the form has taken the diff's place above the fold
   - await: { hidden: { id: pane-title }, timeout: 10000 }
-  - type: { into: { id: tabletop-message }, text: Morning notes }
+  - type: { into: { id: tabletop-message }, text: Morning notes, submit: false }
+  - await: { text: { in: { id: tabletop-message }, contains: Morning notes }, timeout: 10000 }
+  - echo: The runner counts a control behind the keyboard as not visible, so these prove the form is clear of it
+  - assert: { visible: { id: tabletop-message } }
   - assert: { visible: { id: tabletop-discard } }
+  - assert: { visible: { id: tabletop-commit-push } }
+  - assert: { visible: { id: tabletop-commit-only } }
+  - assert: { hidden: { id: pane-title } }
   - tap: { id: tabletop-commit-only }
+  - echo: Both files are committed, so neither is left to include
   - await: { hidden: { id: "tabletop-include-README.md" }, timeout: 20000 }
+  - await: { hidden: { id: "tabletop-include-daily/2026-11-01.md" }, timeout: 10000 }
+  - await: { visible: { text: Commit 0 changes }, timeout: 10000 }
+shutdown:
+  - tool: launch-app
+    args:
+      bundleId: com.google.android.inputmethod.latin
+      activity: com.google.android.apps.inputmethod.latin.stylus.StylusSettingsActivity
+  - await: { visible: { text: Use stylus to write in text fields }, timeout: 15000 }
+  - when: { visible: { role: Switch, checked: false } }
+    steps:
+      - tap: { role: Switch, checked: false }
+  - await: { visible: { role: Switch, checked: true }, timeout: 5000 }
+  - tool: launch-app
+    args:
+      bundleId: com.bontecou.syncmd.debug

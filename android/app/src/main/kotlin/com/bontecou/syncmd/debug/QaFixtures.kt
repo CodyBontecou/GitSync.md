@@ -159,7 +159,8 @@ object QaFixtures {
             "commit-message" -> {
                 // Issue #459: sample vault with two changes, a new daily/2026-11-01.md and an edited README.md.
                 // `merge=1` leaves .git/MERGE_HEAD, `layout=split|tabletop` forces that board and
-                // `pause=<ms>` shortens the auto-commit pause. Nothing persists the layout or the pause.
+                // `pause=<ms>` shortens the auto-commit pause. `width=<dp>` lays the app out
+                // that wide (QaEnvironment). Nothing persists any of these.
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
                     .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
                 guideChanged.value += 1
@@ -178,6 +179,7 @@ object QaFixtures {
                     else -> null
                 }
                 com.bontecou.syncmd.ui.adaptive.AutoCommitPolicy.qaPauseMs = data?.getQueryParameter("pause")?.toLongOrNull()
+                QaEnvironment.widthDp.value = data?.getQueryParameter("width")?.toIntOrNull()
                 openSample.value = true
             }
             "network" -> {

@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
                 syncRunning = { syncRunner.runs.value.values.any { it.running } }).attach()
         }
 
-        setContent {
+        setContent { com.bontecou.syncmd.debug.QaEnvironment.Provide {
             SyncMdTheme(darkTheme = com.bontecou.syncmd.ui.theme.rememberAppDarkTheme(this)) {
                 // Debug builds only: Compose testTags double as Android resource-ids, so Argent e2e
                 // tests (.argent/e2e/*.yaml) can select stable ids instead of text or coordinates.
@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             }
-        }
+        } }
     }
 
     /**
