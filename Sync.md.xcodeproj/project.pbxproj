@@ -35,6 +35,7 @@
 		F01D00000000000000000003 /* FolderPublicationCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01D00000000000000000006 /* FolderPublicationCoordinatorTests.swift */; };
 		D37A00000000000000000001 /* GitTrackingRemovalServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */; };
 		D37B00000000000000000001 /* ResetBranchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D37B00000000000000000002 /* ResetBranchTests.swift */; };
+		D65400000000000000000001 /* GitCredentialScopeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D65400000000000000000002 /* GitCredentialScopeTests.swift */; };
 		D57500000000000000000001 /* GitLFSTrackingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D57500000000000000000002 /* GitLFSTrackingTests.swift */; };
 		9CD1AECAC93040D2B54FBBA0 /* ScrawlKit in Frameworks */ = {isa = PBXBuildFile; productRef = 46264ADB53B34F9387065A9C /* ScrawlKit */; };
 		E521BBDA90BF5DEDBCEA1335 /* PullBreadcrumbsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E520BBDA90BF5DEDBCEA1335 /* PullBreadcrumbsTests.swift */; };
@@ -112,6 +113,7 @@
 		F01D00000000000000000006 /* FolderPublicationCoordinatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FolderPublicationCoordinatorTests.swift; sourceTree = "<group>"; };
 		D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitTrackingRemovalServiceTests.swift; sourceTree = "<group>"; };
 		D37B00000000000000000002 /* ResetBranchTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResetBranchTests.swift; sourceTree = "<group>"; };
+		D65400000000000000000002 /* GitCredentialScopeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitCredentialScopeTests.swift; sourceTree = "<group>"; };
 		D57500000000000000000002 /* GitLFSTrackingTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GitLFSTrackingTests.swift; sourceTree = "<group>"; };
 		E520BBDA90BF5DEDBCEA1335 /* PullBreadcrumbsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PullBreadcrumbsTests.swift; sourceTree = "<group>"; };
 		E520FD7E69442EB528D0DCE4 /* PullBreadcrumbLifecycleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PullBreadcrumbLifecycleTests.swift; sourceTree = "<group>"; };
@@ -214,6 +216,7 @@
 				F01D00000000000000000004 /* FolderGitServiceTests.swift */,
 				D37A00000000000000000002 /* GitTrackingRemovalServiceTests.swift */,
 				D37B00000000000000000002 /* ResetBranchTests.swift */,
+				D65400000000000000000002 /* GitCredentialScopeTests.swift */,
 				D57500000000000000000002 /* GitLFSTrackingTests.swift */,
 				E5050000000000000000A002 /* Issue50WorkingCopyRecoveryTests.swift */,
 				E5137000000000000000A002 /* IncomingUntrackPullTests.swift */,
@@ -525,6 +528,7 @@
 				F01D00000000000000000001 /* FolderGitServiceTests.swift in Sources */,
 				D37A00000000000000000001 /* GitTrackingRemovalServiceTests.swift in Sources */,
 				D37B00000000000000000001 /* ResetBranchTests.swift in Sources */,
+				D65400000000000000000001 /* GitCredentialScopeTests.swift in Sources */,
 				D57500000000000000000001 /* GitLFSTrackingTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

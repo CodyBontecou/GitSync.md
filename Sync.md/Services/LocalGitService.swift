@@ -62,6 +62,10 @@ enum LocalGitError: LocalizedError {
     case lfsHydrationBlockedByLocalChanges(String)
     case invalidAuthorIdentity(String)
     case authenticationFailed(String)
+    /// The remote's server isn't the one saved for this repository.
+    case remoteServerNotApproved(String)
+    /// The GitHub token is only for https://github.com.
+    case gitHubTokenNotAllowed(String)
     case sshHostKeyTrustRequired(GitLFSSSHHostKeyTrustError)
     case libgit2(String)
 
@@ -140,6 +144,10 @@ enum LocalGitError: LocalizedError {
             return String(localized: "Could not lock \(path): \(reason)")
         case .lfsFailed(let msg):
             return String(localized: "Git LFS failed: \(msg)")
+        case .remoteServerNotApproved(let address):
+            return String(localized: "Stopped to protect your credentials and commits: this repository's Git configuration points to \(address), which isn't the server saved in GitSync.md. If you trust it, review the address in this vault's settings.")
+        case .gitHubTokenNotAllowed(let address):
+            return String(localized: "Your GitHub token is only used with https://github.com, not \(address). Choose another authentication method in this vault's settings.")
         case .lfsEndpointApprovalRequired(let endpoint):
             return String(localized: "Git LFS endpoint \(endpoint) is not the repository's own server, so no saved credentials were sent and no request was made. Approve it under Repository Settings → Git LFS endpoint to continue.")
         case .lfsHydrationBlockedByLocalChanges:
@@ -334,6 +342,7 @@ private func git2TransportCheck(
         if let sshHostKeyTrustError = credentialContext.sshHostKeyTrustError {
             throw LocalGitError.sshHostKeyTrustRequired(sshHostKeyTrustError)
         }
+        if let refusal = credentialContext.refusal { throw refusal }
         let msg = credentialContext.callbackErrorMessage ?? git2ErrorMessage(fallback: fallback)
         let full = context.isEmpty ? msg : "\(context): \(msg)"
         if credentialContext.callbackErrorMessage != nil {
@@ -1441,7 +1450,8 @@ nonisolated private func lockRefForTransaction(
 /// Context passed through libgit2's credential callback payload.
 private class CredentialContext {
     let credentials: GitRemoteCredentials
-    let remoteURL: String?
+    /// Address being connected to; SSH host keys are checked for its host.
+    var remoteURL: String?
     let hostKeyTrustStore: any GitLFSSSHHostKeyTrustStore
     let cancellationSignal: LocalGitCancellationSignal?
     var didAttemptUsername = false
@@ -1453,6 +1463,10 @@ private class CredentialContext {
     var progressPath: String?
     private(set) var callbackErrorMessage: String?
     private(set) var sshHostKeyTrustError: GitLFSSSHHostKeyTrustError?
+    /// Set when a server asked for credentials that aren't meant for it.
+    private(set) var refusal: LocalGitError?
+    /// Whether the user's approval of a separate push server applies.
+    var allowsApprovedPushEndpoint: Bool { false }
 
     init(
         credentials: GitRemoteCredentials,
@@ -1473,6 +1487,7 @@ private class CredentialContext {
         didAttemptDefault = false
         callbackErrorMessage = nil
         sshHostKeyTrustError = nil
+        refusal = nil
     }
 
     func recordCallbackError(_ message: String) {
@@ -1482,6 +1497,23 @@ private class CredentialContext {
     func recordSSHHostKeyTrustError(_ error: GitLFSSSHHostKeyTrustError) {
         sshHostKeyTrustError = error
         callbackErrorMessage = error.localizedDescription
+    }
+
+    /// With credentials saved, redirects stay on the remote's own host:
+    /// libgit2 reports the original address to the credential callback, so a
+    /// redirected server could not be told apart there.
+    var redirectPolicy: git_remote_redirect_t {
+        credentials.method == .none ? git_remote_redirect_t(rawValue: 0) : GIT_REMOTE_REDIRECT_NONE
+    }
+
+    func refuse(address: String) -> Int32 {
+        let shown = GitRemoteEndpoint(address)?.description ?? String(localized: "an address that can't be read")
+        // An approved push server still never gets the GitHub token.
+        let error: LocalGitError = credentials.method == .gitHubPAT && allowsApprovedPushEndpoint
+            && credentials.approvedPushEndpoint == shown
+            ? .gitHubTokenNotAllowed(shown) : .remoteServerNotApproved(shown)
+        refusal = error
+        return failCredential(error.localizedDescription)
     }
 
     func failCredential(_ message: String) -> Int32 {
@@ -1528,11 +1560,19 @@ private func preferredUsername(from ctx: CredentialContext, usernameFromURL: Uns
 
 private func acquireCredential(
     cred: UnsafeMutablePointer<UnsafeMutablePointer<git_credential>?>?,
+    url: UnsafePointer<CChar>?,
     usernameFromURL: UnsafePointer<CChar>?,
     allowedTypes: UInt32,
     context ctx: CredentialContext
 ) -> Int32 {
     let credentials = ctx.credentials
+    if credentials.method != .none {
+        // Before anything is sent, usernames included.
+        let address = url.map { String(cString: $0) } ?? ""
+        guard credentials.mayAuthenticate(to: address, forPush: ctx.allowsApprovedPushEndpoint) else {
+            return ctx.refuse(address: address)
+        }
+    }
     let username = preferredUsername(from: ctx, usernameFromURL: usernameFromURL)
     let requestedCredentials = credentialTypesDescription(allowedTypes)
 
@@ -1644,6 +1684,7 @@ nonisolated private func credentialCallback(
     guard ctx.cancellationSignal?.isCancelled != true else { return GIT_EUSER.rawValue }
     return acquireCredential(
         cred: cred,
+        url: url,
         usernameFromURL: usernameFromURL,
         allowedTypes: allowedTypes,
         context: ctx
@@ -1777,6 +1818,7 @@ private final class PushContext: CredentialContext {
     var expectedRemoteOID: git_oid?
     var expectedLocalOID: git_oid?
     var negotiationValidated = false
+    override var allowsApprovedPushEndpoint: Bool { true }
 
     /// libgit2's local (file://) transport reports `bytes` from a
     /// `git_indexer_progress` whose `received_bytes` starts uninitialised
@@ -1807,6 +1849,7 @@ nonisolated private func pushCredentialCallback(
     guard ctx.cancellationSignal?.isCancelled != true else { return GIT_EUSER.rawValue }
     return acquireCredential(
         cred: cred,
+        url: url,
         usernameFromURL: usernameFromURL,
         allowedTypes: allowedTypes,
         context: ctx
@@ -2094,6 +2137,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         let dest = self.localURL.path
         let localURL = self.localURL
         let cancellationSignal = LocalGitCancellationSignal()
+        let pat = Self.payload(pat, scopedIfNeededTo: remoteURL)
 
         let cloneOperation = Task.detached {
             var repo: OpaquePointer?
@@ -2116,6 +2160,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             opts.fetch_opts.callbacks.certificate_check = certificateCheckCallback
             opts.fetch_opts.callbacks.transfer_progress = transferProgressCallback
             opts.fetch_opts.callbacks.payload = ctxPtr
+            opts.fetch_opts.follow_redirects = ctx.redirectPolicy
 
             try cancellationSignal.checkCancellation()
             let code: Int32
@@ -2133,6 +2178,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
                 if let sshHostKeyTrustError = ctx.sshHostKeyTrustError {
                     throw LocalGitError.sshHostKeyTrustRequired(sshHostKeyTrustError)
                 }
+                if let refusal = ctx.refusal { throw refusal }
                 throw LocalGitError.cloneFailed(
                     ctx.callbackErrorMessage ?? git2ErrorMessage(fallback: "git clone failed with error code \(code).")
                 )
@@ -4186,6 +4232,47 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         return try remoteIdentity(remote)
     }
 
+    /// Callers that pass an address themselves (clone, connection check) have
+    /// already named the server; repositories on disk never have this fallback.
+    private static func payload(_ payload: String, scopedIfNeededTo remoteURL: String) -> String {
+        let credentials = GitRemoteCredentials.fromTransportPayload(payload)
+        guard credentials.method != .none, credentials.savedRemoteURL == nil else { return payload }
+        return credentials.scoped(to: remoteURL).transportPayload
+    }
+
+    /// Stops before any contact when origin pushes to a server other than the
+    /// saved one. `.git/config` can come with a shared folder or be edited by
+    /// another app, so it can't decide where commits and credentials go.
+    private static func ensurePushServerAllowed(repo: OpaquePointer?, pat: String) throws {
+        // Without an origin the push itself reports that.
+        guard let pushURL = originPushURL(repo: repo) else { return }
+        guard GitRemoteCredentials.fromTransportPayload(pat).mayPush(to: pushURL) else {
+            throw LocalGitError.remoteServerNotApproved(
+                GitRemoteEndpoint(pushURL)?.description ?? String(localized: "an address that can't be read")
+            )
+        }
+    }
+
+    /// Where origin pushes, as git resolves it (`pushurl`, else `url`).
+    private static func originPushURL(repo: OpaquePointer?) -> String? {
+        var remote: OpaquePointer?
+        defer { if let remote { git_remote_free(remote) } }
+        guard git_remote_lookup(&remote, repo, "origin") == 0 else { return nil }
+        return pushURL(of: remote)
+    }
+
+    private static func pushURL(of remote: OpaquePointer?) -> String? {
+        (git_remote_pushurl(remote) ?? git_remote_url(remote)).map { String(cString: $0) }
+    }
+
+    static func readOriginPushURL(at url: URL) -> String? {
+        _ = initOnce
+        var repo: OpaquePointer?
+        defer { if let repo { git_repository_free(repo) } }
+        guard git_repository_open_ext(&repo, url.path, UInt32(GIT_REPOSITORY_OPEN_NO_SEARCH.rawValue), nil) == 0 else { return nil }
+        return originPushURL(repo: repo)
+    }
+
     private static func ensureRemoteIdentity(
         _ remote: OpaquePointer?,
         matches expectation: PushSafetyExpectation?
@@ -5057,6 +5144,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             var repo: OpaquePointer?
             defer { if let repo { git_repository_free(repo) } }
             try git2Check(git_repository_open(&repo, repoPath), context: "Open repo")
+            try Self.ensurePushServerAllowed(repo: repo, pat: pat)
 
             // Resolve the local tag OID up front so we have something to
             // compare the remote ref advertisement against during verification.
@@ -5081,7 +5169,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             var pushOpts = git_push_options()
             git_push_options_init(&pushOpts, UInt32(GIT_PUSH_OPTIONS_VERSION))
 
-            let remoteURL = git_remote_url(pushRemote).map { String(cString: $0) }
+            let remoteURL = Self.pushURL(of: pushRemote)
             let ctx = PushContext(credentials: GitRemoteCredentials.fromTransportPayload(pat), remoteURL: remoteURL)
             let ctxPtr = Unmanaged.passRetained(ctx).toOpaque()
             defer { Unmanaged<PushContext>.fromOpaque(ctxPtr).release() }
@@ -5090,6 +5178,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             pushOpts.callbacks.certificate_check = certificateCheckCallback
             pushOpts.callbacks.push_update_reference = pushUpdateReferenceCallback
             pushOpts.callbacks.payload = ctxPtr
+            pushOpts.follow_redirects = ctx.redirectPolicy
 
             // refs/tags/<name>:refs/tags/<name>
             let refspec = "refs/tags/\(name):refs/tags/\(name)"
@@ -5123,9 +5212,14 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             // one-shot guard from the push has to be reset before reconnecting,
             // otherwise pushCredentialCallback will refuse to authenticate.
             ctx.resetAttempts()
+            ctx.remoteURL = git_remote_url(pushRemote).map { String(cString: $0) }
             git_remote_disconnect(pushRemote)
+            var verifyOpts = git_remote_connect_options()
+            git_remote_connect_options_init(&verifyOpts, UInt32(GIT_REMOTE_CONNECT_OPTIONS_VERSION))
+            verifyOpts.callbacks = pushOpts.callbacks
+            verifyOpts.follow_redirects = ctx.redirectPolicy
             try git2TransportCheck(
-                git_remote_connect(pushRemote, GIT_DIRECTION_FETCH, &pushOpts.callbacks, nil, nil),
+                git_remote_connect_ext(pushRemote, GIT_DIRECTION_FETCH, &verifyOpts),
                 context: "Reconnect to verify tag \(name)",
                 fallback: ctx.callbackErrorMessage,
                 credentialContext: ctx,
@@ -5185,6 +5279,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             var repo: OpaquePointer?
             defer { if let repo { git_repository_free(repo) } }
             try git2Check(git_repository_open(&repo, path), context: "Open repo")
+            try Self.ensurePushServerAllowed(repo: repo, pat: pat)
 
             // Use currently staged content only.
             var index: OpaquePointer?
@@ -5466,7 +5561,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             var pushOpts = git_push_options()
             git_push_options_init(&pushOpts, UInt32(GIT_PUSH_OPTIONS_VERSION))
 
-            let remoteURL = git_remote_url(pushRemote).map { String(cString: $0) }
+            let remoteURL = Self.pushURL(of: pushRemote)
             let pushCtx = PushContext(
                 credentials: GitRemoteCredentials.fromTransportPayload(pat),
                 remoteURL: remoteURL,
@@ -5491,6 +5586,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             pushOpts.callbacks.push_negotiation = pushNegotiationCallback
             pushOpts.callbacks.push_update_reference = pushUpdateReferenceCallback
             pushOpts.callbacks.payload = pushCtxPtr
+            pushOpts.follow_redirects = pushCtx.redirectPolicy
 
             let refspec = "\(destinationRef):\(destinationRef)"
             let refspecCStr = strdup(refspec)!
@@ -5589,6 +5685,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             var repo: OpaquePointer?
             defer { if let repo { git_repository_free(repo) } }
             try git2Check(git_repository_open(&repo, path), context: "Open repo")
+            try Self.ensurePushServerAllowed(repo: repo, pat: pat)
 
             var headRef: OpaquePointer?
             defer { if let headRef { git_reference_free(headRef) } }
@@ -5694,7 +5791,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             var pushOpts = git_push_options()
             git_push_options_init(&pushOpts, UInt32(GIT_PUSH_OPTIONS_VERSION))
 
-            let remoteURL = git_remote_url(pushRemote).map { String(cString: $0) }
+            let remoteURL = Self.pushURL(of: pushRemote)
             let pushCtx = PushContext(
                 credentials: GitRemoteCredentials.fromTransportPayload(pat),
                 remoteURL: remoteURL,
@@ -5719,6 +5816,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
             pushOpts.callbacks.push_negotiation = pushNegotiationCallback
             pushOpts.callbacks.push_update_reference = pushUpdateReferenceCallback
             pushOpts.callbacks.payload = pushCtxPtr
+            pushOpts.follow_redirects = pushCtx.redirectPolicy
 
             let refspec = "\(destinationRef):\(destinationRef)"
             let refspecCStr = strdup(refspec)!
@@ -6436,6 +6534,7 @@ final class LocalGitService: GitRepositoryProtocol, @unchecked Sendable {
         fetchOpts.callbacks.transfer_progress = transferProgressCallback
         fetchOpts.callbacks.update_tips = updateTipsCallback
         fetchOpts.callbacks.payload = ctxPtr
+        fetchOpts.follow_redirects = ctx.redirectPolicy
 
         try cancellationSignal?.checkCancellation()
         try git2TransportCheck(
@@ -6697,6 +6796,7 @@ extension LocalGitService {
     /// SSH host key and `authenticationFailed` when credentials are rejected.
     static func checkRemoteConnection(remoteURL: String, pat: String) async throws -> RemoteConnectionCheck {
         _ = initOnce
+        let pat = payload(pat, scopedIfNeededTo: remoteURL)
         return try await Task.detached {
             let ctx = CredentialContext(credentials: GitRemoteCredentials.fromTransportPayload(pat), remoteURL: remoteURL)
             let ctxPtr = Unmanaged.passRetained(ctx).toOpaque()
@@ -6706,14 +6806,15 @@ extension LocalGitService {
             defer { if let remote { git_remote_free(remote) } }
             try git2Check(git_remote_create_anonymous(&remote, nil, remoteURL), context: "Open remote")
 
-            var callbacks = git_remote_callbacks()
-            git_remote_init_callbacks(&callbacks, UInt32(GIT_REMOTE_CALLBACKS_VERSION))
-            callbacks.credentials = credentialCallback
-            callbacks.certificate_check = certificateCheckCallback
-            callbacks.payload = ctxPtr
+            var connectOpts = git_remote_connect_options()
+            git_remote_connect_options_init(&connectOpts, UInt32(GIT_REMOTE_CONNECT_OPTIONS_VERSION))
+            connectOpts.callbacks.credentials = credentialCallback
+            connectOpts.callbacks.certificate_check = certificateCheckCallback
+            connectOpts.callbacks.payload = ctxPtr
+            connectOpts.follow_redirects = ctx.redirectPolicy
 
             try git2TransportCheck(
-                git_remote_connect(remote, GIT_DIRECTION_FETCH, &callbacks, nil, nil),
+                git_remote_connect_ext(remote, GIT_DIRECTION_FETCH, &connectOpts),
                 context: "Connect to remote",
                 credentialContext: ctx,
                 wrapping: LocalGitError.cloneFailed
@@ -7009,6 +7110,7 @@ extension LocalGitService {
             var repo: OpaquePointer?
             defer { if let repo { git_repository_free(repo) } }
             try git2Check(git_repository_open(&repo, path), context: "Open repo")
+            try Self.ensurePushServerAllowed(repo: repo, pat: pat)
 
             var head: OpaquePointer?
             defer { if let head { git_reference_free(head) } }
@@ -7040,7 +7142,7 @@ extension LocalGitService {
 
             var pushOpts = git_push_options()
             git_push_options_init(&pushOpts, UInt32(GIT_PUSH_OPTIONS_VERSION))
-            let remoteURL = git_remote_url(pushRemote).map { String(cString: $0) }
+            let remoteURL = Self.pushURL(of: pushRemote)
             let pushCtx = PushContext(
                 credentials: GitRemoteCredentials.fromTransportPayload(pat),
                 remoteURL: remoteURL,
@@ -7059,6 +7161,7 @@ extension LocalGitService {
             pushOpts.callbacks.push_negotiation = pushNegotiationCallback
             pushOpts.callbacks.push_update_reference = pushUpdateReferenceCallback
             pushOpts.callbacks.payload = pushCtxPtr
+            pushOpts.follow_redirects = pushCtx.redirectPolicy
 
             let refspecCStr = strdup("\(destinationRef):\(destinationRef)")!
             defer { free(refspecCStr) }

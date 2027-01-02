@@ -718,6 +718,10 @@ enum MarketingDemoSeeder {
             GitLFSEndpointApprovalStore.shared.revoke(URL(string: "https://lfs.example.invalid/sample")!, repository: vaultURL)
         }
 
+        // Push address approval: a commit waits to be pushed, and the Git
+        // configuration names a push server other than the saved address's.
+        let isPushServer = scenario == "push-server"
+
         // Large files screen: a pointer whose contents are missing, a lock held
         // by someone else, and new files that need an LFS choice.
         let isLFSFiles = scenario == "lfs-files"
@@ -745,7 +749,7 @@ enum MarketingDemoSeeder {
                 try UITestGitFixtures.clone(fromBareAtPath: remotePath, toWorktreeAtPath: vaultURL.path)
                 try UITestGitFixtures.seedBranchAndStash(atPath: vaultURL.path)
 
-                if scenario == "ahead" || scenario == "diverged" || scenario == "ahead-dirty" {
+                if scenario == "ahead" || scenario == "diverged" || scenario == "ahead-dirty" || isPushServer {
                     try UITestGitFixtures.commitWorktreeFiles(
                         atPath: vaultURL.path,
                         files: ["README.md": Data("# Git Tools Fixture\n\nCommitted local note.\n".utf8)],
@@ -794,6 +798,9 @@ enum MarketingDemoSeeder {
                     try UITestGitFixtures.commitToBare(
                         atPath: remotePath, files: desktopFiles, message: "Desktop branch note", branch: "desktop/feature-x"
                     )
+                }
+                if isPushServer {
+                    try UITestGitFixtures.setPushURL("https://push.example.invalid/sample.git", atPath: vaultURL.path)
                 }
                 if isDirty {
                     try Data("# Git Tools Fixture\n\nUnstaged local note.\n".utf8)
@@ -844,7 +851,7 @@ enum MarketingDemoSeeder {
             ] : []]
             let syncState: RepoSyncState
             switch scenario {
-            case "ahead", "ahead-dirty": syncState = .ahead
+            case "ahead", "ahead-dirty", "push-server": syncState = .ahead
             case "behind", "lfs-endpoint", "checkout-incomplete", "checkout-partial", "detached-head", "incoming-untrack": syncState = .behind
             case "diverged": syncState = .diverged
             default: syncState = .upToDate
@@ -1261,6 +1268,14 @@ enum UITestGitFixtures {
         var opts = git_fetch_options()
         git_fetch_options_init(&opts, UInt32(GIT_FETCH_OPTIONS_VERSION))
         try check(git_remote_fetch(remote, nil, &opts, nil), "fetch origin")
+    }
+
+    /// Gives origin a push address of its own.
+    static func setPushURL(_ url: String, atPath path: String) throws {
+        var repo: OpaquePointer?
+        defer { if let repo { git_repository_free(repo) } }
+        try check(git_repository_open(&repo, path), "open \(path)")
+        try check(git_remote_set_pushurl(repo, "origin", url), "set push address")
     }
 
     /// HEAD commit hex SHA of the repository at `path`.

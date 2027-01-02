@@ -9389,7 +9389,7 @@ final class SyncMDTests: XCTestCase {
 
         let service = GitLFSService(
             localURL: repoURL,
-            credentials: .sshKey(username: "git", privateKey: "test-private-key"),
+            credentials: .sshKey(username: "git", privateKey: "test-private-key").scoped(to: "git@github.com:example/vault.git"),
             transport: transport,
             sshAuthenticator: ssh,
             now: { Date(timeIntervalSince1970: 1_000) }
@@ -9446,7 +9446,7 @@ final class SyncMDTests: XCTestCase {
 
         let uploaded = try await GitLFSService(
             localURL: repoURL,
-            credentials: .sshKey(username: "git", privateKey: "test-private-key"),
+            credentials: .sshKey(username: "git", privateKey: "test-private-key").scoped(to: "ssh://git@example.com:2222/owner/vault.git"),
             transport: transport,
             sshAuthenticator: ssh
         ).uploadObjects([pointer])
@@ -9505,7 +9505,7 @@ final class SyncMDTests: XCTestCase {
 
         let result = try await GitLFSService(
             localURL: repoURL,
-            credentials: .sshKey(username: "git", privateKey: "test-private-key"),
+            credentials: .sshKey(username: "git", privateKey: "test-private-key").scoped(to: "git@example.com:owner/vault.git"),
             transport: transport,
             sshAuthenticator: ssh,
             now: { Date(timeIntervalSince1970: 1_000) }
@@ -10165,7 +10165,7 @@ final class SyncMDTests: XCTestCase {
 
         let lock = try await GitLFSService(
             localURL: repoURL,
-            credentials: .httpsToken(username: "cody", password: "secret"),
+            credentials: .httpsToken(username: "cody", password: "secret").scoped(to: "https://git.example.com/team/vault.git"),
             transport: transport
         ).createLock(path: "Docs/Manual.pdf", refName: "refs/heads/main")
 

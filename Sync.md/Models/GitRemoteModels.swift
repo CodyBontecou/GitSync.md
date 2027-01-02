@@ -26,6 +26,12 @@ struct GitRemoteCredentials: Codable, Equatable, Sendable {
     var publicKey: String
     var privateKey: String
     var passphrase: String
+    /// The address saved in `RepoConfig`, never one read from `.git/config`.
+    /// Transports only hand out these credentials to this address's server.
+    var savedRemoteURL: String?
+    /// Another server (`GitRemoteEndpoint.description`) the user approved for
+    /// this repository's pushes.
+    var approvedPushEndpoint: String?
 
     init(
         method: GitAuthMethod,
@@ -33,7 +39,9 @@ struct GitRemoteCredentials: Codable, Equatable, Sendable {
         password: String = "",
         publicKey: String = "",
         privateKey: String = "",
-        passphrase: String = ""
+        passphrase: String = "",
+        savedRemoteURL: String? = nil,
+        approvedPushEndpoint: String? = nil
     ) {
         self.method = method
         self.username = username
@@ -41,6 +49,8 @@ struct GitRemoteCredentials: Codable, Equatable, Sendable {
         self.publicKey = publicKey
         self.privateKey = privateKey
         self.passphrase = passphrase
+        self.savedRemoteURL = savedRemoteURL
+        self.approvedPushEndpoint = approvedPushEndpoint
     }
 
     static let none = GitRemoteCredentials(method: .none)
@@ -63,6 +73,39 @@ struct GitRemoteCredentials: Codable, Equatable, Sendable {
         )
     }
 
+    func scoped(to savedRemoteURL: String) -> GitRemoteCredentials {
+        var scoped = self
+        scoped.savedRemoteURL = savedRemoteURL
+        return scoped
+    }
+
+    private var savedEndpoint: GitRemoteEndpoint? {
+        savedRemoteURL.flatMap { GitRemoteEndpoint(GitRemoteURL.cloneURLString(from: $0) ?? $0) }
+    }
+
+    /// Whether the secrets may be used with `url`'s server. Fails closed when
+    /// either address can't be read or no address was saved. The GitHub token
+    /// is only ever for https://github.com.
+    func mayAuthenticate(to url: String, forPush: Bool = false) -> Bool {
+        guard let endpoint = GitRemoteEndpoint(url) else { return false }
+        if method == .gitHubPAT {
+            return endpoint == .gitHub && (savedRemoteURL == nil || savedEndpoint == .gitHub)
+        }
+        if let savedEndpoint, endpoint == savedEndpoint { return true }
+        return forPush && approvedPushEndpoint == endpoint.description
+    }
+
+    /// Whether commits may be pushed to `url`. Repositories without a saved
+    /// address have nothing to compare; their credentials stay refused.
+    func mayPush(to url: String) -> Bool {
+        guard let savedRemoteURL,
+              !savedRemoteURL.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return true }
+        let saved = GitRemoteURL.cloneURLString(from: savedRemoteURL) ?? savedRemoteURL
+        if saved.trimmingCharacters(in: .whitespacesAndNewlines) == url { return true }
+        guard let endpoint = GitRemoteEndpoint(url) else { return false }
+        return endpoint == savedEndpoint || approvedPushEndpoint == endpoint.description
+    }
+
     var isConfigured: Bool {
         switch method {
         case .none:
@@ -78,7 +121,7 @@ struct GitRemoteCredentials: Codable, Equatable, Sendable {
     /// protocol. Empty payload means "no credentials". A non-prefixed payload
     /// is treated as the legacy app-wide GitHub PAT for backward compatibility.
     var transportPayload: String {
-        guard method != .none else { return "" }
+        guard method != .none || savedRemoteURL != nil else { return "" }
         guard let data = try? JSONEncoder().encode(self) else { return "" }
         return Self.payloadPrefix + data.base64EncodedString()
     }
@@ -98,6 +141,103 @@ struct GitRemoteCredentials: Codable, Equatable, Sendable {
 
         // Legacy call sites passed the GitHub PAT directly.
         return .gitHubPAT(trimmed)
+    }
+}
+
+/// The server a Git address connects to. Deliberately stricter than `URL`:
+/// an address that another parser could read as a different host is rejected,
+/// so a credential check can never disagree with libgit2 about the server.
+struct GitRemoteEndpoint: Equatable, Sendable, CustomStringConvertible {
+    let scheme: String
+    let host: String
+    let port: Int
+
+    static let gitHub = GitRemoteEndpoint(scheme: "https", host: "github.com", port: 443)
+
+    private init(scheme: String, host: String, port: Int) {
+        self.scheme = scheme
+        self.host = host
+        self.port = port
+    }
+
+    /// `scheme://host:port` with the port always explicit; local paths are `file`.
+    var description: String {
+        scheme == "file" ? "file" : "\(scheme)://\(host):\(port)"
+    }
+
+    init?(_ address: String) {
+        let address = address.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !address.isEmpty,
+              !address.unicodeScalars.contains(where: { CharacterSet.controlCharacters.contains($0) }) else { return nil }
+
+        if let separator = address.range(of: "://") {
+            let (scheme, defaultPort): (String, Int)
+            switch address[..<separator.lowerBound].lowercased() {
+            case "https": (scheme, defaultPort) = ("https", 443)
+            case "http": (scheme, defaultPort) = ("http", 80)
+            case "git": (scheme, defaultPort) = ("git", 9418)
+            case "ssh", "git+ssh", "ssh+git": (scheme, defaultPort) = ("ssh", 22)
+            case "file":
+                self.init(scheme: "file", host: "", port: 0)
+                return
+            default: return nil
+            }
+            guard let (host, port) = Self.hostAndPort(address[separator.upperBound...].prefix { $0 != "/" }) else { return nil }
+            self.init(scheme: scheme, host: host, port: port ?? defaultPort)
+            return
+        }
+
+        if address.hasPrefix("/") || address.hasPrefix(".") {
+            self.init(scheme: "file", host: "", port: 0)
+            return
+        }
+
+        // scp-style: [user@]host:path, or a bracketed host such as
+        // [host:port]:path, [user@host:port]:path and user@[::1]:path.
+        guard !address.hasPrefix("-") else { return nil }
+        let authority: Substring
+        if let open = address.firstIndex(of: "["), address[..<open].allSatisfy({ $0 != ":" && $0 != "/" }) {
+            guard let close = address[open...].firstIndex(of: "]"),
+                  address[address.index(after: close)...].hasPrefix(":") else { return nil }
+            let inner = address[address.index(after: open)..<close]
+            if inner.filter({ $0 == ":" }).count > 1, !inner.contains("@") {
+                authority = address[...close]
+            } else {
+                authority = Substring(address[..<open] + inner)
+            }
+        } else {
+            guard let colon = address.firstIndex(of: ":") else { return nil }
+            authority = address[..<colon]
+            guard !authority.contains("/") else { return nil }
+        }
+        guard let (host, port) = Self.hostAndPort(authority) else { return nil }
+        self.init(scheme: "ssh", host: host, port: port ?? 22)
+    }
+
+    private static func hostAndPort(_ authority: Substring) -> (host: String, port: Int?)? {
+        let parts = authority.split(separator: "@", omittingEmptySubsequences: false)
+        guard parts.count <= 2, let server = parts.last,
+              !authority.contains(where: { $0.isWhitespace || "\\?#".contains($0) }) else { return nil }
+
+        let host: Substring
+        let rest: Substring
+        if server.hasPrefix("[") {
+            guard let close = server.firstIndex(of: "]") else { return nil }
+            host = server[...close]
+            rest = server[server.index(after: close)...]
+            guard host.dropFirst().dropLast().allSatisfy({ $0.isASCII && ($0.isHexDigit || $0 == ":" || $0 == ".") }) else { return nil }
+        } else {
+            host = server.prefix { $0 != ":" }
+            rest = server[host.endIndex...]
+            guard !host.contains(where: { "%[]".contains($0) }) else { return nil }
+        }
+        guard !host.isEmpty, host != "[]" else { return nil }
+
+        if rest.isEmpty || rest == ":" { return (host.lowercased(), nil) }
+        let digits = rest.dropFirst()
+        guard rest.hasPrefix(":"), digits.allSatisfy({ $0.isASCII && $0.isNumber }),
+              let port = Int(digits), (1...65535).contains(port) else { return nil }
+        return (host.lowercased(), port)
     }
 }
 
@@ -248,6 +388,15 @@ struct GitRemoteURL: Equatable, Sendable {
         }
 
         return nil
+    }
+
+    /// `address` without the `user:password@` an https address may carry.
+    static func redactingUserInfo(_ address: String) -> String {
+        guard let separator = address.range(of: "://") else { return address }
+        let rest = address[separator.upperBound...]
+        let authority = rest.prefix { $0 != "/" }
+        guard let at = authority.lastIndex(of: "@") else { return address }
+        return String(address[..<separator.upperBound] + rest[rest.index(after: at)...])
     }
 
     static func cloneURLString(from input: String) -> String? {
