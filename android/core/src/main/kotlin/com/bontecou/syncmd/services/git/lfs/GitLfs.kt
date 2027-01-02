@@ -2,13 +2,19 @@ package com.bontecou.syncmd.services.git.lfs
 
 import org.eclipse.jgit.api.Git
 import org.eclipse.jgit.attributes.Attribute
+import org.eclipse.jgit.attributes.Attributes
+import org.eclipse.jgit.attributes.AttributesNode
 import org.eclipse.jgit.attributes.FilterCommand
 import org.eclipse.jgit.attributes.FilterCommandFactory
 import org.eclipse.jgit.attributes.FilterCommandRegistry
 import org.eclipse.jgit.lib.Constants
+import org.eclipse.jgit.lib.FileMode
 import org.eclipse.jgit.lib.ObjectLoader
 import org.eclipse.jgit.lib.ObjectStream
 import org.eclipse.jgit.lib.Repository
+import org.eclipse.jgit.treewalk.FileTreeIterator
+import org.eclipse.jgit.treewalk.TreeWalk
+import org.eclipse.jgit.treewalk.filter.PathFilterGroup
 import org.eclipse.jgit.util.LfsFactory
 import java.io.*
 import java.nio.file.Files
@@ -78,8 +84,28 @@ object GitLfs {
         repository.config.setBoolean("filter", "lfs", "useJGitBuiltin", true)
         repository.config.setBoolean("filter", "lfs", "required", true)
     }
+    /**
+     * The attributes of the files among [paths], in one walk: a lookup per path lists its whole folder each time.
+     * [root] stands in for the root `.gitattributes`.
+     */
+    internal fun attributes(repository: Repository, paths: Collection<String>, root: AttributesNode? = null): Map<String, Attributes> {
+        if (paths.isEmpty()) return emptyMap()
+        val found = mutableMapOf<String, Attributes>()
+        TreeWalk(repository).use { walk ->
+            walk.addTree(object : FileTreeIterator(repository) {
+                override fun getEntryAttributesNode(): AttributesNode? = root ?: super.getEntryAttributesNode()
+            })
+            walk.filter = PathFilterGroup.createFromStrings(paths)
+            walk.isRecursive = true
+            while (walk.next()) {
+                val mode = walk.getFileMode(0)
+                if (mode == FileMode.REGULAR_FILE || mode == FileMode.EXECUTABLE_FILE) found[walk.pathString] = walk.attributes
+            }
+        }
+        return found
+    }
     fun prepare(repository: Repository, paths: Collection<String>) {
-        if (paths.any { File(repository.workTree, it).isFile && !Files.isSymbolicLink(File(repository.workTree, it).toPath()) && LfsFactory.getAttributesForPath(repository, it).getValue("filter") == "lfs" }) enable(repository)
+        if (attributes(repository, paths).values.any { it.getValue("filter") == "lfs" }) enable(repository)
     }
     private fun prefix(input: InputStream): ByteArray {
         val output = ByteArrayOutputStream()

@@ -112,13 +112,16 @@ class LfsTracking {
         internal fun candidates(repository: Repository, paths: Collection<String>): List<LfsTrackingCandidate> =
             undecided(repository, paths).map { path -> LfsObjectStore.hash(checkedFile(repository, path)).let { LfsTrackingCandidate(path, it.size, it) } }
         /** Binary or large files that no tracking rule covers yet, sorted. */
-        internal fun undecided(repository: Repository, paths: Collection<String>): List<String> = paths.distinct().sorted().filter { path ->
-            if (Files.isSymbolicLink(File(repository.workTree, path).toPath())) return@filter false
+        internal fun undecided(repository: Repository, paths: Collection<String>): List<String> {
+            val reviewable = paths.distinct().sorted().filter { needsChoice(repository, it) }
+            val rules = GitLfs.attributes(repository, reviewable)
+            return reviewable.filter { path -> rules[path]?.getState("filter").let { it == null || it == org.eclipse.jgit.attributes.Attribute.State.UNSPECIFIED } }
+        }
+        private fun needsChoice(repository: Repository, path: String): Boolean {
+            if (Files.isSymbolicLink(File(repository.workTree, path).toPath())) return false
             val file = checkedFile(repository, path)
-            if (!file.isFile) return@filter false
-            val attribute = LfsFactory.getAttributesForPath(repository, path).get("filter")
-            if (attribute != null && attribute.state != org.eclipse.jgit.attributes.Attribute.State.UNSPECIFIED) return@filter false
-            file.extension.lowercase() in extensions || file.length() > 10L * 1024 * 1024 && file.inputStream().use { input ->
+            if (!file.isFile) return false
+            return file.extension.lowercase() in extensions || file.length() > 10L * 1024 * 1024 && file.inputStream().use { input ->
                 val sample = ByteArray(8192); val size = input.read(sample)
                 size > 0 && (sample.take(size).any { it == 0.toByte() } || runCatching { Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(sample, 0, size)) }.isFailure)
             }

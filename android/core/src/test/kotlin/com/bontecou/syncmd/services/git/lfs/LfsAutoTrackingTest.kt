@@ -155,4 +155,21 @@ class LfsAutoTrackingTest {
         assertThat(diff.stageDecided(root.path).getOrThrow()).isEmpty()
         assertThat(staged(root).keys).containsExactly("swap/inner.md", "later.md")
     }
+
+    private suspend fun seconds(action: suspend () -> Unit): Double = System.nanoTime().let { start -> action(); (System.nanoTime() - start) / 1e9 }
+
+    /**
+     * Looking attributes up file by file lists the whole folder each time. That took 94 s for the new notes and
+     * 47 s for the regular Git choice; one walk takes 1.4 s and 0.3 s. The limit leaves room for slow machines.
+     */
+    @Test fun `staging in a folder with thousands of notes doesn't list it once per note`() = runBlocking<Unit> {
+        val root = root()
+        repeat(4000) { root.put("notes/note $it.md", "Note $it\n".toByteArray()) }
+        assertThat(seconds { assertThat(diff.stageDecided(root.path).getOrThrow()).isEmpty() }).isLessThan(20.0)
+        commit(root).getOrThrow()
+        root.put("guide.pdf")
+        tracking.decide(tracking.plan(root.path), setOf("guide.pdf"), false)
+        assertThat(seconds { assertThat(diff.stageDecided(root.path, setOf("guide.pdf", ".gitattributes")).getOrThrow()).isEmpty() }).isLessThan(20.0)
+        assertThat(staged(root)).hasSize(4002)
+    }
 }

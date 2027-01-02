@@ -31,19 +31,23 @@ internal object LfsAutoTracking {
 
     private fun withRules(repo: Repository, paths: List<String>, original: String): String {
         var text = repairLegacyRules(original)
-        for (path in paths) {
-            // An earlier file's extension rule may cover this one already.
-            if (isLfs(repo, path, text)) continue
+        var left = notLfs(repo, paths, text)
+        while (left.isNotEmpty()) {
+            val path = left.first()
             // The exact rule is for a file the extension rules can't reach, such as one below a later `!filter`.
             text = listOf(LfsTracking.extensionPatterns(path), listOf(LfsTracking.exactPattern(path))).filter { it.isNotEmpty() }
-                .map { addRules(it, text) }.firstOrNull { isLfs(repo, path, it) }
+                .map { addRules(it, text) }.firstOrNull { notLfs(repo, listOf(path), it).isEmpty() }
                 ?: error("Higher-priority tracking rules prevent this choice. Review nested or info attributes first.")
+            // This file's extension rule may cover later ones too.
+            left = notLfs(repo, left.drop(1), text)
         }
         return text
     }
 
-    private fun isLfs(repo: Repository, path: String, text: String) =
-        LfsExtensionTracking.attributes(repo, path, parse(text)).getValue("filter") == "lfs"
+    private fun notLfs(repo: Repository, paths: List<String>, text: String): List<String> {
+        val rules = GitLfs.attributes(repo, paths, parse(text))
+        return paths.filter { rules[it]?.getValue("filter") != "lfs" }
+    }
 
     private fun parse(text: String) = AttributesNode().apply { text.byteInputStream().use { parse(it) } }
 

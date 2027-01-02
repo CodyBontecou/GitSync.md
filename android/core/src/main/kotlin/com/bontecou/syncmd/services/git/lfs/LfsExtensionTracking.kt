@@ -6,13 +6,9 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import org.eclipse.jgit.api.Git
 import org.eclipse.jgit.attributes.Attribute
-import org.eclipse.jgit.attributes.Attributes
 import org.eclipse.jgit.attributes.AttributesNode
 import org.eclipse.jgit.lib.FileMode
 import org.eclipse.jgit.lib.Repository
-import org.eclipse.jgit.treewalk.FileTreeIterator
-import org.eclipse.jgit.treewalk.TreeWalk
-import org.eclipse.jgit.treewalk.filter.PathFilter
 import org.eclipse.jgit.util.LfsFactory
 import java.io.File
 import java.io.IOException
@@ -68,7 +64,7 @@ internal object LfsExtensionTracking {
         val root = File(repo.workTree.canonicalFile, ".gitattributes")
         val original = if (root.exists()) RepositoryFiles().read(plan.path, ".gitattributes").content
             ?: error("The .gitattributes file cannot safely be edited as UTF-8 text") else ""
-        val before = matching.associateWith { path -> operation.ensureActive(); LfsFactory.getAttributesForPath(repo, path) }
+        val before = GitLfs.attributes(repo, matching)
         // Existing root rules stay later in the file; nested and info rules retain Git's precedence.
         // Exact exceptions also preserve current explicit choices inherited from global attributes.
         val protected = before.filter { (_, attrs) -> attrs.getState("filter")?.let { it != Attribute.State.UNSPECIFIED } == true }
@@ -81,7 +77,8 @@ internal object LfsExtensionTracking {
         val updated = prefix + original + (if (original.isNotEmpty() && !original.endsWith('\n')) "\n" else "") + suffix
         check(updated.toByteArray(Charsets.UTF_8).size <= RepositoryFiles.MAX_EDITOR_BYTES) { "Too many rules for one extension review" }
         val node = AttributesNode().apply { updated.byteInputStream().use { parse(it) } }
-        val after = matching.associateWith { path -> operation.ensureActive(); attributes(repo, path, node) }
+        val after = GitLfs.attributes(repo, matching, node)
+        check(before.size == matching.size && after.size == matching.size) { "A reviewed file disappeared" }
         protected.forEach { (path, attrs) ->
             check(keys.all { key -> attrs.get(key)?.toString() == after.getValue(path).get(key)?.toString() }) { "Existing tracking choices cannot be preserved; use exact-file tracking" }
         }
@@ -121,16 +118,5 @@ internal object LfsExtensionTracking {
             append(path); append(LfsTracking.revision(file) ?: "absent")
         }
         return digest.digest().joinToString("") { "%02x".format(it) }
-    }
-    /** [path]'s attributes with [root] standing in for the root `.gitattributes`. */
-    internal fun attributes(repo: Repository, path: String, root: AttributesNode): Attributes = TreeWalk(repo).use { walk ->
-        walk.addTree(object : FileTreeIterator(repo) { override fun getEntryAttributesNode(): AttributesNode = root })
-        val filter = PathFilter.create(path)
-        walk.filter = filter
-        while (walk.next()) {
-            if (filter.isDone(walk)) return@use walk.attributes
-            if (walk.isSubtree) walk.enterSubtree()
-        }
-        error("A reviewed file disappeared")
     }
 }
