@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Git LFS kullanılsın mı?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d büyük veya ikili dosya, commit öncesinde Git LFS ile saklanmalı.</item>
+        <item quantity="other">%1$d büyük veya ikili dosya, commit öncesinde Git LFS ile saklanmalı.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">ve %1$d dosya daha</item>
+        <item quantity="other">ve %1$d dosya daha</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Soru sorulduktan sonra dosyalar veya izleme kuralları değişti. Listeyi yeniden kontrol edin.</string>
+    <string name="lfs_prompt_use">Git LFS kullan</string>
+    <string name="lfs_prompt_choose">Dosyaları seç</string>
+</resources>

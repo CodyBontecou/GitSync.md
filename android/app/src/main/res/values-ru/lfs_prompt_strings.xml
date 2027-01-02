@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Использовать Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d большой или двоичный файл следует поместить в Git LFS перед коммитом.</item>
+        <item quantity="few">%1$d больших или двоичных файла следует поместить в Git LFS перед коммитом.</item>
+        <item quantity="many">%1$d больших или двоичных файлов следует поместить в Git LFS перед коммитом.</item>
+        <item quantity="other">%1$d большого или двоичного файла следует поместить в Git LFS перед коммитом.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">и ещё %1$d файл</item>
+        <item quantity="few">и ещё %1$d файла</item>
+        <item quantity="many">и ещё %1$d файлов</item>
+        <item quantity="other">и ещё %1$d файла</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Файлы или правила отслеживания изменились после запроса. Проверьте список ещё раз.</string>
+    <string name="lfs_prompt_use">Использовать Git LFS</string>
+    <string name="lfs_prompt_choose">Выбрать файлы</string>
+</resources>

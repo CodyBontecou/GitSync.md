@@ -136,6 +136,7 @@ fun InlineCommitForm(
             entries.all { it.isBinary },
         )
     }
+    com.bontecou.syncmd.ui.components.LfsChoiceResume(diffVM)
     // The board opens with every change included: stage all once when nothing is staged yet.
     // A caller that staged a selection first (e.g. "Commit this file") keeps that selection.
     var includedAll by rememberSaveable(repositoryPath) { mutableStateOf(false) }
@@ -166,13 +167,14 @@ fun InlineCommitForm(
         onDiscard = { diffVM.requestDiscard(null) },
         onCommitOnly = { diffVM.commitOnly() },
         onCommitAndPush = {
-            if (syncViewModel != null) { syncViewModel.commitAndPush(message.trim(), staged); diffVM.setCommitMessage("") }
+            if (syncViewModel != null) diffVM.withLfsReviewed { count -> syncViewModel.commitAndPush(message.trim(), count); diffVM.setCommitMessage("") }
             else branch?.let { diffVM.commitAndPush(it) }
         },
         error = error,
         onDismissError = diffVM::clearError,
         modifier = modifier,
     )
+    com.bontecou.syncmd.ui.components.LfsPromptHost(diffVM)
     review?.takeIf { it.filePath == null }?.let { r ->
         RevertConfirmDialog(r, onConfirmDiscard = { stash -> diffVM.confirmDiscard(r, stashFirst = stash) }, onDismiss = { diffVM.dismissDiscard(r) })
     }

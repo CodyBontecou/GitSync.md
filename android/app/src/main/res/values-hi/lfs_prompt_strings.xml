@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Git LFS इस्तेमाल करें?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d बड़ी या बाइनरी फ़ाइल को commit से पहले Git LFS के साथ संग्रहीत करना चाहिए।</item>
+        <item quantity="other">%1$d बड़ी या बाइनरी फ़ाइलों को commit से पहले Git LFS के साथ संग्रहीत करना चाहिए।</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">और %1$d अन्य फ़ाइल</item>
+        <item quantity="other">और %1$d अन्य फ़ाइलें</item>
+    </plurals>
+    <string name="lfs_prompt_changed">आपसे पूछे जाने के बाद फ़ाइलें या ट्रैकिंग नियम बदल गए हैं। सूची फिर से देखें।</string>
+    <string name="lfs_prompt_use">Git LFS इस्तेमाल करें</string>
+    <string name="lfs_prompt_choose">फ़ाइलें चुनें</string>
+</resources>

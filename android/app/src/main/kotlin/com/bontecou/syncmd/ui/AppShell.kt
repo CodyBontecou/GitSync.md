@@ -374,7 +374,8 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
         com.bontecou.syncmd.ui.components.VaultRailFrame(adaptive, tab, openTab, railChrome, content)
     }
 
-    Box(
+    val openLargeFiles = remember(navController) { { path: String -> navController.navigateSafe("${Routes.LFS}/${Uri.encode(path)}") } }
+    androidx.compose.runtime.CompositionLocalProvider(com.bontecou.syncmd.ui.components.LocalOpenLargeFiles provides openLargeFiles) { Box(
         modifier = Modifier
             .fillMaxSize()
             .background(bc.bg)
@@ -886,7 +887,7 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
             }
         }
         if (com.bontecou.syncmd.BuildConfig.DEBUG) com.bontecou.syncmd.debug.ObsidianQaFixture.Status(obsidianState)
-    }
+    } }
     if (guideState.error) {
         Box(Modifier.fillMaxSize().navigationBarsPadding().padding(16.dp), contentAlignment = Alignment.BottomCenter) {
             com.bontecou.syncmd.ui.theme.TideToast(stringResource(R.string.guide_save_error),

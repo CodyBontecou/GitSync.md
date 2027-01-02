@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Git LFS gebruiken?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d groot of binair bestand moet vóór de commit met Git LFS worden opgeslagen.</item>
+        <item quantity="other">%1$d grote of binaire bestanden moeten vóór de commit met Git LFS worden opgeslagen.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">en nog %1$d bestand</item>
+        <item quantity="other">en nog %1$d bestanden</item>
+    </plurals>
+    <string name="lfs_prompt_changed">De bestanden of trackingregels zijn gewijzigd sinds de vraag werd gesteld. Controleer de lijst opnieuw.</string>
+    <string name="lfs_prompt_use">Git LFS gebruiken</string>
+    <string name="lfs_prompt_choose">Bestanden kiezen</string>
+</resources>

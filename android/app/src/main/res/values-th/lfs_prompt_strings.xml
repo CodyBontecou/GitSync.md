@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">ใช้ Git LFS หรือไม่?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="other">ควรจัดเก็บไฟล์ขนาดใหญ่หรือไบนารี %1$d ไฟล์ด้วย Git LFS ก่อนคอมมิต</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="other">และอีก %1$d ไฟล์</item>
+    </plurals>
+    <string name="lfs_prompt_changed">ไฟล์หรือกฎการติดตามเปลี่ยนไปหลังจากที่ถามคุณ โปรดตรวจสอบรายการอีกครั้ง</string>
+    <string name="lfs_prompt_use">ใช้ Git LFS</string>
+    <string name="lfs_prompt_choose">เลือกไฟล์</string>
+</resources>

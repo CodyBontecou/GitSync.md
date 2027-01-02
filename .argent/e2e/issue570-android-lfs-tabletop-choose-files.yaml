@@ -1,0 +1,57 @@
+# Issue #570, Android, half-open foldable (tabletop): "Choose files" on the inline commit form opens Large files;
+# after deciding there and going back, both PDFs and .gitattributes are ticked, and Commit only finishes.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only fixture link
+# syncmd://qa-fixture/lfs-prompt?layout=tabletop (debug/QaFixtures.kt) is state setup, not navigation. It skips
+# onboarding, seeds the sample vault and forces the tabletop board for this process, so no foldable is needed.
+# Side effects: replaces the debug app's sample workspace and makes one local commit in it. Nothing is pushed.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/lfs-prompt?layout=tabletop
+  - await: { visible: { text: "Use Git LFS?" }, timeout: 30000 }
+  - echo: Decide in Large files, which starts with both PDFs selected
+  - tap: { text: Choose files }
+  - await: { visible: { id: lfs-select-papers/field-guide.pdf }, timeout: 15000 }
+  - await: { visible: { text: Track 2 files with LFS }, timeout: 5000 }
+  - tap: { id: lfs-track }
+  - await: { visible: { text: Apply tracking choice }, timeout: 10000 }
+  - tap: { text: Apply tracking choice }
+  - await: { hidden: { text: Apply tracking choice }, timeout: 10000 }
+  - await: { hidden: { id: lfs-select-papers/field-guide.pdf }, timeout: 15000 }
+  - tool: button
+    args:
+      button: back
+  - echo: Both PDFs and their rules are ticked without touching the form
+  - await: { visible: { text: Commit 4 changes }, timeout: 15000 }
+  - assert: { hidden: { text: "Use Git LFS?" } }
+  - scroll-to: { target: { id: tabletop-include-.gitattributes } }
+  - assert: { visible: { id: tabletop-include-.gitattributes, checked: true } }
+  - scroll-to: { target: { id: tabletop-include-papers/field-guide.pdf } }
+  - assert: { visible: { id: tabletop-include-papers/field-guide.pdf, checked: true } }
+  - echo: Commit only finishes and leaves nothing to commit
+  - type: { into: { id: tabletop-message }, text: Add papers, submit: false }
+  - echo: On a fresh emulator Gboard's stylus tutorial opens over the form and takes the text. Close it and type again
+  - when: { hidden: { id: tabletop-message, text: Add papers } }
+    steps:
+      - tap: { id: "android:id/closeButton" }
+      - await: { visible: { id: tabletop-message }, timeout: 5000 }
+      - await: { idle: true }
+      - type: { into: { id: tabletop-message }, text: Add papers, clear: true, submit: false }
+  - await: { visible: { id: tabletop-message, text: Add papers }, timeout: 5000 }
+  - echo: A docked keyboard covers the buttons, and Back closes it. Gboard's floating toolbar leaves them in view
+  - when: { hidden: { id: tabletop-commit-only } }
+    steps:
+      - tool: button
+        args:
+          button: back
+      - await: { visible: { id: tabletop-commit-only }, timeout: 5000 }
+  - await: { visible: { id: tabletop-commit-only, disabled: false }, timeout: 5000 }
+  - tap: { id: tabletop-commit-only }
+  - await: { visible: { text: Commit 0 changes }, timeout: 15000 }
+  - await: { hidden: { id: tabletop-include-papers/field-guide.pdf }, timeout: 10000 }
+  - assert: { hidden: { id: tabletop-include-.gitattributes } }

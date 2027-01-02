@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">להשתמש ב-Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">יש לאחסן קובץ אחד גדול או בינארי עם Git LFS לפני commit.</item>
+        <item quantity="two">יש לאחסן שני קבצים גדולים או בינאריים עם Git LFS לפני commit.</item>
+        <item quantity="other">יש לאחסן %1$d קבצים גדולים או בינאריים עם Git LFS לפני commit.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">ועוד קובץ אחד</item>
+        <item quantity="two">ועוד שני קבצים</item>
+        <item quantity="other">ועוד %1$d קבצים</item>
+    </plurals>
+    <string name="lfs_prompt_changed">הקבצים או כללי המעקב השתנו מאז שנשאלת. יש לבדוק שוב את הרשימה.</string>
+    <string name="lfs_prompt_use">שימוש ב-Git LFS</string>
+    <string name="lfs_prompt_choose">בחירת קבצים</string>
+</resources>

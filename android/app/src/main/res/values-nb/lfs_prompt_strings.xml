@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Bruke Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d stor eller binær fil bør lagres med Git LFS før commit.</item>
+        <item quantity="other">%1$d store eller binære filer bør lagres med Git LFS før commit.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">og %1$d fil til</item>
+        <item quantity="other">og %1$d filer til</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Filene eller sporingsreglene er endret siden du ble spurt. Sjekk listen på nytt.</string>
+    <string name="lfs_prompt_use">Bruk Git LFS</string>
+    <string name="lfs_prompt_choose">Velg filer</string>
+</resources>

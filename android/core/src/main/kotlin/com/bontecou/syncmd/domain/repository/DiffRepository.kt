@@ -33,6 +33,17 @@ interface DiffRepository {
     }
 
     /**
+     * Stages every change, or just [only], except files that still need a Git LFS choice, and returns
+     * those files. They and the staged changes they already had are left as they are.
+     */
+    suspend fun stageDecided(repoPath: String, only: Set<String>? = null): Result<Set<String>> =
+        (if (only == null) stageAll(repoPath) else runCatching { only.forEach { stageFile(repoPath, it).getOrThrow() } }).map { emptySet() }
+
+    /** Writes Git LFS rules for the files in [plan], as iOS does, and stages them with `.gitattributes`. */
+    suspend fun trackWithLfs(repoPath: String, plan: com.bontecou.syncmd.services.git.lfs.LfsTrackingPlan): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Git LFS tracking is unavailable"))
+
+    /**
      * Unstage a file (remove from index)
      */
     suspend fun unstageFile(repoPath: String, filePath: String): Result<Unit>

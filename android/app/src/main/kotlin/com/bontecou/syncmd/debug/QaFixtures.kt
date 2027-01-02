@@ -37,6 +37,11 @@ import java.io.File
  *   commit that adds, edits, deletes and renames files, then one that adds 400 notes. Marks onboarding
  *   finished and opens the sample vault.
  *
+ * - `lfs-prompt` (issue #570, .argent/e2e/issue570-android-lfs-prompt.yaml): the sample vault with an
+ *   uncommitted README.md edit and two new PDFs, `papers/field-guide.pdf` and `papers/Scan.Pdf`. Marks
+ *   onboarding finished and opens the sample vault. `layout=tabletop` forces the half-open foldable board.
+ *   `width=<dp>` draws the activity smaller, as if its window were that wide, for the list-detail layout.
+ *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
  *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
@@ -86,6 +91,21 @@ object QaFixtures {
         val policies = listOf(policy("sample-workspace", "Sample repository", false), policy("qa-second-workspace", "Second vault", true))
         val store = com.bontecou.syncmd.background.BackgroundSyncStore(context)
         store.configure(store.read().generation) { it.copy(pull = true, push = false, policies = policies.associateBy { p -> p.target.path }) }
+    }
+
+    /** What `adb shell wm density` does, for this activity only: an e2e test can't run adb. Gone once the activity is recreated. */
+    @Suppress("DEPRECATION")
+    private fun scaleToWidth(context: Context, widthDp: Int) {
+        val activity = context as? android.app.Activity ?: return
+        val metrics = activity.resources.displayMetrics
+        val config = android.content.res.Configuration(activity.resources.configuration)
+        val scale = widthDp.toFloat() / config.screenWidthDp
+        config.densityDpi = (config.densityDpi / scale).toInt()
+        config.screenWidthDp = widthDp
+        config.screenHeightDp = (config.screenHeightDp * scale).toInt()
+        config.smallestScreenWidthDp = (config.smallestScreenWidthDp * scale).toInt()
+        activity.resources.updateConfiguration(config, metrics)
+        activity.window.decorView.dispatchConfigurationChanged(config)
     }
 
     /** Handles `-e syncmd.qaFixture <scenario>` or `syncmd://qa-fixture/<scenario>` (debug manifest only). */
@@ -239,6 +259,21 @@ object QaFixtures {
                     check(edit.commit())
                     openSample.value = true
                 }
+            }
+            "lfs-prompt" -> {
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), true)
+                val vault = File(workspace, "sample-repository")
+                File(vault, "papers").mkdirs()
+                File(vault, "papers/field-guide.pdf").writeBytes("%PDF-1.4\n% QA fixture\n%%EOF\n".toByteArray())
+                File(vault, "papers/Scan.Pdf").writeBytes("%PDF-1.4\n% QA scan\n%%EOF\n".toByteArray())
+                // The job emulators have no fold, so the tabletop board is forced for this process.
+                layoutOverride.value = if (data?.getQueryParameter("layout") == "tabletop") com.bontecou.syncmd.ui.util.AdaptiveLayout.Tabletop else null
+                data?.getQueryParameter("width")?.toIntOrNull()?.let { scaleToWidth(context, it) }
+                openSample.value = true
             }
             "commit-files" -> {
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()

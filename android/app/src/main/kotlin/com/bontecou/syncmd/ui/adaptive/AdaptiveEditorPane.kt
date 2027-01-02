@@ -129,6 +129,7 @@ fun EditorPane(
             icon = R.drawable.ic_m3_warning, iconTint = c.error,
             content = { Text(stringResource(error.resourceId)) }) { M3DialogAction(stringResource(R.string.ui_keep_editing_e76fd2ad), viewModel::clearError) }
     }
+    com.bontecou.syncmd.ui.components.LfsPromptHost(diffVM, singleFile = true)
     if (committing) CommitSheet(repositoryPath, vaultName, onDismiss = { committing = false; viewModel.refreshLocalState(); onCommitted() },
         diffVM = diffVM, syncViewModel = syncViewModel)
 }

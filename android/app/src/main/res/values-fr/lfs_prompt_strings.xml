@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Utiliser Git LFS ?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d fichier volumineux ou binaire devrait être stocké avec Git LFS avant le commit.</item>
+        <item quantity="many">%1$d de fichiers volumineux ou binaires devraient être stockés avec Git LFS avant le commit.</item>
+        <item quantity="other">%1$d fichiers volumineux ou binaires devraient être stockés avec Git LFS avant le commit.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">et %1$d autre fichier</item>
+        <item quantity="many">et %1$d d’autres fichiers</item>
+        <item quantity="other">et %1$d autres fichiers</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Les fichiers ou les règles de suivi ont changé depuis la question. Vérifiez à nouveau la liste.</string>
+    <string name="lfs_prompt_use">Utiliser Git LFS</string>
+    <string name="lfs_prompt_choose">Choisir les fichiers</string>
+</resources>
