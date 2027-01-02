@@ -11,7 +11,8 @@ import java.io.File
 import java.nio.file.Files
 import java.security.MessageDigest
 
-class LfsTrackingReviewRequired : IllegalStateException("Review binary and large-file tracking in Git → Git LFS before staging. Choose LFS or regular Git explicitly; existing staged changes were kept.")
+/** [paths] need an LFS or regular-Git choice first. [reviewChanged]: they were already asked about once, then something changed. */
+class LfsTrackingReviewRequired(val paths: Set<String> = emptySet(), val reviewChanged: Boolean = false) : IllegalStateException("Review binary and large-file tracking in Git → Git LFS before staging. Choose LFS or regular Git explicitly; existing staged changes were kept.")
 data class LfsTrackingCandidate(val path: String, val size: Long, val identity: LfsPointer)
 /** An opaque review belongs to one checkout; callers cannot forge or retarget its authority. */
 class LfsTrackingPlan internal constructor(
@@ -31,13 +32,30 @@ class LfsTracking {
             val checkout = CheckoutProtection.snapshot(git)
             val attributes = revision(File(git.repository.workTree.canonicalFile, ".gitattributes"))
             val status = git.status().call()
-            val candidates = candidates(git.repository, status.untracked + status.modified + status.added)
+            val candidates = candidates(git.repository, status.untracked + status.modified + status.added + status.changed)
             CheckoutProtection.verify(git, checkout)
             if (revision(File(git.repository.workTree.canonicalFile, ".gitattributes")) != attributes) throw LfsExtensionReviewChanged()
             LfsTrackingPlan(git.repository.workTree.canonicalPath, checkout.head,
                 checkout.index, attributes, candidates, checkout.branch, checkout,
                 untracked = candidates.map { it.path }.filter { it in status.untracked }.toSet())
         }
+    }
+    /** A review of just [paths], for a stage or commit that stopped on them. */
+    suspend fun plan(path: String, paths: Set<String>): LfsTrackingPlan = RepositoryOperationCoordinator.withRepository(path) {
+        GitLfs.open(File(path)).use { git ->
+            val checkout = CheckoutProtection.snapshot(git)
+            val attributes = revision(File(git.repository.workTree.canonicalFile, ".gitattributes"))
+            val candidates = candidates(git.repository, paths)
+            CheckoutProtection.verify(git, checkout)
+            if (revision(File(git.repository.workTree.canonicalFile, ".gitattributes")) != attributes) throw LfsExtensionReviewChanged()
+            val index = git.repository.readDirCache()
+            LfsTrackingPlan(git.repository.workTree.canonicalPath, checkout.head, checkout.index, attributes, candidates,
+                checkout.branch, checkout, untracked = candidates.map { it.path }.filter { index.getEntry(it) == null }.toSet())
+        }
+    }
+    /** Which of [paths] still need a choice, without hashing them. */
+    suspend fun undecided(path: String, paths: Collection<String>): Set<String> = RepositoryOperationCoordinator.withRepository(path) {
+        GitLfs.open(File(path)).use { git -> undecided(git.repository, paths).toSet() }
     }
     suspend fun decide(plan: LfsTrackingPlan, selected: Set<String>, useLfs: Boolean) = RepositoryOperationCoordinator.withRepository(plan.path) {
         require(selected.isNotEmpty() && selected.all { path -> plan.candidates.any { it.path == path } }) { "Select files from the current tracking review" }
@@ -91,20 +109,23 @@ class LfsTracking {
                 files.save(root.path, before, content)
             }
         }
-        internal fun candidates(repository: Repository, paths: Collection<String>): List<LfsTrackingCandidate> = paths.distinct().sorted().mapNotNull { path ->
-            if (Files.isSymbolicLink(File(repository.workTree, path).toPath())) return@mapNotNull null
+        internal fun candidates(repository: Repository, paths: Collection<String>): List<LfsTrackingCandidate> =
+            undecided(repository, paths).map { path -> LfsObjectStore.hash(checkedFile(repository, path)).let { LfsTrackingCandidate(path, it.size, it) } }
+        /** Binary or large files that no tracking rule covers yet, sorted. */
+        internal fun undecided(repository: Repository, paths: Collection<String>): List<String> = paths.distinct().sorted().filter { path ->
+            if (Files.isSymbolicLink(File(repository.workTree, path).toPath())) return@filter false
             val file = checkedFile(repository, path)
-            if (!file.isFile) return@mapNotNull null
+            if (!file.isFile) return@filter false
             val attribute = LfsFactory.getAttributesForPath(repository, path).get("filter")
-            if (attribute != null && attribute.state != org.eclipse.jgit.attributes.Attribute.State.UNSPECIFIED) return@mapNotNull null
-            val shouldReview = file.extension.lowercase() in extensions || file.length() > 10L * 1024 * 1024 && file.inputStream().use { input ->
+            if (attribute != null && attribute.state != org.eclipse.jgit.attributes.Attribute.State.UNSPECIFIED) return@filter false
+            file.extension.lowercase() in extensions || file.length() > 10L * 1024 * 1024 && file.inputStream().use { input ->
                 val sample = ByteArray(8192); val size = input.read(sample)
                 size > 0 && (sample.take(size).any { it == 0.toByte() } || runCatching { Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(sample, 0, size)) }.isFailure)
             }
-            if (!shouldReview) null else LfsObjectStore.hash(file).let { LfsTrackingCandidate(path, it.size, it) }
         }
         fun requireReviewed(repository: Repository, paths: Collection<String>) {
-            if (candidates(repository, paths).isNotEmpty()) throw LfsTrackingReviewRequired()
+            val undecided = undecided(repository, paths)
+            if (undecided.isNotEmpty()) throw LfsTrackingReviewRequired(undecided.toSet())
         }
         fun validateIndexSizes(repository: Repository) {
             val index = repository.readDirCache()

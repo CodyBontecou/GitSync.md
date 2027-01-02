@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Asked by the commit sheet before a PDF, media file, archive or large binary is committed (#570). -->
+    <string name="lfs_prompt_title">Use Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d large or binary file should be stored with Git LFS before committing.</item>
+        <item quantity="other">%1$d large or binary files should be stored with Git LFS before committing.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">and %1$d more file</item>
+        <item quantity="other">and %1$d more files</item>
+    </plurals>
+    <string name="lfs_prompt_changed">The files or tracking rules changed since you were asked. Check the list again.</string>
+    <string name="lfs_prompt_use">Use Git LFS</string>
+    <string name="lfs_prompt_choose">Choose files</string>
+</resources>

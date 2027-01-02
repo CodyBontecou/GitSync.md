@@ -37,6 +37,10 @@ import java.io.File
  *   commit that adds, edits, deletes and renames files, then one that adds 400 notes. Marks onboarding
  *   finished and opens the sample vault.
  *
+ * - `lfs-prompt` (issue #570, .argent/e2e/issue570-android-lfs-prompt.yaml): the sample vault with an
+ *   uncommitted README.md edit and two new PDFs, `papers/field-guide.pdf` and `papers/Scan.Pdf`. Marks
+ *   onboarding finished and opens the sample vault.
+ *
  * - `whats-new` (What's New changelog, .argent/e2e/whats-new-changelog-android.yaml): pretend the
  *   user finished onboarding on an older version, so the home screen shows the changelog sheet as
  *   it does after a Play update. `syncmd://qa-fixture/whats-new?from=1.1.2&appearance=dark&changelog=ios`
@@ -239,6 +243,18 @@ object QaFixtures {
                     check(edit.commit())
                     openSample.value = true
                 }
+            }
+            "lfs-prompt" -> {
+                check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
+                    .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
+                guideChanged.value += 1
+                val workspace = File(context.filesDir, "sample-workspace")
+                com.bontecou.syncmd.services.git.SampleQaFixtures.seedRemoteOnlyBranch(workspace, File(context.cacheDir, "qa-fixture-peer"), true)
+                val vault = File(workspace, "sample-repository")
+                File(vault, "papers").mkdirs()
+                File(vault, "papers/field-guide.pdf").writeBytes("%PDF-1.4\n% QA fixture\n%%EOF\n".toByteArray())
+                File(vault, "papers/Scan.Pdf").writeBytes("%PDF-1.4\n% QA scan\n%%EOF\n".toByteArray())
+                openSample.value = true
             }
             "commit-files" -> {
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()

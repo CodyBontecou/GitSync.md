@@ -91,6 +91,67 @@ class LocalDiffRepository : DiffRepository {
         }
     }
 
+    override suspend fun stageDecided(repoPath: String, only: Set<String>?): Result<Set<String>> = RepositoryOperationCoordinator.withRepository(repoPath, com.bontecou.syncmd.services.diagnostics.DiagnosticOperation.STAGE) {
+        runCatching {
+            com.bontecou.syncmd.services.git.lfs.GitLfs.open(File(repoPath)).use { git ->
+                val status = git.status().call()
+                check(status.conflicting.isEmpty()) { "Resolve conflicts before staging all files" }
+                val changed = (status.modified + status.untracked + status.added + status.changed).filter { only == null || it in only }
+                val undecided = com.bontecou.syncmd.services.git.lfs.LfsTracking.undecided(git.repository, changed).toSet()
+                // A renamed file's old path waits with it: staging only the deletion would drop the file from the commit.
+                val sources = renameSources(repoPath, if (only == null) undecided else changed.toSet())
+                // Rules reviewed in Large files but not staged yet also turn the unchanged files they match into pointers.
+                // The commit sheet's own rules are staged as they are written, so they never pull those files in.
+                val unchanged = if (".gitattributes" in changed && ".gitattributes" in status.modified + status.untracked) {
+                    val index = git.repository.readDirCache()
+                    (0 until index.entryCount).map { index.getEntry(it).pathString } -
+                        (status.modified + status.added + status.changed + status.missing)
+                } else emptyList()
+                val decided = ((if (only == null) changed + status.missing - sources else changed + sources) + unchanged).toSet() - undecided
+                com.bontecou.syncmd.services.git.lfs.GitLfs.prepare(git.repository, decided)
+                stagePaths(git, decided)
+                undecided
+            }
+        }
+    }
+
+    override suspend fun trackWithLfs(repoPath: String, plan: com.bontecou.syncmd.services.git.lfs.LfsTrackingPlan): Result<Unit> =
+        RepositoryOperationCoordinator.withRepository(repoPath, com.bontecou.syncmd.services.diagnostics.DiagnosticOperation.STAGE) {
+            try {
+                com.bontecou.syncmd.services.git.lfs.GitLfs.open(File(repoPath)).use { git ->
+                    val paths = plan.candidates.map { it.path }
+                    paths.forEach { validatePath(repoPath, it) }
+                    // Read before the rules exist: an LFS pointer no longer looks like the renamed file.
+                    val sources = renameSources(repoPath, paths.toSet())
+                    com.bontecou.syncmd.services.git.lfs.LfsAutoTracking.track(git, plan)
+                    com.bontecou.syncmd.services.git.lfs.GitLfs.prepare(git.repository, paths)
+                    stagePaths(git, paths + sources + ".gitattributes")
+                    Result.success(Unit)
+                }
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
+
+    /** The deleted old paths of unstaged renames that ended at one of [paths]. */
+    private suspend fun renameSources(repoPath: String, paths: Set<String>): Set<String> =
+        if (paths.isEmpty()) emptySet() else getDiff(repoPath).getOrThrow().files
+            .filter { !it.isStaged && it.filePath in paths }.mapNotNull { it.oldPath }.filterNot { existsInWorktree(repoPath, it) }.toSet()
+
+    private fun existsInWorktree(repoPath: String, path: String) =
+        java.nio.file.Files.exists(File(repoPath, path).toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS)
+
+    /** Stages exactly [paths]: unlike adding `.`, files that didn't change keep their blobs when a new LFS rule matches them. */
+    private fun stagePaths(git: Git, paths: Collection<String>) {
+        val root = git.repository.workTree
+        val present = paths.distinct().filter { existsInWorktree(root.path, it) }
+        // A folder can have taken a deleted file's place, so those paths are checked for a deletion too.
+        val gone = paths.distinct().filter { !existsInWorktree(root.path, it) || File(root, it).isDirectory }
+        if (present.isNotEmpty()) git.add().apply { present.forEach { addFilepattern(it) } }.call()
+        if (gone.isNotEmpty()) git.add().setUpdate(true).apply { gone.forEach { addFilepattern(it) } }.call()
+    }
+
     override suspend fun unstageFile(repoPath: String, filePath: String): Result<Unit> =
         RepositoryOperationCoordinator.withRepository(repoPath, com.bontecou.syncmd.services.diagnostics.DiagnosticOperation.UNSTAGE) {
             try {

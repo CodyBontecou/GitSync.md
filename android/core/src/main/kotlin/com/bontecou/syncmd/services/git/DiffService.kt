@@ -79,6 +79,13 @@ class DiffService(private val diffRepository: DiffRepository) {
      */
     suspend fun stageAll(repoPath: String): Result<Unit> = diffRepository.stageAll(repoPath)
 
+    /** Stages every change, or just [only], and returns the files left out because they need a Git LFS choice. */
+    suspend fun stageDecided(repoPath: String, only: Set<String>? = null): Result<Set<String>> = diffRepository.stageDecided(repoPath, only)
+
+    /** "Use Git LFS": writes the rules for [plan]'s files and stages them with `.gitattributes`. */
+    suspend fun trackWithLfs(repoPath: String, plan: com.bontecou.syncmd.services.git.lfs.LfsTrackingPlan): Result<Unit> =
+        diffRepository.trackWithLfs(repoPath, plan)
+
     /**
      * Discard all local changes (reset --hard HEAD).
      */

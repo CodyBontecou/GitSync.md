@@ -1,0 +1,47 @@
+# Issue #570, Android: committing new PDFs from the commit sheet asks "Use Git LFS?". The other change is staged
+# first; Not now keeps it that way, ticking a PDF asks again, Choose files opens Large files, and Use Git LFS
+# stages each PDF with .gitattributes so the commit finishes from the same sheet.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only fixture
+# link syncmd://qa-fixture/lfs-prompt (debug/QaFixtures.kt) is state setup, not navigation.
+# Side effects: replaces the debug app's sample workspace and makes one local commit in it. Nothing is pushed.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/lfs-prompt
+  - await: { visible: { id: vault-commit }, timeout: 30000 }
+  - await: { idle: true }
+  - tap: { id: vault-commit }
+  - await: { visible: { text: "Use Git LFS?" }, timeout: 15000 }
+  - assert: { visible: { text: "2 large or binary files should be stored with Git LFS before committing." } }
+  - assert: { visible: { text: papers/field-guide.pdf } }
+  - assert: { visible: { text: papers/Scan.Pdf } }
+  - echo: Not now leaves only README.md staged
+  - tap: { text: Not now }
+  - await: { hidden: { text: "Use Git LFS?" }, timeout: 5000 }
+  - await: { visible: { text: Commit 1 file }, timeout: 5000 }
+  - echo: Ticking a PDF asks about that file; Choose files opens Large files
+  - tap: { text: papers/field-guide.pdf }
+  - await: { visible: { text: Choose files }, timeout: 10000 }
+  - tap: { text: Choose files }
+  - await: { visible: { text: Large files }, timeout: 10000 }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: vault-commit }, timeout: 10000 }
+  - await: { idle: true }
+  - tap: { id: vault-commit }
+  - await: { visible: { text: { equals: Use Git LFS } }, timeout: 15000 }
+  - tap: { text: { equals: Use Git LFS } }
+  - await: { visible: { text: Commit 3 files }, timeout: 15000 }
+  - tap: { text: papers/Scan.Pdf }
+  - echo: The rules so far don't cover the .Pdf spelling, so this file asks for its own
+  - await: { visible: { text: { equals: Use Git LFS } }, timeout: 10000 }
+  - tap: { text: { equals: Use Git LFS } }
+  - await: { visible: { text: Commit 4 files }, timeout: 15000 }
+  - tap: { text: Commit locally }
+  - await: { hidden: { text: Commit locally }, timeout: 15000 }

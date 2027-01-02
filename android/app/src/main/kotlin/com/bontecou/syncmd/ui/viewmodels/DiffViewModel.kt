@@ -11,6 +11,10 @@ import com.bontecou.syncmd.services.git.DiffService
 import com.bontecou.syncmd.services.git.DiscardReview
 import com.bontecou.syncmd.services.git.PushService
 import com.bontecou.syncmd.services.git.RepositoryOperationCoordinator
+import com.bontecou.syncmd.services.git.lfs.LfsExtensionReviewChanged
+import com.bontecou.syncmd.services.git.lfs.LfsTracking
+import com.bontecou.syncmd.services.git.lfs.LfsTrackingPlan
+import com.bontecou.syncmd.services.git.lfs.LfsTrackingReviewRequired
 import com.bontecou.syncmd.ui.util.UiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -36,6 +40,17 @@ internal fun gitOpsCheck(condition: Boolean, @StringRes id: Int, english: String
 
 /** Display copy for a failure: localized app copy, the exception's own (Git/server) message, or [fallback]. */
 internal fun Throwable.gitOpsText(@StringRes fallback: Int): UiText = (this as? GitOpsFailure)?.text ?: UiText.of(this, fallback)
+
+/**
+ * "Use Git LFS?" for the files in [plan], which stopped a stage or a commit. [reviewChanged]: it was
+ * asked before, but the files or rules changed. [singleFile]: from "Commit this file", before its sheet opens.
+ */
+class LfsPrompt internal constructor(
+    val plan: LfsTrackingPlan, val reviewChanged: Boolean, val singleFile: Boolean, internal val interrupted: InterruptedChange,
+)
+
+/** What is left of a stage or commit once its files are tracked and staged. */
+internal class InterruptedChange(val push: Boolean, val commit: Boolean, val onComplete: () -> Unit, val finish: suspend (String) -> Unit)
 
 /** Owns one repository's draft and prevents stale reads or duplicate mutation submissions. */
 @HiltViewModel
@@ -81,6 +96,11 @@ class DiffViewModel @Inject constructor(
     val isReviewingDiscard = _isReviewingDiscard.asStateFlow()
     private val _isDiscarding = MutableStateFlow(false)
     val isDiscarding = _isDiscarding.asStateFlow()
+    private val tracking = LfsTracking()
+    private val _lfsPrompt = MutableStateFlow<LfsPrompt?>(null)
+    val lfsPrompt = _lfsPrompt.asStateFlow()
+    /** Files the user went to Large files to decide about; the next commit sheet stages them. */
+    private var choosingLfs: Set<String>? = null
     private var discardRequest = 0L
     private var discardJob: Job? = null
 
@@ -97,7 +117,9 @@ class DiffViewModel @Inject constructor(
             _errorMessage.value = null
             _lockedPaths.value = null
             _operationMessage.value = null
+            choosingLfs = null
         }
+        _lfsPrompt.value = null
         loadDiff()
     }
 
@@ -149,8 +171,13 @@ class DiffViewModel @Inject constructor(
         selectedStage = null
     }
 
-    /** Gate is set synchronously, before launch, so rapid taps cannot enqueue duplicate commits. */
-    private fun mutate(push: Boolean = false, commit: Boolean = false, discard: Boolean = false, onComplete: () -> Unit = {}, action: suspend (String) -> Unit) {
+    /**
+     * Gate is set synchronously, before launch, so rapid taps cannot enqueue duplicate commits.
+     * When [action] stops on files that need a Git LFS choice, [lfsPrompt] asks; accepting stages
+     * them, then runs [finish] and [onComplete].
+     */
+    private fun mutate(push: Boolean = false, commit: Boolean = false, discard: Boolean = false, onComplete: () -> Unit = {},
+        singleFile: Boolean = false, finish: suspend (String) -> Unit = {}, action: suspend (String) -> Unit) {
         val path = _currentRepoPath.value ?: return
         if (mutationRunning) return
         dismissDiscard()
@@ -168,14 +195,20 @@ class DiffViewModel @Inject constructor(
         _errorMessage.value = null
         _lockedPaths.value = null
         _operationMessage.value = null
+        _lfsPrompt.value = null
         viewModelScope.launch {
+            var prompt: LfsPrompt? = null
             var refreshed: Result<UnifiedDiffResult>? = null
             var refreshedFile: Result<UnifiedDiffResult>? = null
             try {
                 try {
                     RepositoryOperationCoordinator.withRepository(path) {
                         gitOpsCheck(generation == requestGeneration && _currentRepoPath.value == path, R.string.gitops_repository_changed_review)
-                        try { action(path) } finally {
+                        try { action(path) } catch (e: LfsTrackingReviewRequired) {
+                            val plan = tracking.plan(path, e.paths)
+                            if (plan.candidates.isEmpty()) throw e
+                            prompt = LfsPrompt(plan, e.reviewChanged, singleFile, InterruptedChange(push, commit, onComplete, finish))
+                        } finally {
                             // Keep the refresh under the same lease, including failed pushes.
                             refreshed = diffService.getDiff(path)
                             if (selectedPath != null) refreshedFile = diffService.getFileDiff(path, selectedPath, selectedLayer)
@@ -190,7 +223,7 @@ class DiffViewModel @Inject constructor(
                         }
                     }
                 }
-                if (generation == requestGeneration) { clearSelection(); onComplete() }
+                if (generation == requestGeneration) { if (prompt != null) _lfsPrompt.value = prompt else { clearSelection(); onComplete() } }
             } catch (e: CancellationException) { throw e
             } catch (e: Exception) {
                 if (generation == requestGeneration) {
@@ -211,20 +244,101 @@ class DiffViewModel @Inject constructor(
 
     fun stageFile(filePath: String) = mutate { diffService.stageFile(it, filePath).getOrThrow() }
     fun unstageFile(filePath: String) = mutate { diffService.unstageFile(it, filePath).getOrThrow() }
-    fun stageAll() = mutate { diffService.stageAll(it).getOrThrow() }
+    /** Stages every change. Files that need a Git LFS choice are asked about once the others are staged. */
+    fun stageAll() = mutate { stageDecided(it, null) }
+    private suspend fun stageDecided(path: String, only: Set<String>?) {
+        val undecided = diffService.stageDecided(path, only).getOrThrow()
+        if (undecided.isNotEmpty()) throw LfsTrackingReviewRequired(undecided)
+    }
+
+    fun dismissLfsPrompt() { _lfsPrompt.value = null }
+
+    /** "Use Git LFS": writes the rules, stages the files with `.gitattributes`, then finishes what was interrupted. */
+    fun useLfs(prompt: LfsPrompt) {
+        if (mutationRunning || _lfsPrompt.value !== prompt) return
+        val interrupted = prompt.interrupted
+        mutate(push = interrupted.push, commit = interrupted.commit, onComplete = interrupted.onComplete,
+            singleFile = prompt.singleFile, finish = interrupted.finish) { path ->
+            try { diffService.trackWithLfs(path, prompt.plan).getOrThrow() }
+            catch (_: LfsExtensionReviewChanged) {
+                val files = prompt.plan.candidates.map { it.path }.toSet()
+                val undecided = tracking.undecided(path, files)
+                if (undecided.isNotEmpty()) throw LfsTrackingReviewRequired(undecided, reviewChanged = true)
+                // Decided elsewhere in the meantime: follow those rules.
+                stageDecided(path, files + ".gitattributes")
+            }
+            interrupted.finish(path)
+        }
+    }
+
+    /** "Choose files": the user decides in Large files; [stageLfsChoice] picks the files up afterwards. */
+    fun chooseLfsFiles(prompt: LfsPrompt) {
+        if (_lfsPrompt.value !== prompt) return
+        choosingLfs = prompt.plan.candidates.map { it.path }.toSet()
+        _lfsPrompt.value = null
+    }
+
+    /** Stages the files decided in Large files with their rules. False when there are none. */
+    fun stageLfsChoice(): Boolean {
+        val files = choosingLfs ?: return false
+        if (mutationRunning) return true
+        choosingLfs = null
+        mutate { stageDecided(it, files + ".gitattributes") }
+        return true
+    }
+
+    /**
+     * Runs [commit] once no staged file needs a Git LFS choice, for a commit that runs outside this
+     * view model (the vault sync). [commit] gets the number of staged files.
+     */
+    fun withLfsReviewed(commit: (Int) -> Unit) {
+        if (mutationRunning) return
+        val path = _currentRepoPath.value ?: return
+        val owner = generation
+        val done = { commit(_diff.value?.files.orEmpty().filter { it.isStaged }.distinctBy { it.filePath }.size) }
+        val staged = _diff.value?.files.orEmpty().filter { it.isStaged }.map { it.filePath }
+        mutationRunning = true
+        readVersion++
+        loadJob?.cancel()
+        _isLoading.value = true
+        _errorMessage.value = null
+        _lfsPrompt.value = null
+        viewModelScope.launch {
+            try {
+                val plan = RepositoryOperationCoordinator.withRepository(path) {
+                    tracking.undecided(path, staged).takeIf { it.isNotEmpty() }?.let { tracking.plan(path, it) }
+                }
+                if (generation != owner) return@launch
+                if (plan == null) done() else _lfsPrompt.value = LfsPrompt(plan, false, false, InterruptedChange(false, false, done) {})
+            } catch (e: CancellationException) { throw e
+            } catch (e: Exception) {
+                if (generation == owner) _errorMessage.value = e.gitOpsText(R.string.gitops_operation_failed)
+            } finally {
+                mutationRunning = false
+                _isLoading.value = false
+                if (generation != owner) loadDiff()
+            }
+        }
+    }
     fun unstageAll() = mutate { diffService.unstageAll(it).getOrThrow() }
     /** Stages [filePath] alone ("Commit this file" on tablets), then runs [onDone]. */
-    fun stageOnly(filePath: String, onDone: () -> Unit = {}) = mutate(onComplete = onDone) {
+    fun stageOnly(filePath: String, onDone: () -> Unit = {}) = mutate(onComplete = onDone, singleFile = true, finish = { path ->
+        // The choice staged this file and its rules; take the rest out of the commit.
+        diffService.getDiff(path).getOrThrow().files.filter { it.isStaged && it.filePath != filePath && it.oldPath != filePath && it.filePath != ".gitattributes" }
+            .distinctBy { it.filePath }.forEach { diffService.unstageFile(path, it.filePath).getOrThrow() }
+    }) {
+        // Ask before touching what is staged now.
+        tracking.undecided(it, setOf(filePath)).let { undecided -> if (undecided.isNotEmpty()) throw LfsTrackingReviewRequired(undecided) }
         diffService.unstageAll(it).getOrThrow(); diffService.stageFile(it, filePath).getOrThrow()
     }
     fun setCommitMessage(message: String) { _commitMessage.value = message }
 
-    private fun commit(push: Boolean, branch: String = "", remote: String = "origin") {
+    private fun commit(push: Boolean, branch: String = "", remote: String = "origin", onComplete: () -> Unit = {}) {
         if (mutationRunning) return
         val message = _commitMessage.value
         if (message.isBlank()) { _errorMessage.value = UiText.res(R.string.gitops_commit_message_empty); return }
         val requestGeneration = generation
-        mutate(push = push, commit = true) { path ->
+        val action: suspend (String) -> Unit = { path ->
             if (push) gitOpsCheck(branchService.getCurrentBranch(path).getOrThrow().name == branch, R.string.gitops_branch_changed_commit_push)
             val author = authors.resolve(path)
             diffService.commit(path, message, author.first, author.second).getOrThrow()
@@ -247,10 +361,13 @@ class DiffViewModel @Inject constructor(
                 withContext(Dispatchers.Main.immediate) { if (generation == requestGeneration) _operationMessage.value = UiText.res(R.string.gitops_committed_pushed) }
             }
         }
+        mutate(push = push, commit = true, onComplete = onComplete, finish = action, action = action)
     }
 
-    fun commitOnly() = commit(push = false)
-    fun commitAndPush(branch: String, remote: String = "origin") = commit(push = true, branch = branch, remote = remote)
+    /** [onComplete] runs after a commit that finished cleanly, also when it first had to ask about Git LFS. */
+    fun commitOnly(onComplete: () -> Unit = {}) = commit(push = false, onComplete = onComplete)
+    fun commitAndPush(branch: String, remote: String = "origin", onComplete: () -> Unit = {}) =
+        commit(push = true, branch = branch, remote = remote, onComplete = onComplete)
     fun pushCurrentBranch(branch: String, remote: String = "origin") {
         val requestGeneration = generation
         mutate(push = true) { path ->

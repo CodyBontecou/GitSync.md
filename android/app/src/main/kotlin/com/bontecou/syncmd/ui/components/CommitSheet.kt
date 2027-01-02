@@ -117,19 +117,12 @@ fun CommitSheet(
         val loaded = diff ?: return@LaunchedEffect
         if (!includedAll && !isLoading && loaded.files.isNotEmpty()) {
             includedAll = true
-            if (loaded.files.none { it.isStaged }) diffVM.stageAll()
+            // Back from Large files: stage what was decided there, with its rules.
+            if (!diffVM.stageLfsChoice() && loaded.files.none { it.isStaged }) diffVM.stageAll()
         }
     }
     val staged = files.count { it.staged }
     var pushAfter by rememberSaveable(repositoryPath) { mutableStateOf(true) }
-    var committing by remember { mutableStateOf(false) }
-    // Close once a commit started here finishes cleanly; failures stay on the sheet.
-    LaunchedEffect(isLoading, error) {
-        if (committing && !isLoading) {
-            committing = false
-            if (error == null) onDismiss()
-        }
-    }
     val canCommit = staged > 0 && message.isNotBlank() && !isLoading && !running
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0] ?: java.util.Locale.getDefault()
@@ -149,12 +142,15 @@ fun CommitSheet(
     val commitAndPush: () -> Unit = {
         if (syncViewModel != null) {
             // The sync owns the commit from here; the Vault shows its progress.
-            syncViewModel.commitAndPush(message.trim(), staged)
-            diffVM.setCommitMessage("")
-            onDismiss()
-        } else { committing = true; branch?.let { diffVM.commitAndPush(it) } }
+            diffVM.withLfsReviewed { count ->
+                syncViewModel.commitAndPush(message.trim(), count)
+                diffVM.setCommitMessage("")
+                onDismiss()
+            }
+        } else branch?.let { diffVM.commitAndPush(it, onComplete = onDismiss) }
     }
-    val commitLocally: () -> Unit = { committing = true; diffVM.commitOnly() }
+    // The sheet closes once the commit finishes cleanly; failures and the Git LFS question stay on it.
+    val commitLocally: () -> Unit = { diffVM.commitOnly(onComplete = onDismiss) }
 
     M3ModalSheet(
         onDismissRequest = { if (!isLoading) onDismiss() },
@@ -238,6 +234,7 @@ fun CommitSheet(
             M3Button(stringResource(R.string.vault_m3_dismiss), { diffVM.clearError() }, style = M3ButtonStyle.OutlinedContent, size = M3ButtonSize.XSmall)
         })
     }
+    LfsPromptHost(diffVM, onLeave = onDismiss)
 }
 
 /**

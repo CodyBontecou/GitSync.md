@@ -25,7 +25,7 @@ data class LfsExtensionReview(val plan: LfsTrackingPlan, val selected: Set<Strin
 
 /** A preview uses JGit's own attribute resolution with an in-memory root node; no temporary worktree edits. */
 internal object LfsExtensionTracking {
-    private const val lfs = "filter=lfs diff=lfs merge=lfs -text"
+    internal const val lfs = "filter=lfs diff=lfs merge=lfs -text"
     private val keys = listOf("filter", "diff", "merge", "text")
     suspend fun review(plan: LfsTrackingPlan, selected: Set<String>): LfsExtensionReview = RepositoryOperationCoordinator.withRepository(plan.path) {
         GitLfs.open(File(plan.path)).use { prepare(it, plan, selected.toSet()) }
@@ -95,7 +95,7 @@ internal object LfsExtensionTracking {
         if (revision != rulesRevision(repo, paths)) throw LfsExtensionReviewChanged()
         return LfsExtensionReview(plan, selected, patterns, affected, protected.keys.sorted(), revision, updated)
     }
-    private fun validate(git: Git, plan: LfsTrackingPlan) {
+    internal fun validate(git: Git, plan: LfsTrackingPlan) {
         LfsTracking.verifyCheckout(git, plan)
         val repo = git.repository
         if (repo.fullBranch != plan.branch || repo.resolve("HEAD")?.name != plan.head ||
@@ -122,7 +122,8 @@ internal object LfsExtensionTracking {
         }
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
-    private fun attributes(repo: Repository, path: String, root: AttributesNode): Attributes = TreeWalk(repo).use { walk ->
+    /** [path]'s attributes with [root] standing in for the root `.gitattributes`. */
+    internal fun attributes(repo: Repository, path: String, root: AttributesNode): Attributes = TreeWalk(repo).use { walk ->
         walk.addTree(object : FileTreeIterator(repo) { override fun getEntryAttributesNode(): AttributesNode = root })
         val filter = PathFilter.create(path)
         walk.filter = filter

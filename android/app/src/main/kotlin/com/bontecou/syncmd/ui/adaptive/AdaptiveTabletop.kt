@@ -143,7 +143,7 @@ fun InlineCommitForm(
         val loaded = diff ?: return@LaunchedEffect
         if (!includedAll && !isLoading && loaded.files.isNotEmpty()) {
             includedAll = true
-            if (loaded.files.none { it.isStaged }) diffVM.stageAll()
+            if (!diffVM.stageLfsChoice() && loaded.files.none { it.isStaged }) diffVM.stageAll()
         }
     }
     val staged = files.count { it.staged }
@@ -166,13 +166,14 @@ fun InlineCommitForm(
         onDiscard = { diffVM.requestDiscard(null) },
         onCommitOnly = { diffVM.commitOnly() },
         onCommitAndPush = {
-            if (syncViewModel != null) { syncViewModel.commitAndPush(message.trim(), staged); diffVM.setCommitMessage("") }
+            if (syncViewModel != null) diffVM.withLfsReviewed { count -> syncViewModel.commitAndPush(message.trim(), count); diffVM.setCommitMessage("") }
             else branch?.let { diffVM.commitAndPush(it) }
         },
         error = error,
         onDismissError = diffVM::clearError,
         modifier = modifier,
     )
+    com.bontecou.syncmd.ui.components.LfsPromptHost(diffVM)
     review?.takeIf { it.filePath == null }?.let { r ->
         RevertConfirmDialog(r, onConfirmDiscard = { stash -> diffVM.confirmDiscard(r, stashFirst = stash) }, onDismiss = { diffVM.dismissDiscard(r) })
     }
