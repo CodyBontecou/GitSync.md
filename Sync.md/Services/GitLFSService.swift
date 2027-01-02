@@ -1544,6 +1544,7 @@ final class GitLFSService: @unchecked Sendable {
         }
 
         if let remote = originRemoteURL(), let parsed = GitRemoteURL.parse(remote) {
+            try ensureCredentialsAllowed(for: remote)
             if parsed.isSSH {
                 guard credentials.method == .sshKey else {
                     throw LocalGitError.lfsFailed(String(localized: "Git LFS SSH authentication requires SSH key credentials."))
@@ -1571,6 +1572,15 @@ final class GitLFSService: @unchecked Sendable {
         throw LocalGitError.lfsFailed(String(localized: "Could not determine the Git LFS endpoint for this repository."))
     }
 
+    /// The origin read from `.git/config` may have been changed outside the
+    /// app, so saved credentials only go to the server saved for this repository.
+    private func ensureCredentialsAllowed(for address: String) throws {
+        guard credentials.method != .none, !credentials.mayAuthenticate(to: address) else { return }
+        throw LocalGitError.remoteServerNotApproved(
+            GitRemoteEndpoint(address)?.description ?? String(localized: "an address that can't be read")
+        )
+    }
+
     private func configuredLFSURL() -> URL? {
         Self.configuredLFSURL(localURL: localURL)
     }
@@ -1594,6 +1604,7 @@ final class GitLFSService: @unchecked Sendable {
         }
         let base = lfsBaseURL(from: url)
         if Self.isSameOriginAsRemote(base, localURL: localURL) {
+            try ensureCredentialsAllowed(for: base.absoluteString)
             return GitLFSAccess(href: base, headers: basicAuthHeaders())
         }
         // A repository-supplied endpoint is untrusted: never attach the saved

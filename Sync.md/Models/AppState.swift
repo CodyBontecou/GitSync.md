@@ -394,7 +394,14 @@ final class AppState {
         KeychainService.delete(key: Self.repoCredentialKey(repoID, "ssh_passphrase"))
     }
 
+    /// Bound to the saved repository address; see `GitRemoteCredentials.savedRemoteURL`.
     func remoteCredentials(for repo: RepoConfig) -> GitRemoteCredentials {
+        var credentials = unscopedRemoteCredentials(for: repo).scoped(to: repo.repoURL)
+        credentials.approvedPushEndpoint = GitPushServerApprovalStore.shared.approvedEndpoint(repoID: repo.id)
+        return credentials
+    }
+
+    private func unscopedRemoteCredentials(for repo: RepoConfig) -> GitRemoteCredentials {
         switch repo.authMethod {
         case .gitHubPAT:
             let token = gitHubToken(for: repo.gitHubAccountLogin) ?? pat
@@ -4663,9 +4670,22 @@ final class AppState {
             detectChanges(repoID: config.id)
             assistInventoryChangeHandler?()
             AppMilestoneRecorder.shared.recordInForeground(.firstRepo, "linked")
+            warnAboutSeparatePushAddress(of: config, at: repoURL)
         } catch {
             resolvedGrantURL.stopAccessingSecurityScopedResource()
             showError(message: String(localized: "Failed to read repository info: \(error.localizedDescription)"))
+        }
+    }
+
+    /// An imported folder's Git configuration can push somewhere other than the
+    /// address shown for the vault. Say so when it is added.
+    private func warnAboutSeparatePushAddress(of repo: RepoConfig, at url: URL) {
+        guard let pushURL = LocalGitService.readOriginPushURL(at: url), pushURL != repo.repoURL else { return }
+        let shown = GitRemoteURL.redactingUserInfo(pushURL)
+        if GitRemoteCredentials.none.scoped(to: repo.repoURL).mayPush(to: pushURL) {
+            showError(message: String(localized: "“\(repo.displayName)” pushes to a separate address: \(shown). If you didn't set this up, check the repository's Git configuration before you push."))
+        } else {
+            showError(message: String(localized: "“\(repo.displayName)” is set up to push to another server: \(shown). GitSync.md won't push there unless you allow it in this vault's settings."))
         }
     }
 
@@ -4735,6 +4755,7 @@ final class AppState {
             detectChanges(repoID: config.id)
             assistInventoryChangeHandler?()
             AppMilestoneRecorder.shared.recordInForeground(.firstRepo, "linked")
+            warnAboutSeparatePushAddress(of: config, at: url)
         } catch {
             showError(message: String(localized: "Failed to read repository info: \(error.localizedDescription)"))
         }
@@ -4922,6 +4943,7 @@ final class AppState {
             }
             resolvedCustomURLs.removeValue(forKey: repo.id)
             clearRemoteCredentials(for: repo.id)
+            GitPushServerApprovalStore.shared.revoke(repoID: repo.id)
             clearCachedRepoState(for: repo.id)
         }
         assistInventoryChangeHandler?()
@@ -4994,6 +5016,7 @@ final class AppState {
 
         clearCustomLocation(for: id)
         clearRemoteCredentials(for: id)
+        GitPushServerApprovalStore.shared.revoke(repoID: id)
         clearCachedRepoState(for: id)
         repos.removeAll { $0.id == id }
         saveRepos()
@@ -5070,6 +5093,10 @@ final class AppState {
         guard let currentIndex = repoIndex(id: id) else {
             showError(message: String(localized: "Repository not found"))
             return false
+        }
+        if repos[currentIndex].repoURL != trimmedRepoURL {
+            // The approval was given next to the previous address.
+            GitPushServerApprovalStore.shared.revoke(repoID: id)
         }
         repos[currentIndex].repoURL = trimmedRepoURL
         repos[currentIndex].branch = configuredBranch

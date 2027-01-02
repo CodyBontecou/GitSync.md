@@ -295,7 +295,7 @@ struct RepositoryPushRunner: Sendable {
                 return .blocked(message: String(localized: "Local and remote history diverged."))
             case .pullRemoteBranchMissing:
                 return .blocked(message: local.localizedDescription)
-            case .wrongBranch:
+            case .wrongBranch, .remoteServerNotApproved, .gitHubTokenNotAllowed:
                 return .blocked(message: local.localizedDescription)
             default:
                 return .failed(message: local.localizedDescription)
