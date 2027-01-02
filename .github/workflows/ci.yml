@@ -83,6 +83,10 @@ jobs:
           persist-credentials: false
       - name: Test the retry report
         run: python3 -m unittest discover -s scripts/tests -p 'test_passed_on_retry.py'
+      - name: Workflow downloads are pinned and checked
+        run: |
+          python3 -m unittest discover -s scripts/tests -p 'test_check_workflow_downloads.py'
+          python3 scripts/check_workflow_downloads.py
       # Release lint fails on English strings without translations; catch them here, without Gradle.
       - name: Android translations match the English strings
         run: |
