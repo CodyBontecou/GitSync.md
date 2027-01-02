@@ -72,6 +72,26 @@ enum CoordinatedFileMutation {
         }
     }
 
+    /// Writes a new file in one move; fails when something is already there.
+    static func create(
+        itemAt destinationURL: URL,
+        with data: Data,
+        temporaryPrefix: String = ".syncmd-create-"
+    ) throws {
+        try withStagedItem(
+            beside: destinationURL,
+            temporaryPrefix: temporaryPrefix,
+            stage: { try data.write(to: $0, options: .withoutOverwriting) }
+        ) { stagedURL in
+            try coordinate(itemAt: destinationURL, options: []) { coordinatedURL in
+                guard !FileManager.default.fileExists(atPath: coordinatedURL.path) else {
+                    throw CoordinatedFileMutationError.destinationChanged(coordinatedURL.path)
+                }
+                try FileManager.default.moveItem(at: stagedURL, to: coordinatedURL)
+            }
+        }
+    }
+
     static func remove(itemAt destinationURL: URL, expected: CoordinatedFileExpectation) throws {
         try coordinate(itemAt: destinationURL, options: .forDeleting) { coordinatedURL in
             try verify(coordinatedURL, matches: expected)

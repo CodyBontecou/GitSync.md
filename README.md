@@ -123,12 +123,13 @@ This produces a standard `.git` directory, making repos compatible with other gi
 Repositories using [Git LFS](https://git-lfs.com) are supported end-to-end:
 
 - **Automatic hydration** — LFS objects are downloaded (batch API, SHA-256 + size verified) and checked out after clone, pull, and rebase; only changed paths are re-fetched after updates.
-- **Pointer staging** — real files stay in your working copy; LFS pointers are what get committed. When you stage a large binary (known media extensions or files over 10 MiB), GitSync.md offers to track it with LFS and appends the matching rule to `.gitattributes` (you confirm first; nothing is auto-tracked silently).
-- **Push integration** — LFS objects upload before the git push, other users' locks on files you changed block the push (with file + owner listed), and oversized non-LFS blobs are blocked with a clear error before they hit your remote.
-- **Locking** — LFS file locking (create/list/unlock/verify) works on servers that support it and degrades silently on servers that don't.
+- **Pointer staging** — real files stay in your working copy; LFS pointers are what get committed. When you stage a large binary (known media extensions or files over 10 MiB), GitSync.md offers to track it with LFS and adds the matching rule to `.gitattributes` (you confirm first; nothing is auto-tracked silently), or to keep it in regular Git with an exact `-filter` rule. Exact rules older versions wrote for paths with spaces, which Git can't read, still count and are repaired with the next commit of such a file.
+- **Large files screen** — lists changed files that still need a choice and tracks them with LFS by exact path or by extension, or keeps them in regular Git. It also downloads missing LFS contents, with progress and cancel.
+- **Push integration** — LFS objects upload before the git push, other users' locks on files you changed block the push (with file + owner listed), and non-LFS blobs over 10 MiB are blocked with a clear error before they hit your remote. Files you chose to keep in regular Git are allowed up to 100 MiB.
+- **Locking** — LFS file locking (create/list/unlock/verify) works on servers that support it and degrades silently on servers that don't. You can force-release someone else's lock after confirming it.
 - **Endpoints** — GitHub LFS, `lfs.url`/`.lfsconfig` configuration, and self-hosted servers are supported. SSH remotes authenticate via `git-lfs-authenticate` with the same host-key trust flow as git-over-SSH.
 
-Limitations: only the root `.gitattributes` is consulted, hydration is not partial-clone/on-demand (it sweeps after clone/pull), and only the `origin` remote's LFS endpoint is resolved.
+Limitations: new rules are written to the root `.gitattributes` only (rules in subfolders and `.git/info/attributes` are respected), hydration is not partial-clone (it sweeps after clone/pull), and only the `origin` remote's LFS endpoint is resolved.
 
 ### x-callback-url API
 

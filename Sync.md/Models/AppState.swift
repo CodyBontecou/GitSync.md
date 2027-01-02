@@ -253,6 +253,8 @@ final class AppState {
     /// Visible modal hosts, ordered from the vault to the topmost sheet.
     var errorAlertPresenters: [UUID] = []
     var pendingLFSAutoTrackingConfirmation: LFSAutoTrackingConfirmationRequest? = nil
+    /// "Download missing contents" runs, by vault. They outlive the screen.
+    var lfsDownloads: [UUID: LFSMissingDownload] = [:]
     var pendingSSHHostKeyTrustRequest: SSHHostKeyTrustRequest? = nil
     /// Visible modal hosts of the SSH host-key trust prompt, topmost last.
     var sshHostKeyTrustPresenters: [UUID] = []

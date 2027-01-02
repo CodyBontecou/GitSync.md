@@ -80,9 +80,14 @@ extension AppState {
             $0.workTreeStatus == .deleted || ($0.workTreeStatus == nil && $0.indexStatus == .deleted)
         }
         let unstaged = entries.filter { $0.workTreeStatus != nil && !deleted($0) }.map(\.path)
-        if !(await lfsCandidates(repoID: repoID, paths: unstaged)).isEmpty {
-            // Moving files into LFS is a decision; leave it to the commit sheet.
-            return .skipped(String(localized: "Large files need Git LFS — commit by hand"))
+        do {
+            if !(try await lfsCandidates(repoID: repoID, paths: unstaged)).isEmpty {
+                // Moving files into LFS is a decision; leave it to the commit sheet.
+                return .skipped(String(localized: "Large files need Git LFS — commit by hand"))
+            }
+        } catch {
+            DebugLogger.shared.error("watch", "Could not check for large files", detail: error.localizedDescription)
+            return .failed
         }
 
         let stats = await lineStats(repoID: repoID)
