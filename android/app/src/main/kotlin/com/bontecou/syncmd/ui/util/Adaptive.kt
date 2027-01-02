@@ -3,6 +3,7 @@ package com.bontecou.syncmd.ui.util
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.view.WindowManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -223,23 +225,30 @@ fun HingeAwareColumn(
     val density = LocalDensity.current
     var origin by remember { mutableStateOf(Offset.Zero) }
     var height by remember { mutableStateOf(0) }
+    // Before Android 15 the keyboard shrinks the window instead of reporting an inset.
+    var fullHeight by remember(info.widthDp, info.heightDp) { mutableStateOf(0) }
+    if (minBottomAboveKeyboard != null) KeyboardResizesWindow()
     val fold = info.fold?.takeIf { !it.vertical && it.top > origin.y }
     val ime = WindowInsets.ime
     // Height of the lifted bottom pane in px, or null while it stays below the fold. Derived, so
     // the keyboard's animation doesn't recompose the panes on every frame.
-    val lifted by remember(fold, density, ime, topFraction, minBottomAboveKeyboard) {
+    val lifted by remember(fold, density, ime, topFraction, minBottomAboveKeyboard, info.widthDp, info.heightDp) {
         derivedStateOf {
-            val keyboard = ime.getBottom(density)
-            if (minBottomAboveKeyboard == null || keyboard == 0 || height == 0) return@derivedStateOf null
-            val aboveKeyboard = height - keyboard
-            val upper = (if (fold != null) (fold.top - origin.y).toInt() else (height * topFraction).toInt()).coerceAtMost(aboveKeyboard)
+            val full = maxOf(fullHeight, height)
+            val aboveKeyboard = height - ime.getBottom(density)
+            if (minBottomAboveKeyboard == null || height == 0 || aboveKeyboard == full) return@derivedStateOf null
+            val upper = (if (fold != null) (fold.top - origin.y).toInt() else (full * topFraction).toInt()).coerceAtMost(aboveKeyboard)
             val lowerTop = if (fold != null) (fold.bottom - origin.y).toInt() else upper
             val lower = aboveKeyboard - lowerTop
             upper.takeIf { lower < with(density) { minBottomAboveKeyboard.toPx() } && upper > lower }
         }
     }
     val lift = lifted
-    Column(modifier.fillMaxSize().onGloballyPositioned { origin = it.positionInWindow(); height = it.size.height }) {
+    Column(modifier.fillMaxSize().onGloballyPositioned {
+        origin = it.positionInWindow()
+        height = it.size.height
+        fullHeight = maxOf(fullHeight, height)
+    }) {
         val topHeight = if (fold != null) Modifier.height(with(density) { (fold.top - origin.y).toDp() }) else Modifier.weight(topFraction)
         val gap = if (fold != null && lift == null) with(density) { (fold.bottom - fold.top).toDp() }.coerceAtLeast(0.dp) else 0.dp
         // Measured but not placed while the bottom pane is in its place.
@@ -254,5 +263,23 @@ fun HingeAwareColumn(
             if (lift == null) Modifier.weight(if (fold != null) 1f else 1f - topFraction).consumeWindowInsets(WindowInsets.statusBars)
             else Modifier.height(with(density) { lift.toDp() }).consumeWindowInsets(WindowInsets.navigationBars.union(ime)),
         )) { bottom() }
+    }
+}
+
+/**
+ * While shown, the keyboard leaves the window in place (reported as an inset) or shrinks it. By
+ * default Android pans the whole window to the focused field, which would push a pane that already
+ * made room for the keyboard off the top.
+ */
+@Composable
+private fun KeyboardResizesWindow() {
+    val context = LocalContext.current
+    DisposableEffect(context) {
+        val window = context.findActivity()?.window
+        val previous = window?.attributes?.softInputMode
+        @Suppress("DEPRECATION")
+        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        // Through the attributes: setSoftInputMode ignores the (default) unspecified mode.
+        onDispose { if (previous != null) window.attributes = window.attributes.apply { softInputMode = previous } }
     }
 }

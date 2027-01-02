@@ -1,14 +1,17 @@
 package com.bontecou.syncmd
 
 import android.view.ViewGroup
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -30,6 +33,9 @@ import org.junit.Test
 class TabletopCommitKeyboardTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val form get() = compose.onNodeWithTag("tabletop-commit")
+    private val shown = mutableStateOf(true)
+    /** Shrinks the panes' space, as the keyboard does with the window before Android 15. */
+    private val bottomInset = mutableStateOf(0)
     private val buttons = listOf("tabletop-discard", "tabletop-commit-only", "tabletop-commit-push")
 
     private fun keyboard(heightPx: Int) {
@@ -48,7 +54,7 @@ class TabletopCommitKeyboardTest {
         compose.setContent {
             SyncMdTheme {
                 var message by remember { mutableStateOf("") }
-                Box(Modifier.fillMaxSize().testTag("window")) {
+                if (shown.value) Box(Modifier.fillMaxSize().padding(bottom = with(LocalDensity.current) { bottomInset.value.toDp() }).testTag("window")) {
                     TabletopPanes(AdaptiveInfo(840, 700, fold = fold.value), diff = { Box(Modifier.fillMaxSize().testTag("diff")) }) {
                         InlineCommitFormContent(
                             files = listOf(CommitFile("a.md", staged = true, deleted = false, added = false)), counts = emptyMap(),
@@ -108,5 +114,26 @@ class TabletopCommitKeyboardTest {
         assertTrue(after.top >= hinge.bottom)
         assertEquals(before.bottom - 60f, after.bottom, 1f)
         assertTrue(after.bottom <= bottom - 60)
+    }
+
+    @Test fun aWindowShrunkByTheKeyboardAlsoMovesTheFormAboveTheFold() {
+        val (bottom, hinge) = show()
+        keyboard(0)
+        compose.runOnIdle { bottomInset.value = (bottom - hinge.bottom) * 9 / 10 }
+        assertTrue(form.fetchSemanticsNode().boundsInWindow.bottom <= hinge.top)
+        buttons.forEach { compose.onNodeWithTag(it).assertIsDisplayed() }
+        compose.runOnIdle { bottomInset.value = 0 }
+        assertTrue(form.fetchSemanticsNode().boundsInWindow.top >= hinge.bottom)
+    }
+
+    @Test fun theWindowIsNotPannedByTheKeyboardWhileThePanesAreShown() {
+        fun mode() = compose.activity.window.attributes.softInputMode and WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST
+        val before = mode()
+        show()
+        @Suppress("DEPRECATION")
+        assertEquals(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE, mode())
+        compose.runOnIdle { shown.value = false }
+        compose.waitForIdle()
+        assertEquals(before, mode())
     }
 }
