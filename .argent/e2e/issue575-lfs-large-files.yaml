@@ -1,0 +1,92 @@
+# Issue #575: the Large files screen can keep a file in regular Git, track files
+# with LFS, download missing contents (with Cancel) and force-release someone
+# else's lock; the commit prompt offers "Keep in Regular Git" and then commits.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). `-UITestGitToolsFixture lfs-files` rebuilds a local file:// vault
+# with sample files. Its Git LFS server is answered inside the app
+# (UITestLFSServer), so there is no network, account or personal data.
+# Side effects: resets the fixture area and the app's repo list on the
+# simulator, turns "Push right after" off in the commit sheet, and approves the
+# sample LFS endpoint for the fixture vault.
+# The alerts' buttons are SwiftUI alert actions without ids, so they are tapped
+# by their text.
+version: 2
+requires:
+  platform: ios
+steps:
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, lfs-files, -commitSheet.pushRightAfter, 'NO', -AppleLanguages, '(en)', -AppleLocale, en_US]
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tap: { id: home.vault.git-tools-fixture }
+  - await: { visible: { id: vault.hero.primary } }
+  - await: { idle: true }
+  - tap: { id: vault.tab.git }
+  - await: { idle: true }
+  - scroll-to: { target: { id: gitTab.lfs } }
+  - tap: { id: gitTab.lfs }
+  - await: { visible: { id: lfs.downloadMissing }, timeout: 15000 }
+
+  - echo: Unlocking someone else's lock asks first, then sends the forced request
+  - scroll-to: { target: { id: lfs.unlock.assets/diagram.zip } }
+  - tap: { id: lfs.unlock.assets/diagram.zip }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: locked by Alex }
+      timeoutMs: 8000
+  # A tap while the alert is still presenting is swallowed.
+  - await: { idle: true }
+  - tap: { text: Force unlock }
+  - await: { visible: { id: lfs.lock.assets/diagram.zip }, timeout: 15000 }
+
+  - echo: A download can be cancelled, and started again until nothing is missing
+  - scroll-to: { target: { id: lfs.downloadMissing }, direction: up }
+  - tap: { id: lfs.downloadMissing }
+  - await: { visible: { id: lfs.cancelDownload } }
+  - tap: { id: lfs.cancelDownload }
+  - await: { visible: { id: lfs.downloadMissing }, timeout: 15000 }
+  - await: { idle: true }
+  - tap: { id: lfs.downloadMissing }
+  - await: { visible: { id: lfs.cancelDownload } }
+  - await: { hidden: { id: lfs.cancelDownload }, timeout: 30000 }
+  - await: { idle: true }
+  - assert: { hidden: { id: lfs.downloadMissing } }
+
+  - echo: Keep only Field guide.pdf in regular Git
+  - tap: { id: lfs.candidate.clip.mov }
+  - tap: { id: lfs.candidate.scan.pdf }
+  - tap: { id: lfs.keepInGit }
+  - await: { visible: { id: lfs.applyChoice } }
+  - await: { idle: true }
+  - tap: { id: lfs.applyChoice }
+  - await: { hidden: { id: lfs.applyChoice } }
+  - await: { hidden: { id: lfs.candidate.Field guide.pdf } }
+  - assert: { visible: { id: lfs.candidate.scan.pdf } }
+
+  - echo: Track every .mov file by extension
+  - tap: { id: lfs.candidate.clip.mov }
+  - tap: { id: lfs.trackExtensions }
+  - await: { visible: { id: lfs.applyChoice } }
+  - await: { idle: true }
+  - tap: { id: lfs.applyChoice }
+  - await: { hidden: { id: lfs.applyChoice } }
+  - await: { hidden: { id: lfs.candidate.clip.mov } }
+  - assert: { visible: { id: lfs.candidate.scan.pdf } }
+
+  - echo: The commit prompt keeps the last file in regular Git and commits
+  - tap: { id: BackButton }
+  - await: { visible: { id: gitTab.lfs } }
+  - scroll-to: { target: { id: vault.hero.primary }, direction: up }
+  - tap: { id: vault.hero.primary }
+  - await: { visible: { id: commitSheet.commit } }
+  - await: { idle: true }
+  - tap: { id: commitSheet.commit }
+  - await: { visible: { text: Keep in Regular Git } }
+  # A tap while the alert is still presenting is swallowed.
+  - await: { idle: true }
+  - tap: { text: Keep in Regular Git }
+  - await: { hidden: { id: commitSheet.commit }, timeout: 20000 }
+  - await: { visible: { id: vault.hero.primary } }

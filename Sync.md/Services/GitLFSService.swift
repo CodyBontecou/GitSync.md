@@ -248,167 +248,6 @@ enum GitLFSCleanStatusCacheStore {
     }
 }
 
-// MARK: - .gitattributes LFS Matching
-
-struct GitLFSAttributes: Sendable {
-    private struct Rule: Sendable {
-        let pattern: String
-        let isLFS: Bool?
-        let isLockable: Bool?
-    }
-
-    private let rules: [Rule]
-
-    init(text: String) {
-        self.rules = text
-            .split(separator: "\n", omittingEmptySubsequences: false)
-            .compactMap { rawLine in
-                let trimmed = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
-                guard !trimmed.isEmpty, !trimmed.hasPrefix("#") else { return nil }
-
-                let tokens = Self.tokens(in: trimmed)
-                guard let pattern = tokens.first else { return nil }
-                let attributes = tokens.dropFirst()
-                let isLFS: Bool? = attributes.contains("filter=lfs") ? true : (attributes.contains("-filter") ? false : nil)
-                let isLockable: Bool? = attributes.contains("lockable") ? true : (attributes.contains("-lockable") ? false : nil)
-                return Rule(pattern: pattern, isLFS: isLFS, isLockable: isLockable)
-            }
-    }
-
-    static func load(from repositoryURL: URL) -> GitLFSAttributes {
-        let attributesURL = repositoryURL.appendingPathComponent(".gitattributes")
-        let text = (try? String(contentsOf: attributesURL, encoding: .utf8)) ?? ""
-        return GitLFSAttributes(text: text)
-    }
-
-    func isLFSTracked(path: String) -> Bool {
-        lfsTrackingDecision(path: path) ?? false
-    }
-
-    func lfsTrackingDecision(path: String) -> Bool? {
-        attributeValue(path: path, keyPath: \.isLFS)
-    }
-
-    func isLockable(path: String) -> Bool {
-        attributeValue(path: path, keyPath: \.isLockable) ?? false
-    }
-
-    func hasExplicitLFSTrackingPattern(_ pattern: String) -> Bool {
-        rules.contains { $0.pattern == pattern && $0.isLFS == true }
-    }
-
-    private func attributeValue(path: String, keyPath: KeyPath<Rule, Bool?>) -> Bool? {
-        let normalizedPath = path.replacingOccurrences(of: "\\", with: "/")
-        var result: Bool?
-
-        for rule in rules {
-            guard Self.matches(pattern: rule.pattern, path: normalizedPath),
-                  let value = rule[keyPath: keyPath] else { continue }
-            result = value
-        }
-
-        return result
-    }
-
-    private static func tokens(in line: String) -> [String] {
-        var result: [String] = []
-        var current = ""
-        var isQuoted = false
-        var isEscaped = false
-
-        for character in line {
-            if isEscaped {
-                current.append("\\")
-                current.append(character)
-                isEscaped = false
-                continue
-            }
-
-            if character == "\\" {
-                isEscaped = true
-                continue
-            }
-
-            if character == "\"" {
-                isQuoted.toggle()
-                continue
-            }
-
-            if !isQuoted, character == " " || character == "\t" {
-                if !current.isEmpty {
-                    result.append(current)
-                    current = ""
-                }
-                continue
-            }
-
-            current.append(character)
-        }
-
-        if isEscaped {
-            current.append("\\")
-        }
-        if !current.isEmpty {
-            result.append(current)
-        }
-        return result
-    }
-
-    private static func matches(pattern rawPattern: String, path: String) -> Bool {
-        var pattern = rawPattern
-        if pattern.hasPrefix("/") {
-            pattern.removeFirst()
-        }
-
-        if !pattern.contains("/") {
-            return wildcardMatch(pattern: pattern, text: URL(fileURLWithPath: path).lastPathComponent)
-        }
-
-        return wildcardMatch(pattern: pattern, text: path)
-    }
-
-    private static func wildcardMatch(pattern: String, text: String) -> Bool {
-        let patternChars = Array(pattern)
-        let textChars = Array(text)
-        var memo: [String: Bool] = [:]
-
-        func match(_ p: Int, _ t: Int) -> Bool {
-            let key = "\(p):\(t)"
-            if let cached = memo[key] { return cached }
-
-            let result: Bool
-            if p == patternChars.count {
-                result = t == textChars.count
-            } else if patternChars[p] == "\\" {
-                if p + 1 < patternChars.count {
-                    result = t < textChars.count && patternChars[p + 1] == textChars[t] && match(p + 2, t + 1)
-                } else {
-                    result = t < textChars.count && textChars[t] == "\\" && match(p + 1, t + 1)
-                }
-            } else if patternChars[p] == "*" {
-                if p + 1 < patternChars.count, patternChars[p + 1] == "*" {
-                    var next = p + 2
-                    if next < patternChars.count, patternChars[next] == "/" {
-                        next += 1
-                    }
-                    result = match(next, t) || (t < textChars.count && match(p, t + 1))
-                } else {
-                    result = match(p + 1, t) || (t < textChars.count && textChars[t] != "/" && match(p, t + 1))
-                }
-            } else if patternChars[p] == "?" {
-                result = t < textChars.count && textChars[t] != "/" && match(p + 1, t + 1)
-            } else {
-                result = t < textChars.count && patternChars[p] == textChars[t] && match(p + 1, t + 1)
-            }
-
-            memo[key] = result
-            return result
-        }
-
-        return match(0, 0)
-    }
-}
-
 // MARK: - Git LFS Auto Tracking Policy
 
 struct GitLFSAutoTrackingCandidate: Equatable, Sendable, Identifiable {
@@ -456,10 +295,8 @@ struct GitLFSAutoTrackingPolicy: Sendable {
 
     func rule(forPath path: String, fileURL: URL) throws -> Rule? {
         let normalizedPath = path.replacingOccurrences(of: "\\", with: "/")
-        let ext = URL(fileURLWithPath: normalizedPath).pathExtension
-        if !ext.isEmpty, binaryExtensions.contains(ext.lowercased()) {
-            return Rule(patterns: extensionPatterns(for: ext))
-        }
+        let known = extensionPatterns(forPath: normalizedPath)
+        if !known.isEmpty { return Rule(patterns: known) }
 
         let size = try fileSize(at: fileURL)
         guard size > largeFileThresholdBytes,
@@ -467,10 +304,14 @@ struct GitLFSAutoTrackingPolicy: Sendable {
             return nil
         }
 
-        return Rule(patterns: [Self.exactPathPattern(for: normalizedPath)])
+        return Rule(patterns: [GitLFSTracking.exactPattern(normalizedPath)])
     }
 
-    private func extensionPatterns(for pathExtension: String) -> [String] {
+    /// `*.ext` in lower, upper and the file's own case, or nothing when the
+    /// extension isn't one of `binaryExtensions`.
+    func extensionPatterns(forPath path: String) -> [String] {
+        let pathExtension = URL(fileURLWithPath: path).pathExtension
+        guard binaryExtensions.contains(pathExtension.lowercased()) else { return [] }
         let lower = pathExtension.lowercased()
         let upper = lower.uppercased()
         var variants: [String] = []
@@ -492,17 +333,6 @@ struct GitLFSAutoTrackingPolicy: Sendable {
         guard !sample.isEmpty else { return false }
         if sample.contains(0) { return true }
         return String(data: sample, encoding: .utf8) == nil
-    }
-
-    private static func exactPathPattern(for path: String) -> String {
-        "/" + path.map { character in
-            switch character {
-            case " ", "\t", "\\", "\"", "*", "?", "[", "]", "#":
-                return "\\\(character)"
-            default:
-                return String(character)
-            }
-        }.joined()
     }
 }
 
@@ -619,6 +449,10 @@ extension URLSession: GitLFSHTTPTransport {
         queue.maxConcurrentOperationCount = 1
         // A session per download: delegate callbacks belong to a session,
         // and this keeps the shared session's configuration.
+        let configuration = configuration
+        #if DEBUG
+        UITestLFSServer.attach(to: configuration)
+        #endif
         let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: queue)
         defer { session.finishTasksAndInvalidate() }
         let task = session.dataTask(with: request)
@@ -768,6 +602,11 @@ struct GitLFSLockVerificationResult: Equatable, Sendable {
     static let unsupported = GitLFSLockVerificationResult(ours: [], theirs: [], nextCursor: nil, lockingSupported: false)
 }
 
+enum GitLFSLockRelease: Equatable, Sendable {
+    case released
+    case heldBySomeoneElse
+}
+
 struct GitLFSSSHAuthRequest: Equatable, Sendable {
     let username: String
     let host: String
@@ -903,8 +742,14 @@ final class GitLFSDownloadProgress: @unchecked Sendable {
     private var finishedObjects = 0
     private var finishedBytes: Int64 = 0
     private var currentBytes: Int64 = 0
+    private let observer: (@Sendable (GitTransferEvent) -> Void)?
+    private var lastObserved: TimeInterval = 0
 
-    init(path: String, totalObjects: Int, totalBytes: Int64) {
+    init(
+        path: String, totalObjects: Int, totalBytes: Int64,
+        observer: (@Sendable (GitTransferEvent) -> Void)? = nil
+    ) {
+        self.observer = observer
         self.path = path
         self.totalObjects = totalObjects
         self.totalBytes = totalBytes
@@ -914,7 +759,7 @@ final class GitLFSDownloadProgress: @unchecked Sendable {
         lock.lock()
         currentBytes = min(bytesOnDisk, pointer.size)
         lock.unlock()
-        report()
+        report(always: false)
     }
 
     func finishObject(_ pointer: GitLFSPointer) {
@@ -927,6 +772,10 @@ final class GitLFSDownloadProgress: @unchecked Sendable {
     }
 
     func report() {
+        report(always: true)
+    }
+
+    private func report(always: Bool) {
         lock.lock()
         let event = GitTransferEvent.lfsDownloadProgress(
             completedObjects: finishedObjects,
@@ -934,8 +783,13 @@ final class GitLFSDownloadProgress: @unchecked Sendable {
             completedBytes: min(totalBytes, finishedBytes + currentBytes),
             totalBytes: totalBytes
         )
+        // Bytes arrive in many small chunks; the observer gets ~10 a second.
+        let now = ProcessInfo.processInfo.systemUptime
+        let notify = always || now - lastObserved >= 0.1
+        if notify { lastObserved = now }
         lock.unlock()
         GitTransferProgressCenter.shared.report(path: path, event)
+        if notify { observer?(event) }
     }
 }
 
@@ -1141,14 +995,19 @@ final class GitLFSService: @unchecked Sendable {
         self.beforeReplacement = beforeReplacement
     }
 
-    func hydrateWorktree(candidatePaths: [String]? = nil) async throws -> GitLFSHydrateResult {
+    /// `onProgress` gets this run's download progress, besides whoever
+    /// observes the repository in `GitTransferProgressCenter`.
+    func hydrateWorktree(
+        candidatePaths: [String]? = nil,
+        onProgress: (@Sendable (GitTransferEvent) -> Void)? = nil
+    ) async throws -> GitLFSHydrateResult {
         let discovered = try discoverPointerFiles(candidatePaths: candidatePaths)
         guard !discovered.isEmpty else { return .empty }
 
         let uniquePointers = Array(Set(discovered.map(\.pointer))).sorted { $0.oid < $1.oid }
         let missingPointers = uniquePointers.filter { !fileManager.fileExists(atPath: cachedObjectURL(for: $0).path) }
         if !missingPointers.isEmpty {
-            try await downloadObjects(missingPointers)
+            try await downloadObjects(missingPointers, onProgress: onProgress)
         }
 
         PullBreadcrumbs.advance("LFS checkout", repositoryPath: localURL.path)
@@ -1281,6 +1140,24 @@ final class GitLFSService: @unchecked Sendable {
         return response?.lock
     }
 
+    /// Unlocks normally. When the server refuses, `heldBySomeoneElse` says the
+    /// refusal is about ownership, so the user may choose to force it; any
+    /// other failure is thrown.
+    func releaseLock(id: String) async throws -> GitLFSLockRelease {
+        do {
+            _ = try await unlockLock(id: id)
+            return .released
+        } catch let refusal where !refusal.isCancellation {
+            var cursor: String?
+            repeat {
+                guard let page = try? await verifyLocks(cursor: cursor), page.lockingSupported else { throw refusal }
+                if page.theirs.contains(where: { $0.id == id }) { return .heldBySomeoneElse }
+                cursor = page.nextCursor
+            } while cursor?.isEmpty == false
+            throw refusal
+        }
+    }
+
     func verifyLocks(refName: String? = nil, cursor: String? = nil, limit: Int? = nil) async throws -> GitLFSLockVerificationResult {
         let body = try JSONEncoder().encode(
             VerifyLocksRequest(ref: refName.map { LockRef(name: $0) }, cursor: cursor, limit: limit)
@@ -1399,13 +1276,17 @@ final class GitLFSService: @unchecked Sendable {
     /// `.git/lfs/incomplete/<oid>` and resumes from there with an HTTP Range
     /// request, so a background run that runs out of time keeps its bytes
     /// for the next run instead of starting over (issue #353).
-    private func downloadObjects(_ pointers: [GitLFSPointer]) async throws {
+    private func downloadObjects(
+        _ pointers: [GitLFSPointer],
+        onProgress: (@Sendable (GitTransferEvent) -> Void)?
+    ) async throws {
         PullBreadcrumbs.advance("LFS download", repositoryPath: localURL.path)
         let ordered = pointers.sorted { ($0.size, $0.oid) < ($1.size, $1.oid) }
         let progress = GitLFSDownloadProgress(
             path: localURL.path,
             totalObjects: ordered.count,
-            totalBytes: ordered.reduce(0) { $0 + $1.size }
+            totalBytes: ordered.reduce(0) { $0 + $1.size },
+            observer: onProgress
         )
         progress.report()
 
@@ -2058,6 +1939,8 @@ extension GitLFSService {
             var isDirectory: ObjCBool = false
             guard FileManager.default.fileExists(atPath: fileURL.path, isDirectory: &isDirectory),
                   !isDirectory.boolValue else { continue }
+            // A link's target isn't this file's content.
+            guard (try? FileManager.default.destinationOfSymbolicLink(atPath: fileURL.path)) == nil else { continue }
             guard attributes.lfsTrackingDecision(path: path) == nil else { continue }
             guard let rule = try autoTrackingPolicy.rule(forPath: path, fileURL: fileURL) else { continue }
 
@@ -2098,10 +1981,18 @@ extension GitLFSService {
             return
         }
 
-        var attributesText = (try? String(contentsOf: attributesURL, encoding: .utf8)) ?? ""
-        var attributes = GitLFSAttributes(text: attributesText)
+        var attributesData = GitLFSAttributes.read(attributesURL)
+        var attributes = GitLFSAttributes.load(from: repositoryURL)
         let paths = try candidatePaths ?? enumerateWorktreeFiles(in: repositoryURL)
         var didModifyAttributes = false
+        var stagesLegacyPath = false
+
+        func writeAttributes(_ data: Data) throws {
+            try GitLFSTracking.write(data, replacing: attributesData, in: repositoryURL)
+            attributesData = data
+            attributes = GitLFSAttributes(data: data, repositoryURL: repositoryURL)
+            didModifyAttributes = true
+        }
 
         for rawPath in paths {
             let path = rawPath.replacingOccurrences(of: "\\", with: "/")
@@ -2109,6 +2000,8 @@ extension GitLFSService {
             var isDirectory: ObjCBool = false
             guard FileManager.default.fileExists(atPath: fileURL.path, isDirectory: &isDirectory),
                   !isDirectory.boolValue else { continue }
+            // Git never runs a link through the LFS filter.
+            guard (try? FileManager.default.destinationOfSymbolicLink(atPath: fileURL.path)) == nil else { continue }
 
             let autoRule: GitLFSAutoTrackingPolicy.Rule?
             let shouldTrack: Bool
@@ -2125,13 +2018,15 @@ extension GitLFSService {
             guard shouldTrack else { continue }
 
             if let autoRule {
-                let appended = try appendLFSAttributeRules(
-                    autoRule.patterns,
-                    attributesURL: attributesURL,
-                    attributesText: &attributesText,
-                    attributes: &attributes
-                )
-                didModifyAttributes = didModifyAttributes || appended
+                // The exact rule is only for a file the extension rules can't
+                // reach, such as one below a later `!filter` rule. Git decides:
+                // when neither puts LFS in effect, nothing is written and the
+                // file stays a normal blob.
+                let updated = [autoRule.patterns, [GitLFSTracking.exactPattern(path)]].lazy
+                    .map { addLFSAttributeRules($0, to: attributesData ?? Data(), attributes: attributes) }
+                    .first { GitLFSAttributes(data: $0, repositoryURL: repositoryURL).isLFSTracked(path: path) }
+                guard let updated else { continue }
+                try writeAttributes(updated)
             }
 
             let pointer: GitLFSPointer
@@ -2144,8 +2039,16 @@ extension GitLFSService {
             }
 
             try addPointer(pointer, path: path, to: index)
+            if attributes.legacyPaths.contains(path), differsFromHead(repo: repo, index: index, path: path) {
+                stagesLegacyPath = true
+            }
         }
 
+        // Goes into the same commit as the file, so Git agrees about it. Not
+        // for an unchanged file: that would make a commit nobody asked for.
+        if stagesLegacyPath, !attributes.legacyPaths.isEmpty, let data = attributesData {
+            try writeAttributes(GitLFSAttributes.repairingLegacyRules(in: data).data)
+        }
         if didModifyAttributes {
             try stageGitattributes(in: index)
         }
@@ -2220,13 +2123,17 @@ extension GitLFSService {
         let candidateSet = candidatePaths.map {
             Set($0.map { $0.replacingOccurrences(of: "\\", with: "/").precomposedStringWithCanonicalMapping })
         }
+        let attributes = git_repository_workdir(repo).map {
+            GitLFSAttributes.load(from: URL(fileURLWithPath: String(cString: $0), isDirectory: true))
+        }
         let count = git_index_entrycount(index)
         var offenders: [(path: String, size: Int64)] = []
 
         for i in 0..<count {
             guard let entry = git_index_get_byindex(index, i),
                   let entryPath = entry.pointee.path else { continue }
-            let path = String(cString: entryPath)
+            let gitPath = String(cString: entryPath)
+            let path = gitPath
                 .replacingOccurrences(of: "\\", with: "/")
                 .precomposedStringWithCanonicalMapping
             if let candidateSet, !candidateSet.contains(path) { continue }
@@ -2240,6 +2147,8 @@ extension GitLFSService {
             let size = Int64(git_blob_rawsize(blob))
             guard size > autoTrackingPolicy.largeFileThresholdBytes else { continue }
             guard pointer(in: blob) == nil else { continue }
+            // The user chose regular Git for this file (`-filter`).
+            if size <= GitLFSTracking.regularGitLimitBytes, attributes?.lfsTrackingDecision(path: gitPath) == false { continue }
             offenders.append((path: path, size: size))
         }
 
@@ -2351,25 +2260,49 @@ extension GitLFSService {
         return isClean
     }
 
-    private static func appendLFSAttributeRules(
+    /// Whether the staged `path` is new or other than in the last commit.
+    private static func differsFromHead(repo: OpaquePointer?, index: OpaquePointer?, path: String) -> Bool {
+        var commitID = git_oid()
+        var commit: OpaquePointer?
+        var tree: OpaquePointer?
+        var committed: OpaquePointer?
+        defer {
+            if let committed { git_tree_entry_free(committed) }
+            if let tree { git_tree_free(tree) }
+            if let commit { git_commit_free(commit) }
+        }
+        guard var staged = git_index_get_bypath(index, path, 0)?.pointee.id,
+              git_reference_name_to_id(&commitID, repo, "HEAD") == 0,
+              git_commit_lookup(&commit, repo, &commitID) == 0,
+              git_commit_tree(&tree, commit) == 0,
+              git_tree_entry_bypath(&committed, tree, path) == 0 else { return true }
+        return git_oid_equal(git_tree_entry_id(committed), &staged) == 0
+    }
+
+    /// `data` with LFS rules for `patterns`, and rules from older app versions
+    /// repaired.
+    private static func addLFSAttributeRules(
         _ patterns: [String],
-        attributesURL: URL,
-        attributesText: inout String,
-        attributes: inout GitLFSAttributes
-    ) throws -> Bool {
+        to data: Data,
+        attributes: GitLFSAttributes
+    ) -> Data {
+        var data = GitLFSAttributes.repairingLegacyRules(in: data).data
         let newLines = patterns
             .filter { !attributes.hasExplicitLFSTrackingPattern($0) }
             .map { "\($0) \(GitLFSAutoTrackingPolicy.lfsAttributes)" }
-        guard !newLines.isEmpty else { return false }
+        guard !newLines.isEmpty else { return data }
 
-        if !attributesText.isEmpty, !attributesText.hasSuffix("\n") {
-            attributesText.append("\n")
+        let added = Data((newLines.joined(separator: "\n") + "\n").utf8)
+        if patterns.allSatisfy({ $0.hasPrefix("*.") }), let choice = attributes.firstNonLFSChoiceOffset {
+            // Git uses the last matching rule, so an extension rule after a
+            // file's `-filter` would undo "Keep in regular Git". Rules above
+            // the first such choice, like `* text=auto`, still come first.
+            data.insert(contentsOf: added, at: data.startIndex + choice)
+        } else {
+            if let last = data.last, last != 0x0A { data.append(0x0A) }
+            data.append(added)
         }
-        attributesText.append(newLines.joined(separator: "\n"))
-        attributesText.append("\n")
-        try attributesText.write(to: attributesURL, atomically: true, encoding: .utf8)
-        attributes = GitLFSAttributes(text: attributesText)
-        return true
+        return data
     }
 
     private static func stageGitattributes(in index: OpaquePointer?) throws {

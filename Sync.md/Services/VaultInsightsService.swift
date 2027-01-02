@@ -39,6 +39,7 @@ struct VaultRepositoryMeta: Equatable, Sendable {
 /// A file in the index that `.gitattributes` routes through Git LFS.
 struct GitLFSTrackedFile: Identifiable, Equatable, Sendable {
     let path: String
+    /// Content size, also while only the pointer is here.
     let size: Int64
     let isLockable: Bool
     /// `false` when the working copy still holds the pointer, not the content.
@@ -273,16 +274,18 @@ enum VaultInsightsService {
         let count = git_index_entrycount(index)
         for position in 0..<count {
             guard let entry = git_index_get_byindex(index, position),
-                  let rawPath = entry.pointee.path else { continue }
+                  let rawPath = entry.pointee.path,
+                  entry.pointee.mode & UInt32(S_IFMT) == UInt32(S_IFREG) else { continue }
             let path = String(cString: rawPath)
             guard attributes.isLFSTracked(path: path) else { continue }
             let fileURL = repositoryURL.appendingPathComponent(path)
             let size = ((try? FileManager.default.attributesOfItem(atPath: fileURL.path))?[.size] as? NSNumber)?.int64Value ?? 0
+            let pointer = size > 0 && size <= 2048 ? (try? Data(contentsOf: fileURL)).flatMap(GitLFSPointer.init(data:)) : nil
             files.append(GitLFSTrackedFile(
                 path: path,
-                size: size,
+                size: pointer?.size ?? size,
                 isLockable: attributes.isLockable(path: path),
-                isHydrated: !isPointerFile(fileURL, size: size)
+                isHydrated: pointer == nil
             ))
         }
         return files.sorted { $0.path.localizedStandardCompare($1.path) == .orderedAscending }
@@ -293,13 +296,6 @@ enum VaultInsightsService {
         let attributesURL = repositoryURL.appendingPathComponent(".gitattributes")
         guard let text = try? String(contentsOf: attributesURL, encoding: .utf8) else { return false }
         return text.contains("filter=lfs")
-    }
-
-    private static func isPointerFile(_ url: URL, size: Int64) -> Bool {
-        guard size > 0, size < 1024, let handle = try? FileHandle(forReadingFrom: url) else { return false }
-        defer { try? handle.close() }
-        let prefix = (try? handle.read(upToCount: 40)) ?? Data()
-        return String(decoding: prefix, as: UTF8.self).hasPrefix("version https://git-lfs")
     }
 
     // MARK: Helpers

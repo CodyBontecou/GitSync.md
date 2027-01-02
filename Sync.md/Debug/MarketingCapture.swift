@@ -718,6 +718,17 @@ enum MarketingDemoSeeder {
             GitLFSEndpointApprovalStore.shared.revoke(URL(string: "https://lfs.example.invalid/sample")!, repository: vaultURL)
         }
 
+        // Large files screen: a pointer whose contents are missing, a lock held
+        // by someone else, and new files that need an LFS choice.
+        let isLFSFiles = scenario == "lfs-files"
+        if isLFSFiles {
+            files[".lfsconfig"] = Data("[lfs]\n\turl = \(UITestLFSServer.endpoint.absoluteString)\n".utf8)
+            files[".gitattributes"] = Data("*.zip filter=lfs diff=lfs merge=lfs -text lockable\n".utf8)
+            files[UITestLFSServer.lockedPath] = Data(UITestLFSServer.pointer.serializedString.utf8)
+            GitLFSEndpointApprovalStore.shared.approve(UITestLFSServer.endpoint, repository: vaultURL)
+            UITestLFSServer.start()
+        }
+
         do {
             // `-UITestKeepFixture 1` reuses the vault and remote an earlier
             // launch built, so a test can relaunch after the app was killed
@@ -792,7 +803,11 @@ enum MarketingDemoSeeder {
                     try Data("{\n  \"active\": \"notes/hello.md\"\n}\n".utf8)
                         .write(to: vaultURL.appendingPathComponent(workspacePath))
                 }
-
+                if isLFSFiles {
+                    for (path, size) in [("Field guide.pdf", 480_000), ("scan.pdf", 220_000), ("clip.mov", 1_900_000)] {
+                        try Data(repeating: 0xA5, count: size).write(to: vaultURL.appendingPathComponent(path))
+                    }
+                }
             }
 
             let headSHA = try UITestGitFixtures.headHexSHA(atPath: vaultURL.path)

@@ -21,7 +21,7 @@ struct CommitSheetView: View {
     @State private var knownPaths: Set<String> = []
     @State private var stats: [String: GitLineStats] = [:]
     @State private var isCommitting = false
-    @State private var pendingLFS: [GitLFSAutoTrackingCandidate] = []
+    @State private var pendingLFS: GitLFSTrackingPlan?
     @State private var showGitTools = false
     @FocusState private var messageFocused: Bool
 
@@ -83,16 +83,14 @@ struct CommitSheetView: View {
         }
         .sheet(isPresented: $showGitTools) { GitControlSheet(repoID: repoID) }
         .alert("Use Git LFS?", isPresented: Binding(
-            get: { !pendingLFS.isEmpty },
-            set: { if !$0 { pendingLFS = [] } }
-        )) {
-            Button("Use Git LFS") {
-                pendingLFS = []
-                commit(lfsAutoTrack: true)
-            }
-            Button("Not Now", role: .cancel) { pendingLFS = [] }
-        } message: {
-            Text(String(localized: "\(pendingLFS.count) large or binary files should be stored with Git LFS before committing."))
+            get: { pendingLFS != nil },
+            set: { if !$0 { pendingLFS = nil } }
+        ), presenting: pendingLFS) { plan in
+            Button("Use Git LFS") { commit(lfsAutoTrack: true) }
+            Button("Keep in Regular Git") { commit(keepInRegularGit: plan) }
+            Button("Not Now", role: .cancel) {}
+        } message: { plan in
+            Text(String(localized: "\(plan.candidates.count) large or binary files should be stored with Git LFS before committing."))
         }
         .appErrorAlert(isEnabled: !embedded)
         .sshHostKeyTrustAlert(isEnabled: !embedded)
@@ -430,7 +428,7 @@ struct CommitSheetView: View {
 
     // MARK: - Actions
 
-    private func commit(lfsAutoTrack: Bool = false) {
+    private func commit(lfsAutoTrack: Bool = false, keepInRegularGit: GitLFSTrackingPlan? = nil) {
         guard !isBusy else { return }
         messageFocused = false
         let selection = Set(entries.map(\.path)).intersection(included)
@@ -439,13 +437,17 @@ struct CommitSheetView: View {
         isCommitting = true
         Task {
             defer { isCommitting = false }
-            if !lfsAutoTrack, !inConflictOperation {
+            if !lfsAutoTrack, keepInRegularGit == nil, !inConflictOperation {
                 let unstaged = entries
                     .filter { selection.contains($0.path) && $0.workTreeStatus != nil && !isDeleted($0) }
                     .map(\.path)
-                let candidates = await state.lfsCandidates(repoID: repoID, paths: unstaged)
-                if !candidates.isEmpty {
-                    pendingLFS = candidates
+                do {
+                    if let plan = try await state.lfsTrackingPlan(repoID: repoID, paths: unstaged) {
+                        pendingLFS = plan
+                        return
+                    }
+                } catch {
+                    state.showError(error, category: "lfs")
                     return
                 }
             }
@@ -455,7 +457,8 @@ struct CommitSheetView: View {
                     included: selection,
                     message: text,
                     push: push,
-                    lfsAutoTrack: lfsAutoTrack
+                    lfsAutoTrack: lfsAutoTrack,
+                    keepInRegularGit: keepInRegularGit
                 )
             }
             if ok {
