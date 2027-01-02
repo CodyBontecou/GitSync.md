@@ -49,6 +49,9 @@ class LfsPrompt internal constructor(
     val plan: LfsTrackingPlan, val reviewChanged: Boolean, val singleFile: Boolean, internal val interrupted: InterruptedChange,
 )
 
+/** Files the user went to Large files to decide about. [singleFile]: from "Commit this file", so only that flow uses it. */
+private class LfsChoice(val files: Set<String>, val singleFile: Boolean)
+
 /** What is left of a stage or commit once its files are tracked and staged. */
 internal class InterruptedChange(val push: Boolean, val commit: Boolean, val onComplete: () -> Unit, val finish: suspend (String) -> Unit)
 
@@ -99,8 +102,7 @@ class DiffViewModel @Inject constructor(
     private val tracking = LfsTracking()
     private val _lfsPrompt = MutableStateFlow<LfsPrompt?>(null)
     val lfsPrompt = _lfsPrompt.asStateFlow()
-    /** Files the user went to Large files to decide about; the commit form stages them on return. */
-    private var choosingLfs: Set<String>? = null
+    private var choosingLfs: LfsChoice? = null
     private var discardRequest = 0L
     private var discardJob: Job? = null
 
@@ -271,16 +273,16 @@ class DiffViewModel @Inject constructor(
         }
     }
 
-    /** "Choose files": the user decides in Large files; [stageLfsChoice] picks the files up afterwards. */
+    /** "Choose files": the user decides in Large files; [stageLfsChoice] or the next [stageOnly] picks the files up afterwards. */
     fun chooseLfsFiles(prompt: LfsPrompt) {
         if (_lfsPrompt.value !== prompt) return
-        choosingLfs = prompt.plan.candidates.map { it.path }.toSet()
+        choosingLfs = LfsChoice(prompt.plan.candidates.map { it.path }.toSet(), prompt.singleFile)
         _lfsPrompt.value = null
     }
 
-    /** Stages the files decided in Large files with their rules, if there are any. */
+    /** Stages the files a commit form sent to Large files with their rules, if there are any. */
     fun stageLfsChoice() {
-        val files = choosingLfs ?: return
+        val files = choosingLfs?.takeUnless { it.singleFile }?.files ?: return
         if (mutationRunning) return
         choosingLfs = null
         mutate { stageDecided(it, files + ".gitattributes") }
@@ -320,15 +322,26 @@ class DiffViewModel @Inject constructor(
         }
     }
     fun unstageAll() = mutate { diffService.unstageAll(it).getOrThrow() }
-    /** Stages [filePath] alone ("Commit this file" on tablets), then runs [onDone]. */
-    fun stageOnly(filePath: String, onDone: () -> Unit = {}) = mutate(onComplete = onDone, singleFile = true, finish = { path ->
-        // The choice staged this file and its rules; take the rest out of the commit.
-        diffService.getDiff(path).getOrThrow().files.filter { it.isStaged && it.filePath != filePath && it.oldPath != filePath && it.filePath != ".gitattributes" }
-            .distinctBy { it.filePath }.forEach { diffService.unstageFile(path, it.filePath).getOrThrow() }
-    }) {
-        // Ask before touching what is staged now.
-        tracking.undecided(it, setOf(filePath)).let { undecided -> if (undecided.isNotEmpty()) throw LfsTrackingReviewRequired(undecided) }
-        diffService.unstageAll(it).getOrThrow(); diffService.stageFile(it, filePath).getOrThrow()
+    /**
+     * Stages [filePath] alone ("Commit this file" on tablets), then runs [onDone]. After a decision in
+     * Large files its rules go along. A choice pending for other files never joins this commit.
+     */
+    fun stageOnly(filePath: String, onDone: () -> Unit = {}) {
+        val decided = choosingLfs?.files.orEmpty().contains(filePath)
+        mutate(onComplete = {
+            // Another file's own "Commit this file" choice waits for that file.
+            if (decided || choosingLfs?.singleFile == false) choosingLfs = null
+            onDone()
+        }, singleFile = true, finish = { path ->
+            // The choice staged this file and its rules; take the rest out of the commit.
+            diffService.getDiff(path).getOrThrow().files.filter { it.isStaged && it.filePath != filePath && it.oldPath != filePath && it.filePath != ".gitattributes" }
+                .distinctBy { it.filePath }.forEach { diffService.unstageFile(path, it.filePath).getOrThrow() }
+        }) {
+            // Ask before touching what is staged now.
+            tracking.undecided(it, setOf(filePath)).let { undecided -> if (undecided.isNotEmpty()) throw LfsTrackingReviewRequired(undecided) }
+            diffService.unstageAll(it).getOrThrow(); diffService.stageFile(it, filePath).getOrThrow()
+            if (decided) diffService.stageFile(it, ".gitattributes").getOrThrow()
+        }
     }
     fun setCommitMessage(message: String) { _commitMessage.value = message }
 

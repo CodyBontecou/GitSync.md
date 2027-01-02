@@ -35,6 +35,21 @@ steps:
   - assert: { visible: { id: tabletop-include-papers/field-guide.pdf, checked: true } }
   - echo: Commit only finishes and leaves nothing to commit
   - type: { into: { id: tabletop-message }, text: Add papers, submit: false }
+  - echo: On a fresh emulator Gboard's stylus tutorial opens over the form and takes the text. Close it and type again
+  - when: { hidden: { id: tabletop-message, text: Add papers } }
+    steps:
+      - tap: { id: "android:id/closeButton" }
+      - await: { visible: { id: tabletop-message }, timeout: 5000 }
+      - await: { idle: true }
+      - type: { into: { id: tabletop-message }, text: Add papers, clear: true, submit: false }
+  - await: { visible: { id: tabletop-message, text: Add papers }, timeout: 5000 }
+  - echo: A docked keyboard covers the buttons, and Back closes it. Gboard's floating toolbar leaves them in view
+  - when: { hidden: { id: tabletop-commit-only } }
+    steps:
+      - tool: button
+        args:
+          button: back
+      - await: { visible: { id: tabletop-commit-only }, timeout: 5000 }
   - await: { visible: { id: tabletop-commit-only, disabled: false }, timeout: 5000 }
   - tap: { id: tabletop-commit-only }
   - await: { visible: { text: Commit 0 changes }, timeout: 15000 }

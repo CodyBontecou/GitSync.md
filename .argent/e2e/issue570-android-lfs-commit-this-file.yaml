@@ -1,0 +1,69 @@
+# Issue #570, Android, list and detail side by side (foldable inner display, small tablet): a Git LFS choice made
+# from "Commit this file" on a PDF stays with that PDF. After Choose files, deciding in Large files and going back,
+# Commit this file on README.md opens a sheet with only README.md ticked; the PDF's own commit then takes the PDF
+# and .gitattributes.
+# Prerequisites: the debug build (com.bontecou.syncmd.debug) installed, English locale. The debug-only fixture link
+# syncmd://qa-fixture/lfs-prompt?width=664 (debug/QaFixtures.kt) is state setup, not navigation. It skips onboarding,
+# seeds the sample vault and draws the app 664dp wide for this run, so a phone emulator is enough.
+# Side effects: replaces the debug app's sample workspace and stages files in it. Nothing is committed or pushed.
+# Coordinate exceptions: none.
+version: 3
+requires:
+  platform: android
+steps:
+  - launch: com.bontecou.syncmd.debug
+  - tool: open-url
+    args:
+      url: syncmd://qa-fixture/lfs-prompt?width=664
+  - await: { visible: { id: diff-open-editor }, timeout: 30000 }
+  - await: { idle: true }
+  - echo: Commit this file on the PDF asks; decide in Large files and go back
+  - tap: { id: "vault-change:papers/field-guide.pdf" }
+  - await: { visible: { id: pane-title, text: field-guide.pdf }, timeout: 10000 }
+  - await: { visible: { id: diff-open-editor, disabled: false }, timeout: 10000 }
+  - tap: { id: diff-open-editor }
+  - await: { visible: { id: editor-commit-file, disabled: false }, timeout: 10000 }
+  - tap: { id: editor-commit-file }
+  - await: { visible: { text: Choose files }, timeout: 15000 }
+  - tap: { text: Choose files }
+  - await: { visible: { id: lfs-track }, timeout: 15000 }
+  - await: { visible: { text: Track 2 files with LFS }, timeout: 5000 }
+  - tap: { id: lfs-track }
+  - await: { visible: { text: Apply tracking choice }, timeout: 10000 }
+  - tap: { text: Apply tracking choice }
+  - await: { hidden: { text: Apply tracking choice }, timeout: 10000 }
+  - await: { hidden: { id: lfs-select-papers/field-guide.pdf }, timeout: 15000 }
+  - tool: button
+    args:
+      button: back
+  - await: { visible: { id: "vault-change:.gitattributes" }, timeout: 15000 }
+  - await: { idle: true }
+  - echo: Commit this file on README.md opens a sheet with only README.md ticked
+  - tap: { id: "vault-change:README.md" }
+  - await: { visible: { id: pane-title, text: README.md }, timeout: 10000 }
+  - await: { visible: { id: diff-open-editor, disabled: false }, timeout: 10000 }
+  - tap: { id: diff-open-editor }
+  - await: { visible: { id: editor-commit-file, disabled: false }, timeout: 10000 }
+  - tap: { id: editor-commit-file }
+  - await: { visible: { text: Commit 1 file }, timeout: 15000 }
+  - await: { idle: true }
+  - assert: { hidden: { text: "Use Git LFS?" } }
+  - assert: { visible: { text: Commit 1 file } }
+  - assert: { visible: { text: .gitattributes, checked: false } }
+  - assert: { visible: { text: README.md, checked: true } }
+  - assert: { visible: { text: papers/field-guide.pdf, checked: false } }
+  - echo: The PDF's own commit takes the PDF and its rules
+  - tool: button
+    args:
+      button: back
+  - await: { hidden: { text: Commit 1 file }, timeout: 10000 }
+  - tap: { id: "vault-change:papers/field-guide.pdf" }
+  - await: { visible: { id: pane-title, text: field-guide.pdf }, timeout: 10000 }
+  - await: { visible: { id: diff-open-editor, disabled: false }, timeout: 10000 }
+  - tap: { id: diff-open-editor }
+  - await: { visible: { id: editor-commit-file, disabled: false }, timeout: 10000 }
+  - tap: { id: editor-commit-file }
+  - await: { visible: { text: Commit 2 files }, timeout: 15000 }
+  - await: { idle: true }
+  - assert: { visible: { text: .gitattributes, checked: true } }
+  - assert: { visible: { text: papers/field-guide.pdf, checked: true } }

@@ -181,6 +181,39 @@ class LfsPromptTest {
         assertFalse("guide.pdf" in staged())
     }
 
+    private fun commitThisFile(path: String) {
+        instrumentation.runOnMainSync { model.stageOnly(path) { open = true } }; idle(); compose.waitForIdle(); idle()
+    }
+
+    /** The tablet panes share one view model, so a choice made for one file must not reach another file's commit. */
+    @Test fun aChoiceFromCommitThisFileStaysWithThatFile() {
+        pdf(); open = false; show()
+        instrumentation.runOnMainSync { model.setRepositoryPath(root.path) }; idle()
+        commitThisFile("guide.pdf"); assertFalse(open)
+        instrumentation.runOnMainSync { model.chooseLfsFiles(model.lfsPrompt.value!!) }
+        // Still undecided: the other file's sheet doesn't ask about it.
+        commitThisFile("notes.md"); await("commit-sheet")
+        assertEquals(setOf("notes.md"), staged()); assertNull(model.lfsPrompt.value)
+        instrumentation.runOnMainSync { open = false }
+        runBlocking { LfsTracking().let { it.decide(it.plan(root.path), setOf("guide.pdf"), true) } }
+        commitThisFile("notes.md"); await("commit-sheet")
+        assertEquals(setOf("notes.md"), staged())
+        instrumentation.runOnMainSync { open = false }
+        // Its own commit takes the rules along.
+        commitThisFile("guide.pdf"); await("commit-sheet")
+        assertEquals(setOf("guide.pdf", ".gitattributes"), staged())
+        assertNotNull(LfsPointer.parse(index().getValue("guide.pdf")))
+    }
+
+    @Test fun aChoiceFromTheCommitSheetDoesNotJoinCommitThisFile() {
+        pdf(); show(); await("lfs-prompt")
+        compose.onNodeWithTag("lfs-prompt-choose").performClick()
+        compose.waitUntil(10_000) { !open }
+        runBlocking { LfsTracking().let { it.decide(it.plan(root.path), setOf("guide.pdf"), true) } }
+        commitThisFile("notes.md"); await("commit-sheet")
+        assertEquals(setOf("notes.md"), staged())
+    }
+
     @Test fun commitThisFileAndTheVaultSyncWaitForTheChoice() {
         pdf()
         Git.open(root).use { it.add().addFilepattern("notes.md").call() }
