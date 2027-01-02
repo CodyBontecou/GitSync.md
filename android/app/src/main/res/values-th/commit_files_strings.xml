@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="other">%1$d ไฟล์เปลี่ยนแปลง</item>
+    </plurals>
+    <string name="commit_files_from">จาก %1$s</string>
+    <string name="commit_files_loading">กำลังโหลดไฟล์ที่เปลี่ยนแปลง…</string>
+    <string name="commit_files_failed">ไม่สามารถโหลดไฟล์ที่เปลี่ยนแปลงได้</string>
+</resources>

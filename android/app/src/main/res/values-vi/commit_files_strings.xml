@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="other">%1$d tệp đã thay đổi</item>
+    </plurals>
+    <string name="commit_files_from">từ %1$s</string>
+    <string name="commit_files_loading">Đang tải các tệp đã thay đổi…</string>
+    <string name="commit_files_failed">Không thể tải các tệp đã thay đổi.</string>
+</resources>

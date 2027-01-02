@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="one">%1$d archivo cambiado</item>
+        <item quantity="many">%1$d archivos cambiados</item>
+        <item quantity="other">%1$d archivos cambiados</item>
+    </plurals>
+    <string name="commit_files_from">de %1$s</string>
+    <string name="commit_files_loading">Cargando archivos cambiados…</string>
+    <string name="commit_files_failed">No se pudieron cargar los archivos cambiados.</string>
+</resources>

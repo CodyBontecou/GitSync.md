@@ -79,6 +79,32 @@ object SampleQaFixtures {
         if (dirty) File(working, "README.md").appendText("\nUncommitted edit.\n")
     }
 
+    /**
+     * Issue #573: a commit that adds, edits, deletes and renames files (one with a non-ASCII name), then one
+     * that adds 400 notes.
+     */
+    fun commitFileChanges(working: File) = Git.open(working).use { git ->
+        fun commit(message: String) {
+            git.add().addFilepattern(".").call()
+            git.add().setUpdate(true).addFilepattern(".").call()
+            git.commit().setMessage(message).setAuthor("QA", "qa@example.invalid")
+                .setCommitter("QA", "qa@example.invalid").setSign(false).call()
+        }
+        File(working, "ideas").mkdirs()
+        File(working, "ideas/draft.md").writeText((1..20).joinToString("\n") { "Draft line $it" })
+        File(working, "old-inbox.md").writeText("# Old inbox\n")
+        commit("Start the ideas folder")
+        File(working, "projects").mkdirs()
+        check(File(working, "ideas/draft.md").renameTo(File(working, "projects/plan.md")))
+        check(File(working, "old-inbox.md").delete())
+        File(working, "README.md").appendText("\nReorganised.\n")
+        File(working, "ideas/café-日記.md").writeText("# Café\n")
+        commit("Reorganise notes\n\nMoved the draft into projects.")
+        File(working, "archive").mkdirs()
+        for (n in 1..400) File(working, "archive/note-%03d.md".format(n)).writeText("# Note $n\n")
+        commit("Import 400 notes")
+    }
+
     /** Issue #458: one local, unpushed commit that adds [name], so Push publishes exactly one commit. */
     fun commitLocalFile(working: File, name: String, text: String) {
         File(working, name).writeText(text)

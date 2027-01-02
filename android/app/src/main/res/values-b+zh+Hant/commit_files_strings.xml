@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="other">%1$d 個檔案已變更</item>
+    </plurals>
+    <string name="commit_files_from">來自 %1$s</string>
+    <string name="commit_files_loading">正在載入變更的檔案…</string>
+    <string name="commit_files_failed">無法載入變更的檔案。</string>
+</resources>

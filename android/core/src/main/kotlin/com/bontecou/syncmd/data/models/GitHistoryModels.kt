@@ -13,6 +13,13 @@ data class Commit(
     val parentHashes: List<String> = emptyList()
 )
 
+/** One file a commit changed, compared with its first parent. [oldPath] is set for renames and copies. */
+data class CommitFileChange(
+    val path: String,
+    val status: DiffStatus,
+    val oldPath: String? = null,
+)
+
 /**
  * Represents a git tag
  */
