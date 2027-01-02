@@ -1,0 +1,47 @@
+# First-run save-location step (issue #583). Expects: the step asks "Where do
+# your notes live?", offers "Choose Obsidian folder" and "Keep in GitSync.md"
+# with the Obsidian help line, and "Keep in GitSync.md" finishes the first run
+# on the empty Home.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR, English
+# locale. Nothing else: no account, network or purchase.
+# Side effects: `-UITestDestinationFixture first-run` resets the app's saved
+# sign-in, vaults, onboarding flags and default save location on every launch
+# and opens straight on the save-location step.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch on the first-run save-location step
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestDestinationFixture
+          - first-run
+          - -UITestFullAccess
+          - locked
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
+  - await: { visible: { id: setup.heading }, timeout: 20000 }
+  - await: { visible: { id: setup.hint } }
+  - await: { visible: { id: setup.chooseObsidianFolder } }
+  - await: { visible: { id: setup.keepInApp } }
+  - await: { visible: { id: setup.helpLine } }
+  - echo: Keep in GitSync.md finishes the first run on the empty Home
+  - tap: { id: setup.keepInApp }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector:
+        identifier: home.connectGitHub
+      timeoutMs: 15000
+  - await: { hidden: { id: setup.keepInApp } }

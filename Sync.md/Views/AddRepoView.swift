@@ -155,6 +155,12 @@ struct AddRepoView: View {
                    ProcessInfo.processInfo.arguments[i + 1] == "addRepo" {
                     showManualEntry = true
                 }
+                // Destination e2e: `-UITestOpen addRepoPicker` opens the GitHub picker.
+                if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-UITestOpen"),
+                   i + 1 < ProcessInfo.processInfo.arguments.count,
+                   ProcessInfo.processInfo.arguments[i + 1] == "addRepoPicker" {
+                    showRepoPicker = true
+                }
                 #endif
                 if deviceKey == nil { deviceKey = DeviceSSHKeyService.load() }
                 if authorName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -188,7 +194,13 @@ struct AddRepoView: View {
                 }
             }
             .fullScreenCover(item: $vaultCheck) { check in
-                VaultCheckView(preflight: check, destination: cloneDestination, clonesWhenReadyIfUnlocked: true) {
+                VaultCheckView(
+                    preflight: check,
+                    destination: CloneDestination.classify(parent: customVaultURL),
+                    destinationPath: cloneDestination,
+                    onChangeLocation: { url in changeCloneLocation(to: url) },
+                    clonesWhenReadyIfUnlocked: true
+                ) {
                     performAddAndClone(identifier: selectedRepoURL.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), checkedBranch: check.resolvedBranch)
                 }
             }
@@ -412,7 +424,7 @@ struct AddRepoView: View {
         }
         .buttonStyle(.plain)
         .padding(.horizontal, Tide.gutter)
-        .accessibilityIdentifier("addRepository.pickFromGitHub")
+        .e2eIdentifier("addRepository.pickFromGitHub")
     }
 
     private var gitHubRepoSummary: String {
@@ -437,7 +449,7 @@ struct AddRepoView: View {
                 .onSubmit { usePastedURL() }
                 .addVaultFieldChrome(focused: pastedURLFocused)
                 .accessibilityLabel(String(localized: "Repository URL"))
-                .accessibilityIdentifier("addRepository.url")
+                .e2eIdentifier("addRepository.url")
 
             Button {
                 usePastedURL()
@@ -580,6 +592,7 @@ struct AddRepoView: View {
                 .addVaultFieldChrome(focused: remoteURLFocused)
                 .padding(.horizontal, Tide.gutter)
                 .accessibilityLabel(String(localized: "Repository URL"))
+                .e2eIdentifier("addRepository.remoteURL")
                 .onChange(of: selectedRepoURL) { _, newValue in
                     if let parsed = GitRemoteURL.parse(newValue) {
                         applyDefaultFolderName(parsed.repoName)
@@ -1085,15 +1098,12 @@ struct AddRepoView: View {
         ) {
             addAndClone()
         }
-        .accessibilityIdentifier("addRepository.addAndClone")
+        .e2eIdentifier("addRepository.addAndClone")
     }
 
     /// "Files › On My iPhone › GitSync.md › notes".
     private var cloneDestination: String {
-        let parent = customVaultURL.map { "Files › \(RepoDiscoveryView.friendlyLocation(for: $0))" }
-            ?? String(localized: "Files › On My iPhone › GitSync.md").forThisDevice
-        let folder = vaultName.trimmingCharacters(in: .whitespacesAndNewlines)
-        return "\(parent) › \(folder.isEmpty ? "vault" : folder)"
+        CloneDestination.classify(parent: customVaultURL).path(folderName: effectiveFolderName)
     }
 
     private func requireUnlock(
@@ -1396,13 +1406,32 @@ struct AddRepoView: View {
     }
 
     private func handleFolderSelection(_ url: URL) {
-        guard url.startAccessingSecurityScopedResource() else { return }
+        _ = saveCloneLocation(url)
+    }
+
+    /// Saves access to `url` as this clone's parent folder. Returns `false`
+    /// and leaves the current location alone when that isn't possible.
+    private func saveCloneLocation(_ url: URL) -> Bool {
+        guard url.startAccessingSecurityScopedResource() else { return false }
         guard let bookmark = try? url.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil) else {
             url.stopAccessingSecurityScopedResource()
-            return
+            return false
         }
         url.stopAccessingSecurityScopedResource()
         customVaultBookmarkData = bookmark
         customVaultURL = url
+        return true
+    }
+
+    /// "Change" in the vault check: changes only this clone, keeps the repo
+    /// check, and never points the clone at a folder that already exists.
+    private func changeCloneLocation(to url: URL) -> String? {
+        guard saveCloneLocation(url) else {
+            return String(localized: "GitSync.md couldn’t save access to that folder. Your clone location is unchanged.")
+        }
+        if isFolderNameTaken(effectiveFolderName) {
+            vaultName = VaultFolderName.unique(effectiveFolderName, isTaken: isFolderNameTaken)
+        }
+        return nil
     }
 }

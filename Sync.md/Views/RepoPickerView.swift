@@ -174,12 +174,19 @@ struct RepoPickerView: View {
             .fullScreenCover(item: $vaultCheck) { check in
                 VaultCheckView(
                     preflight: check,
-                    destination: vaultCheckRepo.map { repo in
-                        destinationLabel(folderName: Self.availableFolderName(
-                            repo.name,
-                            in: state.resolvedDefaultSaveURL ?? AppState.appDocumentsDirectory
-                        ))
-                    } ?? "",
+                    destination: CloneDestination.classify(parent: state.resolvedDefaultSaveURL),
+                    destinationPath: destinationLabel(folderName: Self.availableFolderName(
+                        check.target.name,
+                        in: state.resolvedDefaultSaveURL ?? AppState.appDocumentsDirectory
+                    )),
+                    onChangeLocation: { url in
+                        // The choice becomes the default save location; the
+                        // folder name is recomputed from the new parent on
+                        // the next render and again when cloning.
+                        state.setDefaultSaveLocation(url)
+                            ? nil
+                            : String(localized: "GitSync.md couldn’t save access to that folder. Your clone location is unchanged.")
+                    },
                     onCustomize: vaultCheckRepo.map { repo in
                         {
                             vaultCheck = nil
@@ -355,6 +362,15 @@ struct RepoPickerView: View {
         }
     }
 
+    /// DEBUG e2e: show the vault check even when unlocked (no purchase needed).
+    private var alwaysShowsVaultCheck: Bool {
+        #if DEBUG
+        UITestDestinationFixture.alwaysShowsVaultCheck
+        #else
+        false
+        #endif
+    }
+
     /// `emphasized` rows (notes-like repos) get the filled ink Clone pill.
     private func repoRow(_ repo: GitHubRepo, isAdded: Bool, emphasized: Bool = false) -> some View {
         let isCloningThis = cloning?.name == repo.name && cloning?.finished == false
@@ -363,7 +379,7 @@ struct RepoPickerView: View {
             // send it through the form instead of cloning inline.
             if isAdded {
                 customize(repo)
-            } else if unlock.isUnlocked {
+            } else if unlock.isUnlocked && !alwaysShowsVaultCheck {
                 cloneDirectly(repo)
             } else {
                 checkThenClone(repo)
@@ -412,6 +428,7 @@ struct RepoPickerView: View {
         }
         .buttonStyle(.plain)
         .disabled(isCloneBlocked)
+        .e2eIdentifier("repoPicker.repo.\(repo.name)")
         .contextMenu {
             Button {
                 customize(repo)
@@ -563,9 +580,7 @@ struct RepoPickerView: View {
     }
 
     private func destinationLabel(folderName: String) -> String {
-        let destinationParent = state.resolvedDefaultSaveURL.map { "Files › \(RepoDiscoveryView.friendlyLocation(for: $0))" }
-            ?? String(localized: "Files › On My iPhone › GitSync.md").forThisDevice
-        return "\(destinationParent) › \(folderName)"
+        CloneDestination.classify(parent: state.resolvedDefaultSaveURL).path(folderName: folderName)
     }
 
     /// Clones `repo` right here: GitHub sign-in, default branch, default save
@@ -647,14 +662,7 @@ struct RepoPickerView: View {
     /// `name`, or `name-2`, `name-3`… when a folder already uses it. Cloning
     /// replaces its target folder, so never point it at existing files.
     private static func availableFolderName(_ name: String, in parent: URL) -> String {
-        let fm = FileManager.default
-        var candidate = name
-        var suffix = 2
-        while fm.fileExists(atPath: parent.appendingPathComponent(candidate).path) {
-            candidate = "\(name)-\(suffix)"
-            suffix += 1
-        }
-        return candidate
+        CloneDestination.availableFolderName(name, in: parent)
     }
 
     nonisolated private static func directorySize(_ url: URL) -> Int64 {

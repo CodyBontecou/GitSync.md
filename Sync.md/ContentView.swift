@@ -7,12 +7,25 @@ struct ContentView: View {
     @Environment(\.requestReview) private var requestReview
     @State private var showContent = true
 
+    /// DEBUG e2e: open on the save-location step (see `UITestDestinationFixture`).
+    private var isDestinationFirstRunFixture: Bool {
+        #if DEBUG
+        UITestDestinationFixture.mode == "first-run"
+        #else
+        false
+        #endif
+    }
+
     var body: some View {
         @Bindable var state = state
 
         Group {
             if state.hasCompletedOnboarding || !state.repos.isEmpty {
                 RepoListView()
+            } else if isDestinationFirstRunFixture {
+                #if DEBUG
+                SetupView(startAtSaveLocation: true, completedSignIn: .noGitHub)
+                #endif
             } else {
                 // First run: the slides, optional soft paywall, and the
                 // sign-in step all live inside OnboardingView as one paged

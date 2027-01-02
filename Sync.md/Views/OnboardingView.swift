@@ -192,7 +192,7 @@ struct OnboardingView: View {
             }
             .buttonStyle(.plain)
             .disabled(isSigningIn)
-            .accessibilityIdentifier("onboarding.otherWays")
+            .e2eIdentifier("onboarding.otherWays")
 
             if showsDemoMode {
                 Button {
@@ -207,7 +207,7 @@ struct OnboardingView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(isSigningIn)
-                .accessibilityIdentifier("onboarding.demo")
+                .e2eIdentifier("onboarding.demo")
             }
         }
     }
@@ -353,7 +353,7 @@ struct OnboardingSetupCountsConsent: View {
                 .contentShape(Rectangle().inset(by: -10))
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier(id)
+        .e2eIdentifier(id)
     }
 }
 

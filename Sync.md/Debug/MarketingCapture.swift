@@ -75,6 +75,7 @@ enum MarketingCapture {
             || isActive || isFileBrowserUITestActive
             || isUITestCloneFixtureActive || isUITestConflictFixtureActive
             || gitToolsUITestScenario != nil || isObsidianConnectFixtureActive
+            || UITestDestinationFixture.isActive
     }
 
     private static func value(for key: String) -> String? {
@@ -340,6 +341,10 @@ enum MarketingDemoSeeder {
         // UI-test local-git fixture modes (Issue #19 clone-flow and
         // conflict-resolver slices). These build REAL on-disk git fixtures and
         // replace the marketing demo state entirely.
+        if UITestDestinationFixture.isActive {
+            UITestDestinationFixture.seed(into: state)
+            return
+        }
         if MarketingCapture.isUITestCloneFixtureActive {
             seedUITestCloneFixture(into: state)
             return

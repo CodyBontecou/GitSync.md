@@ -673,7 +673,7 @@ final class SyncMDUITests: XCTestCase {
     /// Issue #19 slice: every onboarding page's key controls (forward action,
     /// skip escape hatch, page copy) are discoverable as accessibility
     /// elements by label — not by visual position — and completing the flow
-    /// (Continue without GitHub → Skip for Now) lands in the repo list.
+    /// (Continue without GitHub → Keep in GitSync.md) lands in the repo list.
     func testOnboardingProgressionExposesPageControlsAndLandsInRepoList() {
         let app = XCUIApplication()
         app.launchArguments = [
@@ -716,14 +716,14 @@ final class SyncMDUITests: XCTestCase {
         continueWithout.tap()
 
         // Save-location step: both controls discoverable before finishing.
-        let skipForNow = button(app, labels: ["Skip for Now", "SKIP FOR NOW"])
+        let skipForNow = button(app, labels: ["Keep in GitSync.md", "KEEP IN GITSYNC.MD"])
         XCTAssertTrue(
             skipForNow.waitForExistence(timeout: 8),
-            "Save-location step should expose its Skip for Now control"
+            "Save-location step should expose its Keep in GitSync.md control"
         )
         XCTAssertTrue(
-            button(app, labels: ["Choose Location", "CHOOSE LOCATION"]).exists,
-            "Save-location step should expose its Choose Location control"
+            button(app, labels: ["Choose Obsidian folder", "CHOOSE OBSIDIAN FOLDER"]).exists,
+            "Save-location step should expose its Choose Obsidian folder control"
         )
         skipForNow.tap()
 
@@ -2289,7 +2289,7 @@ final class SyncMDUITests: XCTestCase {
             continueWithout.tap()
         }
         // Setup flow's second step: default save location.
-        let skipLocation = button(app, labels: ["Skip for Now", "SKIP FOR NOW"])
+        let skipLocation = button(app, labels: ["Keep in GitSync.md", "KEEP IN GITSYNC.MD"])
         if skipLocation.waitForExistence(timeout: 8) {
             for _ in 0..<4 where !skipLocation.isHittable { app.swipeUp() }
             skipLocation.tap()

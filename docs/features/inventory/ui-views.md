@@ -82,7 +82,7 @@ Note: OnboardingView is also re-presented full-screen from AppSettingsView → "
 ### 3.4 Default save location step (post-auth)
 - Hero "DEFAULT SAVE LOCATION".
 - "Choose Location" → system folder picker (fileImporter); selected folder card with name + full path and "x" clear button; info row explaining default "Files › On My iPhone › GitSync.md".
-- "Continue →"/"Skip for Now" → `finishOnboarding()` (stores via `state.setDefaultSaveLocation(url)`, sets `hasCompletedOnboarding`, analytics with `.customFolder` vs `.defaultAppFolder`).
+- "Continue"/"Keep in GitSync.md" → `finishOnboarding()` (stores via `state.setDefaultSaveLocation(url)`, sets `hasCompletedOnboarding`, analytics with `.customFolder` vs `.defaultAppFolder`).
 
 ### 3.5 Error alert
 - Binds `state.showError`/`state.lastError`.

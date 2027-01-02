@@ -1,0 +1,104 @@
+# Destination screens at the largest text size (issue #583). Expects: at the
+# largest Dynamic Type size, the first-run save-location step and the vault
+# check's "Clones to" card stay usable with a very long folder path: Choose
+# Obsidian folder, Keep in GitSync.md, Continue, Change and the clone button
+# can all be reached, and they are exposed to VoiceOver as labelled buttons
+# (the accessibility tree the checks read is what VoiceOver reads; the e2e
+# runner can't switch VoiceOver itself).
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR, English
+# locale. No network, account or purchase.
+# Side effects: `-UITestDestinationFixture` resets the app's saved sign-in,
+# vaults and default save location on every launch. `-UITestPickFolder long`
+# answers the folder picker with a sample folder, with a very long name, that
+# it creates in the app's own container. `-UITestVaultCheckAlways` shows the
+# vault check although the app is unlocked. The picker slice signs in with a
+# placeholder token and lists one sample repo backed by a local bare repository.
+version: 3
+requires:
+  platform: ios
+steps:
+  - echo: First run at the largest text size
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestDestinationFixture
+          - first-run
+          - -UITestPickFolder
+          - long
+          - -UITestFullAccess
+          - locked
+          - -UIPreferredContentSizeCategoryName
+          - UICTContentSizeCategoryAccessibilityXXXL
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
+  - await: { visible: { id: setup.heading }, timeout: 20000 }
+  - scroll-to: { target: { id: setup.chooseObsidianFolder } }
+  - await: { visible: { id: setup.chooseObsidianFolder } }
+  - scroll-to: { target: { id: setup.keepInApp } }
+  - await: { visible: { id: setup.keepInApp } }
+  - scroll-to: { target: { id: setup.chooseObsidianFolder } }
+  - echo: Pick the long folder; its path wraps and Continue stays reachable
+  - tap: { id: setup.chooseObsidianFolder }
+  - scroll-to: { target: { id: setup.continue } }
+  - await: { visible: { id: setup.destinationLabel } }
+  - assert: { visible: { id: setup.continue } }
+  - echo: Vault check at the largest text size, with the long folder as the destination
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestDestinationFixture
+          - picker
+          - -UITestFullAccess
+          - unlocked
+          - -UITestVaultCheckAlways
+          - -UITestPickFolder
+          - long
+          - -UITestOpen
+          - addRepoPicker
+          - -UIPreferredContentSizeCategoryName
+          - UICTContentSizeCategoryAccessibilityXXXL
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
+  - await: { visible: { id: "repoPicker.repo.fixture-notes" }, timeout: 20000 }
+  - tap: { id: "repoPicker.repo.fixture-notes" }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.clone
+      expectedText: Clone vault
+      textMatch: contains
+      timeoutMs: 20000
+  - scroll-to: { target: { id: vaultCheck.changeLocation }, from: { x: 0.5, y: 0.6 } }
+  - await: { visible: { id: vaultCheck.changeLocation }, timeout: 20000 }
+  - tap: { id: vaultCheck.changeLocation }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.destination
+      expectedText: "wrap-at-the-largest-text-size › fixture-notes"
+      textMatch: contains
+      timeoutMs: 10000
+  - assert: { visible: { id: vaultCheck.changeLocation } }
+  - assert: { visible: { id: vaultCheck.clone } }

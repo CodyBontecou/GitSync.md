@@ -1,19 +1,15 @@
 # Opt-in region: nothing is shared until the user taps Allow on the welcome prompt; Settings then shows the switch on and turns it off.
 #
 # Prerequisites: DEBUG build of Sync.md (bontecou.Sync-md) installed on an iOS
-# simulator, English locale. Recorded on the pool sim Vox-iPhoneSE3 (iPhone SE
-# 3rd gen); the coordinate taps assume that screen size.
-# The launch args -SignedOutUITest (reset sign-in and onboarding) and
+# simulator, English locale. # The launch args -SignedOutUITest (reset sign-in and onboarding) and
 # -UITEST_ANALYTICS_REGION opt-in (force the region rule, in-memory consent
 # store) are DEBUG-only. DEBUG builds never POST; milestones only go to
 # os.Logger (subsystem bontecou.Sync-md, category AppMilestones).
 # Side effects: resets the app's sign-in/onboarding state and finishes
 # onboarding without GitHub. No network calls, no repositories created.
-# Coordinate exceptions: SwiftUI accessibility ids are not in the e2e runner's
-# native tree on the iOS simulator, so waits stay raw `tool: await-ui-element`
-# steps and taps use frame centres from `describe` (same convention as
-# onboarding-demo-connect-and-free-discovery.yaml).
-version: 2
+# Taps resolve `.e2eIdentifier` ids (see CLAUDE.md); waits on SwiftUI text stay
+# raw `tool: await-ui-element` steps.
+version: 3
 requires:
   platform: ios
 steps:
@@ -33,10 +29,8 @@ steps:
         identifier: onboarding.analytics.prompt
       timeoutMs: 15000
   - echo: Tap Allow. Expect the prompt to go away
-  # Coordinate tap: frame centre of onboarding.analytics.allow.
   - tap:
-      x: 0.886
-      y: 0.957
+      id: onboarding.analytics.allow
   - tool: await-ui-element
     args:
       condition: hidden
@@ -44,11 +38,8 @@ steps:
         identifier: onboarding.analytics.prompt
       timeoutMs: 5000
   - echo: Tap SSH, token or another host. Expect the other-ways screen
-  # Coordinate tap: frame centre of onboarding.otherWays. The consent row is
-  # gone after Allow, so the buttons sit lower than on the opt-out screen.
   - tap:
-      x: 0.5
-      y: 0.855
+      id: onboarding.otherWays
   - tool: await-ui-element
     args:
       condition: visible
@@ -56,21 +47,17 @@ steps:
         text: Continue without GitHub
       timeoutMs: 10000
   - echo: On other ways. Tap Continue without GitHub. Expect the save-location step
-  # Coordinate tap: frame centre of "Continue without GitHub" (button has no id).
   - tap:
-      x: 0.5
-      y: 0.615
+      id: setup.continueWithoutGitHub
   - tool: await-ui-element
     args:
       condition: visible
       selector:
-        text: Skip for Now
+        text: Keep in GitSync.md
       timeoutMs: 10000
-  - echo: On save location. Tap Skip for Now. Expect the empty Home
-  # Coordinate tap: frame centre of "Skip for Now" (button has no id).
+  - echo: On save location. Tap Keep in GitSync.md. Expect the empty Home
   - tap:
-      x: 0.5
-      y: 0.708
+      id: setup.keepInApp
   - tool: await-ui-element
     args:
       condition: visible
@@ -78,10 +65,8 @@ steps:
         identifier: home.appSettings
       timeoutMs: 10000
   - echo: Empty Home. Open App Settings
-  # Coordinate tap: frame centre of home.appSettings (toolbar gear).
   - tap:
-      x: 0.889
-      y: 0.063
+      id: home.appSettings
   - tool: await-ui-element
     args:
       condition: visible
@@ -117,11 +102,9 @@ steps:
       expectedText: identifiers. 1
       timeoutMs: 5000
   - echo: Turn sharing off. Expect switch value 0 (unsent queue deleted)
-  # Coordinate tap: the switch inside settings.analytics.toggle with Settings
-  # scrolled to the bottom (row frame 0.091,0.564,0.819,0.083 on iPhone SE 3rd gen).
   - tap:
-      x: 0.83
-      y: 0.605
+      role: Switch
+      checked: true
   - tool: await-ui-element
     args:
       condition: text

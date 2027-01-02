@@ -17193,3 +17193,96 @@ private final class LockedBox<T>: @unchecked Sendable {
     var value: T { lock.lock(); defer { lock.unlock() }; return storage }
     func mutate(_ body: (inout T) -> Void) { lock.lock(); body(&storage); lock.unlock() }
 }
+
+// MARK: - Clone destination (Obsidian's folder vs GitSync.md's)
+
+final class CloneDestinationTests: XCTestCase {
+    private var root: URL!
+
+    override func setUpWithError() throws {
+        root = FileManager.default.temporaryDirectory
+            .appendingPathComponent("CloneDestinationTests-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+    }
+
+    override func tearDownWithError() throws {
+        try? FileManager.default.removeItem(at: root)
+    }
+
+    private func makeFolder(_ components: String...) throws -> URL {
+        let url = components.reduce(root) { $0.appendingPathComponent($1, isDirectory: true) }
+        try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }
+
+    func testRepoNamedObsidianInAppFolderIsStillAppFolder() {
+        // Only the parent folder counts, never the repo name.
+        let destination = CloneDestination.classify(parent: nil)
+        XCTAssertEqual(destination.kind, .appFolder)
+        XCTAssertEqual(destination.label, String(localized: "On My iPhone › GitSync.md").forThisDevice)
+        XCTAssertEqual(destination.path(folderName: "obsidian-notes").hasSuffix("› obsidian-notes"), true)
+    }
+
+    func testObsidianICloudPathIsObsidian() throws {
+        let parent = try makeFolder("Mobile Documents", "iCloud~md~obsidian", "Documents")
+        let destination = CloneDestination.classify(parent: parent)
+        XCTAssertEqual(destination.kind, .obsidian)
+        XCTAssertEqual(destination.label, "iCloud Drive › Obsidian")
+    }
+
+    func testParentWithChildVaultIsObsidian() throws {
+        let parent = try makeFolder("Documents")
+        _ = try makeFolder("Documents", "Existing Vault", ".obsidian")
+        let destination = CloneDestination.classify(parent: parent)
+        XCTAssertEqual(destination.kind, .obsidian)
+        XCTAssertEqual(destination.label, String(localized: "On My iPhone › Obsidian").forThisDevice)
+    }
+
+    func testFolderNamedObsidianIsObsidian() throws {
+        let parent = try makeFolder("Obsidian")
+        XCTAssertEqual(CloneDestination.classify(parent: parent).kind, .obsidian)
+    }
+
+    func testUnknownDocumentsFolderIsOtherAndNeverGuessed() throws {
+        let parent = try makeFolder("Documents")
+        _ = try makeFolder("Documents", "plain-notes")
+        let destination = CloneDestination.classify(parent: parent)
+        XCTAssertEqual(destination.kind, .other)
+        XCTAssertEqual(destination.label, CloneDestination.filesName(of: parent))
+    }
+
+    func testChoosingAVaultFolderItselfIsDetected() throws {
+        let vault = try makeFolder("My Vault")
+        XCTAssertFalse(CloneDestination.isVaultFolder(vault))
+        _ = try makeFolder("My Vault", ".obsidian")
+        XCTAssertTrue(CloneDestination.isVaultFolder(vault))
+        // The folder that holds vaults is not itself a vault.
+        XCTAssertFalse(CloneDestination.isVaultFolder(root))
+    }
+
+    func testChangingDestinationUpdatesLabelAndCloneTargetAndAvoidsClashes() throws {
+        let first = try makeFolder("First")
+        let second = try makeFolder("Obsidian")
+        _ = try makeFolder("First", "notes")
+
+        // In "First" the name is taken, so the clone target moves to notes-2.
+        var destination = CloneDestination.classify(parent: first)
+        var folderName = CloneDestination.availableFolderName("notes", in: first)
+        XCTAssertEqual(destination.kind, .other)
+        XCTAssertEqual(folderName, "notes-2")
+        XCTAssertTrue(destination.path(folderName: folderName).hasSuffix("› notes-2"))
+
+        // Changing to Obsidian's folder updates both together; "notes" is free there.
+        destination = CloneDestination.classify(parent: second)
+        folderName = CloneDestination.availableFolderName("notes", in: second)
+        XCTAssertEqual(destination.kind, .obsidian)
+        XCTAssertEqual(folderName, "notes")
+        XCTAssertEqual(destination.path(folderName: folderName),
+                       "Files › \(destination.label) › notes")
+
+        // An existing folder is never the target.
+        _ = try makeFolder("Obsidian", "notes")
+        _ = try makeFolder("Obsidian", "notes-2")
+        XCTAssertEqual(CloneDestination.availableFolderName("notes", in: second), "notes-3")
+    }
+}

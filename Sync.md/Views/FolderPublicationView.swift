@@ -153,7 +153,7 @@ struct FolderPublicationView: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(String(localized: "Close"))
-                .accessibilityIdentifier("folderPublication.close")
+                .e2eIdentifier("folderPublication.close")
                 .padding(.leading, 8)
             }
 

@@ -37,6 +37,10 @@ struct SetupView: View {
     @State private var showSaveLocationStep = false
     @State private var showFolderPicker = false
     @State private var selectedFolderURL: URL? = nil
+    /// A picked folder that is itself a vault, waiting for "Choose again" or
+    /// "Use anyway".
+    @State private var pickedVaultFolderURL: URL? = nil
+    @State private var saveLocationError: String? = nil
 
     // Setup counts (docs/analytics/app-milestones.md)
     @State private var completedSignIn: AppMilestoneSignInRoute? = nil
@@ -81,16 +85,8 @@ struct SetupView: View {
             } message: {
                 Text(state.lastError ?? String(localized: "Unknown error"))
             }
-            .fileImporter(
-                isPresented: $showFolderPicker,
-                allowedContentTypes: [.folder],
-                allowsMultipleSelection: false
-            ) { result in
-                if case .success(let urls) = result, let url = urls.first {
-                    withAnimation(.easeInOut(duration: 0.2)) {
-                        selectedFolderURL = url
-                    }
-                }
+            .folderPicker(isPresented: $showFolderPicker) { url in
+                handlePickedFolder(url)
             }
             .onAppear {
                 milestones.recordStep(showSaveLocationStep ? .saveLocation : .otherWays)
@@ -152,6 +148,7 @@ struct SetupView: View {
                 completedSignIn = .noGitHub
                 presentSaveLocationStep()
             }
+            .e2eIdentifier("setup.continueWithoutGitHub")
 
             Text(String(localized: "Without GitHub: SSH, HTTPS tokens, any host, or local folders."))
                 .font(TideFont.sans(13, relativeTo: .footnote))
@@ -263,10 +260,28 @@ struct SetupView: View {
         }
     }
 
+    /// A folder that holds `.obsidian` is a vault, not the folder vaults live
+    /// in: explain that instead of silently accepting it.
+    private func handlePickedFolder(_ url: URL) {
+        saveLocationError = nil
+        withAnimation(.easeInOut(duration: 0.2)) {
+            if CloneDestination.isVaultFolder(url) {
+                pickedVaultFolderURL = url
+            } else {
+                pickedVaultFolderURL = nil
+                selectedFolderURL = url
+            }
+        }
+    }
+
     private func finishOnboarding() {
         if let url = selectedFolderURL {
+            guard state.setDefaultSaveLocation(url) else {
+                saveLocationError = String(localized: "GitSync.md couldn’t save access to this folder. Choose it again, or keep notes in GitSync.md.")
+                selectedFolderURL = nil
+                return
+            }
             milestones.record(.saveLocation, "custom")
-            state.setDefaultSaveLocation(url)
         } else {
             milestones.record(.saveLocation, "default")
         }
@@ -298,78 +313,162 @@ struct SetupView: View {
             .padding(.top, 60)
 
             AddVaultHeadline(
-                title: String(localized: "Default save"),
-                muted: String(localized: "location."),
-                subtitle: String(localized: "Choose where new repositories are saved."),
+                title: String(localized: "Where do your notes live?"),
+                subtitle: String(localized: "Using Obsidian? Choose its folder so your vault shows up there."),
                 size: 38
             )
+            .e2eIdentifier("setup.heading")
             .padding(.top, 18)
 
-            // Selected location
-            Group {
-                if let url = selectedFolderURL {
-                    AddVaultCard {
-                        HStack(spacing: 14) {
-                            AddVaultIconTile(systemImage: "folder", size: 40)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(url.lastPathComponent)
-                                    .font(TideFont.sans(16, .semibold, relativeTo: .body))
-                                    .foregroundStyle(Tide.ink)
-                                    .lineLimit(1)
-                                Text(url.path)
-                                    .font(TideFont.mono(11))
-                                    .foregroundStyle(Tide.inkFaint)
-                                    .lineLimit(1)
-                                    .truncationMode(.middle)
-                            }
-                            Spacer(minLength: 8)
-                            Button {
-                                withAnimation(.easeInOut(duration: 0.2)) { selectedFolderURL = nil }
-                            } label: {
-                                Image(systemName: "xmark")
-                                    .font(.system(size: 13, weight: .semibold))
-                                    .foregroundStyle(Tide.inkMid)
-                                    // Icon-only clear affordance: 44x44pt hit target.
-                                    .frame(width: 44, height: 44)
-                                    .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(String(localized: "Use Default Location"))
-                        }
-                        .padding(.vertical, 12)
-                    }
-                    .transition(.scale.combined(with: .opacity))
-                } else {
-                    AddVaultCard {
-                        HStack(spacing: 14) {
-                            AddVaultIconTile(systemImage: "iphone", size: 40)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(String(localized: "On My iPhone").forThisDevice)
-                                    .font(TideFont.sans(16, .semibold, relativeTo: .body))
-                                    .foregroundStyle(Tide.ink)
-                                Text(String(localized: "Without a default, repos save to Files › On My iPhone › GitSync.md").forThisDevice)
-                                    .font(TideFont.sans(13, relativeTo: .footnote))
-                                    .foregroundStyle(Tide.inkFaint)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            Spacer(minLength: 0)
-                        }
-                        .padding(.vertical, 14)
-                    }
-                }
+            saveLocationBody
+                .padding(.top, 24)
+        }
+    }
+
+    @ViewBuilder private var saveLocationBody: some View {
+        if let vaultURL = pickedVaultFolderURL {
+            vaultFolderPickedBody(vaultURL)
+        } else if let url = selectedFolderURL {
+            pickedFolderBody(url)
+        } else {
+            noFolderBody
+        }
+    }
+
+    private var noFolderBody: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(String(localized: "On My iPhone › Obsidian. Pick the Obsidian folder itself, not a vault inside it.").forThisDevice)
+                .font(TideFont.sans(13, relativeTo: .footnote))
+                .foregroundStyle(Tide.inkMid)
+                .fixedSize(horizontal: false, vertical: true)
+                .e2eIdentifier("setup.hint")
+                .padding(.horizontal, Tide.gutter)
+
+            if let saveLocationError {
+                TideInlineWarning(text: saveLocationError)
+                    .padding(.horizontal, Tide.gutter)
+                    .padding(.top, 10)
             }
-            .padding(.top, 24)
 
             VStack(spacing: 10) {
                 BPrimaryButton(
-                    title: selectedFolderURL != nil ? String(localized: "Change Location") : String(localized: "Choose Location"),
+                    title: String(localized: "Choose Obsidian folder"),
                     icon: "folder.badge.plus"
                 ) { showFolderPicker = true }
+                .e2eIdentifier("setup.chooseObsidianFolder")
 
+                keepInAppButton
+            }
+            .padding(.horizontal, Tide.gutter)
+            .padding(.top, 14)
+
+            Text(String(localized: "No Obsidian folder? Open Obsidian, create a vault with iCloud off, then come back."))
+                .font(TideFont.sans(13, relativeTo: .footnote))
+                .foregroundStyle(Tide.inkFaint)
+                .fixedSize(horizontal: false, vertical: true)
+                .e2eIdentifier("setup.helpLine")
+                .padding(.horizontal, Tide.gutter)
+                .padding(.top, 14)
+        }
+    }
+
+    private var keepInAppButton: some View {
+        Button {
+            finishOnboarding()
+        } label: {
+            Text(String(localized: "Keep in GitSync.md"))
+                .font(TideFont.sans(15, .medium, relativeTo: .body))
+                .foregroundStyle(Tide.ink)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(Capsule().strokeBorder(Color.brutalBorderSoft, lineWidth: 1))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .e2eIdentifier("setup.keepInApp")
+    }
+
+    private func pickedFolderBody(_ url: URL) -> some View {
+        let destination = CloneDestination.classify(parent: url)
+        return VStack(alignment: .leading, spacing: 0) {
+            AddVaultCard {
+                HStack(spacing: 14) {
+                    AddVaultIconTile(systemImage: "folder", size: 40)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(verbatim: destination.label)
+                            .font(TideFont.sans(16, .semibold, relativeTo: .body))
+                            .foregroundStyle(Tide.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .e2eIdentifier("setup.destinationLabel")
+                        Text(verbatim: url.path)
+                            .font(TideFont.mono(11))
+                            .foregroundStyle(Tide.inkFaint)
+                            .lineLimit(2)
+                            .truncationMode(.middle)
+                        if destination.kind == .obsidian {
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 12, weight: .bold))
+                                    .foregroundStyle(Tide.synced)
+                                    .accessibilityHidden(true)
+                                Text(String(localized: "Your vaults will show up in Obsidian."))
+                                    .font(TideFont.sans(13, .medium, relativeTo: .footnote))
+                                    .foregroundStyle(Tide.ink)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .padding(.top, 2)
+                            .e2eIdentifier("setup.obsidianConfirmation")
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.vertical, 14)
+                .accessibilityElement(children: .combine)
+            }
+
+            VStack(spacing: 10) {
+                BPrimaryButton(title: String(localized: "Continue")) { finishOnboarding() }
+                    .e2eIdentifier("setup.continue")
+                chooseAgainButton
+            }
+            .padding(.horizontal, Tide.gutter)
+            .padding(.top, 24)
+        }
+    }
+
+    private func vaultFolderPickedBody(_ url: URL) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            AddVaultCard {
+                HStack(alignment: .top, spacing: 14) {
+                    AddVaultIconTile(systemImage: "exclamationmark.circle", size: 40)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(String(localized: "“\(url.lastPathComponent)” is a vault, not Obsidian’s folder."))
+                            .font(TideFont.sans(16, .semibold, relativeTo: .body))
+                            .foregroundStyle(Tide.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .e2eIdentifier("setup.vaultExplanation")
+                        Text(String(localized: "It already holds an .obsidian folder. Obsidian lists vaults that sit inside its own folder, so choose that folder instead."))
+                            .font(TideFont.sans(13, relativeTo: .footnote))
+                            .foregroundStyle(Tide.inkMid)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.vertical, 14)
+                .accessibilityElement(children: .combine)
+            }
+
+            VStack(spacing: 10) {
+                BPrimaryButton(title: String(localized: "Choose again")) {
+                    showFolderPicker = true
+                }
+                .e2eIdentifier("setup.chooseAgain")
                 Button {
-                    finishOnboarding()
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        selectedFolderURL = url
+                        pickedVaultFolderURL = nil
+                    }
                 } label: {
-                    Text(selectedFolderURL != nil ? String(localized: "Continue") : String(localized: "Skip for Now"))
+                    Text(String(localized: "Use anyway"))
                         .font(TideFont.sans(15, .medium, relativeTo: .body))
                         .foregroundStyle(Tide.ink)
                         .frame(maxWidth: .infinity, minHeight: 54)
@@ -377,9 +476,25 @@ struct SetupView: View {
                         .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .e2eIdentifier("setup.useAnyway")
             }
             .padding(.horizontal, Tide.gutter)
             .padding(.top, 24)
         }
+    }
+
+    private var chooseAgainButton: some View {
+        Button {
+            showFolderPicker = true
+        } label: {
+            Text(String(localized: "Choose again"))
+                .font(TideFont.sans(15, .medium, relativeTo: .body))
+                .foregroundStyle(Tide.ink)
+                .frame(maxWidth: .infinity, minHeight: 54)
+                .background(Capsule().strokeBorder(Color.brutalBorderSoft, lineWidth: 1))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .e2eIdentifier("setup.chooseAnother")
     }
 }

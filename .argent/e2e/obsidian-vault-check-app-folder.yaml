@@ -1,0 +1,72 @@
+# Vault check after "Keep in GitSync.md" (issue #583). Expects: finishing the
+# first run with Keep in GitSync.md and checking the public octocat/Hello-World
+# repo gives a vault check that says "Clone vault" (not "Clone into Obsidian"),
+# shows the path ending in "GitSync.md › Hello-World" and a visible Change
+# button.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR, English
+# locale, network access to github.com (a read-only check; nothing is cloned).
+# Side effects: `-UITestDestinationFixture first-run` resets the app's saved
+# sign-in, vaults, onboarding flags and default save location on every launch.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch on the first-run save-location step, with the add-vault sheet queued
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestDestinationFixture
+          - first-run
+          - -UITestFullAccess
+          - locked
+          - -UITestOpen
+          - addRepo
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
+  - await: { visible: { id: setup.keepInApp }, timeout: 20000 }
+  - tap: { id: setup.keepInApp }
+  - echo: Home opens the add-vault form; enter the public repo
+  - await: { visible: { id: addRepository.remoteURL }, timeout: 20000 }
+  - tap: { id: addRepository.remoteURL }
+  - tool: keyboard
+    args:
+      text: https://github.com/octocat/Hello-World
+  - tool: keyboard
+    args:
+      key: enter
+  - await: { visible: { id: addRepository.addAndClone }, timeout: 15000 }
+  - tap: { id: addRepository.addAndClone }
+  - echo: The vault check is ready; the destination is GitSync.md's own folder
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.clone
+      expectedText: Clone vault
+      textMatch: contains
+      timeoutMs: 40000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.destination
+      expectedText: "GitSync.md › Hello-World"
+      textMatch: contains
+      timeoutMs: 10000
+  - assert: { visible: { id: vaultCheck.changeLocation } }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector:
+        text: "Clone into Obsidian"
+      timeoutMs: 10000

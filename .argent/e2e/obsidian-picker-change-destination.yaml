@@ -1,0 +1,96 @@
+# Changing the destination from the vault check in the GitHub picker
+# (issue #583). Expects: the vault check for the sample repo starts at
+# GitSync.md's own folder with the "Clone vault" button; cancelling the folder
+# picker from Change keeps that destination; choosing a folder that already has
+# a "fixture-notes" folder updates the path and label in place (no new check),
+# renames the clone "fixture-notes-2" so nothing is replaced, and the clone
+# lands in the folder shown. The choice is saved as the default save location,
+# which is where the picker clones.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR, English
+# locale. No network, account or purchase.
+# Side effects: `-UITestDestinationFixture picker` resets the app's saved
+# sign-in, vaults and default save location on every launch, signs in with a
+# placeholder token and lists one sample repo backed by a local bare repository
+# under /tmp/syncmd-uitest-fixtures. `-UITestPickFolder cancel,clash` answers
+# the two folder pickers (cancel, then a sample folder holding "fixture-notes")
+# from the app's own container. `-UITestVaultCheckAlways` shows the vault check
+# even though the app is unlocked, so the clone needs no purchase.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: Launch signed in with the sample repo in the GitHub picker
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args:
+          - -UITestDestinationFixture
+          - picker
+          - -UITestFullAccess
+          - unlocked
+          - -UITestVaultCheckAlways
+          - -UITestPickFolder
+          - cancel,clash
+          - -UITestOpen
+          - addRepoPicker
+          - -AppleLanguages
+          - (en)
+          - -AppleLocale
+          - en_US
+  # iOS may ask before the launch helper's link opens the app (a fresh install
+  # always does); accept it when it does.
+  - await: { idle: true }
+  - when: { visible: { text: "Open in “GitSync.md”?" } }
+    steps:
+      - tap: { text: Open, within: { text: "Open in “GitSync.md”?" } }
+  - await: { visible: { id: "repoPicker.repo.fixture-notes" }, timeout: 20000 }
+  - tap: { id: "repoPicker.repo.fixture-notes" }
+  - echo: The vault check starts at GitSync.md's own folder
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.clone
+      expectedText: Clone vault
+      textMatch: contains
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.destination
+      expectedText: "GitSync.md › fixture-notes"
+      textMatch: contains
+      timeoutMs: 10000
+  - echo: Cancel the folder picker; the destination stays
+  - tap: { id: vaultCheck.changeLocation }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.destination
+      expectedText: "GitSync.md › fixture-notes"
+      textMatch: contains
+      timeoutMs: 10000
+  - echo: Pick a folder that already holds fixture-notes; path, label and name update in place
+  - tap: { id: vaultCheck.changeLocation }
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.destination
+      expectedText: "Files › Clash › fixture-notes-2"
+      textMatch: equals
+      timeoutMs: 10000
+  - tool: await-ui-element
+    args:
+      condition: text
+      selector:
+        identifier: vaultCheck.clone
+      expectedText: Clone vault
+      textMatch: contains
+      timeoutMs: 5000
+  - echo: Clone; it lands in the folder shown, under the new name
+  - tap: { id: vaultCheck.clone }
+  - await: { visible: { id: "home.vault.fixture-notes-2" }, timeout: 40000 }

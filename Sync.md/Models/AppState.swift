@@ -815,24 +815,30 @@ final class AppState {
 
     // MARK: - Default Save Location
 
-    func setDefaultSaveLocation(_ url: URL) {
-        clearDefaultSaveLocation()
-
-        guard url.startAccessingSecurityScopedResource() else { return }
+    /// Saves `url` as the default save location. Returns `false` and keeps the
+    /// previous location when access to the folder can't be saved.
+    @discardableResult
+    func setDefaultSaveLocation(_ url: URL) -> Bool {
+        // Folders inside the app's own container need no security scope.
+        let scoped = url.startAccessingSecurityScopedResource()
+        let homePath = Self.canonicalFilePath(for: URL(fileURLWithPath: NSHomeDirectory()))
+        guard scoped || Self.canonicalFilePath(for: url).hasPrefix(homePath + "/") else { return false }
 
         guard let bookmark = try? url.bookmarkData(
             options: [],
             includingResourceValuesForKeys: nil,
             relativeTo: nil
         ) else {
-            url.stopAccessingSecurityScopedResource()
-            return
+            if scoped { url.stopAccessingSecurityScopedResource() }
+            return false
         }
 
+        clearDefaultSaveLocation()
         defaultSaveLocationBookmarkData = bookmark
         resolvedDefaultSaveURL = url
-        defaultSaveAccessingScope = true
+        defaultSaveAccessingScope = scoped
         saveGlobalSettings()
+        return true
     }
 
     func clearDefaultSaveLocation() {
