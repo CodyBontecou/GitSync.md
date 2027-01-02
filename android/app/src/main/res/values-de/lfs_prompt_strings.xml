@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Git LFS verwenden?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d große oder binäre Datei sollte vor dem Commit mit Git LFS gespeichert werden.</item>
+        <item quantity="other">%1$d große oder binäre Dateien sollten vor dem Commit mit Git LFS gespeichert werden.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">und %1$d weitere Datei</item>
+        <item quantity="other">und %1$d weitere Dateien</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Die Dateien oder Tracking-Regeln haben sich seit der Abfrage geändert. Prüfe die Liste noch einmal.</string>
+    <string name="lfs_prompt_use">Git LFS verwenden</string>
+    <string name="lfs_prompt_choose">Dateien auswählen</string>
+</resources>

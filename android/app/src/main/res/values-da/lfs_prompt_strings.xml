@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Brug Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d stor eller binær fil bør gemmes med Git LFS, før du committer.</item>
+        <item quantity="other">%1$d store eller binære filer bør gemmes med Git LFS, før du committer.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">og %1$d fil mere</item>
+        <item quantity="other">og %1$d filer mere</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Filerne eller sporingsreglerne er ændret, siden du blev spurgt. Kontrollér listen igen.</string>
+    <string name="lfs_prompt_use">Brug Git LFS</string>
+    <string name="lfs_prompt_choose">Vælg filer</string>
+</resources>

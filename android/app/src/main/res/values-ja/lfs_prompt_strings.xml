@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Git LFS を使用しますか？</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="other">%1$d 個の大きなファイルまたはバイナリファイルは、コミット前に Git LFS で保存してください。</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="other">ほか %1$d 個のファイル</item>
+    </plurals>
+    <string name="lfs_prompt_changed">確認の表示後にファイルまたは追跡ルールが変更されました。リストをもう一度確認してください。</string>
+    <string name="lfs_prompt_use">Git LFS を使用</string>
+    <string name="lfs_prompt_choose">ファイルを選択</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Använda Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d stor eller binär fil bör lagras med Git LFS innan du gör commit.</item>
+        <item quantity="other">%1$d stora eller binära filer bör lagras med Git LFS innan du gör commit.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">och %1$d fil till</item>
+        <item quantity="other">och %1$d filer till</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Filerna eller spårningsreglerna har ändrats sedan du fick frågan. Kontrollera listan igen.</string>
+    <string name="lfs_prompt_use">Använd Git LFS</string>
+    <string name="lfs_prompt_choose">Välj filer</string>
+</resources>

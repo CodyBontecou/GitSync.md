@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Käytetäänkö Git LFS:ää?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d suuri tai binääritiedosto kannattaa tallentaa Git LFS:llä ennen committia.</item>
+        <item quantity="other">%1$d suurta tai binääritiedostoa kannattaa tallentaa Git LFS:llä ennen committia.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">ja %1$d muu tiedosto</item>
+        <item quantity="other">ja %1$d muuta tiedostoa</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Tiedostot tai seurantasäännöt ovat muuttuneet kysymyksen jälkeen. Tarkista luettelo uudelleen.</string>
+    <string name="lfs_prompt_use">Käytä Git LFS:ää</string>
+    <string name="lfs_prompt_choose">Valitse tiedostot</string>
+</resources>

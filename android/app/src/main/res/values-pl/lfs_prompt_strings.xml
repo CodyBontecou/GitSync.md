@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Użyć Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d duży lub binarny plik powinien być przechowywany w Git LFS przed utworzeniem commita.</item>
+        <item quantity="few">%1$d duże lub binarne pliki powinny być przechowywane w Git LFS przed utworzeniem commita.</item>
+        <item quantity="many">%1$d dużych lub binarnych plików powinno być przechowywanych w Git LFS przed utworzeniem commita.</item>
+        <item quantity="other">%1$d dużego lub binarnego pliku powinno być przechowywane w Git LFS przed utworzeniem commita.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">i jeszcze %1$d plik</item>
+        <item quantity="few">i jeszcze %1$d pliki</item>
+        <item quantity="many">i jeszcze %1$d plików</item>
+        <item quantity="other">i jeszcze %1$d pliku</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Pliki lub reguły śledzenia zmieniły się od czasu wyświetlenia pytania. Sprawdź listę ponownie.</string>
+    <string name="lfs_prompt_use">Użyj Git LFS</string>
+    <string name="lfs_prompt_choose">Wybierz pliki</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Gunakan Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="other">%1$d file besar atau biner sebaiknya disimpan dengan Git LFS sebelum commit.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="other">dan %1$d file lainnya</item>
+    </plurals>
+    <string name="lfs_prompt_changed">File atau aturan pelacakan telah berubah sejak Anda ditanya. Periksa kembali daftarnya.</string>
+    <string name="lfs_prompt_use">Gunakan Git LFS</string>
+    <string name="lfs_prompt_choose">Pilih file</string>
+</resources>

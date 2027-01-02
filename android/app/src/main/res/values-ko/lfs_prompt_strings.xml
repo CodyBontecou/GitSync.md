@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Git LFS를 사용할까요?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="other">대용량 또는 바이너리 파일 %1$d개는 커밋하기 전에 Git LFS로 저장해야 합니다.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="other">외 파일 %1$d개</item>
+    </plurals>
+    <string name="lfs_prompt_changed">질문이 표시된 후 파일 또는 추적 규칙이 변경되었습니다. 목록을 다시 확인하세요.</string>
+    <string name="lfs_prompt_use">Git LFS 사용</string>
+    <string name="lfs_prompt_choose">파일 선택</string>
+</resources>

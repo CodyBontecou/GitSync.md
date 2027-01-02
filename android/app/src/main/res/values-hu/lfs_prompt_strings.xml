@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Használod a Git LFS-t?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="one">%1$d nagy vagy bináris fájlt Git LFS-sel kellene tárolni a commit előtt.</item>
+        <item quantity="other">%1$d nagy vagy bináris fájlt Git LFS-sel kellene tárolni a commit előtt.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="one">és még %1$d fájl</item>
+        <item quantity="other">és még %1$d fájl</item>
+    </plurals>
+    <string name="lfs_prompt_changed">A fájlok vagy a követési szabályok megváltoztak a kérdés óta. Nézd át újra a listát.</string>
+    <string name="lfs_prompt_use">Git LFS használata</string>
+    <string name="lfs_prompt_choose">Fájlok kiválasztása</string>
+</resources>

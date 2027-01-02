@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">Dùng Git LFS?</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="other">%1$d tệp lớn hoặc nhị phân nên được lưu bằng Git LFS trước khi commit.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="other">và %1$d tệp khác</item>
+    </plurals>
+    <string name="lfs_prompt_changed">Các tệp hoặc quy tắc theo dõi đã thay đổi kể từ khi bạn được hỏi. Hãy kiểm tra lại danh sách.</string>
+    <string name="lfs_prompt_use">Dùng Git LFS</string>
+    <string name="lfs_prompt_choose">Chọn tệp</string>
+</resources>

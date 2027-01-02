@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lfs_prompt_title">هل تستخدم Git LFS؟</string>
+    <plurals name="lfs_prompt_body">
+        <item quantity="zero">لا توجد ملفات كبيرة أو ثنائية يجب تخزينها باستخدام Git LFS قبل تنفيذ commit.</item>
+        <item quantity="one">يجب تخزين ملف واحد كبير أو ثنائي باستخدام Git LFS قبل تنفيذ commit.</item>
+        <item quantity="two">يجب تخزين ملفين كبيرين أو ثنائيين باستخدام Git LFS قبل تنفيذ commit.</item>
+        <item quantity="few">يجب تخزين %1$d ملفات كبيرة أو ثنائية باستخدام Git LFS قبل تنفيذ commit.</item>
+        <item quantity="many">يجب تخزين %1$d ملفًا كبيرًا أو ثنائيًا باستخدام Git LFS قبل تنفيذ commit.</item>
+        <item quantity="other">يجب تخزين %1$d ملف كبير أو ثنائي باستخدام Git LFS قبل تنفيذ commit.</item>
+    </plurals>
+    <plurals name="lfs_prompt_more">
+        <item quantity="zero">ولا ملفات أخرى</item>
+        <item quantity="one">وملف واحد آخر</item>
+        <item quantity="two">وملفان آخران</item>
+        <item quantity="few">و%1$d ملفات أخرى</item>
+        <item quantity="many">و%1$d ملفًا آخر</item>
+        <item quantity="other">و%1$d ملف آخر</item>
+    </plurals>
+    <string name="lfs_prompt_changed">تغيّرت الملفات أو قواعد التتبع منذ أن سُئلت. تحقق من القائمة مجددًا.</string>
+    <string name="lfs_prompt_use">استخدم Git LFS</string>
+    <string name="lfs_prompt_choose">اختيار الملفات</string>
+</resources>
