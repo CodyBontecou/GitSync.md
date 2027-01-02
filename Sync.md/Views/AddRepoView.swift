@@ -312,7 +312,7 @@ struct AddRepoView: View {
                     )
                 }
                 .buttonStyle(.plain)
-                .accessibilityIdentifier("addRepository.discover")
+                .e2eIdentifier("addRepository.discover")
 
                 AddVaultHairline()
 

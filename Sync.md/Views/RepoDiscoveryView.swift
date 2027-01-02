@@ -484,7 +484,7 @@ struct RepoDiscoveryView: View {
                 pendingUnlock = { addSelected() }
             }
         }
-        .accessibilityIdentifier("repoDiscovery.add")
+        .e2eIdentifier("repoDiscovery.add")
     }
 
     // MARK: - Scanning

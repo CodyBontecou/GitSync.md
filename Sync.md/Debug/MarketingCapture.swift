@@ -720,7 +720,8 @@ enum MarketingDemoSeeder {
 
         // Push address approval: a commit waits to be pushed, and the Git
         // configuration names a push server other than the saved address's.
-        let isPushServer = scenario == "push-server"
+        // `discover-push-server` leaves the same folder unadded, for discovery.
+        let isPushServer = scenario == "push-server" || scenario == "discover-push-server"
 
         // Large files screen: a pointer whose contents are missing, a lock held
         // by someone else, and new files that need an LFS choice.
@@ -830,6 +831,12 @@ enum MarketingDemoSeeder {
             state.hasCompletedOnboarding = true
             state.hasSeenOnboarding = true
             state.isDemoMode = false
+            if scenario == "discover-push-server" {
+                state.defaultAuthorName = "Sample Developer"
+                state.defaultAuthorEmail = "developer@example.com"
+                state.repos = []
+                return
+            }
             let repo = RepoConfig(
                 repoURL: "file://" + remotePath,
                 branch: "main",

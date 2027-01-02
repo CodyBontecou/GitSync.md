@@ -16,7 +16,7 @@ steps:
       native: bontecou.Sync-md
       ios:
         app: bontecou.Sync-md
-        args: [-UITestGitToolsFixture, push-server, -AppleLanguages, '(en)', -AppleLocale, en_US]
+        args: [-UITestGitToolsFixture, push-server, -UITestFixtureInContainer, -AppleLanguages, '(en)', -AppleLocale, en_US]
   - await: { visible: { id: home.vault.git-tools-fixture } }
   - tap: { id: home.vault.git-tools-fixture }
   - await: { visible: { id: vault.hero.primary } }

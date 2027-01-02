@@ -1,0 +1,117 @@
+# Push address notice on adding a folder (issue #654). Adding an existing
+# repository folder whose origin pushes to another server shows the "is set up
+# to push to another server" alert once the add screens have closed, from both
+# ways into discovery: the empty Home, and Add a vault. The alert stays until
+# it is dismissed.
+# Prerequisites: a DEBUG build of GitSync.md on an iOS SIMULATOR (English
+# locale). `-UITestGitToolsFixture discover-push-server` starts onboarded with
+# no vaults and builds a sample repository in the app's own Documents folder
+# whose origin pushes to https://push.example.invalid/sample.git (no network,
+# accounts or personal data). `-UITestFullAccess unlocked` skips the purchase.
+# Side effects: resets the fixture area, the app's repo list, sign-in and cached
+# unlock on the simulator; leaves the sample vault added.
+version: 2
+requires:
+  platform: ios
+steps:
+  - echo: From the empty Home, open Find clones; expect the sample repository
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, discover-push-server, -UITestFixtureInContainer, -UITestFullAccess, unlocked, -AppleLanguages, '(en)', -AppleLocale, en_US]
+  - await: { visible: { id: home.addRepository } }
+  - await: { idle: true }
+  - scroll-to: { target: { id: home.findClones } }
+  - tap: { id: home.findClones }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Found 1 repo }
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: Add it; expect the alert over Home, with discovery gone
+  - tap: { id: repoDiscovery.add }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: is set up to push to another server }
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "https://push.example.invalid/sample.git" }
+      timeoutMs: 20000
+  - echo: The alert outlasts the sheet's closing animation
+  - wait: 2000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: is set up to push to another server }
+      timeoutMs: 20000
+  - tap: { text: OK }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector: { text: is set up to push to another server }
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector: { identifier: repoDiscovery.add }
+      timeoutMs: 20000
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - echo: Start over and go through Add a vault; expect the same alert
+  - launch:
+      native: bontecou.Sync-md
+      ios:
+        app: bontecou.Sync-md
+        args: [-UITestGitToolsFixture, discover-push-server, -UITestFixtureInContainer, -UITestFullAccess, unlocked, -AppleLanguages, '(en)', -AppleLocale, en_US]
+  - await: { visible: { id: home.addRepository } }
+  - await: { idle: true }
+  - tap: { id: home.addRepository }
+  - await: { visible: { id: addRepository.discover } }
+  - await: { idle: true }
+  - tap: { id: addRepository.discover }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: Found 1 repo }
+      timeoutMs: 20000
+  - await: { idle: true }
+  - echo: Add it; expect the alert over Home, with discovery gone
+  - tap: { id: repoDiscovery.add }
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: is set up to push to another server }
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: "https://push.example.invalid/sample.git" }
+      timeoutMs: 20000
+  - echo: The alert outlasts the sheet's closing animation
+  - wait: 2000
+  - tool: await-ui-element
+    args:
+      condition: visible
+      selector: { text: is set up to push to another server }
+      timeoutMs: 20000
+  - tap: { text: OK }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector: { text: is set up to push to another server }
+      timeoutMs: 20000
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector: { identifier: repoDiscovery.add }
+      timeoutMs: 20000
+  - await: { visible: { id: home.vault.git-tools-fixture } }
+  - tool: await-ui-element
+    args:
+      condition: hidden
+      selector: { identifier: addRepository.discover }
+      timeoutMs: 20000
