@@ -3,18 +3,25 @@ package com.bontecou.syncmd.ui.util
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.view.WindowManager
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -23,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalConfiguration
@@ -199,6 +207,10 @@ fun HingeAwareRow(
  * Tabletop: [top] fills the half above a horizontal fold and [bottom] the half
  * below it, with the fold itself left empty. Without a fold, [top] takes
  * [topFraction] of the height.
+ *
+ * With [minBottomAboveKeyboard], when the on-screen keyboard leaves less than that of the lower
+ * half, [bottom] moves to the upper half in place of [top] until the keyboard closes. Both stay
+ * composed, so focus and scroll positions survive the move.
  */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
@@ -206,23 +218,68 @@ fun HingeAwareColumn(
     info: AdaptiveInfo,
     modifier: Modifier = Modifier,
     topFraction: Float = 0.5f,
+    minBottomAboveKeyboard: Dp? = null,
     top: @Composable () -> Unit,
     bottom: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
     var origin by remember { mutableStateOf(Offset.Zero) }
-    val fold = info.fold?.takeIf { !it.vertical }
-    Column(modifier.fillMaxSize().onGloballyPositioned { origin = it.positionInWindow() }) {
-        if (fold != null && fold.top > origin.y) {
-            val topDp = with(density) { (fold.top - origin.y).toDp() }
-            val gapDp = with(density) { (fold.bottom - fold.top).toDp() }.coerceAtLeast(0.dp)
-            Box(Modifier.fillMaxWidth().height(topDp)) { top() }
-            Box(Modifier.fillMaxWidth().height(gapDp))
-            // The lower half sits below the fold, not under the status bar.
-            Box(Modifier.fillMaxWidth().weight(1f).consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.Companion.statusBars)) { bottom() }
-        } else {
-            Box(Modifier.fillMaxWidth().weight(topFraction)) { top() }
-            Box(Modifier.fillMaxWidth().weight(1f - topFraction)) { bottom() }
+    var height by remember { mutableStateOf(0) }
+    // Before Android 15 the keyboard shrinks the window instead of reporting an inset.
+    var fullHeight by remember(info.widthDp, info.heightDp) { mutableStateOf(0) }
+    if (minBottomAboveKeyboard != null) KeyboardResizesWindow()
+    val fold = info.fold?.takeIf { !it.vertical && it.top > origin.y }
+    val ime = WindowInsets.ime
+    // Height of the lifted bottom pane in px, or null while it stays below the fold. Derived, so
+    // the keyboard's animation doesn't recompose the panes on every frame.
+    val lifted by remember(fold, density, ime, topFraction, minBottomAboveKeyboard, info.widthDp, info.heightDp) {
+        derivedStateOf {
+            val full = maxOf(fullHeight, height)
+            val aboveKeyboard = height - ime.getBottom(density)
+            if (minBottomAboveKeyboard == null || height == 0 || aboveKeyboard == full) return@derivedStateOf null
+            val upper = (if (fold != null) (fold.top - origin.y).toInt() else (full * topFraction).toInt()).coerceAtMost(aboveKeyboard)
+            val lowerTop = if (fold != null) (fold.bottom - origin.y).toInt() else upper
+            val lower = aboveKeyboard - lowerTop
+            upper.takeIf { lower < with(density) { minBottomAboveKeyboard.toPx() } && upper > lower }
         }
+    }
+    val lift = lifted
+    Column(modifier.fillMaxSize().onGloballyPositioned {
+        origin = it.positionInWindow()
+        height = it.size.height
+        fullHeight = maxOf(fullHeight, height)
+    }) {
+        val topHeight = if (fold != null) Modifier.height(with(density) { (fold.top - origin.y).toDp() }) else Modifier.weight(topFraction)
+        val gap = if (fold != null && lift == null) with(density) { (fold.bottom - fold.top).toDp() }.coerceAtLeast(0.dp) else 0.dp
+        // Measured but not placed while the bottom pane is in its place.
+        Box(Modifier.fillMaxWidth().then(if (lift == null) topHeight else Modifier.layout { measurable, constraints ->
+            val hidden = measurable.measure(constraints.copy(minHeight = lift, maxHeight = lift))
+            layout(hidden.width, 0) {}
+        })) { top() }
+        Box(Modifier.fillMaxWidth().height(gap))
+        Box(Modifier.fillMaxWidth().then(
+            // The lower half sits below the fold, not under the status bar; the upper half is clear
+            // of the navigation bar and the keyboard.
+            if (lift == null) Modifier.weight(if (fold != null) 1f else 1f - topFraction).consumeWindowInsets(WindowInsets.statusBars)
+            else Modifier.height(with(density) { lift.toDp() }).consumeWindowInsets(WindowInsets.navigationBars.union(ime)),
+        )) { bottom() }
+    }
+}
+
+/**
+ * While shown, the keyboard leaves the window in place (reported as an inset) or shrinks it. By
+ * default Android pans the whole window to the focused field, which would push a pane that already
+ * made room for the keyboard off the top.
+ */
+@Composable
+private fun KeyboardResizesWindow() {
+    val context = LocalContext.current
+    DisposableEffect(context) {
+        val window = context.findActivity()?.window
+        val previous = window?.attributes?.softInputMode
+        @Suppress("DEPRECATION")
+        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        // Through the attributes: setSoftInputMode ignores the (default) unspecified mode.
+        onDispose { if (previous != null) window.attributes = window.attributes.apply { softInputMode = previous } }
     }
 }

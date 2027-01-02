@@ -158,7 +158,7 @@ object QaFixtures {
             }
             "commit-message" -> {
                 // Issue #459: sample vault with two changes, a new daily/2026-11-01.md and an edited README.md.
-                // `merge=1` leaves .git/MERGE_HEAD, `layout=split` forces the split-screen board and
+                // `merge=1` leaves .git/MERGE_HEAD, `layout=split|tabletop` forces that board and
                 // `pause=<ms>` shortens the auto-commit pause. Nothing persists the layout or the pause.
                 check(context.getSharedPreferences("app_guide", Context.MODE_PRIVATE).edit()
                     .putBoolean("initialized", true).putBoolean("completed", true).putInt("page", 0).remove("pending").commit())
@@ -172,7 +172,11 @@ object QaFixtures {
                 if (data?.getQueryParameter("merge") == "1") {
                     com.bontecou.syncmd.services.git.SampleQaFixtures.markMergeInProgress(vault)
                 }
-                layoutOverride.value = if (data?.getQueryParameter("layout") == "split") com.bontecou.syncmd.ui.util.AdaptiveLayout.Split else null
+                layoutOverride.value = when (data?.getQueryParameter("layout")) {
+                    "split" -> com.bontecou.syncmd.ui.util.AdaptiveLayout.Split
+                    "tabletop" -> com.bontecou.syncmd.ui.util.AdaptiveLayout.Tabletop
+                    else -> null
+                }
                 com.bontecou.syncmd.ui.adaptive.AutoCommitPolicy.qaPauseMs = data?.getQueryParameter("pause")?.toLongOrNull()
                 openSample.value = true
             }

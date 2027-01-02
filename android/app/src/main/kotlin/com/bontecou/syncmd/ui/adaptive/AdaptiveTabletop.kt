@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -82,21 +83,37 @@ fun TabletopVault(
     val paths = changes?.files?.map { it.filePath }?.distinct()?.sorted().orEmpty()
     var current by rememberSaveable(repositoryPath) { mutableStateOf<String?>(null) }
     val shown = current?.takeIf { it in paths } ?: paths.firstOrNull()
-    val c = M3.colors
+    TabletopPanes(
+        info,
+        diff = {
+            if (shown == null) DetailPlaceholder()
+            else DiffPane(repositoryPath, shown, wide = false, onOpenEditor = onOpenEditor, onDiscarded = { current = it },
+                style = DiffPaneStyle.Tabletop, onSelectFile = { current = it }, diffVM = diffVM)
+        },
+        form = { InlineCommitForm(repositoryPath, syncViewModel, diffVM = diffVM) },
+    )
+}
+
+/** The form's title, two lines of message and the buttons; with less room than this it moves above the fold. */
+private val MIN_FORM_HEIGHT = 280.dp
+
+/**
+ * [diff] above the fold, [form] below it. The on-screen keyboard covers most of the lower half, so
+ * while it is open the form takes the diff's place above the fold (unless enough room is left below).
+ */
+@Composable
+internal fun TabletopPanes(info: AdaptiveInfo, diff: @Composable () -> Unit, form: @Composable () -> Unit) {
     HingeAwareColumn(
         info,
-        Modifier.background(c.surface),
+        Modifier.background(M3.colors.surface),
+        minBottomAboveKeyboard = MIN_FORM_HEIGHT,
         top = {
-            Box(Modifier.fillMaxSize().statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)) {
-                if (shown == null) DetailPlaceholder()
-                else DiffPane(repositoryPath, shown, wide = false, onOpenEditor = onOpenEditor, onDiscarded = { current = it },
-                    style = DiffPaneStyle.Tabletop, onSelectFile = { current = it }, diffVM = diffVM)
-            }
+            Box(Modifier.fillMaxSize().statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)) { diff() }
         },
         bottom = {
-            Box(Modifier.fillMaxSize().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)) {
-                InlineCommitForm(repositoryPath, syncViewModel, diffVM = diffVM)
-            }
+            // HingeAwareColumn consumes the insets that don't reach the half the form is in.
+            Box(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()
+                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)) { form() }
         },
     )
 }

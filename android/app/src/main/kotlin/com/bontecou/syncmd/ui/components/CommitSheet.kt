@@ -123,11 +123,12 @@ fun CommitSheet(
     val staged = files.count { it.staged }
     var pushAfter by rememberSaveable(repositoryPath) { mutableStateOf(true) }
     var committing by remember { mutableStateOf(false) }
+    var finished by remember { mutableStateOf(false) }
     // Close once a commit started here finishes cleanly; failures stay on the sheet.
     LaunchedEffect(isLoading, error) {
         if (committing && !isLoading) {
             committing = false
-            if (error == null) onDismiss()
+            if (error == null) { finished = true; onDismiss() }
         }
     }
     val canCommit = staged > 0 && message.isNotBlank() && !isLoading && !running
@@ -138,9 +139,11 @@ fun CommitSheet(
     val inMerge = remember(repositoryPath, diff) { java.io.File(repositoryPath, ".git/MERGE_HEAD").exists() }
     val target = if (inMerge) mergeMessage else suggestion?.primary
     // Prefill while the field is empty or still holds the untouched suggestion; a user's edit stays.
+    // Keyed on isLoading too: a suggestion that settles during a load is applied when the load ends.
+    // Not once the commit is done: the closing sheet would leave a message in the shared view model.
     var prefilled by rememberSaveable(repositoryPath) { mutableStateOf<String?>(null) }
-    LaunchedEffect(target, message) {
-        if (target != null && !isLoading && (message.isEmpty() || message == prefilled) && message != target) {
+    LaunchedEffect(target, message, isLoading) {
+        if (target != null && !isLoading && !finished && (message.isEmpty() || message == prefilled) && message != target) {
             prefilled = target
             diffVM.setCommitMessage(target)
         }
