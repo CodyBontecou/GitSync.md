@@ -615,6 +615,7 @@ struct RepoListView: View {
                             detail: String(localized: "Obsidian, Working Copy…"),
                             action: { showEmptyDiscovery = true }
                         )
+                        .e2eIdentifier("home.findClones")
                         Rectangle().fill(Tide.line).frame(height: 1)
                         emptyStartRow(
                             title: String(localized: "Publish an existing folder"),
@@ -655,7 +656,7 @@ struct RepoListView: View {
                 .contentShape(Capsule())
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("home.addRepository")
+            .e2eIdentifier("home.addRepository")
             .padding(.horizontal, Tide.gutter)
             .padding(.vertical, 12)
         }

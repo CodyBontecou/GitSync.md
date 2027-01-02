@@ -43,6 +43,7 @@ struct SettingsView: View {
     @State private var lfsEndpointUsername = ""
     @State private var lfsEndpointPassword = ""
     @State private var lfsApprovalRevision = 0
+    @State private var pushServerApprovalRevision = 0
 
     private var repo: RepoConfig? { state.repo(id: repoID) }
     private var canDeleteLocalFiles: Bool { repo?.isGitSyncManagedStorage == true }
@@ -161,6 +162,8 @@ struct SettingsView: View {
                         }
 
                         authenticationSection
+
+                        pushServerSection
 
                         lfsEndpointSection
 
@@ -693,6 +696,47 @@ struct SettingsView: View {
     }
 
     // MARK: - Authentication
+
+    /// Pushes only go to the saved address's server. A different one in the
+    /// repository's Git configuration needs the user's approval here.
+    @ViewBuilder
+    private var pushServerSection: some View {
+        let _ = pushServerApprovalRevision
+        if let repo, let vaultURL = state.vaultURL(for: repoID),
+           let pushURL = LocalGitService.readOriginPushURL(at: vaultURL),
+           let endpoint = GitRemoteEndpoint(pushURL),
+           !GitRemoteCredentials.none.scoped(to: repo.repoURL).mayPush(to: pushURL) {
+            let allowed = GitPushServerApprovalStore.shared.approvedEndpoint(repoID: repoID) == endpoint.description
+            settingsSection(title: String(localized: "Push address")) {
+                Text(repo.authMethod == .gitHubPAT
+                     ? String(localized: "This repository's Git configuration pushes to \(GitRemoteURL.redactingUserInfo(pushURL)), which is not the server of the address saved here. Your GitHub token is never sent there.")
+                     : String(localized: "This repository's Git configuration pushes to \(GitRemoteURL.redactingUserInfo(pushURL)), which is not the server of the address saved here. If you allow it, your commits and this vault's saved credentials are sent there."))
+                    .font(TideFont.sans(13, relativeTo: .footnote))
+                    .foregroundStyle(Tide.inkFaint)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 12)
+                    .e2eIdentifier("pushServer.info")
+                rowSeparator
+                Group {
+                    if allowed {
+                        Button(String(localized: "Stop allowing"), role: .destructive) {
+                            GitPushServerApprovalStore.shared.revoke(repoID: repoID)
+                            pushServerApprovalRevision += 1
+                        }
+                        .e2eIdentifier("pushServer.revoke")
+                    } else {
+                        Button(String(localized: "Allow pushing to \(endpoint.host)")) {
+                            GitPushServerApprovalStore.shared.approve(endpoint, repoID: repoID)
+                            pushServerApprovalRevision += 1
+                        }
+                        .e2eIdentifier("pushServer.allow")
+                    }
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
+            }
+        }
+    }
 
     /// A repository-supplied Git LFS endpoint on another server is only used
     /// after the user approves that exact endpoint. It never receives the

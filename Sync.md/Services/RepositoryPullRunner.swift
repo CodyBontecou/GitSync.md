@@ -116,7 +116,7 @@ struct RepositoryPullRunner: Sendable {
                 return .remoteBranchMissing(branch: branch)
             case .wrongBranch(let expected, let actual):
                 return .wrongBranch(expected: expected, actual: actual)
-            case .notCloned, .repositoryCorrupted:
+            case .notCloned, .repositoryCorrupted, .remoteServerNotApproved, .gitHubTokenNotAllowed:
                 return .unavailable(message: error.localizedDescription)
             default:
                 return .failed(message: error.localizedDescription)
