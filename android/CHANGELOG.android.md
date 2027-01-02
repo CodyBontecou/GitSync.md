@@ -17,6 +17,22 @@ shows a version only once it runs that versionName or newer, so notes can land b
 date (`## [X.Y.Z] - YYYY-MM-DD`) is optional; add it when convenient. CI
 (scripts/check_changelog_versions.py) requires an entry for the current versionName.
 
+## [1.1.13] - 2027-01-02
+
+### Added
+- Sync all your vaults at once from a launcher shortcut or an automation app, with a summary of any that were skipped because of conflicts.
+- Choose Wi-Fi only or Only while charging for each vault's Background Sync.
+- Tap a commit in History to see every file it added, modified, deleted or renamed.
+- Delete a folder along with everything in it, after a confirmation that shows how many items are inside.
+- Background Sync now tells you when Battery Saver, Data Saver or a background restriction is holding it back, with a button to the right settings.
+- If the app crashes during an automatic sync, automatic sync now pauses and lets you resume it when you're ready.
+
+### Changed
+- Turning on Background Sync now offers to connect GitHub for Push Sync, so a push to GitHub can wake the app.
+
+### Fixed
+- Choosing Git LFS or regular Git for a file now works when its name contains spaces.
+
 ## [1.1.12] - 2027-01-01
 
 ### Fixed

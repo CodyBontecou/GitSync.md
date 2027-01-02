@@ -35,8 +35,8 @@ android {
         applicationId = "com.bontecou.syncmd"
         minSdk = 28
         targetSdk = 36
-        versionCode = 23
-        versionName = "1.1.12"
+        versionCode = 24
+        versionName = "1.1.13"
         // Release CI (.github/workflows/android-play-release.yml) passes the Play version as
         // -Psyncmd.versionCode=<N> -Psyncmd.versionName=<X.Y.Z>; without them the values above apply.
         // Keep versionName above a plain string literal: scripts/check_changelog_versions.py reads it.
