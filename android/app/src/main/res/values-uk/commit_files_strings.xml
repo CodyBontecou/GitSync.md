@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="one">Змінено %1$d файл</item>
+        <item quantity="few">Змінено %1$d файли</item>
+        <item quantity="many">Змінено %1$d файлів</item>
+        <item quantity="other">Змінено %1$d файлу</item>
+    </plurals>
+    <string name="commit_files_from">з %1$s</string>
+    <string name="commit_files_loading">Завантаження змінених файлів…</string>
+    <string name="commit_files_failed">Не вдалося завантажити змінені файли.</string>
+</resources>

@@ -34,6 +34,8 @@ class AuthorizedCallbackActivity : android.app.Activity() {
         val fresh = savedInstanceState == null && intent.action == android.content.Intent.ACTION_VIEW && data != null &&
             intent.flags and android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0
         val token = data?.let { runCatching { RepositoryCallbackGrantStore.tokenFromLink(it.toString()) }.getOrNull() }
+        val syncAll = token?.let { runCatching { SyncAllApprovalStore(this).authorized(it) }.getOrNull() }
+        if (syncAll != null) { if (fresh) SyncAllRuns.fromLink(this, syncAll); finish(); return }
         val grant = token?.let { runCatching { RepositoryCallbackGrantStore(this).authorized(it) }.getOrNull() }
         if (grant?.scope?.background == true) {
             if (!fresh) { finish(); return }

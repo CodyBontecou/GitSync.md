@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"等待 Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"關閉"</string>
     <string name="settings_m3_on" formatted="false">"開啟"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"GitHub 推送在幾秒內提示應用。"</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"使用 Push Sync 即時拉取"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"僅快轉。遇到異常情況會等你處理。"</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"在背景拉取"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"預設關閉。由你選擇哪些保險庫要發佈。"</string>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">סנכרון הכול</string>
+    <string name="sync_all_scope">מבצע pull לכל כספת, commit לכל השינויים שבה ואז push. כספת עם התנגשויות מדולגת והאחרות ממשיכות.</string>
+    <string name="sync_all_request_scope">אפליקציה אחרת או קישור ביקשו לסנכרן את כל הכספות שלך. כדאי לבדוק מה יתבצע לפני שמאשרים את ההרצה החד-פעמית הזו.</string>
+    <string name="sync_all_request_invalid">לא ניתן להריץ את הבקשה הזו. „סנכרון הכול” לא מקבל ערך repo.</string>
+    <string name="sync_all_vaults">כספות</string>
+    <string name="sync_all_none">עדיין אין כספות לסנכרון. יש להוסיף כספת קודם.</string>
+    <string name="sync_all_run">סנכרון הכול עכשיו</string>
+    <string name="sync_all_running">מסנכרן</string>
+    <string name="sync_all_stop">עצירת הסנכרון</string>
+    <string name="sync_all_starting">מתחיל</string>
+    <string name="sync_all_progress">%1$d מתוך %2$d · %3$s</string>
+    <string name="sync_all_counts">סונכרנו: %1$d · ללא שינוי: %2$d · דורשות טיפול: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">אין מה לסנכרן</string>
+    <string name="sync_all_not_approved">נוספה או השתנתה מאז שאישרת את „סנכרון הכול”. יש לבדוק אותה במסך „סנכרון הכול”.</string>
+    <string name="sync_all_unreadable">לא ניתן היה לסנכרן. יש לפתוח אותה ולבדוק.</string>
+    <string name="sync_all_busy">סנכרון אחר כבר פועל. לא הופעל דבר.</string>
+    <string name="sync_all_failed">לא ניתן היה להריץ את „סנכרון הכול”. יש לפתוח את GitSync.md ולנסות שוב.</string>
+    <string name="sync_all_stopped">נעצר. כספות שכבר סונכרנו נשארות מסונכרנות.</string>
+    <string name="sync_all_without_asking">בלי לשאול בכל פעם</string>
+    <string name="sync_all_launcher">הרצה מהקיצור במסך הבית</string>
+    <string name="sync_all_launcher_sub">לחיצה ארוכה על הסמל של GitSync.md ואז הקשה על „סנכרון הכול”</string>
+    <string name="sync_all_launcher_changed">הכספות שלך השתנו מאז שאישרת את הקיצור במסך הבית. כספות שהשתנו מדולגות עד לאישור מחדש.</string>
+    <string name="sync_all_approve_again">אישור מחדש</string>
+    <string name="sync_all_approve">אישור</string>
+    <string name="sync_all_launcher_consent">כל הקשה על „סנכרון הכול” במסך הבית מבצעת pull לכספות המפורטות כאן, commit לכל השינויים ו-push, בלי לשאול שוב. כספות חדשות וכספות שהענף, החיבור או החשבון שלהן משתנים מדולגות עד לאישור מחדש. ניתן לכבות זאת כאן בכל עת.</string>
+    <string name="sync_all_link_create">יצירת קישור לאפליקציות אוטומציה</string>
+    <string name="sync_all_link_consent">כל מי שמחזיק בקישור הזה יכול לבצע pull לכספות המפורטות כאן, commit לכל השינויים ו-push בלי לשאול אותך, תמיד עם הודעת ה-commit הזו. כספות חדשות וכספות שהענף, החיבור או החשבון שלהן משתנים מדולגות. יש לשמור את הקישור פרטי. ניתן לבטל אותו כאן.</string>
+    <string name="sync_all_message_used">הודעת ה-commit: „%1$s”.</string>
+    <string name="sync_all_shortcuts_title">סנכרון הכול, בלי לפתוח את האפליקציה</string>
+    <string name="sync_all_shortcuts_sub">קיצור במסך הבית וקישורים לאפליקציות</string>
+</resources>

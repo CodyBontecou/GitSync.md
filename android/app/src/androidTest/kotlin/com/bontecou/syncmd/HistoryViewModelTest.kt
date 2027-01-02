@@ -8,6 +8,7 @@ import com.bontecou.syncmd.domain.repository.HistoryRepository
 import com.bontecou.syncmd.domain.repository.RemoteRepository
 import com.bontecou.syncmd.services.git.*
 import com.bontecou.syncmd.ui.util.RepositorySelection
+import com.bontecou.syncmd.ui.viewmodels.CommitFilesState
 import com.bontecou.syncmd.ui.viewmodels.HistoryViewModel
 import kotlinx.coroutines.*
 import org.junit.*
@@ -74,6 +75,26 @@ class HistoryViewModelTest {
         finish(held, old)
         assertEquals(b, main { model.state.value.commits.single().hash })
         assertEquals(b, main { model.state.value.stashes.single().commitHash }); assertEquals(b, main { model.state.value.tags.single().commitHash })
+    }
+    @Test fun changedFilesOfAnOldRepositoryCannotReachTheNewOne() {
+        val held = gate(); val repository = ControlledHistory()
+        // The same commit hash in both repositories, so only the selection tells the two reads apart.
+        repository.reading = { Result.success(listOf(commit("shared"))) }
+        repository.readingFiles = { path -> if (path == a) held.hold(); Result.success(listOf(CommitFileChange(path, DiffStatus.ADDED))) }
+        val model = model(repository); ready(model)
+        main { model.loadCommitFiles("shared") }; entered(held); val old = jobs(model)
+        ready(model, b); assertTrue(main { model.state.value.commitFiles.isEmpty() })
+        main { model.loadCommitFiles("shared") }; await { model.state.value.commitFiles["shared"] is CommitFilesState.Loaded }
+        finish(held, old)
+        assertEquals(b, main { (model.state.value.commitFiles["shared"] as CommitFilesState.Loaded).files.single().path })
+    }
+    @Test fun aThrownChangedFilesReadFailsAndCanBeRetried() {
+        val repository = ControlledHistory(); val model = model(repository); ready(model)
+        // What the repository lease does when a shared folder's access is gone: it throws instead of returning a failure.
+        repository.readingFiles = { throw IllegalArgumentException("Owned access failure") }
+        main { model.loadCommitFiles(a) }; await { model.state.value.commitFiles[a] == CommitFilesState.Failed }
+        repository.readingFiles = { path -> Result.success(listOf(CommitFileChange(path, DiffStatus.ADDED))) }
+        main { model.loadCommitFiles(a) }; await { model.state.value.commitFiles[a] is CommitFilesState.Loaded }
     }
     @Test fun duplicateStashSubmissionUsesTheCapturedMessageOnlyOnce() {
         val held = gate(); val messages = CopyOnWriteArrayList<String?>(); val repository = ControlledHistory()
@@ -192,6 +213,8 @@ class HistoryViewModelTest {
         assertEquals(0, writes.get()); assertFalse(main { completed }); assertEquals("Changed HEAD", main { model.state.value.commits.single().hash })
     }
     private inner class ControlledHistory : HistoryRepository by LocalHistoryRepository() {
+        var readingFiles: suspend (String) -> Result<List<CommitFileChange>> = { Result.success(emptyList()) }
+        override suspend fun getCommitFiles(repoPath: String, commitHash: String) = readingFiles(repoPath)
         var reading: suspend (String) -> Result<List<Commit>> = { Result.success(listOf(commit(it))) }
         var saving: suspend (String, String?) -> Result<StashResult> = { _, _ -> Result.success(StashResult(true, message = "Saved")) }
         var creating: suspend (String, String, String, Boolean, String?) -> Result<Unit> = { _, _, _, _, _ -> Result.success(Unit) }

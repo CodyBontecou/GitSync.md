@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">Valinnainen. GitHub-push voi herättää sovelluksen.</string>
+    <string name="push_setup_done">Background Sync on päällä</string>
+    <string name="push_setup_title">Yhdistä GitHub kerran Push Synciä varten</string>
+    <string name="push_setup_body">Saat ilmoituksen heti, kun GitHub muuttuu, jotta pull voi alkaa saman tien.</string>
+    <string name="push_setup_privacy">GitHub avautuu, jotta voit valita repositoriot. Välityspalvelimemme tallentaa repositorioiden nimet, GitHub-tilin tiedot ja ilmoitustunnisteen, ei koskaan tiedostojasi tai Git-tunnuksiasi.</string>
+    <string name="push_setup_later">Voit yhdistää sen myöhemmin Asetuksissa.</string>
+</resources>

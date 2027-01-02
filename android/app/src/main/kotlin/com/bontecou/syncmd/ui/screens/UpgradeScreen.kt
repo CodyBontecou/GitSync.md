@@ -1,5 +1,10 @@
 package com.bontecou.syncmd.ui.screens
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -55,21 +60,52 @@ import com.bontecou.syncmd.ui.theme.M3TextButton
 import com.bontecou.syncmd.ui.theme.M3Type
 import com.bontecou.syncmd.ui.theme.SyncMdTheme
 import com.bontecou.syncmd.ui.viewmodels.BackgroundSyncViewModel
+import com.bontecou.syncmd.ui.viewmodels.PushSyncViewModel
+import kotlinx.coroutines.flow.first
 
 // ─── Turn on Background Sync (board 18 · "Sync while you sleep") ────────────
 
-/** The two checkboxes turn on pull, or pull and push, then [onTurnedOn] continues to Background Sync to pick vaults. */
+/**
+ * The two checkboxes turn on pull, or pull and push, then [onTurnedOn] continues to Background Sync to pick vaults.
+ * With a GitHub vault and no connection yet, a Push Sync step comes first; its button starts the connection and
+ * [onConnectPushSync] continues on the Push Sync screen, which owns the handoff, errors and notification settings.
+ */
 @Composable
-fun UpgradeScreen(model: BackgroundSyncViewModel, onClose: () -> Unit, onTurnedOn: () -> Unit, onHowItWorks: () -> Unit) {
+fun UpgradeScreen(model: BackgroundSyncViewModel, pushSync: PushSyncViewModel, onClose: () -> Unit, onTurnedOn: () -> Unit,
+    onConnectPushSync: () -> Unit, onHowItWorks: () -> Unit) {
     val state by model.state.collectAsState()
+    val pushState by pushSync.state.collectAsState()
+    var pushStep by rememberSaveable { mutableStateOf(false) }
+    // Ask the relay who is connected before deciding on the step. No request while Push Sync is off.
+    LaunchedEffect(pushSync) { pushSync.state.first { it.ready && !it.busy }; pushSync.reload() }
+    if (pushStep) {
+        // Also covers a status reply that arrives after the step appeared.
+        LaunchedEffect(pushState.connected) { if (pushState.connected) onTurnedOn() }
+        val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) pushSync.enableAndLink()
+            onConnectPushSync()
+        }
+        BackHandler(onBack = onTurnedOn)
+        PushSyncStep(busy = pushState.busy, onConnect = {
+            when {
+                pushSync.backend.allowed() -> { pushSync.enableAndLink(); onConnectPushSync() }
+                Build.VERSION.SDK_INT >= 33 -> permission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                // Push Sync says notifications are off and opens their settings.
+                else -> onConnectPushSync()
+            }
+        }, onSkip = onTurnedOn)
+        return
+    }
     var pull by rememberSaveable { mutableStateOf(true) }
     var push by rememberSaveable { mutableStateOf(false) }
     var requested by remember { mutableStateOf(false) }
     LaunchedEffect(requested, state.busy, state.failed) {
-        if (requested && !state.busy) { requested = false; if (!state.failed) onTurnedOn() }
+        if (!requested || state.busy) return@LaunchedEffect
+        if (!state.failed) { if (pushSync.shouldOfferSetup()) pushStep = true else onTurnedOn() }
+        requested = false
     }
     UpgradeContent(
-        lastRun = state.runs.firstOrNull(), pull = pull, push = push, busy = state.busy, failed = state.failed,
+        lastRun = state.runs.firstOrNull(), pull = pull, push = push, busy = state.busy || requested, failed = state.failed,
         onPull = { pull = it; if (!it) push = false }, onPush = { push = it; if (it) pull = true },
         onTurnOn = { requested = true; model.modes(pull, push, state.configuration.generation) },
         onClose = onClose, onHowItWorks = onHowItWorks,
@@ -89,7 +125,7 @@ private fun UpgradeContent(lastRun: BackgroundRun?, pull: Boolean, push: Boolean
             Column(Modifier.padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Perk(R.drawable.ic_m3_arrow_downward, R.string.settings_m3_perk_pull_title, R.string.settings_m3_perk_pull_body)
                 Perk(R.drawable.ic_m3_arrow_upward, R.string.settings_m3_perk_push_title, R.string.settings_m3_perk_push_body)
-                Perk(R.drawable.ic_m3_notifications, R.string.settings_m3_perk_nudge_title, R.string.settings_m3_perk_nudge_body)
+                Perk(R.drawable.ic_m3_notifications, R.string.settings_m3_push_title, R.string.push_setup_perk_body)
             }
             M3ListCard(Modifier.padding(top = 16.dp), radius = 16.dp) {
                 M3CheckboxRow(stringResource(R.string.settings_m3_upgrade_pull), pull, onPull, Modifier.testTag("upgrade-pull"), enabled = !busy)
@@ -106,6 +142,30 @@ private fun UpgradeContent(lastRun: BackgroundRun?, pull: Boolean, push: Boolean
                 M3TextButton(stringResource(R.string.settings_m3_not_now), onClose)
                 M3TextButton(stringResource(R.string.settings_m3_how_it_works), onHowItWorks)
             }
+        }
+    }
+}
+
+/** Shown once Background Sync is on. Push Sync is a separate opt-in, so this only offers it. */
+@Composable
+private fun PushSyncStep(busy: Boolean, onConnect: () -> Unit, onSkip: () -> Unit) {
+    val c = M3.colors
+    Column(Modifier.fillMaxSize().background(c.surface).statusBarsPadding().navigationBarsPadding().testTag("push-setup-screen")) {
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 48.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                M3Icon(R.drawable.ic_m3_check, tint = c.ok, size = 20.dp)
+                Text(stringResource(R.string.push_setup_done), style = M3Type.bodyStrong, color = c.ok)
+            }
+            Text(stringResource(R.string.push_setup_title), Modifier.padding(top = 16.dp).semantics { heading() }, style = M3Type.displaySmall, color = c.on)
+            Text(stringResource(R.string.push_setup_body), Modifier.padding(top = 12.dp), style = M3Type.body, color = c.on)
+            Text(stringResource(R.string.push_setup_privacy), Modifier.padding(top = 12.dp), style = M3Type.bodyMedium, color = c.onVar)
+            Spacer(Modifier.height(16.dp))
+        }
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            M3FilledButton(stringResource(R.string.push_link), onConnect, Modifier.fillMaxWidth().testTag("push-setup-connect"), size = M3ButtonSize.XLarge,
+                enabled = !busy, loading = busy)
+            M3TextButton(stringResource(R.string.settings_m3_not_now), onSkip, Modifier.padding(top = 4.dp).testTag("push-setup-skip"))
+            Text(stringResource(R.string.push_setup_later), style = M3Type.caption, color = c.onVar)
         }
     }
 }
@@ -157,3 +217,6 @@ private fun Perk(icon: Int, title: Int, body: Int) {
 
 @Preview(name = "18 · Upgrade · dark", heightDp = 915)
 @Composable private fun UpgradeDarkPreview() = SyncMdTheme(darkTheme = true) { UpgradeContent(null, true, true, false, false, {}, {}, {}, {}, {}) }
+
+@Preview(name = "18 · Upgrade · Push Sync step", heightDp = 915)
+@Composable private fun PushSyncStepPreview() = SyncMdTheme(darkTheme = false) { PushSyncStep(false, {}, {}) }

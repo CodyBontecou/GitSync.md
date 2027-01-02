@@ -13,12 +13,16 @@ import androidx.test.uiautomator.UiDevice
 import androidx.work.*
 import androidx.work.testing.TestListenableWorkerBuilder
 import com.bontecou.syncmd.automation.PullAllCatalog
+import com.bontecou.syncmd.background.BackgroundSyncBackend
+import com.bontecou.syncmd.background.BackgroundSyncStore
 import com.bontecou.syncmd.push.*
 import com.bontecou.syncmd.services.automation.*
 import com.bontecou.syncmd.services.git.*
 import com.bontecou.syncmd.services.push.*
 import com.bontecou.syncmd.ui.screens.PushSyncScreen
+import com.bontecou.syncmd.ui.screens.UpgradeScreen
 import com.bontecou.syncmd.ui.theme.SyncMdTheme
+import com.bontecou.syncmd.ui.viewmodels.BackgroundSyncViewModel
 import com.bontecou.syncmd.ui.viewmodels.PushSyncViewModel
 import kotlinx.coroutines.*
 import org.eclipse.jgit.api.Git
@@ -37,6 +41,9 @@ class PushSyncTest {
     private val shown = mutableStateOf<PushSyncViewModel?>(null); private val dark = mutableStateOf(false)
     private val models = mutableListOf<PushSyncViewModel>(); private val browsers = mutableListOf<String>()
     private var schedules = 0; private var cancels = 0
+    private val upgrade = mutableStateOf<Pair<BackgroundSyncViewModel, PushSyncViewModel>?>(null)
+    private val backgrounds = mutableListOf<BackgroundSyncViewModel>(); private var turnedOn = 0; private var connects = 0
+    private lateinit var background: BackgroundSyncBackend
     private class FakePlatform : PushMessagingPlatform {
         @Volatile var permitted = true; @Volatile var available = true
         var tokenValue = "synthetic_fcm:" + "a".repeat(100); var automatic = false
@@ -91,17 +98,23 @@ class PushSyncTest {
             .putString("repo_0_name", "東京 — push fixture notes and documentation").putString("repo_0_path", root.path).putLong("repo_0_date", 17).commit())
         val catalog = PullAllCatalog(host)
         val actions = RepositoryActionRunner(LocalDiffRepository(), LocalPullRepository(), LocalRemoteRepository(), { "Fixture" to "fixture@example.invalid" }, catalog::requireCurrent)
+        background = BackgroundSyncBackend(BackgroundSyncStore(host), catalog, actions, { com.bontecou.syncmd.services.background.BackgroundConditions(true, true, true) }, {}, { "fixture-account" })
         store = PushStateStore(host); service = PushSyncBackend(store, api, platform, catalog, actions)
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, if (dark.value) 1.6f else 1f)) {
-                SyncMdTheme(darkTheme = dark.value) { shown.value?.let { PushSyncScreen(it, onBack = {}) } }
+                SyncMdTheme(darkTheme = dark.value) {
+                    shown.value?.let { PushSyncScreen(it, onBack = {}) }
+                    upgrade.value?.let { (background, push) ->
+                        UpgradeScreen(background, push, onClose = {}, onTurnedOn = { turnedOn++ }, onConnectPushSync = { connects++ }, onHowItWorks = {})
+                    }
+                }
             }
         }
     }
     @After fun cleanup() {
-        compose.runOnIdle { shown.value = null; models.forEach { ViewModelStore().apply { put("fixture", it); clear() } } }
-        workspace.deleteRecursively(); listOf("sync_md_prefs", "push_sync_state", "background_sync_guard").forEach { app.deleteSharedPreferences(prefix + it) }
+        compose.runOnIdle { shown.value = null; upgrade.value = null; backgrounds.forEach { ViewModelStore().apply { put("fixture", it); clear() } }; models.forEach { ViewModelStore().apply { put("fixture", it); clear() } } }
+        workspace.deleteRecursively(); listOf("sync_md_prefs", "push_sync_state", "background_sync", "background_sync_guard").forEach { app.deleteSharedPreferences(prefix + it) }
     }
     private fun hint() = PushSyncHint("unrelated/notes", "main", "native-hint", "a".repeat(40))
     private fun head() = Git.open(root).use { it.repository.resolve("HEAD").name }
@@ -442,5 +455,54 @@ class PushSyncTest {
         compose.onNodeWithTag("push-sync-toggle").performClick()
         compose.waitUntil(10_000) { !model.state.value.busy && !model.state.value.enabled }
         assertEquals(1, cancels)
+    }
+
+    /** Opens the real "Turn on Background Sync" screen and taps its button. */
+    private fun turnOnBackgroundSync(waitForStatus: Boolean = true): PushSyncViewModel {
+        lateinit var push: PushSyncViewModel; lateinit var model: BackgroundSyncViewModel
+        compose.runOnIdle {
+            push = PushSyncViewModel(service, { browsers += it }, { schedules++ }, { cancels++ }); models += push
+            model = BackgroundSyncViewModel(background, {}, {}, {}); backgrounds += model; upgrade.value = model to push
+        }
+        compose.waitUntil(10_000) { model.state.value.ready && !model.state.value.busy && push.state.value.ready && (!waitForStatus || !push.state.value.busy) }
+        if (waitForStatus && store.read().enabled) compose.waitUntil(10_000) { push.state.value.connectionsChecked }
+        compose.onNodeWithTag("upgrade-turn-on").performClick()
+        compose.waitUntil(10_000) { model.state.value.configuration.pull && (turnedOn > 0 || compose.onAllNodesWithTag("push-setup-screen").fetchSemanticsNodes().isNotEmpty()) }
+        return push
+    }
+    @Test fun turningOnBackgroundSyncOffersPushSyncAndOneTapEnablesItAndOpensGitHub() {
+        val before = head(); val push = turnOnBackgroundSync()
+        compose.onNodeWithTag("push-setup-connect").assertIsDisplayed()
+        assertEquals(0, turnedOn); assertFalse(store.read().enabled); assertTrue("Offering the step must not contact the relay", api.calls.isEmpty())
+        api.linked = false
+        compose.onNodeWithTag("push-setup-connect").performClick()
+        compose.waitUntil(10_000) { browsers.isNotEmpty() && !push.state.value.busy }
+        assertEquals(1, connects); assertEquals(0, turnedOn); assertTrue(store.read().enabled); assertEquals(1, schedules)
+        assertTrue(browsers.single().startsWith("https://github.com/apps/")); assertNotNull(store.read().pendingState); assertEquals(before, head())
+    }
+    @Test fun skippingThePushSyncStepKeepsBackgroundSyncOnAndPushSyncOff() {
+        turnOnBackgroundSync()
+        compose.onNodeWithTag("push-setup-skip").performClick(); compose.waitForIdle()
+        assertEquals(1, turnedOn); assertEquals(0, connects); assertFalse(store.read().enabled); assertTrue(api.calls.isEmpty()); assertTrue(browsers.isEmpty())
+    }
+    @Test fun pushSyncStepIsSkippedWhenItWouldNotHelp() = runBlocking<Unit> {
+        // Already connected.
+        service.enable(); service.maintain(); turnOnBackgroundSync()
+        compose.onNodeWithTag("push-setup-screen").assertDoesNotExist(); assertEquals(1, turnedOn)
+        // No push in this build, then no GitHub vault.
+        service.disable()
+        val push = models.last(); compose.runOnIdle { push.reload() }; compose.waitUntil(10_000) { !push.state.value.busy }
+        assertTrue(push.shouldOfferSetup())
+        platform.available = false; assertFalse(push.shouldOfferSetup()); platform.available = true
+        Git.open(root).use { it.repository.config.apply { setString("remote", "origin", "url", "https://gitlab.com/fixture/notes.git"); save() } }
+        assertFalse(push.shouldOfferSetup())
+    }
+    @Test fun lateConnectionStatusClosesThePushSyncStep() = runBlocking<Unit> {
+        service.enable(); service.maintain(); api.statusEntered = CompletableDeferred(); api.statusRelease = CompletableDeferred()
+        try {
+            turnOnBackgroundSync(waitForStatus = false)
+            compose.onNodeWithTag("push-setup-connect").assertIsNotEnabled(); assertEquals(0, turnedOn)
+        } finally { api.statusRelease!!.complete(Unit) }
+        compose.waitUntil(10_000) { turnedOn == 1 }; assertEquals(0, connects)
     }
 }

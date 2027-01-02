@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">ไม่บังคับ การ push บน GitHub ปลุกแอปได้</string>
+    <string name="push_setup_done">Background Sync เปิดอยู่</string>
+    <string name="push_setup_title">เชื่อมต่อ GitHub ครั้งเดียวสำหรับ Push Sync</string>
+    <string name="push_setup_body">รับการแจ้งเตือนทันทีที่ GitHub เปลี่ยน เพื่อให้เริ่ม pull ได้ทันที</string>
+    <string name="push_setup_privacy">GitHub จะเปิดขึ้นเพื่อให้คุณเลือกที่เก็บ รีเลย์ของเราเก็บชื่อที่เก็บ รายละเอียดบัญชี GitHub และโทเค็นการแจ้งเตือน แต่ไม่เก็บไฟล์หรือข้อมูลรับรอง Git ของคุณเด็ดขาด</string>
+    <string name="push_setup_later">คุณเชื่อมต่อภายหลังได้ในการตั้งค่า</string>
+</resources>

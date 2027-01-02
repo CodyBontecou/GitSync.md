@@ -79,6 +79,32 @@ object SampleQaFixtures {
         if (dirty) File(working, "README.md").appendText("\nUncommitted edit.\n")
     }
 
+    /**
+     * Issue #573: a commit that adds, edits, deletes and renames files (one with a non-ASCII name), then one
+     * that adds 400 notes.
+     */
+    fun commitFileChanges(working: File) = Git.open(working).use { git ->
+        fun commit(message: String) {
+            git.add().addFilepattern(".").call()
+            git.add().setUpdate(true).addFilepattern(".").call()
+            git.commit().setMessage(message).setAuthor("QA", "qa@example.invalid")
+                .setCommitter("QA", "qa@example.invalid").setSign(false).call()
+        }
+        File(working, "ideas").mkdirs()
+        File(working, "ideas/draft.md").writeText((1..20).joinToString("\n") { "Draft line $it" })
+        File(working, "old-inbox.md").writeText("# Old inbox\n")
+        commit("Start the ideas folder")
+        File(working, "projects").mkdirs()
+        check(File(working, "ideas/draft.md").renameTo(File(working, "projects/plan.md")))
+        check(File(working, "old-inbox.md").delete())
+        File(working, "README.md").appendText("\nReorganised.\n")
+        File(working, "ideas/café-日記.md").writeText("# Café\n")
+        commit("Reorganise notes\n\nMoved the draft into projects.")
+        File(working, "archive").mkdirs()
+        for (n in 1..400) File(working, "archive/note-%03d.md".format(n)).writeText("# Note $n\n")
+        commit("Import 400 notes")
+    }
+
     /** Issue #458: one local, unpushed commit that adds [name], so Push publishes exactly one commit. */
     fun commitLocalFile(working: File, name: String, text: String) {
         File(working, name).writeText(text)
@@ -92,6 +118,20 @@ object SampleQaFixtures {
     /** Issue #459: leaves .git/MERGE_HEAD (pointing at HEAD) so the commit sheet sees a merge in progress. */
     fun markMergeInProgress(working: File) {
         Git.open(working).use { git -> File(working, ".git/MERGE_HEAD").writeText(git.repository.resolve("HEAD").name + "\n") }
+    }
+
+    /** Issue #574: leaves README.md with an unresolved merge between two local branches. */
+    fun markConflicted(working: File) {
+        Git.open(working).use { git ->
+            val author = org.eclipse.jgit.lib.PersonIdent("QA", "qa@example.invalid")
+            fun commit(text: String) {
+                File(working, "README.md").writeText(text); git.add().addFilepattern("README.md").call()
+                git.commit().setMessage(text.trim()).setAuthor(author).setCommitter(author).setSign(false).call()
+            }
+            git.checkout().setCreateBranch(true).setName("other").call(); commit("Theirs\n")
+            git.checkout().setName("main").call(); commit("Ours\n")
+            git.merge().include(git.repository.resolve("other")).call()
+        }
     }
 
     /** Obsidian connection QA: a one-commit repository whose origin is a GitHub URL (never contacted). */

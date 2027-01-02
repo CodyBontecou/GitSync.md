@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="commit_files_changed">
+        <item quantity="one">%1$d bestand gewijzigd</item>
+        <item quantity="other">%1$d bestanden gewijzigd</item>
+    </plurals>
+    <string name="commit_files_from">van %1$s</string>
+    <string name="commit_files_loading">Gewijzigde bestanden laden…</string>
+    <string name="commit_files_failed">Kon de gewijzigde bestanden niet laden.</string>
+</resources>

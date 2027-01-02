@@ -10,7 +10,7 @@ import org.w3c.dom.Element
 /** Preferences that name vault paths or hold credentials must not come back on a reinstall or a new phone. */
 class BackupRulesTest {
     private val private = listOf("sync_md_prefs", "repository_credentials", "device_ssh_keys", "github_session", "repository_locations",
-        "background_sync", "background_sync_globals", "background_sync_guard", "background_runs", "vault_preferences", "auto_commit", "vault_widgets")
+        "background_sync", "background_sync_globals", "background_sync_guard", "background_runs", "vault_preferences", "auto_commit", "vault_widgets", "sync_all_approvals")
 
     private fun excluded(file: String, section: String): List<String> {
         val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(File("src/main/res/xml/$file"))

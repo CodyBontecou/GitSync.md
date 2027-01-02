@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_all_title">Synchronizuj wszystko</string>
+    <string name="sync_all_scope">Wykonuje pull każdego sejfu, zapisuje w commicie wszystkie jego zmiany, a potem wykonuje push. Sejf z konfliktami jest pomijany, a pozostałe są kontynuowane.</string>
+    <string name="sync_all_request_scope">Inna aplikacja lub link prosi o synchronizację wszystkich sejfów. Sprawdź, co zostanie zrobione, zanim zezwolisz na to jedno uruchomienie.</string>
+    <string name="sync_all_request_invalid">Nie można wykonać tego żądania. „Synchronizuj wszystko” nie przyjmuje wartości repo.</string>
+    <string name="sync_all_vaults">Sejfy</string>
+    <string name="sync_all_none">Brak sejfów do synchronizacji. Najpierw dodaj sejf.</string>
+    <string name="sync_all_run">Synchronizuj wszystko teraz</string>
+    <string name="sync_all_running">Synchronizowanie</string>
+    <string name="sync_all_stop">Zatrzymaj synchronizację</string>
+    <string name="sync_all_starting">Uruchamianie</string>
+    <string name="sync_all_progress">%1$d z %2$d · %3$s</string>
+    <string name="sync_all_counts">Zsynchronizowane: %1$d · Bez zmian: %2$d · Wymagają uwagi: %3$d</string>
+    <string name="sync_all_vault_problem">%1$s: %2$s</string>
+    <string name="sync_all_unchanged">Nic do synchronizacji</string>
+    <string name="sync_all_not_approved">Dodano lub zmieniono po zatwierdzeniu „Synchronizuj wszystko”. Sprawdź to na ekranie „Synchronizuj wszystko”.</string>
+    <string name="sync_all_unreadable">Nie udało się zsynchronizować. Otwórz sejf, aby sprawdzić.</string>
+    <string name="sync_all_busy">Inna synchronizacja już trwa. Niczego nie uruchomiono.</string>
+    <string name="sync_all_failed">Nie udało się uruchomić „Synchronizuj wszystko”. Otwórz GitSync.md i spróbuj ponownie.</string>
+    <string name="sync_all_stopped">Zatrzymano. Sejfy już zsynchronizowane pozostają zsynchronizowane.</string>
+    <string name="sync_all_without_asking">Bez pytania za każdym razem</string>
+    <string name="sync_all_launcher">Uruchamiaj ze skrótu na ekranie głównym</string>
+    <string name="sync_all_launcher_sub">Przytrzymaj ikonę GitSync.md, a potem dotknij „Synchronizuj wszystko”</string>
+    <string name="sync_all_launcher_changed">Sejfy zmieniły się od czasu zatwierdzenia skrótu na ekranie głównym. Zmienione sejfy są pomijane do ponownego zatwierdzenia.</string>
+    <string name="sync_all_approve_again">Zatwierdź ponownie</string>
+    <string name="sync_all_approve">Zatwierdź</string>
+    <string name="sync_all_launcher_consent">Każde dotknięcie „Synchronizuj wszystko” na ekranie głównym wykonuje pull wymienionych tu sejfów, zapisuje w commicie wszystkie zmiany i wykonuje push bez ponownego pytania. Nowe sejfy oraz te, których gałąź, połączenie lub konto się zmieni, są pomijane do ponownego zatwierdzenia. Możesz to tutaj wyłączyć w dowolnej chwili.</string>
+    <string name="sync_all_link_create">Utwórz link dla aplikacji automatyzujących</string>
+    <string name="sync_all_link_consent">Każdy posiadacz tego linku może bez pytania wykonać pull wymienionych tu sejfów, zapisać w commicie wszystkie zmiany i wykonać push, zawsze z tą wiadomością commitu. Nowe sejfy oraz te, których gałąź, połączenie lub konto się zmieni, są pomijane. Zachowaj link w tajemnicy. Możesz go tutaj unieważnić.</string>
+    <string name="sync_all_message_used">Wiadomość commitu: „%1$s”.</string>
+    <string name="sync_all_shortcuts_title">Synchronizuj wszystko bez otwierania aplikacji</string>
+    <string name="sync_all_shortcuts_sub">Skrót na ekranie głównym i linki dla aplikacji</string>
+</resources>

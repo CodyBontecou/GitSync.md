@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Очікування на Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"вимк."</string>
     <string name="settings_m3_on" formatted="false">"увімк."</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Push у GitHub підштовхує застосунок за лічені секунди."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Миттєвий pull з Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Лише fast-forward. Усе незвичне чекає на вас."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull у фоні"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Типово вимкнено. Ви вибираєте, які сховища публікуються."</string>

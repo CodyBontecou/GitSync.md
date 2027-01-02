@@ -1,6 +1,8 @@
 package com.bontecou.syncmd.services.git
 
 import com.bontecou.syncmd.data.models.Commit
+import com.bontecou.syncmd.data.models.CommitFileChange
+import com.bontecou.syncmd.data.models.DiffStatus
 import com.bontecou.syncmd.data.models.HistoryException
 import com.bontecou.syncmd.data.models.DirtyRepoException
 import com.bontecou.syncmd.data.models.RevertResult
@@ -11,8 +13,14 @@ import com.bontecou.syncmd.data.models.Tag
 import com.bontecou.syncmd.domain.repository.HistoryRepository
 import org.eclipse.jgit.api.Git
 import org.eclipse.jgit.api.ResetCommand
+import org.eclipse.jgit.diff.DiffEntry
+import org.eclipse.jgit.diff.DiffFormatter
 import org.eclipse.jgit.revwalk.RevWalk
+import org.eclipse.jgit.lib.ObjectId
 import org.eclipse.jgit.lib.RepositoryState
+import org.eclipse.jgit.treewalk.CanonicalTreeParser
+import org.eclipse.jgit.treewalk.EmptyTreeIterator
+import org.eclipse.jgit.util.io.DisabledOutputStream
 import java.io.File
 
 /**
@@ -52,6 +60,41 @@ class LocalHistoryRepository(private val authorResolver: RepositoryAuthorResolve
                 Result.failure(e)
             }
         }
+
+    override suspend fun getCommitFiles(repoPath: String, commitHash: String): Result<List<CommitFileChange>> =
+        RepositoryOperationCoordinator.withRepository(repoPath) {
+            try {
+                com.bontecou.syncmd.services.git.lfs.GitLfs.open(File(repoPath)).use { git ->
+                    val repository = git.repository
+                    val files = repository.newObjectReader().use { reader ->
+                        RevWalk(reader).use { walk ->
+                            val commit = walk.parseCommit(ObjectId.fromString(commitHash))
+                            val parent = commit.parents.firstOrNull()?.let { walk.parseCommit(it) }
+                            DiffFormatter(DisabledOutputStream.INSTANCE).use { formatter ->
+                                formatter.setRepository(repository)
+                                formatter.isDetectRenames = true
+                                formatter.scan(
+                                    parent?.let { CanonicalTreeParser(null, reader, it.tree) } ?: EmptyTreeIterator(),
+                                    CanonicalTreeParser(null, reader, commit.tree),
+                                ).map { it.toCommitFileChange() }
+                            }
+                        }
+                    }
+                    Result.success(files)
+                }
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
+
+    private fun DiffEntry.toCommitFileChange() = when (changeType) {
+        DiffEntry.ChangeType.ADD -> CommitFileChange(newPath, DiffStatus.ADDED)
+        DiffEntry.ChangeType.DELETE -> CommitFileChange(oldPath, DiffStatus.DELETED)
+        DiffEntry.ChangeType.RENAME -> CommitFileChange(newPath, DiffStatus.RENAMED, oldPath)
+        DiffEntry.ChangeType.COPY -> CommitFileChange(newPath, DiffStatus.COPIED, oldPath)
+        else -> CommitFileChange(newPath,
+            if ((oldMode.bits and 0xF000) != (newMode.bits and 0xF000)) DiffStatus.TYPE_CHANGE else DiffStatus.MODIFIED)
+    }
 
     override suspend fun revertCommit(
         repoPath: String,

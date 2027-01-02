@@ -15,6 +15,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 
+/** The changed files of one expanded commit. */
+sealed interface CommitFilesState {
+    data object Loading : CommitFilesState
+    data class Loaded(val files: List<CommitFileChange>) : CommitFilesState
+    data object Failed : CommitFilesState
+}
+
 /** History rows, reviews and callbacks belong to one visit to one repository. */
 @HiltViewModel
 class HistoryViewModel @Inject constructor(private val historyService: HistoryService, private val pushService: PushService) : ViewModel() {
@@ -25,6 +32,8 @@ class HistoryViewModel @Inject constructor(private val historyService: HistorySe
         val stashes: List<Stash> = emptyList(),
         val tags: List<Tag> = emptyList(),
         val selectedCommit: Commit? = null,
+        /** By commit hash, filled by [loadCommitFiles]. A commit never changes, so a loaded list stays valid. */
+        val commitFiles: Map<String, CommitFilesState> = emptyMap(),
         val isLoading: Boolean = false,
         val actionsReady: Boolean = false,
         val errorMessage: UiText? = null,
@@ -75,6 +84,24 @@ class HistoryViewModel @Inject constructor(private val historyService: HistorySe
             } finally {
                 if (current(expected) && request == readId && !mutationRunning) update { it.copy(isLoading = false) }
             }
+        }
+    }
+    /** Reads the files [hash] changed, once. A failed read runs again on the next call. */
+    fun loadCommitFiles(hash: String) {
+        val expected = _state.value.selection ?: return
+        if (_state.value.commits.none { it.hash == hash }) return
+        if (_state.value.commitFiles[hash].let { it != null && it != CommitFilesState.Failed }) return
+        fun set(files: CommitFilesState) = update { it.copy(commitFiles = it.commitFiles + (hash to files)) }
+        set(CommitFilesState.Loading)
+        viewModelScope.launch {
+            // The repository lease can also throw, e.g. when a shared folder is no longer accessible.
+            val files = try {
+                withContext(Dispatchers.IO) {
+                    if (current(expected)) CommitFilesState.Loaded(historyService.getCommitFiles(expected.path, hash).getOrThrow()) else null
+                }
+            } catch (cancelled: CancellationException) { throw cancelled
+            } catch (_: Exception) { CommitFilesState.Failed }
+            if (current(expected) && files != null) set(files)
         }
     }
     private suspend fun readSnapshot(path: String) = Snapshot(

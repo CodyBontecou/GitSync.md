@@ -146,7 +146,7 @@ class RepositoryCallbackGrantStore @Inject constructor(@ApplicationContext conte
             require(uri.scheme == "syncmd" && uri.rawAuthority == "authorized-callback" && uri.rawQuery == null && uri.rawFragment == null)
             val token = uri.rawPath.removePrefix("/"); digest(token); return token
         }
-        private fun digest(token: String): String {
+        internal fun digest(token: String): String {
             require(token.matches(Regex("[A-Za-z0-9_-]{43}")))
             return MessageDigest.getInstance("SHA-256").digest(token.toByteArray(Charsets.US_ASCII)).joinToString("") { "%02x".format(it.toInt() and 255) }
         }

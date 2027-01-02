@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,6 +35,8 @@ import com.bontecou.syncmd.data.models.Commit
 import com.bontecou.syncmd.services.git.HistoryMarks
 import com.bontecou.syncmd.sync.hostLabel
 import com.bontecou.syncmd.ui.components.CommitDot
+import com.bontecou.syncmd.ui.components.CommitFileRow
+import com.bontecou.syncmd.ui.components.CommitFilesHeader
 import com.bontecou.syncmd.ui.components.CommitItem
 import com.bontecou.syncmd.ui.components.VaultNavigationBar
 import com.bontecou.syncmd.ui.components.VaultTab
@@ -51,6 +53,7 @@ import com.bontecou.syncmd.ui.theme.M3TopBar
 import com.bontecou.syncmd.ui.theme.M3Type
 import com.bontecou.syncmd.ui.theme.SyncMdTheme
 import com.bontecou.syncmd.ui.util.asString
+import com.bontecou.syncmd.ui.viewmodels.CommitFilesState
 import com.bontecou.syncmd.ui.viewmodels.HistoryViewModel
 import com.bontecou.syncmd.ui.viewmodels.VaultSyncViewModel
 
@@ -58,7 +61,7 @@ import com.bontecou.syncmd.ui.viewmodels.VaultSyncViewModel
  * Vault › History (Material 3 design board 04): commits not on the remote yet under "Only on this
  * phone" with filled dots in the ahead color, then the "origin/main · GitHub is here" marker, then
  * the rest grouped by day. Each row: message with tag chips, "hash · author · time · N files" or
- * "· merge". Tap a commit for its full message, hash and parents.
+ * "· merge". Tap a commit for its full message, hash, parents and changed files.
  */
 @Composable
 fun HistoryScreen(
@@ -104,11 +107,13 @@ fun HistoryScreen(
         onCheckForChanges = syncViewModel?.let { vm -> { vm.pull() } },
         checking = run?.running == true,
         onOpenVaultSettings = onOpenVaultSettings,
+        commitFiles = current?.commitFiles.orEmpty(),
+        onLoadFiles = viewModel::loadCommitFiles,
     )
 }
 
 private sealed interface HistoryItem {
-    data class Head(val label: String, val first: Boolean) : HistoryItem
+    data class Head(val label: String, val first: Boolean, val before: String) : HistoryItem
     data class Marker(val upstream: String) : HistoryItem
     data class Entry(val commit: Commit, val dot: CommitDot?, val last: Boolean) : HistoryItem
 }
@@ -133,10 +138,12 @@ private fun timeLabel(millis: Long, now: Long): String {
 }
 
 @Composable
-private fun commitMeta(commit: Commit, marks: HistoryMarks?, now: Long): String {
+private fun commitMeta(commit: Commit, marks: HistoryMarks?, now: Long, files: CommitFilesState?): String {
+    // The marks count a rename as two files; once the list is loaded, both counts must agree.
+    val fileCount = (files as? CommitFilesState.Loaded)?.files?.size ?: marks?.fileCounts?.get(commit.hash)
     val extra = when {
         commit.parentHashes.size > 1 -> stringResource(R.string.vault_m3_merge)
-        else -> marks?.fileCounts?.get(commit.hash)?.let { pluralStringResource(R.plurals.vault_m3_file_count, it, it) }
+        else -> fileCount?.let { pluralStringResource(R.plurals.vault_m3_file_count, it, it) }
     }
     return listOfNotNull(commit.shortHash, commit.author, timeLabel(commit.timestamp, now), extra).joinToString(" · ")
 }
@@ -157,8 +164,12 @@ private fun HistoryContent(
     onCheckForChanges: (() -> Unit)? = null,
     checking: Boolean = false,
     onOpenVaultSettings: (() -> Unit)? = null,
+    commitFiles: Map<String, CommitFilesState> = emptyMap(),
+    onLoadFiles: (String) -> Unit = {},
 ) {
     val c = M3.colors
+    var expanded by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    LaunchedEffect(expanded, commits) { commits.forEach { if (it.hash in expanded) onLoadFiles(it.hash) } }
     val now = System.currentTimeMillis()
     val todayLabel = stringResource(R.string.vault_m3_today)
     val dayLabels = commits.associate { it.hash to dayLabel(it.timestamp, now) }
@@ -166,7 +177,7 @@ private fun HistoryContent(
         val unpushed = commits.filter { marks != null && it.hash in marks.unpushed }
         val rest = commits.filterNot { marks != null && it.hash in marks.unpushed }
         if (unpushed.isNotEmpty()) {
-            add(HistoryItem.Head("", first = true))
+            add(HistoryItem.Head("", first = true, before = "unpushed"))
             unpushed.forEach { add(HistoryItem.Entry(it, CommitDot(c.ahead, ring = false), last = false)) }
         }
         var day: String? = null
@@ -174,7 +185,7 @@ private fun HistoryContent(
             val upstream = marks?.upstream
             if (upstream != null && marks.upstreamHead == commit.hash) add(HistoryItem.Marker(upstream))
             val label = dayLabels.getValue(commit.hash)
-            if (label != day) { add(HistoryItem.Head(label, first = isEmpty())); day = label }
+            if (label != day) { add(HistoryItem.Head(label, first = isEmpty(), before = commit.hash)); day = label }
             val dot = when {
                 marks == null && index == 0 && unpushed.isEmpty() -> CommitDot(c.primary, ring = false)
                 label == todayLabel -> CommitDot(c.behind, ring = true)
@@ -196,35 +207,55 @@ private fun HistoryContent(
             Modifier.weight(1f).fillMaxWidth().testTag(if (loading) "history-loading" else "history-ready"),
             contentPadding = PaddingValues(bottom = 24.dp),
         ) {
-            if (error != null) item { M3Note(error, Modifier.padding(16.dp), tone = M3NoteTone.Warn) }
-            if (commits.isEmpty() && !loading) item {
+            // Rows are keyed so files loading above don't move what is on screen. This one is always first and
+            // never empty: the list stays at the top when an error or new commits arrive there.
+            item(key = "top") {
+                if (error != null) M3Note(error, Modifier.padding(16.dp), tone = M3NoteTone.Warn) else Spacer(Modifier.height(1.dp))
+            }
+            if (commits.isEmpty() && !loading) item(key = "empty") {
                 M3ListCard(Modifier.padding(16.dp)) {
                     Text(stringResource(R.string.ui_no_commits_found_64ccb533), style = M3Type.bodyMedium, color = c.onVar, modifier = Modifier.padding(20.dp))
                 }
             }
-            items(items) { item ->
+            items.forEach { item ->
                 when (item) {
-                    is HistoryItem.Head -> M3SectionLabel(
-                        item.label.ifEmpty { stringResource(R.string.vault_m3_only_on_phone) },
-                        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = if (item.first) 8.dp else 16.dp, bottom = 4.dp),
-                    )
-                    is HistoryItem.Marker -> Row(
-                        Modifier.fillMaxWidth().padding(start = 26.dp, end = 16.dp, top = 4.dp, bottom = 4.dp).testTag("history-upstream-marker"),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        M3Tag(item.upstream, tone = M3Tone.Behind)
-                        Text(stringResource(R.string.vault_m3_remote_is_here, hostLabel ?: stringResource(R.string.vault_m3_remote_generic)
-                            .replaceFirstChar { it.titlecase() }), style = M3Type.caption, color = c.onVar)
-                        Box(Modifier.weight(1f).height(1.dp).background(c.behind))
+                    is HistoryItem.Head -> item(key = "head:${item.before}", contentType = "head") {
+                        M3SectionLabel(
+                            item.label.ifEmpty { stringResource(R.string.vault_m3_only_on_phone) },
+                            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = if (item.first) 8.dp else 16.dp, bottom = 4.dp),
+                        )
+                    }
+                    is HistoryItem.Marker -> item(key = "upstream") {
+                        Row(
+                            Modifier.fillMaxWidth().padding(start = 26.dp, end = 16.dp, top = 4.dp, bottom = 4.dp).testTag("history-upstream-marker"),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            M3Tag(item.upstream, tone = M3Tone.Behind)
+                            Text(stringResource(R.string.vault_m3_remote_is_here, hostLabel ?: stringResource(R.string.vault_m3_remote_generic)
+                                .replaceFirstChar { it.titlecase() }), style = M3Type.caption, color = c.onVar)
+                            Box(Modifier.weight(1f).height(1.dp).background(c.behind))
+                        }
                     }
                     is HistoryItem.Entry -> {
-                        var expanded by rememberSaveable(item.commit.hash) { mutableStateOf(false) }
-                        CommitItem(
-                            item.commit, expanded, onToggleExpand = { expanded = !expanded },
-                            dot = item.dot, meta = commitMeta(item.commit, marks, now), tags = tags[item.commit.hash].orEmpty(),
-                            lastInList = item.last,
-                        )
+                        val hash = item.commit.hash
+                        val files = commitFiles[hash]
+                        item(key = hash, contentType = "commit") {
+                            CommitItem(
+                                item.commit, hash in expanded,
+                                onToggleExpand = { expanded = if (hash in expanded) expanded - hash else expanded + hash },
+                                dot = item.dot, meta = commitMeta(item.commit, marks, now, files), tags = tags[hash].orEmpty(),
+                                lastInList = item.last,
+                            )
+                        }
+                        // Each file is its own lazy row, so a commit with thousands of them only composes what shows.
+                        if (hash in expanded) {
+                            item(key = "files:$hash", contentType = "files") { CommitFilesHeader(files, { onLoadFiles(hash) }, item.last) }
+                            val changes = (files as? CommitFilesState.Loaded)?.files.orEmpty()
+                            items(changes.size, key = { "file:$hash:$it" }, contentType = { "file" }) {
+                                CommitFileRow(changes[it], it, changes.size, item.last)
+                            }
+                        }
                     }
                 }
             }

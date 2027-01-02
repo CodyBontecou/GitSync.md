@@ -120,6 +120,7 @@ object Routes {
     const val PULL_ALL = "pull-all"
     const val REPOSITORY_ACTIONS = "repository-actions"
     const val CALLBACK = "callback"
+    const val SYNC_ALL = "sync-all"
     const val OBSIDIAN = "obsidian"
     const val PUSH_SYNC = "push-sync"
     const val BACKGROUND_SYNC = "background-sync"
@@ -175,6 +176,7 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
     val repositoryActionState by repositoryActions.state.collectAsState()
     val shortcutRequest by com.bontecou.syncmd.automation.RepositoryShortcutRequests.pending.collectAsState()
     val callbacks: com.bontecou.syncmd.ui.viewmodels.RepositoryCallbackViewModel = hiltViewModel()
+    val syncAll: com.bontecou.syncmd.ui.viewmodels.SyncAllViewModel = hiltViewModel()
     val callbackIncoming by com.bontecou.syncmd.automation.RepositoryCallbackRequests.pending.collectAsState()
     val obsidian: com.bontecou.syncmd.ui.viewmodels.ObsidianViewModel = hiltViewModel()
     val obsidianState by obsidian.state.collectAsState()
@@ -265,6 +267,10 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
         when (request.action) {
             com.bontecou.syncmd.automation.VaultShortcutActivity.ADD ->
                 if (isLoggedIn) { githubViewModel.loadUserAndRepos(); navController.navigateSafe(Routes.REPO_PICKER) } else navController.navigateSafe(Routes.LOGIN)
+            com.bontecou.syncmd.automation.VaultShortcutActivity.SYNC_ALL, com.bontecou.syncmd.automation.VaultShortcutActivity.SYNC_ALL_REVIEW -> {
+                syncAll.open()
+                if (navController.currentDestination?.route != Routes.SYNC_ALL) navController.navigateSafe(Routes.SYNC_ALL)
+            }
             com.bontecou.syncmd.automation.VaultShortcutActivity.HOME -> navController.popBackStack(Routes.REPOS, inclusive = false)
             else -> if (path != null) settingsViewModel.setRepositoryPath(path) {
                 if (request.action == com.bontecou.syncmd.automation.VaultShortcutActivity.COMMIT)
@@ -280,6 +286,11 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
         val incoming = callbackIncoming ?: return@LaunchedEffect
         navController.awaitResumedNavigationEntry()
         if (!com.bontecou.syncmd.automation.RepositoryCallbackRequests.consume(incoming)) return@LaunchedEffect
+        if (incoming.request?.allVaults == true) {
+            syncAll.accept(incoming)
+            if (navController.currentDestination?.route != Routes.SYNC_ALL) navController.navigateSafe(Routes.SYNC_ALL)
+            return@LaunchedEffect
+        }
         callbacks.accept(incoming)
         if (navController.currentDestination?.route != Routes.CALLBACK) navController.navigateSafe(Routes.CALLBACK)
     }
@@ -451,7 +462,13 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
                 com.bontecou.syncmd.ui.screens.PullAllScreen(pullAll, onBack = { navController.popBackStackSafe() })
             }
             composable(Routes.REPOSITORY_ACTIONS) {
-                com.bontecou.syncmd.ui.screens.RepositoryActionsScreen(repositoryActions, onBack = { navController.popBackStackSafe() }, onPullAll = openPullAll)
+                com.bontecou.syncmd.ui.screens.RepositoryActionsScreen(repositoryActions, onBack = { navController.popBackStackSafe() }, onPullAll = openPullAll,
+                    onSyncAll = { syncAll.open(); navController.navigateSafe(Routes.SYNC_ALL) })
+            }
+            composable(Routes.SYNC_ALL) {
+                com.bontecou.syncmd.ui.screens.SyncAllScreen(syncAll, onBack = { navController.popBackStackSafe() }, onOpenVault = { path ->
+                    settingsViewModel.setRepositoryPath(path) { navController.navigateSafe(Routes.VAULT) }
+                })
             }
             composable(Routes.CALLBACK) {
                 com.bontecou.syncmd.ui.screens.RepositoryCallbackScreen(callbacks, onBack = { navController.popBackStackSafe() })
@@ -527,8 +544,15 @@ fun AppShell(settingsViewModel: SettingsViewModel) {
                         storage = { navController.navigateSafe(Routes.STORAGE) }))
             }
             composable(Routes.UPGRADE) {
-                com.bontecou.syncmd.ui.screens.UpgradeScreen(backgroundSync, onClose = { navController.popBackStackSafe() },
+                com.bontecou.syncmd.ui.screens.UpgradeScreen(backgroundSync, pushSync, onClose = { navController.popBackStackSafe() },
                     onTurnedOn = { navController.navigateSafe(Routes.BACKGROUND_SYNC) { popUpTo(Routes.UPGRADE) { inclusive = true } } },
+                    // The connection continues on Push Sync; Back from there lands on Background Sync to pick vaults.
+                    onConnectPushSync = {
+                        navController.onResumedSource {
+                            navController.navigate(Routes.BACKGROUND_SYNC) { popUpTo(Routes.UPGRADE) { inclusive = true } }
+                            navController.navigate(Routes.PUSH_SYNC)
+                        }
+                    },
                     onHowItWorks = { navController.navigateSafe(Routes.HELP) })
             }
             composable("${Routes.VAULT_SETTINGS}/{repo}", arguments = listOf(navArgument("repo") { type = NavType.StringType })) { entry ->

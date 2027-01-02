@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Obsidian bekleniyor"</string>
     <string name="settings_m3_off" formatted="false">"kapalı"</string>
     <string name="settings_m3_on" formatted="false">"açık"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Bir GitHub push\'u uygulamayı saniyeler içinde uyarır."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Push Sync ile anında pull"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Yalnızca fast-forward. Olağan dışı her şey sizi bekler."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Arka planda pull"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Varsayılan olarak kapalı. Hangi kasaların yayımlayacağını siz seçersiniz."</string>

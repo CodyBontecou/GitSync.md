@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">اختياري. يمكن لعملية push على GitHub إيقاظ التطبيق.</string>
+    <string name="push_setup_done">Background Sync قيد التشغيل</string>
+    <string name="push_setup_title">اربط GitHub مرة واحدة لـ Push Sync</string>
+    <string name="push_setup_body">احصل على تنبيه لحظة تغيّر GitHub، ليبدأ pull فورًا.</string>
+    <string name="push_setup_privacy">سيُفتح GitHub لتختار المستودعات. يخزّن خادم الترحيل لدينا أسماء المستودعات وتفاصيل حساب GitHub ورمز الإشعارات، ولا يخزّن أبدًا ملفاتك أو بيانات اعتماد Git.</string>
+    <string name="push_setup_later">يمكنك ربطه لاحقًا من الإعدادات.</string>
+</resources>

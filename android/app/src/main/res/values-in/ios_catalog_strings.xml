@@ -1835,8 +1835,6 @@
     <string name="settings_m3_obsidian_waiting" formatted="false">"Menunggu Obsidian"</string>
     <string name="settings_m3_off" formatted="false">"nonaktif"</string>
     <string name="settings_m3_on" formatted="false">"aktif"</string>
-    <string name="settings_m3_perk_nudge_body" formatted="false">"Push di GitHub memberi sinyal ke aplikasi dalam hitungan detik."</string>
-    <string name="settings_m3_perk_nudge_title" formatted="false">"Pull instan dengan Push Sync"</string>
     <string name="settings_m3_perk_pull_body" formatted="false">"Hanya fast-forward. Hal yang tidak biasa menunggu Anda."</string>
     <string name="settings_m3_perk_pull_title" formatted="false">"Pull di latar belakang"</string>
     <string name="settings_m3_perk_push_body" formatted="false">"Nonaktif secara default. Anda memilih vault mana yang dipublikasikan."</string>

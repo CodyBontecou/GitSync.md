@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="push_setup_perk_body">वैकल्पिक। GitHub पर push ऐप को जगा सकता है।</string>
+    <string name="push_setup_done">Background Sync चालू है</string>
+    <string name="push_setup_title">Push Sync के लिए GitHub को एक बार कनेक्ट करें</string>
+    <string name="push_setup_body">GitHub में बदलाव होते ही सूचना पाएँ, ताकि pull तुरंत शुरू हो सके।</string>
+    <string name="push_setup_privacy">रिपॉज़िटरी चुनने के लिए GitHub खुलेगा। हमारा रिले रिपॉज़िटरी के नाम, GitHub खाते की जानकारी और सूचना टोकन रखता है, आपकी फ़ाइलें या Git क्रेडेंशियल कभी नहीं।</string>
+    <string name="push_setup_later">आप इसे बाद में सेटिंग्स में कनेक्ट कर सकते हैं।</string>
+</resources>
