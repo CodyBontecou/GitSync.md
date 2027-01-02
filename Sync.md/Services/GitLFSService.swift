@@ -1981,7 +1981,7 @@ extension GitLFSService {
             return
         }
 
-        var attributesData = try? Data(contentsOf: attributesURL)
+        var attributesData = GitLFSAttributes.read(attributesURL)
         var attributes = GitLFSAttributes.load(from: repositoryURL)
         let paths = try candidatePaths ?? enumerateWorktreeFiles(in: repositoryURL)
         var didModifyAttributes = false

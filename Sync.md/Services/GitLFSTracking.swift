@@ -239,9 +239,14 @@ enum GitLFSTracking {
     }
 
     /// Replaces the root `.gitattributes` atomically, but only while it still
-    /// holds the bytes the new contents were worked out from.
+    /// holds the bytes the new contents were worked out from. Refuses a link:
+    /// Git ignores its target, which may be outside the repository.
     static func write(_ data: Data, replacing reviewed: Data?, in repositoryURL: URL) throws {
         let url = attributesURL(repositoryURL)
+        var info = stat()
+        guard lstat(url.path, &info) != 0 || identity(of: url) != nil else {
+            throw GitLFSTrackingError.attributesNotEditable
+        }
         do {
             if let reviewed {
                 try CoordinatedFileMutation.replace(itemAt: url, expected: .bytes(reviewed), with: data)

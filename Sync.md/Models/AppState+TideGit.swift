@@ -115,16 +115,15 @@ extension AppState {
     // MARK: - Commit sheet
 
     /// Paths among `paths` that should go through Git LFS before staging.
-    func lfsCandidates(repoID: UUID, paths: [String]) async -> [GitLFSAutoTrackingCandidate] {
-        guard !isDemoMode, !paths.isEmpty,
-              let repository = try? serializedRepository(repoID: repoID) else { return [] }
-        return (try? await repository.lfsAutoTrackingCandidates(paths: paths)) ?? []
+    func lfsCandidates(repoID: UUID, paths: [String]) async throws -> [GitLFSAutoTrackingCandidate] {
+        guard !isDemoMode, !paths.isEmpty else { return [] }
+        return try await serializedRepository(repoID: repoID).lfsAutoTrackingCandidates(paths: paths)
     }
 
     /// The same paths with what is needed to apply a choice for them later,
     /// nil when there is nothing to choose.
     func lfsTrackingPlan(repoID: UUID, paths: [String]) async throws -> GitLFSTrackingPlan? {
-        let candidates = await lfsCandidates(repoID: repoID, paths: paths)
+        let candidates = try await lfsCandidates(repoID: repoID, paths: paths)
         guard !candidates.isEmpty, let url = vaultURL(for: repoID) else { return nil }
         return try await Task.detached {
             try GitLFSTracking.plan(repositoryURL: url, candidates: candidates)
@@ -167,13 +166,13 @@ extension AppState {
                     )
                 }
             }
-            for entry in entries {
-                let wanted = included.contains(entry.path)
-                if wanted, entry.workTreeStatus != nil {
-                    try await repository.stage(path: entry.path, oldPath: entry.oldPath, lfsAutoTrack: lfsAutoTrack)
-                } else if !wanted, entry.indexStatus != nil {
-                    try await repository.unstage(path: entry.path, oldPath: entry.oldPath)
-                }
+            // Unstage first: staging a file can also stage the `.gitattributes`
+            // rule it needs, which has to stay in the commit.
+            for entry in entries where !included.contains(entry.path) && entry.indexStatus != nil {
+                try await repository.unstage(path: entry.path, oldPath: entry.oldPath)
+            }
+            for entry in entries where included.contains(entry.path) && entry.workTreeStatus != nil {
+                try await repository.stage(path: entry.path, oldPath: entry.oldPath, lfsAutoTrack: lfsAutoTrack)
             }
             if keepInRegularGit != nil {
                 try await repository.stage(path: ".gitattributes", oldPath: nil, lfsAutoTrack: false)

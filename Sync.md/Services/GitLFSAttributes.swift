@@ -175,7 +175,7 @@ struct GitLFSAttributes: Sendable {
     // MARK: Parsing
 
     /// Nil for anything but a regular file: Git doesn't follow a link here.
-    private static func read(_ url: URL) -> Data? {
+    static func read(_ url: URL) -> Data? {
         var status = stat()
         guard lstat(url.path, &status) == 0, status.st_mode & S_IFMT == S_IFREG else { return nil }
         return try? Data(contentsOf: url)

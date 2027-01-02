@@ -553,7 +553,7 @@ final class GitLFSTrackingTests: XCTestCase {
     // MARK: Commit prompt
 
     @MainActor
-    func testCommitKeepingFileInRegularGitRecordsTheChoice() async throws {
+    private func appStateWithVault() throws -> (AppState, RepoConfig) {
         let state = AppState(loadPersistedState: false)
         let repo = RepoConfig(
             repoURL: "file:///none", branch: "main", authorName: "T", authorEmail: "t@example.com",
@@ -569,6 +569,12 @@ final class GitLFSTrackingTests: XCTestCase {
         try FileManager.default.moveItem(at: root, to: vault)
         root = vault
         git = LocalGitService(localURL: vault)
+        return (state, repo)
+    }
+
+    @MainActor
+    func testCommitKeepingFileInRegularGitRecordsTheChoice() async throws {
+        let (state, repo) = try appStateWithVault()
         try write("x", to: "README.md")
         try await commit()
         try write("pdf bytes", to: "paper.pdf")
@@ -589,6 +595,54 @@ final class GitLFSTrackingTests: XCTestCase {
         // The same name in a folder still gets the prompt.
         let nested = try await state.lfsTrackingPlan(repoID: repo.id, paths: ["Docs/paper.pdf"])
         XCTAssertEqual(nested?.candidates.map(\.path), ["Docs/paper.pdf"])
+    }
+
+    /// "(" sorts before ".gitattributes", so unticking the latter must not take
+    /// the repaired rule out of the commit again.
+    @MainActor
+    func testRepairedLegacyRuleStaysInTheCommitWhenAttributesWereUnticked() async throws {
+        let (state, repo) = try appStateWithVault()
+        let path = "(draft) My File.epub"
+        try write(legacyRule(path) + "\n", to: ".gitattributes")
+        try await git.stage(path: ".gitattributes")
+        try write("book", to: path)
+        state.statusEntriesByRepo[repo.id] = try await git.repoInfo().statusEntries
+
+        let ok = await state.commitSelected(repoID: repo.id, included: [path], message: "Add book", push: false)
+
+        XCTAssertTrue(ok, state.lastError ?? "")
+        XCTAssertNotNil(GitLFSPointer(data: try stagedBlob(path)))
+        XCTAssertEqual(try stagedBlob(".gitattributes"), Data((#""/\050draft\051 My File.epub" "# + lfs + "\n").utf8))
+    }
+
+    @MainActor
+    func testFailedCandidateCheckIsReportedInsteadOfSkippingThePrompt() async throws {
+        let (state, repo) = try appStateWithVault()
+        let file = root.appendingPathComponent("unreadable.bin")
+        try Data(repeating: 0, count: 11 * 1024 * 1024).write(to: file)
+        try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: file.path)
+        do {
+            let plan = try await state.lfsTrackingPlan(repoID: repo.id, paths: ["unreadable.bin"])
+            XCTFail("Expected an error, got \(String(describing: plan))")
+        } catch {}
+    }
+
+    func testAutomaticRulesNeverFollowALinkedAttributesFile() async throws {
+        let outside = FileManager.default.temporaryDirectory.appendingPathComponent("outside-\(UUID().uuidString)")
+        try Data("private\n".utf8).write(to: outside)
+        defer { try? FileManager.default.removeItem(at: outside) }
+        let link = root.appendingPathComponent(".gitattributes")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: outside)
+        try write("pdf", to: "a.pdf")
+
+        do {
+            try await git.stage(path: "a.pdf", oldPath: nil, lfsAutoTrack: true)
+            XCTFail("Expected the linked file to be refused")
+        } catch {
+            XCTAssertEqual(error as? GitLFSTrackingError, .attributesNotEditable)
+        }
+        XCTAssertEqual(try FileManager.default.destinationOfSymbolicLink(atPath: link.path), outside.path)
+        XCTAssertEqual(try Data(contentsOf: outside), Data("private\n".utf8))
     }
 
     // MARK: Missing contents
