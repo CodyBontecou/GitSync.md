@@ -9,7 +9,8 @@
 # whose origin pushes to https://push.example.invalid/sample.git (no network,
 # accounts or personal data). `-UITestFullAccess unlocked` skips the purchase.
 # Side effects: resets the fixture area, the app's repo list, sign-in and cached
-# unlock on the simulator; leaves the sample vault added.
+# unlock on the simulator; deletes every other repository in the app's Documents
+# folder there, so only the sample one is found; leaves the sample vault added.
 version: 2
 requires:
   platform: ios

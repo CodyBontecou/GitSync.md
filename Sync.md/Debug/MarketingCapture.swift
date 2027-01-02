@@ -835,6 +835,15 @@ enum MarketingDemoSeeder {
                 state.defaultAuthorName = "Sample Developer"
                 state.defaultAuthorEmail = "developer@example.com"
                 state.repos = []
+                #if targetEnvironment(simulator)
+                // Discovery lists every working copy in Documents, so remove the
+                // ones left by unit tests and other fixtures. Simulator only: on
+                // a phone these would be someone's vaults.
+                let fixtureID = AppState.canonicalFilePath(for: vaultURL)
+                for leftover in GitRepoScanner.discoverRepositories(root: documents) where leftover.id != fixtureID {
+                    try FileManager.default.removeItem(at: leftover.url)
+                }
+                #endif
                 return
             }
             let repo = RepoConfig(
